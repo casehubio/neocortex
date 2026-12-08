@@ -1,0 +1,1284 @@
+{
+  "overall_coverage_pct": 61.9,
+  "covered": 45,
+  "fuzzy_matched": 33,
+  "noise_dismissed": 25,
+  "real_gaps": 48,
+  "total_nlp_entities": 151,
+  "classification": {
+    "covered": [
+      {
+        "entity": "Margaret",
+        "nlp_type": "person",
+        "mentions": 340,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Denis",
+        "nlp_type": "person",
+        "mentions": 37,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Mark",
+        "nlp_type": "person",
+        "mentions": 17,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Norman Tebbit",
+        "nlp_type": "person",
+        "mentions": 15,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Brighton",
+        "nlp_type": "place",
+        "mentions": 12,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Dartford",
+        "nlp_type": "person",
+        "mentions": 11,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Alfred",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Peter Morrison",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Margaret Thatcher",
+        "nlp_type": "person",
+        "mentions": 6,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Alfred Roberts",
+        "nlp_type": "person",
+        "mentions": 5,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Carol",
+        "nlp_type": "person",
+        "mentions": 5,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Parliament",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Edward Heath",
+        "nlp_type": "person",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Downing Street",
+        "nlp_type": "place",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Cabinet",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Grantham",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Keith Joseph",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Geoffrey Howe",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "the Cold War",
+        "nlp_type": "activity",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "IRA",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Margaret Hilda Roberts",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "1 North Parade",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Lincolnshire",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Beatrice Roberts",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Chemistry",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Denis Thatcher",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Finchley",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Arthur Scargill",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Ronald Reagan",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Mikhail Gorbachev",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Helmut Kohl",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Fran\u00e7ois Mitterrand",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Jacques Delors",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Germany",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Michael Heseltine",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Paris",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Kenneth Clarke",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Kenneth Baker",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Neil Kinnock",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "The Downing Street Years",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "The Path to Power",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Equatorial Guinea",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Christianity",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Old Testament",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "New Testament",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      }
+    ],
+    "fuzzy_matched": [
+      {
+        "entity": "Gorbachev",
+        "nlp_type": "person",
+        "mentions": 7,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "mikhail gorbachev"
+      },
+      {
+        "entity": "Lawson",
+        "nlp_type": "person",
+        "mentions": 7,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "law"
+      },
+      {
+        "entity": "Oxford",
+        "nlp_type": "organisation",
+        "mentions": 6,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "oxford university"
+      },
+      {
+        "entity": "Falklands",
+        "nlp_type": "organisation",
+        "mentions": 5,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the falklands"
+      },
+      {
+        "entity": "Scargill",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "arthur scargill"
+      },
+      {
+        "entity": "Labour",
+        "nlp_type": "organisation",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "labour party"
+      },
+      {
+        "entity": "the Conservative Party",
+        "nlp_type": "organisation",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "conservative party"
+      },
+      {
+        "entity": "Methodist",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "methodism"
+      },
+      {
+        "entity": "Thatcher",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "denis thatcher"
+      },
+      {
+        "entity": "Heseltine",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "michael heseltine"
+      },
+      {
+        "entity": "Beatrice",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "beatrice roberts"
+      },
+      {
+        "entity": "Somerville College",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "somerville college, oxford"
+      },
+      {
+        "entity": "Somerville",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "somerville college, oxford"
+      },
+      {
+        "entity": "the Oxford University Conservative Association",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "oxford university conservative association"
+      },
+      {
+        "entity": "Margaret Thatcher's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "margaret"
+      },
+      {
+        "entity": "Education",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "education secretary tenure"
+      },
+      {
+        "entity": "The Falklands War",
+        "nlp_type": "activity",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the falklands"
+      },
+      {
+        "entity": "the Falkland Islands",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the falklands"
+      },
+      {
+        "entity": "the National Union of Mineworkers",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "national union of mineworkers"
+      },
+      {
+        "entity": "House",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "house of commons"
+      },
+      {
+        "entity": "Denis Healey's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "denis"
+      },
+      {
+        "entity": "the House of Commons",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "house of commons"
+      },
+      {
+        "entity": "Alfred Roberts's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "alfred roberts"
+      },
+      {
+        "entity": "Keith Joseph's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "keith joseph"
+      },
+      {
+        "entity": "Europe",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "european peace"
+      },
+      {
+        "entity": "John Major's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "john major"
+      },
+      {
+        "entity": "the Ritz Hotel",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "ritz hotel"
+      },
+      {
+        "entity": "St Paul's",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "st paul's cathedral"
+      },
+      {
+        "entity": "the Church of England",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "church of england"
+      },
+      {
+        "entity": "the Grand Hotel",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "grand hotel"
+      },
+      {
+        "entity": "the Conservative Party Conference",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "conservative party conference"
+      },
+      {
+        "entity": "Anthony Berry",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "sir anthony berry"
+      },
+      {
+        "entity": "Margaret Hilda Thatcher",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "margaret"
+      }
+    ],
+    "noise_dismissed": [
+      {
+        "entity": "European",
+        "nlp_type": "group",
+        "mentions": 19,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "one",
+        "nlp_type": "unknown",
+        "mentions": 11,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "first",
+        "nlp_type": "unknown",
+        "mentions": 9,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "British",
+        "nlp_type": "group",
+        "mentions": 6,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "two",
+        "nlp_type": "unknown",
+        "mentions": 5,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "Conservative",
+        "nlp_type": "group",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "second",
+        "nlp_type": "unknown",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "Tebbit",
+        "nlp_type": "group",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "English",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "eleven",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "half",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "eight thousand miles",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "Argentine",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "144",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "Western",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Tory",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "pro-Europeans",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "204",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "152",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "four",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "sixty-five",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "thousands",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "Christian",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Five",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "three",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      }
+    ],
+    "real_gaps": [
+      {
+        "entity": "Willie Whitelaw",
+        "nlp_type": "person",
+        "mentions": 16,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Whitelaw",
+        "nlp_type": "organisation",
+        "mentions": 10,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Joseph",
+        "nlp_type": "person",
+        "mentions": 9,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Nigel Lawson",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Reagan",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Britain",
+        "nlp_type": "place",
+        "mentions": 7,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Howe",
+        "nlp_type": "person",
+        "mentions": 7,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Kohl",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Brussels",
+        "nlp_type": "place",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Delors",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "London",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Blair",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "OUCA",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Jaguar",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Without Denis's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "James Prior",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Thatcherism",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Airey Neave",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "INLA",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Neave",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "St. Francis",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Assisi",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Heathite",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Argentina",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Atlantic",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Coal",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "West",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Galtieri",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Scotland",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "England",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Wales",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Exchequer",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the European Exchange Rate",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Willie",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Alan Walters",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the College of Europe",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Bruges",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the European Commission under Delors",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Commons",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Baroness Thatcher of Kesteven",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Samaritan",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Suez",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Big Bang of 1986",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Tony Blair's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "New Labour",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Baroness Thatcher",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "LG",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "FRS",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      }
+    ]
+  }
+}

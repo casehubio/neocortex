@@ -1,0 +1,153 @@
+type: project
+entries:
+- id: project-denis-s-business-interests
+  name: Denis's business interests
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1949'
+  properties:
+    type: business ventures
+    owner: Denis Thatcher
+    status: active
+    lifecycle.nonstandard.referenced: 1949 (Denis had his own business interests,
+      rugby, and golf)
+- id: project-free-school-milk-withdrawal
+  name: free school milk withdrawal
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.9
+    dominance: 0.4
+  valid_from: '1970'
+  valid_until: '1974'
+  description: cost-saving measure to withdraw free school milk for children aged
+    seven to eleven
+  properties:
+    status: completed
+    initiator: Margaret as Education Secretary
+    lifecycle.started: 1970~ (Margaret as Education Secretary under Edward Heath)
+    lifecycle.completed: 1974~ (cost-saving measure implemented during her tenure)
+  associations:
+  - entity_ref: milk snatcher
+    edge_type: resulted-in
+    confidence: null
+- id: project-coal-stocks-preparation
+  name: Coal stocks preparation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.9
+  valid_from: 1980~
+  description: Building up coal reserves and arranging alternative transport
+  properties:
+    objective: Strategic preparation for miners' strike
+    agent: Margaret Thatcher's government
+    lifecycle.conceived: 1980~ (Anticipating confrontation with miners' unions)
+    lifecycle.completed: 1984 (Before miners' strike commenced)
+  associations:
+  - entity_ref: Win the miners' strike confrontation
+    edge_type: enables
+    confidence: null
+  - entity_ref: Convert uncontrollable situations into manageable ones through preparation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: created-by
+    confidence: null
+- id: project-the-downing-street-years
+  name: The Downing Street Years
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1993'
+  properties:
+    type: memoir
+    author: Margaret Thatcher
+    publication_year: '1993'
+    ghostwritten: 'True'
+    reception: successful and revealing
+    lifecycle.published: 1993 (first memoir by Margaret Thatcher with ghostwriter
+      assistance)
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: revealed-by
+    confidence: null
+- id: project-the-path-to-power
+  name: The Path to Power
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1995'
+  properties:
+    type: memoir
+    author: Margaret Thatcher
+    publication_year: '1995'
+    ghostwritten: 'True'
+    reception: successful and revealing
+    lifecycle.published: 1995 (second memoir by Margaret Thatcher)
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: created-by
+    confidence: null
+- id: project-carol-s-book
+  name: Carol's book
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 19??
+  description: memoir about growing up in Margaret's shadow
+  properties:
+    author: Carol
+    status: published
+    lifecycle.published: 19?? (candid account of childhood experiences)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: embodies
+    confidence: null
+- id: project-parable-of-the-good-samaritan
+  name: parable of the Good Samaritan
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: 0.3
+  properties:
+    type: biblical parable
+    Margaret's_interpretation: wealth generation must precede redistribution
+    assessment: ingenious but fundamentally misreads actual message
+    lifecycle.nonstandard.reinterpreted: Margaret's argument that wealth generation
+      must precede redistribution
+  associations:
+  - entity_ref: New Testament
+    edge_type: located-in
+    confidence: null
+- id: project-community-charge
+  name: community charge
+  description: A flat-rate local tax proposed to replace property-based rates, levied
+    on every adult to make them taxpayers and stakeholders in local government spending
+    decisions
+  properties:
+    also_known_as: poll tax
+    introduced_scotland: '1989'
+    introduced_england_wales: '1990'
+    outcome: Major political failure leading to riots and non-payment campaigns
+  associations:
+  - entity_ref: Scotland
+    edge_type: at
+    confidence: null
+  - entity_ref: England
+    edge_type: at
+    confidence: null
+  - entity_ref: Wales
+    edge_type: at
+    confidence: null

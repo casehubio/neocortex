@@ -1,0 +1,429 @@
+{
+  "total_dangling": 49,
+  "passages_checked": 10,
+  "matched": 28,
+  "created": 18,
+  "dropped": 5,
+  "dropped_edges": 5,
+  "match_failed": 3,
+  "details": [
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Airey Neave",
+        "Thatcherism",
+        "the Conservative Party",
+        "11 February 1975",
+        "March 1979"
+      ],
+      "resolutions": [
+        {
+          "name": "Airey Neave",
+          "action": "created",
+          "created_as": "Airey Neave",
+          "type": "person"
+        },
+        {
+          "name": "Thatcherism",
+          "action": "matched",
+          "match_to": "Sustain the larger political project (Thatcherism/transformation)"
+        },
+        {
+          "name": "the Conservative Party",
+          "action": "matched",
+          "match_to": "Conservative Party"
+        },
+        {
+          "name": "11 February 1975",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a specific historical date marking a discrete event (Heath ballot defeat), not an entity node. The event itself is captured by existing nodes like 'Win the leadership contest against Michael Heseltine' and the leadership challenge. Dates are transient temporal markers, not persistent graph entities."
+        },
+        {
+          "name": "March 1979",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a specific historical date marking Airey Neave's assassination. Like other dates, it is a transient temporal marker rather than a persistent entity. The assassination event itself is contextual information about Airey Neave (the person entity) rather than an independent node."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Willie Whitelaw",
+        "Nigel Lawson",
+        "Britain",
+        "The Falklands War",
+        "the Falkland Islands",
+        "Argentina",
+        "St. Francis of Assisi prayer",
+        "St. Francis",
+        "1983 general election",
+        "task force",
+        "Argentine"
+      ],
+      "resolutions": [
+        {
+          "name": "Willie Whitelaw",
+          "action": "created",
+          "created_as": "Willie Whitelaw",
+          "type": "person"
+        },
+        {
+          "name": "Nigel Lawson",
+          "action": "created",
+          "created_as": "Nigel Lawson",
+          "type": "person"
+        },
+        {
+          "name": "Britain",
+          "action": "matched",
+          "match_to": "Transform Britain through radical economic restructuring"
+        },
+        {
+          "name": "The Falklands War",
+          "action": "matched",
+          "match_to": "Falkland Islands conflict"
+        },
+        {
+          "name": "the Falkland Islands",
+          "action": "match_failed",
+          "reason": "target \"Falkland Islands\" not in node set"
+        },
+        {
+          "name": "Argentina",
+          "action": "created",
+          "created_as": "Argentina",
+          "type": "place"
+        },
+        {
+          "name": "St. Francis of Assisi prayer",
+          "action": "created",
+          "created_as": "St. Francis of Assisi prayer",
+          "type": "activity"
+        },
+        {
+          "name": "St. Francis",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Redundant reference to St. Francis of Assisi prayer entity; the saint himself is not a graph entity relevant to Thatcher's political narrative, only the prayer quotation matters"
+        },
+        {
+          "name": "1983 general election",
+          "action": "created",
+          "created_as": "1983 general election",
+          "type": "event"
+        },
+        {
+          "name": "task force",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Transient military operational unit assembled for Falklands campaign; not a persistent entity in the knowledge graph, merely a tactical tool within the Falkland Islands conflict event"
+        },
+        {
+          "name": "Argentine",
+          "action": "matched",
+          "match_to": "Argentina"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Maintain individual control and avoid uncertainty (goal, thematic, avoidance)"
+      ],
+      "resolutions": [
+        {
+          "name": "Maintain individual control and avoid uncertainty",
+          "action": "matched",
+          "match_to": "Convert uncontrollable situations into manageable ones through preparation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Willie Whitelaw",
+        "Nigel Lawson",
+        "community charge",
+        "Scotland",
+        "England",
+        "Wales",
+        "poll tax riots",
+        "London"
+      ],
+      "resolutions": [
+        {
+          "name": "Willie Whitelaw",
+          "action": "matched",
+          "match_to": "Willie Whitelaw"
+        },
+        {
+          "name": "Nigel Lawson",
+          "action": "matched",
+          "match_to": "Nigel Lawson"
+        },
+        {
+          "name": "community charge",
+          "action": "created",
+          "created_as": "community charge",
+          "type": "project"
+        },
+        {
+          "name": "Scotland",
+          "action": "created",
+          "created_as": "Scotland",
+          "type": "place"
+        },
+        {
+          "name": "England",
+          "action": "created",
+          "created_as": "England",
+          "type": "place"
+        },
+        {
+          "name": "Wales",
+          "action": "created",
+          "created_as": "Wales",
+          "type": "place"
+        },
+        {
+          "name": "poll tax riots",
+          "action": "created",
+          "created_as": "poll tax riots",
+          "type": "event"
+        },
+        {
+          "name": "London",
+          "action": "created",
+          "created_as": "London",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Willie Whitelaw",
+        "Nigel Lawson",
+        "Alan Walters"
+      ],
+      "resolutions": [
+        {
+          "name": "Willie Whitelaw",
+          "action": "matched",
+          "match_to": "Willie Whitelaw"
+        },
+        {
+          "name": "Nigel Lawson",
+          "action": "matched",
+          "match_to": "Nigel Lawson"
+        },
+        {
+          "name": "Alan Walters",
+          "action": "created",
+          "created_as": "Alan Walters",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "the Conservative Party (organisation, 3 mentions, tier: supporting)",
+        "The Bruges Speech (project, 1 mentions, tier: gap-sweep)",
+        "the College of Europe (organisation, 1 mentions, tier: peripheral)",
+        "Bruges (place, 1 mentions, tier: peripheral)",
+        "Lawson (person, 7 mentions, tier: central)",
+        "Heseltine (person, 2 mentions, tier: supporting)",
+        "Howe (person, 1 mentions, tier: gap-sweep)",
+        "Falklands (organisation, 5 mentions, tier: central)",
+        "Britain (place, 7 mentions, tier: central)",
+        "Brussels (place, 3 mentions, tier: supporting)",
+        "Delors (organisation, 2 mentions, tier: supporting)",
+        "European integration (concept, 1 mentions, tier: gap-sweep)"
+      ],
+      "resolutions": [
+        {
+          "name": "the Conservative Party",
+          "action": "matched",
+          "match_to": "Conservative Party"
+        },
+        {
+          "name": "The Bruges Speech",
+          "action": "created",
+          "created_as": "The Bruges Speech",
+          "type": "activity"
+        },
+        {
+          "name": "the College of Europe",
+          "action": "created",
+          "created_as": "College of Europe",
+          "type": "organisation"
+        },
+        {
+          "name": "Bruges",
+          "action": "created",
+          "created_as": "Bruges",
+          "type": "place"
+        },
+        {
+          "name": "Lawson",
+          "action": "matched",
+          "match_to": "Nigel Lawson"
+        },
+        {
+          "name": "Heseltine",
+          "action": "matched",
+          "match_to": "Michael Heseltine"
+        },
+        {
+          "name": "Howe",
+          "action": "matched",
+          "match_to": "Geoffrey Howe"
+        },
+        {
+          "name": "Falklands",
+          "action": "match_failed",
+          "reason": "target \"Falkland Islands\" not in node set"
+        },
+        {
+          "name": "Britain",
+          "action": "matched",
+          "match_to": "England"
+        },
+        {
+          "name": "Brussels",
+          "action": "created",
+          "created_as": "Brussels",
+          "type": "place"
+        },
+        {
+          "name": "Delors",
+          "action": "matched",
+          "match_to": "Jacques Delors"
+        },
+        {
+          "name": "European integration",
+          "action": "matched",
+          "match_to": "European Integration"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Convert pain and opposition into purposeful action"
+      ],
+      "resolutions": [
+        {
+          "name": "Convert pain and opposition into purposeful action",
+          "action": "matched",
+          "match_to": "Manage her own emotional responses by converting them into political work"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "at"
+      ],
+      "resolutions": [
+        {
+          "name": "at",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a preposition/article fragment, not an entity. It appears to be a parsing artifact from the phrase 'at the Grand Hotel' and has no independent meaning as a node in the knowledge graph."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "Britain",
+        "Avoid displays of weakness or vulnerability",
+        "Reagan",
+        "Blair"
+      ],
+      "resolutions": [
+        {
+          "name": "Britain",
+          "action": "matched",
+          "match_to": "England"
+        },
+        {
+          "name": "Avoid displays of weakness or vulnerability",
+          "action": "matched",
+          "match_to": "Construct and maintain psychological defenses against vulnerability"
+        },
+        {
+          "name": "Reagan",
+          "action": "matched",
+          "match_to": "Ronald Reagan"
+        },
+        {
+          "name": "Blair",
+          "action": "created",
+          "created_as": "Tony Blair",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "the falkland islands",
+        "britain",
+        "Brussels",
+        "alan walters",
+        "nigel lawson",
+        "heseltine",
+        "howe",
+        "lawson"
+      ],
+      "resolutions": [
+        {
+          "name": "the falkland islands",
+          "action": "match_failed",
+          "reason": "target \"Falkland Islands\" not in node set"
+        },
+        {
+          "name": "britain",
+          "action": "matched",
+          "match_to": "England"
+        },
+        {
+          "name": "Brussels",
+          "action": "matched",
+          "match_to": "Brussels"
+        },
+        {
+          "name": "alan walters",
+          "action": "matched",
+          "match_to": "Alan Walters"
+        },
+        {
+          "name": "nigel lawson",
+          "action": "matched",
+          "match_to": "Nigel Lawson"
+        },
+        {
+          "name": "heseltine",
+          "action": "matched",
+          "match_to": "Michael Heseltine"
+        },
+        {
+          "name": "howe",
+          "action": "matched",
+          "match_to": "Geoffrey Howe"
+        },
+        {
+          "name": "lawson",
+          "action": "matched",
+          "match_to": "Nigel Lawson"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 3
+}

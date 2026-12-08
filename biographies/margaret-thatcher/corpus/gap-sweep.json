@@ -1,0 +1,989 @@
+{
+  "stats": {
+    "passages_scanned": 22,
+    "new_entities_found": 140,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Roberts' grocery shop",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "above her father's grocery shop at 1 North Parade",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Political meetings",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "He took her to political meetings, discussed current affairs over dinner",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Elocution contests",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "She sang in the choir, competed in elocution contests, and excelled at school",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Church choir",
+      "type": "organisation",
+      "confidence": 0.82,
+      "passage_text": "She sang in the choir, competed in elocution contests",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Individual effort and meritocracy",
+      "type": "concept",
+      "confidence": 0.78,
+      "passage_text": "If you worked hard enough and thought clearly enough, you could rise above it. This conviction \u2014 that individual effort could overcome structural disadvantage \u2014 became the core of her political philosophy",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Class system",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the class system was not unjust; it was a challenge",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Duty and moral seriousness",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "believed that life was a matter of effort, thrift, and moral seriousness",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Large houses on the hill",
+      "type": "place",
+      "confidence": 0.72,
+      "passage_text": "the families who lived in the large houses on the hill looked down on shopkeepers",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "tax law",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "specialised in tax law, which taught her the precision of language and the power of regulatory detail",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "barrister",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "She qualified as a barrister in 1953",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "fiscal policy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a tax lawyer's command of fiscal policy",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "free school milk",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "she withdrew free school milk for children aged seven to eleven",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "milk snatcher",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "earned her the tabloid nickname \"Thatcher, Thatcher, milk snatcher\"",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "her father",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "a pattern of selective attention she shared with her father",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "conviction",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She was learning how to perform conviction",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "backbencher",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "she entered Parliament as a backbencher",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "eugenics speech",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "Keith Joseph, the intellectual godfather of what would become Thatcherism, had damaged himself with a speech about eugenics and the lower classes that was so politically tone-deaf it destroyed his leadership prospects overnight.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "1974 general elections",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Edward Heath lost two general elections in 1974",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "11 February 1975",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "On 11 February 1975, she defeated Heath on the first ballot",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "milk-snatcher episode",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "she had used since the milk-snatcher episode: convert pain into purpose",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "parliamentary party",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "She believed she could win because the parliamentary party was angrier at Heath than it was afraid of her.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "establishment",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "The establishment was stunned.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "grocer's daughter",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "they had underestimated her because she was a woman, because she was a grocer's daughter",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "March 1979",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "His assassination by the INLA in March 1979, three months before the general election",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Prime Minister",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "Margaret Thatcher became Prime Minister on 4 May 1979",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "St. Francis of Assisi prayer",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "quoted St. Francis of Assisi on the steps of Downing Street: \"Where there is discord, may we bring harmony.\"",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "the flat above Downing Street",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "At night, in the flat above Downing Street, she read the casualty lists and wept",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "task force",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "She assembled a task force and sent it eight thousand miles across the Atlantic",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Iron Lady",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The Falklands made her...the Iron Lady, the woman who would not bend, the leader who matched conviction with action",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "1983 general election",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "She won the 1983 general election with a majority of 144 seats",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "grocer's daughter",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The grocer's daughter who had wept over casualty lists became, in public, the warrior",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "parliamentary democracy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Margaret saw this as an assault on parliamentary democracy itself",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "the electorate",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "an attempt by an unelected union leader to overturn the will of the electorate",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "miners' strike of 1984-85",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The miners' strike of 1984\u201385 was the domestic equivalent of the Falklands",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "uneconomic pits",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "communities that depended on uneconomic pits had been failed by the lie that those pits could survive",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "picket lines",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "the moderate miners who crossed picket lines were brave",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "traditional industries",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "sentiment about traditional industries was a luxury the country could not afford",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "free markets",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "They shared convictions \u2014 free markets, strong defence, anti-communism",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "strong defence",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "They shared convictions \u2014 free markets, strong defence, anti-communism",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "anti-communism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "They shared convictions \u2014 free markets, strong defence, anti-communism",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "conviction politician",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She thought he was a conviction politician who would hold his line under pressure",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "moral failure",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Margaret, who experienced compromise as moral failure",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "General Secretary",
+      "type": "goal",
+      "confidence": 0.75,
+      "passage_text": "before he became General Secretary",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "European integration",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "She mistrusted European integration with a visceral intensity",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "European project",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She believed that the European project was a threat to British sovereignty",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "British sovereignty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She believed that the European project was a threat to British sovereignty",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "European unity",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "She thought Kohl was sentimental about European unity",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "European peace",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Kohl, who had grown up in the rubble of a destroyed Germany, was sentimental about European peace",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Margaret's relationships with Ronald Reagan and Mikhail Gorbachev revealed her theory of mind at its most sophisticated",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "poll tax",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The community charge \u2014 universally known as the poll tax \u2014 was Margaret's greatest political mistake",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "community charge",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "The community charge \u2014 universally known as the poll tax",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "rates",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "replace the rates, a property-based local tax",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "conviction politics",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "it illustrated the pathology of conviction politics with clinical precision",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "miners' strike",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "she had applied to the Falklands and the miners' strike",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "poll tax riots",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "Poll tax riots erupted in London",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "non-payment campaigns",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Non-payment campaigns spread",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "conviction",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "to treat conviction as the highest form of knowledge",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Chancellor of the Exchequer",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "Chancellor of the Exchequer",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Foreign Secretary",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "Foreign Secretary",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Leader of the House",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "Leader of the House",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "European policy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Margaret's handling of European policy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "European Exchange Rate Mechanism",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "her dismissal of the European Exchange Rate Mechanism",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Prime Minister's Questions",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Prime Minister's Questions",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Iron Lady",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The Iron Lady",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "cricket batsmen",
+      "type": "concept",
+      "confidence": 0.6,
+      "passage_text": "sending cricket batsmen to the crease having broken their bats",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "leadership challenge",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "Michael Heseltine challenged her for the leadership",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "IRA bombing at Brighton",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "When his wife was paralysed by the IRA bombing at Brighton in 1984",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Prime Minister",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "Every Prime Minister needs a Willie",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "one-nation Toryism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He was a wet \u2014 a one-nation Tory who disagreed with Margaret on many issues",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "exchange rate policies",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "as Lawson pursued exchange rate policies that Margaret opposed",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "economic vision",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She believed Lawson was loyal to her economic vision",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "premiership",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "His departure began the cascade of events that ended her premiership",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "emotional responses",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "it reflected her inability to understand that other people's emotional responses might operate on a different scale from her own",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "trauma conversion",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "She had habituated to converting trauma into drive",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Methodism",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Alfred Roberts's Methodist teaching",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Free markets",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Free markets, individual responsibility, strong defence, national sovereignty",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Individual responsibility",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Free markets, individual responsibility, strong defence, national sovereignty",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "National sovereignty",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Free markets, individual responsibility, strong defence, national sovereignty",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Socialism",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "She believed that socialism was not merely inefficient but immoral",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Monetarism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "monetarism, deregulation, privatisation",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Deregulation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "monetarism, deregulation, privatisation",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Privatisation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "monetarism, deregulation, privatisation",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Society",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "There is no such thing as society. There are individual men and women and there are families.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "The Bruges Speech",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Margaret's speech at the College of Europe in Bruges on 20 September 1988",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "European integration",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "her resistance to European integration and the moment that defined her relationship with the European project",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "European super-state",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "with a European super-state exercising a new dominance from Brussels",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Eurosceptics",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The speech electrified Eurosceptics and horrified pro-Europeans",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Howe",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Howe's resignation",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "sovereignty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the sovereignty she had defended in the Falklands was being surrendered by treaty",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "British identity",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the dilution of British identity in a European homogeneity she found culturally repellent",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "democratic deficit",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "she was right about some things \u2014 the democratic deficit, the centralising tendency, the threat to national sovereignty",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Prime Minister",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "She had been Prime Minister for eleven and a half years",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "twentieth-century British leader",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "longer than any other twentieth-century British leader",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "red boxes",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "The machinery of power \u2014 the red boxes, the briefings, the decisions",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Kesteven",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Baroness Thatcher of Kesteven",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "ghostwriters",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "with the help of ghostwriters who gave literary shape to her recollections",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "betrayal",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the memory of betrayal produced only bitterness",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "European policy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "criticised John Major's government for its European policy",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "dementia",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Margaret suffered from dementia \u2014 a cruel irony for a woman whose certainty had been her defining characteristic",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "The Iron Lady",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The Iron Lady, the conviction politician, the grocer's daughter who had transformed herself into a world leader \u2014 all of these were constructs of memory and will",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "grocer's daughter",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The Iron Lady, the conviction politician, the grocer's daughter who had transformed herself into a world leader",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "St Paul's Cathedral",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The funeral, held at St Paul's Cathedral on 17 April",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "April 8, 2013",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "She died on 8 April 2013, at the age of eighty-seven",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "defence mechanisms",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The defence mechanisms \u2014 suppression, intellectualisation, the conversion of vulnerability into strength \u2014 continued to operate automatically",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "world leader",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the grocer's daughter who had transformed herself into a world leader",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "the bar",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "returned to studying for the bar within months",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Carol's book",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Carol later wrote about growing up in Margaret's shadow with a candour that was painful and probably accurate",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "the Falklands",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "sovereignty in the Falklands",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "she had brought to slavery in Parliament",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "attempted coup in Equatorial Guinea",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "convicted of involvement in an attempted coup in Equatorial Guinea",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "public life",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the demands of public life",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "ambition",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the competing demands of ambition and motherhood",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "welfare state",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "she believed that institutionalised compassion, in the form of the welfare state, was corrosive",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "individual responsibility",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Margaret's moral reasoning was dominated by two foundations: individual responsibility and loyalty to nation",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "loyalty to nation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Margaret's moral reasoning was dominated by two foundations: individual responsibility and loyalty to nation",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "structural inequality",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "It could not explain structural inequality, inherited disadvantage, or the ways in which the game was rigged",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "deindustrialisation",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "the communities destroyed by deindustrialisation received no compassion from Margaret the politician",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "parable of the Good Samaritan",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "The parable of the Good Samaritan, she once argued, only worked because the Samaritan had earned the money to help the man by the roadside",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Brighton bombing",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "the Brighton bombing",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Margaret (Norman Tebbit's wife)",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "his wife Margaret was left permanently paralysed",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "post-traumatic stress / post-traumatic responses",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "These symptoms \u2014 classic post-traumatic responses",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "democracy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "all attempts to destroy democracy by terrorism will fail",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "terrorism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "destroy democracy by terrorism",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "hypervigilance",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the hypervigilance, the threat detection",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "survivor's guilt",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the survivor's guilt added weight",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "trade unions",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "She broke the power of the trade unions.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "state industries",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "She privatised the state industries.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "financial markets",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She deregulated the financial markets.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "mining industry",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The communities that depended on mining, steel, and manufacturing were devastated.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "steel industry",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The communities that depended on mining, steel, and manufacturing were devastated.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "manufacturing industry",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The communities that depended on mining, steel, and manufacturing were devastated.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "industrial towns",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "The social fabric of industrial towns was torn apart by unemployment and dislocation.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "financial deregulation",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The financial deregulation that produced the Big Bang of 1986 also produced the conditions for the financial crises of 2008.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "2008 financial crisis",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "the financial crises of 2008",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Prime Minister",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the Prime Minister who became the establishment she had once despised",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "establishment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the grocer's daughter whom the establishment would never accept",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "grocer's daughter",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "fear of being the grocer's daughter whom the establishment would never accept",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "defense mechanisms",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "What she could not see \u2014 what her defense mechanisms prevented her from seeing",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "cognitive architecture",
+      "type": "concept",
+      "confidence": 0.65,
+      "passage_text": "her cognitive architecture was not built for paradox",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "inner contradiction of character",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the central contradiction of her character: the woman who preached individual freedom governed with iron authority",
+      "source_passage": "p-022"
+    }
+  ]
+}

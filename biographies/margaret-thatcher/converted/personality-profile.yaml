@@ -1,0 +1,523 @@
+type: personality-profile
+entries:
+- id: personality-unknown
+  entity_ref: unknown
+  frameworks:
+    ocean:
+      openness: 0.42
+      conscientiousness: 0.88
+      extraversion: 0.72
+      agreeableness: 0.28
+      neuroticism: 0.65
+      evidence: 'Openness (0.42): Moderate—Thatcher applied binary moral frameworks
+        consistently and mistrusted novel European integration models, resisting ideological
+        flexibility [edges: ''Apply binary moral and political frameworks consistently''].
+        However, she demonstrated strategic innovation in preparing for miners'' strike
+        and reading foreign leaders with ''intuitive and strategic acuity'' [mem 12,
+        25]. Conscientiousness (0.88): Very high—''prepared methodically for miners''
+        strike...building coal stocks and arranging alternative transport'' [mem 23];
+        ''created coal stocks preparation''; pursued multiple mastery-and-competence
+        goals; ''painstaking'' approach to control and preparation evident throughout
+        career. Extraversion (0.72): High—''participated in House of Commons,'' ''collaborated
+        with Reagan, Gorbachev, Kohl, Mitterrand''; delivered ''final blistering speech''
+        with public composure; actively shaped international relations through personal
+        diplomatic engagement [edges]. Agreeableness (0.28): Low—''developed visceral
+        contempt for ''wet'' Cabinet members...systematically reshuffling them'' [mem
+        10]; ''treated dissent as vindication''; ''pursues winning miners'' strike
+        confrontation'' (tactical, power); viewed strikers through narrow lens of
+        victimhood or cowardice [mem 37]; ''competitive'' stance toward political
+        opponents. Neuroticism (0.65): Elevated—''experienced each conversation with
+        departing Cabinet ministers as a physical blow, with accumulation producing
+        intensifying distress'' [mem 2]; ''genuine fear...that bypassed her usual
+        defenses'' during Brighton bombing [mem 11]; ''controlled fury about her fall,
+        never forgiving'' [mem 17]; ''need for control intensified, tolerance for
+        dissent diminished'' after Brighton [mem 33]; grief and isolation after Denis''s
+        death [mem 18]; emotional reactivity to betrayal evident throughout.'
+      confidence: 0.78
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'INTJ (Architect: Ni-Te)—Dominant Ni evident in: ''developed sophisticated
+        theory of mind to predict and influence leader behavior'' [edge]; ''made strategic
+        judgment about Gorbachev...correctly identifying'' his significance [mem 25];
+        ''reading of foreign leaders revealed sophisticated political perception''
+        [mem 39]; synthesized complex geopolitical patterns into singular insights
+        about Cold War strategy. Auxiliary Te manifest in: ''applied logical organization
+        externally''—ruthless Cabinet reshuffles [mem 10], methodical coal stock preparation
+        [mem 23], ''conversion mechanism'' transforming opposition into strategic
+        advantage [mem 16]. Tertiary Fi (latent): ''apply binary moral frameworks
+        consistently'' reflects internal value conviction, not collaborative group
+        harmony; ''avoid moral compromise and maintain conviction without flexibility''
+        [edge]. Inferior Se explains: difficulty reading immediate human emotions
+        in colleagues (misread miners'' motivations [mem 37], didn''t grasp Reagan''s
+        capacity for compromise [mem 38]), preference for abstract models over sensory
+        data. Reluctance to yield to real-world feedback consistent with INTJ stubbornness.'
+      confidence: 0.82
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant Ni: ''made the strategic judgment I like Mr Gorbachev. We
+        can do business together''—synthesizing internal pattern recognition into
+        singular insight [mem 25]; ''developed sophisticated theory of mind to predict
+        and influence leader behavior'' [edge]; ''reading of foreign leaders revealed
+        sophisticated political perception''; synthesized Falklands victory, miners''
+        strike victory, and Cold War positioning into coherent strategic vision of
+        British power. Pattern-focused across decades, not detail-focused.'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary Te: ''prepared methodically...building coal stocks and
+        arranging alternative transport'' [mem 23]; ''systematically reshuffling''
+        Cabinet members [mem 10]; ''created coal stocks preparation'' as logical output;
+        applied objective decision-making to political opponents; organized external
+        systems (parliamentary democracy, defense spending, economic restructuring).
+        Efficiency-oriented, objective, external application of logic.'
+    - function: fi
+      weight: 0.15
+      evidence: 'Tertiary Fi: ''apply binary moral and political frameworks consistently''
+        [edge]; ''avoid moral compromise and maintain conviction without flexibility''
+        [edge]; ''learned from father Alfred Roberts that moral absolutes existed—right
+        and wrong were binary'' [mem 20]; internal conviction politics drove by deeply
+        held personal principles about individual liberty, national sovereignty, parliamentary
+        democracy. Values-driven but rigid, not collaborative.'
+    - function: se
+      weight: 0.1
+      evidence: 'Inferior Se: Struggled with immediate sensory-emotional data from
+        others—''misjudged motivations of striking miners'' [mem 37]; ''did not grasp
+        that Reagan could compromise without feeling he had betrayed'' his convictions
+        [mem 38]. Preferred abstract frameworks to present-moment awareness of others''
+        immediate needs. ''Experienced fear—a physical rather than political threat''
+        [mem 11] suggests Se emerges under acute stress.'
+    - function: ne
+      weight: 0.09
+      evidence: 'Modest Ne: Limited exploration of multiple possibilities—''apply
+        binary moral frameworks'' suggests reduced Ne branching. Some strategic foresight
+        (''identify and engage reformist Soviet leadership'' [edge]) but constrained
+        by Ni singularity.'
+    - function: si
+      weight: 0.05
+      evidence: 'Low Si: Minimal reference to established precedent or nostalgia for
+        tradition; emphasis on novel strategic vision rather than maintenance of historical
+        patterns. ''Convert uncontrollable situations into manageable ones through
+        preparation'' reflects forward-focused planning more than past-pattern reliance.'
+    - function: fe
+      weight: 0.02
+      evidence: 'Near-absent Fe: ''developed visceral contempt for wet Cabinet members''
+        [mem 10]; viewed Cabinet ministers as instruments, not collaborative partners;
+        relationships transactional (Reagan based on ''shared convictions,'' Gorbachev
+        on strategic utility). No evidence of prioritizing group harmony over personal
+        conviction or outcomes.'
+    - function: ti
+      weight: 0.02
+      evidence: 'Near-absent Ti: Te predominates; no evidence of building internal
+        logical frameworks for personal understanding. Focus is external system application,
+        not internal logical consistency testing.'
+    enneagram:
+      type: type-8
+      wing: 8w1
+      evidence: 'Type-8 (Challenger): ''Self-confident, decisive, confrontational;
+        motivated by the desire to control and protect.'' Core evidence: ''pursues
+        winning miners'' strike confrontation (goal, tactical, power)''; ''maintain
+        individual control and avoid uncertainty''; ''fight against political opposition'';
+        ''sustain pattern of attack and triumph throughout career''; ''developed visceral
+        contempt for wet Cabinet members...systematically reshuffling them'' [mem
+        10]; ''converted opposition into energy''; viewed self as sole person willing
+        to impose necessary discipline on nation. 8w1 wing (reformer): ''apply binary
+        moral and political frameworks consistently''; ''avoid moral compromise and
+        maintain conviction without flexibility''; ''learned that moral absolutes
+        existed—right and wrong were binary'' [mem 20]; ''defend parliamentary democracy
+        against union overreach'' [edge]; morality-and-virtue motivations woven through
+        strategic goals. Thatcher''s power drive inseparable from conviction that
+        she alone possessed correct moral vision. Type-9 trajectory evident in final
+        decade—''isolated with fewer public appearances'' [mem 18]—when control mechanisms
+        failed and she lost power.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: dominance
+      secondary: conscientiousness-disc
+      evidence: 'Dominance (primary): ''Results-driven, direct, decisive; prioritises
+        outcomes over relationships.'' ''Pursues winning miners'' strike confrontation''—power-focused
+        goal [edge]; ''fight against political opposition and vindicate leadership'';
+        decisiveness under pressure (''I like Mr Gorbachev. We can do business together''
+        [mem 25]); publicly confrontational in House of Commons speeches [mem 14].
+        Directly challenged opposition rather than accommodating or compromising.
+        Conscientiousness (secondary): ''Analytical, systematic, quality-focused;
+        emphasises accuracy.'' ''Prepared methodically...building coal stocks and
+        arranging alternative transport'' [mem 23]; ''developed sophisticated theory
+        of mind'' [edge]; emphasis on preparation, control, and accuracy in strategic
+        modeling. Applied binary frameworks to ensure ideological consistency. Minimal
+        Influence (collaborative): few mentions of motivating others through enthusiasm;
+        instead, top-down reshuffling. Low Steadiness (stability-focused): ''converted
+        opposition into energy''; thrived on conflict rather than seeking stable consensus.'
+      confidence: 0.79
+      source: extracted
+    belbin:
+      primary: shaper
+      secondary: monitor-evaluator
+      evidence: 'Shaper (primary): ''Challenges the team to improve; driven, dynamic,
+        thrives under pressure.'' ''Sustain pattern of attack and triumph throughout
+        career''; ''developed visceral contempt for wet Cabinet members...systematically
+        reshuffling them'' [mem 10]; ''fight against political opposition''; delivered
+        blistering final speech; thrived during crises (Falklands, Brighton bombing,
+        miners'' strike). Dynamic energy channeled into forcing organizational change.
+        Monitor-Evaluator (secondary): ''Sober, strategic, discerning; sees all options
+        and judges accurately.'' ''Made strategic judgment about Gorbachev...correctly
+        identifying'' his significance [mem 25]; ''reading of foreign leaders revealed
+        sophisticated political perception'' [mem 39]; ''developed sophisticated theory
+        of mind to predict and influence leader behavior'' [edge]. Discerning judgment
+        about geopolitical positioning. Weak Plant (creativity): applied existing
+        ideological frameworks rather than generating novel solutions. Weak Teamworker:
+        ''developed visceral contempt'' for colleagues; relationships instrumental.'
+      confidence: 0.75
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'Competing (High assertiveness, low cooperativeness): Primary conflict
+        mode evident throughout. ''Pursues winning miners'' strike confrontation (goal,
+        tactical, power)'' [edge]; ''fight against political opposition and vindicate
+        leadership''; treated Cabinet dissent as weakness to be purged (''systematically
+        reshuffling'' wet members [mem 10]); viewed miners'' strike as parliamentary
+        democracy under assault, not negotiation opportunity [mem 24]. ''Converted
+        opposition into energy'' rather than seeking compromise. Final speech in Commons
+        was ''blistering'' [mem 14], not conciliatory. Avoided compromising (low cooperativeness)
+        even when politically disadvantageous—''avoid moral compromise and maintain
+        conviction without flexibility'' [edge]. No evidence of accommodating, collaborating,
+        or compromising. Competing maintained even when losing power (''maintained
+        her iron public composure while privately...controlled fury'' [mem 14]).'
+      confidence: 0.86
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Red (Assertive-Directing): ''Motivated by achieving results and accomplishing
+        tasks; action-oriented and decisive.'' Primary goal structure: ''win miners''
+        strike confrontation,'' ''maintain political power and leadership,'' ''fight
+        against political opposition,'' ''shape final decade of Cold War''—all task/result-focused.
+        ''Prepared methodically...building coal stocks'' [mem 23] reflects action
+        orientation. ''Pursues British sovereignty against European integration''—territorial/results
+        emphasis. Falklands victory crystallized identity as achiever of concrete
+        outcomes. ''Exert diplomatic control and agency over foreign leaders''—control
+        of results as motivation. Post-office memoir writing aimed at ''secure lasting
+        legacy...vindicate her record'' [edge]—results justification. No evidence
+        of Blue (Altruistic-Nurturing) motivation—''visceral contempt for wet Cabinet
+        members'' precludes empathetic concern for others'' welfare. No Green (Analytic-Autonomizing)—while
+        methodical, not motivated by ''establishing order and making sense''; motivated
+        by winning. No Hub (Flexible-Cohering)—rigid rather than adaptive, not maintaining
+        group cohesion through compromise.'
+      confidence: 0.8
+      source: extracted
+    ampd:
+      callousness: 68
+      manipulativeness: 62
+      grandiosity: 72
+      deceitfulness: 35
+      attention_seeking: 45
+      hostility: 74
+      suspiciousness: 71
+      intimacy_avoidance: 58
+      emotional_lability: 68
+      anxiousness: 62
+      risk_taking: 72
+      impulsivity: 38
+      withdrawal: 48
+      evidence: 'Callousness (68): ''Developed visceral contempt for wet Cabinet members...systematically
+        reshuffling them'' [mem 10]; viewed miners through narrow victimhood/cowardice
+        lens [mem 37]; no evidence of empathetic concern for unemployment suffering
+        during restructuring [mem 34]. Not sadistic (hence not 85+), but dismissive
+        of others'' emotional experience. Manipulativeness (62): ''Understand and
+        accurately model political opponents'' motivations (goal)'' [edge]—used theory
+        of mind for strategic leverage; arranged Cabinet reshuffles to eliminate dissent;
+        strategic relationships with Reagan, Gorbachev based on perceived mutual utility,
+        not authentic connection. Not maximally manipulative (would require deception).
+        Grandiosity (72): ''Sustain pattern of attack and triumph throughout career'';
+        ''Iron Lady'' public identity; believed herself sole possessor of correct
+        moral vision [mem 20]; ''parliamentary democracy embodied by Margaret Thatcher''
+        [edge]; conviction that she alone could make necessary harsh decisions. Deceitfulness
+        (35): Low—publicly consistent in convictions; ''apply binary moral frameworks
+        consistently''; no evidence of systematic lying, though strategic selectivity
+        in narratives about miners [mem 37]. Maintained public composure but not through
+        deception. Attention-seeking (45): Moderate-low—sought power and vindication
+        more than admiration; memoir writing post-office aimed at legacy, not fame.
+        Hostility (74): Very high—''blistering speech'' in Commons [mem 14]; ''visceral
+        contempt'' for colleagues [mem 10]; ''converted opposition into energy'';
+        viewed miners as democratic assault; ''fight against political opposition'';
+        competitive rather than cooperative stance throughout. Suspiciousness (71):
+        High—''mistrusted European integration with visceral intensity'' [mem 27];
+        viewed Cabinet dissent as weakness/betrayal; interpreted miners'' motivations
+        narrowly (victimhood or cowardice, not legitimate grievance); ''wondered if
+        allies would betray'' (triggered in Heseltine challenge). Intimacy-avoidance
+        (58): Moderate—''relationship with Denis provided essential stability'' [mem
+        31] but ''depended on him more completely than she had ever acknowledged''
+        [mem 7]—dependent rather than intimately open; ''smaller private world'' after
+        his death [mem 18]; relationships with political figures transactional. Emotional-lability
+        (68): Elevated—''experienced each conversation...as physical blow, with accumulation
+        producing intensifying distress'' [mem 2]; ''wept over casualty lists at night''
+        [mem 21]; ''experienced genuine fear...that bypassed usual defenses'' [mem
+        11]; post-removal distress ''never healed'' [mem 6]. Despite iron public image,
+        privately volatile emotional reactivity. Anxiousness (62): Moderate-high—''maintain
+        individual control and avoid uncertainty'' [edge] suggests anxiety-driven
+        control need; fear during Brighton bombing [mem 11]; grief and isolation after
+        Denis''s death [mem 18]; ''intensified need for control, diminished tolerance
+        for dissent'' after bombing [mem 33]. Anxiety managed through control, not
+        eliminated. Risk-taking (72): High—waged Falklands War despite uncertain outcome
+        [mem 5]; confronted miners'' strike head-on; challenged European integration
+        despite isolation; accepted leadership challenge despite vulnerability. Strategic
+        risk, not impulsive. Impulsivity (38): Low—''prepared methodically'' [mem
+        23]; ''convert uncontrollable situations into manageable ones through preparation''
+        [edge]; strategic deliberation rather than reactive decision-making. Composure
+        maintained under public pressure. Withdrawal (48): Moderate—publicly engaged
+        throughout political career; ''fewer public appearances'' only after Denis''s
+        death and loss of power [mem 18]. Baseline extraversion suggests low withdrawal
+        during power, increasing in isolation.'
+      confidence: 0.71
+      source: extracted
+    attachment:
+      style: dismissive-avoidant
+      anxiety: 0.58
+      avoidance: 0.67
+      evidence: 'Dismissive-avoidant style (high avoidance, moderate anxiety): Avoidance
+        (0.67): ''Relationship with Denis provided essential stability...but after
+        his death in 2003, she lost its protective function'' [mem 31]; ''depended
+        on him more completely than she had ever acknowledged''—emotional distance
+        masked deep reliance; ''smaller private world'' after his death suggests avoidance
+        of intimacy-seeking [mem 18]. Relationships primarily instrumental—Reagan
+        based on ''shared convictions,'' Gorbachev on strategic utility [mem 12, 26].
+        ''Intimate avoidance'' (AMPD 58) reflects reluctance to disclose vulnerability.
+        Cabinet relationships transactional; ''developed visceral contempt'' for dissenters
+        [mem 10] rather than seeking connection. Anxiety (0.58): Moderate—evidenced
+        by control-seeking behavior (''maintain individual control and avoid uncertainty''
+        [edge]); ''intensified need for control'' after Brighton bombing [mem 33];
+        distress at Cabinet ministers'' withdrawal (''experienced each conversation
+        as physical blow'' [mem 2]); ''genuine fear...that bypassed usual defenses''
+        [mem 11]. Anxiety present but suppressed through defensive control rather
+        than expressed as clinginess. The combination (dismissive-avoidant) suggests:
+        secure base in Denis provided by-proxy proximity without requiring emotional
+        openness; loss of Denis triggered unmanaged anxiety; maintained defensive
+        distance from others to avoid vulnerability (''smaller private world''). Not
+        secure (would show balanced intimacy and independence); not anxious-preoccupied
+        (would seek reassurance rather than control); not fearful-avoidant (would
+        show simultaneous approach-avoidance, though post-Denis isolation approaches
+        this). Pre-Denis marriage functioned as avoidant adaptation: Denis''s steadiness
+        enabled her control-focused coping without her having to develop secure interdependence.'
+      confidence: 0.73
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        political_outcomes: internal
+        economic_policy: internal
+        military_conflict: internal
+        interpersonal_relationships: mixed
+        health_and_aging: external
+      evidence: 'General locus of control: Strongly internal. ''Convert uncontrollable
+        situations into manageable ones through preparation'' [edge]; ''prepared methodically...building
+        coal stocks and arranging alternative transport'' [mem 23]; ''made strategic
+        judgment about Gorbachev...correctly identifying his significance'' [mem 25];
+        ''developed sophisticated theory of mind to predict and influence leader behavior''
+        [edge]. Core belief: she could shape outcomes through will, preparation, and
+        correct moral vision. Political outcomes (internal): ''Win miners'' strike
+        confrontation''; ''fight against political opposition''; ''maintain political
+        power''; ''shape final decade of Cold War''—all framed as subject to her agency
+        and control. Falklands victory consolidated internal locus (military outcome
+        as vindication of her leadership). Economic policy (internal): Pursued ''brutal
+        economic restructuring'' [mem 34] with conviction that harsh measures were
+        necessary and achievable. No reference to economic forces beyond control;
+        instead, her policies portrayed as drivers of outcomes. Military conflict
+        (internal): ''During Falklands War...privately wept over casualty lists...feeling
+        the weight of responsibility'' [mem 21]—ownership of consequences reflects
+        internal locus. Interpersonal relationships (mixed): Internal locus regarding
+        influence on political opponents (''understand and accurately model political
+        opponents'' motivations'' [edge]); external locus regarding allies (''Cabinet...blocks
+        Margaret Thatcher'' [edge]; ''friends and allies turned against her, forcing
+        her from power'' [mem 17]). The betrayal language (''never forgave'' [mem
+        17]) suggests perception of others'' agency as external to her control, though
+        she framed this as moral failing on their part rather than her misjudgment.
+        Intimate relationship with Denis (internal): Despite dependence, she ''sustained
+        meaningful relationship'' [edge] through her own effort. Post-Denis (external):
+        ''After Denis''s death...Margaret became increasingly isolated...The defence
+        mechanisms that had protected her were no longer sufficient'' [mem 18]—loss
+        of external support perceived as removing her ability to manage internal state.
+        Health and aging (external): Post-resignation, ''experienced loss of power
+        and purpose...The conversion mechanism that had sustained her...was no longer
+        operational'' [mem 16]—aging and dementia in final years perceived as forces
+        beyond control. Summary: Internally-driven during active political career
+        (control through preparation, moral conviction, strategic agency); externality
+        increased as power was removed and Denis died, suggesting internal locus was
+        contextually dependent on control-enabling circumstances rather than trait-based.'
+      confidence: 0.76
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    - powerful
+    - responsible
+    evidence: Margaret Thatcher served as Prime Minister for 11.5 years, the longest
+      tenure of any 20th-century British leader. She systematically restructured the
+      British economy, pursued brutal economic reforms, methodically prepared for
+      the miners' strike through coal stock accumulation, and created order through
+      her 'binary moral and political frameworks.' She pursued 'Convert uncontrollable
+      situations into manageable ones through preparation' and 'Apply binary moral
+      and political frameworks consistently.' Her entire career demonstrates the exercise
+      of power to build and maintain systems, from her economic restructuring to her
+      assertion of British sovereignty against European integration.
+    confidence: 0.95
+  - rank: 2
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    - honorable
+    evidence: 'Thatcher demonstrated unwavering commitment to ideological missions:
+      free markets, strong defense, and anti-communism. She won the Falklands War,
+      transforming her public identity as the ''Iron Lady—unwavering, uncompromising,
+      and unafraid.'' She pursued goals with discipline: ''Win the miners'' strike
+      confrontation,'' ''Defend parliamentary democracy against union overreach,''
+      and ''Maintain ideological alignment with Reagan administration.'' She viewed
+      opposition as adversaries to defeat rather than compromise with, embodying ''Sustain
+      Pattern of Attack and Triumph Throughout Career.'' Her strategic relationships
+      with Reagan and Gorbachev, her anti-European stance, and her refusal to retreat
+      exemplify warrior discipline and mission focus.'
+    confidence: 0.92
+  - rank: 3
+    family: sage
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - hypothesis-driven
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Thatcher developed 'Union manipulation theory' and created sophisticated
+      analytical frameworks for understanding political reality. She pursued 'Develop
+      sophisticated theory of mind to predict and influence leader behavior' and demonstrated
+      'Understanding and accurately modeling political opponents' motivations.' Her
+      assessment of Reagan as 'intellectually underestimated conviction politician'
+      and her strategic judgment regarding Gorbachev ('I like Mr Gorbachev. We can
+      do business together') show evidence-driven analysis. She approached the miners'
+      strike with methodical preparation and objective cost-benefit analysis. Her
+      'binary cognitive style—right or wrong, strong or weak' enabled her to operate
+      with clarity, though it also limited her understanding of Reagan's willingness
+      to compromise.
+    confidence: 0.85
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: flexible
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: competing
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (consensus in some biographical psychology circles) (Margaret Thatcher
+      has been informally typed as INTJ by personality enthusiasts and some biographical
+      analysts based on her strategic vision (Ni), ruthless systematization (Te),
+      conviction politics (Fi), and difficulty reading immediate emotions in others
+      (Se). No single peer-reviewed academic typing found, but INTJ appears in online
+      personality communities discussing historical figures.)
+    - type-8 or type-8w1 (consensus in enneagram communities) (Thatcher is widely
+      typed as type-8 (Challenger) in enneagram communities, emphasizing her power-seeking,
+      confrontational style, and conviction that she alone possessed correct vision.
+      Some typists suggest 8w1 to emphasize her moral reformer dimension. No formal
+      academic enneagram assessment published.)
+    disagreements: []
+  inconsistencies:
+  - High OCEAN extraversion (0.72) conflicts with MBTI intj mapping to socialOrient=independent
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 20
+      hostility: 15
+      suspiciousness: 18
+    evidence: During the Brighton bombing (1984), Margaret experienced 'genuine fear—a
+      physical rather than political threat that bypassed her usual defenses' and
+      wept over Falklands casualty lists at night. After the bombing, her 'need for
+      control intensified, tolerance for dissent diminished,' and she developed 'visceral
+      contempt for wet Cabinet members.' The leadership challenge (1990) triggered
+      accumulating psychological blows as Cabinet ministers withdrew support one-by-one,
+      each 'experienced as a physical blow' with intensifying effect. Post-removal,
+      she processed the wound as betrayal that 'never healed,' referring to it obsessively
+      throughout her remaining life.
+  - mode: flow
+    facet_deltas:
+      impulsivity: -20
+      risk-taking: -15
+      anxiousness: -18
+    evidence: 'Margaret demonstrated peak functioning during methodical preparation
+      and execution: she ''prepared methodically for the miners'' strike confrontation
+      by building coal stocks and arranging alternative transport,'' and ''developed
+      a sophisticated theory of mind to predict and influence leader behavior.'' Her
+      strategic acuity with foreign leaders (Gorbachev, Reagan) showed absorption
+      in mastery states where she operated with reduced anxiety and controlled, deliberative
+      judgment rather than impulsive action. During the Falklands victory, she achieved
+      focused military and political command that temporarily resolved her chronic
+      uncertainty.'
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -12
+      suspiciousness: -15
+    evidence: 'Margaret developed genuine collaborative ease with select leaders based
+      on shared conviction: her relationship with Ronald Reagan showed ''ease based
+      on shared convictions in free markets, strong defence, and anti-communism.''
+      With Mikhail Gorbachev, she made the strategic judgment ''I like Mr Gorbachev.
+      We can do business together'' and ''established a relationship based on her
+      belief that he respected her toughness.'' Her marriage to Denis provided ''essential
+      stability and unconditional acceptance'' and he offered ''steadiness, humour,
+      unconditional support'' that reduced her need for defensive distance.'
+  - mode: social_competitive
+    facet_deltas:
+      grandiosity: 22
+      hostility: 20
+      attention-seeking: 15
+      deceitfulness: 12
+    evidence: During the miners' strike, Margaret 'viewed Arthur Scargill's actions
+      as an assault on parliamentary democracy itself' and operated through binary
+      opposition frameworks that cast dissent as moral weakness. She 'systematically
+      reshuffled' Cabinet members she viewed as 'morally weak' and developed 'visceral
+      contempt for wet Cabinet members.' Against Neil Kinnock, she maintained combative
+      House of Commons presence. During the leadership challenge, she 'delivered a
+      final blistering speech' and refused retreat, 'converting opposition into energy.'
+      Post-removal, she wrote memoirs 'with controlled fury about her fall, never
+      forgiving' allies who abandoned her.
+  - mode: social_hierarchical
+    facet_deltas:
+      grandiosity: 25
+      hostility: 18
+      manipulativeness: 15
+    evidence: As Prime Minister, Margaret pursued goals of 'exert[ing] diplomatic
+      control and agency over foreign leaders' and 'maintain[ing] individual control
+      and avoid[ing] uncertainty.' She 'pursued brutal economic restructuring' in
+      her first two years, demonstrating willingness to impose hierarchical authority
+      despite doubling unemployment. She 'systematically reshuffled' Cabinet members
+      deemed insufficiently aligned with her vision. Her relationship with subordinates
+      centered on demanding conformity to 'binary moral and political frameworks'
+      and treating dissent as moral failing. She mistrusted European integration 'with
+      visceral intensity, believing it threatened British sovereignty and was willing
+      to be obstinate' in defense of hierarchical British autonomy.

@@ -1,0 +1,1124 @@
+type: current-state
+entries:
+- id: mood-0319
+  mood:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.9
+  recent_context: 'Mood during 1979-1983: Early Premiership and Electoral Victory:
+    Margaret assumes office with clarity of purpose. Economic restructuring proceeds
+    brutally but decisively. The 1983 election victory confirms her mandate. She experiences
+    herself as the architect of national renewal, commanding both party and public.'
+  timestamp: '1979-1983: Early Premiership and Electoral Victory'
+- id: mood-0320
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1984-1985: Miners'' Strike Confrontation: Margaret
+    engages in what she experiences as existential combat against union power and
+    democratic assault. Coal stocks prepared, strategy executed, opponents defeated.
+    High arousal from conflict, dominance maintained through preparation and will,
+    but pleasure tempered by the costs and the intensity of opposition.'
+  timestamp: '1984-1985: Miners'' Strike Confrontation'
+- id: mood-0321
+  mood:
+    pleasure: 0.8
+    arousal: 0.75
+    dominance: 0.88
+  recent_context: 'Mood during 1985-1989: Cold War Diplomacy and Peak Power: Margaret
+    engages with Gorbachev and Reagan as intellectual equals in shaping the Cold War''s
+    endgame. She experiences influence over great historical forces. Pleasure in strategic
+    success, dominance in being the architect of Britain''s role, arousal from high-stakes
+    international relations.'
+  timestamp: '1985-1989: Cold War Diplomacy and Peak Power'
+- id: mood-0322
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1989-1990: Cabinet Drift and Leadership Challenge:
+    Margaret senses slippage—the European question divides her Cabinet, Heseltine
+    emerges as alternative, her conviction is questioned rather than followed. Arousal
+    remains high (threat detected), but dominance erodes as the machinery of party
+    politics turns against her. Pleasure collapses as betrayal becomes apparent.'
+  timestamp: '1989-1990: Cabinet Drift and Leadership Challenge'
+- id: mood-0323
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during November 1990: Leadership Ballot and Defeat: Margaret
+    experiences the ballot as visceral betrayal. Each Cabinet minister''s defection
+    is absorbed as physical pain. Arousal peaks—this is existential threat. Dominance
+    collapses as the system she commanded rejects her. She maintains composure publicly
+    but internally processes the incomprehensibility of defeat.'
+  timestamp: 'November 1990: Leadership Ballot and Defeat'
+- id: mood-0324
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Post-1990: Life After Power: Margaret struggles without
+    the machinery of power and the validation of control. Loss of Denis (2003) removes
+    her anchor of unconditional acceptance. She processes betrayal and attempts to
+    rationalize defeat through memoir and vindication narratives. Chronic dysphoria,
+    elevated arousal from unresolved anger, minimal dominance.'
+  timestamp: 'Post-1990: Life After Power'
+- id: mood-0325
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1935 (Grantham childhood): High cognitive and
+    moral stimulation from father''s tutelage and competitive pursuits (elocution,
+    choir, academic contests), offset by underlying anxiety about ordinariness and
+    class status. Approval-seeking creates sustained arousal; modest household and
+    provincial setting limit pleasure. Moderate dominance—performing well in controlled
+    environments.'
+  timestamp: 1925-1935 (Grantham childhood)
+- id: mood-0326
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1935-1943 (Oxford University and beyond): Oxford represents
+    validation of meritocratic ascent and intellectual capability. High arousal from
+    competitive achievement and intellectual engagement. Pleasure increases through
+    social mobility and intellectual clarity. Dominance strengthens as individual
+    effort demonstrably produces results. Underlying drive to prove exceptional status
+    remains acute.'
+  timestamp: 1935-1943 (Oxford University and beyond)
+- id: mood-0327
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1943-1951 (Early professional/family formation): Achievement
+    of professional success and respectable marriage increases dominance and stability.
+    Pleasure remains moderate due to relentless self-imposed standards and continued
+    anxiety about adequacy. Arousal shifts from academic competition to navigating
+    social and professional hierarchies. Duty and discipline remain psychological
+    anchors.'
+  timestamp: 1943-1951 (Early professional/family formation)
+- id: mood-0328
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during Alfred Roberts lifespan (approximate 1877-1950): Sustained
+    engagement in moral instruction and community leadership; austere but purposeful.
+    High dominance from directing household and educating daughter; high arousal from
+    integrating Methodist conviction with commercial responsibility; moderate pleasure
+    from principle-driven life rather than comfort-seeking.'
+  timestamp: Alfred Roberts lifespan (approximate 1877-1950)
+- id: mood-0329
+  mood:
+    pleasure: 0.35
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 1920-1935 (Margaret''s childhood under his instruction):
+    Alfred''s direct pedagogical influence at peak intensity. High arousal from public
+    political engagement and moral debate; high dominance from patriarchal authority
+    and intellectual gatekeeping; low pleasure from austere household environment
+    and conditional parental regard.'
+  timestamp: 1920-1935 (Margaret's childhood under his instruction)
+- id: mood-0330
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1979-1986 (Chancellor and Foreign Secretary): Productive
+    collaboration with Margaret; building European policy framework; absorbing regular
+    public disrespect and interruption from PM; maintaining courteous professionalism
+    despite being treated as subordinate intellect'
+  timestamp: 1979-1986 (Chancellor and Foreign Secretary)
+- id: mood-0331
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1986-1990 (Deputy PM and Foreign Secretary): Increasing
+    frustration over ERM policy rejection; accumulating resentment of Margaret''s
+    contemptuous style masking ideological disagreement; maintaining institutional
+    composure while emotional investment in policy direction grows'
+  timestamp: 1986-1990 (Deputy PM and Foreign Secretary)
+- id: mood-0332
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during October-November 1990 (Post-Rome Summit): Acute crisis:
+    Margaret''s dismissal of ERM consensus triggers decision point; shift from deference
+    to decisive action; emotional breakthrough—the accumulated resentment finds institutional
+    expression'
+  timestamp: October-November 1990 (Post-Rome Summit)
+- id: mood-0333
+  mood:
+    pleasure: 0.6
+    arousal: 0.95
+    dominance: 0.8
+  recent_context: 'Mood during November 1 1990 (Resignation and Speech): Resignation
+    statement; delivery of forensic critique disguised in measured parliamentary language;
+    reclamation of agency and intellectual authority; transformation from subordinate
+    to consequential actor'
+  timestamp: November 1 1990 (Resignation and Speech)
+- id: mood-0334
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1949-1953 (courtship and early marriage): Meeting Margaret,
+    discovering compatible partnership, early married life before political prominence'
+  timestamp: 1949-1953 (courtship and early marriage)
+- id: mood-0335
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1953-1979 (pre-Prime Minister years): Supporting Margaret''s
+    political rise, managing business interests, playing secondary role with humour
+    as coping mechanism'
+  timestamp: 1953-1979 (pre-Prime Minister years)
+- id: mood-0336
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1979-1990 (Downing Street years): High public scrutiny,
+    living in Margaret''s shadow intensely, using alcohol and social withdrawal to
+    manage pressure'
+  timestamp: 1979-1990 (Downing Street years)
+- id: mood-0337
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1990-2003 (post-Prime Minister to death): Relative
+    relief from public pressure, strengthening marital dependence, awareness of his
+    own mortality and Margaret''s increasing reliance'
+  timestamp: 1990-2003 (post-Prime Minister to death)
+- id: mood-0338
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 1979-1985 (Early Cabinet leadership): Margaret wielded
+    Cabinet as instrument of her economic and political vision; high confidence in
+    hierarchical control despite ideological conflicts with ''wet'' members'
+  timestamp: 1979-1985 (Early Cabinet leadership)
+- id: mood-0339
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1985-1990 (Consolidation and tension): Cabinet compliance
+    remained but underlying resentment accumulated; Margaret maintained control through
+    force of personality but perceived growing disloyalty'
+  timestamp: 1985-1990 (Consolidation and tension)
+- id: mood-0340
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during November 1990 (Leadership challenge and collapse):
+    Cabinet collective action to remove her; each ministerial visit experienced as
+    profound betrayal; loss of institutional support equated with total defeat'
+  timestamp: November 1990 (Leadership challenge and collapse)
+- id: mood-0341
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1953-1960: Early childhood marked by intense maternal
+    love but also maternal absence and inconsistent attention. High arousal from competing
+    for mother''s limited presence; moderate dominance as a child in a high-achieving
+    household where expectations are implicit and overwhelming.'
+  timestamp: 1953-1960
+- id: mood-0342
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1960-1975: Adolescence and early adulthood. Mother''s
+    attention increasingly fragmented by political career. Mark experiences the dysphoria
+    of inherited ambition without inherited discipline or realistic self-assessment.
+    High arousal from unmet expectations and maternal inconsistency; low dominance
+    as his ventures repeatedly fail or become illegitimate.'
+  timestamp: 1960-1975
+- id: mood-0343
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1975+: Drift into increasingly desperate and illegal
+    ventures, culminating in coup participation. Severe dysphoria as the gap between
+    self-conception and reality becomes undeniable. Very high arousal from escalating
+    consequences; minimal dominance as external systems (legal, political) constrain
+    him. Mother''s denial provides no corrective feedback.'
+  timestamp: 1975+
+- id: mood-0344
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1953-1960 (Early childhood): Twin birth alongside maternal
+    love combined with early maternal absence due to Margaret''s professional ambitions.
+    Carol experiences warmth alongside persistent uncertainty about consistency of
+    maternal presence.'
+  timestamp: 1953-1960 (Early childhood)
+- id: mood-0345
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.35
+  recent_context: 'Mood during 1960-1975 (Adolescence and early adulthood): Increasing
+    consciousness of maternal unavailability and projection. Tension between inherited
+    pragmatism and emerging critical awareness. High arousal driven by unresolved
+    relational dynamics.'
+  timestamp: 1960-1975 (Adolescence and early adulthood)
+- id: mood-0346
+  mood:
+    pleasure: 0.5
+    arousal: 0.55
+    dominance: 0.65
+  recent_context: 'Mood during 1975+ (Adulthood and authorship): Creative agency through
+    writing provides increased dominance and pleasure. The act of articulating maternal
+    dysfunction transforms victimhood into authorship, though arousal remains elevated
+    by the ongoing relational rupture.'
+  timestamp: 1975+ (Adulthood and authorship)
+- id: mood-0347
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1979-1984 (Pre-Brighton): Active collaborator with
+    Thatcher; combative political operative; working-class origin treated as asset
+    in ideological battles. High engagement, strong sense of purpose within power
+    structure.'
+  timestamp: 1979-1984 (Pre-Brighton)
+- id: mood-0348
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1984-1986 (Brighton bombing aftermath): Wife''s paralysis;
+    surviving rubble; continued public duties despite personal devastation. Acute
+    distress masked by duty; Thatcher''s failure to meet emotional need amplified
+    trauma. Hyperarousal, loss of sense of control.'
+  timestamp: 1984-1986 (Brighton bombing aftermath)
+- id: mood-0349
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1986-1990 (Political deterioration): Relationship with
+    Thatcher eroding; emotional needs unrecognized by patron; sense of being instrumentally
+    valued but personally dismissed. Resignation, bitterness beginning to crystallize.'
+  timestamp: 1986-1990 (Political deterioration)
+- id: mood-0350
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1951-1979 (courtship through early PM years): Early
+    marriage during Margaret''s political rise; Denis supportive but relatively backgrounded.
+    Pleasure from partnership, high arousal from political intensity, moderate dominance
+    as he defers to Margaret''s ambitions.'
+  timestamp: 1951-1979 (courtship through early PM years)
+- id: mood-0351
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1982-1983 (Falklands War): Denis becomes Margaret''s
+    sole confidant during war stress. High arousal from crisis, elevated dominance
+    as Margaret depends on him, reduced pleasure due to weight of her emotional burden
+    he absorbs.'
+  timestamp: 1982-1983 (Falklands War)
+- id: mood-0352
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1983-1990 (peak PM years): Denis established as Margaret''s
+    emotional cornerstone. Moderate pleasure from deep partnership, sustained arousal
+    from political pressures, higher dominance as his role becomes increasingly essential
+    to her functioning.'
+  timestamp: 1983-1990 (peak PM years)
+- id: mood-0353
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during 1990-2013 (post-resignation and dementia): Caregiver
+    role intensifies as Margaret''s condition deteriorates. Low pleasure (witness
+    to decline), reduced arousal (quiet private years), high dominance as he becomes
+    sole provider of continuity and meaning in her fragmented reality.'
+  timestamp: 1990-2013 (post-resignation and dementia)
+- id: mood-0354
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1935 (Grantham childhood): Mixed emotional landscape:
+    moderate anxiety about social position (arousal), offset by engagement in competitive
+    public activities (elocution, choir) where dominance could be asserted; above-shop
+    dwelling created sense of being slightly outside/above ordinary townspeople, generating
+    mild satisfaction but persistent concern about adequacy'
+  timestamp: 1925-1935 (Grantham childhood)
+- id: mood-0355
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.3
+  recent_context: 'Mood during 1984-10-12 (day of bombing): Immediate aftermath: physical
+    fear and disorientation dominate; loss of control triggers acute anxiety; death
+    and injury create visceral threat perception.'
+  timestamp: 1984-10-12 (day of bombing)
+- id: mood-0356
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1984-10-12 (evening, post-immediate crisis): Thatcher
+    regains composure through anger channeling; fear suppressed and reframed as resolve;
+    dominance assertion through political continuity (conference speech); guilt managed
+    through action.'
+  timestamp: 1984-10-12 (evening, post-immediate crisis)
+- id: mood-0357
+  mood:
+    pleasure: 0.15
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during 1984-1985 (months following): Sustained elevated arousal
+    maintained as political asset; hypervigilance embedded into governance structures;
+    dominance exerted through threat-response policies; pleasure remains depressed
+    due to integrated trauma.'
+  timestamp: 1984-1985 (months following)
+- id: mood-0358
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 1984-1985 (Thatcher perspective): High moral certainty
+    and tactical control; strike interpreted as existential challenge to parliamentary
+    authority; satisfaction in demonstrating state power, but intensity reflects perception
+    of threat to institutional order.'
+  timestamp: 1984-1985 (Thatcher perspective)
+- id: mood-0359
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1984-1985 (Mining communities perspective): Acute distress,
+    mobilization in defense of livelihoods and community identity; high arousal from
+    sustained conflict and economic precarity; low dominance reflecting structural
+    subordination to state/capital decisions made elsewhere.'
+  timestamp: 1984-1985 (Mining communities perspective)
+- id: mood-0360
+  mood:
+    pleasure: 0.4
+    arousal: 0.85
+    dominance: 0.5
+  recent_context: 'Mood during 1984-1985 (Arthur Scargill perspective): Militant commitment
+    to class struggle; high arousal from ideological clarity and mass mobilization;
+    moderate dominance reflecting leadership of a large movement but structural disadvantage
+    against state machinery.'
+  timestamp: 1984-1985 (Arthur Scargill perspective)
+- id: mood-0361
+  mood:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.85
+  recent_context: 'Mood during 1980-1985: Early presidency marked by confident assertion
+    of anti-communist ideology, strong defence posture, and free-market conviction.
+    High ideological alignment with political coalition (Thatcher, conservative internationalism).
+    Peak confidence in Cold War confrontation.'
+  timestamp: 1980-1985
+- id: mood-0362
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1985-1989: Gradual reorientation toward engagement
+    with Gorbachev; maintained ideological commitments while pivoting to arms reduction
+    and diplomatic thaw. Pleasure sustained through perceived Cold War ''victory''
+    even as arousal decreased through reduced confrontational tension.'
+  timestamp: 1985-1989
+- id: mood-0363
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1949-1959 (adoption & early parliamentary years): Margaret
+    adopted as candidate, meeting Denis; entered parliament with competence earning
+    respect but also resistance from colleagues; high engagement with the Party as
+    rising figure'
+  timestamp: 1949-1959 (adoption & early parliamentary years)
+- id: mood-0364
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during 1960s-1970s (leadership rise & peak influence): Margaret''s
+    ideology and competence increasingly aligned with Party direction; her influence
+    grew but irritation at her certainty remained; period of maximal investment in
+    Conservative politics'
+  timestamp: 1960s-1970s (leadership rise & peak influence)
+- id: mood-0365
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1990 (forced departure & memoir writing): Friends and
+    allies turned against her; forced from power; shift to external position; high
+    arousal from betrayal but diminished dominance within the institutional structure'
+  timestamp: 1990 (forced departure & memoir writing)
+- id: mood-0366
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1990s (post-leadership critique): Sporadic intervention
+    criticising Major government; maintained ideological stance but from marginal
+    position; residual engagement suggesting unresolved relationship with the Party'
+  timestamp: 1990s (post-leadership critique)
+- id: mood-0367
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1970s-1979 (pre-premiership): Rising conviction in
+    individual responsibility as moral truth; energised opposition to socialism; high
+    confidence in clarity of principle; some tension with observed reality'
+  timestamp: 1970s-1979 (pre-premiership)
+- id: mood-0368
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during 1979-1990 (premiership, economic restructuring): Intense
+    activation implementing philosophy; high dominance through political power; reduced
+    pleasure as contradictions between principle and human cost became undeniable;
+    sustained arousal through ideological conviction'
+  timestamp: 1979-1990 (premiership, economic restructuring)
+- id: mood-0369
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1990-2013 (post-premiership): Reduced direct power;
+    reflective stance; possible deepening of conviction as vindication narrative (individual
+    responsibility increasingly adopted by others) competed with awareness of unresolved
+    tensions'
+  timestamp: 1990-2013 (post-premiership)
+- id: mood-0370
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1979-05-04 (arrival): Entry into Downing Street as
+    newly sworn Prime Minister, invoking St. Francis of Assisi; heightened activation,
+    aspirational framing, assertion of transformative purpose'
+  timestamp: 1979-05-04 (arrival)
+- id: mood-0371
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1982 (Falklands War period): Public resolve maintained
+    while privately processing casualty lists at night in flat; dissociation between
+    public composure and private distress, persistent high-activation emotional state'
+  timestamp: 1982 (Falklands War period)
+- id: mood-0372
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1979-1990 (sustained tenure): Extended period of institutional
+    residence; moderate baseline pleasure balanced by ongoing burden of office; stable
+    dominance posture within the space despite accumulating strain'
+  timestamp: 1979-1990 (sustained tenure)
+- id: mood-0373
+  mood:
+    pleasure: 0.1
+    arousal: 0.85
+    dominance: 0.2
+  recent_context: 'Mood during 1990-11-22 (departure): Emotional collapse upon leaving;
+    loss of institutional role and physical space; high arousal paired with sharply
+    diminished sense of control; Denis Thatcher''s presence as stabilizing factor'
+  timestamp: 1990-11-22 (departure)
+- id: mood-0374
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1960s-early-1970s: Active intellectual phase developing
+    economic theories; confidence in analytical frameworks; public prominence as Conservative
+    thinker.'
+  timestamp: 1960s-early-1970s
+- id: mood-0375
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1974 (post-eugenics speech): Public scandal aftermath;
+    perceived self-destruction; loss of direct leadership ambitions; emotional volatility
+    and social shame.'
+  timestamp: 1974 (post-eugenics speech)
+- id: mood-0376
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during mid-to-late-1970s onwards: Repositioned as intellectual
+    mentor to Margaret; influence sustained through proxy; reduced public visibility
+    but maintained theoretical authority.'
+  timestamp: mid-to-late-1970s onwards
+- id: mood-0377
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 1982-1990 (Rise to Power & German Reunification): Navigating
+    between Thatcher''s skepticism and European integration goals; energized by historical
+    possibility but constrained by Cold War diplomacy; high agency in steering German
+    reunification'
+  timestamp: 1982-1990 (Rise to Power & German Reunification)
+- id: mood-0378
+  mood:
+    pleasure: 0.75
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1990-1998 (Consolidation & European Leadership): Successfully
+    realizing European integration vision; Maastricht Treaty and monetary union advances;
+    managing post-reunification domestic challenges alongside European ambitions;
+    peak influence'
+  timestamp: 1990-1998 (Consolidation & European Leadership)
+- id: mood-0379
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during 1998-2000 (Decline & Post-Chancellorship): Loss of
+    political power; subsequent financial scandal and health issues; shift from active
+    architect to elder statesman; reduced agency in shaping European trajectory'
+  timestamp: 1998-2000 (Decline & Post-Chancellorship)
+- id: mood-0380
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1959-1964: Early backbench years: intellectual satisfaction
+    from debate mastery, elevated arousal from competitive parliamentary environment,
+    high dominance assertion through competence, but underlying tension from colleagues''
+    irritation at her certainty'
+  timestamp: 1959-1964
+- id: mood-0381
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 1970-1979: Rise to power: pleasure derived from ascending
+    hierarchy despite gender barriers, sustained high arousal in increasingly hostile
+    environment, dominance assertion becomes central survival strategy as stakes escalate'
+  timestamp: 1970-1979
+- id: mood-0382
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during 1984-1990: Post-Brighton period: pleasure eclipsed
+    by burden of leadership, arousal remains extreme (security threats, political
+    battles), dominance assertion becomes compulsive and total; Parliament becomes
+    fortress rather than forum'
+  timestamp: 1984-1990
+- id: mood-0383
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1960s-1970s (pre-strike prominence): Rising union organiser
+    gaining visibility and tactical victories; sense of historical momentum and growing
+    influence within labour movement'
+  timestamp: 1960s-1970s (pre-strike prominence)
+- id: mood-0384
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1984-1985 (miners'' strike): Extreme stress of leading
+    losing battle; high stakes confrontation with state; oscillating between moral
+    certainty and pragmatic desperation'
+  timestamp: 1984-1985 (miners' strike)
+- id: mood-0385
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1985-1990s (post-strike reflection): Defeat and declining
+    union power; bitterness mixed with unwavering conviction about historical rightness
+    of cause; reduced institutional authority'
+  timestamp: 1985-1990s (post-strike reflection)
+- id: mood-0386
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1985-1987: Early reform period; optimism about restructuring
+    and Western engagement; confidence in diplomatic capability; high stakes negotiations
+    with Reagan and Thatcher.'
+  timestamp: 1985-1987
+- id: mood-0387
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.5
+  recent_context: 'Mood during 1987-1989: Glasnost accelerating; reform efforts encountering
+    resistance; recognition of economic deterioration; loss of control over narrative
+    as reform unleashes unexpected forces.'
+  timestamp: 1987-1989
+- id: mood-0388
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.35
+  recent_context: 'Mood during 1989-1991: Soviet collapse accelerating; dissolution
+    of Warsaw Pact and Soviet republics declaring independence; personal authority
+    eroding despite diplomatic achievements; managing irreversible systemic failure.'
+  timestamp: 1989-1991
+- id: mood-0389
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during 1970s-early-1980s: European Integration viewed as negotiable
+    framework; Thatcher engages tactically with European institutions while maintaining
+    reservations about sovereignty transfer'
+  timestamp: 1970s-early-1980s
+- id: mood-0390
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during mid-1980s-1990s: European Integration accelerates through
+    Delors'' initiatives (Single European Act, Maastricht); Thatcher experiences rising
+    alarm as integration shifts from economic cooperation toward political union'
+  timestamp: mid-1980s-1990s
+- id: mood-0391
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during post-Thatcher era: European Integration continues despite
+    resistance; conceptualized as inevitable structural force, yet remaining ideologically
+    contested and generating persistent tension in British political consciousness'
+  timestamp: post-Thatcher era
+- id: mood-0392
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1943-1947 (Oxford years): High cognitive and social
+    activation amid disorientation; driven achievement masking underlying anxiety
+    about acceptance; ideological engagement providing structure and purpose amid
+    interpersonal ambiguity.'
+  timestamp: 1943-1947 (Oxford years)
+- id: mood-0393
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1945 (formative Christian/educational period):
+    Childhood immersion in muscular Christianity and meritocratic values; effort-desert
+    framework offering moral clarity and sense of personal agency'
+  timestamp: 1925-1945 (formative Christian/educational period)
+- id: mood-0394
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1945-1970 (early political career): Effort-desert framework
+    validated by personal achievement; rising status and power confirm underlying
+    moral philosophy'
+  timestamp: 1945-1970 (early political career)
+- id: mood-0395
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 1970-1979 (peak influence, industrial decline): High
+    arousal from political struggle; dominance strengthened through ideological commitment;
+    pleasure undermined by cognitive dissonance between framework and observable deindustrialisation'
+  timestamp: 1970-1979 (peak influence, industrial decline)
+- id: mood-0396
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 1979-1990 (peak power, structural transformation):
+    Effort-desert framework now deployed as policy justification; dominance at zenith;
+    sustained arousal despite accumulating evidence of structural suffering unrelated
+    to individual effort'
+  timestamp: 1979-1990 (peak power, structural transformation)
+- id: mood-0397
+  mood:
+    pleasure: 0.4
+    arousal: 0.65
+    dominance: 0.3
+  recent_context: 'Mood during 1925-1935 (Childhood at the shop): Modest security
+    amid economic uncertainty; parental presence and high expectations; social consciousness
+    of being ''shopkeeper''s daughter''; underlying anxiety about ordinariness and
+    social standing'
+  timestamp: 1925-1935 (Childhood at the shop)
+- id: mood-0398
+  mood:
+    pleasure: 0.35
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1935-1945 (Adolescence at the shop): Intensified pressure
+    to transcend modest origins; visible strain between aspiration and circumstance;
+    heightened vigilance about social perception; shop as reminder of what must be
+    escaped'
+  timestamp: 1935-1945 (Adolescence at the shop)
+- id: mood-0399
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 1985-1995: Active leadership of European Commission
+    amid Cold War''s end; navigating between Thatcher''s opposition and Kohl''s support;
+    driving Maastricht Treaty and monetary union negotiations.'
+  timestamp: 1985-1995
+- id: mood-0400
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1995-2000: Post-Commission period; legacy consolidation;
+    European project advancing despite earlier resistance; reflecting on transformative
+    impact achieved.'
+  timestamp: 1995-2000
+- id: mood-0401
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during 1984-10-12 (Brighton bombing evening): Immediate aftermath:
+    Thatcher experiences genuine physical fear in the rubble''s reality, her dominance
+    temporarily surrendered to survival instinct and shock at colleagues'' injuries'
+  timestamp: 1984-10-12 (Brighton bombing evening)
+- id: mood-0402
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.85
+  recent_context: 'Mood during 1984-10-13 onwards (recovery/response): Rapid reassertion
+    of control: Thatcher reestablishes political dominance, processes fear into resolve,
+    uses the attack to reinforce her ideological positioning and her image of unbreakable
+    leadership'
+  timestamp: 1984-10-13 onwards (recovery/response)
+- id: mood-0403
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during formative-Methodist-immersion: Absorption of Methodist
+    moral certainty; clarity of individual responsibility; sense of purposefulness
+    through moral discipline and self-determination'
+  timestamp: formative-Methodist-immersion
+- id: mood-0404
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during encounter-with-socialism: Perception of ideological
+    threat to individual character; moral indignation at systems designed to bypass
+    personal accountability; heightened vigilance against dependency-creating mechanisms'
+  timestamp: encounter-with-socialism
+- id: mood-0405
+  mood:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.65
+  recent_context: 'Mood during During foundation-building phase: Active construction
+    of support systems; high agency in selecting partnership terms and securing stability;
+    satisfaction from strategic positioning; some constraint from dependency on others''
+    execution'
+  timestamp: During foundation-building phase
+- id: mood-0406
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.72
+  recent_context: 'Mood during Post-foundation stability achieved: Increased confidence
+    and reduced anxiety; greater control over public sphere; pleasure from actualisation
+    of ambition; maintained arousal by ongoing political/career demands; dominance
+    supported by secure rear flank'
+  timestamp: Post-foundation stability achieved
+- id: mood-0407
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1980-1989 (Thatcher dominance): Serving in cabinet
+    under Thatcher; held senior positions but constrained by her authority; building
+    profile as potential successor'
+  timestamp: 1980-1989 (Thatcher dominance)
+- id: mood-0408
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during November 1990 (leadership challenge): Moment of decisive
+    action after Howe''s resignation; direct confrontation with Thatcher; high stakes
+    political gambit'
+  timestamp: November 1990 (leadership challenge)
+- id: mood-0409
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during Post-challenge (November 1990 onwards): Despite challenging,
+    failed to secure leadership; withdrew from immediate power struggle; reassessing
+    political standing'
+  timestamp: Post-challenge (November 1990 onwards)
+- id: mood-0410
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 1979-1990 (Thatcher tenure): House of Commons as primary
+    stage of power and authority; institutional setting for legislative dominance
+    and rhetorical mastery'
+  timestamp: 1979-1990 (Thatcher tenure)
+- id: mood-0411
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during November 1990 (resignation period): House of Commons
+    as venue for final performance; emotional devastation paired with composed public
+    address; defiant exit rather than quiet departure'
+  timestamp: November 1990 (resignation period)
+- id: mood-0412
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during 1900-1920s: Wife and mother in a respectable but austere
+    grocer''s household; dutiful domestic role with limited public presence; child
+    Margaret growing toward ambition that would eventually supersede maternal influence.'
+  timestamp: 1900-1920s
+- id: mood-0413
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1980-1989: Ascendancy of free market ideology during
+    Reagan-Thatcher era; high confidence, transformative energy, assertion of market
+    principles over state intervention'
+  timestamp: 1980-1989
+- id: mood-0414
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1970s (pre-dominance): Free markets as counter-ideology
+    challenging Keynesian consensus; insurgent energy, lack of institutional power,
+    reactive positioning'
+  timestamp: 1970s (pre-dominance)
+- id: mood-0415
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Cold War Era (1970s-1980s): Strong Defence as embodied
+    by Thatcher and Reagan correlates with high dominance assertion, elevated arousal
+    from threat perception, and satisfaction derived from decisive action against
+    ideological adversaries.'
+  timestamp: Cold War Era (1970s-1980s)
+- id: mood-0416
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1980s-early-1990s: European policy under Conservative
+    governance characterized by ideological tension: high arousal from internal party
+    conflict over EU engagement, moderate pleasure from asserting British sovereignty,
+    moderate-to-high dominance as Conservatives attempt to shape European direction
+    while maintaining distinct British interests.'
+  timestamp: 1980s-early-1990s
+- id: mood-0417
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1990-1997 (Major era): European policy becomes fractious
+    within Conservative Party; Major pursues pragmatic engagement while facing Thatcher-era
+    scepticism from party wings. Lower dominance reflects reduced Conservative control
+    over European agenda direction; moderate arousal from unresolved ideological disputes.'
+  timestamp: 1990-1997 (Major era)
+- id: mood-0418
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1949-1951: Adoption as Conservative candidate, courtship
+    with Denis Thatcher, standing as youngest woman candidate despite electoral losses.
+    High engagement and optimism tempered by repeated defeats.'
+  timestamp: 1949-1951
+- id: mood-0419
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1980-1985: Early Reagan-Thatcher era: high ideological
+    tension, ''Second Cold War'' rhetoric, Soviet response reactive; widespread existential
+    anxiety about nuclear conflict; sense of restored Western assertiveness competing
+    with fear of escalation'
+  timestamp: 1980-1985
+- id: mood-0420
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1985-1989: Gorbachev''s reform period (glasnost/perestroika):
+    uncertainty about Soviet intentions, cautious optimism tempered by fear of Soviet
+    military unpredictability, growing recognition that the system itself was fracturing
+    rather than being defeated'
+  timestamp: 1985-1989
+- id: mood-0421
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1989-1991: Fall of the Berlin Wall through Soviet collapse:
+    Western triumphalism emerging, reduced existential threat, but new anxieties about
+    post-Cold War order and regional instabilities replacing superpower stability'
+  timestamp: 1989-1991
+- id: mood-0422
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1980s-1990 (Thatcher era): Collaborative relationship
+    with Margaret Thatcher during her cabinet leadership; proximity to power and institutional
+    authority; oscillating between satisfaction of influence and subordinate positioning'
+  timestamp: 1980s-1990 (Thatcher era)
+- id: mood-0423
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1990 (leadership challenge): Thatcher''s defeat in
+    leadership ballot; institutional instability; loss of anchor figure; high uncertainty
+    and reduced control over outcomes'
+  timestamp: 1990 (leadership challenge)
+- id: mood-0424
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1935 (childhood at 1 North Parade): Austere household
+    environment; structured discipline mixed with community responsibility; visible
+    social standing but constrained emotional expression'
+  timestamp: 1925-1935 (childhood at 1 North Parade)
+- id: mood-0425
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during childhood-formation (formative years during father''s
+    mentoring): Intellectual engagement and paternal approval during political discussions
+    create stimulation; arousal sustained by expectation of having to defend views;
+    dominance tempered by subordination to father''s moral authority, though growing
+    through articulation of own positions.'
+  timestamp: childhood-formation (formative years during father's mentoring)
+- id: mood-0426
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during post-internalization (adolescence onward): Conviction
+    becomes a source of identity and agency; pleasure derived from alignment with
+    internalized values; dominance increases as conviction replaces need for external
+    validation; arousal decreases as the framework becomes automatic.'
+  timestamp: post-internalization (adolescence onward)
+- id: mood-0427
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Pre-miners-strike preparation (1980-1984): High engagement
+    in methodical preparation; confidence in ability to control outcome through strategic
+    foresight; elevated arousal from confrontational stakes; strong sense of agency
+    and control over situation management.'
+  timestamp: Pre-miners-strike preparation (1980-1984)
+- id: mood-0428
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during dementia-diagnosis-onwards: Progressive loss of cognitive
+    control and certainty; shift from agent to patient; fragments of former identity
+    persist but lose coherence. High arousal from disorientation and distress, minimal
+    dominance as agency erodes, low pleasure as capacities diminish.'
+  timestamp: dementia-diagnosis-onwards
+- id: mood-0429
+  mood:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.9
+  recent_context: 'Mood during Political ascendancy (1979-1990): Peak performance
+    of the certainty-identity; external validation of conviction-as-strength; high
+    agency and control'
+  timestamp: Political ascendancy (1979-1990)
+- id: mood-0430
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Post-premiership (1990-2003): Loss of institutional
+    platform for certainty performance; identity seeking new expression; lingering
+    conviction with reduced external reinforcement'
+  timestamp: Post-premiership (1990-2003)
+- id: mood-0431
+  mood:
+    pleasure: 0.25
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Cognitive decline onset (2003-2013): Internal threat
+    to certainty-foundation; increased anxiety as conviction-identity fragments; loss
+    of dominance over own cognitive processes'
+  timestamp: Cognitive decline onset (2003-2013)
+- id: mood-0432
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during welfare-state-as-concept: The welfare state generates
+    mixed affect: satisfaction at collective care structures (pleasure), tension between
+    systemic impersonality and personal moral agency (arousal), and ambivalence about
+    whether centralized provision or individual choice better serves human dignity
+    (low dominance—contested terrain).'
+  timestamp: welfare-state-as-concept
+- id: mood-0433
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during pre-Christian-codification: Raw theistic confrontation;
+    emphasis on God''s power and judgment; covenant as binding demand rather than
+    gracious gift'
+  timestamp: pre-Christian-codification
+- id: mood-0434
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during post-new-testament-emergence: Overshadowed by Christian
+    reinterpretation; maintained as foundational but subordinated; tension between
+    original severity and later softening'
+  timestamp: post-new-testament-emergence

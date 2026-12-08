@@ -1,0 +1,213 @@
+type: organisation
+entries:
+- id: organisation-church-choir
+  name: Church choir
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 1925~
+  traits:
+  - Organisational
+  properties:
+    type: religious organisation
+    denomination: Methodist
+    members: Margaret Roberts
+    location: Grantham
+    lifecycle.nonstandard.membership: 1925~1935~ (Margaret sang in the Methodist church
+      choir in Grantham)
+  associations:
+  - entity_ref: Grantham
+    edge_type: at
+    confidence: null
+- id: organisation-oxford-university-conservative-association
+  name: Oxford University Conservative Association
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 19??
+  traits:
+  - Organisational
+  properties:
+    parent_institution: University of Oxford
+    acronym: OUCA
+    notable_achievement: Margaret became one of first women presidents in 1946
+    lifecycle.founded: 19?? (University of Oxford)
+  associations:
+  - entity_ref: Somerville College, Oxford
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Oxford University Conservative Association
+    edge_type: located-in
+    confidence: null
+- id: organisation-conservative-party
+  name: Conservative Party
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: '1834'
+  traits:
+  - Organisational
+  properties:
+    type: political party
+    country: United Kingdom
+    ideology: conservative
+    lifecycle.occurred: 1959 (Margaret entered as backbencher)
+    lifecycle.nonstandard.referenced: 1949 (Margaret adopted as Conservative candidate
+      for Dartford)
+    lifecycle.nonstandard.first_mention_in_passage: 1990~ (Margaret intervened sporadically
+      in Conservative politics)
+  associations:
+  - entity_ref: European policy
+    edge_type: pursues
+    confidence: null
+- id: organisation-parliament
+  name: Parliament
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: '1950'
+  traits:
+  - Organisational
+  properties:
+    country: United Kingdom
+    type: legislative body
+    lifecycle.occurred: 1950 (Margaret's first candidacy)
+    lifecycle.founded: 1215 (Westminster parliament)
+    lifecycle.nonstandard.referenced: 1984-10-12 (Margaret Thatcher deployed directed
+      anger in Parliament)
+- id: organisation-labour-party
+  name: Labour Party
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: '1950'
+  traits:
+  - Organisational
+  properties:
+    country: United Kingdom
+    type: political party
+    lifecycle.occurred: 1950 (held Dartford seat against Margaret)
+- id: organisation-national-union-of-mineworkers
+  name: National Union of Mineworkers
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: '1889'
+  traits:
+  - Organisational
+  properties:
+    industry: Mining, Labour Union
+    size: Large
+    leadership: Arthur Scargill (President)
+    nationality: British
+    lifecycle.founded: 1889 (British mining trade union)
+- id: organisation-cabinet
+  name: Cabinet
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1979~
+  traits:
+  - Organisational
+  properties:
+    country: United Kingdom
+    composition: ministers under Margaret's leadership
+    tenure: eleven years
+    lifecycle.nonstandard.defected-loyalty: 1990-11-22 (Cabinet ministers told Margaret
+      she could not win and urged resignation)
+    lifecycle.nonstandard.withdrew support: 1990-11-21 (Ministers came one by one
+      to tell Margaret support was absent)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Win the leadership contest against Michael Heseltine
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Retain power and avoid humiliating public defeat
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: blocks
+    confidence: null
+- id: organisation-house-of-commons
+  name: House of Commons
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1295'
+  traits:
+  - Organisational
+  properties:
+    country: United Kingdom
+    type: legislative chamber
+    lifecycle.occurred: 1990-11-22 (Margaret's final speech responding to no-confidence
+      motion)
+    lifecycle.nonstandard.hosted-resignation-speech: 1990-11-13 (Geoffrey Howe's resignation
+      speech)
+    lifecycle.nonstandard.hosted-pmt-questions: 1990-11-22 (Prime Minister's Questions
+      where Margaret performed combatively)
+- id: organisation-european-exchange-rate-mechanism
+  name: European Exchange Rate Mechanism
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1979'
+  traits:
+  - Organisational
+  properties:
+    type: economic mechanism
+    context: European economic policy
+    significance: catalyst for Howe's resignation
+    lifecycle.nonstandard.rejected-by-margaret: 1990-11 (Margaret's dismissal triggered
+      Howe's resignation)
+- id: organisation-church-of-england
+  name: Church of England
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.0
+  traits:
+  - Organisational
+  properties:
+    industry: religion
+    relationship_to_Margaret: tense
+    lifecycle.nonstandard.noted: tense relationship with Margaret
+- id: organisation-ira
+  name: IRA
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 0.95
+    dominance: 0.5
+  valid_from: 1919~
+  traits:
+  - Organisational
+  properties:
+    industry: Political resistance/militant
+    founded: 1919~
+    lifecycle.nonstandard.bombing-attack: 1984-10-12 (Grand Hotel, Brighton; bomb
+      detonation at 2:54 a.m.)
+  associations:
+  - entity_ref: Brighton bombing
+    edge_type: created-by
+    confidence: null

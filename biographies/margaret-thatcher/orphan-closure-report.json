@@ -1,0 +1,70 @@
+{
+  "total_orphans": 6,
+  "passages_checked": 6,
+  "gap_entities_found": 18,
+  "edges_added": 30,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 23,
+      "gap_entities": [
+        "Large houses on the hill"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 9,
+      "gap_entities": [
+        "Maintain moral conviction and resolve without wavering in wartime",
+        "Bear the weight of wartime casualties and responsibility privately",
+        "Convert uncontrollable situations into manageable ones through preparation"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain emotional control by converting pain into purpose",
+        "Implement fair and equalizing fiscal policy",
+        "Make Labour councils accountable to their electorates",
+        "Resist reform proposals lacking conviction"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 14,
+      "gap_entities": [
+        "Sustain premiership through ideological control and institutional dominance",
+        "Secure emotional support without admitting need for it",
+        "Maintain high-quality attention compensating for limited presence with children",
+        "Project her own worldview and values onto her children",
+        "Identify and test ideological alignment in allies",
+        "Maintain personal advisor oversight of key Cabinet policies"
+      ],
+      "edges_added": 9
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain primacy in European policy direction without consensus-building",
+        "Defend Britain against external bureaucratic encroachment",
+        "Secure ideological unity within the Conservative Party on European policy"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 21,
+      "gap_entities": [
+        "Maintain emotional control by converting pain into purpose"
+      ],
+      "edges_added": 4
+    }
+  ]
+}

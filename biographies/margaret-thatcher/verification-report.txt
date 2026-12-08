@@ -1,0 +1,111 @@
+Import Readiness: FAIL
+  Findings: 53 (critical=15, fixable=2, warning=35, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'the Falkland Islands' (x2)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Maintain individual control and avoid uncertainty (goal, thematic, avoidance)' (x2)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'The Bruges Speech (project, 1 mentions, tier: gap-sweep)' (x3)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'the College of Europe (organisation, 1 mentions, tier: peripheral)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Bruges (place, 1 mentions, tier: peripheral)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'the Conservative Party (organisation, 3 mentions, tier: supporting)' (x4)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Lawson (person, 7 mentions, tier: central)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Heseltine (person, 2 mentions, tier: supporting)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Howe (person, 1 mentions, tier: gap-sweep)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Falklands (organisation, 5 mentions, tier: central)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Britain (place, 7 mentions, tier: central)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Brussels (place, 3 mentions, tier: supporting)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Delors (organisation, 2 mentions, tier: supporting)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'European integration (concept, 1 mentions, tier: gap-sweep)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'the falkland islands' (x1)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 116 goal nodes (warn threshold: 60) (x116)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Margaret' → 'Margaret Thatcher' (x122)
+    Source: extraction -> Fix: post_processing
+  [FIXABLE] subject_alignment: Memory subject 'Denis' → 'Denis Thatcher' (x7)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Oxford University' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x10)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x36)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'taught-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x16)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'opposed-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'specialised-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'won-seat-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'member-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'served-under' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resulted-in' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x19)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'challenged' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodied-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'treated-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occasion' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'trusted-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodied' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'defended' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'opposed' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'revealed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'succeeded-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivates' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'misjudged' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'prediction' (x1)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

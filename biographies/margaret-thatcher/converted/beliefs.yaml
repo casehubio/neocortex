@@ -1,0 +1,547 @@
+type: belief
+entries:
+- id: concept-methodist-faith
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: '1925'
+  description: Methodist faith
+- id: concept-individual-effort-and-meritocracy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1925~
+  description: Individual effort and meritocracy
+- id: concept-class-system
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.5
+    dominance: -0.6
+  valid_from: '1925'
+  description: Class system
+  associations:
+  - entity_ref: Grantham
+    edge_type: exemplifies
+    confidence: null
+- id: concept-duty-and-moral-seriousness
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: '1925'
+  description: Duty and moral seriousness
+- id: concept-conviction-over-consensus
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1925~
+  description: Conviction over consensus
+- id: concept-chemistry
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1943-10
+  description: Chemistry
+- id: concept-law
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: '1943'
+  description: Law
+- id: concept-methodism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.5
+  valid_from: 1800~
+  description: Methodism
+  associations:
+  - entity_ref: Uphold individual responsibility and moral accountability
+    edge_type: contributes-to
+    confidence: null
+- id: concept-tax-law
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1953'
+  description: tax law
+- id: concept-fiscal-policy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: '1953'
+  description: fiscal policy
+- id: concept-milk-snatcher
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.8
+    dominance: -0.5
+  valid_from: '1970'
+  description: milk snatcher
+- id: concept-parliamentary-democracy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  valid_from: '1984'
+  description: Parliamentary democracy
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: embodied-by
+    confidence: null
+- id: concept-traditional-industries
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.4
+  valid_from: 1980~
+  description: Traditional industries
+- id: concept-union-manipulation-theory
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: '1984'
+  description: Union manipulation theory
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: influenced-by
+    confidence: null
+- id: concept-free-markets
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '1979'
+  description: Free Markets
+- id: concept-strong-defence
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '1979'
+  description: Strong Defence
+- id: concept-anti-communism
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1979'
+  description: Anti-Communism
+- id: concept-european-integration
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1950'
+  description: European Integration
+  associations:
+  - entity_ref: European Project
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: influenced-by
+    confidence: null
+- id: concept-european-project
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1950'
+  description: European Project
+- id: concept-british-sovereignty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.7
+  valid_from: '1979'
+  description: British Sovereignty
+  associations:
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: European Integration
+    edge_type: contradicts
+    confidence: null
+- id: concept-european-unity
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: '1950'
+  description: European Unity
+- id: concept-european-peace
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '1945'
+  description: European Peace
+- id: concept-theory-of-mind
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1979'
+  description: Theory of Mind
+- id: concept-european-policy
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1979'
+  description: European policy
+  associations:
+  - entity_ref: Geoffrey Howe
+    edge_type: influenced-by
+    confidence: null
+- id: concept-iron-lady
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.9
+  valid_from: 1979~
+  valid_until: '1990-11-22'
+  description: Iron Lady
+- id: concept-cricket-bat-metaphor
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1990-11-13'
+  description: cricket bat metaphor
+- id: concept-individual-responsibility
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.8
+  description: Individual responsibility
+- id: concept-national-sovereignty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  description: National sovereignty
+- id: concept-socialism
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.7
+  description: Socialism
+- id: concept-monetarism
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  description: Monetarism
+- id: concept-deregulation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  description: Deregulation
+- id: concept-privatisation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  description: Privatisation
+- id: concept-society
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.5
+  description: Society
+- id: concept-prime-minister
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: '1721'
+  description: Prime Minister
+- id: concept-betrayal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '1990'
+  description: Betrayal
+  associations:
+  - entity_ref: Grief
+    edge_type: preceded-by
+    confidence: null
+- id: concept-grief
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.7
+    dominance: -0.8
+  valid_from: '2003-06-26'
+  description: Grief
+- id: concept-power-machinery
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: '1979'
+  description: Power machinery
+  associations:
+  - entity_ref: Maintain emotional control by converting pain into purpose
+    edge_type: enables
+    confidence: null
+- id: concept-dementia
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.8
+  valid_from: 2000~
+  description: dementia
+  associations:
+  - entity_ref: Preserve acute memory and cognitive precision
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Maintain certainty and conviction as a defining identity
+    edge_type: blocks
+    confidence: null
+- id: concept-the-iron-lady
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.9
+  valid_from: 1979~
+  description: The Iron Lady
+- id: concept-defence-mechanisms
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1930~
+  description: defence mechanisms
+  associations:
+  - entity_ref: Construct and maintain psychological defenses against vulnerability
+    edge_type: embodies
+    confidence: null
+- id: concept-conviction-politics
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: 1979~
+  description: conviction politics
+  associations:
+  - entity_ref: Divide people into categories of right and wrong
+    edge_type: embodies
+    confidence: null
+- id: concept-slavery
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: '1700'
+  description: slavery
+- id: concept-ambition
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: '1953'
+  description: ambition
+- id: concept-public-life
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1953'
+  description: public life
+- id: concept-loyalty-to-nation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  description: loyalty to nation
+- id: concept-welfare-state
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  description: welfare state
+  associations:
+  - entity_ref: Individual responsibility
+    edge_type: contradicts
+    confidence: null
+- id: concept-structural-inequality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.7
+  description: structural inequality
+  associations:
+  - entity_ref: moral framework
+    edge_type: contradicts
+    confidence: null
+- id: concept-inherited-disadvantage
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.6
+  description: inherited disadvantage
+  associations:
+  - entity_ref: moral framework
+    edge_type: contradicts
+    confidence: null
+- id: concept-compassion
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: -0.4
+  description: compassion
+  associations:
+  - entity_ref: welfare state
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-christianity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.4
+  description: Christianity
+- id: concept-old-testament
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  description: Old Testament
+  associations:
+  - entity_ref: Christianity
+    edge_type: preceded-by
+    confidence: null
+- id: concept-new-testament
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.3
+  description: New Testament
+  associations:
+  - entity_ref: Old Testament
+    edge_type: succeeded-by
+    confidence: null
+- id: concept-effort-and-desert
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  description: effort and desert
+  associations:
+  - entity_ref: Individual responsibility
+    edge_type: exemplifies
+    confidence: null
+- id: concept-moral-framework
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  description: moral framework
+- id: concept-post-traumatic-stress
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: '1984-10-12'
+  description: post-traumatic stress
+- id: concept-democracy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '1984-10-12'
+  description: democracy
+- id: concept-terrorism
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '1984-10-12'
+  description: terrorism
+  associations:
+  - entity_ref: democracy
+    edge_type: contradicts
+    confidence: null
+- id: concept-hypervigilance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '1984-10-12'
+  description: hypervigilance
+- id: concept-survivor-s-guilt
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: '1984-10-12'
+  description: survivor's guilt

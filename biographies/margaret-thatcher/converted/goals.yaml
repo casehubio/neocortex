@@ -1,0 +1,1489 @@
+type: goal
+entries:
+- id: goal-achieve-intellectual-and-moral-clarity
+  name: Achieve intellectual and moral clarity
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: Alfred taught Margaret that 'conviction mattered more than consensus'
+    and 'insisted she form opinions and defend them.' She believed that 'clarity of
+    vision was rare and that she possessed it because her father had transmitted it'
+    — 'clarity of vision' became 'the foundation of her political identity.'
+- id: goal-overcome-provincial-ordinariness-through-superior-effort
+  name: Overcome provincial ordinariness through superior effort
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: 'The passage states: ''The fear that drove the work — the terror
+    of being ordinary, of being overlooked, of being nothing more than a grocer''s
+    daughter from a provincial town — was never acknowledged, but it was the engine
+    beneath everything she did.'' She learned early that ''achievement was the currency
+    of love'' and ''would work harder than anyone around her, and the work would prove
+    her worth.'''
+- id: goal-rise-above-class-disadvantage-through-individual-merit
+  name: Rise above class disadvantage through individual merit
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Margaret 'absorbed this knowledge not as resentment but as fuel
+    — the class system was not unjust; it was a challenge. If you worked hard enough
+    and thought clearly enough, you could rise above it.' This conviction 'became
+    the core of her political philosophy, and its power came partly from the fact
+    that she had lived it.'
+  dependencies:
+  - ref: Individual effort and meritocracy
+    edge_type: enables
+- id: goal-excel-in-academic-and-competitive-pursuits
+  name: Excel in academic and competitive pursuits
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: Margaret 'excelled at school with the driven efficiency of someone
+    who had learned that achievement was the currency of love.' She 'sang in the choir,
+    competed in elocution contests,' demonstrating active pursuit of measurable excellence.
+- id: goal-secure-parental-approval-through-dutiful-performance
+  name: Secure parental approval through dutiful performance
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: Margaret 'attended [church] with the earnest compliance of a child
+    who understood that approval came through performance.' The pattern shows she
+    'learned that achievement was the currency of love,' linking dutiful behavior
+    directly to parental approval.
+  dependencies:
+  - ref: Excel in academic and competitive pursuits
+    edge_type: decomposes-into
+- id: goal-internalize-father-s-worldview-and-moral-framework
+  name: Internalize father's worldview and moral framework
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: She 'absorbed his worldview with an intensity that went beyond intellectual
+    agreement into something closer to emotional fusion — his values became her values,
+    his certainties her certainties, and challenging them felt not like intellectual
+    disagreement but like betrayal of a bond.'
+  dependencies:
+  - ref: Conviction over consensus
+    edge_type: requires
+- id: goal-demonstrate-moral-seriousness-and-dutiful-discipline
+  name: Demonstrate moral seriousness and dutiful discipline
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'The household was ''Methodist, serious, and austere'' with ''Pleasure
+    was suspect. Duty was paramount.'' Margaret internalized this framework, with
+    ''the pattern set early: she would work harder than anyone around her, and the
+    work would prove her worth.'''
+  dependencies:
+  - ref: Duty and moral seriousness
+    edge_type: enables
+- id: goal-overcome-class-based-social-exclusion
+  name: Overcome class-based social exclusion
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Margaret felt 'her Lincolnshire vowels like a brand, her shopkeeper
+    origins like a stain.' She believed peers 'saw the grocer's daughter behind the
+    chemistry student and dismissed her accordingly.' This sense of exclusion drove
+    her to work harder and seek political office.
+- id: goal-achieve-academic-excellence-in-chemistry
+  name: Achieve academic excellence in Chemistry
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She 'studied with a ferocity that left little room for social life'
+    and 'left Oxford with a good degree.' Chemistry was chosen for its practicality,
+    suggesting pragmatic acceptance of this objective.
+  dependencies:
+  - ref: Prove establishment wrong / transcend social origins
+    edge_type: contributes-to
+- id: goal-secure-political-leadership-position-at-oxford
+  name: Secure political leadership position at Oxford
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She 'threw herself into politics with the same driven intensity'
+    and 'became president of OUCA in 1946, one of the first women to hold the position.'
+    She joined OUCA specifically to advance in politics.
+  dependencies:
+  - ref: Prove establishment wrong / transcend social origins
+    edge_type: contributes-to
+- id: goal-maintain-filial-loyalty-and-respect-for-father-s-authority
+  name: Maintain filial loyalty and respect for father's authority
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''She rarely challenged her father''s judgments, even when they
+    limited her. The deference was not weakness but a form of loyalty — Alfred''s
+    wisdom was axiomatic, and questioning it would have undermined the foundation
+    on which her entire self-conception rested.'''
+- id: goal-maintain-personal-independence-and-autonomy-within-marriage
+  name: Maintain personal independence and autonomy within marriage
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Margaret sought a partner 'without moral instruction' who 'did not
+    compete with her' and would not require her 'to justify herself' — a stark contrast
+    to her father Alfred whose love was 'conditional on performance'
+- id: goal-secure-unconditional-emotional-support-and-acceptance
+  name: Secure unconditional emotional support and acceptance
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: '''Denis offered Margaret something she had never had: unconditional
+    support without moral instruction''; ''Denis loved her as she was, without requiring
+    her to justify herself'''
+  dependencies:
+  - ref: Create a foundation for public achievement and career success
+    edge_type: contributes-to
+- id: goal-secure-financial-stability-and-material-security
+  name: Secure financial stability and material security
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Denis was 'wealthy' and provided 'financial security'; he was comfortable
+    'in a way that Margaret was not'; he drove a Jaguar and 'arranged his life' to
+    support her ambitions
+  dependencies:
+  - ref: Create a foundation for public achievement and career success
+    edge_type: contributes-to
+- id: goal-build-a-partnership-based-on-complementarity-rather-than-equ
+  name: Build a partnership based on complementarity rather than equality
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''Their marriage was a partnership built on complementarity rather
+    than equality''; ''Margaret provided the drive, the vision, the relentless forward
+    motion. Denis provided the stability, the financial security, and the emotional
+    base'''
+  dependencies:
+  - ref: Create a foundation for public achievement and career success
+    edge_type: contributes-to
+- id: goal-create-a-foundation-for-public-achievement-and-career-succes
+  name: Create a foundation for public achievement and career success
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.48
+    arousal: 0.43
+    dominance: 0.55
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: When asked what Denis contributed to her career, Margaret said 'He
+    made it possible'; 'Without Denis's support, the architecture of her public life
+    would have had no foundation'
+  dependencies:
+  - ref: Achieve political leadership through calculated challenge
+    edge_type: contributes-to
+- id: goal-secure-a-winnable-parliamentary-seat
+  name: Secure a winnable parliamentary seat
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Margaret stood for Parliament twice at Dartford ''knowing she would
+    lose. The seat was safely Labour, but the campaign was the point: visibility,
+    experience, and the demonstration of fighting spirit that would secure a winnable
+    seat later.'' She won Finchley in 1959.'
+- id: goal-study-law-specifically-tax-law
+  name: Study law, specifically tax law
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: She 'qualified as a barrister in 1953 — the law she had always wanted
+    to study — and specialised in tax law.'
+  dependencies:
+  - ref: Master parliamentary procedure and fiscal policy through rigorous preparation
+    edge_type: contributes-to
+- id: goal-master-parliamentary-procedure-and-fiscal-policy-through-rig
+  name: Master parliamentary procedure and fiscal policy through rigorous preparation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Her 'early parliamentary career was characterised by the same ferocious
+    work ethic.' She 'mastered her briefs. She arrived at committees prepared when
+    others were not. She spoke clearly, argued forcefully, and tolerated no vagueness.'
+- id: goal-implement-cost-saving-fiscal-measures-in-government
+  name: Implement cost-saving fiscal measures in government
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: As Education Secretary under Edward Heath from 1970 to 1974, 'she
+    withdrew free school milk for children aged seven to eleven — a cost-saving measure.'
+  dependencies:
+  - ref: Demonstrate rational fiscal responsibility through policy decisions
+    edge_type: contributes-to
+- id: goal-demonstrate-rational-fiscal-responsibility-through-policy-de
+  name: Demonstrate rational fiscal responsibility through policy decisions
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'had expected rational debate about fiscal responsibility' regarding
+    school milk policy, suggesting her conviction that fiscal policy decisions should
+    be justified by rational argument rather than sentiment.
+- id: goal-gain-national-recognition-and-visibility-as-a-political-cand
+  name: Gain national recognition and visibility as a political candidate
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The Dartford campaigns' purpose was 'visibility, experience, and
+    the demonstration of fighting spirit.' She 'attracted national press attention
+    as the youngest woman candidate in the country.'
+  dependencies:
+  - ref: Secure a winnable parliamentary seat
+    edge_type: contributes-to
+- id: goal-achieve-political-leadership-through-calculated-challenge
+  name: Achieve political leadership through calculated challenge
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She challenged Heath not because senior men supported her but because
+    no one else would. The decision was not impulsive; it was calculated. She believed
+    she could win because the parliamentary party was angrier at Heath than afraid
+    of her. On 11 February 1975, she defeated Heath on the first ballot.
+- id: goal-prove-competence-despite-gender-and-class-prejudice
+  name: Prove competence despite gender and class prejudice
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Margaret read their shock as confirmation of everything she had
+    always known: they had underestimated her because she was a woman, because she
+    was a grocer''s daughter, because she did not belong to their clubs. The vindication
+    was intense — a surge of satisfaction that proved she had been right to fight,
+    right to persist, right to believe that conviction would overcome privilege.'
+  dependencies:
+  - ref: Win elections and retain political power
+    edge_type: contributes-to
+- id: goal-distinguish-between-ideological-correctness-and-political-ef
+  name: Distinguish between ideological correctness and political effectiveness
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'She believed that Joseph''s ideas were sound but his judgment was
+    catastrophic — he could not distinguish between what was true and what could be
+    said in public. The distinction between being right and being effective was central
+    to her worldview: being right was necessary but insufficient. You also had to
+    win.'
+  dependencies:
+  - ref: Achieve political leadership through calculated challenge
+    edge_type: enables
+- id: goal-win-elections-and-retain-political-power
+  name: Win elections and retain political power
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Being right was necessary but insufficient. You also had to win.
+    She was right. On 11 February 1975, she defeated Heath on the first ballot. Margaret
+    channeled the grief into the election campaign.
+- id: goal-maintain-emotional-control-by-converting-pain-into-purpose
+  name: Maintain emotional control by converting pain into purpose
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: 'His death removed one of the few people who could have told her
+    she was wrong without triggering her defenses. She mourned him privately and channeled
+    the grief into the election campaign with the same mechanism she had used since
+    the milk-snatcher episode: convert pain into purpose. Each time she suppressed
+    grief, the suppression became easier and the capacity for vulnerability diminished.'
+  dependencies:
+  - ref: Win elections and retain political power
+    edge_type: enables
+  - ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: enables
+  associations:
+  - entity_ref: Betrayal
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Grief
+    edge_type: opposes
+    confidence: null
+- id: goal-build-trusted-inner-circle-with-those-who-understand-true-se
+  name: Build trusted inner circle with those who understand true self
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Airey Neave was one of the few people Margaret trusted during this
+    period — trusted not merely with political tasks but with her genuine doubts.
+    Neave understood ambition and had seen through the performance of certainty to
+    the uncertainty beneath. His assassination removed one of the few people who could
+    have told her she was wrong without triggering her defenses.
+  associations:
+  - entity_ref: Avoid vulnerability while maintaining political relationships
+    edge_type: contradicts
+    confidence: null
+- id: goal-avoid-vulnerability-while-maintaining-political-relationship
+  name: Avoid vulnerability while maintaining political relationships
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'She accepted their allegiance without trusting it, and the distrust
+    was prescient: many of the men who rallied to her in 1975 would turn against her
+    in 1990. She read their shock as vindication but also with contempt for their
+    weakness. Each time she suppressed grief, the capacity for vulnerability diminished.'
+  associations:
+  - entity_ref: Mastery of professional competence
+    edge_type: motivates
+    confidence: null
+- id: goal-transform-britain-through-radical-economic-restructuring
+  name: Transform Britain through radical economic restructuring
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She had come to transform Britain, and transformation, she understood,
+    required conflict. The drys shared Margaret's conviction that short-term pain
+    was the price of long-term restructuring.
+  associations:
+  - entity_ref: Restore national purpose and British competitiveness
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: at
+    confidence: null
+- id: goal-establish-uncompromising-personal-authority-as-prime-ministe
+  name: Establish uncompromising personal authority as Prime Minister
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She tested their arguments by attacking them, and she respected
+    those who fought back and dismissed those who did not. She had to be twice as
+    tough as a man to be taken half as seriously.
+  dependencies:
+  - ref: Establish uncompromising personal authority as Prime Minister
+    edge_type: contributes-to
+  - ref: Transform Britain through radical economic restructuring
+    edge_type: contributes-to
+- id: goal-defend-british-sovereignty-in-the-falkland-islands-by-milita
+  name: Defend British sovereignty in the Falkland Islands by military force
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'When Argentina invaded the Falkland Islands on 2 April 1982, Margaret''s
+    response was immediate and visceral: the islands were British, their people were
+    British, and sovereignty was not negotiable. She assembled a task force and sent
+    it eight thousand miles across the Atlantic.'
+  dependencies:
+  - ref: Secure electoral victory and public legitimacy
+    edge_type: contributes-to
+  - ref: Forge an unassailable public persona of unwavering conviction
+    edge_type: contributes-to
+- id: goal-maintain-moral-conviction-and-resolve-without-wavering-in-wa
+  name: Maintain moral conviction and resolve without wavering in wartime
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She did not waver. She believed that wavering would be worse than
+    the casualties — that the men who died would have died for nothing if she lost
+    her nerve. The moral framework left no room for doubt, and the absence of doubt
+    was both her greatest strength and her most dangerous limitation.
+  dependencies:
+  - ref: Avoid confronting evidence of personal failure or harm caused by own choices
+    edge_type: enables
+  - ref: Defend British sovereignty in the Falkland Islands by military force
+    edge_type: enables
+  - ref: Forge an unassailable public persona of unwavering conviction
+    edge_type: contributes-to
+- id: goal-secure-electoral-victory-and-public-legitimacy
+  name: Secure electoral victory and public legitimacy
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'She won the 1983 general election with a majority of 144 seats.
+    The Falklands made her — the war crystallised her public identity: the Iron Lady,
+    the woman who would not bend.'
+- id: goal-forge-an-unassailable-public-persona-of-unwavering-convictio
+  name: Forge an unassailable public persona of unwavering conviction
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'The Falklands made her — the war crystallised her public identity:
+    the Iron Lady, the woman who would not bend. She absorbed this identity completely,
+    allowing it to overwrite the more complex person beneath.'
+- id: goal-bear-the-weight-of-wartime-casualties-and-responsibility-pri
+  name: Bear the weight of wartime casualties and responsibility privately
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She feared failure intensely. At night, in the flat above Downing
+    Street, she read the casualty lists and wept — privately, silently, in a way she
+    permitted herself only when Denis was the sole witness. She thought about the
+    mothers who would receive telegrams and felt the weight of responsibility as physical
+    pressure.
+  dependencies:
+  - ref: Suppress vulnerability and emotional expression in public
+    edge_type: contributes-to
+  - ref: Maintain moral conviction and resolve without wavering in wartime
+    edge_type: contributes-to
+- id: goal-suppress-vulnerability-and-emotional-expression-in-public
+  name: Suppress vulnerability and emotional expression in public
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: The gap between the private and public selves widened, and the defense
+    mechanism that maintained it — the suppression of vulnerability, the transformation
+    of fear into resolve — became load-bearing. Without it, the public persona could
+    not have been sustained.
+  dependencies:
+  - ref: Forge an unassailable public persona of unwavering conviction
+    edge_type: enables
+- id: goal-win-the-miners-strike-confrontation
+  name: Win the miners' strike confrontation
+  confidence_origin: STATED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: She sought to win the conflict, designed a strategy to outlast the
+    strike by building coal stocks and arranging alternative transport. 'The strategy
+    was designed to outlast the strike — to let it collapse under its own contradictions
+    while maintaining essential supplies.'
+  associations:
+  - entity_ref: Defend parliamentary democracy against union overreach
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-defend-parliamentary-democracy-against-union-overreach
+  name: Defend parliamentary democracy against union overreach
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Margaret saw Scargill's strike 'as an assault on parliamentary democracy
+    itself — an attempt by an unelected union leader to overturn the will of the electorate.'
+    She understood the conflict in existential terms as a threat to democratic principles.
+- id: goal-convert-uncontrollable-situations-into-manageable-ones-throu
+  name: Convert uncontrollable situations into manageable ones through preparation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The passage states that preparation 'was driven by the same fear
+    of losing control that had characterised her entire career. She could not tolerate
+    uncertainty, and preparation was her method of converting the uncontrollable into
+    the manageable.'
+  dependencies:
+  - ref: Defend British sovereignty in the Falkland Islands by military force
+    edge_type: enables
+- id: goal-rationalize-economic-restructuring-as-national-necessity
+  name: Rationalize economic restructuring as national necessity
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She believed 'that the communities that depended on uneconomic pits
+    had been failed by the lie that those pits could survive, not by the decision
+    to close them' and 'that sentiment about traditional industries was a luxury the
+    country could not afford.' These beliefs frame painful decisions as moral necessities.
+- id: goal-apply-binary-moral-and-political-frameworks-consistently
+  name: Apply binary moral and political frameworks consistently
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Her ''cognitive style was binary: right or wrong, strong or weak,
+    with us or against us. The polarisation was a cognitive distortion she had refined
+    into a political weapon, and it worked brilliantly as a tool of power.'''
+  dependencies:
+  - ref: Convert conviction into doubt when evidence contradicts belief
+    edge_type: requires
+  - ref: Maintain emotional control by converting pain into purpose
+    edge_type: contributes-to
+- id: goal-understand-and-accurately-model-political-opponents-motivati
+  name: Understand and accurately model political opponents' motivations
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''She thought Scargill believed he could win. She was right.''
+    Her ability to read individual political opponents accurately shows this as an
+    active goal where she demonstrated competence.'
+- id: goal-identify-and-engage-reformist-soviet-leadership
+  name: Identify and engage reformist Soviet leadership
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'When she met Gorbachev in December 1984, she pronounced: ''I like
+    Mr Gorbachev. We can do business together.'' The assessment was strategic: she
+    concluded Gorbachev was younger, more open, more willing to engage — and this
+    difference could be exploited. This judgment was ''one of her finest moments of
+    political perception.'''
+  dependencies:
+  - ref: Shape final decade of Cold War through strategic relationships
+    edge_type: contributes-to
+- id: goal-assert-british-sovereignty-against-european-integration
+  name: Assert British sovereignty against European integration
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She mistrusted European integration with a visceral intensity that
+    combined strategic calculation with cultural anxiety. She believed the European
+    project was a threat to British sovereignty and was willing to be isolated on
+    this point in ways that damaged relationships with allies.
+- id: goal-develop-sophisticated-theory-of-mind-to-predict-and-influenc
+  name: Develop sophisticated theory of mind to predict and influence leader behavior
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage states her relationships 'revealed her theory of mind
+    at its most sophisticated and its most limited' and notes she 'read both men with
+    an acuity that was partly intuitive and partly strategic.' However, she had a
+    'recurring limitation' in modeling independent agency of other leaders.
+- id: goal-shape-final-decade-of-cold-war-through-strategic-relationshi
+  name: Shape final decade of Cold War through strategic relationships
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'The passage opens: ''Her relationships with Ronald Reagan and Mikhail
+    Gorbachev...shaped the final decade of the Cold War,'' indicating this was a primary
+    strategic objective achieved through careful reading and engagement with these
+    leaders.'
+  dependencies:
+  - ref: The Cold War
+    edge_type: contributes-to
+  - ref: Shape final decade of Cold War through strategic relationships
+    edge_type: contributes-to
+- id: goal-implement-fair-and-equalizing-fiscal-policy
+  name: Implement fair and equalizing fiscal policy
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Margaret believed the poll tax proposal was fair because it treated
+    everyone equally and would make everyone a stakeholder in local government spending
+    decisions. She saw the tax as intellectually coherent.
+  dependencies:
+  - ref: Make Labour councils accountable to their electorates
+    edge_type: enables
+- id: goal-make-labour-councils-accountable-to-their-electorates
+  name: Make Labour councils accountable to their electorates
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Margaret believed the poll tax would make Labour councils accountable
+    to their electorates for the first time.
+- id: goal-maintain-unwavering-conviction-and-resolve-in-the-face-of-op
+  name: Maintain unwavering conviction and resolve in the face of opposition
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Margaret's binary framework treated those who agreed with her as
+    right and those who opposed her as weak. She responded to the poll tax crisis
+    with the same refusal to retreat that had served her in the Falklands and miners'
+    strike, treating conviction as the highest form of knowledge.
+  dependencies:
+  - ref: Project an image of invulnerability and strength (the Iron Lady persona)
+    edge_type: contributes-to
+  - ref: Construct and maintain psychological defenses against vulnerability
+    edge_type: decomposes-into
+  - ref: Avoid vulnerability while maintaining political relationships
+    edge_type: contributes-to
+  - ref: Resist reform proposals lacking conviction
+    edge_type: enables
+  associations:
+  - entity_ref: Apply binary moral and political frameworks consistently
+    edge_type: contradicts
+    confidence: null
+- id: goal-convert-conviction-into-doubt-when-evidence-contradicts-beli
+  name: Convert conviction into doubt when evidence contradicts belief
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: The passage states Margaret 'had no mechanism for converting conviction
+    into doubt.' When faced with evidence that the poll tax was wrong, she experienced
+    cognitive dissonance and rejected the evidence rather than revise her conviction.
+- id: goal-resist-reform-proposals-lacking-conviction
+  name: Resist reform proposals lacking conviction
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.65'
+  evidence_basis: Margaret dismissed warnings from advisors about the poll tax's regressive
+    effects, believing the warnings came from people 'who lacked conviction, who were
+    afraid of reform, who wanted an easy life.' She applied a binary framework rejecting
+    opposition as weakness.
+- id: goal-sustain-the-larger-political-project-thatcherism-transformat
+  name: Sustain the larger political project (Thatcherism/transformation)
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Margaret believed Howe 'was willing to tolerate personal discomfort
+    for the sake of the larger project.' She felt that 'the victories she had won,
+    the country she had transformed, entitled her to their support.'
+- id: goal-project-an-image-of-invulnerability-and-strength-the-iron-la
+  name: Project an image of invulnerability and strength (the Iron Lady persona)
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: The passage states she 'spent her entire career refusing to be vulnerable,
+    defeated, and dependent.' She responded to devastating news by composing herself,
+    applying makeup, and delivering a 'combative performance' at Prime Minister's
+    Questions—'converting devastation into defiance, transmuting grief into aggression.'
+- id: goal-maintain-primacy-in-european-policy-direction-without-consen
+  name: Maintain primacy in European policy direction without consensus-building
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Margaret dismissed the European Exchange Rate Mechanism and Howe's
+    approach to European negotiations. Howe's resignation specifically cited 'her
+    handling of European policy' and 'her dismissal of the European Exchange Rate
+    Mechanism.'
+  dependencies:
+  - ref: Secure ideological unity within the Conservative Party on European policy
+    edge_type: requires
+  associations:
+  - entity_ref: Prevent dilution of British identity in European homogeneity
+    edge_type: associated-with
+    confidence: null
+- id: goal-win-the-leadership-contest-against-michael-heseltine
+  name: Win the leadership contest against Michael Heseltine
+  confidence_origin: STATED
+  content_subdomain: power
+  motivation_origin: external
+  clarity: '0.95'
+  evidence_basis: Michael Heseltine challenged Margaret for leadership on 20 November.
+    She won the first ballot but not by enough to avoid a second. Her campaign manager
+    Peter Morrison had assured her of support 'that did not exist,' and Cabinet colleagues
+    told her she could not win.
+- id: goal-retain-power-and-avoid-humiliating-public-defeat
+  name: Retain power and avoid humiliating public defeat
+  confidence_origin: INFERRED
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Cabinet ministers advised her to 'resign with dignity rather than
+    lose with humiliation.' The passage states the betrayal felt 'worse than any political
+    defeat, worse than any public attack.' She resigned on 22 November 1990 after
+    failing to secure sufficient support.
+- id: goal-be-understood-and-valued-by-those-closest-to-her
+  name: Be understood and valued by those closest to her
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: In her moment of defeat, 'Denis held her hand' and was described
+    as 'the one person who had never required her to be anything other than herself.'
+    This suggests a yearning for acceptance without performance or mastery.
+- id: goal-convert-personal-trauma-into-political-drive-and-achievement
+  name: Convert personal trauma into political drive and achievement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Margaret 'had habituated to converting trauma into drive; she expected
+    others to manage the same conversion.' This reflects her core pattern of transmuting
+    personal difficulty into work output.
+  associations:
+  - entity_ref: Manage her own emotional responses by converting them into political
+      work
+    edge_type: exemplifies
+    confidence: null
+- id: goal-secure-unwavering-personal-loyalty-from-political-allies
+  name: Secure unwavering personal loyalty from political allies
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The passage describes a ''pattern that was consistent across decades:
+    she trusted people who shared her convictions... and withdrew trust when they
+    wavered.'' She demanded loyalty conditional on ideological alignment.'
+- id: goal-sustain-premiership-through-ideological-control-and-institut
+  name: Sustain premiership through ideological control and institutional dominance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The passage states that Lawson's resignation 'began the cascade
+    of events that ended her premiership,' implying her pursuit of absolute control
+    over Cabinet decisions contributed to her political downfall.
+  dependencies:
+  - ref: Secure unwavering personal loyalty from political allies
+    edge_type: requires
+- id: goal-secure-emotional-support-without-admitting-need-for-it
+  name: Secure emotional support without admitting need for it
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: 'Willie Whitelaw''s value was ''not ideological but emotional: he
+    was steady, loyal, and kind, and he told her the truth without competing with
+    her.'' Margaret said ''Every Prime Minister needs a Willie,'' yet ''she needed
+    but would never have admitted needing.'''
+  dependencies:
+  - ref: Interpret disagreement as disloyalty and respond with withdrawal of trust
+    edge_type: contributes-to
+- id: goal-maintain-high-quality-attention-compensating-for-limited-pre
+  name: Maintain high-quality attention compensating for limited presence with children
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Margaret 'believed that quality of attention compensated for quantity
+    of presence, and she may have been wrong,' indicating this was an explicit parenting
+    strategy she pursued.
+  dependencies:
+  - ref: Be a mother whose achievement inspires rather than whose presence merely
+      attends
+    edge_type: enables
+- id: goal-project-her-own-worldview-and-values-onto-her-children
+  name: Project her own worldview and values onto her children
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'Margaret''s ''theory of mind regarding her children was limited
+    by the same projection that distorted her other relationships: she assumed they
+    experienced the world as she did.'''
+  dependencies:
+  - ref: Maintain high-quality attention compensating for limited presence with children
+    edge_type: contributes-to
+  - ref: Avoid confronting evidence of personal failure or harm caused by own choices
+    edge_type: contributes-to
+- id: goal-interpret-disagreement-as-disloyalty-and-respond-with-withdr
+  name: Interpret disagreement as disloyalty and respond with withdrawal of trust
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'The passage states: ''Margaret experienced disagreement as either
+    error or betrayal'' and ''both were operating from the same flaw: the conviction
+    that disagreement was betrayal.'''
+  associations:
+  - entity_ref: hypervigilance
+    edge_type: exemplifies
+    confidence: null
+- id: goal-manage-her-own-emotional-responses-by-converting-them-into-p
+  name: Manage her own emotional responses by converting them into political work
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Margaret 'had habituated to converting trauma into drive,' suggesting
+    she actively used work as an emotional regulation mechanism.
+  dependencies:
+  - ref: Maintain continued influence in Conservative politics
+    edge_type: contributes-to
+- id: goal-identify-and-test-ideological-alignment-in-allies
+  name: Identify and test ideological alignment in allies
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Margaret's pattern was to trust 'people who shared her convictions,
+    tested them by attacking their arguments, and withdrew trust when they wavered.'
+  dependencies:
+  - ref: Secure unwavering personal loyalty from political allies
+    edge_type: enables
+  - ref: Interpret disagreement as disloyalty and respond with withdrawal of trust
+    edge_type: contributes-to
+- id: goal-maintain-personal-advisor-oversight-of-key-cabinet-policies
+  name: Maintain personal advisor oversight of key Cabinet policies
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Margaret 'undermined him [Lawson] by maintaining her own economic
+    advisor, Alan Walters, as a parallel source of counsel,' indicating deliberate
+    institutional strategy for policy control.
+  dependencies:
+  - ref: Sustain premiership through ideological control and institutional dominance
+    edge_type: enables
+  - ref: Interpret disagreement as disloyalty and respond with withdrawal of trust
+    edge_type: contributes-to
+- id: goal-uphold-individual-responsibility-and-moral-accountability
+  name: Uphold individual responsibility and moral accountability
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: Margaret believed 'you got what you earned, you earned what you
+    deserved,' and that anything interfering with this equation was 'a corruption
+    of the natural order.' This was drawn directly from her father Alfred Roberts's
+    Methodist teaching.
+  dependencies:
+  - ref: Eliminate socialism and dependency culture
+    edge_type: decomposes-into
+- id: goal-eliminate-socialism-and-dependency-culture
+  name: Eliminate socialism and dependency culture
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She believed 'socialism was not merely inefficient but immoral —
+    that it corroded individual character by creating dependency, rewarded failure
+    by subsidising incompetence, and betrayed the enterprising by taxing their success
+    to fund others' indolence.'
+- id: goal-implement-free-market-economic-reform-through-monetarism-der
+  name: Implement free-market economic reform through monetarism, deregulation, and
+    privatisation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She 'absorbed Keith Joseph's economic thinking — monetarism, deregulation,
+    privatisation — and elevated it into a moral framework.' She was 'the more effective
+    leader' in driving these ideas into reality.
+  dependencies:
+  - ref: Secure lasting acceptance and legacy of her economic framework
+    edge_type: contributes-to
+- id: goal-establish-strong-national-defence-and-sovereignty
+  name: Establish strong national defence and sovereignty
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '''Strong defence, national sovereignty — these were not positions
+    she held; they were truths she knew, with the same certainty she brought to the
+    existence of gravity.'''
+- id: goal-synthesise-and-implement-others-ideas-into-coherent-politica
+  name: Synthesise and implement others' ideas into coherent political reality
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She was 'not an original theorist but a brilliant synthesiser and
+    implementer. She took other people's ideas, understood them more completely than
+    their originators, and drove them into reality with a force that the originators
+    lacked.'
+- id: goal-prevent-dilution-of-british-identity-in-european-homogeneity
+  name: Prevent dilution of British identity in European homogeneity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: deeper anxieties — about loss of control, about being overruled,
+    about the dilution of British identity in a European homogeneity she found culturally
+    repellent.
+  associations:
+  - entity_ref: Maintain principled consistency in defence of national autonomy
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-defend-britain-against-external-bureaucratic-encroachment
+  name: Defend Britain against external bureaucratic encroachment
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The fear was genuine and not entirely unfounded: the European Commission
+    under Delors was pursuing an agenda of harmonisation and centralisation that did
+    reduce national autonomy.'
+  associations:
+  - entity_ref: Maintain principled consistency in defence of national autonomy
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Address democratic deficit and loss of democratic accountability in
+      European governance
+    edge_type: associated-with
+    confidence: null
+- id: goal-secure-ideological-unity-within-the-conservative-party-on-eu
+  name: Secure ideological unity within the Conservative Party on European policy
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: It drew a line that the Conservative Party would fight over for
+    the next thirty years. Her European stance divided her cabinet, alienated her
+    allies
+  dependencies:
+  - ref: Maintain principled consistency in defence of national autonomy
+    edge_type: contributes-to
+- id: goal-maintain-principled-consistency-in-defence-of-national-auton
+  name: Maintain principled consistency in defence of national autonomy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Margaret saw each departure as a betrayal of principle. Her critics
+    saw each departure as an escape from an increasingly rigid and isolated leader.
+  dependencies:
+  - ref: Secure unwavering personal loyalty from political allies
+    edge_type: requires
+- id: goal-address-democratic-deficit-and-loss-of-democratic-accountabi
+  name: Address democratic deficit and loss of democratic accountability in European
+    governance
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: she was right about some things — the democratic deficit, the centralising
+    tendency, the threat to national sovereignty — but wrong about how to address
+    them
+  dependencies:
+  - ref: Prevent dilution of British identity in European homogeneity
+    edge_type: contributes-to
+- id: goal-fight-against-political-opposition-and-vindicate-leadership
+  name: Fight Against Political Opposition and Vindicate Leadership
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Every instinct pointed toward fighting; this pattern had sustained
+    her for fifteen years as her habituated response to opposition. However, 'fighting
+    was the one thing that could not help her' in this mathematical situation of lost
+    support.
+  dependencies:
+  - ref: Fight Against Political Opposition and Vindicate Leadership
+    edge_type: decomposes-into
+- id: goal-maintain-public-image-and-composure-during-defeat
+  name: Maintain Public Image and Composure During Defeat
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'Her final Commons speech was ''blistering'' and left with a standing
+    ovation; described as ''her last great act of suppression: the public face was
+    iron; the private reality was devastation.'''
+- id: goal-secure-cabinet-support-and-manage-leadership-challenge
+  name: Secure Cabinet Support and Manage Leadership Challenge
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Peter Morrison was tasked with managing her campaign and securing
+    cabinet support, which 'evaporated when tested.' Over two days, cabinet ministers
+    one by one came to tell her support was not there.
+  dependencies:
+  - ref: Maintain continued influence in Conservative politics
+    edge_type: contributes-to
+- id: goal-process-and-heal-from-betrayal-by-political-allies
+  name: Process and Heal from Betrayal by Political Allies
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She felt cabinet withdrawals 'as a physical blow' and 'the opposition
+    was not from enemies but from allies.' The passage states 'she had been ejected
+    by the people she had made, and the wound never healed. For the rest of her life,
+    she referred to her removal with a bitterness that time did not soften.'
+  dependencies:
+  - ref: Maintain certainty and conviction as a defining identity
+    edge_type: contributes-to
+- id: goal-secure-lasting-legacy-through-memoir-writing
+  name: Secure lasting legacy through memoir writing
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'She wrote her memoirs—The Downing Street Years (1993) and The Path
+    to Power (1995)—with ghostwriters. ''The books were successful and revealing:
+    they showed a woman who understood her achievements clearly.'''
+- id: goal-maintain-continued-influence-in-conservative-politics
+  name: Maintain continued influence in Conservative politics
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She intervened in Conservative politics sporadically, criticised
+    John Major's government on European policy, and 'endorsed positions and candidates
+    with an authority that her successors resented.'
+- id: goal-sustain-meaningful-relationship-with-denis
+  name: Sustain meaningful relationship with Denis
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Denis 'provided stability, as he always had' and Margaret 'had depended
+    on him more completely than she had ever acknowledged — his steadiness, his humour,
+    his unconditional acceptance.'
+- id: goal-find-purpose-and-structure-beyond-political-office
+  name: Find purpose and structure beyond political office
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Upon leaving office at sixty-five, 'she found herself in a world
+    she did not recognise and could not navigate.' Without power's machinery, she
+    was 'architecturally unsupported' and Denis 'could not replace the purpose that
+    power had given her.'
+- id: goal-maintain-certainty-and-conviction-as-a-defining-identity
+  name: Maintain certainty and conviction as a defining identity
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.13
+    arousal: 0.59
+    dominance: 0.06
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Margaret's 'certainty had been her defining characteristic' and
+    'The Iron Lady, the conviction politician' — she spent her life projecting and
+    embodying certainty as her signature quality.
+- id: goal-transform-from-grocer-s-daughter-into-world-leader
+  name: Transform from grocer's daughter into world leader
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.7
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''the grocer''s daughter who had transformed herself into a world
+    leader'' — describes her accomplished reinvention and rise to political power.'
+- id: goal-construct-and-maintain-psychological-defenses-against-vulner
+  name: Construct and maintain psychological defenses against vulnerability
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: '''The defences she had spent a lifetime constructing'' and ''the
+    conversion of vulnerability into strength'' — indicates deliberate psychological
+    defense building throughout her life.'
+  dependencies:
+  - ref: Maintain certainty and conviction as a defining identity
+    edge_type: contributes-to
+- id: goal-divide-people-into-categories-of-right-and-wrong
+  name: Divide people into categories of right and wrong
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''She had spent her life dividing people into those who were right
+    and those who were wrong, and the division persisted beyond her'' — explicit statement
+    of her categorical approach to judgment.'
+- id: goal-preserve-acute-memory-and-cognitive-precision
+  name: Preserve acute memory and cognitive precision
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Margaret experienced dementia that stripped away her cognitive abilities;
+    'declining memory was visible in increasingly confused public appearances' and
+    she forgot Denis had died repeatedly.
+- id: goal-avoid-being-mourned-with-unanimity-or-consensus
+  name: Avoid being mourned with unanimity or consensus
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '''Margaret had never sought unanimity, and she would not have wanted
+    it in death'' — indicates her explicit rejection of consensus as a life principle.'
+- id: goal-achieve-professional-success-through-legal-qualification
+  name: Achieve professional success through legal qualification
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She hired a nanny and returned to studying for the bar within months
+    of giving birth to twins, demonstrating a commitment to professional qualification
+    despite competing demands of motherhood.
+- id: goal-reconcile-ambition-with-motherhood
+  name: Reconcile ambition with motherhood
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: 'The birth of the twins confronted Margaret with ''a division she
+    would never fully resolve: the competing demands of ambition and motherhood.''
+    She felt guilt about prioritizing career but ''never allowed it to modify her
+    behaviour,'' suggesting an unresolved internal conflict.'
+  dependencies:
+  - ref: Achieve professional success through legal qualification
+    edge_type: requires
+- id: goal-be-a-mother-whose-achievement-inspires-rather-than-whose-pre
+  name: Be a mother whose achievement inspires rather than whose presence merely attends
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She told herself that 'her children would benefit from a mother
+    who achieved rather than a mother who merely attended,' though the passage notes
+    this was 'partly true and partly rationalisation,' and Carol's later account suggests
+    this goal was not achieved.
+  dependencies:
+  - ref: Sustain the larger political project (Thatcherism/transformation)
+    edge_type: decomposes-into
+- id: goal-avoid-confronting-evidence-of-personal-failure-or-harm-cause
+  name: Avoid confronting evidence of personal failure or harm caused by own choices
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Margaret could not acknowledge that her choices had caused harm
+    to Carol because 'acknowledging harm she could not repair was the one form of
+    confrontation she could not manage.' She similarly defended Mark by denying evidence
+    of guilt, as 'his guilt would have been her failure, and her failures were the
+    one thing her psychological architecture could not accommodate.'
+  dependencies:
+  - ref: Interpret disagreement as disloyalty and respond with withdrawal of trust
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Manage her own emotional responses by converting them into political
+      work
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-defend-son-mark-from-public-judgment-and-consequences
+  name: Defend son Mark from public judgment and consequences
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Margaret 'defended Mark with a mother's loyalty and a politician's
+    instinct — publicly, fiercely, and without acknowledging the evidence against
+    him' regarding his conviction in an attempted coup. The defense was 'visceral'
+    rather than rational.
+- id: goal-preserve-loyalty-to-nation-as-organizing-principle
+  name: Preserve loyalty to nation as organizing principle
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Margaret''s moral reasoning was dominated by two foundations: individual
+    responsibility and loyalty to nation.'
+- id: goal-resist-institutionalized-welfare-systems
+  name: Resist institutionalized welfare systems
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She believed that institutionalised compassion, in the form of the
+    welfare state, was corrosive because it replaced individual responsibility with
+    collective dependency.
+  associations:
+  - entity_ref: welfare state
+    edge_type: pursues
+    confidence: null
+- id: goal-practice-personal-generosity-and-direct-compassion
+  name: Practice personal generosity and direct compassion
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She was personally generous — she sent cheques to struggling constituents,
+    visited the sick, and remembered the names of secretaries' children.
+- id: goal-maintain-coherent-moral-philosophy-based-on-effort-and-deser
+  name: Maintain coherent moral philosophy based on effort and desert
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The framework was powerful, coherent, and blind to its own limitations.
+    It could explain poverty (insufficient effort), crime (insufficient moral character),
+    and national decline (insufficient will).
+  dependencies:
+  - ref: Uphold individual responsibility and moral accountability
+    edge_type: requires
+- id: goal-align-christian-faith-with-practical-muscular-morality
+  name: Align Christian faith with practical, muscular morality
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Her Christianity was muscular, practical, and closer to Old Testament
+    justice than New Testament mercy. She quoted Scripture freely and believed herself
+    a Christian.
+- id: goal-reinterpret-texts-to-confirm-core-moral-convictions
+  name: Reinterpret texts to confirm core moral convictions
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: She could not read a text that challenged this conviction without
+    rewriting it to confirm it. The parable of the Good Samaritan, she once argued,
+    only worked because the Samaritan had earned the money to help.
+- id: goal-avoid-contradicting-personal-and-public-moral-roles
+  name: Avoid contradicting personal and public moral roles
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The gap between the private woman and the public leader was not
+    hypocrisy; it was the inevitable consequence of a moral framework that could not
+    translate personal sympathy into public policy without betraying its own principles.
+  dependencies:
+  - ref: Resist institutionalized welfare systems
+    edge_type: requires
+- id: goal-defeat-terrorism-and-preserve-democracy-through-demonstratio
+  name: Defeat terrorism and preserve democracy through demonstration of will
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Margaret''s public statement: ''The fact that we are gathered here
+    today, shocked but composed and determined, is a sign not only that this attack
+    has failed, but that all attempts to destroy democracy by terrorism will fail.''
+    She incorporated the Brighton bombing into her narrative that ''she had refused
+    to be killed, and the refusal was proof that terrorism could not defeat democracy.'''
+  dependencies:
+  - ref: Maintain Public Image and Composure During Defeat
+    edge_type: requires
+- id: goal-transform-personal-trauma-into-political-narrative-and-stren
+  name: Transform personal trauma into political narrative and strength
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Within days of the bombing, Margaret ''had incorporated the Brighton
+    bombing into her narrative of conviction: the IRA had tried to kill her, and she
+    had refused to be killed, and the refusal was proof that terrorism could not defeat
+    democracy.'' This transformation occurred ''within days'' and represented her
+    reframing of the attack as evidence of her and democracy''s strength.'
+- id: goal-restore-national-purpose-and-british-competitiveness
+  name: Restore national purpose and British competitiveness
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She restored a sense of national purpose that had been eroding since
+    Suez... Margaret's Britain was more dynamic, more entrepreneurial, and more prosperous
+    in aggregate.
+- id: goal-secure-lasting-acceptance-and-legacy-of-her-economic-framewo
+  name: Secure lasting acceptance and legacy of her economic framework
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Her unfinished business was the question she cared about most:
+    whether Britain would keep what she had built or give it back... She said, reportedly,
+    that Blair and New Labour were her greatest achievement — the acknowledgment that
+    even her opponents had been forced to accept the world she had created.'
+- id: goal-win-public-love-and-national-consensus
+  name: Win public love and national consensus
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: She was respected, admired, feared, and hated — but she was not
+    loved, except by Denis and by the fraction of the public that shared her convictions.
+    The absence of love was the price of conviction, and Margaret paid it without
+    complaint.
+  associations:
+  - entity_ref: Secure lasting acceptance and legacy of her economic framework
+    edge_type: contradicts
+    confidence: null
+- id: goal-justify-short-term-social-costs-through-long-term-economic-b
+  name: Justify short-term social costs through long-term economic benefits
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She believed that the suffering was temporary and the transformation
+    permanent — that the short-term pain was justified by the long-term gain, and
+    that the people who suffered would eventually benefit from the more dynamic economy
+    she was creating.
+  dependencies:
+  - ref: Implement free-market economic reform through monetarism, deregulation, and
+      privatisation
+    edge_type: enables
+- id: goal-mastery-of-professional-competence
+  name: Mastery of professional competence
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She knew she could master a brief faster than any colleague, argue
+    a position with more force than any opponent, and maintain her course under pressure.
+    These self-assessments were accurate.
+  dependencies:
+  - ref: Sustain disciplined effort without changing course
+    edge_type: decomposes-into
+- id: goal-prove-establishment-wrong-transcend-social-origins
+  name: Prove establishment wrong / transcend social origins
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'Fear of being the grocer''s daughter whom the establishment would
+    never accept was the engine beneath her entire career. The contradiction: grocer''s
+    daughter who proved the establishment wrong and the Prime Minister who became
+    the establishment she had once despised.'
+  dependencies:
+  - ref: Mastery of professional competence
+    edge_type: requires
+  associations:
+  - entity_ref: Exercise authoritative control and require compliance
+    edge_type: contradicts
+    confidence: null
+- id: goal-uphold-principle-and-conviction
+  name: Uphold principle and conviction
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She experienced herself as driven by principle, and the experience
+    was not false — the principles were real and deeply held. Her conviction was absolute;
+    she could not see that her conviction was also a refusal to doubt.
+  dependencies:
+  - ref: Exercise authoritative control and require compliance
+    edge_type: enables
+  - ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: enables
+- id: goal-exercise-authoritative-control-and-require-compliance
+  name: Exercise authoritative control and require compliance
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: The woman who preached individual freedom governed with iron authority,
+    the champion of choice demanded compliance, and the leader who valued courage
+    above all other virtues could not tolerate the courage of those who disagreed
+    with her.
+  dependencies:
+  - ref: Achieve patience through enforcement of personal will
+    edge_type: decomposes-into
+- id: goal-achieve-patience-through-enforcement-of-personal-will
+  name: Achieve patience through enforcement of personal will
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'She said: ''I am extraordinarily patient, provided I get my own
+    way in the end.'' The remark acknowledged the central contradiction of her character.'
+- id: goal-sustain-disciplined-effort-without-changing-course
+  name: Sustain disciplined effort without changing course
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She knew she was disciplined, determined, and capable of sustained
+    effort that would exhaust lesser people. Her discipline was also rigidity; her
+    determination was also an inability to change course.
+  associations:
+  - entity_ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: concurrent-with
+    confidence: null

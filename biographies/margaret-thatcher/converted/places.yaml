@@ -1,0 +1,329 @@
+type: place
+entries:
+- id: place-grantham
+  name: Grantham
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.4
+  valid_from: '1925'
+  properties:
+    city: Grantham
+    country: England
+    region: Lincolnshire
+    characteristics: provincial, conservative, class-conscious
+  associations:
+  - entity_ref: Lincolnshire
+    edge_type: located-in
+    confidence: null
+- id: place-1-north-parade
+  name: 1 North Parade
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: -0.2
+    dominance: -0.3
+  valid_from: '1925'
+  properties:
+    address: 1 North Parade, Grantham, Lincolnshire
+    location: Grantham, Lincolnshire, England
+    type: flat above grocery shop
+    features: no indoor lavatory, no hot running water
+  associations:
+  - entity_ref: Grantham
+    edge_type: located-in
+    confidence: null
+- id: place-lincolnshire
+  name: Lincolnshire
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.0
+    dominance: -0.3
+  valid_from: '1925'
+  properties:
+    region: Lincolnshire
+    country: England
+    type: county
+- id: place-roberts-grocery-shop
+  name: Roberts' grocery shop
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: '1925'
+  properties:
+    type: retail business property
+    location: 1 North Parade, Grantham, Lincolnshire
+    owner: Alfred Roberts
+    structure: flat above shop
+  associations:
+  - entity_ref: 1 North Parade
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Grantham
+    edge_type: located-in
+    confidence: null
+- id: place-large-houses-on-the-hill
+  name: Large houses on the hill
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: -0.7
+  valid_from: '1925'
+  properties:
+    location: Grantham
+    type: residential area
+    social_significance: occupied by wealthier families who looked down on shopkeepers
+    topography: elevated position in town
+  associations:
+  - entity_ref: Grantham
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Class system
+    edge_type: associated-with
+    confidence: null
+- id: place-somerville-college-oxford
+  name: Somerville College, Oxford
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 19??
+  properties:
+    institution_type: women's college
+    university: University of Oxford
+    location: Oxford, England
+    social_character_1940s: tribal, not unkind
+- id: place-dartford
+  name: Dartford
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1949'
+  properties:
+    type: British constituency
+    country: United Kingdom
+- id: place-finchley
+  name: Finchley
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: '1959'
+  properties:
+    country: United Kingdom
+    type: parliamentary constituency
+    political_status: safe seat
+- id: place-uneconomic-coal-pits
+  name: Uneconomic coal pits
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.8
+  valid_from: 1980~
+  valid_until: 1990~
+  properties:
+    type: Coal mines
+    economic_status: Uneconomic
+    location: United Kingdom (primarily northern England, Wales, Scotland)
+    closure_decision: Margaret Thatcher's government policy
+- id: place-mining-communities
+  name: Mining communities
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.9
+  valid_from: 1800~
+  properties:
+    type: Residential areas dependent on coal mining
+    location: United Kingdom (northern regions)
+    social_impact: Destruction, family division, way of life ended
+- id: place-germany
+  name: Germany
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1945'
+  properties:
+    country: Germany
+    region: Central Europe
+- id: place-the-west
+  name: The West
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1945'
+  properties:
+    region: Western Europe and North America
+    geopolitical_bloc: Democratic, capitalist nations
+- id: place-downing-street
+  name: Downing Street
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.0
+  valid_from: '1735'
+  properties:
+    country: United Kingdom
+    city: London
+    significance: residence and office of UK Prime Minister
+- id: place-paris
+  name: Paris
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: '1990'
+  properties:
+    city: Paris
+    country: France
+- id: place-kesteven
+  name: Kesteven
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: -0.2
+    dominance: 0.0
+  valid_from: '1990'
+  properties:
+    country: United Kingdom
+    region: Lincolnshire
+    significance: referenced in peerage title
+- id: place-ritz-hotel
+  name: Ritz Hotel
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1898~
+  properties:
+    city: London
+    country: United Kingdom
+    type: hotel
+- id: place-st-paul-s-cathedral
+  name: St Paul's Cathedral
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1697'
+  properties:
+    city: London
+    country: United Kingdom
+    type: cathedral
+    religious_affiliation: Anglican
+- id: place-equatorial-guinea
+  name: Equatorial Guinea
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '1968'
+  properties:
+    country: Equatorial Guinea
+    region: West Africa
+- id: place-the-falklands
+  name: the Falklands
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: '1690'
+  properties:
+    country: United Kingdom (overseas territory)
+    region: South Atlantic
+    sovereignty_status: disputed
+- id: place-brighton
+  name: Brighton
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.6
+  valid_from: '1984-10-12'
+  properties:
+    city: Brighton
+    country: United Kingdom
+- id: place-grand-hotel
+  name: Grand Hotel
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '1984-10-12'
+  properties:
+    city: Brighton
+    country: United Kingdom
+    type: Hotel
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: at
+    confidence: null
+- id: place-argentina
+  name: Argentina
+  properties:
+    role: military adversary in Falklands War
+    event: invasion of Falkland Islands on 2 April 1982
+    outcome: military defeat and surrender on 14 June 1982
+  associations:
+  - entity_ref: Argentina
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: the Falkland Islands
+    edge_type: at
+    confidence: null
+- id: place-scotland
+  name: Scotland
+  properties:
+    description: Country where the community charge (poll tax) was first introduced
+      in 1989
+- id: place-england
+  name: England
+  properties:
+    description: Country where the community charge (poll tax) was introduced in 1990
+  associations:
+  - entity_ref: Scotland
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Wales
+    edge_type: located-in
+    confidence: null
+- id: place-wales
+  name: Wales
+  properties:
+    description: Country where the community charge (poll tax) was introduced in 1990
+- id: place-london
+  name: London
+  properties:
+    description: Capital city where poll tax riots occurred in response to the community
+      charge
+- id: place-brussels
+  name: Brussels
+  properties:
+    country: Belgium
+    significance: Seat of European Commission bureaucracy, symbolizing centralized
+      European authority in Thatcher's critique

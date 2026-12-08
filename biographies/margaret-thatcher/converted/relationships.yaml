@@ -1,0 +1,1607 @@
+type: relationship
+entries:
+- id: person-margaret-hilda-roberts
+  name: Margaret Hilda Roberts
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1925-10-13'
+  traits:
+  - Personable
+  properties:
+    birth_date: '1925-10-13'
+    birth_place: Grantham, Lincolnshire
+    role: daughter, student, choir member
+    occupation: not yet determined at time of passage
+    lifecycle.born: 1925-10-13 (above grocery shop at 1 North Parade, Grantham, Lincolnshire)
+  associations:
+  - entity_ref: Alfred Roberts
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Beatrice Roberts
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: 1 North Parade
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Political meetings
+    edge_type: participated
+    confidence: null
+  - entity_ref: Church choir
+    edge_type: participated
+    confidence: null
+  - entity_ref: Elocution contests
+    edge_type: participated
+    confidence: null
+  - entity_ref: Methodist faith
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Conviction over consensus
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Duty and moral seriousness
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Individual effort and meritocracy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Class system
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Secure parental approval through dutiful performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Excel in academic and competitive pursuits
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome provincial ordinariness through superior effort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rise above class disadvantage through individual merit
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Internalize father's worldview and moral framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual and moral clarity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alfred Roberts
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Somerville College, Oxford
+    edge_type: at
+    confidence: null
+  - entity_ref: Chemistry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Law
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Study law, specifically tax law
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain filial loyalty and respect for father's authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Oxford University Conservative Association
+    edge_type: participated
+    confidence: null
+  - entity_ref: Achieve academic excellence in Chemistry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure political leadership position at Oxford
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome class-based social exclusion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove establishment wrong / transcend social origins
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and accurately model political opponents' motivations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Denis Thatcher
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Alfred Roberts
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Conservative Party
+    edge_type: participated
+    confidence: null
+  - entity_ref: Dartford
+    edge_type: at
+    confidence: null
+  - entity_ref: Achieve political leadership through calculated challenge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal independence and autonomy within marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unconditional emotional support and acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unconditional emotional support and acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be understood and valued by those closest to her
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Methodism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: parliamentary candidacy campaigns
+    edge_type: participated
+    confidence: null
+  - entity_ref: Labour Party
+    edge_type: opposed-to
+    confidence: null
+  - entity_ref: Gain national recognition and visibility as a political candidate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Forge an unassailable public persona of unwavering conviction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: barrister qualification
+    edge_type: participated
+    confidence: null
+  - entity_ref: tax law
+    edge_type: specialised-in
+    confidence: null
+  - entity_ref: backbencher role
+    edge_type: participated
+    confidence: null
+  - entity_ref: Finchley
+    edge_type: won-seat-at
+    confidence: null
+  - entity_ref: Conservative Party
+    edge_type: member-of
+    confidence: null
+  - entity_ref: Edward Heath
+    edge_type: served-under
+    confidence: null
+  - entity_ref: Education Secretary tenure
+    edge_type: participated
+    confidence: null
+  - entity_ref: Implement cost-saving fiscal measures in government
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project an image of invulnerability and strength (the Iron Lady persona)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conviction over consensus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Margaret's father
+    edge_type: child-of
+    confidence: null
+  - entity_ref: fiscal policy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Achieve political leadership through calculated challenge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove competence despite gender and class prejudice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish between ideological correctness and political effectiveness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Win elections and retain political power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional control by converting pain into purpose
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build trusted inner circle with those who understand true self
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability while maintaining political relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Keith Joseph
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Edward Heath
+    edge_type: challenged
+    confidence: null
+  - entity_ref: Airey Neave
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Conservative Party
+    edge_type: participated
+    confidence: null
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish uncompromising personal authority as Prime Minister
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish uncompromising personal authority as Prime Minister
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend British sovereignty in the Falkland Islands by military force
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral conviction and resolve without wavering in wartime
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert uncontrollable situations into manageable ones through preparation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure electoral victory and public legitimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Forge an unassailable public persona of unwavering conviction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bear the weight of wartime casualties and responsibility privately
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Suppress vulnerability and emotional expression in public
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alfred Roberts
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Denis Thatcher
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Cabinet
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Geoffrey Howe
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Nigel Lawson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Norman Tebbit
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Downing Street
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Implement fair and equalizing fiscal policy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Make Labour councils accountable to their electorates
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional control by converting pain into purpose
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Apply binary moral and political frameworks consistently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert conviction into doubt when evidence contradicts belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: conviction politics
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Denis Healey
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: European Exchange Rate Mechanism
+    edge_type: blocks
+    confidence: null
+  - entity_ref: leadership challenge
+    edge_type: participated
+    confidence: null
+  - entity_ref: House of Commons
+    edge_type: at
+    confidence: null
+  - entity_ref: Prime Minister's Questions
+    edge_type: participated
+    confidence: null
+  - entity_ref: Iron Lady
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Maintain primacy in European policy direction without consensus-building
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain the larger political project (Thatcherism/transformation)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project an image of invulnerability and strength (the Iron Lady persona)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unwavering personal loyalty from political allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain primacy in European policy direction without consensus-building
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Suppress vulnerability and emotional expression in public
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Win the leadership contest against Michael Heseltine
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Retain power and avoid humiliating public defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be understood and valued by those closest to her
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop sophisticated theory of mind to predict and influence leader
+      behavior
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unwavering personal loyalty from political allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain principled consistency in defence of national autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Interpret disagreement as disloyalty and respond with withdrawal of
+      trust
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert personal trauma into political drive and achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain the larger political project (Thatcherism/transformation)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be a mother whose achievement inspires rather than whose presence
+      merely attends
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project her own worldview and values onto her children
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid confronting evidence of personal failure or harm caused by own
+      choices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure emotional support without admitting need for it
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and test ideological alignment in allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal advisor oversight of key Cabinet policies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: trusted-by
+    confidence: null
+  - entity_ref: Mark
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Carol
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Convert personal trauma into political drive and achievement
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Free Markets
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Individual responsibility
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Strong Defence
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: National sovereignty
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Socialism
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Keith Joseph
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Monetarism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Deregulation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Privatisation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Uphold individual responsibility and moral accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate socialism and dependency culture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement free-market economic reform through monetarism, deregulation,
+      and privatisation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish strong national defence and sovereignty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Synthesise and implement others' ideas into coherent political reality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral conviction and resolve without wavering in wartime
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid confronting evidence of personal failure or harm caused by own
+      choices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Society
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Prevent dilution of British identity in European homogeneity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain principled consistency in defence of national autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent dilution of British identity in European homogeneity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain primacy in European policy direction without consensus-building
+    edge_type: pursues
+    confidence: null
+  - entity_ref: 'The Bruges Speech (project, 1 mentions, tier: gap-sweep)'
+    edge_type: created-by
+    confidence: null
+  - entity_ref: 'the Conservative Party (organisation, 3 mentions, tier: supporting)'
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: 'Falklands (organisation, 5 mentions, tier: central)'
+    edge_type: defended
+    confidence: null
+  - entity_ref: 'Britain (place, 7 mentions, tier: central)'
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: 'Brussels (place, 3 mentions, tier: supporting)'
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: dementia
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: The Iron Lady
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: defence mechanisms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain certainty and conviction as a defining identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform from grocer's daughter into world leader
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Construct and maintain psychological defenses against vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Divide people into categories of right and wrong
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve acute memory and cognitive precision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid being mourned with unanimity or consensus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Margaret's funeral
+    edge_type: occasion
+    confidence: null
+  - entity_ref: Ritz Hotel
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Achieve professional success through legal qualification
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ambition
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Reconcile ambition with motherhood
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage her own emotional responses by converting them into political
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid confronting evidence of personal failure or harm caused by own
+      choices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: public life
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Parliament
+    edge_type: participated
+    confidence: null
+  - entity_ref: slavery
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: the Falklands
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Defend son Mark from public judgment and consequences
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be a mother whose achievement inspires rather than whose presence
+      merely attends
+    edge_type: pursues
+    confidence: null
+  - entity_ref: loyalty to nation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: effort and desert
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Uphold individual responsibility and moral accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve loyalty to nation as organizing principle
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist institutionalized welfare systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice personal generosity and direct compassion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain coherent moral philosophy based on effort and desert
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Align Christian faith with practical, muscular morality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reinterpret texts to confirm core moral convictions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid contradicting personal and public moral roles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Christianity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Church of England
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: compassion
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: parable of the Good Samaritan
+    edge_type: created-by
+    confidence: null
+  - entity_ref: deindustrialisation
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Old Testament
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore national purpose and British competitiveness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement free-market economic reform through monetarism, deregulation,
+      and privatisation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure lasting acceptance and legacy of her economic framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Win public love and national consensus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Construct and maintain psychological defenses against vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Justify short-term social costs through long-term economic benefits
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ronald Reagan
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Tony Blair
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Transform Britain through radical economic restructuring
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Grantham
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Oxford University Conservative Association
+    edge_type: participated
+    confidence: null
+  - entity_ref: Roberts' grocery shop
+    edge_type: lives-at
+    confidence: null
+- id: person-alfred-roberts
+  name: Alfred Roberts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.8
+  valid_from: '1925'
+  traits:
+  - Personable
+  properties:
+    role: grocer, lay preacher, local alderman, father
+    occupation: grocer, lay preacher, local alderman
+    characteristics: self-educated, disciplined, wide reader, energetic debater
+    lifecycle.nonstandard.influenced-formation: 1925~ (taught Margaret conviction,
+      political engagement, discipline, and moral seriousness)
+    lifecycle.nonstandard.referenced: 1949 (contrasted with Denis as opposite model
+      of support and love)
+    lifecycle.nonstandard.influenced: transmitted Methodist moral framework to Margaret
+  associations:
+  - entity_ref: Roberts' grocery shop
+    edge_type: at
+    confidence: null
+  - entity_ref: Conviction over consensus
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Study law, specifically tax law
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Secure unconditional emotional support and acceptance
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Methodism
+    edge_type: embodied
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Beatrice Roberts
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Denis Thatcher
+    edge_type: preceded-by
+    confidence: null
+- id: person-beatrice-roberts
+  name: Beatrice Roberts
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: -0.4
+    dominance: -0.6
+  valid_from: '1925'
+  traits:
+  - Personable
+  properties:
+    role: mother
+    occupation: domestic caregiver
+    characteristics: quiet, domestic, patient
+    lifecycle.nonstandard.motherhood: 1925-10-13 (gave birth to Margaret Hilda Roberts)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: influences
+    confidence: null
+- id: person-denis-thatcher
+  name: Denis Thatcher
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: -0.1
+  valid_from: '1949'
+  valid_until: '2003-06-26'
+  traits:
+  - Personable
+  properties:
+    full_name: Denis Thatcher
+    role: businessman, husband
+    occupation: businessman
+    age_relative: older than Margaret
+    marital_status: divorced (prior), married to Margaret
+    wealth: wealthy
+    interests: '[''golf'', ''rugby'']'
+    lifecycle.died: 2003-06-26 (loss deeply affected Margaret)
+    lifecycle.nonstandard.met: 1949 (dinner following Margaret's adoption as Conservative
+      candidate for Dartford)
+  associations:
+  - entity_ref: Denis's business interests
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secure unconditional emotional support and acceptance
+    edge_type: enables
+    confidence: null
+  - entity_ref: Secure financial stability and material security
+    edge_type: enables
+    confidence: null
+  - entity_ref: Carol
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Mark
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Sustain meaningful relationship with Denis
+    edge_type: enables
+    confidence: null
+  - entity_ref: Maintain certainty and conviction as a defining identity
+    edge_type: enables
+    confidence: null
+  - entity_ref: Downing Street
+    edge_type: lives-at
+    confidence: null
+- id: person-edward-heath
+  name: Edward Heath
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '1970'
+  traits:
+  - Personable
+  properties:
+    role: Prime Minister
+    occupation: politician
+    lifecycle.occurred: 1970 (appointed Margaret as Education Secretary)
+- id: person-margaret-s-father
+  name: Margaret's father
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 1925~
+  traits:
+  - Personable
+  properties:
+    relationship: father of Margaret
+    notable_trait: pattern of selective attention shared with Margaret
+    lifecycle.occurred: 1925~ (influenced Margaret's selective attention pattern)
+- id: person-margaret-thatcher
+  name: Margaret Thatcher
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: '1979'
+  valid_until: '1990'
+  traits:
+  - Personable
+  properties:
+    role: Prime Minister
+    occupation: Politician
+    nationality: British
+    lifecycle.published: 1993 (The Downing Street Years memoir)
+    lifecycle.nonstandard.appointed: 1979 (Prime Minister of United Kingdom)
+    lifecycle.nonstandard.assumed office: 1979 (Prime Minister of United Kingdom)
+    lifecycle.nonstandard.resigned: 1990-11-22 (Prime Minister, following failed confidence
+      ballot and Cabinet withdrawals)
+    lifecycle.nonstandard.left_office: 1990 (age 65, end of eleven and a half year
+      tenure)
+    lifecycle.nonstandard.accepted_peerage: 1990~ (became Baroness Thatcher of Kesteven)
+    lifecycle.nonstandard.survived-bombing: 1984-10-12 (Grand Hotel, Brighton; was
+      working on conference speech when blast occurred at 2:54 a.m.)
+  associations:
+  - entity_ref: Miners' strike of 1984–85
+    edge_type: participated
+    confidence: null
+  - entity_ref: Win the miners' strike confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend parliamentary democracy against union overreach
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert uncontrollable situations into manageable ones through preparation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain individual control and avoid uncertainty (goal, thematic,
+      avoidance)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rationalize economic restructuring as national necessity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Apply binary moral and political frameworks consistently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and accurately model political opponents' motivations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ronald Reagan
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Mikhail Gorbachev
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Helmut Kohl
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: François Mitterrand
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jacques Delors
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Cold War
+    edge_type: participated
+    confidence: null
+  - entity_ref: Free Markets
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Strong Defence
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Anti-Communism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: British Sovereignty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: European Integration
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Theory of Mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape final decade of Cold War through strategic relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and engage reformist Soviet leadership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert British sovereignty against European integration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop sophisticated theory of mind to predict and influence leader
+      behavior
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain unwavering conviction and resolve in the face of opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape final decade of Cold War through strategic relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape final decade of Cold War through strategic relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape final decade of Cold War through strategic relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure Cabinet Support and Manage Leadership Challenge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fight Against Political Opposition and Vindicate Leadership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain continued influence in Conservative politics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fight Against Political Opposition and Vindicate Leadership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain Public Image and Composure During Defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and Heal from Betrayal by Political Allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: CSCE summit
+    edge_type: participated
+    confidence: null
+  - entity_ref: House of Commons
+    edge_type: at
+    confidence: null
+  - entity_ref: Fight Against Political Opposition and Vindicate Leadership
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Denis Thatcher
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Downing Street
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Prime Minister
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Power machinery
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: The Downing Street Years
+    edge_type: created-by
+    confidence: null
+  - entity_ref: The Path to Power
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secure lasting legacy through memoir writing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure lasting acceptance and legacy of her economic framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Betrayal
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Process and Heal from Betrayal by Political Allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain continued influence in Conservative politics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find purpose and structure beyond political office
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain meaningful relationship with Denis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Grief
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Conservative Party
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: John Major
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Kesteven
+    edge_type: at
+    confidence: null
+  - entity_ref: Brighton bombing
+    edge_type: participated
+    confidence: null
+  - entity_ref: Conservative Party Conference
+    edge_type: participated
+    confidence: null
+  - entity_ref: Parliament
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: post-traumatic stress
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: survivor's guilt
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: hypervigilance
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Defeat terrorism and preserve democracy through demonstration of will
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain Public Image and Composure During Defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform personal trauma into political narrative and strength
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage her own emotional responses by converting them into political
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Interpret disagreement as disloyalty and respond with withdrawal of
+      trust
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Construct and maintain psychological defenses against vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Norman Tebbit
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: the falkland islands
+    edge_type: pursues
+    confidence: null
+  - entity_ref: England
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Brussels
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Nigel Lawson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Mining communities
+    edge_type: misjudged
+    confidence: null
+  - entity_ref: Scotland
+    edge_type: at
+    confidence: null
+  - entity_ref: Wales
+    edge_type: at
+    confidence: null
+  - entity_ref: Maintain emotional control by converting pain into purpose
+    edge_type: pursues
+    confidence: null
+- id: person-arthur-scargill
+  name: Arthur Scargill
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: '1982'
+  traits:
+  - Personable
+  properties:
+    role: President of the National Union of Mineworkers
+    occupation: Union Leader
+    nationality: British
+    lifecycle.nonstandard.appointed: 1982 (President of National Union of Mineworkers)
+  associations:
+  - entity_ref: Miners' strike of 1984–85
+    edge_type: participated
+    confidence: null
+  - entity_ref: National Union of Mineworkers
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Union manipulation theory
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: contradicts
+    confidence: null
+- id: person-ronald-reagan
+  name: Ronald Reagan
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: '1981'
+  traits:
+  - Personable
+  properties:
+    role: President of the United States
+    nationality: American
+    political_ideology: Conservative
+    lifecycle.nonstandard.assumed office: 1981 (President of the United States)
+  associations:
+  - entity_ref: Free Markets
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Strong Defence
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Anti-Communism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: The Cold War
+    edge_type: participated
+    confidence: null
+- id: person-mikhail-gorbachev
+  name: Mikhail Gorbachev
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1985'
+  traits:
+  - Personable
+  properties:
+    role: General Secretary of the Soviet Union
+    nationality: Soviet
+    political_ideology: Communist reformer
+    lifecycle.nonstandard.met with Margaret: 1984-12 (Before becoming General Secretary)
+    lifecycle.nonstandard.assumed office: 1985 (General Secretary of the Soviet Union)
+  associations:
+  - entity_ref: The Cold War
+    edge_type: participated
+    confidence: null
+  - entity_ref: The West
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Ronald Reagan
+    edge_type: concurrent-with
+    confidence: null
+- id: person-helmut-kohl
+  name: Helmut Kohl
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: '1982'
+  traits:
+  - Personable
+  properties:
+    role: Chancellor of West Germany
+    nationality: German
+    political_ideology: Conservative
+    lifecycle.nonstandard.assumed office: 1982 (Chancellor of West Germany)
+  associations:
+  - entity_ref: Germany
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: European Unity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: European Peace
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jacques Delors
+    edge_type: collaborated-with
+    confidence: null
+- id: person-fran-ois-mitterrand
+  name: François Mitterrand
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: 0.1
+  valid_from: '1981'
+  traits:
+  - Personable
+  properties:
+    role: President of France
+    nationality: French
+    political_ideology: Socialist
+    lifecycle.nonstandard.assumed office: 1981 (President of France)
+- id: person-jacques-delors
+  name: Jacques Delors
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: '1985'
+  traits:
+  - Personable
+  properties:
+    role: President of the European Commission
+    nationality: French
+    political_ideology: European federalist
+    lifecycle.nonstandard.assumed office: 1985 (President of the European Commission)
+  associations:
+  - entity_ref: European Integration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: European Project
+    edge_type: pursues
+    confidence: null
+- id: person-geoffrey-howe
+  name: Geoffrey Howe
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 1979~
+  traits:
+  - Personable
+  properties:
+    role: Chancellor of the Exchequer, Foreign Secretary, Leader of the House
+    relationship_to_margaret: loyal lieutenant
+    personality: quiet, methodical, courteous
+    lifecycle.nonstandard.resigned: 1990-11-01 (over European Exchange Rate Mechanism
+      policy)
+    lifecycle.nonstandard.delivered-resignation-speech: 1990-11-13 (House of Commons,
+      cricket bat metaphor about European negotiations)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: European Exchange Rate Mechanism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: House of Commons
+    edge_type: at
+    confidence: null
+  - entity_ref: cricket bat metaphor
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secure unwavering personal loyalty from political allies
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Maintain primacy in European policy direction without consensus-building
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Suppress vulnerability and emotional expression in public
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Nigel Lawson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Norman Tebbit
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: contradicts
+    confidence: null
+- id: person-denis-healey
+  name: Denis Healey
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1960~
+  traits:
+  - Personable
+  properties:
+    role: politician, opponent
+    notable_comment: being savaged by a dead sheep
+    lifecycle.nonstandard.made-famous-comment: 1980~ (comparison of Howe to a dead
+      sheep)
+- id: person-michael-heseltine
+  name: Michael Heseltine
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: 1979~
+  traits:
+  - Personable
+  properties:
+    role: Cabinet challenger
+    action: challenged Margaret for leadership
+    lifecycle.nonstandard.challenged-leadership: 1990-11-20 (Conservative Party leadership
+      election)
+    lifecycle.nonstandard.challenged: 1990-11-14 (Leadership challenge against Margaret
+      Thatcher)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: challenged
+    confidence: null
+  - entity_ref: leadership challenge
+    edge_type: participated
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: challenged
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: contradicts
+    confidence: null
+- id: person-peter-morrison
+  name: Peter Morrison
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: 1990-11
+  traits:
+  - Personable
+  properties:
+    role: campaign manager for Margaret
+    action: provided false assurances of support
+    lifecycle.nonstandard.managed-campaign: 1990-11-20 (Margaret's re-election campaign)
+    lifecycle.nonstandard.mismanaged: 1990-11-20 (Failed to secure promised support
+      for Margaret's re-election campaign)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Margaret Thatcher
+    edge_type: collaborated-with
+    confidence: null
+- id: person-keith-joseph
+  name: Keith Joseph
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  traits:
+  - Personable
+  properties:
+    role: economist, political theorist
+    occupation: intellectual, economist
+    contribution: monetarism, deregulation, privatisation frameworks
+    lifecycle.conceived: development of economic theories adopted by Margaret
+  associations:
+  - entity_ref: Sustain the larger political project (Thatcherism/transformation)
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Monetarism
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Deregulation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Privatisation
+    edge_type: created-by
+    confidence: null
+- id: person-kenneth-clarke
+  name: Kenneth Clarke
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1990'
+  traits:
+  - Personable
+  properties:
+    role: Cabinet minister
+    nationality: British
+    lifecycle.nonstandard.withdrew support: 1990-11-21 (Refused to serve in reshuffled
+      cabinet)
+  associations:
+  - entity_ref: Cabinet
+    edge_type: at
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: contradicts
+    confidence: null
+- id: person-kenneth-baker
+  name: Kenneth Baker
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1990'
+  traits:
+  - Personable
+  properties:
+    role: Cabinet minister
+    nationality: British
+    lifecycle.nonstandard.withdrew support: 1990-11-21 (Urged Margaret to withdraw
+      from leadership contest)
+  associations:
+  - entity_ref: Cabinet
+    edge_type: at
+    confidence: null
+- id: person-neil-kinnock
+  name: Neil Kinnock
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: '1990'
+  traits:
+  - Personable
+  properties:
+    role: Opposition leader
+    nationality: British
+    lifecycle.nonstandard.confronted: 1990-11-22 (Opposed by Margaret in her final
+      Commons speech on no-confidence motion)
+  associations:
+  - entity_ref: Margaret Thatcher
+    edge_type: opposed
+    confidence: null
+- id: person-john-major
+  name: John Major
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: '1990'
+  traits:
+  - Personable
+  properties:
+    role: Prime Minister
+    successor_status: successor to Margaret Thatcher
+    relationship_to_margaret: criticized by her
+    lifecycle.nonstandard.criticized: 1990~ (Margaret criticized Major's government
+      for European policy)
+  associations:
+  - entity_ref: European policy
+    edge_type: pursues
+    confidence: null
+- id: person-mark
+  name: Mark
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1953-08-15'
+  traits:
+  - Personable
+  properties:
+    role: son of Margaret, businessman
+    occupation: business ventures
+    birth_date: '1953-08-15'
+    sibling: Carol
+    lifecycle.born: 1953-08-15 (twin birth with Carol)
+    lifecycle.nonstandard.convicted: 19?? (involvement in attempted coup in Equatorial
+      Guinea)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Carol
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: attempted coup in Equatorial Guinea
+    edge_type: participated
+    confidence: null
+- id: person-carol
+  name: Carol
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: '1953-08-15'
+  traits:
+  - Personable
+  properties:
+    role: daughter of Margaret, writer
+    occupation: writer
+    birth_date: '1953-08-15'
+    sibling: Mark
+    lifecycle.born: 1953-08-15 (twin birth with Mark)
+    lifecycle.nonstandard.published-book: 19?? (wrote about growing up in Margaret's
+      shadow)
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Carol's book
+    edge_type: created-by
+    confidence: null
+- id: person-norman-tebbit
+  name: Norman Tebbit
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.3
+  valid_from: '1984-10-12'
+  traits:
+  - Personable
+  properties:
+    role: Cabinet Minister
+    occupation: Politician
+    lifecycle.nonstandard.injured-bombing: 1984-10-12 (Grand Hotel, Brighton; pulled
+      from rubble)
+  associations:
+  - entity_ref: Brighton
+    edge_type: at
+    confidence: null
+  - entity_ref: Brighton bombing
+    edge_type: participated
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: collaborated-with
+    confidence: null
+- id: person-margaret-tebbit
+  name: Margaret Tebbit
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.5
+  valid_from: '1984-10-12'
+  traits:
+  - Personable
+  properties:
+    role: Spouse of Norman Tebbit
+    occupation: Unknown
+    lifecycle.nonstandard.paralysed-bombing: 1984-10-12 (Grand Hotel, Brighton; permanently
+      paralysed in bombing attack)
+  associations:
+  - entity_ref: Norman Tebbit
+    edge_type: married-to
+    confidence: null
+- id: person-sir-anthony-berry
+  name: Sir Anthony Berry
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 0.0
+    dominance: -1.0
+  valid_from: '1984-10-12'
+  valid_until: '1984-10-12'
+  traits:
+  - Personable
+  properties:
+    role: MP
+    occupation: Member of Parliament
+    lifecycle.died: 1984-10-12 (Grand Hotel, Brighton bombing)
+  associations:
+  - entity_ref: Brighton bombing
+    edge_type: caused-by
+    confidence: null
+- id: person-airey-neave
+  name: Airey Neave
+  properties:
+    role: war hero and political campaign manager
+    relationship_to_margaret: trusted advisor and campaign manager for 1975 leadership
+      challenge
+    death: assassinated by INLA in March 1979
+    significance: one of few people Margaret trusted with genuine doubts; understood
+      her beyond public performance
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: championed
+    confidence: null
+- id: person-willie-whitelaw
+  name: Willie Whitelaw
+  properties:
+    role: Cabinet colleague of Margaret Thatcher
+    period: 1979-1983+
+    relationship_to_thatcher: experienced her leadership as demanding force rather
+      than consultation; tested by her argumentative style
+  associations:
+  - entity_ref: Implement fair and equalizing fiscal policy
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Cabinet
+    edge_type: participated
+    confidence: null
+- id: person-nigel-lawson
+  name: Nigel Lawson
+  properties:
+    role: Cabinet colleague of Margaret Thatcher
+    period: 1979-1983+
+    relationship_to_thatcher: experienced her leadership as demanding force rather
+      than consultation; shared conviction in economic restructuring
+  associations:
+  - entity_ref: Implement fair and equalizing fiscal policy
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Sustain the larger political project (Thatcherism/transformation)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Willie Whitelaw
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Norman Tebbit
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: contradicts
+    confidence: null
+- id: person-alan-walters
+  name: Alan Walters
+  properties:
+    role: Economic advisor to Margaret Thatcher
+    relationship: Parallel economic counsel to Margaret Thatcher, maintained alongside
+      Chancellor Nigel Lawson
+    significance: His position as alternative advisor created conflict with Nigel
+      Lawson and contributed to Lawson's resignation in October 1989
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Nigel Lawson
+    edge_type: collaborated-with
+    confidence: null
+- id: person-tony-blair
+  name: Tony Blair
+  properties:
+    role: Political opponent and successor
+    context: Leader of New Labour who accepted Thatcher's economic framework while
+      claiming to reject her philosophy

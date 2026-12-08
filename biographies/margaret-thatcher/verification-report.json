@@ -1,0 +1,776 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-08T08:52:29.599962+00:00",
+  "summary": {
+    "total_findings": 53,
+    "critical": 15,
+    "fixable": 2,
+    "warning": 35,
+    "info": 1,
+    "gate": "FAIL"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'the Falkland Islands'",
+      "count": 2,
+      "details": {
+        "reference": "the Falkland Islands",
+        "affected_edges": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Maintain individual control and avoid uncertainty (goal, thematic, avoidance)'",
+      "count": 2,
+      "details": {
+        "reference": "Maintain individual control and avoid uncertainty (goal, thematic, avoidance)",
+        "affected_edges": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'The Bruges Speech (project, 1 mentions, tier: gap-sweep)'",
+      "count": 3,
+      "details": {
+        "reference": "The Bruges Speech (project, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'the College of Europe (organisation, 1 mentions, tier: peripheral)'",
+      "count": 1,
+      "details": {
+        "reference": "the College of Europe (organisation, 1 mentions, tier: peripheral)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Bruges (place, 1 mentions, tier: peripheral)'",
+      "count": 1,
+      "details": {
+        "reference": "Bruges (place, 1 mentions, tier: peripheral)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'the Conservative Party (organisation, 3 mentions, tier: supporting)'",
+      "count": 4,
+      "details": {
+        "reference": "the Conservative Party (organisation, 3 mentions, tier: supporting)",
+        "affected_edges": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Lawson (person, 7 mentions, tier: central)'",
+      "count": 1,
+      "details": {
+        "reference": "Lawson (person, 7 mentions, tier: central)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Heseltine (person, 2 mentions, tier: supporting)'",
+      "count": 1,
+      "details": {
+        "reference": "Heseltine (person, 2 mentions, tier: supporting)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Howe (person, 1 mentions, tier: gap-sweep)'",
+      "count": 1,
+      "details": {
+        "reference": "Howe (person, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Falklands (organisation, 5 mentions, tier: central)'",
+      "count": 1,
+      "details": {
+        "reference": "Falklands (organisation, 5 mentions, tier: central)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Britain (place, 7 mentions, tier: central)'",
+      "count": 1,
+      "details": {
+        "reference": "Britain (place, 7 mentions, tier: central)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Brussels (place, 3 mentions, tier: supporting)'",
+      "count": 1,
+      "details": {
+        "reference": "Brussels (place, 3 mentions, tier: supporting)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F013",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Delors (organisation, 2 mentions, tier: supporting)'",
+      "count": 1,
+      "details": {
+        "reference": "Delors (organisation, 2 mentions, tier: supporting)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F014",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'European integration (concept, 1 mentions, tier: gap-sweep)'",
+      "count": 1,
+      "details": {
+        "reference": "European integration (concept, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F015",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'the falkland islands'",
+      "count": 1,
+      "details": {
+        "reference": "the falkland islands",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F016",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "116 goal nodes (warn threshold: 60)",
+      "count": 116,
+      "details": {
+        "entity_type": "goal",
+        "count": 116,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F017",
+      "category": "subject_alignment",
+      "severity": "FIXABLE",
+      "source_stage": "extraction",
+      "fix_level": "post_processing",
+      "fix_description": "Memory subject 'Margaret' \u2192 'Margaret Thatcher'",
+      "count": 122,
+      "details": {
+        "alias": "Margaret",
+        "canonical": "Margaret Thatcher",
+        "affected_memories": 122
+      },
+      "fixed": false
+    },
+    {
+      "id": "F018",
+      "category": "subject_alignment",
+      "severity": "FIXABLE",
+      "source_stage": "extraction",
+      "fix_level": "post_processing",
+      "fix_description": "Memory subject 'Denis' \u2192 'Denis Thatcher'",
+      "count": 7,
+      "details": {
+        "alias": "Denis",
+        "canonical": "Denis Thatcher",
+        "affected_memories": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Oxford University' not found in nodes",
+      "count": 4,
+      "details": {
+        "subject": "Oxford University",
+        "affected_memories": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'parent-of'",
+      "count": 10,
+      "details": {
+        "edge_type": "parent-of",
+        "occurrences": 10
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embodies'",
+      "count": 11,
+      "details": {
+        "edge_type": "embodies",
+        "occurrences": 11
+      },
+      "fixed": false
+    },
+    {
+      "id": "F022",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'influenced-by'",
+      "count": 36,
+      "details": {
+        "edge_type": "influenced-by",
+        "occurrences": 36
+      },
+      "fixed": false
+    },
+    {
+      "id": "F023",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'taught-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "taught-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F024",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'child-of'",
+      "count": 5,
+      "details": {
+        "edge_type": "child-of",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F025",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'married-to'",
+      "count": 5,
+      "details": {
+        "edge_type": "married-to",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F026",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exemplifies'",
+      "count": 16,
+      "details": {
+        "edge_type": "exemplifies",
+        "occurrences": 16
+      },
+      "fixed": false
+    },
+    {
+      "id": "F027",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'motivated-by'",
+      "count": 3,
+      "details": {
+        "edge_type": "motivated-by",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F028",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'opposed-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "opposed-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F029",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contributed-to'",
+      "count": 2,
+      "details": {
+        "edge_type": "contributed-to",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F030",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'specialised-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "specialised-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F031",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'won-seat-at'",
+      "count": 1,
+      "details": {
+        "edge_type": "won-seat-at",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F032",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'member-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "member-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F033",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'served-under'",
+      "count": 1,
+      "details": {
+        "edge_type": "served-under",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F034",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'resulted-in'",
+      "count": 4,
+      "details": {
+        "edge_type": "resulted-in",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F035",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contradicts'",
+      "count": 19,
+      "details": {
+        "edge_type": "contradicts",
+        "occurrences": 19
+      },
+      "fixed": false
+    },
+    {
+      "id": "F036",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'challenged'",
+      "count": 3,
+      "details": {
+        "edge_type": "challenged",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F037",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'championed'",
+      "count": 1,
+      "details": {
+        "edge_type": "championed",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F038",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'concurrent-with'",
+      "count": 9,
+      "details": {
+        "edge_type": "concurrent-with",
+        "occurrences": 9
+      },
+      "fixed": false
+    },
+    {
+      "id": "F039",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embodied-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "embodied-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F040",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'treated-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "treated-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F041",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'occasion'",
+      "count": 2,
+      "details": {
+        "edge_type": "occasion",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F042",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'trusted-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "trusted-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F043",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embodied'",
+      "count": 1,
+      "details": {
+        "edge_type": "embodied",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F044",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'defended'",
+      "count": 1,
+      "details": {
+        "edge_type": "defended",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F045",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'preceded-by'",
+      "count": 4,
+      "details": {
+        "edge_type": "preceded-by",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F046",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'opposed'",
+      "count": 1,
+      "details": {
+        "edge_type": "opposed",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F047",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'revealed-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "revealed-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F048",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'caused-by'",
+      "count": 3,
+      "details": {
+        "edge_type": "caused-by",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F049",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'sibling-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "sibling-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F050",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'succeeded-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "succeeded-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F051",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'motivates'",
+      "count": 1,
+      "details": {
+        "edge_type": "motivates",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F052",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'misjudged'",
+      "count": 1,
+      "details": {
+        "edge_type": "misjudged",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F053",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'prediction'",
+      "count": 1,
+      "details": {
+        "type": "prediction",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "vocabulary_content_domain",
+    "vocabulary_content_subdomain",
+    "vocabulary_motivation_origin"
+  ]
+}

@@ -1,0 +1,264 @@
+type: activity
+entries:
+- id: activity-political-meetings
+  name: Political meetings
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1925~
+  activity_type: civic/political engagement
+  date: 1925~1935~
+  place_ref: Grantham
+- id: activity-elocution-contests
+  name: Elocution contests
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 1925~
+  activity_type: competitive speech competition
+  date: 1925~1935~
+  place_ref: Grantham
+- id: activity-margaret-and-denis-s-marriage
+  name: Margaret and Denis's marriage
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.65
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '1949'
+  activity_type: partnership
+  date: 1949 onwards
+  associations:
+  - entity_ref: Build a partnership based on complementarity rather than equality
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Create a foundation for public achievement and career success
+    edge_type: enables
+    confidence: null
+- id: activity-backbencher-role
+  name: backbencher role
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: '1959'
+  date: '1959'
+  place_ref: Parliament
+- id: activity-barrister-qualification
+  name: barrister qualification
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: '1953'
+  date: '1953'
+  associations:
+  - entity_ref: Study law, specifically tax law
+    edge_type: contributed-to
+    confidence: null
+- id: activity-parliamentary-candidacy-campaigns
+  name: parliamentary candidacy campaigns
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: '1950'
+  valid_until: '1951'
+  place_ref: Dartford
+- id: activity-education-secretary-tenure
+  name: Education Secretary tenure
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1970'
+  valid_until: '1974'
+  associations:
+  - entity_ref: free school milk withdrawal
+    edge_type: resulted-in
+    confidence: null
+- id: activity-miners-strike-of-1984-85
+  name: Miners' strike of 1984–85
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.6
+  valid_from: 1984-03
+  valid_until: 1985-03
+  date: 1984-1985
+  place_ref: Uneconomic coal pits
+  associations:
+  - entity_ref: Picket lines
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Falkland Islands conflict
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Traditional industries
+    edge_type: exemplifies
+    confidence: null
+- id: activity-falkland-islands-conflict
+  name: Falkland Islands conflict
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: 1982-04
+  valid_until: 1982-06
+  date: '1982'
+  participants:
+  - entity_ref: Margaret Hilda Roberts
+  place_ref: the Falkland Islands
+  associations:
+  - entity_ref: Secure electoral victory and public legitimacy
+    edge_type: resulted-in
+    confidence: null
+- id: activity-picket-lines
+  name: Picket lines
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: 1984-03
+  valid_until: 1985-03
+  date: 1984-1985
+- id: activity-the-cold-war
+  name: The Cold War
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: '1947'
+  valid_until: '1991'
+  date: 1947-1991
+- id: activity-prime-minister-s-questions
+  name: Prime Minister's Questions
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: '1990-11-22'
+  activity_type: parliamentary procedure
+  date: '1990-11-22'
+- id: activity-leadership-challenge
+  name: leadership challenge
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '1990-11-20'
+  valid_until: '1990-11-22'
+  activity_type: political contest
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: occasion
+    confidence: null
+- id: activity-csce-summit
+  name: CSCE summit
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1990-11-20'
+  activity_type: International conference
+  date: '1990-11-20'
+  place_ref: Paris
+- id: activity-leadership-confidence-ballot
+  name: Leadership confidence ballot
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1990-11-20'
+  activity_type: Political election
+  date: '1990-11-20'
+  participants:
+  - entity_ref: Margaret Thatcher
+- id: activity-margaret-s-funeral
+  name: Margaret's funeral
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '2013-04-17'
+  date: '2013-04-17'
+  place_ref: St Paul's Cathedral
+- id: activity-attempted-coup-in-equatorial-guinea
+  name: attempted coup in Equatorial Guinea
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: 19??
+  activity_type: coup attempt
+  date: 19??
+  place_ref: Equatorial Guinea
+- id: activity-deindustrialisation
+  name: deindustrialisation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.8
+- id: activity-conservative-party-conference
+  name: Conservative Party Conference
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.95
+    dominance: -0.3
+  valid_from: '1984-10-12'
+  activity_type: Political conference
+  date: '1984-10-12'
+  place_ref: Grand Hotel
+- id: activity-brighton-bombing
+  name: Brighton bombing
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 1.0
+    dominance: -0.8
+  valid_from: '1984-10-12'
+  activity_type: Terrorist attack
+  date: '1984-10-12'
+  place_ref: Grand Hotel
+  associations:
+  - entity_ref: post-traumatic stress
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Interpret disagreement as disloyalty and respond with withdrawal of
+      trust
+    edge_type: motivated-by
+    confidence: null
+- id: activity-st-francis-of-assisi-prayer
+  name: St. Francis of Assisi prayer
+  place_ref: Downing Street
+  associations:
+  - entity_ref: Margaret Hilda Roberts
+    edge_type: created-by
+    confidence: null
+- id: event-1983-general-election
+  name: 1983 general election
+  participants:
+  - entity_ref: Margaret Hilda Roberts
+- id: event-poll-tax-riots
+  name: poll tax riots
+  place_ref: London
