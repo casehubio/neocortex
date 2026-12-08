@@ -1,0 +1,1456 @@
+type: relationship
+entries:
+- id: person-emperor-taizong
+  name: Emperor Taizong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 1.0
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    title: Emperor
+    dynasty: Chinese imperial court
+    role: supreme authority of harem system
+    lifecycle.nonstandard.noticed-wu-zetian: YYYY~ (recognized her intelligence rather
+      than beauty alone)
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: at
+    confidence: null
+  - entity_ref: Develop skill in reading and predicting human behavior
+    edge_type: enables
+    confidence: null
+  - entity_ref: Tang Dynasty
+    edge_type: ruled
+    confidence: null
+  - entity_ref: competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: China
+    edge_type: ruled
+    confidence: null
+  - entity_ref: The Imperial Palace
+    edge_type: at
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Imperial Palace
+    edge_type: lives-at
+    confidence: null
+- id: person-wu-shihuo
+  name: Wu Shihuo
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    status: minor official
+    daughter: Wu Zetian
+    nationality: Chinese
+    lifecycle.nonstandard.sent-daughter-to-palace: YYYY~ (daughter Wu Zetian entered
+      imperial harem at age 14)
+  associations:
+  - entity_ref: Tang Dynasty
+    edge_type: championed
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: parent-of
+    confidence: null
+- id: person-lady-yang
+  name: Lady Yang
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    emotional_response: wept at daughter's departure
+    role: mother figure
+    relationship_to_wu_zetian: likely mother or close female relative
+    lifecycle.nonstandard.farewell: YYYY~ (wept as Wu Zetian entered the palace)
+  associations:
+  - entity_ref: Wu Shihuo
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Hongnong
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Wu Shihuo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Wu Yuanqing
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Wu Yuanshuang
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Imperial Palace
+    edge_type: lives-at
+    confidence: null
+- id: person-taizong
+  name: Taizong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: UNKNOWN
+  valid_until: '649'
+  traits:
+  - Personable
+  properties:
+    role: Emperor of Tang Dynasty
+    occupation: emperor, warrior, philosopher
+    nationality: Chinese
+    descriptor: perhaps the greatest emperor the Tang would produce
+    lifecycle.died: UNKNOWN~ (death pressed upon Wu Zetian's consciousness as imminent
+      threat)
+    lifecycle.nonstandard.seized-throne: UNKNOWN~ (killed his brothers to seize the
+      throne)
+    lifecycle.nonstandard.health-declined: UNKNOWN~ (increasingly ill in his later
+      years)
+- id: person-li-zhi
+  name: Li Zhi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 628~
+  traits:
+  - Personable
+  properties:
+    title: Crown Prince, later Emperor Gaozong
+    age_relative_to_wu_zetian: four years younger
+    character: gentle, uncertain, indecisive
+    relationship_to_taizong: son
+    relationship_to_wu_zetian: drawn to her, later concubine
+    lifecycle.nonstandard.became_emperor: 649 (Upon death of Taizong, took title Emperor
+      Gaozong)
+- id: person-empress-wang
+  name: Empress Wang
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 640~
+  valid_until: 0655~
+  traits:
+  - Personable
+  properties:
+    role: empress consort
+    occupation: imperial harem player
+    nationality: Chinese
+    children: '[]'
+    lifecycle.died: 0655-10~ (Killed on Wu Zetian's orders, allegedly mutilated and
+      placed in wine jars)
+    lifecycle.nonstandard.became-empress: 640~ (Married to Emperor Gaozong)
+    lifecycle.nonstandard.accused-of-murder: 654 (Blamed by Wu Zetian for death of
+      Princess Anding)
+    lifecycle.nonstandard.deposed: 0655-10 (Removed from position of Empress)
+    lifecycle.nonstandard.imprisoned: 0655-10 (Imprisoned following deposition)
+  associations:
+  - entity_ref: Emperor Gaozong
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Imperial Harem
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: death of Princess Anding
+    edge_type: participated
+    confidence: null
+  - entity_ref: witchcraft accusation
+    edge_type: accused-of
+    confidence: null
+  - entity_ref: Consort Xiao
+    edge_type: concurrent-with
+    confidence: null
+- id: person-emperor-gaozong
+  name: Emperor Gaozong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '649'
+  valid_until: '683'
+  traits:
+  - Personable
+  properties:
+    role: emperor
+    occupation: Tang Dynasty ruler
+    nationality: Chinese
+    reign: 649-683
+    lifecycle.nonstandard.began-reign: 649 (Tang Dynasty emperor)
+    lifecycle.nonstandard.fathered-son: 652 (Birth of Li Hong with Wu Zetian)
+  associations:
+  - entity_ref: Emperor Taizong
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Confucian Taboo Against Marrying Father's Concubine
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: The Imperial Palace
+    edge_type: at
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: deposed
+    confidence: null
+  - entity_ref: strokes
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: audience hall
+    edge_type: at
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: married-to
+    confidence: null
+- id: person-consort-xiao
+  name: Consort Xiao
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: 0.1
+  valid_from: 645~
+  valid_until: 0655~
+  traits:
+  - Personable
+  properties:
+    role: imperial consort
+    occupation: concubine, harem favourite
+    nationality: Chinese
+    children: '[''unnamed son'']'
+    lifecycle.died: 0655-10~ (Killed on Wu Zetian's orders, allegedly mutilated and
+      placed in wine jars)
+    lifecycle.nonstandard.became-consort: 645~ (Favored by Emperor Gaozong)
+    lifecycle.nonstandard.bore-son: 650~ (Son born to Consort Xiao)
+    lifecycle.nonstandard.deposed: 0655-10 (Removed from imperial position)
+    lifecycle.nonstandard.imprisoned: 0655-10 (Imprisoned following deposition)
+  associations:
+  - entity_ref: Emperor Gaozong
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Imperial Harem
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: witchcraft accusation
+    edge_type: accused-of
+    confidence: null
+- id: person-li-hong
+  name: Li Hong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: '652'
+  valid_until: '0675'
+  traits:
+  - Personable
+  properties:
+    role: prince, heir
+    occupation: imperial prince
+    nationality: Chinese
+    father: Emperor Gaozong
+    mother: Wu Zetian
+    lifecycle.born: 652 (Son of Emperor Gaozong and Wu Zetian)
+    lifecycle.died: '0675 (Official cause: illness; historians suspect poison; age
+      23)'
+    lifecycle.nonstandard.honored: 0675 (Given elaborate funerary honours exceeding
+      normal crown prince protocol)
+    lifecycle.nonstandard.opposed-wu-zetian: 0670~ (moral conviction against mother's
+      policies)
+- id: person-princess-anding
+  name: Princess Anding
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -1.0
+  valid_from: 653~
+  valid_until: '654'
+  traits:
+  - Personable
+  properties:
+    role: imperial princess
+    nationality: Chinese
+    father: Emperor Gaozong
+    mother: Wu Zetian
+    lifecycle.born: 653~ (Daughter of Emperor Gaozong and Wu Zetian)
+    lifecycle.died: 654 (Death of infant princess; circumstances disputed)
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Emperor Gaozong
+    edge_type: child-of
+    confidence: null
+- id: person-wu-zetian-s-father
+  name: Wu Zetian's father
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 620~
+  valid_until: 630~
+  traits:
+  - Personable
+  properties:
+    relationship: father of Wu Zetian
+    nationality: Chinese
+    lifecycle.died: 630~ (Death affected Wu Zetian's psychological development)
+  associations:
+  - entity_ref: Wu Shihuo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Lady Yang
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Understand how power actually works versus Confucian theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and demonstrate intellectual capability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Learn to navigate court politics and social hierarchy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve independent self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain strategic obscurity through carefully managed self-presentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Wu Shihuo
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Lady Yang
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Emperor Taizong
+    edge_type: at
+    confidence: null
+  - entity_ref: Imperial Palace
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Imperial Harem
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: cairen
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Learn to navigate court politics and social hierarchy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and maintain an intelligence network for political security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure the emperor's attention and favor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain strategic obscurity through carefully managed self-presentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and demonstrate intellectual capability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape constraints of gender and low birth status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop a coherent theory of graduated escalation and governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish emotional detachment and rational calculation as strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Information as Political Currency
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Theory of Graduated Escalation and Governance
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Taming of the Wild Horse
+    edge_type: participated
+    confidence: null
+  - entity_ref: Develop skill in reading and predicting human behavior
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a reputation for competence and usefulness as a path to power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand how power actually works versus Confucian theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend dependence on romantic affection for security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emperor Taizong
+    edge_type: studied
+    confidence: null
+  - entity_ref: imperial court audiences
+    edge_type: participated
+    confidence: null
+  - entity_ref: Wu Zetian's reputation for competence
+    edge_type: created-by
+    confidence: null
+  - entity_ref: competence
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: usefulness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emperor Taizong
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The Convent
+    edge_type: at
+    confidence: null
+  - entity_ref: Network of Relationships and Reputation-Building
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Escape the convent and return to power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain visibility and usefulness to authority figures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain visibility and usefulness to authority figures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage and contain aristocratic and scholarly opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Refuse undesired outcomes through personal agency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate relationships with decision-makers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master the art of strategic deception and appearance management
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Wu Zetian's Strategy of Essential Indispensability
+    edge_type: embodied-by
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Consort Xiao
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Emperor Gaozong
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: child-of
+    confidence: null
+  - entity_ref: The Convent
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: death of Princess Anding
+    edge_type: participated
+    confidence: null
+  - entity_ref: Consolidate power within the imperial harem through strategic positioning
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master the art of strategic deception and appearance management
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate Empress Wang as a political rival
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure maternal advantage through bearing the emperor's sons
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and maintain an intelligence network for political security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend the limitations imposed by the emperor's desire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Leverage emotion instrumentally without losing authentic feeling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Chinese imperial harem politics
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: replaced
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: ordered-execution-of
+    confidence: null
+  - entity_ref: Consort Xiao
+    edge_type: ordered-execution-of
+    confidence: null
+  - entity_ref: Secure imperial throne and eliminate threats to power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project decisive, calculated authority to the court
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Neutralize political opposition through delayed, indirect punishment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process psychological guilt and moral cost of necessary actions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve karmic purification and spiritual absolution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Buddhism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Chang'an
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: Luoyang
+    edge_type: relocated-to
+    confidence: null
+  - entity_ref: Establish centralized control over imperial capital and resources
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Imperial Court
+    edge_type: commands
+    confidence: null
+  - entity_ref: Emperor Gaozong
+    edge_type: married-to
+    confidence: null
+  - entity_ref: strokes
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: audience hall
+    edge_type: at
+    confidence: null
+  - entity_ref: silk screen
+    edge_type: at
+    confidence: null
+  - entity_ref: examination system reform
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Imperial Bureaucratic Reform
+    edge_type: created-by
+    confidence: null
+  - entity_ref: imperial intelligence network
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Shangguan Yi
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: gap between appearance and reality
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Consolidate power within the imperial harem through strategic positioning
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate institutional barriers to direct power recognition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Merit-based bureaucratic reform
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and maintain an intelligence network for political security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Deter and eliminate threats to her power base
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional and psychological control over Gaozong
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish competence as the governing principle over aristocratic
+      pedigree
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bridge the gap between reality and appearance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emperor Gaozong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Two Sages
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Crown Prince Li Hong
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Shangguan Yi Affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: China
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Examination System Expansion
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Agricultural Reforms
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Western Border Military Management
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Patronage of Arts and Scholarship
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Court Governance Routine
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate institutional barriers to direct power recognition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain empire stability through military and diplomatic management
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Patronize and commission cultural and intellectual works
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement comprehensive agricultural reforms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal safety and control through psychological distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Domesticate anxiety into functional alertness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Elevate loyal advisors from humble backgrounds
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage relationship with Li Hong despite power conflicts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Honor Li Hong's memory through elaborate funerary rites
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Crown Prince Li Xian
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Emperor Zhongzong
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Emperor Ruizong
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Neutralize threats from powerful sons
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve maternal love while exercising authoritarian control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain internal narrative as just ruler rather than child-destroyer
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage grief through religious observance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure heirs remain powerless placeholders
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Compartmentalisation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Religious observances
+    edge_type: participated
+    confidence: null
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish legitimate genealogical and historical precedent for female
+      rule
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure lasting political legitimacy through religious authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage and contain aristocratic and scholarly opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve karmic purification and spiritual absolution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Celebrate and commemorate the founding of the Zhou Dynasty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive as an unprecedented political experiment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secret Police Network
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Lai Junchen
+    edge_type: championed
+    confidence: null
+  - entity_ref: Zhou Xing
+    edge_type: championed
+    confidence: null
+  - entity_ref: Establish and deploy an effective secret police surveillance apparatus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate perceived threats through state terror and execution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain internal narrative as just ruler rather than child-destroyer
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve empire functionality and bureaucratic capacity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate perceived threats through state terror and execution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain internal narrative as just ruler rather than child-destroyer
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Terror as Political Tool
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Compartmentalisation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Buddhist convents
+    edge_type: at
+    confidence: null
+  - entity_ref: Karma
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Merit
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Offset karmic debt through merit accumulation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Commission and construct sacred Buddhist spaces
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Legitimate imperial authority through Buddhist theology
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve spiritual redemption through Buddhist practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve spiritual redemption through Buddhist practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sutras
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Great Cloud Sutra
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Longmen Grottoes
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Vairocana Buddha
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Monks
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Enlightenment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bodhisattva
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Zhang Yizhi
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Zhang Changzong
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Confucian historians
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Wu Zetian's court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Wu Zetian's intelligence network
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: loss of bodily control
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: pleasure without calculation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: vulnerability and loss of invulnerability
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Be treated as a woman rather than an emperor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape transactional relationship patterns and strategic isolation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage physical deterioration as an instrumental problem rather than
+      cause for rest
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain power and strategic control within political succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: corruption of the Zhang brothers
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Experience pleasure and personal gratification
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Zhang brothers
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Abdication of Wu Zetian
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Small palace confinement
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Zetian Dasheng (Great Sage title)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Challenge and transcend gender norms constraining women's power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create a contested, undeniable historical record through strategic
+      ambiguity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and predict human behavior through systematic intelligence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid powerlessness and irrelevance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain dignified composure in defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Erasure (historical)
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Theory of mind
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Understand and predict human behavior through systematic intelligence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political control and strategic dominance through superior
+      information
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional connection and genuine understanding with those
+      around her
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Model all human motivation through self-interest framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal safety and control through psychological distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the burden and loneliness of power through human connection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Continuous intelligence operation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Eunuch network
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Copper Urn
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Blind spot regarding non-self-interested motivations
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Loneliness
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Maintain political control and strategic dominance through superior
+      information
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project awe and respect through environmental design and hierarchical
+      positioning
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize mental sharpness and decision-making quality through disciplined
+      daily routines
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain personal vigilance and readiness through restricted sleep
+      and sparse eating
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political control and strategic dominance through superior
+      information
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage physical deterioration as an instrumental problem rather than
+      cause for rest
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build enduring institutions and systems that reflect personal vision
+      and control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Di Renjie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Wei Yuanzhong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Yao Chong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: harem
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: examination system reform
+    edge_type: created-by
+    confidence: null
+  - entity_ref: administrative reforms
+    edge_type: created-by
+    confidence: null
+  - entity_ref: intelligence network
+    edge_type: created-by
+    confidence: null
+  - entity_ref: hypervigilance
+    edge_type: embodied-by
+    confidence: null
+  - entity_ref: architecture of control
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Qianling Mausoleum
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Wu Zetian's Stele
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Challenge and transcend gender norms constraining women's power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge and transcend gender norms constraining women's power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create a contested, undeniable historical record through strategic
+      ambiguity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create a contested, undeniable historical record through strategic
+      ambiguity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend moral judgment through demonstration of concrete achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create a contested, undeniable historical record through strategic
+      ambiguity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Imperial Bureaucratic Reform
+    edge_type: participated
+    confidence: null
+  - entity_ref: Border Expansion
+    edge_type: participated
+    confidence: null
+  - entity_ref: Historical Judgment and Legacy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Erasure (fear of historical erasure)
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: The Imperial Palace
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Consort Xiao
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Lai Junchen
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Zhou Xing
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Buddhism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tang Dynasty
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Zhou Dynasty
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Female Rule in China
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Empress Wang
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: aristocratic families
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Emperor Taizong
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Confucian virtue
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: competence
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Buddhist convents
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Buddhist convents
+    edge_type: at
+    confidence: null
+  - entity_ref: Wu Zetian's Estate
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Confucian Taboo Against Marrying Father's Concubine
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Wu Zetian's Strategy of Essential Indispensability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure crown prince's competent governance capability
+    edge_type: pursues
+    confidence: null
+- id: person-gaozong
+  name: Gaozong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.7
+  valid_from: 0650~
+  valid_until: 0683
+  traits:
+  - Personable
+  properties:
+    role: Emperor of China
+    occupation: Ruler
+    title: Emperor
+    lifecycle.born: 0628~ (China)
+    lifecycle.died: 0683 (China)
+    lifecycle.nonstandard.deposed-empress: 0655-10 (Deposed Empress Wang and elevated
+      Wu Zetian)
+    lifecycle.nonstandard.illness-onset: YYYY~ (Series of strokes beginning in late
+      twenties; blinding headaches, dizziness, visual impairment)
+    lifecycle.nonstandard.deposition-attempt-reversed: 664 (Issued decree to depose
+      Wu Zetian then backed down after confrontation)
+    lifecycle.nonstandard.began-joint-governance: 0670~ (Formalized as 'Two Sages'
+      with Wu Zetian)
+- id: person-shangguan-yi
+  name: Shangguan Yi
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.8
+  valid_from: '664'
+  valid_until: '664'
+  traits:
+  - Personable
+  properties:
+    title: Chancellor
+    role: Imperial advisor
+    nationality: Chinese
+    gender: male
+    lifecycle.died: 664 (Executed by Wu Zetian's orders along with entire family)
+    lifecycle.nonstandard.conceived-deposition-plan: 664 (Convinced Gaozong to issue
+      decree deposing Wu Zetian based on Confucian principle)
+    lifecycle.nonstandard.involved-in-affair: 0670~ (Shangguan Yi affair marked end
+      of pretence of shared governance)
+  associations:
+  - entity_ref: Emperor Gaozong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Confucian principle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Shangguan Yi Affair
+    edge_type: participated
+    confidence: null
+- id: person-li-xian
+  name: Li Xian
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.5
+  valid_from: 0656~
+  valid_until: 0684
+  traits:
+  - Personable
+  properties:
+    role: Crown prince, second son of Wu Zetian
+    occupation: Political figure
+    lifecycle.born: 0656~ (China)
+    lifecycle.died: 0684 (Remote southwest, forced suicide)
+    lifecycle.nonstandard.deposed: 0680 (China)
+- id: person-li-dan
+  name: Li Dan
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.5
+    dominance: -0.8
+  valid_from: 0662~
+  traits:
+  - Personable
+  properties:
+    role: Emperor Ruizong, fourth son of Wu Zetian
+    occupation: Emperor
+    lifecycle.born: 0662~ (China)
+    lifecycle.nonstandard.became emperor: 0684~ (After Li Zhe's deposition)
+- id: person-li-zhe-s-wife-s-father
+  name: Li Zhe's wife's father
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 0684
+  traits:
+  - Personable
+  properties:
+    role: Chancellor candidate, father of Li Zhe's wife
+    lifecycle.nonstandard.appointed: 0684 (As chancellor candidate by Li Zhe)
+  associations:
+  - entity_ref: Li Zhe's wife's father
+    edge_type: parent-of
+    confidence: null
+- id: person-lai-junchen
+  name: Lai Junchen
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 0685~
+  valid_until: 0697
+  traits:
+  - Personable
+  properties:
+    role: chief administrator of secret police
+    occupation: interrogator, enforcer
+    characteristics: talented sadist, elevated from obscurity
+    lifecycle.nonstandard.elevated to power: 0685~ (raised from obscurity by Wu Zetian
+      to lead secret police)
+    lifecycle.nonstandard.arrested: 0697 (turned on by Wu Zetian as system became
+      counterproductive)
+    lifecycle.nonstandard.executed: 0697 (executed with the same interrogation methods
+      he had used on others)
+  associations:
+  - entity_ref: Interrogation Manual
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secret Police Network
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Zhou Xing
+    edge_type: collaborated-with
+    confidence: null
+- id: person-zhou-xing
+  name: Zhou Xing
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 0685~
+  valid_until: 0697
+  traits:
+  - Personable
+  properties:
+    role: chief administrator of secret police
+    occupation: interrogator, enforcer
+    characteristics: talented sadist, elevated from obscurity
+    lifecycle.nonstandard.elevated to power: 0685~ (raised from obscurity by Wu Zetian
+      to lead secret police)
+    lifecycle.nonstandard.executed: 0697 (met fate similar to Lai Junchen; executed
+      with his own methods)
+  associations:
+  - entity_ref: Interrogation Manual
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secret Police Network
+    edge_type: collaborated-with
+    confidence: null
+- id: person-monks
+  name: Monks
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 0638~
+  traits:
+  - Personable
+  properties:
+    role: Buddhist religious practitioners
+    occupation: Religious scholars, spiritual advisors
+    significance: Spiritual counselors to Wu Zetian in later life
+    lifecycle.nonstandard.referenced: 0638~ (Buddhist monastic community, present
+      during Wu Zetian's convent residence)
+    lifecycle.nonstandard.supported: 0675~ (Wu Zetian's patronage of monks through
+      merit-making activities)
+    lifecycle.nonstandard.counseled: 0690~ (Monks answering Wu Zetian's personal spiritual
+      questions about karma and enlightenment)
+- id: person-zhang-yizhi
+  name: Zhang Yizhi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 0697~
+  traits:
+  - Personable
+  properties:
+    role: courtier, companion to Wu Zetian
+    occupation: minor aristocrat
+    family: brother of Zhang Changzong
+    attributes: handsome, charming
+    lifecycle.nonstandard.relationship_began: 0697~ (became infatuation of Wu Zetian)
+  associations:
+  - entity_ref: Zhang Changzong
+    edge_type: sibling-of
+    confidence: null
+- id: person-zhang-changzong
+  name: Zhang Changzong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 0697~
+  traits:
+  - Personable
+  properties:
+    role: courtier, companion to Wu Zetian
+    occupation: minor aristocrat
+    family: brother of Zhang Yizhi
+    attributes: handsome, charming
+    lifecycle.nonstandard.relationship_began: 0697~ (became infatuation of Wu Zetian)
+- id: person-princess-taiping
+  name: Princess Taiping
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 0665~
+  traits:
+  - Personable
+  properties:
+    role: daughter of Wu Zetian, court politician
+    occupation: princess, political strategist
+    family: daughter of Wu Zetian
+    attributes: politically astute, strategic intelligence
+    lifecycle.nonstandard.survived_purges: 0690~ (survived succession crises and secret
+      police era)
+    lifecycle.nonstandard.began_contingency_planning: 0697~ (observed mother's vulnerability
+      and began contingency plans)
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Wu Zetian's court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: vulnerability and loss of invulnerability
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain power and strategic control within political succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive succession crisis and secure dynasty continuity
+    edge_type: pursues
+    confidence: null
+- id: person-zhang-brothers
+  name: Zhang brothers
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: 0695~
+  valid_until: '0705-02-20'
+  traits:
+  - Personable
+  properties:
+    role: Imperial advisors
+    occupation: Court officials
+    relationship: Associates of Wu Zetian
+    status: Executed during coup
+    lifecycle.nonstandard.executed: 0705-02-20 (Beheaded in courtyard by conspirators
+      led by Zhang Jianzhi)
+- id: person-zhang-jianzhi
+  name: Zhang Jianzhi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.7
+  valid_from: '0705-02-20'
+  traits:
+  - Personable
+  properties:
+    role: Chancellor
+    occupation: Political conspirator
+    action: Led coup against Wu Zetian
+    lifecycle.nonstandard.led coup: 0705-02-20 (Led officials and military commanders
+      into palace)
+  associations:
+  - entity_ref: Palace Coup of 705
+    edge_type: created-by
+    confidence: null
+- id: person-di-renjie
+  name: Di Renjie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 0650~
+  traits:
+  - Personable
+  properties:
+    role: Advisor/Official
+    occupation: Court minister
+    action: Urged restoration of Li Zhe as crown prince
+    lifecycle.nonstandard.urged: 0705-02 (Urged restoration of Li Zhe as crown prince)
+    lifecycle.nonstandard.served: 0670~ (served Wu Zetian out of principle)
+  associations:
+  - entity_ref: Restore Tang succession by making Li Zhe crown prince
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop a coherent theory of graduated escalation and governance
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Restore Tang succession by making Li Zhe crown prince
+    edge_type: championed
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Blind spot regarding non-self-interested motivations
+    edge_type: exemplifies
+    confidence: null
+- id: person-wei-yuanzhong
+  name: Wei Yuanzhong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: 0640~
+  traits:
+  - Personable
+  properties:
+    role: minister
+    occupation: imperial official
+    relationship: trusted subordinate of Wu Zetian
+    lifecycle.nonstandard.served: 0680~ (as minister under Wu Zetian)
+- id: person-yao-chong
+  name: Yao Chong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: 0651~
+  traits:
+  - Personable
+  properties:
+    role: minister
+    occupation: imperial official
+    relationship: trusted subordinate of Wu Zetian
+    lifecycle.nonstandard.served: 0690~ (as minister under Wu Zetian)
+- id: person-wu-yuanshuang
+  name: Wu Yuanshuang
+  properties:
+    relationship: Wu Zetian's half-brother (from Wu Shihuo's first marriage)
+    role: co-controller of family estate after Wu Shihuo's death
+    characteristics: treated Lady Yang and her daughters with contempt and resentment
+  associations:
+  - entity_ref: Wu Shihuo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: sibling-of
+    confidence: null
+- id: person-wu-yuanqing
+  name: Wu Yuanqing
+  properties:
+    relationship: Wu Zetian's half-brother (from Wu Shihuo's first marriage)
+    role: co-controller of family estate after Wu Shihuo's death
+    characteristics: treated Lady Yang and her daughters with contempt and resentment
+  associations:
+  - entity_ref: Wu Shihuo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Wu Zetian's father
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Wu Yuanshuang
+    edge_type: sibling-of
+    confidence: null
+- id: person-li-zhe
+  name: Li Zhe
+  properties:
+    role: Third son of Wu Zetian and Gaozong; Emperor Zhongzong briefly in 684
+    relationship_to_wu_zetian: Son
+    key_events: Became Emperor Zhongzong after Gaozong's death in 684; attempted to
+      exercise actual power by appointing his wife's father as chancellor; deposed
+      within six weeks; lived under Wu Zetian's control as a powerless placeholder
+    significance: Demonstrated the pattern of Wu Zetian neutralizing sons who showed
+      independence or attempted real authority

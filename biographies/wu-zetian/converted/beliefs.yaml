@@ -1,0 +1,417 @@
+type: belief
+entries:
+- id: concept-cairen
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.7
+  valid_from: YYYY~
+  description: cairen
+- id: concept-theory-of-graduated-escalation-and-governance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.8
+  valid_from: YYYY~
+  description: Theory of Graduated Escalation and Governance
+- id: concept-information-as-political-currency
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.9
+  valid_from: YYYY~
+  description: Information as Political Currency
+- id: concept-competence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: UNKNOWN
+  description: competence
+  associations:
+  - entity_ref: usefulness
+    edge_type: contributes-to
+    confidence: null
+- id: concept-usefulness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: UNKNOWN
+  description: usefulness
+- id: concept-confucian-virtue
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: UNKNOWN
+  description: Confucian virtue
+  associations:
+  - entity_ref: Understand how power actually works versus Confucian theory
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Emperor Taizong
+    edge_type: exemplifies
+    confidence: null
+- id: concept-imperial-favour
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: UNKNOWN
+  description: imperial favour
+  associations:
+  - entity_ref: Transcend dependence on romantic affection for security
+    edge_type: contradicts
+    confidence: null
+- id: concept-confucian-taboo-against-marrying-father-s-concubine
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 400~
+  description: Confucian Taboo Against Marrying Father's Concubine
+- id: concept-wu-zetian-s-strategy-of-essential-indispensability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: '649'
+  description: Wu Zetian's Strategy of Essential Indispensability
+  associations:
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: enables
+    confidence: null
+- id: concept-chinese-imperial-harem-politics
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 600~
+  description: Chinese imperial harem politics
+- id: concept-witchcraft-accusation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 0655-10
+  description: witchcraft accusation
+  associations:
+  - entity_ref: black magic
+    edge_type: embodied-by
+    confidence: null
+- id: concept-black-magic
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 0655-10
+  description: black magic
+- id: concept-buddhism
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 0600~
+  description: Buddhism
+  associations:
+  - entity_ref: Karma
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Merit
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Enlightenment
+    edge_type: pursues
+    confidence: null
+- id: concept-karmic-purification
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 0665~
+  description: karmic purification
+  associations:
+  - entity_ref: Buddhism
+    edge_type: enables
+    confidence: null
+- id: concept-strokes
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: YYYY~
+  description: strokes
+- id: concept-confucian-principle
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.5
+  valid_from: YYYY~
+  description: Confucian principle
+- id: concept-gap-between-appearance-and-reality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: YYYY~
+  description: gap between appearance and reality
+- id: concept-two-sages
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 0670~
+  description: Two Sages
+- id: concept-crown-prince-role
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 0652~
+  description: Crown Prince Role
+- id: concept-compartmentalisation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 0675~
+  description: Compartmentalisation
+  associations:
+  - entity_ref: Preserve maternal love while exercising authoritarian control
+    edge_type: enables
+    confidence: null
+  - entity_ref: Maintain internal narrative as just ruler rather than child-destroyer
+    edge_type: enables
+    confidence: null
+- id: concept-terror-as-political-tool
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: 0685~
+  valid_until: 0697
+  description: Terror as Political Tool
+- id: concept-karma
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 0500~
+  description: Karma
+  associations:
+  - entity_ref: Merit
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Monks
+    edge_type: requires
+    confidence: null
+- id: concept-merit
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 0500~
+  description: Merit
+- id: concept-enlightenment
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.2
+    dominance: -0.1
+  valid_from: 0500~
+  description: Enlightenment
+  associations:
+  - entity_ref: Karma
+    edge_type: requires
+    confidence: null
+- id: concept-bodhisattva
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 0100~
+  description: Bodhisattva
+- id: concept-loss-of-bodily-control
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: -0.6
+    dominance: -0.9
+  valid_from: 0697~
+  description: loss of bodily control
+  associations:
+  - entity_ref: Manage physical deterioration as an instrumental problem rather than
+      cause for rest
+    edge_type: exemplifies
+    confidence: null
+- id: concept-pleasure-without-calculation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 0697~
+  description: pleasure without calculation
+  associations:
+  - entity_ref: Escape transactional relationship patterns and strategic isolation
+    edge_type: exemplifies
+    confidence: null
+- id: concept-vulnerability-and-loss-of-invulnerability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.8
+  valid_from: 0697~
+  description: vulnerability and loss of invulnerability
+- id: concept-erasure-historical
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: 0.8
+    dominance: -0.9
+  valid_from: '0705'
+  description: Erasure (historical)
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: caused-by
+    confidence: null
+- id: concept-powerlessness
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.7
+    dominance: -0.95
+  valid_from: '0705-02-20'
+  description: Powerlessness
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: caused-by
+    confidence: null
+- id: concept-irrelevance
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.9
+  valid_from: '0705-02-20'
+  description: Irrelevance
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: caused-by
+    confidence: null
+- id: concept-theory-of-mind
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 0670~
+  description: Theory of mind
+- id: concept-blind-spot-regarding-non-self-interested-motivations
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 0670~
+  description: Blind spot regarding non-self-interested motivations
+  associations:
+  - entity_ref: Loneliness
+    edge_type: caused-by
+    confidence: null
+- id: concept-loneliness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: -0.2
+    dominance: -0.4
+  valid_from: 0690~
+  description: Loneliness
+- id: concept-religious-legitimation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.8
+  valid_from: 0690~
+  description: religious legitimation
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: contributed-to
+    confidence: null
+- id: concept-hypervigilance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.9
+    dominance: 0.6
+  valid_from: 0640~
+  description: hypervigilance
+  associations:
+  - entity_ref: Manage physical deterioration as an instrumental problem rather than
+      cause for rest
+    edge_type: results-in
+    confidence: null
+- id: concept-architecture-of-control
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 1.0
+  valid_from: 0680~
+  description: architecture of control
+  associations:
+  - entity_ref: Maintain political control and strategic dominance through superior
+      information
+    edge_type: embodies
+    confidence: null
+- id: concept-female-rule-in-china
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: YYYY~
+  description: Female Rule in China
+- id: concept-historical-judgment-and-legacy
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: YYYY~
+  description: Historical Judgment and Legacy
+- id: concept-erasure-fear-of-historical-erasure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.9
+  valid_from: YYYY~
+  description: Erasure (fear of historical erasure)

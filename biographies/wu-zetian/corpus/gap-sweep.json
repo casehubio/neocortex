@@ -1,0 +1,926 @@
+{
+  "stats": {
+    "passages_scanned": 18,
+    "new_entities_found": 131,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Sui Dynasty",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "supplying Li Yuan's rebellion with money and lumber when the Sui were collapsing",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Li Yuan's rebellion",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "supplying Li Yuan's rebellion with money and lumber when the Sui were collapsing",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "timber merchant",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Wu Shihuo was not a scholar. He was a timber merchant",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "aristocracy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a father who had proven that the right gamble at the right moment could remake a man's station...placed him somewhere between the established aristocracy and the merchant class",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "merchant class",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "placed him somewhere between the established aristocracy and the merchant class he had risen from",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "histories and the classics",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She read the histories and the classics, not because she was expected to but because her father encouraged it",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Wenshui",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "section: 1. Father's Daughter in Wenshui (624\u2013634)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Emperor Taizong",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Emperor Taizong had heard that Wu Shihuo's daughter was intelligent and beautiful",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Wu Shihuo",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Wu Shihuo's daughter was intelligent and beautiful",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Imperial Harem",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "a place among the thousands of women in the imperial harem",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Palace",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She entered the palace at fourteen",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Cairen",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She was given the rank of cairen \u2014 the fifth rank of imperial consort",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Imperial Court",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "a court where women were expected to be ornamental",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Taming the Wild Horse",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "There is a story \u2014 probably apocryphal, but psychologically revealing \u2014 that Taizong once showed her a wild horse and asked how she would tame it",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "empress",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "She also watched Taizong's relationships with his empress and his favoured consorts",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "favoured consorts",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "She also watched Taizong's relationships with his empress and his favoured consorts",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Confucian virtue",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a warrior who philosophised about Confucian virtue",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Buddhist convents",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "childless concubines of a dead emperor were sent to Buddhist convents to spend the rest of their lives in prayer for his soul",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "competence",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "She was building a reputation for competence in an environment that did not value competence in women",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "usefulness",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "She chose instead to compete on the axis of usefulness",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "bureaucratic procedures",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "understanding the bureaucratic procedures that most concubines ignored",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "The Convent",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The convent received her as it received all the dead emperor's discarded women",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Confucian taboo against marrying father's concubine",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that resuming their relationship would violate one of the most fundamental Confucian taboos",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Palace",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She was recalled to the palace in 650 or 651",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Estate",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "She felt the same helplessness she had felt as a child when her half-brothers had taken control of the estate",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Network of relationships and reputation-building",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "She had spent a decade building something \u2014 a network of relationships, a reputation for usefulness, a position",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "imperial harem",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "It was a strategy that had worked many times in the history of the Chinese imperial harem",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "the convent",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "from the convent, from the relentless logic of survival in the imperial harem",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Wu Zetian's father",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "from her father's death, from the convent, from the relentless logic of survival",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Wu Zetian's infant daughter",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Then, in 654, Wu Zetian's infant daughter died",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Wu Zetian's son",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Wu Zetian had borne Gaozong a son in 652, Li Hong",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Consort Xiao's son",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Consort Xiao had a son",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Wu Zetian's fall",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "compiled after Wu Zetian's fall by men who despised everything she represented",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "the death of Princess Anding",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The death of Princess Anding is the most controversial episode in Wu Zetian's life",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Gaozong",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Gaozong deposed Empress Wang in October 655",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "witchcraft accusation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The official charge was witchcraft \u2014 Empress Wang and Consort Xiao had allegedly used black magic against Wu Zetian and the emperor. The real charge was that they had lost and she had won, and the witchcraft accusation was the bureaucratic mechanism by which the result was formalised.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "black magic",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Empress Wang and Consort Xiao had allegedly used black magic against Wu Zetian and the emperor",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Buddhism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "an increasing attraction to Buddhism with its promises of karmic purification",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "karmic purification",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Buddhism with its promises of karmic purification",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "imperial court",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "The court adjusted to the new empress with the speed that courts always adjust to power",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "examination system",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She reformed the examination system to open the bureaucracy to men of talent regardless of birth",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "bureaucracy",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "to open the bureaucracy to men of talent regardless of birth",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "aristocratic families",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "officials who owed their positions to her rather than to the old aristocratic families",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "strokes",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "Gaozong suffered from what appears to have been a series of strokes beginning in his late twenties",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "silk screen",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "she sat behind a silk screen in the audience hall while Gaozong sat before it",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "audience hall",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "she sat behind a silk screen in the audience hall while Gaozong sat before it",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "intelligence network",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "Her intelligence network \u2014 the system of informants and loyal eunuchs she had been building since her return to the palace",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "eunuchs",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "the system of informants and loyal eunuchs she had been building since her return to the palace",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Two Sages",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Wu Zetian and Gaozong were referred to jointly as the \"Two Sages\" \u2014 an unprecedented formulation that placed the empress on equal footing with the emperor.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "examination system",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "She expanded the examination system further, creating pathways for commoners to enter the bureaucracy through demonstrated ability rather than family connections.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "agricultural reforms",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She commissioned massive agricultural reforms.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "crown prince",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He was, in short, developing the independence that a crown prince was supposed to develop",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Shangguan Yi affair",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "After the Shangguan Yi affair, the pretence of shared governance largely ended.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Emperor Gaozong",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "after Gaozong's death",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Li Zhe's wife",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "his wife's father as chancellor",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Li Zhe's wife's father",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "He attempted to appoint his wife's father as chancellor",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "inner palace",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "He lived in the inner palace",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "remote southwest",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "Exiled to the remote southwest",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "crown prince",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "who became crown prince after his brother's death",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "compartmentalisation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The defence mechanism she deployed to manage this contradiction was compartmentalisation so complete that it approached dissociation",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "religious observances",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "in the religious observances that became increasingly important to her",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Legalist",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Every assumption of Chinese political philosophy \u2014 Confucian, Daoist, Legalist \u2014 held that the emperor was male.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Emperor",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "she declared herself emperor. Not empress regent, not dowager, not the power behind the throne. Emperor.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Empress regent",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Not empress regent, not dowager, not the power behind the throne.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Dowager",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Not empress regent, not dowager, not the power behind the throne.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Shengshen",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "She took a new imperial name: Shengshen \u2014 Holy Spirit.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Buddhist religion",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "She promoted Buddhism \u2014 particularly the prediction in the Great Cloud Sutra",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Bodhisattva",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "particularly the prediction in the Great Cloud Sutra that a female bodhisattva would become a universal monarch",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Aristocratic families",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "The aristocratic families who despised her",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Confucian scholars",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "the Confucian scholars who considered her an abomination",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Military commanders",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "the military commanders who accepted her authority only because the alternative was civil war",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Secret Police Network",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "the secret police network she established in the mid-680s",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Copper Urn",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "She placed a copper urn at the gates of the palace, inviting anyone in the empire to submit accusations",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Interrogation Manual",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "They developed a manual of interrogation techniques",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Informant Network",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "They built a network of informants that penetrated every level of society",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Empress Wang",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "the nightmares after Empress Wang's death",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Terror as Political Tool",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the terror they created was functional. It protected her",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Compartmentalisation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The capacity to compartmentalise \u2014 to seal off entire chapters of her life and move forward without looking back",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Tang succession",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "It was Di Renjie who finally persuaded her to restore the Tang succession",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "crown prince",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "make him crown prince instead of elevating one of her Wu nephews",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Wu nephews",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "instead of elevating one of her Wu nephews",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Wu Zetian's sons",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Your sons will worship your memory",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "harem",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "loyalty was transactional \u2014 the harem, the court, the secret police network",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "secret police network",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "loyalty was transactional \u2014 the harem, the court, the secret police network",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "good governance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He served her because he believed in good governance, and he believed she was providing it",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "court observers",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "the court observers believed",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Buddhism",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Wu Zetian's relationship with Buddhism was not a phase or a political strategy",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "karma",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "actions had consequences across lifetimes, and that even the most terrible karma could be worked off",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "merit",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "through merit, devotion, and the construction of sacred spaces",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "sutras",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "a genuine appreciation for the sutras' promise that suffering had structure",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "convent",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She had been exposed to Buddhism in the convent, where the enforced contemplation",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "bodhisattva",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "identified her as the prophesied female bodhisattva",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "monks",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Monks could be supported. Rituals could be performed",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "enlightenment",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "could a person who had done necessary but terrible things achieve enlightenment?",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Zhang brothers",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "The Zhang brothers provided something she had not allowed herself in decades",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Princess Taiping",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Her daughter, Princess Taiping \u2014 the most politically astute of her children",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Confucian historians",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The Confucian historians who would later compile her record treated the Zhang brothers as proof of her moral degeneration",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "control over body/physical decline",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She could not control her deteriorating health, her failing eyesight, the growing dependence on others for physical tasks she had once performed herself",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "pleasure without calculation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The Zhang brothers provided something she had not allowed herself in decades: pleasure without calculation, company without agenda",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "vulnerability/exposed weakness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The court, watching this, saw something they had been waiting for: vulnerability",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "intelligence network",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "her intelligence network, though diminished, still functioned",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Tang Dynasty",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "The Tang Dynasty was restored.",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Di Renjie",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "at Di Renjie's urging",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "crown prince",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "restored as crown prince at Di Renjie's urging",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "palace coup",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "They killed the Zhang brothers first \u2014 beheaded them in the courtyard",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "abdication",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "She was forced to abdicate.",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "small palace",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "confined to a small palace where she spent the remaining months of her life",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "erasure",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The fear that haunted her most was the last one: erasure.",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "powerlessness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "She had feared many things in her life \u2014 powerlessness, irrelevance",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Di Renjie",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "When Di Renjie served her out of principle",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "eunuch network",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "from her eunuch network, from her ministers",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "copper urn",
+      "type": "object",
+      "confidence": 0.8,
+      "passage_text": "from the copper urn, from the daily reports",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Theory of mind",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Wu Zetian's theory of mind was her most powerful tool",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "intelligence operation",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "she was, in modern terms, running a continuous intelligence operation on everyone around her",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "blind spot of non-self-interested motivations",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "she could not model motivations that were not self-interested",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "loneliness",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "This limitation explains the loneliness that became more visible as she aged",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Di Renjie",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "She had capable ministers \u2014 Di Renjie, Wei Yuanzhong, Yao Chong \u2014 whom she trusted with enormous responsibilities",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "harem",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "a habit that may have originated in the harem, where sleeping deeply was physically dangerous",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "audience hall",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She chose the colours of the audience hall",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "intelligence network",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "Everything she had built \u2014 the intelligence network, the examination system, the administrative reforms, the religious legitimation",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "examination system",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "Everything she had built \u2014 the intelligence network, the examination system, the administrative reforms, the religious legitimation",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "administrative reforms",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "Everything she had built \u2014 the intelligence network, the examination system, the administrative reforms, the religious legitimation",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "hypervigilance",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The physiological cost of this sustained hypervigilance accumulated quietly",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "architecture of control",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The deepest irony of Wu Zetian's architecture of control was that it could not survive her",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Blank Stele",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Wu Zetian's stele is blank.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Qianling Mausoleum",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Wu Zetian's tomb at the Qianling Mausoleum, where she was buried alongside Gaozong",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "restored Tang emperors",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "her successors \u2014 the restored Tang emperors who despised what she represented",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Legacy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The blank stele is the perfect symbol of Wu Zetian's relationship with her own legacy.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Imperial authority and legitimacy of female rule",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She had done everything an emperor was supposed to do, and she had done it as a woman in a civilisation that said women could not do it.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Erasure",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "She feared erasure more than death, and the blank stele is her final defence against it.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Historical record and judgment",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The blank stele asks the only question Wu Zetian cared about in the end: not whether she was good or bad, moral or immoral, justified or criminal",
+      "source_passage": "p-018"
+    }
+  ]
+}

@@ -1,0 +1,960 @@
+type: current-state
+entries:
+- id: mood-0266
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 651-654: Empress Wang at zenith of power: married to
+    Emperor Gaozong, secure in imperial position, using tactical maneuvering (bringing
+    Wu Zetian into palace) to maintain advantage. Confidence in hierarchical position
+    and conventional power mechanisms.'
+  timestamp: 651-654
+- id: mood-0267
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 654-655: Crisis period: Princess Anding''s death blamed
+    on Wang; Wu Zetian''s influence growing; witchcraft accusations emerging. High
+    anxiety and uncertainty as conventional defenses prove ineffective against unprecedented
+    threat.'
+  timestamp: 654-655
+- id: mood-0268
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.05
+  recent_context: 'Mood during 655-656: Post-deposition: Empress Wang stripped of
+    title; imprisoned; facing execution order from Wu Zetian. Complete loss of institutional
+    protection and autonomy; existential terror as former rival becomes absolute authority.'
+  timestamp: 655-656
+- id: mood-0269
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during 652-668: Early years as son of Emperor Gaozong and
+    Wu Zetian; privileged but constrained by imperial protocol; affection from parents
+    but growing awareness of palace politics'
+  timestamp: 652-668
+- id: mood-0270
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 668-675: Crowned Crown Prince; increasing intellectual
+    and moral conviction about governance; mounting tension with Wu Zetian as her
+    power grows and his independence becomes threatening; anxiety over his precarious
+    position despite nominal status'
+  timestamp: 668-675
+- id: mood-0271
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during 675 (death): Final illness/poisoning; complete loss
+    of agency; possible awareness that his mother views him as a liability; physical
+    suffering compounded by political helplessness'
+  timestamp: 675 (death)
+- id: mood-0272
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 650-655: Early reign as Emperor; physically capable
+    but beginning to experience health instability. Exercised autonomous control over
+    empress selection and court decisions.'
+  timestamp: 650-655
+- id: mood-0273
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 655-660: Post-stroke period: recurrent headaches and
+    vision loss diminish agency. Wu Zetian elevated to empress, governance increasingly
+    shared. Mixture of relief (delegation) and frustration (dependency).'
+  timestamp: 655-660
+- id: mood-0274
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 660-665: Strokes worsen; Wu Zetian governs from behind
+    curtain. Gaozong experiences acute anxiety about loss of authority but lacks capacity
+    to resist. High arousal reflects internal conflict.'
+  timestamp: 660-665
+- id: mood-0275
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 665-675: Post-Shangguan Yi affair: Gaozong has learned
+    the limits of resistance. Accepts co-rulership with Wu Zetian. Mood stabilizes
+    into resigned collaboration; dominance diminished but predictable.'
+  timestamp: 665-675
+- id: mood-0276
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.4
+  recent_context: 'Mood during 675-683: Mature phase of partnership with Wu Zetian.
+    Physical decline continues but emotional bond solidified. Accepts her governance
+    as inevitable and even necessary. Lower arousal reflects acceptance.'
+  timestamp: 675-683
+- id: mood-0277
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 684 (Ascension and First Weeks): Elevated to Emperor
+    with legitimate hopes of exercising power; rapidly discovers maternal control
+    is absolute and irreversible. High arousal from thwarted agency, low dominance
+    despite imperial title.'
+  timestamp: 684 (Ascension and First Weeks)
+- id: mood-0278
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.2
+  recent_context: 'Mood during 684-705 (Exile and Displacement): Deposed and held
+    in secondary positions; politically inert but physically safe. Wu Zetian provides
+    comfort and provisions but denies autonomy. Low pleasure from powerlessness, low
+    arousal from stasis, minimal dominance.'
+  timestamp: 684-705 (Exile and Displacement)
+- id: mood-0279
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 705 (Coup and Restoration): Participates in coup to
+    restore Tang succession; becomes Emperor again with genuine authority. High arousal
+    from decisive action, elevated dominance from actual power, pleasure tempered
+    by matricidal implications and maternal confrontation.'
+  timestamp: 705 (Coup and Restoration)
+- id: mood-0280
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 705+ (Post-Restoration): Holds imperial power but haunted
+    by role in Wu Zetian''s forced abdication and confinement. Genuine dominance but
+    constrained pleasure; potential guilt or unresolved filial conflict.'
+  timestamp: 705+ (Post-Restoration)
+- id: mood-0281
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during early-reign-620s-630s: Consolidating Tang Dynasty power,
+    military victories, establishing institutional frameworks. High confidence in
+    control and direction.'
+  timestamp: early-reign-620s-630s
+- id: mood-0282
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during mid-reign-630s-640s: Secure in authority, managing
+    complex court dynamics, mentoring successors. Some philosophical reflection on
+    legacy beginning to emerge.'
+  timestamp: mid-reign-630s-640s
+- id: mood-0283
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during declining-health-645-649: Facing mortality and loss
+    of physical control. Increased anxiety about succession and legacy. Heightened
+    emotional investment in chosen successors and court influence.'
+  timestamp: declining-health-645-649
+- id: mood-0284
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 691-695 (Early chancellorship under Wu Zetian): Newly
+    appointed chancellor; high engagement in governance reform; subject to frequent
+    loyalty tests; operating under scrutiny but demonstrating consistent integrity.
+    Mixture of satisfaction in role and tension from repeated trials.'
+  timestamp: 691-695 (Early chancellorship under Wu Zetian)
+- id: mood-0285
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 695-700 (Mature chancellorship, peak influence): Earned
+    Wu Zetian''s trust through sustained principled action; successfully advocated
+    for crown prince succession restoration; influence consolidated but not without
+    ongoing caution from ruler. Sense of meaningful impact tempered by awareness of
+    political fragility.'
+  timestamp: 695-700 (Mature chancellorship, peak influence)
+- id: mood-0286
+  mood:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.0
+  recent_context: 'Mood during 700 (Death and legacy): Physical death; but emotional
+    legacy captured in Wu Zetian''s genuine grief—validation that his principled service
+    created real human connection beyond transaction.'
+  timestamp: 700 (Death and legacy)
+- id: mood-0287
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 615–625 (pre-rebellion): Timber merchant of uncertain
+    social standing; accumulating wealth but lacking legitimate political voice or
+    family prestige. Restless striving.'
+  timestamp: 615–625 (pre-rebellion)
+- id: mood-0288
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 625–635 (rebellion participation and Tang championing):
+    Active participant in Li Yuan''s rebellion; successful alignment with nascent
+    Tang dynasty. Elevated status, strategic influence, sense of historical agency
+    and vindication.'
+  timestamp: 625–635 (rebellion participation and Tang championing)
+- id: mood-0289
+  mood:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  recent_context: 'Mood during post-635 (after death, legacy phase): Deceased; family
+    cohesion collapses immediately. Influence persists only through Wu Zetian''s internalization
+    of his lessons and her subsequent rise.'
+  timestamp: post-635 (after death, legacy phase)
+- id: mood-0290
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 680-681 (Crown Prince, early reign): Elevated status
+    but hypervigilant following Li Hong''s death; acutely aware of maternal scrutiny;
+    attempting cautious restraint to avoid triggering Wu Zetian''s suspicion.'
+  timestamp: 680-681 (Crown Prince, early reign)
+- id: mood-0291
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 680 (Deposition): Acute crisis: weapons charges, sudden
+    loss of status, confrontation with Wu Zetian; sense of betrayal and helplessness;
+    political machinery weaponised against him.'
+  timestamp: 680 (Deposition)
+- id: mood-0292
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during 680-684 (Exile in Remote Southwest): Isolated, powerless,
+    under surveillance; oscillating between resignation and dread; existential isolation
+    compounded by knowledge that return is unlikely; anticipating coercive death.'
+  timestamp: 680-684 (Exile in Remote Southwest)
+- id: mood-0293
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 649-665 (Early exposure in convent): Enforced contemplation
+    created both contemplative respite and constrained helplessness; Buddhism offered
+    philosophical framework for understanding constraint'
+  timestamp: 649-665 (Early exposure in convent)
+- id: mood-0294
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 665-690 (Strategic patronage phase): High arousal from
+    political consolidation; Buddhism provided moral scaffolding for violent actions;
+    dominant but requiring justification'
+  timestamp: 665-690 (Strategic patronage phase)
+- id: mood-0295
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 690-705 (Deepening practice phase): Aging brought shift
+    from instrumental use toward genuine spiritual seeking; reduced arousal from stabilized
+    power; Buddhist practice offered psychological integration'
+  timestamp: 690-705 (Deepening practice phase)
+- id: mood-0296
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during early-harem-years: Selected as imperial concubine;
+    affair with Emperor Gaozong elevated status, but constant awareness of competing
+    factions (Empress Wang, Wu Zetian) created underlying anxiety'
+  timestamp: early-harem-years
+- id: mood-0297
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.1
+  recent_context: 'Mood during wu-zetian-ascendance: Wu Zetian''s rise created existential
+    threat; initial collaboration/coexistence masked deteriorating position; witchcraft
+    accusation activated survival panic'
+  timestamp: wu-zetian-ascendance
+- id: mood-0298
+  mood:
+    pleasure: 0.0
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during final-deposition: Deposed and executed; powerless in
+    face of orchestrated elimination; accusation was pretext for removal, not investigation'
+  timestamp: final-deposition
+- id: mood-0299
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 615-635 (marriage to Wu Shihuo): Wife of an ambitious
+    merchant-official with new wealth but low aristocratic standing; managing household
+    stability while aware of precarious legitimacy; bearing children including Wu
+    Zetian.'
+  timestamp: 615-635 (marriage to Wu Shihuo)
+- id: mood-0300
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 635-650 (widowhood and sons'' vulnerability): Acute
+    anxiety following Wu Shihuo''s death; witnessing half-brothers'' systematic humiliation
+    of her children; protective hypervigilance; survival mode focused entirely on
+    her children''s protection and advancement.'
+  timestamp: 635-650 (widowhood and sons' vulnerability)
+- id: mood-0301
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 650-660 (Wu Zetian''s palace ascent): Relief mixed
+    with anxiety as Wu Zetian enters palace; hopeful that daughter''s position might
+    improve family standing; sentimental about sacrifice; monitoring daughter''s progress
+    with intense investment.'
+  timestamp: 650-660 (Wu Zetian's palace ascent)
+- id: mood-0302
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 680-685 (establishment phase): Initial deployment of
+    secret police as instrument of consolidation; sense of control and power expansion;
+    visible impact on rivals and potential threats'
+  timestamp: 680-685 (establishment phase)
+- id: mood-0303
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.95
+  recent_context: 'Mood during 685-690 (terror expansion): Network operating at peak
+    terror capacity; habituation to cruelty deepening; dominance absolute but requiring
+    escalating violence to maintain psychological effect'
+  timestamp: 685-690 (terror expansion)
+- id: mood-0304
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 690-705 (counterproductive phase): Terror generating
+    instability rather than control; network becoming liability; recognition of strategic
+    failure without moral recalibration; cold calculation of costs'
+  timestamp: 690-705 (counterproductive phase)
+- id: mood-0305
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 705+ (post-dissolution): Network dismantled; architects
+    eliminated; no conscience, no accountability narrative; pragmatic pivot to alternative
+    governance without reflection'
+  timestamp: 705+ (post-dissolution)
+- id: mood-0306
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during Entry to Convent (Age 25, circa 649 CE): Initial shock
+    of displacement from Imperial Palace power structures; acute loss of social networks
+    and status; overwhelmed despair at prospect of permanent marginalisation.'
+  timestamp: Entry to Convent (Age 25, circa 649 CE)
+- id: mood-0307
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Mid-Convent Period (Months 6-24 of Confinement): Gradual
+    shift from despair to calculated opportunism; systematic cultivation of palace
+    sympathizers; emerging clarity about personal agency within structural constraints.'
+  timestamp: Mid-Convent Period (Months 6-24 of Confinement)
+- id: mood-0308
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during Late Convent Period (Approach to Return, circa 655
+    CE): Rising sense of strategic positioning; confidence in cultivated networks
+    and leveraged indispensability; anticipatory arousal as return to palace becomes
+    imminent.'
+  timestamp: Late Convent Period (Approach to Return, circa 655 CE)
+- id: mood-0309
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during 680-684 (early reign as ceremonial emperor): Elevated
+    in title but confined; material comforts provided but autonomous power withheld;
+    awareness of Li Hong''s fate creating baseline anxiety about challenging maternal
+    authority'
+  timestamp: 680-684 (early reign as ceremonial emperor)
+- id: mood-0310
+  mood:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.15
+  recent_context: 'Mood during 684-705 (consolidation under Wu Zetian''s direct rule):
+    Relative safety through political quiescence; inner palace life provided stability
+    and luxury; emotional flattening from long-term powerlessness; observation of
+    siblings'' fates reinforcing cautious disposition'
+  timestamp: 684-705 (consolidation under Wu Zetian's direct rule)
+- id: mood-0311
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 705-712 (renewed authority post-Wu Zetian): Opportunity
+    for political agency; restoration of power and decision-making capacity; residual
+    caution from decades of confinement; uneven confidence in exercising authority'
+  timestamp: 705-712 (renewed authority post-Wu Zetian)
+- id: mood-0312
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during conceptual-framework-era: Karma as systematic theology:
+    intellectual control, purposefulness, but underlying anxiety about moral debts'
+  timestamp: conceptual-framework-era
+- id: mood-0313
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during personalization-era: Karma as lived reality: reduced
+    sense of control, urgency toward redemption, humility before consequences'
+  timestamp: personalization-era
+- id: mood-0314
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during early-reign-with-Wu-Zetian: Taizong displays intellectual
+    engagement and appreciation; exercises selective elevation of talent; maintains
+    confident assertion of imperial prerogative while showing nuanced judgment in
+    recognizing merit beyond conventional criteria.'
+  timestamp: early-reign-with-Wu-Zetian
+- id: mood-0315
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during relational-dynamic-with-consort: Interaction characterized
+    by intellectual sparring and strategic testing; demonstrates curiosity about psychological
+    response patterns; maintains clear hierarchical position while engaging with demonstrated
+    intelligence as a form of relational pleasure.'
+  timestamp: relational-dynamic-with-consort
+- id: mood-0316
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 649-660: Early reign following Taizong''s death; married
+    to Empress Wang with established authority, but increasingly subject to court
+    factionalism and wife''s strategic manipulations.'
+  timestamp: 649-660
+- id: mood-0317
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 660-675: Wu Zetian''s rise during pregnancy and postpartum
+    period; Gaozong experiences declining health and increasing dependency on imperial
+    concubines for decision-making support.'
+  timestamp: 660-675
+- id: mood-0318
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 675-683: Wu Zetian consolidates power, Empress Wang
+    deposed and executed; Gaozong aware of his diminishing role but unable to reverse
+    trajectory; periods of acute illness compound political helplessness.'
+  timestamp: 675-683
+- id: mood-0319
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 664-early: Successfully convincing Gaozong to issue
+    deposition decree; Confucian principles seem ascendant; institutional authority
+    feels solid'
+  timestamp: 664-early
+- id: mood-0320
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.1
+  recent_context: 'Mood during 664-confrontation: Wu Zetian confronts Gaozong; decree
+    immediately revoked; realization of powerlessness against direct power intervention'
+  timestamp: 664-confrontation
+- id: mood-0321
+  mood:
+    pleasure: 0.0
+    arousal: 0.85
+    dominance: 0.0
+  recent_context: 'Mood during 664-aftermath: Total destruction ordered by Wu Zetian;
+    professional annihilation and likely death; complete loss of agency and position'
+  timestamp: 664-aftermath
+- id: mood-0322
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 640-649 (Crown Prince under Taizong): Constrained by
+    father''s authority, shadowed by paternal expectations, yet acutely aware of his
+    eventual inheritance—a mixture of anticipation, subordination, and simmering frustration.'
+  timestamp: 640-649 (Crown Prince under Taizong)
+- id: mood-0323
+  mood:
+    pleasure: 0.65
+    arousal: 0.75
+    dominance: 0.45
+  recent_context: 'Mood during 650-655 (Wu Zetian''s recall and courtship): Drawn
+    to Wu Zetian''s intelligence and agency; experiencing genuine emotional and intellectual
+    connection; beginning to assert preferences despite Confucian taboo; arousal from
+    transgression and alliance-building.'
+  timestamp: 650-655 (Wu Zetian's recall and courtship)
+- id: mood-0324
+  mood:
+    pleasure: 0.7
+    arousal: 0.65
+    dominance: 0.55
+  recent_context: 'Mood during 655-660 (Marriage to Wu Zetian, early reign as Emperor
+    Gaozong): Relief at securing partnership with Wu Zetian despite controversy; growing
+    confidence in imperial authority; pleasure in joint decision-making; rising dominance
+    as he solidifies her position within power structures.'
+  timestamp: 655-660 (Marriage to Wu Zetian, early reign as Emperor Gaozong)
+- id: mood-0325
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 680s (rise to power): Elevated from obscurity by Wu
+    Zetian, armed with unlimited authority to operate secret police and interrogation
+    systems; experiencing maximal agency and status'
+  timestamp: 680s (rise to power)
+- id: mood-0326
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 680s-690s (consolidation phase): Collaborating with
+    Zhou Xing and secret police network; refining interrogation manual and methods;
+    sustained high authority but increasing exposure'
+  timestamp: 680s-690s (consolidation phase)
+- id: mood-0327
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.0
+  recent_context: 'Mood during arrest and execution: Subject to the same interrogation
+    and execution methods pioneered; complete reversal from architect to victim; maximum
+    vulnerability and loss of agency'
+  timestamp: arrest and execution
+- id: mood-0328
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 680s (rise and elevation): Elevated from obscurity
+    by Wu Zetian, armed with power over interrogation systems and secret police apparatus.
+    High agency, rapid accumulation of influence, intimate access to imperial authority.'
+  timestamp: 680s (rise and elevation)
+- id: mood-0329
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 680s-690s (peak power): Co-leader of secret police
+    network with Lai Junchen, author of interrogation manual, executing Wu Zetian''s
+    will. High structural power but increasing precariousness as methods grow more
+    feared and resentment builds.'
+  timestamp: 680s-690s (peak power)
+- id: mood-0330
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.0
+  recent_context: 'Mood during arrest and execution: Arrested, tried, and executed
+    using the identical interrogation and coercive methods Zhou Xing himself had pioneered.
+    Complete inversion: from architect of terror to subject of it. Maximum helplessness.'
+  timestamp: arrest and execution
+- id: mood-0331
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 649-650 (Taizong''s reign, before convent): Palace
+    presence offers access and status, but subordinate position within male-dominated
+    hierarchy; heightened awareness of political volatility'
+  timestamp: 649-650 (Taizong's reign, before convent)
+- id: mood-0332
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during 650-651 (Convent internment): Stripped of palace network;
+    institutional protection revealed as illusory; forced introspection and hidden
+    cultivation of external contacts'
+  timestamp: 650-651 (Convent internment)
+- id: mood-0333
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 651+ (Return and strategic positioning): Palace as
+    deliberate choice rather than default; heightened tactical awareness; orchestrated
+    re-entry as calculated agent rather than passive resident'
+  timestamp: 651+ (Return and strategic positioning)
+- id: mood-0334
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.1
+  recent_context: 'Mood during Wu Zetian''s early harem years: Lowest rank, surrounded
+    by rivals, constant surveillance and threat. High vigilance, minimal agency, profound
+    vulnerability masked by adaptive observation.'
+  timestamp: Wu Zetian's early harem years
+- id: mood-0335
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during During harem residence (pre-ascendancy): Gradual accumulation
+    of relational intelligence and strategic positioning. Moments of authentic emotion
+    (grief) coexist with calculated behavior. Oscillation between despair and emerging
+    possibility.'
+  timestamp: During harem residence (pre-ascendancy)
+- id: mood-0336
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Wu Zetian''s reign (690-705 CE): Tang Dynasty operating
+    under female leadership; institutional capacity for autocratic rule demonstrated;
+    legitimacy actively constructed'
+  timestamp: Wu Zetian's reign (690-705 CE)
+- id: mood-0337
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-abdication Tang restoration (705-750 CE): Tang
+    Dynasty consumed with delegitimizing predecessor; institutional energy redirected
+    to historical revision and confinement of exiled ruler; anxious consolidation
+    of restored masculine authority'
+  timestamp: Post-abdication Tang restoration (705-750 CE)
+- id: mood-0338
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during Post-capital-relocation (680s-690s CE, Luoyang era):
+    High sense of control and legitimacy-building through architectural patronage
+    and religious art; underlying tension from psychological distress over past violence;
+    elevated arousal from active restructuring of political order.'
+  timestamp: Post-capital-relocation (680s-690s CE, Luoyang era)
+- id: mood-0339
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during During Longmen Grottoes commissioning (690s CE): Channeling
+    emotional pain into monumental spiritual expression; sense of redemption through
+    patronage; dominance expressed through commissioning colossal religious statuary;
+    more sustained satisfaction than earlier anxiety.'
+  timestamp: During Longmen Grottoes commissioning (690s CE)
+- id: mood-0340
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during general-state: Operating within a self-interest framework
+    creates chronic suspicion and interpretive strain when encountering principled
+    actors. High arousal from cognitive dissonance; low pleasure from persistent misunderstanding;
+    moderate dominance from attempting to impose framework despite resistance.'
+  timestamp: general-state
+- id: mood-0341
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during Wu Zetian''s theological systematization of merit:
+    Active engagement with Buddhist frameworks to construct a philosophical justification
+    for political authority; high agency in redefining religious doctrine to serve
+    personal moral reconciliation.'
+  timestamp: Wu Zetian's theological systematization of merit
+- id: mood-0342
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Merit accumulation phase: Systematic pursuit of merit
+    through patronage and construction; measured, goal-oriented emotional state focused
+    on offsetting karmic debt through sustained institutional action.'
+  timestamp: Merit accumulation phase
+- id: mood-0343
+  mood:
+    pleasure: 0.85
+    arousal: 0.75
+    dominance: 0.65
+  recent_context: 'Mood during 680s CE (affair period): In Wu Zetian''s favor as a
+    source of physical pleasure and emotional attention; enjoying prestige and material
+    reward from imperial patronage, but dominance temporarily reduced as agency partially
+    transferred to Wu Zetian''s desires rather than self-directed action'
+  timestamp: 680s CE (affair period)
+- id: mood-0344
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during early 690s CE (decline period): Relationship becoming
+    liability as Wu Zetian''s political judgment deteriorates; subject to increasing
+    scrutiny and resentment from court factions; dominance eroding as external forces
+    (Princess Taiping''s opposition, institutional resistance) constrain autonomy'
+  timestamp: early 690s CE (decline period)
+- id: mood-0345
+  mood:
+    pleasure: 0.85
+    arousal: 0.75
+    dominance: 0.9
+  recent_context: 'Mood during During affair with Wu Zetian: Young aristocrat in position
+    of extreme favor; sexual and political gratification simultaneously; able to exploit
+    proximity to absolute power with minimal resistance; confidence born from patron''s
+    emotional investment'
+  timestamp: During affair with Wu Zetian
+- id: mood-0346
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Post-discovery of exploitation: Rapid reversal as Wu
+    Zetian''s strategic judgment returned; loss of patronage protection; recognition
+    that handsomeness and sibling connection no longer shield from consequences; fear
+    of political retaliation'
+  timestamp: Post-discovery of exploitation
+- id: mood-0347
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during During authoritarian control phase: High arousal from
+    power exercise, sustained pleasure from maternal/nurturing identity maintained
+    separately; dominance extremely high. Compartmentalisation enables affective stability
+    by preventing cognitive dissonance.'
+  timestamp: During authoritarian control phase
+- id: mood-0348
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during Post-authoritarian phase (secret police era end): Reduced
+    arousal as crisis management ends; pleasure sustained through sealed-off positive
+    self-narrative; dominance remains high through narrative control rather than active
+    enforcement. Compartmentalisation maintains emotional equilibrium without integration.'
+  timestamp: Post-authoritarian phase (secret police era end)
+- id: mood-0349
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during instrumental-buddhism-phase: Buddhism employed as political
+    legitimacy and control mechanism; external validation through spiritual authority'
+  timestamp: instrumental-buddhism-phase
+- id: mood-0350
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during deepening-spiritual-practice-phase: Buddhist practice
+    becomes internalized; spiritual seeking for genuine understanding and moral reckoning
+    replaces political utility'
+  timestamp: deepening-spiritual-practice-phase
+- id: mood-0351
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during enlightenment-pursuit-phase: Submission to karmic consequences
+    and Buddhist doctrine; focus on forgiveness and transcendence of ego rather than
+    control'
+  timestamp: enlightenment-pursuit-phase
+- id: mood-0352
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during early-court-years (c.670-690): Protected by Wu Zetian''s
+    favor and authority; witnessing maternal power; rising political confidence but
+    underlying awareness of vulnerability'
+  timestamp: early-court-years (c.670-690)
+- id: mood-0353
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during mid-reign (c.690-705): Observing Wu Zetian''s strategic
+    judgment decline; navigating palace purges; heightened vigilance; active political
+    maneuvering to secure position'
+  timestamp: mid-reign (c.690-705)
+- id: mood-0354
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.7
+  recent_context: 'Mood during post-wu-zetian (c.705-713): Critical period after Wu
+    Zetian''s loss of power; aggressive consolidation of authority; high anxiety about
+    succession and coup prevention; maximum political engagement'
+  timestamp: post-wu-zetian (c.705-713)
+- id: mood-0355
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Tang Dynasty (c. 690-705 CE, Wu Zetian''s reign and
+    death): The stele''s creation coincides with a period of consolidation and strategic
+    withdrawal. Wu Zetian has secured her dynasty but faces constant challenges to
+    her legitimacy as a female ruler. The act of creating—and then blanking—the monument
+    reflects high dominance (control over her narrative) but tempered pleasure (defensive
+    positioning rather than celebratory).'
+  timestamp: Tang Dynasty (c. 690-705 CE, Wu Zetian's reign and death)
+- id: mood-0356
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Post-Tang Historical Reception (8th-21st centuries):
+    The stele''s power diminishes as an active agent but intensifies as a symbol.
+    Historical interpreters experience moderate arousal (fascination with the paradox)
+    but lower dominance—they are constrained by the blank surface itself. The stele''s
+    refusal to yield meaning generates persistent engagement rather than resolution.'
+  timestamp: Post-Tang Historical Reception (8th-21st centuries)
+- id: mood-0357
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during Entry to Imperial Palace (age 14): Acute awareness
+    of low status (cairen rank) combined with high alert in unfamiliar hierarchical
+    environment; constrained agency but elevated environmental vigilance'
+  timestamp: Entry to Imperial Palace (age 14)
+- id: mood-0358
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Imperial Palace residence (ongoing): Mixed: confined
+    by rank and gender, but immersed in proximity to ultimate power; observation-rich
+    environment sustains engagement despite limited formal authority'
+  timestamp: Imperial Palace residence (ongoing)
+- id: mood-0359
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Wu Zetian''s rise to power (649-690): Actively building
+    competence through deliberate reputation-work; high engagement but constrained
+    agency within court hierarchy'
+  timestamp: Wu Zetian's rise to power (649-690)
+- id: mood-0360
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during Taizong''s reign (626-649): Actively seeking and valuing
+    competence in others as a tool of governance; high control and satisfaction with
+    effective administration'
+  timestamp: Taizong's reign (626-649)
+- id: mood-0361
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during convent-internment: High vigilance and anxiety in a
+    powerless position; low agency; emotional flatness masking existential dread.'
+  timestamp: convent-internment
+- id: mood-0362
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during post-convent-strategic-ascent: Elevated mood tied to
+    growing power and relevance; sustained arousal from constant strategic maneuvering;
+    dominance increases as indispensability grows.'
+  timestamp: post-convent-strategic-ascent
+- id: mood-0363
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during imperial-consolidation: Pleasure stabilizes at high
+    level through achieved security; arousal moderates as dominance becomes institutionalized;
+    underlying anxiety about loss diminishes but never fully resolves.'
+  timestamp: imperial-consolidation
+- id: mood-0364
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during Tang Dynasty (Taizong era, ~627-649 CE): Imperial consolidation
+    and administrative expansion; high energy in state-building, elevated sense of
+    control over bureaucratic systems'
+  timestamp: Tang Dynasty (Taizong era, ~627-649 CE)
+- id: mood-0365
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Tang Dynasty (Wu Zetian era, ~690-705 CE): Contested
+    legitimacy requiring aggressive institutional reform; heightened arousal from
+    power struggles, maximal dominance assertion through merit-based examination expansion'
+  timestamp: Tang Dynasty (Wu Zetian era, ~690-705 CE)
+- id: mood-0366
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during early-imperial-service: Entry into palace hierarchy
+    as low-status concubine; high alertness and strategic vigilance; constrained agency
+    but intense focus on opportunity detection'
+  timestamp: early-imperial-service
+- id: mood-0367
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during emperor-favor-consolidation: Securing imperial attention
+    and producing heirs; sustained intensity mixed with growing confidence; emerging
+    leverage within palace structure'
+  timestamp: emperor-favor-consolidation
+- id: mood-0368
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during power-consolidation-phase: Transition to formal authority;
+    reduced threat vigilance; high satisfaction and control; shift from reactive strategy
+    to proactive governance'
+  timestamp: power-consolidation-phase

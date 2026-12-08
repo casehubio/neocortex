@@ -1,0 +1,50 @@
+{
+  "total_orphans": 3,
+  "passages_checked": 5,
+  "gap_entities_found": 5,
+  "edges_added": 11,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-001",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain strategic obscurity through carefully managed self-presentation"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 24,
+      "gap_entities": [
+        "Ensure crown prince's competent governance capability"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 8,
+      "gap_entities": [
+        "Achieve karmic purification and spiritual absolution"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 6,
+      "gap_entities": [
+        "Understand principled motivation and human behavior beyond self-interest"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 19,
+      "gap_entities": [
+        "Survive succession crisis and secure dynasty continuity"
+      ],
+      "edges_added": 1
+    }
+  ]
+}

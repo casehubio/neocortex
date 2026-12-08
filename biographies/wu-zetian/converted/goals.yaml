@@ -1,0 +1,1178 @@
+type: goal
+entries:
+- id: goal-achieve-independent-self-sufficiency
+  name: Achieve independent self-sufficiency
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''she made a resolution that she did not share with anyone — not
+    even her mother — because she understood instinctively that announcing your intentions
+    was the first step toward having them thwarted: she would never again depend on
+    someone else''s goodwill for her survival'''
+  dependencies:
+  - ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: contributes-to
+- id: goal-learn-to-navigate-court-politics-and-social-hierarchy
+  name: Learn to navigate court politics and social hierarchy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '''She watched her father navigate this. Wu Shihuo moved through
+    the world of his social betters with a careful attentiveness that his daughter
+    absorbed without being taught. He noticed who was rising and who was falling before
+    the court announcements made it official. He kept mental ledgers of obligations'''
+  dependencies:
+  - ref: Achieve independent self-sufficiency
+    edge_type: contributes-to
+  - ref: Acquire political power through the imperial system
+    edge_type: contributes-to
+  - ref: Maintain strategic obscurity through carefully managed self-presentation
+    edge_type: contributes-to
+- id: goal-acquire-political-power-through-the-imperial-system
+  name: Acquire political power through the imperial system
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.57
+    arousal: 0.57
+    dominance: 0.64
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She understood that the palace was 'the only arena where a woman
+    without birth, without brothers who would advocate for her, without an inheritance,
+    could potentially acquire power.' The palace was 'a system, and systems could
+    be learned.'
+  dependencies:
+  - ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: contributes-to
+- id: goal-secure-the-emperor-s-attention-and-favor
+  name: Secure the emperor's attention and favor
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: In a system where 'everyone's survival depended on a single man's
+    attention,' securing imperial favor was fundamental to survival and advancement.
+    Taizong 'noticed her' and gave her a name, raising her status.
+  dependencies:
+  - ref: Acquire political power through the imperial system
+    edge_type: contributes-to
+- id: goal-maintain-strategic-obscurity-through-carefully-managed-self-
+  name: Maintain strategic obscurity through carefully managed self-presentation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'accepted' the limiting name 'Wu Mei' 'with a smile that concealed
+    the precise, cold calculation underneath.' She 'had learned from her father that
+    you did not correct a powerful man's misperception of you. You let him believe
+    what was useful for him to believe, and you used the space his misperception created
+    to pursue your actual objectives.'
+  dependencies:
+  - ref: Secure the emperor's attention and favor
+    edge_type: enables
+  - ref: Achieve independent self-sufficiency
+    edge_type: contributes-to
+- id: goal-develop-and-demonstrate-intellectual-capability
+  name: Develop and demonstrate intellectual capability
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Taizong 'noticed her... for her intelligence — the quality that
+    made her unusual in a court where women were expected to be ornamental.' Her intelligence
+    was her defining characteristic, distinguishing her from other women in the harem.
+  dependencies:
+  - ref: Understand how power actually works versus Confucian theory
+    edge_type: contributes-to
+  - ref: Secure the emperor's attention and favor
+    edge_type: contributes-to
+- id: goal-escape-constraints-of-gender-and-low-birth-status
+  name: Escape constraints of gender and low birth status
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was 'without birth, without brothers who would advocate for
+    her, without an inheritance,' yet recognized the palace as 'the only arena' where
+    such disadvantages could be overcome. This was her only path to agency and power.
+  associations:
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: motivated-by
+    confidence: null
+- id: goal-develop-a-coherent-theory-of-graduated-escalation-and-govern
+  name: Develop a coherent theory of graduated escalation and governance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: The wild horse story revealed 'her entire theory of governance'
+    — she 'understood graduated escalation, that she was willing to use violence when
+    other methods failed, and that she was capable of articulating this without flinching.'
+- id: goal-establish-emotional-detachment-and-rational-calculation-as-s
+  name: Establish emotional detachment and rational calculation as strengths
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She was characterized by 'unsentimental clarity' and demonstrated
+    'precise, cold calculation.' Unlike Lady Yang who wept, Wu Zetian 'did not,' showing
+    emotional discipline as a defining characteristic and strategic asset.
+- id: goal-imperial-succession-crisis
+  name: imperial succession crisis
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: UNKNOWN
+  associations:
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: caused-by
+    confidence: null
+- id: goal-develop-skill-in-reading-and-predicting-human-behavior
+  name: Develop skill in reading and predicting human behavior
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Wu Zetian developed the skill that would define her entire career:
+    the ability to read people with an accuracy that bordered on prediction. She watched
+    Taizong in audiences and filed observations about how power actually worked.'
+  dependencies:
+  - ref: Understand how power actually works versus Confucian theory
+    edge_type: contributes-to
+- id: goal-build-a-reputation-for-competence-and-usefulness-as-a-path-t
+  name: Build a reputation for competence and usefulness as a path to power
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She chose instead to compete on the axis of usefulness. She made
+    herself indispensable in small ways — organising documents, remembering precedents,
+    understanding bureaucratic procedures. She was building a reputation for competence
+    in an environment that did not value competence in women.
+  dependencies:
+  - ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: enables
+- id: goal-avoid-irrelevance-and-the-convent-after-taizong-s-death
+  name: Avoid irrelevance and the convent after Taizong's death
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: 'The fear she carried during these years was not of Taizong. It
+    was of irrelevance. The standard practice was clear: childless concubines of a
+    dead emperor were sent to Buddhist convents to spend the rest of their lives in
+    prayer for his soul...The convent was coming for her, and she could feel it approaching
+    with every bulletin about the emperor''s health.'
+  dependencies:
+  - ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: requires
+  associations:
+  - entity_ref: Maintain visibility and usefulness to authority figures
+    edge_type: motivated-by
+    confidence: null
+- id: goal-understand-how-power-actually-works-versus-confucian-theory
+  name: Understand how power actually works versus Confucian theory
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Wu Zetian filed this observation alongside everything else she was
+    learning about how power actually worked, as opposed to how the Confucian scholars
+    said it should work.
+  dependencies:
+  - ref: Learn to navigate court politics and social hierarchy
+    edge_type: contributes-to
+  - ref: Build a reputation for competence and usefulness as a path to power
+    edge_type: enables
+- id: goal-transcend-dependence-on-romantic-affection-for-security
+  name: Transcend dependence on romantic affection for security
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She saw something that confirmed her developing theory about the
+    fundamental vulnerability of anyone who depends on another's affection...Wu Zetian
+    decided she would not compete on that axis. She could not — her rank was too low,
+    her family too insignificant, her access too limited. But the decision was also
+    strategic.
+- id: goal-escape-the-convent-and-return-to-power
+  name: Escape the convent and return to power
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The convent was not an outcome she had chosen. Therefore it was
+    temporary... she knew she would leave, with the same certainty that she knew the
+    sun would rise. She was recalled to the palace in 650 or 651... the return was
+    not passive. She had maintained contact with sympathetic figures in the palace
+    during her time in the convent. She had cultivated Gaozong's interest. She had,
+    in short, engineered her own rescue.
+  dependencies:
+  - ref: Cultivate relationships with decision-makers
+    edge_type: requires
+- id: goal-maintain-visibility-and-usefulness-to-authority-figures
+  name: Maintain visibility and usefulness to authority figures
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She had spent a decade building something — a network of relationships,
+    a reputation for usefulness, a position, however minor, in the most powerful institution
+    on earth... She had been there, attending to Taizong, being useful, being visible.
+  dependencies:
+  - ref: Master the art of strategic deception and appearance management
+    edge_type: requires
+- id: goal-refuse-undesired-outcomes-through-personal-agency
+  name: Refuse undesired outcomes through personal agency
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Wu Zetian's psychological architecture was not built for sustained
+    hopelessness. She had a quality that is rare and difficult to name precisely —
+    not optimism, which implies a belief that things will work out, but rather a ferocious
+    refusal to accept outcomes that she had not chosen.
+- id: goal-cultivate-relationships-with-decision-makers
+  name: Cultivate relationships with decision-makers
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'She had maintained contact with sympathetic figures in the palace
+    during her time in the convent. She had cultivated Gaozong''s interest... He had
+    been drawn to Wu Zetian in a way that was different from his father''s distant
+    appreciation: he found in her a steadiness, a competence, a willingness to take
+    charge.'
+- id: goal-consolidate-power-within-the-imperial-harem-through-strategi
+  name: Consolidate power within the imperial harem through strategic positioning
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Wu Zetian systematically observed 'who had power, who wanted power,
+    who could be turned, and who would have to be eliminated.' She strategically bore
+    children to strengthen her position against Empress Wang, understanding 'the mathematics
+    of the harem were biological.'
+  dependencies:
+  - ref: Merit-based bureaucratic reform
+    edge_type: decomposes-into
+  - ref: Build and maintain an intelligence network for political security
+    edge_type: decomposes-into
+- id: goal-master-the-art-of-strategic-deception-and-appearance-managem
+  name: Master the art of strategic deception and appearance management
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''The ability to appear to be one thing while systematically becoming
+    another'' was a ''pattern that would recur throughout her career.'' She played
+    ''the grateful subordinate,'' showed ''deference to Empress Wang,'' and was ''charming
+    with Consort Xiao'' while building her actual power underneath.'
+  dependencies:
+  - ref: Consolidate power within the imperial harem through strategic positioning
+    edge_type: enables
+- id: goal-eliminate-empress-wang-as-a-political-rival
+  name: Eliminate Empress Wang as a political rival
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Wu Zetian 'publicly accused Empress Wang of murdering the princess'
+    and 'wept,' using her daughter's death as 'a weapon, deployed with devastating
+    precision at exactly the moment when it would do the most damage to her rival.'
+- id: goal-secure-maternal-advantage-through-bearing-the-emperor-s-sons
+  name: Secure maternal advantage through bearing the emperor's sons
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Wu Zetian 'had borne Gaozong a son in 652, Li Hong, and would bear
+    him more children. Each birth strengthened her position and weakened Empress Wang's.'
+    She understood that 'the mathematics of the harem were biological, and Wu Zetian
+    was winning on every front.'
+  dependencies:
+  - ref: Consolidate power within the imperial harem through strategic positioning
+    edge_type: contributes-to
+- id: goal-transcend-the-limitations-imposed-by-the-emperor-s-desire
+  name: Transcend the limitations imposed by the emperor's desire
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage notes that Wu Zetian was understood to be 'the same
+    kind of player as every other concubine — a woman whose power derived from and
+    was limited by the emperor's desire,' yet she systematically worked to become
+    something different and more independent.
+- id: goal-leverage-emotion-instrumentally-without-losing-authentic-fee
+  name: Leverage emotion instrumentally without losing authentic feeling
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''She could feel genuine emotion and instrumentalise it simultaneously.
+    The tears were real and the calculation was real, and neither cancelled the other
+    out.'' She had learned that ''emotions you did not use were emotions wasted,''
+    a principle derived from surviving ''the relentless logic of survival in the imperial
+    harem.'''
+- id: goal-secure-imperial-throne-and-eliminate-threats-to-power
+  name: Secure imperial throne and eliminate threats to power
+  confidence_origin: STATED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Wu Zetian ordered the killing of Empress Wang and Consort Xiao because
+    'they were dangerous alive — deposed empresses had been restored before' and because
+    the message their deaths sent was more valuable than mercy.
+  dependencies:
+  - ref: Project decisive, calculated authority to the court
+    edge_type: contributes-to
+- id: goal-project-decisive-calculated-authority-to-the-court
+  name: Project decisive, calculated authority to the court
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Wu Zetian 'registered every calculation, every late conversion,
+    every strategic absence' and delivered punishments 'with a precision that made
+    them look like natural consequences rather than revenge,' demonstrating calculated
+    projection of authority.
+- id: goal-neutralize-political-opposition-through-delayed-indirect-pun
+  name: Neutralize political opposition through delayed, indirect punishment
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'did not forget who had opposed her, and she did not forgive.
+    But she was patient. The punishments, when they came, came years later.' This
+    pattern reveals a tactical goal of delayed retribution.
+- id: goal-process-psychological-guilt-and-moral-cost-of-necessary-acti
+  name: Process psychological guilt and moral cost of necessary actions
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: Wu Zetian exhibited 'nightmares,' avoided the palace where the women
+    were imprisoned, moved the capital partly because 'Chang'an was full of ghosts,'
+    and showed 'increasing attraction to Buddhism with its promises of karmic purification.'
+    These behaviors suggest an ongoing goal to process unresolved guilt.
+- id: goal-achieve-karmic-purification-and-spiritual-absolution
+  name: Achieve karmic purification and spiritual absolution
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: Wu Zetian showed 'increasing attraction to Buddhism with its promises
+    of karmic purification,' indicating a goal to achieve spiritual cleansing for
+    her actions.
+  dependencies:
+  - ref: Survive as an unprecedented political experiment
+    edge_type: contributes-to
+- id: goal-establish-centralized-control-over-imperial-capital-and-reso
+  name: Establish centralized control over imperial capital and resources
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Wu Zetian moved the capital from Chang'an to Luoyang, with 'excellent
+    strategic reasons — Luoyang was closer to the grain supply, easier to defend,
+    more central to the empire,' demonstrating a goal to consolidate control over
+    resources and military advantage.
+  associations:
+  - entity_ref: Luoyang
+    edge_type: at
+    confidence: null
+- id: goal-eliminate-institutional-barriers-to-direct-power-recognition
+  name: Eliminate institutional barriers to direct power recognition
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage states the curtain arrangement 'was also psychologically
+    unbearable. She was doing the work of governing while someone else received the
+    credit.' The gap between 'what she was and what she was permitted to appear to
+    be' was 'institutional.'
+- id: goal-merit-based-bureaucratic-reform
+  name: Merit-based bureaucratic reform
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She 'reformed the examination system to open the bureaucracy to
+    men of talent regardless of birth — a policy that served both her ideological
+    belief that competence should outrank pedigree and her practical need to build
+    a cadre of officials who owed their positions to her.'
+- id: goal-build-and-maintain-an-intelligence-network-for-political-sec
+  name: Build and maintain an intelligence network for political security
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Wu Zetian had been 'building' 'a system of informants and loyal
+    eunuchs' since her return to the palace. This intelligence network 'delivered
+    the information in time for her to act' regarding Shangguan Yi's deposition decree.
+  dependencies:
+  - ref: Learn to navigate court politics and social hierarchy
+    edge_type: contributes-to
+  - ref: Eliminate Empress Wang as a political rival
+    edge_type: enables
+- id: goal-deter-and-eliminate-threats-to-her-power-base
+  name: Deter and eliminate threats to her power base
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'In response to Shangguan Yi''s plot, Wu Zetian executed the chancellor
+    ''along with his entire family.'' The passage notes this was ''deterrence'' with
+    the message: ''anyone who attempts to separate me from power will be destroyed
+    so completely that the attempt itself becomes an argument against trying.'''
+  associations:
+  - entity_ref: Maintain emotional and psychological control over Gaozong
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-emotional-and-psychological-control-over-gaozong
+  name: Maintain emotional and psychological control over Gaozong
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The passage describes how Wu Zetian''s power rested on Gaozong''s
+    psychological dependence: ''He needed her, and his need was both the foundation
+    of her power and its most dangerous vulnerability.'' She responded to his resentment
+    by confronting him directly, overwhelming ''the resentment'' with his ''fear of
+    her competence.'''
+- id: goal-establish-competence-as-the-governing-principle-over-aristoc
+  name: Establish competence as the governing principle over aristocratic pedigree
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The examination system reform 'served both her ideological belief
+    that competence should outrank pedigree and her practical need to build a cadre
+    of officials who owed their positions to her rather than to the old aristocratic
+    families.'
+- id: goal-bridge-the-gap-between-reality-and-appearance
+  name: Bridge the gap between reality and appearance
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage emphasizes that 'the gap between appearance and reality...defined
+    Wu Zetian's entire career.' She had 'always been smarter than her rank, more capable
+    than her title suggested,' but 'the curtain arrangement was also psychologically
+    unbearable' because she was 'doing the work of governing while someone else received
+    the credit.'
+- id: goal-maintain-empire-stability-through-military-and-diplomatic-ma
+  name: Maintain empire stability through military and diplomatic management
+  confidence_origin: STATED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She 'managed the complex military situation on China's western borders,
+    dealing with Tibetan incursions and Turkish confederations with a combination
+    of military force and diplomatic cunning that kept the empire intact.'
+- id: goal-patronize-and-commission-cultural-and-intellectual-works
+  name: Patronize and commission cultural and intellectual works
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'patronised the arts and scholarship, commissioning major historical
+    and literary works.'
+- id: goal-implement-comprehensive-agricultural-reforms
+  name: Implement comprehensive agricultural reforms
+  confidence_origin: STATED
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'commissioned massive agricultural reforms' as part of the administrative
+    accomplishments of this period.
+- id: goal-domesticate-anxiety-into-functional-alertness
+  name: Domesticate anxiety into functional alertness
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: By the late 670s, 'the vigilance had become atmospheric...The anxiety
+    was still there — it would never fully leave — but it had been domesticated, converted
+    from a sharp fear into a dull, permanent alertness that she no longer noticed
+    as abnormal.'
+- id: goal-elevate-loyal-advisors-from-humble-backgrounds
+  name: Elevate loyal advisors from humble backgrounds
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She met with 'her inner circle of trusted advisors, most of them
+    men she had personally elevated from humble backgrounds.'
+  dependencies:
+  - ref: Maintain personal safety and control through psychological distance
+    edge_type: contributes-to
+- id: goal-ensure-crown-prince-s-competent-governance-capability
+  name: Ensure crown prince's competent governance capability
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'had raised a son who threatened her not through malice but
+    through competence.' Li Hong 'was intelligent, principled, and increasingly uncomfortable
+    with his mother's power. He advocated for the rehabilitation of people she had
+    punished. He questioned her decisions.'
+  dependencies:
+  - ref: Acquire political power through the imperial system
+    edge_type: blocks
+- id: goal-manage-relationship-with-li-hong-despite-power-conflicts
+  name: Manage relationship with Li Hong despite power conflicts
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Her 'relationship with her children during this period was shaped
+    by the same instrumental logic she applied to everything else, though the emotions
+    underneath the logic were more turbulent than she allowed herself to show.' Li
+    Hong's independence threatened her control.
+  dependencies:
+  - ref: Acquire political power through the imperial system
+    edge_type: requires
+- id: goal-honor-li-hong-s-memory-through-elaborate-funerary-rites
+  name: Honor Li Hong's memory through elaborate funerary rites
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: She 'mourned him — publicly, with elaborate funerary honours that
+    exceeded the normal protocol for a crown prince.' Whether this was compensation
+    or genuine grief is ambiguous.
+  dependencies:
+  - ref: Manage relationship with Li Hong despite power conflicts
+    edge_type: contributes-to
+- id: goal-neutralize-threats-from-powerful-sons
+  name: Neutralize threats from powerful sons
+  confidence_origin: STATED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'Each son displaying independence was systematically removed: Li
+    Hong''s death, Li Xian''s exile and forced suicide, Li Zhe''s deposition within
+    six weeks of attempting real power. ''any son who achieved real independence became
+    a rival, and rivals had to be neutralised.'''
+- id: goal-preserve-maternal-love-while-exercising-authoritarian-contro
+  name: Preserve maternal love while exercising authoritarian control
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Wu Zetian experienced genuine maternal feeling—'the intensity of
+    her grief when Li Hong died, in the elaborate provisions she made for her children's
+    comfort'—yet this existed 'in constant tension' with her need to control them
+    as rivals. 'What Wu Zetian felt about her sons was the most complex element of
+    her inner life.'
+- id: goal-maintain-internal-narrative-as-just-ruler-rather-than-child-
+  name: Maintain internal narrative as just ruler rather than child-destroyer
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Wu Zetian used 'compartmentalisation so complete that it approached
+    dissociation' to separate the loving mother from the controlling ruler. 'By inserting
+    distance between herself and the act, she preserved the internal narrative that
+    she was a just ruler responding to threats rather than a mother destroying her
+    children.' She used intermediaries and bureaucratic mechanisms to insulate herself
+    from direct responsibility.
+- id: goal-manage-grief-through-religious-observance
+  name: Manage grief through religious observance
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: As the gap between Wu Zetian's actions and her maternal feelings
+    widened, 'the mother's grief, if it existed, was quarantined. It surfaced later,
+    in private, in the religious observances that became increasingly important to
+    her as the gap between what she did and what she felt grew wider.'
+- id: goal-ensure-heirs-remain-powerless-placeholders
+  name: Ensure heirs remain powerless placeholders
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Li Dan, the surviving son, was kept as emperor 'without content.
+    He lived in the inner palace, saw no ministers, issued no edicts, and understood...that
+    his only function was to exist as a placeholder until his mother decided otherwise.'
+    This demonstrates Wu Zetian's goal of maintaining nominal heirs while retaining
+    actual authority.
+- id: goal-challenge-the-mandate-of-heaven-s-gender-constraints
+  name: Challenge the Mandate of Heaven's gender constraints
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Every assumption of Chinese political philosophy held that the emperor
+    was male. The Mandate of Heaven was explicitly gendered. By taking the throne,
+    Wu Zetian was not merely breaking a rule; she was asserting that the rule itself
+    was wrong.
+  dependencies:
+  - ref: Challenge the Mandate of Heaven's gender constraints
+    edge_type: contributes-to
+- id: goal-establish-legitimate-genealogical-and-historical-precedent-f
+  name: Establish legitimate genealogical and historical precedent for female rule
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She changed the dynasty name from Tang to Zhou, a deliberate reference
+    to the ancient Zhou Dynasty that she claimed, through an elaborately constructed
+    genealogy, as her ancestral heritage.
+  dependencies:
+  - ref: Acquire political power through the imperial system
+    edge_type: enables
+- id: goal-secure-lasting-political-legitimacy-through-religious-author
+  name: Secure lasting political legitimacy through religious authority
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She promoted Buddhism—particularly the prediction in the Great Cloud
+    Sutra that a female bodhisattva would become a universal monarch—and commissioned
+    scholars to compile commentaries proving that the sutra referred to her. She presented
+    herself as the living incarnation of Maitreya, the Buddha of the future.
+  dependencies:
+  - ref: Survive as an unprecedented political experiment
+    edge_type: enables
+  - ref: Achieve karmic purification and spiritual absolution
+    edge_type: enables
+- id: goal-manage-and-contain-aristocratic-and-scholarly-opposition
+  name: Manage and contain aristocratic and scholarly opposition
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: external
+  clarity: '0.75'
+  evidence_basis: The aristocratic families who despised her, the Confucian scholars
+    who considered her an abomination, the military commanders who accepted her authority
+    only because the alternative was civil war—all of these forces were contained,
+    not eliminated, and their containment required constant effort.
+  dependencies:
+  - ref: Survive as an unprecedented political experiment
+    edge_type: requires
+- id: goal-celebrate-and-commemorate-the-founding-of-the-zhou-dynasty
+  name: Celebrate and commemorate the founding of the Zhou Dynasty
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She felt triumph. She celebrated the founding of the Zhou with an
+    extravagance that exceeded any ceremony in living memory. The rituals were elaborate,
+    the symbolism carefully chosen. The pleasure she took in this moment was not merely
+    political. It was existential.
+  associations:
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: contributed-to
+    confidence: null
+- id: goal-survive-as-an-unprecedented-political-experiment
+  name: Survive as an unprecedented political experiment
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: external
+  clarity: '0.8'
+  evidence_basis: She had broken every precedent. There was no model for what she
+    was doing, no historical template to follow, no reassurance that it could work.
+    She was an experiment—the first and possibly the last—and the experiment could
+    fail at any moment.
+- id: goal-establish-and-deploy-an-effective-secret-police-surveillance
+  name: Establish and deploy an effective secret police surveillance apparatus
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Wu Zetian placed a copper urn at palace gates for accusations, elevated
+    Lai Junchen and Zhou Xing to run the system, had them develop an interrogation
+    manual, and built 'a network of informants that penetrated every level of society.'
+    This tactical objective was accomplished by the mid-680s.
+- id: goal-eliminate-perceived-threats-through-state-terror-and-executi
+  name: Eliminate perceived threats through state terror and execution
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The accused under the secret police system were 'arrested, interrogated,
+    and frequently executed.' Wu Zetian 'knew what her secret police were doing' —
+    she 'reviewed cases, approved sentences, and was briefed on the methods being
+    used.' She chose not to restrain them because 'terror was more effective than
+    justice at preventing rebellion.'
+  dependencies:
+  - ref: Preserve empire functionality and bureaucratic capacity
+    edge_type: contributes-to
+- id: goal-preserve-empire-functionality-and-bureaucratic-capacity
+  name: Preserve empire functionality and bureaucratic capacity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: 0.8
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: By 697, Wu Zetian ended the secret police system because 'the terror
+    had become so pervasive that capable officials were refusing to serve. The bureaucracy
+    was hollowing out. The machine she had built to protect herself was damaging the
+    empire she needed to function.' She dismantled the system when it became counterproductive
+    to governance.
+- id: goal-understand-principled-motivation-and-human-behavior-beyond-s
+  name: Understand principled motivation and human behavior beyond self-interest
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: She tested Di Renjie compulsively, trying to understand a category
+    of human behaviour her experience had not prepared her for. Her theory of mind
+    was sophisticated but limited — brilliant at reading self-interest but baffled
+    by principled motivation.
+  dependencies:
+  - ref: Escape transactional relationship patterns and strategic isolation
+    edge_type: enables
+  - ref: Restore Tang succession by making Li Zhe crown prince
+    edge_type: enables
+- id: goal-escape-transactional-relationship-patterns-and-strategic-iso
+  name: Escape transactional relationship patterns and strategic isolation
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Wu Zetian's trust model was forged in transactional environments
+    (harem, court, secret police network). Di Renjie did not operate on transactional
+    terms. His independence was what made him valuable but also made trusting him
+    difficult given her entire relational framework.
+- id: goal-maintain-power-and-strategic-control-within-political-succes
+  name: Maintain power and strategic control within political succession
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She spent decades controlling her sons. She considered elevating
+    one of her Wu nephews as crown prince instead of restoring the Tang succession,
+    suggesting desire to maintain control through familial leverage rather than restore
+    exiled son Li Zhe.
+  dependencies:
+  - ref: Secure loyalty through transactional influence
+    edge_type: decomposes-into
+  - ref: Maintain power and strategic control within political succession
+    edge_type: decomposes-into
+- id: goal-restore-tang-succession-by-making-li-zhe-crown-prince
+  name: Restore Tang succession by making Li Zhe crown prince
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Di Renjie persuaded her to restore the Tang succession, bring back
+    exiled son Li Zhe and make him crown prince instead of elevating one of her Wu
+    nephews. His argument about sons worshiping her memory versus nephews forgetting
+    her cut through her strategic calculations.
+  dependencies:
+  - ref: Secure lasting legacy and historical remembrance (goal, strategic, self-actualisation)
+    edge_type: enables
+  associations:
+  - entity_ref: Maintain power and strategic control within political succession
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Emperor Zhongzong
+    edge_type: pursues
+    confidence: null
+- id: goal-verify-trustworthiness-through-loyalty-testing
+  name: Verify trustworthiness through loyalty testing
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She tested Di Renjie reflexively as she tested everyone. With Di
+    Renjie the testing took on compulsive repetition. She gave him impossible tasks
+    and put him in situations where betraying her would have been easy and advantageous.
+  dependencies:
+  - ref: Escape transactional relationship patterns and strategic isolation
+    edge_type: blocks
+  associations:
+  - entity_ref: Understand principled motivation and human behavior beyond self-interest
+    edge_type: pursues
+    confidence: null
+- id: goal-achieve-spiritual-redemption-through-buddhist-practice
+  name: Achieve spiritual redemption through Buddhist practice
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Buddhism 'was the closest thing she had to a genuine spiritual life,
+    and it functioned as the pressure valve for a psyche that accumulated moral debts
+    faster than it could process them.' She sought spiritual answers to whether 'karma
+    be forgiven? Could a person who had done necessary but terrible things achieve
+    enlightenment?'
+  dependencies:
+  - ref: Enlightenment
+    edge_type: contributes-to
+  - ref: Achieve spiritual redemption through Buddhist practice
+    edge_type: contributes-to
+- id: goal-offset-karmic-debt-through-merit-accumulation
+  name: Offset karmic debt through merit accumulation
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: If 'karma was an accounting system, then merit could be accumulated
+    like any other form of capital. Temples could be built. Monks could be supported.
+    Rituals could be performed. Each act of religious generosity offset some portion
+    of the karmic debt she was accumulating through her political actions.'
+  dependencies:
+  - ref: Karma
+    edge_type: requires
+  - ref: Merit
+    edge_type: requires
+- id: goal-commission-and-construct-sacred-buddhist-spaces
+  name: Commission and construct sacred Buddhist spaces
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She pursued 'the construction of sacred spaces' and undertook 'the
+    massive Longmen Grottoes project — the great Buddha statues carved into the limestone
+    cliffs near Luoyang.' She 'reportedly contributed her own cosmetics money to the
+    project.'
+  dependencies:
+  - ref: Merit
+    edge_type: contributes-to
+- id: goal-legitimate-imperial-authority-through-buddhist-theology
+  name: Legitimate imperial authority through Buddhist theology
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: external
+  clarity: '0.8'
+  evidence_basis: 'The ''Great Cloud Sutra campaign — commissioning commentaries that
+    identified her as the prophesied female bodhisattva — was both a legitimation
+    strategy.'' The Vairocana Buddha project was ''simultaneously devotional and imperial:
+    an offering to the Buddha and a statement that the Buddha looked like her, that
+    divine authority and her authority wore the same features.'''
+  dependencies:
+  - ref: Bodhisattva
+    edge_type: requires
+- id: goal-experience-pleasure-and-personal-gratification
+  name: Experience pleasure and personal gratification
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: With the Zhang brothers, perhaps for the first time, she allowed
+    herself something that was not useful. The pleasure was the point.
+  associations:
+  - entity_ref: Escape transactional relationship patterns and strategic isolation
+    edge_type: exemplifies
+    confidence: null
+- id: goal-be-treated-as-a-woman-rather-than-an-emperor
+  name: Be treated as a woman rather than an emperor
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: a relationship where she could be a woman rather than an emperor
+- id: goal-secure-loyalty-through-transactional-influence
+  name: Secure loyalty through transactional influence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: she was applying the trust model she used with everyone else (loyalty
+    is a currency; pay enough and it holds)
+- id: goal-survive-succession-crisis-and-secure-dynasty-continuity
+  name: Survive succession crisis and secure dynasty continuity
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Taiping had survived the purges, the succession crises... She began
+    making contingency plans.
+- id: goal-avoid-powerlessness-and-irrelevance
+  name: Avoid powerlessness and irrelevance
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She had feared many things in her life — powerlessness, irrelevance,
+    the system reasserting itself after her death — and now all of them were happening
+    simultaneously.
+- id: goal-maintain-dignified-composure-in-defeat
+  name: Maintain dignified composure in defeat
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The words, if accurate, are extraordinary. They contain resignation
+    without self-pity, acknowledgment without apology, and a final assertion of agency
+    even in the moment of its loss. She was not begging. She was not raging. She was
+    settling accounts.
+- id: goal-understand-and-predict-human-behavior-through-systematic-int
+  name: Understand and predict human behavior through systematic intelligence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She gathered information obsessively from eunuch networks, ministers,
+    copper urn, and daily reports. She cross-referenced what people said against what
+    they did, building predictive models of individual behaviour updated constantly
+    with new data, running a continuous intelligence operation on everyone around
+    her.
+- id: goal-maintain-political-control-and-strategic-dominance-through-s
+  name: Maintain political control and strategic dominance through superior information
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Ministers found she had anticipated every point. Conspirators discovered
+    she knew their plans before finalising them. Rivals realised she had been three
+    moves ahead from the beginning.
+  associations:
+  - entity_ref: Build enduring institutions and systems that reflect personal vision
+      and control
+    edge_type: contradicts
+    confidence: null
+- id: goal-achieve-emotional-connection-and-genuine-understanding-with-
+  name: Achieve emotional connection and genuine understanding with those around her
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: She had spent her life surrounded by people and understood by none
+    of them. She knew what people would do but rarely knew what they felt. She could
+    not connect with them in the way that might have made the burden of power bearable.
+- id: goal-model-all-human-motivation-through-self-interest-framework
+  name: Model all human motivation through self-interest framework
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Her model of human behaviour was comprehensive and accurate within
+    its domain, but its domain was self-interest. When Di Renjie served out of principle,
+    she could not fully process it. When Li Hong opposed out of moral conviction,
+    she interpreted it as a power play.
+  associations:
+  - entity_ref: Blind spot regarding non-self-interested motivations
+    edge_type: causes
+    confidence: null
+- id: goal-maintain-personal-safety-and-control-through-psychological-d
+  name: Maintain personal safety and control through psychological distance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.7
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: The control that kept her safe was the same control that kept her
+    isolated. She did not allow herself to be understood. Her interpretive framework
+    translated everything into terms she could understand, creating distance from
+    genuine motivations of others.
+  dependencies:
+  - ref: Domesticate anxiety into functional alertness
+    edge_type: decomposes-into
+  - ref: Achieve emotional connection and genuine understanding with those around
+      her
+    edge_type: blocks
+  - ref: Escape the burden and loneliness of power through human connection
+    edge_type: blocks
+- id: goal-escape-the-burden-and-loneliness-of-power-through-human-conn
+  name: Escape the burden and loneliness of power through human connection
+  confidence_origin: SPECULATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.7
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: By the time she recognised the cost, the patterns were too deeply
+    grooved to change. The loneliness that became more visible as she aged resulted
+    from understanding without being understood, and by extension, from the patterns
+    established that made genuine connection impossible.
+- id: goal-project-awe-and-respect-through-environmental-design-and-hie
+  name: Project awe and respect through environmental design and hierarchical positioning
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'The environment was a machine for producing the effect she wanted:
+    awe without warmth, respect without affection, obedience without the resentment
+    that obvious coercion produces. She chose the colours of the audience hall. She
+    designed the arrangement of screens and curtains. She specified the exact positions
+    where officials would stand.'
+- id: goal-maximize-mental-sharpness-and-decision-making-quality-throug
+  name: Maximize mental sharpness and decision-making quality through disciplined
+    daily routines
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Every morning began with the same sequence: reviewing memorials
+    before dawn, meeting her inner council, granting audiences in a carefully orchestrated
+    order that placed the most dangerous business first, when her mind was sharpest,
+    and the most routine business last.'
+- id: goal-sustain-personal-vigilance-and-readiness-through-restricted-
+  name: Sustain personal vigilance and readiness through restricted sleep and sparse
+    eating
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She ate sparingly. She slept lightly — a habit that may have originated
+    in the harem, where sleeping deeply was physically dangerous, and that never fully
+    relaxed even when she occupied the most secure position in the empire.
+- id: goal-manage-physical-deterioration-as-an-instrumental-problem-rat
+  name: Manage physical deterioration as an instrumental problem rather than cause
+    for rest
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: She treated these symptoms as obstacles to be managed rather than
+    signals to be heeded, applying the same instrumental logic to her own body that
+    she applied to everything else. The body was a tool. Tools wore out. You maintained
+    them until they failed and then you worked around the failure.
+- id: goal-build-enduring-institutions-and-systems-that-reflect-persona
+  name: Build enduring institutions and systems that reflect personal vision and control
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Everything she had built — the intelligence network, the examination
+    system, the administrative reforms, the religious legitimation — depended on her
+    personal oversight. She had not created institutions that could function without
+    her because creating such institutions would have required distributing the knowledge
+    and authority she had spent her life accumulating.
+- id: goal-challenge-and-transcend-gender-norms-constraining-women-s-po
+  name: Challenge and transcend gender norms constraining women's power
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.9
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: a woman in a civilisation that said women could not do it; refused
+    to stay in her place
+  dependencies:
+  - ref: Challenge and transcend gender norms constraining women's power
+    edge_type: contributes-to
+- id: goal-create-a-contested-undeniable-historical-record-through-stra
+  name: Create a contested, undeniable historical record through strategic ambiguity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.45
+    arousal: 0.5
+    dominance: 0.85
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'a final act of strategic brilliance: a surface that said nothing
+    could not be refuted, and an absence of words was more powerful than any words
+    could have been; ensured that every generation would have to decide for itself
+    what to write'
+  dependencies:
+  - ref: Create a contested, undeniable historical record through strategic ambiguity
+    edge_type: contributes-to
+- id: goal-transcend-moral-judgment-through-demonstration-of-concrete-a
+  name: Transcend moral judgment through demonstration of concrete achievement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.9
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: not whether she was good or bad, moral or immoral, justified or
+    criminal, but whether she had succeeded. She had governed an empire for half a
+    century... The blank stele does not answer whether this was enough. It simply
+    records that she did it
+- id: goal-maintain-empire-s-territorial-expansion-and-administrative-s
+  name: Maintain empire's territorial expansion and administrative strength
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She had maintained order. She had expanded the borders. She had
+    reformed the bureaucracy. She had done everything an emperor was supposed to do

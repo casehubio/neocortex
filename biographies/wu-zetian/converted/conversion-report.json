@@ -1,0 +1,11 @@
+{
+  "nodes_mapped": 219,
+  "edges_mapped": 432,
+  "edges_specific": 55,
+  "edges_association": 377,
+  "edges_unattributable": 23,
+  "memories_mapped": 369,
+  "warnings": [
+    "Unknown subgraph_type: group for node Wu Zetian's nephews"
+  ]
+}

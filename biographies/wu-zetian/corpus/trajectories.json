@@ -1,0 +1,3769 @@
+{
+  "habituation": [
+    {
+      "stimulus": "gaozong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late 670s",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "After the Shangguan Yi affair, Wu Zetian transitioned from behind-the-curtain go"
+        },
+        {
+          "period": "664",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "after securing empress position",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "after securing empress position",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "post-reign (burial)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Wu Zetian was buried at the Qianling Mausoleum alongside Gaozong with a stele \u2014 "
+        },
+        {
+          "period": "October 655",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "late 670s \u2192 October 655"
+    },
+    {
+      "stimulus": "taizong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "660s CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "As Taizong's health declined, Wu Zetian lived under the pressing fear of irrelev"
+        },
+        {
+          "period": "649",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "649-660s CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian deliberately built a reputation for competence and usefulness\u2014organisi"
+        },
+        {
+          "period": "649",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Wu Zetian was placed in a convent at age 25 after Emperor Taizong's death, losin"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "660s CE \u2192 649"
+    },
+    {
+      "stimulus": "buddhism",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late life",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "mid-life",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian commissioned the Great Cloud Sutra campaign, which identified her as a"
+        },
+        {
+          "period": "mid-life",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Wu Zetian directed the Longmen Grottoes project near Luoyang, commissioning the "
+        },
+        {
+          "period": "early life",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian was exposed to Buddhism in a convent during her early life, where enfo"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "late life \u2192 early life"
+    },
+    {
+      "stimulus": "wu shihuo",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 14",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "At fourteen, Wu Zetian entered the Imperial Palace as a cairen (fifth-rank conso"
+        },
+        {
+          "period": "635",
+          "novelty": 0.4,
+          "score": 0.3,
+          "text_preview": "When Wu Shihuo died in 635, Wu Zetian's half-brothers from his first marriage sy"
+        },
+        {
+          "period": "624-635",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian was born into a household of new money and uncertain legitimacy\u2014her fa"
+        },
+        {
+          "period": "630-635",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian's father encouraged her to read histories and classics, treating intel"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "age 14 \u2192 630-635"
+    },
+    {
+      "stimulus": "lady yang",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 14",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "At fourteen, Wu Zetian entered the Imperial Palace as a cairen (fifth-rank conso"
+        },
+        {
+          "period": "635",
+          "novelty": 0.4,
+          "score": 0.3,
+          "text_preview": "When Wu Shihuo died in 635, Wu Zetian's half-brothers from his first marriage sy"
+        },
+        {
+          "period": "age 14",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "period": "624-635",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian was born into a household of new money and uncertain legitimacy\u2014her fa"
+        }
+      ],
+      "direction": "habituating",
+      "span": "age 14 \u2192 624-635"
+    },
+    {
+      "stimulus": "di renjie",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "700",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Di Renjie died in 700, and Wu Zetian wept genuinely, saying 'The court is empty'"
+        },
+        {
+          "period": "mid-to-late reign",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "When Di Renjie served Wu Zetian out of principle, she could not fully process or"
+        },
+        {
+          "period": "691",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian appointed Di Renjie as chancellor in 691 because he was an incorruptib"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "period": "691-700",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Wu Zetian repeatedly tested Di Renjie's loyalty compulsively, putting him in imp"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "700 \u2192 691-700"
+    },
+    {
+      "stimulus": "wu zetian",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Gaozong experienced fear during his confrontation with Wu Zetian\u2014not physical fe"
+        },
+        {
+          "period": "649",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "664 \u2192 seventies"
+    },
+    {
+      "stimulus": "shangguan yi",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "664",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "664",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        }
+      ],
+      "direction": "habituating",
+      "span": "664 \u2192 664"
+    },
+    {
+      "stimulus": "li dan",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "684",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "680s",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "684 \u2192 680s"
+    },
+    {
+      "stimulus": "li hong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "675",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Li Hong died in 675 at age twenty-three, officially from illness, though many hi"
+        },
+        {
+          "period": "670s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "680",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Li Xian became crown prince after Li Hong's death but, having watched his brothe"
+        },
+        {
+          "period": "mid-to-late reign",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        },
+        {
+          "period": "652",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "680s",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        }
+      ],
+      "direction": "habituating",
+      "span": "675 \u2192 680s"
+    },
+    {
+      "stimulus": "li zhe",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "684",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Li Zhe became Emperor Zhongzong in 684 and made the catastrophic mistake of atte"
+        },
+        {
+          "period": "684",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Wu Zetian deposed Li Zhe within six weeks of his ascension when he attempted to "
+        },
+        {
+          "period": "680s",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "705",
+          "novelty": 0.6,
+          "score": 0.4,
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "705",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Wu Zetian was forced to abdicate the throne, the Tang Dynasty was restored, and "
+        },
+        {
+          "period": "705",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "684 \u2192 705"
+    },
+    {
+      "stimulus": "zhang yizhi",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "seventies",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Wu Zetian allowed herself pleasure without political usefulness for the first ti"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "seventies \u2192 seventies"
+    },
+    {
+      "stimulus": "zhang changzong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "seventies",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Wu Zetian allowed herself pleasure without political usefulness for the first ti"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "seventies \u2192 seventies"
+    },
+    {
+      "stimulus": "wu zetian's court",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "seventies",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        },
+        {
+          "period": "seventies",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian's visible vulnerability\u2014choosing personal gratification over political"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "seventies \u2192 seventies"
+    },
+    {
+      "stimulus": "secret police network",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "697",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian arrested, tried, and executed Lai Junchen and Zhou Xing using the same"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Wu Zetian deliberately chose not to restrain her secret police despite knowing t"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Wu Zetian elevated Lai Junchen and Zhou Xing from obscurity and armed them with "
+        },
+        {
+          "period": "697",
+          "novelty": "familiar",
+          "score": 0.85,
+          "text_preview": "Wu Zetian ended the secret police era not from conscience but because the terror"
+        },
+        {
+          "period": "post-697",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Wu Zetian responded to the end of the secret police era without apology, acknowl"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "697 \u2192 post-697"
+    },
+    {
+      "stimulus": "emperor gaozong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "652",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "650s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "650s",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "652 \u2192 650s"
+    },
+    {
+      "stimulus": "empress wang",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "652",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "650s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "655-660s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "650s",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        },
+        {
+          "period": "October 655",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        },
+        {
+          "period": "654",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "652 \u2192 654"
+    },
+    {
+      "stimulus": "audience hall",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood (40s-80s)",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Wu Zetian designed every detail of the audience hall\u2014colours, screen arrangement"
+        },
+        {
+          "period": "after securing empress position",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "adulthood (40s-80s) \u2192 after securing empress position"
+    },
+    {
+      "stimulus": "consort xiao",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "650s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "655-660s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "650s",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "650s \u2192 650s"
+    },
+    {
+      "stimulus": "the convent",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "649",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Wu Zetian experienced overwhelming despair upon entering the convent, recognizin"
+        },
+        {
+          "period": "649",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Wu Zetian was placed in a convent at age 25 after Emperor Taizong's death, losin"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "649 \u2192 649"
+    },
+    {
+      "stimulus": "female rule in china",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "reign",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Wu Zetian governed an empire for half a century, maintained order, expanded bord"
+        },
+        {
+          "period": "post-reign",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian was subjected to harsh judgment by restored Tang emperors and male his"
+        }
+      ],
+      "direction": "habituating",
+      "span": "reign \u2192 post-reign"
+    },
+    {
+      "stimulus": "tang dynasty",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "705",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Wu Zetian was forced to abdicate the throne, the Tang Dynasty was restored, and "
+        },
+        {
+          "period": "post-reign",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Wu Zetian was subjected to harsh judgment by restored Tang emperors and male his"
+        }
+      ],
+      "direction": "habituating",
+      "span": "705 \u2192 post-reign"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 37,
+      "triggers": [
+        "need to restrain Li Hong's autonomy",
+        "The need to justify destroying an entire family line",
+        "The austere, isolating regimen.",
+        "need to close a morally compromising chapter without public judgment",
+        "convent as inevitable institutional constraint",
+        "observation of court disloyalty and strategic behaviour",
+        "chronic stress and health deterioration",
+        "Need to reconcile political violence with spiritual aspiration",
+        "knowledge of innocent victims destroyed by false accusations",
+        "Moral conflict between political ruthlessness and spiritual aspiration",
+        "discomfort with delegation and loss of control",
+        "necessity to eliminate political rivals",
+        "Confucian taboo against relations with father's former concubine",
+        "growing awareness of loneliness and disconnection",
+        "confrontation with son during coup; loss of power",
+        "Confucian objections to female rule; aristocratic resistance to her authority",
+        "the impossibility of direct female governance",
+        "Gender-based exclusion from rule by patriarchal ideology",
+        "need to consolidate personal power against aristocratic opposition",
+        "public suspicion of poisoning",
+        "guilt over deposition of son",
+        "need to maintain self-image as just ruler while deposing and exiling sons",
+        "Execution of Shangguan Yi's entire family, including those not directly involved in the deposition decree",
+        "Need to justify the false witchcraft accusation and the deposition of Empress Wang",
+        "Potential guilt about surpassing the emperor and violating gender norms",
+        "loneliness and isolation",
+        "Confinement in small palace",
+        "need to maintain absolute control against factional opposition",
+        "Memory of terrible acts ordered or committed",
+        "inability to relax despite achieving supreme power",
+        "the cost of her routine to her health and her subordinates' autonomy",
+        "Decision to execute Lai Junchen and Zhou Xing",
+        "tension between performing deference and exercising dominance",
+        "need to execute major state relocation for emotional reasons",
+        "recognition of vulnerability",
+        "Need to accept the unacceptable confinement",
+        "Need to explain the failure without accepting personal culpability for poor judgment"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.75,
+      "span": "late 670s \u2192 seventies",
+      "instances": [
+        {
+          "period": "late 670s",
+          "strength": 0.7,
+          "trigger": "Potential guilt about surpassing the emperor and violating gender norms",
+          "protected_from": "Awareness of transgressing Confucian social order and her wife's duty to subordinate herself",
+          "text_preview": "After the Shangguan Yi affair, Wu Zetian transitioned from behind-the-curtain go"
+        },
+        {
+          "period": "late life",
+          "strength": 0.7,
+          "trigger": "Memory of terrible acts ordered or committed",
+          "protected_from": "Unbearable guilt by reframing them as 'necessary' for governance",
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "675",
+          "strength": 0.65,
+          "trigger": "public suspicion of poisoning",
+          "protected_from": "admission of complicity; reframed as proper maternal devotion and crown prince honours",
+          "text_preview": "Li Hong died in 675 at age twenty-three, officially from illness, though many hi"
+        },
+        {
+          "period": "670s",
+          "strength": 0.8,
+          "trigger": "need to restrain Li Hong's autonomy",
+          "protected_from": "recognition that this is maternal suppression, not political necessity",
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "649",
+          "strength": 0.6,
+          "trigger": "Confucian taboo against relations with father's former concubine",
+          "protected_from": "Guilt and shame over transgressive desire; fear of cosmic/social retribution",
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "697",
+          "strength": 0.85,
+          "trigger": "Decision to execute Lai Junchen and Zhou Xing",
+          "protected_from": "Awareness that she is complicit in the methods used against them and that she is using the same logic (necessity, efficiency, state survival) to justify their deaths",
+          "text_preview": "Wu Zetian arrested, tried, and executed Lai Junchen and Zhou Xing using the same"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.85,
+          "trigger": "The austere, isolating regimen.",
+          "protected_from": "Awareness that the regimen is driven by fear and trauma, not rational necessity; that she is sacrificing her life to an illusion of control.",
+          "text_preview": "Wu Zetian ate sparingly and maintained a disciplined sleep-restricted regimen th"
+        },
+        {
+          "period": "664",
+          "strength": 0.75,
+          "trigger": "The need to justify destroying an entire family line",
+          "protected_from": "Recognition of the cruelty and moral cost of the action",
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.85,
+          "trigger": "Moral conflict between political ruthlessness and spiritual aspiration",
+          "protected_from": "Awareness of hypocrisy; guilt over 'terrible things' done in service of necessary political action",
+          "text_preview": "Wu Zetian commissioned the Great Cloud Sutra campaign, which identified her as a"
+        },
+        {
+          "period": "664",
+          "strength": 0.8,
+          "trigger": "Execution of Shangguan Yi's entire family, including those not directly involved in the deposition decree",
+          "protected_from": "Awareness that her response may be disproportionate and provoke moral criticism from court factions",
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "690",
+          "strength": 0.75,
+          "trigger": "Gender-based exclusion from rule by patriarchal ideology",
+          "protected_from": "Sense of illegitimacy or illegality in her rule",
+          "text_preview": "Wu Zetian constructed elaborate religious legitimation through Buddhism, commiss"
+        },
+        {
+          "period": "September 690",
+          "strength": 0.85,
+          "trigger": "Confucian objections to female rule; aristocratic resistance to her authority",
+          "protected_from": "Awareness of illegitimacy under traditional norms",
+          "text_preview": "Wu Zetian declared herself emperor in September 690, changing the dynasty from T"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.9,
+          "trigger": "knowledge of innocent victims destroyed by false accusations",
+          "protected_from": "guilt, moral culpability, recognition of own cruelty",
+          "text_preview": "Wu Zetian deliberately chose not to restrain her secret police despite knowing t"
+        },
+        {
+          "period": "680",
+          "strength": 0.8,
+          "trigger": "guilt over deposition of son",
+          "protected_from": "recognition that the action is motivated by paranoia about power, not justice",
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.85,
+          "trigger": "chronic stress and health deterioration",
+          "protected_from": "awareness that the control system is harming her and will fail after her death",
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.8,
+          "trigger": "growing awareness of loneliness and disconnection",
+          "protected_from": "guilt about her inability to form genuine connections; regret about sacrificing relationship for control",
+          "text_preview": "Wu Zetian developed a systematic intelligence operation to predict human behavio"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.8,
+          "trigger": "Need to reconcile political violence with spiritual aspiration",
+          "protected_from": "Moral reckoning for terrible but necessary actions; awareness of potential karmic consequence",
+          "text_preview": "Wu Zetian directed the Longmen Grottoes project near Luoyang, commissioning the "
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.85,
+          "trigger": "need to maintain absolute control against factional opposition",
+          "protected_from": "guilt or doubt about deploying systematic terror",
+          "text_preview": "Wu Zetian elevated Lai Junchen and Zhou Xing from obscurity and armed them with "
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.75,
+          "trigger": "need to consolidate personal power against aristocratic opposition",
+          "protected_from": "recognition that this is factional self-interest rather than pure meritocracy",
+          "text_preview": "Wu Zetian elevated men from humble backgrounds to her inner circle of trusted ad"
+        },
+        {
+          "period": "650s",
+          "strength": 0.75,
+          "trigger": "tension between performing deference and exercising dominance",
+          "protected_from": "guilt or self-doubt about manipulating those around her",
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.8,
+          "trigger": "the cost of her routine to her health and her subordinates' autonomy",
+          "protected_from": "guilt about the harm caused by her control by framing it as necessary for stability",
+          "text_preview": "Wu Zetian established a rigid daily routine of reviewing memorials before dawn, "
+        },
+        {
+          "period": "649",
+          "strength": 0.55,
+          "trigger": "convent as inevitable institutional constraint",
+          "protected_from": "acknowledgment that she could have resisted or refused entry",
+          "text_preview": "Wu Zetian experienced overwhelming despair upon entering the convent, recognizin"
+        },
+        {
+          "period": "late reign",
+          "strength": 0.8,
+          "trigger": "loneliness and isolation",
+          "protected_from": "guilt about the defensive choices that created the isolation",
+          "text_preview": "Wu Zetian experienced progressive loneliness as she aged, surrounded by people b"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.5,
+          "trigger": "Need to explain the failure without accepting personal culpability for poor judgment",
+          "protected_from": "Full acknowledgment that her political acumen is limited by her models",
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        },
+        {
+          "period": "680s",
+          "strength": 0.85,
+          "trigger": "need to maintain self-image as just ruler while deposing and exiling sons",
+          "protected_from": "recognition of maternal betrayal and child-harm",
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "655-660s",
+          "strength": 0.85,
+          "trigger": "necessity to eliminate political rivals",
+          "protected_from": "guilt over killing rival women; anxiety about legitimacy of female rule",
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "660s",
+          "strength": 0.75,
+          "trigger": "need to execute major state relocation for emotional reasons",
+          "protected_from": "admission that personal psychological distress is driving imperial policy",
+          "text_preview": "Wu Zetian relocated the imperial capital from Chang'an to Luoyang, partly for st"
+        },
+        {
+          "period": "post-697",
+          "strength": 0.9,
+          "trigger": "need to close a morally compromising chapter without public judgment",
+          "protected_from": "guilt, moral accountability, historical blame",
+          "text_preview": "Wu Zetian responded to the end of the secret police era without apology, acknowl"
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.7,
+          "trigger": "the impossibility of direct female governance",
+          "protected_from": "despair at institutional constraints",
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "655-670s",
+          "strength": 0.8,
+          "trigger": "observation of court disloyalty and strategic behaviour",
+          "protected_from": "recognition that her punishments are retributive rather than purely strategic",
+          "text_preview": "Wu Zetian systematically observed and registered the court's strategic calculati"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.85,
+          "trigger": "discomfort with delegation and loss of control",
+          "protected_from": "awareness that micromanagement reflects personal anxiety rather than administrative necessity",
+          "text_preview": "Wu Zetian systematically retained decisions that could have been delegated and p"
+        },
+        {
+          "period": "705",
+          "strength": 0.7,
+          "trigger": "confrontation with son during coup; loss of power",
+          "protected_from": "despair, humiliation, uncontrolled rage at abandonment",
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "October 655",
+          "strength": 0.8,
+          "trigger": "Need to justify the false witchcraft accusation and the deposition of Empress Wang",
+          "protected_from": "Awareness that she has achieved power through manipulation and that the formal legitimacy is a fiction",
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        },
+        {
+          "period": "705",
+          "strength": 0.4,
+          "trigger": "Confinement in small palace",
+          "protected_from": "Rage at injustice and loss of agency",
+          "text_preview": "Wu Zetian was forced to abdicate the throne, the Tang Dynasty was restored, and "
+        },
+        {
+          "period": "649",
+          "strength": 0.5,
+          "trigger": "Need to accept the unacceptable confinement",
+          "protected_from": "Full awareness of her powerlessness and loss",
+          "text_preview": "Wu Zetian was placed in a convent at age 25 after Emperor Taizong's death, losin"
+        },
+        {
+          "period": "early_adulthood/adulthood (20s onwards)",
+          "strength": 0.75,
+          "trigger": "inability to relax despite achieving supreme power",
+          "protected_from": "recognition that the harem threat is no longer real",
+          "text_preview": "Wu Zetian's experience in the harem, where sleeping deeply was physically danger"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.6,
+          "trigger": "recognition of vulnerability",
+          "protected_from": "admission that invulnerability was constructed, not inherent",
+          "text_preview": "Wu Zetian's visible vulnerability\u2014choosing personal gratification over political"
+        }
+      ]
+    },
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 30,
+      "triggers": [
+        "Fear of erasure and historical condemnation; anticipation of vilification by male successors",
+        "knowledge of harsh judgment by historians and successors",
+        "Gendered constraints and historical exclusion from power",
+        "grief and suspected culpability in Li Hong's death",
+        "Inchoate awareness that gender limits her power",
+        "Gender-based restriction and social exclusion",
+        "Political ambition and desire for power in a gender-restrictive context",
+        "acute distress and rage over loss",
+        "constrained agency and formal powerlessness",
+        "frustration at concealed agency",
+        "gap between what she does and what she feels grows wider",
+        "powerlessness in the patriarchal imperial system; absence of legitimate channels for female authority",
+        "decades of redirecting sexual/erotic energy into political maneuvering",
+        "powerlessness and humiliation within household",
+        "The trauma and learned hypervigilance of the harem, the fear of usurpation.",
+        "existential fear of convent confinement and irrelevance after Taizong's death",
+        "chronic stress and hypervigilance from decades of power",
+        "Frustration with invisibility and lack of public recognition",
+        "chronic anxiety and fear of assassination or political overthrow",
+        "Accumulation of moral debt from political necessity",
+        "fear of losing power and being sidelined again",
+        "Moral guilt and anxiety about past terrible acts of statecraft",
+        "fear and anxiety from unresolved threat trauma",
+        "emotional isolation and the impossibility of genuine intimacy",
+        "underlying fear and anxiety about survival",
+        "moral anxiety about her future political ruthlessness; confinement in the convent",
+        "early trauma of harem vulnerability",
+        "loss of active power",
+        "Personal ambition that cannot be directly expressed in a Confucian framework",
+        "Accumulation of karmic debt through political action"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "late 670s \u2192 late 670s",
+      "instances": [
+        {
+          "period": "late 670s",
+          "strength": 0.75,
+          "trigger": "Personal ambition that cannot be directly expressed in a Confucian framework",
+          "protected_from": "Conscious acknowledgment that her primary motivation is power rather than service to husband or empire",
+          "text_preview": "After the Shangguan Yi affair, Wu Zetian transitioned from behind-the-curtain go"
+        },
+        {
+          "period": "late life",
+          "strength": 0.8,
+          "trigger": "Moral guilt and anxiety about past terrible acts of statecraft",
+          "protected_from": "Direct acknowledgment of irreversible harm caused; loss of agency in final years",
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "675",
+          "strength": 0.75,
+          "trigger": "grief and suspected culpability in Li Hong's death",
+          "protected_from": "direct acknowledgment of guilt or negligence; channeled into elaborate state ritual and power consolidation",
+          "text_preview": "Li Hong died in 675 at age twenty-three, officially from illness, though many hi"
+        },
+        {
+          "period": "635",
+          "strength": 0.7,
+          "trigger": "powerlessness and humiliation within household",
+          "protected_from": "rage at half-brothers and system; despair about her position",
+          "text_preview": "When Wu Shihuo died in 635, Wu Zetian's half-brothers from his first marriage sy"
+        },
+        {
+          "period": "age 14-15",
+          "strength": 0.6,
+          "trigger": "constrained agency and formal powerlessness",
+          "protected_from": "rage at her limited options; grief over her mother's weeping; direct confrontation of her dependence on male approval",
+          "text_preview": "When asked by Emperor Taizong how she would tame a wild horse, Wu Zetian answere"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.8,
+          "trigger": "The trauma and learned hypervigilance of the harem, the fear of usurpation.",
+          "protected_from": "Awareness of her vulnerability as a woman ruling; the impossibility of ever being truly safe; the anxiety that underpins her entire reign.",
+          "text_preview": "Wu Zetian ate sparingly and maintained a disciplined sleep-restricted regimen th"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.4,
+          "trigger": "decades of redirecting sexual/erotic energy into political maneuvering",
+          "protected_from": "awareness of sacrificed pleasure and unfulfilled intimacy",
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "652",
+          "strength": 0.8,
+          "trigger": "powerlessness in the patriarchal imperial system; absence of legitimate channels for female authority",
+          "protected_from": "rage at systemic exclusion; despair about constrained agency",
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "September 690",
+          "strength": 0.8,
+          "trigger": "Gender-based restriction and social exclusion",
+          "protected_from": "Rage at the constraints imposed on women; feelings of powerlessness and injustice",
+          "text_preview": "Wu Zetian celebrated the founding of the Zhou Dynasty with ceremonies of unprece"
+        },
+        {
+          "period": "late-reign/burial preparation",
+          "strength": 0.85,
+          "trigger": "Fear of erasure and historical condemnation; anticipation of vilification by male successors",
+          "protected_from": "Helplessness in the face of narrative control by others; mortality; loss of agency after death",
+          "text_preview": "Wu Zetian chose to leave her stele blank as a final strategic act, reasoning tha"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.7,
+          "trigger": "Accumulation of karmic debt through political action",
+          "protected_from": "Direct confrontation with the moral cost of her power; redirects destructive guilt into productive religious patronage",
+          "text_preview": "Wu Zetian commissioned the Great Cloud Sutra campaign, which identified her as a"
+        },
+        {
+          "period": "690",
+          "strength": 0.7,
+          "trigger": "Political ambition and desire for power in a gender-restrictive context",
+          "protected_from": "Direct acknowledgment of power-seeking by channeling it through religious and intellectual frameworks",
+          "text_preview": "Wu Zetian constructed elaborate religious legitimation through Buddhism, commiss"
+        },
+        {
+          "period": "September 690",
+          "strength": 0.7,
+          "trigger": "Gendered constraints and historical exclusion from power",
+          "protected_from": "Rage at systematic limitation; channels ambition into institutional authority",
+          "text_preview": "Wu Zetian declared herself emperor in September 690, changing the dynasty from T"
+        },
+        {
+          "period": "649-660s CE",
+          "strength": 0.8,
+          "trigger": "existential fear of convent confinement and irrelevance after Taizong's death",
+          "protected_from": "despair about her powerlessness; channeled into focused intellectual and administrative work",
+          "text_preview": "Wu Zetian deliberately built a reputation for competence and usefulness\u2014organisi"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.75,
+          "trigger": "emotional isolation and the impossibility of genuine intimacy",
+          "protected_from": "loneliness and the human need for affection",
+          "text_preview": "Wu Zetian designed every detail of the audience hall\u2014colours, screen arrangement"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.6,
+          "trigger": "early trauma of harem vulnerability",
+          "protected_from": "original experiences of powerlessness, transformed into obsessive control-seeking",
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.75,
+          "trigger": "chronic anxiety and fear of assassination or political overthrow",
+          "protected_from": "overwhelming dread of powerlessness; channeled into administrative obsession and control",
+          "text_preview": "Wu Zetian developed an intensive daily governance routine rising before dawn to "
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.7,
+          "trigger": "Accumulation of moral debt from political necessity",
+          "protected_from": "Direct emotional experience of guilt; redirects the anxiety into productive religious patronage and merit accumulation",
+          "text_preview": "Wu Zetian directed the Longmen Grottoes project near Luoyang, commissioning the "
+        },
+        {
+          "period": "664",
+          "strength": 0.6,
+          "trigger": "fear of losing power and being sidelined again",
+          "protected_from": "rage at her own vulnerability and dependence on Gaozong's favor",
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.7,
+          "trigger": "chronic stress and hypervigilance from decades of power",
+          "protected_from": "physiological exhaustion by channeling it into systematic administrative refinement",
+          "text_preview": "Wu Zetian established a rigid daily routine of reviewing memorials before dawn, "
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.75,
+          "trigger": "Frustration with invisibility and lack of public recognition",
+          "protected_from": "Rage at the structural injustice of the curtain arrangement",
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "680s",
+          "strength": 0.6,
+          "trigger": "gap between what she does and what she feels grows wider",
+          "protected_from": "unexpressed maternal grief and conflict, channeled into religious observance",
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.8,
+          "trigger": "frustration at concealed agency",
+          "protected_from": "overt resentment at Gaozong",
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "705",
+          "strength": 0.4,
+          "trigger": "loss of active power",
+          "protected_from": "rage and helplessness; channeling energy into maintaining dignity and legacy",
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "early life",
+          "strength": 0.75,
+          "trigger": "moral anxiety about her future political ruthlessness; confinement in the convent",
+          "protected_from": "guilt about her ambitions and the violent choices she would need to make; feelings of powerlessness in her constrained circumstance",
+          "text_preview": "Wu Zetian was exposed to Buddhism in a convent during her early life, where enfo"
+        },
+        {
+          "period": "post-reign",
+          "strength": 0.85,
+          "trigger": "knowledge of harsh judgment by historians and successors",
+          "protected_from": "despair about being misremembered; rage at inevitable misrepresentation",
+          "text_preview": "Wu Zetian was subjected to harsh judgment by restored Tang emperors and male his"
+        },
+        {
+          "period": "early_adulthood/adulthood (20s onwards)",
+          "strength": 0.8,
+          "trigger": "fear and anxiety from unresolved threat trauma",
+          "protected_from": "overwhelming anxiety by channeling hypervigilance into control of the empire",
+          "text_preview": "Wu Zetian's experience in the harem, where sleeping deeply was physically danger"
+        },
+        {
+          "period": "630-635",
+          "strength": 0.4,
+          "trigger": "Inchoate awareness that gender limits her power",
+          "protected_from": "Helplessness and rage at systemic constraints; channeled into intellectual pursuit",
+          "text_preview": "Wu Zetian's father encouraged her to read histories and classics, treating intel"
+        },
+        {
+          "period": "654",
+          "strength": 0.8,
+          "trigger": "acute distress and rage over loss",
+          "protected_from": "consuming despair by channeling grief into political action and revenge",
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.75,
+          "trigger": "underlying fear and anxiety about survival",
+          "protected_from": "overwhelming panic; the awareness of her own vulnerability and mortality",
+          "text_preview": "Wu Zetian's initial anxiety from surrounding enemies produced physical tension a"
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 46,
+      "triggers": [
+        "Physical symptoms of chronic stress (cardiovascular problems, visual impairment).",
+        "acute suffering of powerlessness and confrontation with existential fears",
+        "emotional pain of rejection and status loss",
+        "Confrontation with hierarchical constraints",
+        "Moral ambiguity of her rule",
+        "Emotional pain of knowing she will be condemned and misremembered",
+        "necessity to justify ongoing terror",
+        "acute grief at Di Renjie's death",
+        "systemic construction of terror apparatus",
+        "observation of maternal vulnerability and loss of control",
+        "emotional pain of condemnation",
+        "acute physical pain and loss of control",
+        "need to process the power transfer",
+        "physiological exhaustion from chronic hypervigilance",
+        "need to maintain emotional composure while calculating complex harem dynamics",
+        "vulnerability and uncontrollable feelings",
+        "emotional impact of exposure",
+        "powerlessness in the imperial harem, low formal status (rank 5), dependence on emperor's attention",
+        "emotional vulnerability and social isolation as a low-ranking concubine",
+        "acute fear of convent exile",
+        "need to justify the elimination of human warmth from her relationships",
+        "Need to understand why caution backfired",
+        "the emotional weight of constant threat and the temptation to despair",
+        "emotional cost of constant vigilance and isolation",
+        "emotional sting of Gaozong's betrayal attempt",
+        "emotional distance and isolation from court",
+        "encounters with loyalty, principle, or emotional connection that threaten her control model",
+        "the existential threat of erasure",
+        "Questions about whether terrible actions can be redeemed",
+        "need to justify non-response without emotional involvement",
+        "Entry into palace as concubine and separation from mother",
+        "underlying anxiety about subordinate betrayal and her own mortality",
+        "Execution of subordinates",
+        "fear of subordinate power and potential betrayal",
+        "Existential dread about enlightenment and karma",
+        "being named 'Wu Mei' \u2014 a reduction to ornamentation despite her intelligence",
+        "Imperial custom and Buddhist doctrine for widow seclusion",
+        "need to justify excessive control",
+        "institutional deposition, loss of power",
+        "Loss of trusted advisors and political power through palace coup",
+        "convent confinement and loss of agency",
+        "Li Hong's principled opposition, which contradicts her self-interest theory",
+        "Psychological conflict between her actual power and formal powerlessness",
+        "emotional conflict between maternal feeling and need for control",
+        "need to justify future punishments and her own capacity for cruelty",
+        "emotional distress at destroying her son's future"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.71,
+      "span": "660s CE \u2192 seventies",
+      "instances": [
+        {
+          "period": "660s CE",
+          "strength": 0.4,
+          "trigger": "acute fear of convent exile",
+          "protected_from": "overwhelming panic by focusing on structural/institutional rationales",
+          "text_preview": "As Taizong's health declined, Wu Zetian lived under the pressing fear of irrelev"
+        },
+        {
+          "period": "late life",
+          "strength": 0.6,
+          "trigger": "Existential dread about enlightenment and karma",
+          "protected_from": "Affective despair about whether spiritual redemption is possible",
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "age 14",
+          "strength": 0.7,
+          "trigger": "Confrontation with hierarchical constraints",
+          "protected_from": "Affective despair; emotional resistance to her situation",
+          "text_preview": "At fourteen, Wu Zetian entered the Imperial Palace as a cairen (fifth-rank conso"
+        },
+        {
+          "period": "705",
+          "strength": 0.6,
+          "trigger": "acute suffering of powerlessness and confrontation with existential fears",
+          "protected_from": "overwhelming despair by reflecting on the logical inevitability of her fate",
+          "text_preview": "Confined to a small palace in her final months, Wu Zetian experienced the acute "
+        },
+        {
+          "period": "700",
+          "strength": 0.4,
+          "trigger": "acute grief at Di Renjie's death",
+          "protected_from": "overwhelming sense of isolation and emptiness",
+          "text_preview": "Di Renjie died in 700, and Wu Zetian wept genuinely, saying 'The court is empty'"
+        },
+        {
+          "period": "age 14-15",
+          "strength": 0.8,
+          "trigger": "being named 'Wu Mei' \u2014 a reduction to ornamentation despite her intelligence",
+          "protected_from": "emotional sting of being diminished; the dissonance between how she sees herself and how the emperor sees her",
+          "text_preview": "Emperor Taizong noticed Wu Zetian for her intelligence rather than her beauty, b"
+        },
+        {
+          "period": "late 20s",
+          "strength": 0.5,
+          "trigger": "acute physical pain and loss of control",
+          "protected_from": "overwhelming affect of bodily betrayal",
+          "text_preview": "Gaozong suffered from a series of strokes beginning in his late twenties, experi"
+        },
+        {
+          "period": "664",
+          "strength": 0.7,
+          "trigger": "institutional deposition, loss of power",
+          "protected_from": "overwhelming shame and despair",
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "670s",
+          "strength": 0.75,
+          "trigger": "emotional conflict between maternal feeling and need for control",
+          "protected_from": "direct experience of grief and loss",
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "680",
+          "strength": 0.6,
+          "trigger": "Need to understand why caution backfired",
+          "protected_from": "Raw fear and helplessness; by analyzing the logic of Wu Zetian's misinterpretation, Li Xian maintains some cognitive control",
+          "text_preview": "Li Xian became crown prince after Li Hong's death but, having watched his brothe"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.75,
+          "trigger": "observation of maternal vulnerability and loss of control",
+          "protected_from": "guilt about abandoning filial loyalty and planning succession",
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.85,
+          "trigger": "Li Hong's principled opposition, which contradicts her self-interest theory",
+          "protected_from": "Awareness that her son acts from genuine moral conviction rather than self-interest, which would undermine her predictive model and expose her relational isolation",
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        },
+        {
+          "period": "635",
+          "strength": 0.75,
+          "trigger": "emotional pain of rejection and status loss",
+          "protected_from": "overwhelming grief and shame; reframes as systemic problem rather than personal inadequacy",
+          "text_preview": "When Wu Shihuo died in 635, Wu Zetian's half-brothers from his first marriage sy"
+        },
+        {
+          "period": "age 14-15",
+          "strength": 0.85,
+          "trigger": "powerlessness in the imperial harem, low formal status (rank 5), dependence on emperor's attention",
+          "protected_from": "awareness of her vulnerability, fear of irrelevance, acknowledgment that she is currently expendable",
+          "text_preview": "When asked by Emperor Taizong how she would tame a wild horse, Wu Zetian answere"
+        },
+        {
+          "period": "697",
+          "strength": 0.75,
+          "trigger": "Execution of subordinates",
+          "protected_from": "Affective response to killing those she had elevated; treating the execution as an administrative problem-solving exercise rather than a moral act",
+          "text_preview": "Wu Zetian arrested, tried, and executed Lai Junchen and Zhou Xing using the same"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.75,
+          "trigger": "Physical symptoms of chronic stress (cardiovascular problems, visual impairment).",
+          "protected_from": "Acknowledgment of the cost of her choices; the possibility that the regimen is damaging rather than protective.",
+          "text_preview": "Wu Zetian ate sparingly and maintained a disciplined sleep-restricted regimen th"
+        },
+        {
+          "period": "652",
+          "strength": 0.85,
+          "trigger": "need to maintain emotional composure while calculating complex harem dynamics",
+          "protected_from": "overwhelming affective reactions that would compromise strategic clarity",
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "late-reign/burial preparation",
+          "strength": 0.8,
+          "trigger": "Emotional pain of knowing she will be condemned and misremembered",
+          "protected_from": "Despair about her historical fate; rage at male authority figures",
+          "text_preview": "Wu Zetian chose to leave her stele blank as a final strategic act, reasoning tha"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.75,
+          "trigger": "Moral ambiguity of her rule",
+          "protected_from": "Affective experience of guilt; converts emotional conflict into theological and philosophical abstraction",
+          "text_preview": "Wu Zetian commissioned the Great Cloud Sutra campaign, which identified her as a"
+        },
+        {
+          "period": "age 14",
+          "strength": 0.85,
+          "trigger": "Entry into palace as concubine and separation from mother",
+          "protected_from": "Grief, fear of powerlessness, vulnerability, and normal attachment responses",
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "period": "649-660s CE",
+          "strength": 0.75,
+          "trigger": "emotional vulnerability and social isolation as a low-ranking concubine",
+          "protected_from": "loneliness and shame; reframed as strategic observation and analysis of power systems",
+          "text_preview": "Wu Zetian deliberately built a reputation for competence and usefulness\u2014organisi"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.8,
+          "trigger": "necessity to justify ongoing terror",
+          "protected_from": "emotional awareness of victims' suffering",
+          "text_preview": "Wu Zetian deliberately chose not to restrain her secret police despite knowing t"
+        },
+        {
+          "period": "680",
+          "strength": 0.75,
+          "trigger": "emotional distress at destroying her son's future",
+          "protected_from": "visceral maternal grief by analyzing the action as administrative problem-solving",
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.85,
+          "trigger": "need to justify the elimination of human warmth from her relationships",
+          "protected_from": "guilt or doubt about the emotional cost of absolute control",
+          "text_preview": "Wu Zetian designed every detail of the audience hall\u2014colours, screen arrangement"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.8,
+          "trigger": "fear of subordinate power and potential betrayal",
+          "protected_from": "recognition that trusting capable people is necessary for sustainable governance",
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.85,
+          "trigger": "encounters with loyalty, principle, or emotional connection that threaten her control model",
+          "protected_from": "recognition that some human motivations are non-rational and beyond her predictive reach; awareness of her own emotional isolation",
+          "text_preview": "Wu Zetian developed a systematic intelligence operation to predict human behavio"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.8,
+          "trigger": "emotional cost of constant vigilance and isolation",
+          "protected_from": "awareness of emotional exhaustion; reframed as rational necessity and machine-like precision",
+          "text_preview": "Wu Zetian developed an intensive daily governance routine rising before dawn to "
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.75,
+          "trigger": "Questions about whether terrible actions can be redeemed",
+          "protected_from": "Affective guilt and shame; converts moral distress into theological inquiry and philosophical debate with monks",
+          "text_preview": "Wu Zetian directed the Longmen Grottoes project near Luoyang, commissioning the "
+        },
+        {
+          "period": "664",
+          "strength": 0.7,
+          "trigger": "emotional sting of Gaozong's betrayal attempt",
+          "protected_from": "the pain of recognizing that the man she depends on resents her",
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.75,
+          "trigger": "systemic construction of terror apparatus",
+          "protected_from": "emotional awareness of human suffering caused by informant networks and interrogations",
+          "text_preview": "Wu Zetian elevated Lai Junchen and Zhou Xing from obscurity and armed them with "
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.85,
+          "trigger": "underlying anxiety about subordinate betrayal and her own mortality",
+          "protected_from": "fear of losing control, awareness of her physical deterioration, recognition that her system cannot survive her death",
+          "text_preview": "Wu Zetian established a rigid daily routine of reviewing memorials before dawn, "
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.6,
+          "trigger": "Psychological conflict between her actual power and formal powerlessness",
+          "protected_from": "Despair about the impossibility of fully closing the gap",
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "649",
+          "strength": 0.6,
+          "trigger": "convent confinement and loss of agency",
+          "protected_from": "overwhelming panic and rage at repeated dispossession",
+          "text_preview": "Wu Zetian experienced overwhelming despair upon entering the convent, recognizin"
+        },
+        {
+          "period": "late reign",
+          "strength": 0.85,
+          "trigger": "vulnerability and uncontrollable feelings",
+          "protected_from": "awareness of emotional dependence and need for connection",
+          "text_preview": "Wu Zetian experienced progressive loneliness as she aged, surrounded by people b"
+        },
+        {
+          "period": "post-697",
+          "strength": 0.75,
+          "trigger": "need to justify non-response without emotional involvement",
+          "protected_from": "empathic identification with victims",
+          "text_preview": "Wu Zetian responded to the end of the secret police era without apology, acknowl"
+        },
+        {
+          "period": "655-670s",
+          "strength": 0.75,
+          "trigger": "need to justify future punishments and her own capacity for cruelty",
+          "protected_from": "guilt, moral self-doubt, awareness of her own vindictiveness",
+          "text_preview": "Wu Zetian systematically observed and registered the court's strategic calculati"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.7,
+          "trigger": "need to justify excessive control",
+          "protected_from": "recognition of her own distrust and perfectionism as potentially counterproductive",
+          "text_preview": "Wu Zetian systematically retained decisions that could have been delegated and p"
+        },
+        {
+          "period": "post-reign (burial)",
+          "strength": 0.6,
+          "trigger": "the existential threat of erasure",
+          "protected_from": "despair at powerlessness; the defense reframes erasure as a historical/political phenomenon rather than personal annihilation",
+          "text_preview": "Wu Zetian was buried at the Qianling Mausoleum alongside Gaozong with a stele \u2014 "
+        },
+        {
+          "period": "705",
+          "strength": 0.6,
+          "trigger": "need to process the power transfer",
+          "protected_from": "emotional overwhelm, sense of personal failure",
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "649",
+          "strength": 0.4,
+          "trigger": "Imperial custom and Buddhist doctrine for widow seclusion",
+          "protected_from": "Raw grief and rage at her treatment",
+          "text_preview": "Wu Zetian was placed in a convent at age 25 after Emperor Taizong's death, losin"
+        },
+        {
+          "period": "post-reign",
+          "strength": 0.8,
+          "trigger": "emotional pain of condemnation",
+          "protected_from": "affect associated with being condemned as cruel and unnatural",
+          "text_preview": "Wu Zetian was subjected to harsh judgment by restored Tang emperors and male his"
+        },
+        {
+          "period": "early_adulthood/adulthood (20s onwards)",
+          "strength": 0.7,
+          "trigger": "physiological exhaustion from chronic hypervigilance",
+          "protected_from": "awareness of the irrational nature of her continued fear",
+          "text_preview": "Wu Zetian's experience in the harem, where sleeping deeply was physically danger"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.8,
+          "trigger": "the emotional weight of constant threat and the temptation to despair",
+          "protected_from": "despair; she converts the problem into a technical challenge of information processing and precision, making it manageable",
+          "text_preview": "Wu Zetian's initial anxiety from surrounding enemies produced physical tension a"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.85,
+          "trigger": "emotional distance and isolation from court",
+          "protected_from": "awareness of her own loneliness and the cost of control",
+          "text_preview": "Wu Zetian's predictive accuracy was so reliable that ministers found their argum"
+        },
+        {
+          "period": "705",
+          "strength": 0.7,
+          "trigger": "Loss of trusted advisors and political power through palace coup",
+          "protected_from": "Raw grief and sense of powerlessness by reframing the coup as inevitable and predictable",
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.5,
+          "trigger": "emotional impact of exposure",
+          "protected_from": "overwhelming fear of mortality and loss of control",
+          "text_preview": "Wu Zetian's visible vulnerability\u2014choosing personal gratification over political"
+        }
+      ]
+    },
+    {
+      "defense_type": "denial",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 5,
+      "triggers": [
+        "sudden incapacitation and loss of governing power",
+        "social pressure for accountability or memorialization",
+        "inevitability of Taizong's death",
+        "reports of innocent victims",
+        "threat of historical erasure"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.5,
+      "span": "660s CE \u2192 post-697",
+      "instances": [
+        {
+          "period": "660s CE",
+          "strength": 0.3,
+          "trigger": "inevitability of Taizong's death",
+          "protected_from": "full acceptance of permanent loss of status",
+          "text_preview": "As Taizong's health declined, Wu Zetian lived under the pressing fear of irrelev"
+        },
+        {
+          "period": "705",
+          "strength": 0.4,
+          "trigger": "threat of historical erasure",
+          "protected_from": "accepting that she is no longer in control of her own narrative",
+          "text_preview": "Confined to a small palace in her final months, Wu Zetian experienced the acute "
+        },
+        {
+          "period": "late 20s",
+          "strength": 0.4,
+          "trigger": "sudden incapacitation and loss of governing power",
+          "protected_from": "awareness of permanent disability and loss of identity",
+          "text_preview": "Gaozong suffered from a series of strokes beginning in his late twenties, experi"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.6,
+          "trigger": "reports of innocent victims",
+          "protected_from": "recognition of own moral agency in harm",
+          "text_preview": "Wu Zetian deliberately chose not to restrain her secret police despite knowing t"
+        },
+        {
+          "period": "post-697",
+          "strength": 0.8,
+          "trigger": "social pressure for accountability or memorialization",
+          "protected_from": "recognition of systemic harm requiring moral remedy",
+          "text_preview": "Wu Zetian responded to the end of the secret police era without apology, acknowl"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 27,
+      "triggers": [
+        "gap between actual power and permitted appearance",
+        "contradiction between maternal love for Li Hong and political necessity to control him",
+        "conflict between self-image and actual policies",
+        "ambiguity about the cause and her role",
+        "tension between maternal love and need for absolute political control",
+        "delegation of terror apparatus to subordinates",
+        "need to maintain image as strategically rational ruler",
+        "contradiction between pragmatic tool (secret police) and ethical rulership",
+        "need to maintain safety and position in hostile harem environment while advancing personal agency",
+        "need to maintain appearance of filial concern while planning contingencies",
+        "contradiction between delegating power and withholding knowledge",
+        "tension between maternal love and ruthless political control",
+        "need to maintain control while gathering information",
+        "need to present ornamental beauty while concealing strategic ambition",
+        "Need to execute subordinates using the same methods she had condemned as necessary",
+        "the need to function at peak capacity despite chronic anxiety",
+        "Need to maintain political authority despite personal loss and declining health",
+        "the gap between her actual power and her formal position",
+        "maintaining the facade of 'Charming Wu' while internally executing a strategy of power acquisition",
+        "need to hide her true ambitions from family",
+        "Entry into imperial palace with assigned role of grateful subordinate",
+        "conflict between her role as strategic ruler and her desire for unguarded pleasure",
+        "Maintaining both the image of imperial respect and the reality of absolute power",
+        "conflict between her role as administrator and her human needs for rest and connection",
+        "Need to function as both invisible advisor and actual ruler",
+        "contradiction between Confucian virtue and ruthless action",
+        "contradiction between her role as supreme authority and her human needs"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.79,
+      "span": "age 14-15 \u2192 705",
+      "instances": [
+        {
+          "period": "age 14-15",
+          "strength": 0.75,
+          "trigger": "maintaining the facade of 'Charming Wu' while internally executing a strategy of power acquisition",
+          "protected_from": "detection of her ambition; the risk of appearing threatening to the emperor",
+          "text_preview": "Emperor Taizong noticed Wu Zetian for her intelligence rather than her beauty, b"
+        },
+        {
+          "period": "675",
+          "strength": 0.7,
+          "trigger": "ambiguity about the cause and her role",
+          "protected_from": "integration of private guilt with public image; maintained separation between inner knowledge and outer performance",
+          "text_preview": "Li Hong died in 675 at age twenty-three, officially from illness, though many hi"
+        },
+        {
+          "period": "670s",
+          "strength": 0.95,
+          "trigger": "contradiction between maternal love for Li Hong and political necessity to control him",
+          "protected_from": "guilt, grief, awareness of her own role in destroying her children",
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "seventies",
+          "strength": 0.8,
+          "trigger": "need to maintain appearance of filial concern while planning contingencies",
+          "protected_from": "recognition of disloyalty and self-interest in relation to mother",
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "635",
+          "strength": 0.8,
+          "trigger": "need to hide her true ambitions from family",
+          "protected_from": "risk of her intentions being discovered and thwarted",
+          "text_preview": "When Wu Shihuo died in 635, Wu Zetian's half-brothers from his first marriage sy"
+        },
+        {
+          "period": "age 14-15",
+          "strength": 0.8,
+          "trigger": "need to present ornamental beauty while concealing strategic ambition",
+          "protected_from": "conflict between her authentic strategic self and the role required by her formal position; detection by rival consorts",
+          "text_preview": "When asked by Emperor Taizong how she would tame a wild horse, Wu Zetian answere"
+        },
+        {
+          "period": "697",
+          "strength": 0.9,
+          "trigger": "Need to execute subordinates using the same methods she had condemned as necessary",
+          "protected_from": "Moral contradiction between condemning the terror system and perpetuating its logic",
+          "text_preview": "Wu Zetian arrested, tried, and executed Lai Junchen and Zhou Xing using the same"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.6,
+          "trigger": "conflict between her role as strategic ruler and her desire for unguarded pleasure",
+          "protected_from": "recognition that separating her public political self from her private erotic self creates psychological fragmentation",
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "664",
+          "strength": 0.8,
+          "trigger": "Maintaining both the image of imperial respect and the reality of absolute power",
+          "protected_from": "Cognitive dissonance between sparing Gaozong and destroying his allies",
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.75,
+          "trigger": "conflict between self-image and actual policies",
+          "protected_from": "cognitive dissonance about role as ruler",
+          "text_preview": "Wu Zetian deliberately chose not to restrain her secret police despite knowing t"
+        },
+        {
+          "period": "680",
+          "strength": 0.95,
+          "trigger": "tension between maternal love and need for absolute political control",
+          "protected_from": "awareness of herself as a mother destroying her children",
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.8,
+          "trigger": "contradiction between her role as supreme authority and her human needs",
+          "protected_from": "awareness of the psychological cost of sustained hypervigilance",
+          "text_preview": "Wu Zetian designed every detail of the audience hall\u2014colours, screen arrangement"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.75,
+          "trigger": "contradiction between delegating power and withholding knowledge",
+          "protected_from": "recognition that this creates systemic brittleness",
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.7,
+          "trigger": "conflict between her role as administrator and her human needs for rest and connection",
+          "protected_from": "guilt or doubt about the inhuman cost of her routine",
+          "text_preview": "Wu Zetian developed an intensive daily governance routine rising before dawn to "
+        },
+        {
+          "period": "664",
+          "strength": 0.85,
+          "trigger": "the gap between her actual power and her formal position",
+          "protected_from": "recognition that the institutional arrangement is unsustainable",
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "mid-680s to mid-690s",
+          "strength": 0.7,
+          "trigger": "delegation of terror apparatus to subordinates",
+          "protected_from": "direct moral responsibility for torture and state violence",
+          "text_preview": "Wu Zetian elevated Lai Junchen and Zhou Xing from obscurity and armed them with "
+        },
+        {
+          "period": "650s",
+          "strength": 0.9,
+          "trigger": "need to maintain safety and position in hostile harem environment while advancing personal agency",
+          "protected_from": "recognition of her own ruthlessness and the moral cost of her instrumentalism",
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.8,
+          "trigger": "Need to function as both invisible advisor and actual ruler",
+          "protected_from": "Cognitive dissonance between her two roles",
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "680s",
+          "strength": 0.95,
+          "trigger": "tension between maternal love and ruthless political control",
+          "protected_from": "guilt, shame, and self-awareness of cruelty toward her children",
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "655-660s",
+          "strength": 0.75,
+          "trigger": "contradiction between Confucian virtue and ruthless action",
+          "protected_from": "cognitive dissonance between claimed moral authority and despotic acts",
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "660s",
+          "strength": 0.7,
+          "trigger": "need to maintain image as strategically rational ruler",
+          "protected_from": "recognition that personal guilt is shaping state decisions",
+          "text_preview": "Wu Zetian relocated the imperial capital from Chang'an to Luoyang, partly for st"
+        },
+        {
+          "period": "post-697",
+          "strength": 0.85,
+          "trigger": "contradiction between pragmatic tool (secret police) and ethical rulership",
+          "protected_from": "integration of terror into legitimate legacy",
+          "text_preview": "Wu Zetian responded to the end of the secret police era without apology, acknowl"
+        },
+        {
+          "period": "after securing empress position",
+          "strength": 0.75,
+          "trigger": "gap between actual power and permitted appearance",
+          "protected_from": "cognitive dissonance between competence and invisibility",
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "650s",
+          "strength": 0.85,
+          "trigger": "Entry into imperial palace with assigned role of grateful subordinate",
+          "protected_from": "Cognitive dissonance between her actual ambitions and her required performance; detection of hidden agency by rivals or the Empress",
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.85,
+          "trigger": "the need to function at peak capacity despite chronic anxiety",
+          "protected_from": "emotional flooding; she separates the fact of the threat from her emotional response to it, treating anxiety as an atmospheric condition rather than an acute experience",
+          "text_preview": "Wu Zetian's initial anxiety from surrounding enemies produced physical tension a"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.8,
+          "trigger": "need to maintain control while gathering information",
+          "protected_from": "awareness that others have inner lives not reducible to self-interest",
+          "text_preview": "Wu Zetian's predictive accuracy was so reliable that ministers found their argum"
+        },
+        {
+          "period": "705",
+          "strength": 0.5,
+          "trigger": "Need to maintain political authority despite personal loss and declining health",
+          "protected_from": "Despair that might undermine her ability to manage the succession and remaining court",
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        }
+      ]
+    },
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 7,
+      "triggers": [
+        "confrontation with irreversible physical decline and loss of bodily control",
+        "inability to defend her own legacy",
+        "rage at having to choose between motherhood and rule",
+        "rage at Li Hong's autonomy, masked as political analysis",
+        "guilt from victims killed in Chang'an",
+        "unbearable grief and helplessness over daughter's death",
+        "inability to control Gaozong or the decree"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.71,
+      "span": "664 \u2192 654",
+      "instances": [
+        {
+          "period": "664",
+          "strength": 0.75,
+          "trigger": "inability to control Gaozong or the decree",
+          "protected_from": "rage at helplessness, redirected toward Shangguan Yi and Confucian opposition",
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "670s",
+          "strength": 0.6,
+          "trigger": "rage at Li Hong's autonomy, masked as political analysis",
+          "protected_from": "recognition of primitive territorial/maternal rage",
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "seventies",
+          "strength": 0.85,
+          "trigger": "confrontation with irreversible physical decline and loss of bodily control",
+          "protected_from": "awareness of mortality, loss of invulnerability, and the collapse of her core identity as the architect of her own fate",
+          "text_preview": "Wu Zetian confronted the irreversible erosion of her physical control\u2014failing ey"
+        },
+        {
+          "period": "680",
+          "strength": 0.6,
+          "trigger": "rage at having to choose between motherhood and rule",
+          "protected_from": "self-blame by directing aggression toward Li Xian's supposed threat",
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "660s",
+          "strength": 0.8,
+          "trigger": "guilt from victims killed in Chang'an",
+          "protected_from": "direct emotional confrontation with moral responsibility",
+          "text_preview": "Wu Zetian relocated the imperial capital from Chang'an to Luoyang, partly for st"
+        },
+        {
+          "period": "post-reign (burial)",
+          "strength": 0.5,
+          "trigger": "inability to defend her own legacy",
+          "protected_from": "rage at successors; the energy is displaced onto historical patterns of damnatio memoriae",
+          "text_preview": "Wu Zetian was buried at the Qianling Mausoleum alongside Gaozong with a stele \u2014 "
+        },
+        {
+          "period": "654",
+          "strength": 0.85,
+          "trigger": "unbearable grief and helplessness over daughter's death",
+          "protected_from": "awareness of her own vulnerability and maternal failure",
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        }
+      ]
+    },
+    {
+      "defense_type": "repression",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "childhood trauma of estate seizure now mirrored in convent imprisonment",
+        "rage, resentment, and despair at his powerlessness and the betrayal of his birthright"
+      ],
+      "strength_trend": "decreasing",
+      "avg_strength": 0.75,
+      "span": "684 \u2192 649",
+      "instances": [
+        {
+          "period": "684",
+          "strength": 0.85,
+          "trigger": "rage, resentment, and despair at his powerlessness and the betrayal of his birthright",
+          "protected_from": "overwhelming affect that might leak into behavior and trigger maternal retaliation",
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "649",
+          "strength": 0.65,
+          "trigger": "childhood trauma of estate seizure now mirrored in convent imprisonment",
+          "protected_from": "conscious awareness of her deep rage at the half-brothers and at her powerlessness",
+          "text_preview": "Wu Zetian experienced overwhelming despair upon entering the convent, recognizin"
+        }
+      ]
+    },
+    {
+      "defense_type": "dissociation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 3,
+      "triggers": [
+        "Forced abdication and loss of identity as emperor",
+        "the cognitive dissonance between his title as Emperor and his actual status as a caged prisoner",
+        "acute contradiction between love and control during moments of deposition"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.67,
+      "span": "684 \u2192 705",
+      "instances": [
+        {
+          "period": "684",
+          "strength": 0.7,
+          "trigger": "the cognitive dissonance between his title as Emperor and his actual status as a caged prisoner",
+          "protected_from": "the unbearable shame and humiliation of his position",
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "680s",
+          "strength": 0.7,
+          "trigger": "acute contradiction between love and control during moments of deposition",
+          "protected_from": "overwhelming internal conflict and maternal anguish",
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "705",
+          "strength": 0.6,
+          "trigger": "Forced abdication and loss of identity as emperor",
+          "protected_from": "Acute awareness of powerlessness and mortality",
+          "text_preview": "Wu Zetian was forced to abdicate the throne, the Tang Dynasty was restored, and "
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 8,
+      "triggers": [
+        "Need to legitimize her rule",
+        "selecting men from humble backgrounds",
+        "Recognition of Empress Wang's tactical use of power",
+        "Gaozong's deference and capitulation",
+        "Admiration of Wu Zetian's steadiness and competence",
+        "Need to succeed in palace politics",
+        "Assumption of imperial identity and authority",
+        "observation of his mother's successful compartmentalization of power and maternal feeling"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.63,
+      "span": "684 \u2192 650s",
+      "instances": [
+        {
+          "period": "684",
+          "strength": 0.6,
+          "trigger": "observation of his mother's successful compartmentalization of power and maternal feeling",
+          "protected_from": "the need to integrate his conflicting feelings toward her as both mother and oppressor",
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "649",
+          "strength": 0.5,
+          "trigger": "Admiration of Wu Zetian's steadiness and competence",
+          "protected_from": "Awareness of his own inadequacy as a leader; identity as a decisive emperor",
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "September 690",
+          "strength": 0.75,
+          "trigger": "Need to legitimize her rule",
+          "protected_from": "Illegitimacy; the status of usurper; lack of natural inheritance",
+          "text_preview": "Wu Zetian celebrated the founding of the Zhou Dynasty with ceremonies of unprece"
+        },
+        {
+          "period": "664",
+          "strength": 0.65,
+          "trigger": "Gaozong's deference and capitulation",
+          "protected_from": "Cognitive dissonance between being a woman in a patriarchal system and wielding supreme power; she identifies with imperial authority itself",
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "age 14",
+          "strength": 0.6,
+          "trigger": "Need to succeed in palace politics",
+          "protected_from": "Self-doubt; identifies with idealized rational, strategic agent rather than vulnerable concubine",
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "period": "September 690",
+          "strength": 0.75,
+          "trigger": "Assumption of imperial identity and authority",
+          "protected_from": "Lingering sense of outsider status or conditional power",
+          "text_preview": "Wu Zetian declared herself emperor in September 690, changing the dynasty from T"
+        },
+        {
+          "period": "late 670s",
+          "strength": 0.6,
+          "trigger": "selecting men from humble backgrounds",
+          "protected_from": "guilt or uncertainty about whether her own rise was deserved or merely opportunistic",
+          "text_preview": "Wu Zetian elevated men from humble backgrounds to her inner circle of trusted ad"
+        },
+        {
+          "period": "650s",
+          "strength": 0.6,
+          "trigger": "Recognition of Empress Wang's tactical use of power",
+          "protected_from": "Sense of powerlessness; allows Wu Zetian to model and internalize the Empress's strategic thinking while reversing it against her",
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        }
+      ]
+    },
+    {
+      "defense_type": "projection",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 8,
+      "triggers": [
+        "her own inability to access others' feelings",
+        "Her own inability to access or trust non-self-interested motivation",
+        "her own desire for autonomy and power",
+        "Her own appetite for control and power",
+        "genuine displays of loyalty or principle from others (Di Renjie, Li Hong, monks)",
+        "Shangguan Yi's attempted removal of her",
+        "unconscious guilt about her status and protection of daughter",
+        "encounters with genuine principle or devotion (Di Renjie, Buddhist monks)"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.68,
+      "span": "mid-to-late reign \u2192 mid-to-late reign",
+      "instances": [
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.75,
+          "trigger": "Her own inability to access or trust non-self-interested motivation",
+          "protected_from": "Recognition that she herself may be incapable of understanding or experiencing genuine principle-based action",
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        },
+        {
+          "period": "664",
+          "strength": 0.7,
+          "trigger": "Shangguan Yi's attempted removal of her",
+          "protected_from": "Recognition that her own ruthlessness and power-seeking parallels his political ambition",
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.75,
+          "trigger": "genuine displays of loyalty or principle from others (Di Renjie, Li Hong, monks)",
+          "protected_from": "discomfort with trusting unmotivated goodness; fear that she herself cannot be motivated by anything but power",
+          "text_preview": "Wu Zetian developed a systematic intelligence operation to predict human behavio"
+        },
+        {
+          "period": "late reign",
+          "strength": 0.7,
+          "trigger": "her own inability to access others' feelings",
+          "protected_from": "recognition of her own emotional limitations and defensive barriers",
+          "text_preview": "Wu Zetian experienced progressive loneliness as she aged, surrounded by people b"
+        },
+        {
+          "period": "seventies",
+          "strength": 0.4,
+          "trigger": "Her own appetite for control and power",
+          "protected_from": "Recognition that others (like the Zhang brothers) may operate from similar appetite-driven motivations",
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "strength": 0.65,
+          "trigger": "her own desire for autonomy and power",
+          "protected_from": "recognition of similar autonomy drives in subordinates; instead attributes to disloyalty",
+          "text_preview": "Wu Zetian systematically retained decisions that could have been delegated and p"
+        },
+        {
+          "period": "654",
+          "strength": 0.75,
+          "trigger": "unconscious guilt about her status and protection of daughter",
+          "protected_from": "self-blame by attributing malice and murderous intent to Empress Wang",
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        },
+        {
+          "period": "mid-to-late reign",
+          "strength": 0.75,
+          "trigger": "encounters with genuine principle or devotion (Di Renjie, Buddhist monks)",
+          "protected_from": "recognition that motivations exist outside her model",
+          "text_preview": "Wu Zetian's predictive accuracy was so reliable that ministers found their argum"
+        }
+      ]
+    },
+    {
+      "defense_type": "isolation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "risk of betrayal or loss of control in intimate contexts",
+        "Contemplation of her actions and their moral implications"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.8,
+      "span": "697 \u2192 late reign",
+      "instances": [
+        {
+          "period": "697",
+          "strength": 0.7,
+          "trigger": "Contemplation of her actions and their moral implications",
+          "protected_from": "Integration of her capacity for cruelty into her self-concept; instead treating atrocities as sealed-off events that do not implicate her character",
+          "text_preview": "Wu Zetian arrested, tried, and executed Lai Junchen and Zhou Xing using the same"
+        },
+        {
+          "period": "late reign",
+          "strength": 0.9,
+          "trigger": "risk of betrayal or loss of control in intimate contexts",
+          "protected_from": "fear of abandonment and shame of unmet relational need",
+          "text_preview": "Wu Zetian experienced progressive loneliness as she aged, surrounded by people b"
+        }
+      ]
+    },
+    {
+      "defense_type": "reaction_formation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "fear of erasure and powerlessness in controlling historical narrative",
+        "Expected to weep and show distress like her mother"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "age 14 \u2192 post-reign",
+      "instances": [
+        {
+          "period": "age 14",
+          "strength": 0.7,
+          "trigger": "Expected to weep and show distress like her mother",
+          "protected_from": "Overwhelming sadness and anxiety about future; asserts opposite (composure, control)",
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "period": "post-reign",
+          "strength": 0.7,
+          "trigger": "fear of erasure and powerlessness in controlling historical narrative",
+          "protected_from": "despair about loss of control; transforms fear into strategic brilliance narrative",
+          "text_preview": "Wu Zetian was subjected to harsh judgment by restored Tang emperors and male his"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "i am defined by my power to control and decide; without agency, i am nothing",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "705",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Confined to a small palace in her final months, Wu Zetian experienced the acute "
+        },
+        {
+          "event": "reinforced",
+          "period": "705",
+          "resistance": 0.95,
+          "text_preview": "Confined to a small palace in her final months, Wu Zetian experienced the acute "
+        }
+      ],
+      "span": "705 \u2192 705"
+    },
+    {
+      "belief": "physical health is essential to legitimate power and imperial authority",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late 20s",
+          "confidence": 0.85,
+          "cognitive_kind": "assumption",
+          "text_preview": "Gaozong suffered from a series of strokes beginning in his late twenties, experi"
+        },
+        {
+          "event": "reinforced",
+          "period": "late 20s",
+          "resistance": 0.9,
+          "text_preview": "Gaozong suffered from a series of strokes beginning in his late twenties, experi"
+        }
+      ],
+      "span": "late 20s \u2192 late 20s"
+    },
+    {
+      "belief": "family loyalty must be maintained even at political cost",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "seventies",
+          "confidence": 0.7,
+          "cognitive_kind": "value",
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        },
+        {
+          "event": "challenged",
+          "period": "seventies",
+          "resistance": 0.8,
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        }
+      ],
+      "span": "seventies \u2192 seventies"
+    },
+    {
+      "belief": "all human behavior is ultimately motivated by self-interest",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "mid-to-late reign",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "When Di Renjie served Wu Zetian out of principle, she could not fully process or"
+        },
+        {
+          "event": "reinforced",
+          "period": "mid-to-late reign",
+          "resistance": 0.9,
+          "text_preview": "When Di Renjie served Wu Zetian out of principle, she could not fully process or"
+        },
+        {
+          "event": "extraction",
+          "period": "mid-to-late reign",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        },
+        {
+          "event": "reinforced",
+          "period": "mid-to-late reign",
+          "resistance": 0.9,
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        }
+      ],
+      "span": "mid-to-late reign \u2192 mid-to-late reign"
+    },
+    {
+      "belief": "male-centered rule is convention, not natural law",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "September 690",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Wu Zetian celebrated the founding of the Zhou Dynasty with ceremonies of unprece"
+        },
+        {
+          "event": "reinforced",
+          "period": "September 690",
+          "resistance": 0.95,
+          "text_preview": "Wu Zetian celebrated the founding of the Zhou Dynasty with ceremonies of unprece"
+        }
+      ],
+      "span": "September 690 \u2192 September 690"
+    },
+    {
+      "belief": "i possess greater effective authority than the emperor",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "664",
+          "confidence": 0.95,
+          "cognitive_kind": "inference",
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "event": "reinforced",
+          "period": "664",
+          "resistance": 0.95,
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        }
+      ],
+      "span": "664 \u2192 664"
+    },
+    {
+      "belief": "emotional detachment is a strength and strategic advantage",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 14",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "event": "reinforced",
+          "period": "age 14",
+          "resistance": 0.9,
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        }
+      ],
+      "span": "age 14 \u2192 age 14"
+    },
+    {
+      "belief": "only my personal oversight prevents regime collapse",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood (40s-80s)",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        },
+        {
+          "event": "reinforced",
+          "period": "adulthood (40s-80s)",
+          "resistance": 0.95,
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        }
+      ],
+      "span": "adulthood (40s-80s) \u2192 adulthood (40s-80s)"
+    },
+    {
+      "belief": "genuine maternal love and ruthless political control can coexist without internal contradiction if kept in separate ment",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "680s",
+          "confidence": 0.8,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "event": "reinforced",
+          "period": "680s",
+          "resistance": 0.9,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        }
+      ],
+      "span": "680s \u2192 680s"
+    },
+    {
+      "belief": "female rivals pose existential threat to consolidated power",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "655-660s",
+          "confidence": 0.9,
+          "cognitive_kind": "inference",
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "event": "reinforced",
+          "period": "655-660s",
+          "resistance": 0.9,
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        }
+      ],
+      "span": "655-660s \u2192 655-660s"
+    },
+    {
+      "belief": "overreach by one's allies, combined with one's own declining health, inevitably leads to political collapse",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "705",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        },
+        {
+          "event": "reinforced",
+          "period": "705",
+          "resistance": 0.8,
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        }
+      ],
+      "span": "705 \u2192 705"
+    },
+    {
+      "belief": "i am invulnerable\u2014my power is absolute and permanent",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "seventies",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Wu Zetian's visible vulnerability\u2014choosing personal gratification over political"
+        },
+        {
+          "event": "challenged",
+          "period": "seventies",
+          "resistance": 0.9,
+          "text_preview": "Wu Zetian's visible vulnerability\u2014choosing personal gratification over political"
+        }
+      ],
+      "span": "seventies \u2192 seventies"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "Wu Shihuo",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "624-635 \u2192 624-635",
+      "points": [
+        {
+          "period": "624-635",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian was born into a household of new money and uncertain legitimacy\u2014her fa"
+        },
+        {
+          "period": "630-635",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian's father encouraged her to read histories and classics, treating intel"
+        },
+        {
+          "period": "624-635",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Shihuo demonstrated to his daughter that strategic timing and correct allegia"
+        }
+      ]
+    },
+    {
+      "other_agent": "Emperor Taizong",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "age 14-15 \u2192 age 14",
+      "points": [
+        {
+          "period": "age 14-15",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian rapidly learned that in the harem's ruthless hierarchical system, info"
+        },
+        {
+          "period": "age 14-15",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Emperor Taizong noticed Wu Zetian for her intelligence rather than her beauty, b"
+        },
+        {
+          "period": "age 14-15",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "When asked by Emperor Taizong how she would tame a wild horse, Wu Zetian answere"
+        },
+        {
+          "period": "age 14",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian realized that unlike her brothers, she could not rely on family advoca"
+        }
+      ]
+    },
+    {
+      "other_agent": "Taizong",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "649-660s CE \u2192 649-660s CE",
+      "points": [
+        {
+          "period": "649-660s CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian observed that Taizong, though a great emperor, was deeply contradictor"
+        },
+        {
+          "period": "649-660s CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian deliberately built a reputation for competence and usefulness\u2014organisi"
+        },
+        {
+          "period": "660s CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "As Taizong's health declined, Wu Zetian lived under the pressing fear of irrelev"
+        },
+        {
+          "period": "649-660s CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian regarded Taizong with deep respect for his intellect and ambition, gen"
+        }
+      ]
+    },
+    {
+      "other_agent": "Wu Zetian",
+      "trajectory_type": "relationship",
+      "interactions": 6,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "649 \u2192 seventies",
+      "points": [
+        {
+          "period": "649",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "664",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Gaozong experienced fear during his confrontation with Wu Zetian\u2014not physical fe"
+        },
+        {
+          "period": "680",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Li Xian became crown prince after Li Hong's death but, having watched his brothe"
+        },
+        {
+          "period": "684",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "seventies",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "seventies",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Princess Taiping, having learned Wu Zetian's strategic lessons through survival "
+        }
+      ]
+    },
+    {
+      "other_agent": "Empress Wang",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "652 \u2192 655",
+      "points": [
+        {
+          "period": "652",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "654",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        },
+        {
+          "period": "650s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Empress Wang made a strategic error in believing Wu Zetian was a conventional ha"
+        },
+        {
+          "period": "655-660s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "655",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian's relationship with Empress Wang transformed from daily coexistence an"
+        }
+      ]
+    },
+    {
+      "other_agent": "Gaozong",
+      "trajectory_type": "relationship",
+      "interactions": 10,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "October 655 \u2192 late 670s",
+      "points": [
+        {
+          "period": "October 655",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        },
+        {
+          "period": "after securing empress position",
+          "quality": "MIXED",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "after securing empress position",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "after securing empress position",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian and Gaozong developed a complex emotional bond in which Gaozong depend"
+        },
+        {
+          "period": "664",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "664",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "664",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "664",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian developed a trust model based on absolute deterrence: she did not puni"
+        },
+        {
+          "period": "after 664",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "The relationship between Wu Zetian and Gaozong followed a cyclical pattern: Gaoz"
+        },
+        {
+          "period": "late 670s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "After the Shangguan Yi affair, Wu Zetian transitioned from behind-the-curtain go"
+        }
+      ]
+    },
+    {
+      "other_agent": "Li Hong",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "early 670s \u2192 mid-to-late reign",
+      "points": [
+        {
+          "period": "early 670s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Li Hong, Wu Zetian's eldest son, was intelligent and principled but increasingly"
+        },
+        {
+          "period": "early 670s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian found herself in an unanticipated position: she had raised a son who t"
+        },
+        {
+          "period": "675",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "broken",
+          "domain": "experience",
+          "text_preview": "Li Hong died in 675 at age twenty-three, officially from illness, though many hi"
+        },
+        {
+          "period": "late 670s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian's relationship with her children was shaped by instrumental logic appl"
+        },
+        {
+          "period": "670s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "670s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian's relationship with Li Hong ended in intense grief when he died, evide"
+        },
+        {
+          "period": "mid-to-late reign",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        }
+      ]
+    },
+    {
+      "other_agent": "Li Xian",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "680 \u2192 684",
+      "points": [
+        {
+          "period": "680",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "684",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian's relationship with Li Xian deteriorated when she deposed him; she lat"
+        }
+      ]
+    },
+    {
+      "other_agent": "Li Zhe",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "684 \u2192 705",
+      "points": [
+        {
+          "period": "684",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian's relationship with Li Zhe became adversarial when he attempted to exe"
+        },
+        {
+          "period": "705",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "705",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The relationship between Wu Zetian and Li Zhe shifted dramatically when he parti"
+        }
+      ]
+    },
+    {
+      "other_agent": "Di Renjie",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "691 \u2192 mid-to-late reign",
+      "points": [
+        {
+          "period": "691",
+          "quality": "NEUTRAL_POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian appointed Di Renjie as chancellor in 691 because he was an incorruptib"
+        },
+        {
+          "period": "691-700",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian realized her theory of mind was sophisticated at reading self-interest"
+        },
+        {
+          "period": "691-700",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian came to trust Di Renjie over time, though with qualifications and safe"
+        },
+        {
+          "period": "700",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Di Renjie died in 700, and Wu Zetian wept genuinely, saying 'The court is empty'"
+        },
+        {
+          "period": "700",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian's fundamental fear \u2014 that everything she built would be erased after h"
+        },
+        {
+          "period": "691-700",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian's profound isolation in court life is revealed by the rarity and impor"
+        },
+        {
+          "period": "mid-to-late reign",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "When Di Renjie served Wu Zetian out of principle, she could not fully process or"
+        }
+      ]
+    },
+    {
+      "other_agent": "Buddhist monks",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "late life \u2192 mid-to-late life",
+      "points": [
+        {
+          "period": "late life",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "mid-to-late life",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Wu Zetian accumulated significant moral debt through her political actions and s"
+        }
+      ]
+    },
+    {
+      "other_agent": "Zhang brothers",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "seventies \u2192 seventies",
+      "points": [
+        {
+          "period": "seventies",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "seventies",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        },
+        {
+          "period": "seventies",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The Zhang brothers exploited their proximity to power through bribery, influence"
+        },
+        {
+          "period": "seventies",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Wu Zetian's relationship with the Zhang brothers shifted from gratification to l"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Gaozong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 8,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "late 670s \u2192 October 655",
+      "points": [
+        {
+          "period": "late 670s",
+          "attribution": "He recognizes her superior administrative ability and trusts her judgment, so he will continue to defer and allow her to exercise power openly",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "After the Shangguan Yi affair, Wu Zetian transitioned from behind-the-curtain go"
+        },
+        {
+          "period": "664",
+          "attribution": "Gaozong was susceptible to ideological argument that his authority was being usurped; he valued formal Confucian legitimacy over his personal relationship with Wu Zetian",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "664",
+          "attribution": "He is weak-willed, capable of being manipulated, and would pose no long-term threat if kept as a nominal figurehead",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "664",
+          "attribution": "He is weak-willed, dependent on me, and will capitulate if I confront him directly about any decision",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "664",
+          "attribution": "He fears me more than he resents me; when confronted, his fear will collapse his resentment and his will to act",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "after securing empress position",
+          "attribution": "He is psychologically dependent on her competence, fears her certainty, and needs her but resents the dependency; he will test boundaries but ultimately retreat when faced with the cost of losing her",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        },
+        {
+          "period": "after securing empress position",
+          "attribution": "He depends on me emotionally and cannot govern without my guidance; he loves me but also resents being overshadowed by my competence",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian secured her position as empress and immediately began governing from b"
+        },
+        {
+          "period": "October 655",
+          "attribution": "Gaozong prefers Wu Zetian's intelligence, charm, and influence over Empress Wang's traditional expectations; he is sufficiently attached to her that he will authorize the deposition",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        }
+      ]
+    },
+    {
+      "target": "Taizong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "660s CE \u2192 649-660s CE",
+      "points": [
+        {
+          "period": "660s CE",
+          "attribution": "He is unaware of her fear, indifferent to her fate, or simply unable to intervene in the succession machinery that will exile her",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "As Taizong's health declined, Wu Zetian lived under the pressing fear of irrelev"
+        },
+        {
+          "period": "649",
+          "attribution": "He is dying; his authority is waning; the normal rules of succession and propriety are loosening",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "649-660s CE",
+          "attribution": "respects capability above all else; sees through flattery; makes pragmatic decisions based on merit rather than bloodline or ideology",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian deliberately built a reputation for competence and usefulness\u2014organisi"
+        }
+      ]
+    },
+    {
+      "target": "Buddhist monks",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "late life \u2192 mid-life",
+      "points": [
+        {
+          "period": "late life",
+          "attribution": "They possess wisdom about karma and enlightenment that can answer my existential questions about moral absolution",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "mid-to-late reign",
+          "attribution": "Their spiritual counsel is secondary to their political calculations and institutional interests",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian developed a systematic intelligence operation to predict human behavio"
+        },
+        {
+          "period": "mid-life",
+          "attribution": "They understand that her abstract questions about karmic forgiveness are transparently about whether she, specifically, can achieve enlightenment despite necessary terrible actions",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian directed the Longmen Grottoes project near Luoyang, commissioning the "
+        }
+      ]
+    },
+    {
+      "target": "Wu Zetian (self-reflection)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "late life \u2192 seventies",
+      "points": [
+        {
+          "period": "late life",
+          "attribution": "I am someone whose past cannot be undone, but whose future spiritual state remains uncertain and dependent on practice",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "As Wu Zetian aged, her Buddhist practice deepened beyond political utility into "
+        },
+        {
+          "period": "664",
+          "attribution": "She believes her competence and decisiveness are worth any cost in propriety or stability; she is willing to destroy families to maintain deterrence",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "seventies",
+          "attribution": "She believed her transactional model could predict and constrain the brothers' behavior; she failed to recognize her own model's limitations",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        }
+      ]
+    },
+    {
+      "target": "Emperor",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "age 14 \u2192 654",
+      "points": [
+        {
+          "period": "age 14",
+          "attribution": "He holds ultimate power over her fate, rank, and access to resources; she will need to anticipate and manage his preferences to advance",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "At fourteen, Wu Zetian entered the Imperial Palace as a cairen (fifth-rank conso"
+        },
+        {
+          "period": "654",
+          "attribution": "He will be moved by my grief and my accusation; he will punish Empress Wang and elevate my status",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        }
+      ]
+    },
+    {
+      "target": "Di Renjie",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "declining",
+      "confidence_trend": "stable",
+      "span": "700 \u2192 mid-to-late reign",
+      "points": [
+        {
+          "period": "700",
+          "attribution": "He saw me as a person, not merely a strategic instrument; he believed in my capacity for authenticity despite my position",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Di Renjie died in 700, and Wu Zetian wept genuinely, saying 'The court is empty'"
+        },
+        {
+          "period": "mid-to-late reign",
+          "attribution": "Di Renjie's principled loyalty is genuine, but Wu interprets it as either concealing a self-interested motive or as not fully genuine",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "When Di Renjie served Wu Zetian out of principle, she could not fully process or"
+        },
+        {
+          "period": "691",
+          "attribution": "He is motivated by principle and belief in good governance, not by personal debt or self-interest",
+          "accuracy": "accurate",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian appointed Di Renjie as chancellor in 691 because he was an incorruptib"
+        },
+        {
+          "period": "mid-to-late reign",
+          "attribution": "Serving out of self-interest disguised as principle; actual motivation is hidden ambition or fear-based compliance",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian developed a systematic intelligence operation to predict human behavio"
+        }
+      ]
+    },
+    {
+      "target": "Emperor Taizong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "age 14-15 \u2192 649",
+      "points": [
+        {
+          "period": "age 14-15",
+          "attribution": "He believes Wu Zetian is a beautiful, ornamental woman whose primary value is aesthetic and sexual; he does not perceive her as a potential rival or strategic threat.",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Emperor Taizong noticed Wu Zetian for her intelligence rather than her beauty, b"
+        },
+        {
+          "period": "age 14-15",
+          "attribution": "He respects strategic thinking and military logic; he will interpret my answer as impressive bravado rather than recognize the deeper governance philosophy it encodes.",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "When asked by Emperor Taizong how she would tame a wild horse, Wu Zetian answere"
+        },
+        {
+          "period": "649",
+          "attribution": "He cannot protect me anymore; his death has made me expendable",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Wu Zetian was placed in a convent at age 25 after Emperor Taizong's death, losin"
+        }
+      ]
+    },
+    {
+      "target": "Shangguan Yi",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "664 \u2192 after securing empress position",
+      "points": [
+        {
+          "period": "664",
+          "attribution": "Shangguan Yi calculated that he could mobilize Confucian principle to remove a threat to his own authority and that of the male bureaucracy",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "In 664, Chancellor Shangguan Yi convinced Gaozong to issue a decree deposing Wu "
+        },
+        {
+          "period": "664",
+          "attribution": "He believes he can orchestrate a palace coup and restore traditional authority; he underestimates Wu's ruthlessness and reach",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian chose not to punish Gaozong for the deposition plot, instead absolutel"
+        },
+        {
+          "period": "664",
+          "attribution": "He viewed me as a threat to be eliminated and sought to use his position as chancellor to orchestrate my removal",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian confronted Gaozong directly about the deposition decree; Gaozong immed"
+        },
+        {
+          "period": "664",
+          "attribution": "He believes Confucian principle about proper order outweighs practical political reality; he underestimates my networks and my will to destroy him",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian discovered the deposition decree through her intelligence network of i"
+        },
+        {
+          "period": "after securing empress position",
+          "attribution": "He believes Gaozong's authority is being usurped and that removing Wu Zetian will restore proper order according to Confucian principle",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian experienced deep psychological conflict from the curtain arrangement: "
+        }
+      ]
+    },
+    {
+      "target": "Wu Zetian",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "684 \u2192 post-reign (burial)",
+      "points": [
+        {
+          "period": "684",
+          "attribution": "She views me as a threat if I show any independence; she will destroy me as she has destroyed my brothers. She compartmentalizes her maternal feeling from her political calculation. She believes her control is justified as governance, not cruelty.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Li Dan became Emperor Ruizong but held only a ceremonial title; he lived in the "
+        },
+        {
+          "period": "680",
+          "attribution": "She believes Li Xian's caution is a mask for disloyal ambition and hidden defiance",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Li Xian became crown prince after Li Hong's death but, having watched his brothe"
+        },
+        {
+          "period": "649",
+          "attribution": "She is steady, competent, and wise; she understands my vulnerability and can provide the guidance I need",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Li Zhi (Crown Prince, later Emperor Gaozong) was drawn to Wu Zetian during his f"
+        },
+        {
+          "period": "seventies",
+          "attribution": "She is losing her grip on power due to age and infatuation; she can no longer see the danger she is creating; she has become vulnerable",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Princess Taiping observed Wu Zetian's loss of strategic judgment with alarm, rec"
+        },
+        {
+          "period": "post-reign (burial)",
+          "attribution": "She would have understood the blank stele as a repudiation of her legacy and a deliberate erasure of her narrative authority",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian was buried at the Qianling Mausoleum alongside Gaozong with a stele \u2014 "
+        }
+      ]
+    },
+    {
+      "target": "Li Hong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "670s \u2192 680s",
+      "points": [
+        {
+          "period": "670s",
+          "attribution": "He harbors ambitions for independent power; his autonomy signals intention to usurp my throne",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Li Hong showed signs of independence as crown prince, which Wu Zetian perceived "
+        },
+        {
+          "period": "680",
+          "attribution": "His death was caused by Wu Zetian's suspicion and power consolidation; Li Hong's fate is a warning",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Li Xian became crown prince after Li Hong's death but, having watched his brothe"
+        },
+        {
+          "period": "mid-to-late reign",
+          "attribution": "His opposition is motivated by desire to seize or restrict power; his stated moral principles are a cover for strategic ambition",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "When Li Hong opposed Wu Zetian out of genuine moral conviction, she interpreted "
+        },
+        {
+          "period": "680s",
+          "attribution": "He was becoming too independent and would inevitably challenge her rule",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        }
+      ]
+    },
+    {
+      "target": "Di Renjie, Wei Yuanzhong, Yao Chong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "adulthood (40s-80s) \u2192 adulthood (40s-80s)",
+      "points": [
+        {
+          "period": "adulthood (40s-80s)",
+          "attribution": "They are more capable and trustworthy than others, but their trustworthiness has limits, and those limits are always about restricting what they know.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian ate sparingly and maintained a disciplined sleep-restricted regimen th"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "attribution": "They would use full knowledge to build independent power bases and eventually challenge my authority",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian developed a pattern of withholding information from capable subordinat"
+        }
+      ]
+    },
+    {
+      "target": "Zhang brothers",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "seventies \u2192 705",
+      "points": [
+        {
+          "period": "seventies",
+          "attribution": "They are genuinely attracted to her and offer unguarded pleasure without political motive or calculation.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian became infatuated with the Zhang brothers, handsome young aristocrats "
+        },
+        {
+          "period": "seventies",
+          "attribution": "Their loyalty is to appetite/self-interest, not to Wu Zetian or reciprocal obligation",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian made a critical strategic error by applying her transactional loyalty "
+        },
+        {
+          "period": "705",
+          "attribution": "They had overreached politically and become a liability; they may not have recognized their danger",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Wu Zetian's trusted advisors, the Zhang brothers, were executed in a palace coup"
+        }
+      ]
+    },
+    {
+      "target": "Empress Wang",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "652 \u2192 654",
+      "points": [
+        {
+          "period": "652",
+          "attribution": "Empress Wang believes she can control Wu Zetian by channeling her as a tool against Consort Xiao; she underestimates Wu Zetian's independent ambition and strategic capacity",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "650s",
+          "attribution": "She believes her strategy of pitting concubines against each other is working and that Wu Zetian is a conventional player limited by the emperor's desire",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "655-660s",
+          "attribution": "She harbors resentment and plots restoration; her continued existence enables conspiracy",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "650s",
+          "attribution": "The Empress believes that Wu Zetian is a naive, grateful subordinate who will reliably serve her interests by distracting the Emperor",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        },
+        {
+          "period": "October 655",
+          "attribution": "Empress Wang does not fully understand the depth of threat posed by Wu Zetian's influence with the emperor; she believes in her formal status and the emperor's duty to preserve it",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October "
+        },
+        {
+          "period": "654",
+          "attribution": "She murdered my daughter out of jealousy to destroy my standing and secure her own position as primary consort",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Wu Zetian's infant daughter, Princess Anding, died in 654, an event that became "
+        }
+      ]
+    },
+    {
+      "target": "Emperor Gaozong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "652 \u2192 650s",
+      "points": [
+        {
+          "period": "652",
+          "attribution": "Wu Zetian understands that Gaozong's attention is the primary currency of harem power, but she also recognizes that bearing his children creates obligations and leverage that transcend momentary desire",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Wu Zetian bore Emperor Gaozong a son, Li Hong, in 652, which strengthened her po"
+        },
+        {
+          "period": "650s",
+          "attribution": "The Emperor is susceptible to attraction and distraction; his attention can be redirected from Consort Xiao to a new and compliant concubine",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        }
+      ]
+    },
+    {
+      "target": "Lady Yang",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "age 14 \u2192 630-635",
+      "points": [
+        {
+          "period": "age 14",
+          "attribution": "She is weak, sentimental, and unable to manage her emotions; she lacks strategic awareness",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian contrasted her own unsentimental response to entering the palace with "
+        },
+        {
+          "period": "624-635",
+          "attribution": "She understands power through the experience of losing it; she recognizes the fragility of our household's position",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian was born into a household of new money and uncertain legitimacy\u2014her fa"
+        },
+        {
+          "period": "630-635",
+          "attribution": "She understands power through loss and cannot teach me how to gain it; she is resigned to diminishment",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian's father encouraged her to read histories and classics, treating intel"
+        }
+      ]
+    },
+    {
+      "target": "Li Xian",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "declining",
+      "confidence_trend": "stable",
+      "span": "680 \u2192 680s",
+      "points": [
+        {
+          "period": "680",
+          "attribution": "He is developing independence and therefore harbors rebellious intentions that threaten my rule; the weapons found in his quarters prove hostile intent",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "680",
+          "attribution": "He understands (or will come to understand) that independence is incompatible with survival as my son",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian deposed Li Xian in 680 on the basis of weapons found in his quarters, "
+        },
+        {
+          "period": "680s",
+          "attribution": "He was plotting against her (weapons found in quarters)",
+          "accuracy": "inaccurate",
+          "confidence": 0.3,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        }
+      ]
+    },
+    {
+      "target": "elevated humble-background advisors",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "late 670s \u2192 late 670s",
+      "points": [
+        {
+          "period": "late 670s",
+          "attribution": "They are grateful to me; they will be loyal because I gave them opportunity they would not otherwise have had",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian elevated men from humble backgrounds to her inner circle of trusted ad"
+        },
+        {
+          "period": "late 670s",
+          "attribution": "They lack independent power bases and networks, so they cannot threaten my rule",
+          "accuracy": "partially inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian elevated men from humble backgrounds to her inner circle of trusted ad"
+        }
+      ]
+    },
+    {
+      "target": "Consort Xiao",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "declining",
+      "confidence_trend": "decreasing",
+      "span": "650s \u2192 650s",
+      "points": [
+        {
+          "period": "650s",
+          "attribution": "She views Wu Zetian as a new rival for the emperor's attention and interprets her charm as genuine",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian established a pattern of appearing to be one thing while systematicall"
+        },
+        {
+          "period": "655-660s",
+          "attribution": "She poses similar threat as focal point for rival faction; her loyalty is untrustworthy",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Wu Zetian ordered the killing of Empress Wang and Consort Xiao after their depos"
+        },
+        {
+          "period": "650s",
+          "attribution": "Consort Xiao is perceived as a rival whose position is vulnerable to disruption by a younger, more strategically astute concubine",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian was brought into the imperial palace by Empress Wang as a tactical mov"
+        }
+      ]
+    },
+    {
+      "target": "Li Zhe",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "680s \u2192 705",
+      "points": [
+        {
+          "period": "680s",
+          "attribution": "He intended to usurp real power through his wife's father's appointment",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian made elaborate provisions for her sons' comfort even as she stripped t"
+        },
+        {
+          "period": "705",
+          "attribution": "He believes he is entitled to power and is capable of taking it from me; he has calculated that now is the time to act",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        },
+        {
+          "period": "705",
+          "attribution": "He expects me to resist, perhaps with anger or desperate appeals, but I will surprise him by accepting the outcome with composure",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Wu Zetian was confronted by her son Li Zhe during the coup and responded with me"
+        }
+      ]
+    },
+    {
+      "target": "subordinates",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "adulthood (40s-80s) \u2192 adulthood (40s-80s)",
+      "points": [
+        {
+          "period": "adulthood (40s-80s)",
+          "attribution": "They will exploit delegated autonomy for personal gain or court factional advantage if not closely supervised",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Wu Zetian systematically retained decisions that could have been delegated and p"
+        },
+        {
+          "period": "adulthood (40s-80s)",
+          "attribution": "They lack the commitment to imperial governance that I possess and require external oversight to ensure loyalty",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Wu Zetian systematically retained decisions that could have been delegated and p"
+        }
+      ]
+    },
+    {
+      "target": "Wu Shihuo",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "624-635 \u2192 630-635",
+      "points": [
+        {
+          "period": "624-635",
+          "attribution": "He sees in me a sharp, watchful child with an appetite for understanding systems, similar to his own; he believes I can learn and benefit from his strategic thinking",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Wu Zetian was born into a household of new money and uncertain legitimacy\u2014her fa"
+        },
+        {
+          "period": "630-635",
+          "attribution": "He sees me as capable of understanding systems; he believes knowledge is the mechanism of power; he wants to teach me his method",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Wu Zetian's father encouraged her to read histories and classics, treating intel"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 22,
+    "defense_patterns": 12,
+    "belief_evolutions": 12,
+    "relationship_trajectories": 12,
+    "tom_developments": 21,
+    "total": 79
+  }
+}

@@ -1,0 +1,635 @@
+type: personality-profile
+entries:
+- id: personality-wu-zetian
+  entity_ref: Wu Zetian
+  frameworks:
+    ocean:
+      openness: 0.78
+      conscientiousness: 0.92
+      extraversion: 0.65
+      agreeableness: 0.28
+      neuroticism: 0.62
+      evidence: 'Openness: Wu Zetian pursued intellectual mastery (''studied histories
+        and classics,'' [0.12]), developed novel governance theory (''Theory of Graduated
+        Escalation and Governance''), and commissioned Buddhist scholars to reinterpret
+        religious texts for political legitimation ([0.30]). She challenged foundational
+        gendered assumptions of Chinese political philosophy ([0.29]). Conscientiousness:
+        Extreme self-discipline and strategic planning evident across her entire trajectory.
+        She systematically maintained networks (''systematically maintained contact
+        with palace sympathizers,'' [0.38]), reformed examination systems ([0.26]),
+        and executed multi-decade plans (convent-to-empress arc). Built reputation
+        for competence as deliberate strategy ([0.33]). Extraversion: Moderate-to-high.
+        Engaged actively in court audiences, cultivated relationships deliberately,
+        and later ruled openly as ''Two Sages'' ([0.27]). However, her extraversion
+        was instrumental rather than energy-seeking; she preferred information-gathering
+        to social spontaneity. Agreeableness: Very low. Orchestrated elimination of
+        Empress Wang and Consort Xiao ([0.24], [0.25]), established secret police
+        network ([0.10]), and forced son Li Xian''s suicide ([0.2], [0.8]). She was
+        competitive, skeptical, and prioritized outcomes over harmony. However, genuine
+        maternal grief over Li Hong ([0.7]) and Di Renjie ([0.31]) suggests capacity
+        for authentic connection when aligned with her values. Neuroticism: Elevated.
+        Wu Zetian experienced ''overwhelming despair'' in convent ([0.3]), ''pressing
+        fear of irrelevance'' ([0.17]), and acute suffering of enforced powerlessness
+        ([0.4]). Yet she maintained emotional regulation and rational calculation
+        under extreme pressure. Her neuroticism manifested as vigilance and sensitivity
+        to threats rather than emotional dysregulation. The Zhang brothers episode
+        ([0.13], [0.32]) reveals capacity for pleasure-seeking and emotional release
+        under reduced threat conditions.'
+      confidence: 0.85
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'INTJ — Architect (Ni-Te dominant stack). Wu Zetian demonstrates archetypal
+        Ni-Te strategic visionary behavior: (1) Introverted Intuition (dominant):
+        She synthesized complex court dynamics into singular strategic insights. Her
+        ''predictive accuracy was so reliable that ministers found their arguments
+        anticipated and conspirators discovered their plans were known'' ([0.33]).
+        She developed overarching governance theory (''Theory of Graduated Escalation
+        and Governance'') and long-term visions (multi-decade ascent to power, Zhou
+        Dynasty founding). She sought to ''Understand how power actually works versus
+        Confucian theory'' ([0.34]). (2) Extraverted Thinking (auxiliary): She applied
+        logical systems externally—reformed examination system ([0.26]), organized
+        secret police network with clear instrumental structure ([0.10]), and executed
+        multi-stage power accumulation plans. Her decision to ''Make herself necessary
+        to whoever succeeds Taizong'' ([0.34]) reflects systematic, objective strategic
+        thinking. (3) Tertiary Feeling: Genuine emotional capacity emerged (maternal
+        grief [0.7], [0.31]), but was subordinated to strategic logic. She could ''experience
+        genuine emotion—grief over her daughter''s death—while simultaneously instrumentalising
+        that emotion'' ([0.22]). (4) Inferior Sensing: Limited present-moment pleasure-seeking;
+        the Zhang brothers episode ([0.32]) represented a rare break from her Ni-Te
+        dominated framework, explicitly noted as ''pleasure without political usefulness.''
+        Her intellectual pursuits took precedence over sensory experience. Ruled out
+        ENTJ (would show more direct assertiveness early; Wu Zetian was initially
+        behind-scenes). Ruled out INTP (would prioritize abstract systems over real-world
+        power leverage). Ruled out INTJ with strong Fi-auxiliary (would show more
+        personal value-driven motivation; Wu Zetian''s values were instrumentally
+        derived).'
+      confidence: 0.88
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.36
+      evidence: 'Dominant introverted intuition. Wu Zetian synthesized complex court
+        dynamics into strategic patterns. Her ''predictive accuracy was so reliable
+        that ministers found their arguments anticipated'' ([0.33]) exemplifies Ni
+        pattern-recognition. She developed overarching theoretical frameworks (''Theory
+        of Graduated Escalation and Governance''), sought deep understanding (''Understand
+        how power actually works,'' [0.34]), and operated from long-range strategic
+        visions (the multi-decade arc from concubine to empress to emperor). Her convent
+        experience ''crystallized a survival strategy: become so essential that...''
+        ([0.39]) reflects Ni''s capacity to synthesize insight from dispersed experience.'
+    - function: te
+      weight: 0.22
+      evidence: Auxiliary extraverted thinking. Wu Zetian systematized power structures.
+        She reformed examination systems to build loyal bureaucracies ([0.26]), established
+        instrumental secret police network with clear operational structure ([0.10]),
+        and executed multi-stage power accumulation as objective strategy. She treated
+        relationships as leverage ('Accumulate strategic information as leverage,'
+        [0.19]), and made calculated decisions to depose rivals (Empress Wang, Consort
+        Xiao, later Li Xian) based on objective political necessity rather than emotional
+        reaction. Her 'Strategy of Essential Indispensability' ([0.39]) was systematically
+        implemented.
+    - function: fi
+      weight: 0.17
+      evidence: 'Tertiary introverted feeling. Wu Zetian possessed genuine, deeply
+        held personal values: she was motivated by ''Escape female subordination and
+        powerlessness'' ([0.5]), and ''Transcend dependence on romantic affection
+        for security'' ([0.34])—these reflect authentic Fi values, not calculated
+        positions. She experienced ''genuine maternal feeling despite her need to
+        control'' Li Hong ([0.7]). She wept genuinely over Di Renjie''s death ([0.31]).
+        However, Fi was clearly subordinated to Ni-Te. The evidence suggests she could
+        access authentic values and emotions, but deliberately instrumentalized them:
+        ''Wu Zetian developed the ability to experience genuine emotion—grief over
+        her daughter''s death—while simultaneously instrumentalising that emotion''
+        ([0.22]).'
+    - function: se
+      weight: 0.09
+      evidence: Inferior extraverted sensation. Wu Zetian showed minimal present-moment
+        sensory engagement. The Zhang brothers episode ([0.13], [0.32])—where she
+        indulged in 'pleasure without political usefulness for the first time in sixty
+        years, finding in the Zhang brothers a relationship where' pleasure was primary—is
+        explicitly framed as an atypical exception to her dominant pattern. This late-life
+        break from her usual framework supports Se as inferior. She did not emphasize
+        physical experience, immediate environmental detail, or spontaneous action.
+    enneagram:
+      type: type-5
+      wing: '8'
+      evidence: 'Type-5 (Investigator): Motivated by ''the desire to understand and
+        be competent.'' Wu Zetian''s core drive across all frameworks is knowledge-as-power.
+        She ''studied histories and classics,'' with her father encouraging ''intellectual
+        mastery as a tool for understanding how systems worked'' ([0.12]). She pursued
+        ''Develop literacy and scholarly knowledge'' ([0.5]), ''Understand systems
+        of power and status'' ([0.5]), and ''Understand how power actually works versus
+        Confucian theory'' ([0.34]). Her information strategy (''Information as Political
+        Currency,'' [0.26]) and predictive accuracy ([0.33]) reflect Type-5''s core
+        need to understand and become competent. Her strategy was accumulation of
+        knowledge and insight, not emotional connection or image management. Wing-8
+        (Challenger): Wu Zetian demonstrates Type-8 secondary motivation—desire to
+        control outcomes and protect herself. She was driven by ''Refuse undesired
+        outcomes through personal agency'' ([0.46]), ''Escape constraints of gender
+        and low birth status'' ([0.5]), and ''Prevent recurrence of powerlessness
+        and abandonment'' ([0.46]). She established secret police ([0.10]), forced
+        rivals'' deaths ([0.2], [0.8]), and declared herself emperor ([0.9]). The
+        5w8 combination explains her pattern: intellectual mastery deployed for self-protection
+        and control, not pure abstract knowledge-seeking (which would indicate 5w4).
+        Ruled out Type-3 (would emphasize image and social success more than competence;
+        Wu Zetian didn''t court popularity). Ruled out Type-6 (would show more institutional
+        loyalty and anxiety-based decision-making; Wu Zetian was fundamentally independent).
+        Ruled out Type-8 primary (would show more direct confrontation early; Wu Zetian
+        was strategic and information-based).'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: dominance
+      secondary: conscientiousness-disc
+      evidence: 'Dominance (primary): Wu Zetian was results-driven and decisive. She
+        prioritized outcomes over relationships: orchestrated elimination of Empress
+        Wang and Consort Xiao ([0.24], [0.25]), forced Li Xian''s suicide ([0.2],
+        [0.8]), and directly confronted Gaozong to overturn deposition decree ([0.6]).
+        She was self-directed (''Achieve independent self-sufficiency,'' [0.5]) and
+        controlled her environment (''Strategy of Essential Indispensability''). She
+        declared herself emperor ([0.9]) and established secret police network ([0.10]).
+        Her core motivation was personal agency and control of outcomes, not harmony.
+        She was competitive and challenging to rivals. Conscientiousness-DISC (secondary):
+        Wu Zetian demonstrated systematic, quality-focused, analytical behavior. She
+        ''reformed the examination system to open the bureaucracy to men of talent
+        regardless of birth'' ([0.26])—a systematic, principled reform. She ''studied
+        histories and classics'' ([0.12]) and demanded competence from herself and
+        others. She developed coherent governance theory (''Theory of Graduated Escalation
+        and Governance''). Her information network was systematically organized ([0.10]).
+        Her decision-making was analytical and evidence-based (''Her predictive accuracy
+        was so reliable,'' [0.33]). She emphasized accuracy and proper systems. The
+        D-C combination (driven, strategic, systematic) is characteristic of executives
+        and strategists who want both results and order. Ruled out Influence (would
+        emphasize team motivation and relationship-building; Wu Zetian was instrumentally
+        relational). Ruled out Steadiness (would show more patience with process;
+        Wu Zetian was outcomes-focused and urgent).'
+      confidence: 0.86
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: shaper
+      evidence: 'Monitor-Evaluator (primary): Wu Zetian demonstrates classic Monitor-Evaluator
+        pattern—sober, strategic, discerning. She could ''see all options and judge
+        accurately'' ([0.33]): ''Her predictive accuracy was so reliable that ministers
+        found their arguments anticipated and conspirators discovered their plans
+        were known.'' She was strategic thinker (''Strategy of Essential Indispensability,''
+        developed the ''Theory of Graduated Escalation and Governance''), not action-focused.
+        She observed carefully before acting: studied Taizong while in palace ([0.37]),
+        and learned court systems before escalating ([0.36]). She ''rapidly learned
+        that in the harem''s ruthless hierarchical system, information...was'' key
+        ([0.36]). Her convent years were analytical—''systematically maintained contact
+        with palace sympathizers'' ([0.38]). She evaluated options carefully (''Accumulate
+        strategic information as leverage,'' [0.19]) before deposition of Empress
+        Wang and Consort Xiao. Shaper (secondary): Wu Zetian ''challenged the team
+        to improve'' and ''thrived under pressure.'' She directly confronted Gaozong
+        about deposition decree ([0.6]), openly drove policy changes (examination
+        reforms [0.26], religious legitimation [0.30]), and was ''driven, dynamic''
+        in pushing her agenda. She challenged Confucian political assumptions ([0.29]).
+        However, Shaper was secondary; her primary was information-gathering and strategic
+        evaluation, not direct challenge. Ruled out Co-ordinator (would emphasize
+        consensus; Wu Zetian was strategic, not consensus-seeking). Ruled out Plant
+        (would show creative problem-solving independent of power; her creativity
+        was power-directed). Ruled out Implementer (would focus on turning ideas into
+        action; Wu Zetian was strategist, not executor).'
+      confidence: 0.8
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: Wu Zetian demonstrates Competing conflict mode—high assertiveness,
+        low cooperativeness. When Chancellor Shangguan Yi pushed for her deposition
+        in 664, she 'confronted Gaozong directly about the deposition decree; Gaozong
+        immediately backed down' ([0.6]). With Empress Wang and Consort Xiao, she
+        did not negotiate or compromise; she orchestrated their 'elimination' ([0.24],
+        [0.25]). She forced Li Xian's suicide rather than finding middle ground ([0.2],
+        [0.8]). She established secret police to identify and neutralize opponents
+        ([0.10]). She declared herself emperor outright ([0.9]), not through consensus-building.
+        When facing pressure in final years, she was 'confined to a small palace,'
+        but her earlier pattern was consistently to pursue her position aggressively
+        rather than collaborate or avoid. She 'refused undesired outcomes through
+        personal agency' ([0.46]), actively pursuing her interest. The 'Taming of
+        the Wild Horse' ([0.18]) metaphor suggests she would dominate rivals rather
+        than compromise. Ruled out Collaborating (would show joint problem-solving;
+        Wu Zetian eliminated rivals, not solved problems with them). Ruled out Compromising
+        (would show willingness to split differences; she went all-in on power consolidation).
+        Ruled out Avoiding (would sidestep conflict; she directly confronted threats).
+        Ruled out Accommodating (would yield to others' concerns; she yielded to no
+        one on core interests).
+      confidence: 0.87
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Wu Zetian was motivated by Assertive-Directing (Red) values—achieving
+        results and accomplishing tasks. Her core pursuits were results-oriented:
+        ''Acquire political power through the imperial system'' ([0.5]), ''Establish
+        emotional detachment and rational calculation as strengths'' ([0.5]), ''Build
+        permanent power through indispensability'' ([0.46]), ''Refuse undesired outcomes
+        through personal agency'' ([0.46]). She was ''action-oriented and decisive''—reformed
+        examination systems ([0.26]), declared herself emperor ([0.9]), forced political
+        rivals'' deaths ([0.2], [0.8], [0.24], [0.25]). She pursued ''Build a reputation
+        for competence and usefulness as a path to power'' ([0.33]), treating competence
+        as instrumental to control outcomes. She developed ''Theory of Graduated Escalation
+        and Governance''—a systematic approach to achieving power. Her strategy (''Strategy
+        of Essential Indispensability'') was about accomplishing the goal of permanent,
+        irreplaceable power. She was not motivated by altruism (Blue would show concern
+        for others'' welfare—she instrumentalized relationships) or by maintaining
+        group harmony at expense of outcomes (Green would show methodical order-making;
+        she was willing to disrupt order for power). She showed no hub flexibility
+        or compromise. The Red motivation is consistent across her entire trajectory:
+        from escaping powerlessness as child, to building palace influence, to assuming
+        the throne. Achievement and results, not harmony or service, drove her.'
+      confidence: 0.86
+      source: extracted
+    ampd:
+      callousness: 72
+      manipulativeness: 78
+      grandiosity: 68
+      deceitfulness: 75
+      attention_seeking: 45
+      hostility: 58
+      suspiciousness: 76
+      intimacy_avoidance: 72
+      emotional_lability: 48
+      anxiousness: 62
+      risk_taking: 58
+      impulsivity: 38
+      withdrawal: 42
+      evidence: 'Callousness (72): Wu Zetian orchestrated elimination of rivals without
+        apparent guilt. She accused Empress Wang of witchcraft to depose her ([0.23]),
+        forced Li Xian''s suicide ([0.2], [0.8]), established secret police to identify
+        and punish opponents ([0.10]), and demonstrated ''emotional detachment and
+        rational calculation as strengths'' ([0.5]). However, genuine grief over Li
+        Hong ([0.7]) and Di Renjie ([0.31]) indicates she was not fully callous; she
+        could access empathy when not in instrumental/strategic mode. This places
+        her in elevated but not extreme range. Manipulativeness (78): High. Wu Zetian
+        deliberately ''Conceal true intentions from others'' ([0.5]). She was brought
+        to palace as distraction ([0.20]), immediately escalated position by bearing
+        Gaozong''s son ([0.21]). She ''Engineer[ed] strategic personal relationships''
+        ([0.46]). She systematically maintained contact with palace sympathizers while
+        in convent ([0.38]). She secured Empress Wang''s position only to overturn
+        it ([0.23]). Her entire strategy was ''Maintain strategic obscurity through
+        carefully managed self-presentation'' ([0.5]). Grandiosity (68): Elevated.
+        Wu Zetian declared herself emperor and changed the dynasty ([0.9]). She commissioned
+        religious scholars to prove prophetic legitimacy of her rule ([0.30]). She
+        celebrated founding with ''unprecedented extravagance'' ([0.0]). However,
+        grandiosity was not primary motivation; it was tool for legitimizing power
+        seized through competence. She did not require constant admiration; competence
+        and control mattered more. Deceitfulness (75): High. Wu Zetian consistently
+        misrepresented her position and intentions. She allowed herself to appear
+        as Empress Wang''s tool, then displaced her. She accused Empress Wang of witchcraft
+        ([0.23]). She maintained ''strategic obscurity'' ([0.5]). She systematically
+        lied to consolidate power. However, she was not inconstant or unreliable in
+        her actual strategic commitments; this is calculated deception, not impulsive
+        dishonesty. Attention-Seeking (45): Below average. Wu Zetian explicitly pursued
+        ''Maintain strategic obscurity'' ([0.5]) early in her trajectory. She operated
+        behind-scenes initially ([0.27]). Later she embraced public rule and imperial
+        declaration, but this was instrumentally necessary, not identity-driven. She
+        did not perform for validation or constantly seek recognition. The Zhang brothers
+        episode suggests she could enjoy private pleasure ([0.32]); she did not need
+        constant public audience. Hostility (58): Moderate-elevated. Wu Zetian eliminated
+        rivals, established punitive secret police, and forced suicide. However, she
+        did not display explosive anger or impulse-driven aggression. Her hostility
+        was calculated and justified by threat assessment. She showed genuine emotional
+        connection to allies (Di Renjie [0.31], Li Hong [0.7]), suggesting her antagonism
+        was targeted at perceived threats, not personality-based. Suspiciousness (76):
+        High. Wu Zetian ''lived under pressing fear of irrelevance and irreversible
+        exile'' ([0.17]). She established secret police network ([0.10]) and ''Accumulate[d]
+        strategic information as leverage'' ([0.19]). She expected betrayal (''Prevent
+        recurrence of powerlessness and abandonment,'' [0.46]). She anticipated opponents''
+        plans ([0.33]). This was rational wariness given her actual threats (convent
+        exile, rival elimination), not paranoid ideation. Intimacy-Avoidance (72):
+        High. Wu Zetian pursued ''Transcend dependence on romantic affection for security''
+        ([0.34]). She kept emotional distance from Taizong, Gaozong, and Li Zhi, treating
+        them instrumentally. She ''established emotional detachment and rational calculation
+        as strengths'' ([0.5]). The Zhang brothers represented rare exception ([0.32]).
+        She showed genuine maternal feeling for Li Hong but compartmentalized it ([0.22],
+        [0.7]). Overall pattern: strategic distance from intimate others. Emotional-Lability
+        (48): Below average. Wu Zetian was emotionally stable and self-controlled.
+        She ''experienced genuine emotion—grief over her daughter''s death—while simultaneously
+        instrumentalising that emotion'' ([0.22]). She managed her affect strategically.
+        The convent experience caused despair ([0.3]), but she did not show emotional
+        reactivity in her decision-making. Her ''emotional detachment and rational
+        calculation'' ([0.5]) was both strategy and disposition. Anxiousness (62):
+        Moderate-elevated. Wu Zetian experienced ''overwhelming despair upon entering
+        the convent'' ([0.3]), ''pressing fear of irrelevance'' ([0.17]), and ''acute
+        suffering of enforced powerlessness'' ([0.4]). At eleven, she made ''silent,
+        unshared resolution born from rage at her own powerlessness'' ([0.16]). These
+        formative anxieties about abandonment and irrelevance structured her entire
+        strategy. However, her anxiety was managed through strategic action, not expressed
+        as emotional dysregulation. Risk-Taking (58): Moderate. Wu Zetian took calculated
+        risks. Declaring herself emperor ([0.9]) was high-stakes. However, she spent
+        decades building indispensability before major escalations. She ''accumulated
+        strategic information as leverage'' ([0.19]) before confronting Shangguan
+        Yi ([0.6]). She was not impulsive risk-taker; she was strategic risk-taker
+        with contingencies. Impulsivity (38): Low. Wu Zetian was deliberate and planned.
+        She spent years in convent systematically maintaining contacts ([0.38]). She
+        developed overarching governance theory before implementing policy. Her decisions
+        were calculated—''Theory of Graduated Escalation and Governance.'' She showed
+        no evidence of sudden actions or uncontrolled impulses. The Zhang brothers
+        episode was late-life exception, still deliberately chosen. Withdrawal (42):
+        Below average. Wu Zetian was engaged with power systems. She ''participated
+        in imperial court audiences'' ([0.19]). She maintained networks even in convent
+        ([0.38]). She ruled openly as ''Two Sages'' ([0.27]). She was not socially
+        withdrawn, though she was emotionally reserved. She was public-facing when
+        strategically necessary.'
+      confidence: 0.73
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.72
+      avoidance: 0.78
+      evidence: 'Fearful-Avoidant (Disorganized) Attachment: Wu Zetian demonstrates
+        classic fearful-avoidant pattern—high anxiety and high avoidance. Anxiety
+        component (0.72): Wu Zetian''s formative experience was abandonment and loss
+        of institutional protection. When her father died at eleven, ''her half-brothers
+        from his first marriage systematically humiliated Lady Yang and her daughters,
+        controlling the estate'' ([0.15]). She made a ''silent, unshared resolution...born
+        from rage at her own powerlessness: she would never again depend on someone
+        else''s goodwill'' ([0.16]). She experienced ''overwhelming despair upon entering
+        the convent, recognizing the same helplessness she had felt as a child'' ([0.3]).
+        She lived under ''pressing fear of irrelevance and irreversible exile'' ([0.17]).
+        These formative anxieties about abandonment, powerlessness, and institutional
+        rejection structure her entire psychology. She pursued ''Prevent recurrence
+        of powerlessness and abandonment'' ([0.46]) as core goal. Her suspiciousness
+        (76) and fear-based decision-making reflect attachment anxiety. Avoidance
+        component (0.78): Wu Zetian explicitly pursued ''Transcend dependence on romantic
+        affection for security'' ([0.34]) and ''Establish emotional detachment and
+        rational calculation as strengths'' ([0.5]). She treated close relationships
+        instrumentally: Taizong was information source, Gaozong was lever for power,
+        Li Hong was tool for succession (though she felt genuine grief). She maintained
+        emotional distance even from people she strategically needed. The Zhang brothers
+        episode ([0.32])—where she allowed herself intimacy without strategic calculation
+        ''for the first time in sixty years''—proves her baseline was avoidant. She
+        developed ''Strategy of Essential Indispensability'' ([0.39]) to avoid dependence
+        through making herself irreplaceable rather than through secure attachment.
+        She feared intimacy as a source of vulnerability (''dependence on romantic
+        affection for security''). Fearful-avoidant dynamic: Wu Zetian simultaneously
+        craved security and feared the vulnerability it required. Her solution was
+        to become so necessary that abandonment became impossible—a classic fearful-avoidant
+        adaptation. She could not risk genuine intimacy (high avoidance) but was driven
+        by anxiety about abandonment (high anxiety). The result was strategic relationships
+        and emotional compartmentalization. Evidence of genuine connection (Li Hong
+        [0.7], Di Renjie [0.31]) proves she had capacity for secure attachment, but
+        her baseline defensive structure prevented it.'
+      confidence: 0.82
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        power: internal
+        gender_subordination: internal
+        institutional_protection: external->internal
+        romantic_relationships: internal
+        intellectual_mastery: internal
+        survival: internal
+      evidence: 'General Locus of Control: Strongly Internal. Wu Zetian viewed outcomes
+        as under her control through agency and strategy. She pursued ''Refuse undesired
+        outcomes through personal agency'' ([0.46]), ''Achieve independent self-sufficiency''
+        ([0.5]), and ''Escape constraints of gender and low birth status'' ([0.5]).
+        She systematically ''made herself necessary'' ([0.39]) rather than waiting
+        for opportunity. She ''studied histories and classics'' to understand ''how
+        systems worked'' ([0.12]), treating knowledge as tool for control. Domain-specific
+        analysis: Power (Internal): Wu Zetian believed power was achievable through
+        strategic action. She ''Acquire[d] political power through the imperial system''
+        ([0.5]) by deliberately building competence and networks. She forced her way
+        back from convent ([0.38]). She declared herself emperor ([0.9]). Gender subordination
+        (Internal->External->Internal): Initially, she experienced female subordination
+        as external constraint (''her half-brothers...systematically humiliated''
+        [0.15]). However, her entire strategy was reframing gender as solvable through
+        indispensability. She treated female marginalization as problem to be engineered
+        around, not fate. By establishing herself as essential (examining officials
+        loyal to her, bearing heir), she converted external constraint to internal
+        control. This is sophisticated locus-of-control shift. Institutional protection
+        (External->Internal): Wu Zetian initially relied on institutional protection—palace
+        position, Taizong''s favor. When placed in convent (external control), she
+        ''crystallized a survival strategy: become so essential that...'' ([0.39]),
+        converting external vulnerability to internal strategy. She no longer trusted
+        institutional safety; she built personal indispensability instead. Romantic
+        relationships (Internal): Wu Zetian treated relationships as leverage, not
+        as sources of security. ''Transcend dependence on romantic affection for security''
+        ([0.34]) reflects belief that security comes from her own agency, not from
+        others'' affection. She managed Gaozong''s interest ([0.38]), not waiting
+        for his spontaneous support. Intellectual mastery (Internal): Wu Zetian believed
+        knowledge was under her control and predictive of outcomes. ''Develop skill
+        in reading and predicting human behavior'' ([0.33]) and actual predictive
+        accuracy ([0.33]) reflect internal locus—she believed understanding systems
+        gave her control. Survival (Internal): ''Prevent recurrence of powerlessness
+        and abandonment'' ([0.46]) frames survival as her responsibility, not others''.
+        Even in convent, she ''systematically maintained contact with palace sympathizers''
+        ([0.38]) rather than accepting exile as permanent.'
+      confidence: 0.88
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    - powerful
+    - responsible
+    evidence: Wu Zetian declared herself emperor in 690, establishing the Zhou Dynasty
+      and fundamentally restructuring imperial governance. She created systematic
+      reforms including opening the examination system to talent regardless of birth,
+      established networks of institutional control, co-ruled openly as one of the
+      'Two Sages,' and exercised decisive power to reshape the empire's bureaucratic
+      and religious legitimation structures. Her entire life trajectory was oriented
+      toward acquiring and wielding supreme authority.
+    confidence: 0.98
+  - rank: 2
+    family: magician
+    sub_archetype: innovator
+    adjectives:
+    - disruptive
+    - bold
+    - inventive
+    - unconventional
+    - visionary
+    - daring
+    evidence: Wu Zetian fundamentally disrupted the gender-based power structure of
+      imperial China, challenging foundational Confucian assumptions about female
+      political capacity. She invented new pathways to power through strategic self-presentation,
+      created unprecedented religious legitimation (the Great Cloud Sutra prophecy),
+      and developed a coherent theory of graduated escalation and governance. Her
+      methodology was unconventional—using the harem system itself as a launching
+      point rather than accepting it as a constraint.
+    confidence: 0.96
+  - rank: 3
+    family: sage
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - hypothesis-driven
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Wu Zetian's father taught her to study histories and classics as tools
+      for understanding how systems actually worked. She developed systematic methods
+      for gathering information—establishing a secret police network with the copper
+      urn system to accumulate accusations and intelligence. She studied Emperor Taizong
+      intensely, developed the ability to predict human behavior with reliability,
+      and approached power through evidence-based observation rather than romantic
+      idealism. Her decisions were grounded in careful analysis of institutional mechanics.
+    confidence: 0.93
+  - rank: 4
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    - bold
+    evidence: Wu Zetian's core motivations included escaping female subordination
+      and powerlessness, transcending dependence on romantic affection for security,
+      and refusing undesired outcomes through personal agency. She reformed examination
+      systems to advance merit over birth status, challenging rigid hierarchical structures.
+      Her assumption of imperial power itself was an emancipatory act that challenged
+      gendered assumptions embedded in Chinese political philosophy, though her methods
+      were often ruthless.
+    confidence: 0.88
+  - rank: 5
+    family: everyman
+    sub_archetype: networker
+    adjectives:
+    - gregarious
+    - perceptive
+    - resourceful
+    - warm
+    - strategic
+    - inclusive
+    evidence: Wu Zetian systematically built and maintained networks of relationships
+      and reputation—collaborating with Empress Wang and Consort Xiao, cultivating
+      relationships with decision-makers, and engineering strategic personal relationships.
+      During her convent years, she maintained contact with palace sympathizers while
+      ostensibly absent. She understood that visibility and usefulness to authority
+      figures were pathways to indispensability, treating relationship-building as
+      a core survival and advancement strategy.
+    confidence: 0.85
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: flexible
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (most common typing in historical personality communities) (Wu Zetian is
+      frequently typed as INTJ in online historical personality communities and some
+      academic discussions of historical figures. This aligns with our independent
+      assessment.)
+    - 'type-5w8 or type-8w5 (varies in sources) (Some sources type Wu Zetian as Type-8
+      (Challenger) primary, with Type-5 wing. Our independent assessment identifies
+      Type-5w8 (Investigator with Challenger wing) based on knowledge-as-power motivation
+      being primary. The discrepancy likely reflects emphasis: she used knowledge
+      for control (5w8), but her control-seeking is visually dominant (8w5). The core
+      motivation (competence and understanding) supports 5w8.)'
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 20
+      manipulativeness: 15
+      suspiciousness: 18
+    evidence: 'Upon entering the convent at age 25 after Taizong''s death (649), Wu
+      Zetian experienced ''overwhelming despair, recognizing the same helplessness
+      she had felt as a child'' [memory 3]. This threat of permanent exile and irrelevance—the
+      exact loss she had vowed at eleven never to endure again—produced acute anxiety
+      and emotional volatility. In response, she shifted toward heightened manipulativeness
+      and suspiciousness: ''Wu Zetian systematically maintained contact with palace
+      sympathizers and cultivated Emperor Gaozong''s interest during her convent years,
+      engineering her recall'' [memory 38], demonstrating increased strategic scheming
+      under existential threat.'
+  - mode: flow
+    facet_deltas:
+      grandiosity: 28
+      attention-seeking: 22
+      manipulativeness: 12
+    evidence: 'Wu Zetian''s declaration of herself as emperor in 690 and founding
+      of the Zhou Dynasty represents peak functioning and existential fulfillment.
+      ''Wu Zetian celebrated the founding of the Zhou Dynasty with ceremonies of unprecedented
+      extravagance, experiencing profound triumph and existential pleasure'' [memory
+      0]. Her assumption of imperial power ''represented a formative act that challenged
+      the foundational gendered assumptions of Chinese political philosophy'' [memory
+      29]. In flow, she demonstrated heightened grandiosity (declaring herself emperor,
+      adopting the name Shengshen), attention-seeking (unprecedented ceremonies),
+      and refined manipulativeness in religious legitimation: ''she constructed elaborate
+      religious legitimation through Buddhism, commissioning scholars to prove that
+      the Great Cloud Sutra''s prediction of a female sage ruler applied to her''
+      [memory 30].'
+  - mode: social_hierarchical
+    facet_deltas:
+      manipulativeness: 32
+      deceitfulness: 28
+      attention-seeking: 20
+      grandiosity: 18
+    evidence: Wu Zetian's rise through the imperial hierarchy required strategic manipulation
+      and calculated deception. When 'brought into the imperial palace by Empress
+      Wang as a tactical move to distract Emperor Gaozong from Consort Xiao, Wu Zetian
+      immediately recognized her strategic opportunity' [memory 20], she pivoted toward
+      heightened manipulativeness. She 'bore Emperor Gaozong a son, Li Hong, in 652,
+      which strengthened her position in the imperial harem and weakened Empress Wang's
+      political status' [memory 21]—demonstrating both cold calculation and attention-seeking
+      through reproductive power. Most starkly, 'Wu Zetian's relationship with Empress
+      Wang transformed from daily coexistence and competition to orchestrated elimination,
+      driven by political necessity' [memory 24], using witchcraft accusations as
+      cover for calculated removal—a maximization of deceitfulness and manipulativeness
+      within explicit hierarchical competition.
+  - mode: social_collaborative
+    facet_deltas:
+      manipulativeness: -15
+      deceitfulness: -12
+      callousness: -18
+      emotional-lability: 12
+    evidence: Wu Zetian's relationship with her most capable minister, Di Renjie,
+      represents a rare collaborative mode where her baseline manipulative calculation
+      diminished. 'Di Renjie died in 700, and Wu Zetian wept genuinely, saying "The
+      court is empty"—she grieved not only the loss of a counsellor but the loss of
+      the only person who could match her intellect' [memory 31]. This demonstrates
+      decreased callousness and deceitfulness in genuine partnership, with increased
+      emotional vulnerability. Her 'relationship with Li Hong ended in intense grief
+      when he died, evidence of her genuine maternal feeling despite her need to control
+      him' [memory 7], showing that in collaborative relationships with individuals
+      she did not need to dominate, she permitted authentic emotional expression and
+      reduced instrumental calculation.
+  - mode: social_competitive
+    facet_deltas:
+      manipulativeness: 35
+      deceitfulness: 32
+      hostility: 28
+      callousness: 25
+      grandiosity: 22
+    evidence: Wu Zetian's competition with Empress Wang and Consort Xiao in the imperial
+      harem represents the apex of her competitive mode. 'Wu Zetian's relationship
+      with Consort Xiao transformed from daily palace coexistence to orchestrated
+      elimination, eliminating a figure Wu Zetian had long studied' [memory 25]. She
+      deployed witchcraft accusations as ostensible grounds for Wang's deposition,
+      'Wu Zetian was elevated to empress after Gaozong deposed Empress Wang in October
+      655, using a witchcraft accusation as the formal mechanism to legitimize the
+      elimination of a rival' [memory 23]. This represents maximized manipulativeness
+      (orchestrating false accusations), deceitfulness (fabricating supernatural threat),
+      hostility (systematic removal), callousness (destroying a woman's life for political
+      gain), and grandiosity (confidence she could successfully stage such an elaborate
+      deception and emerge unaccused).

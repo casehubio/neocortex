@@ -1,0 +1,235 @@
+type: place
+entries:
+- id: place-imperial-palace
+  name: Imperial Palace
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: YYYY~
+  properties:
+    description: seat of imperial power, residence of emperor and thousands of women
+    hierarchical_structure: elaborate military-like command structure
+    population: thousands of women in harem, hundreds of senior consorts
+    country: China
+  associations:
+  - entity_ref: Imperial Harem
+    edge_type: contains
+    confidence: null
+- id: place-imperial-harem
+  name: Imperial Harem
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: YYYY~
+  properties:
+    description: system of women ranked by imperial consort status
+    hierarchy_levels: multiple ranks from cairen (fifth rank) upward
+    hierarchy_structure: ruthless, elaborate, bureaucratic
+    population: thousands of women
+- id: place-china
+  name: China
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: UNKNOWN
+  properties:
+    country: China
+    scale: empire
+    period: Tang Dynasty era
+- id: place-buddhist-convents
+  name: Buddhist convents
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.8
+  valid_from: UNKNOWN
+  properties:
+    religious_tradition: Buddhist
+    function: retirement for childless imperial concubines
+    practice: prayer for deceased emperor's soul
+  associations:
+  - entity_ref: Avoid irrelevance and the convent after Taizong's death
+    edge_type: threatens
+    confidence: null
+- id: place-the-convent
+  name: The Convent
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: -0.4
+    dominance: -0.7
+  valid_from: '649'
+  properties:
+    function: religious institution for discarded imperial women
+    purpose: housing deceased emperor's concubines
+  associations:
+  - entity_ref: The Imperial Palace
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Wu Zetian's Strategy of Essential Indispensability
+    edge_type: motivated-by
+    confidence: null
+- id: place-the-imperial-palace
+  name: The Imperial Palace
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: 600~
+  properties:
+    function: seat of imperial power
+    location: China
+- id: place-wu-zetian-s-estate
+  name: Wu Zetian's Estate
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.6
+  valid_from: 630~
+  properties:
+    ownership: Wu Zetian family
+    time_period: Wu Zetian's childhood
+- id: place-chang-an
+  name: Chang'an
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 0600~
+  properties:
+    city: Chang'an
+    country: China
+    role: Former capital city
+    significance: Imperial capital
+  associations:
+  - entity_ref: Luoyang
+    edge_type: succeeded-by
+    confidence: null
+- id: place-luoyang
+  name: Luoyang
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 0670~
+  properties:
+    city: Luoyang
+    country: China
+    role: New capital city
+    strategic_advantage: Closer to grain supply, easier to defend, more central to
+      empire
+- id: place-silk-screen
+  name: silk screen
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.8
+  valid_from: YYYY~
+  properties:
+    location: Audience hall
+    material: silk
+    purpose: Screen behind which Wu Zetian sat to govern
+- id: place-audience-hall
+  name: audience hall
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: YYYY~
+  properties:
+    location: Imperial palace
+    purpose: Court proceedings and imperial governance
+    country: China
+- id: place-inner-palace
+  name: Inner palace
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: -0.2
+    dominance: -0.7
+  valid_from: 0684~
+  properties:
+    location: China, court residence of Li Dan
+- id: place-remote-southwest
+  name: Remote southwest
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: -0.9
+  valid_from: 0680
+  properties:
+    location: Southwest region of China
+- id: place-longmen-grottoes
+  name: Longmen Grottoes
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 0675~
+  properties:
+    description: Great Buddha statues carved into limestone cliffs
+    city: Luoyang
+    country: China
+    type: Religious site, Rock carvings
+  associations:
+  - entity_ref: Luoyang
+    edge_type: located-in
+    confidence: null
+- id: place-small-palace-confinement
+  name: Small palace confinement
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: -0.5
+    dominance: -0.95
+  valid_from: '0705-02-20'
+  valid_until: 0705-12
+  properties:
+    type: Palace
+    location: China
+    purpose: Confinement of retired Wu Zetian
+    condition: Restrictive
+- id: place-harem
+  name: harem
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.8
+  valid_from: 0640~
+  properties:
+    description: imperial harem where Wu Zetian resided in earlier life
+    country: China
+- id: place-qianling-mausoleum
+  name: Qianling Mausoleum
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: YYYY~
+  properties:
+    type: Mausoleum
+    country: China
+    notable_burials: '[''Wu Zetian'', ''Gaozong'']'
+- id: place-hongnong
+  name: Hongnong
+  properties:
+    role: ancestral home of the Yang clan (Lady Yang's family)
+    characteristics: family of genuine aristocratic pedigree that had fallen on harder
+      times

@@ -1,0 +1,8272 @@
+{
+  "stats": {
+    "total_entities": 95,
+    "total_temporal": 40,
+    "total_noun_chunks": 1494,
+    "by_type": {
+      "person": 43,
+      "unknown": 30,
+      "group": 6,
+      "organisation": 7,
+      "place": 7,
+      "project": 1,
+      "work-of-art": 1
+    },
+    "by_tier": {
+      "central": 15,
+      "supporting": 33,
+      "peripheral": 47
+    },
+    "coreference_resolutions": 401,
+    "passage_sentiments": {
+      "negative": 7,
+      "positive": 4,
+      "mixed": 5,
+      "neutral": 2
+    }
+  },
+  "entities": {
+    "wu zetian": {
+      "canonical": "Wu Zetian",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 178,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-018"
+      ],
+      "aliases": [
+        "Wu Zetian"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 492,
+          "end_char": 501
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 1496,
+          "end_char": 1505
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 2958,
+          "end_char": 2967
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4076,
+          "end_char": 4085
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4925,
+          "end_char": 4934
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 6678,
+          "end_char": 6687
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7076,
+          "end_char": 7085
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8156,
+          "end_char": 8165
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8891,
+          "end_char": 8900
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11090,
+          "end_char": 11099
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12707,
+          "end_char": 12716
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12932,
+          "end_char": 12941
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15184,
+          "end_char": 15193
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15324,
+          "end_char": 15333
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16042,
+          "end_char": 16051
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16129,
+          "end_char": 16138
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16330,
+          "end_char": 16339
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16934,
+          "end_char": 16943
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17034,
+          "end_char": 17043
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18143,
+          "end_char": 18152
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18273,
+          "end_char": 18282
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19037,
+          "end_char": 19046
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19535,
+          "end_char": 19544
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20925,
+          "end_char": 20934
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23384,
+          "end_char": 23393
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23979,
+          "end_char": 23988
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24276,
+          "end_char": 24285
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24697,
+          "end_char": 24706
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26151,
+          "end_char": 26160
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28837,
+          "end_char": 28846
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29544,
+          "end_char": 29553
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 30398,
+          "end_char": 30407
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 30784,
+          "end_char": 30793
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32924,
+          "end_char": 32933
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33707,
+          "end_char": 33716
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 34578,
+          "end_char": 34587
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36669,
+          "end_char": 36678
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 37082,
+          "end_char": 37091
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 38666,
+          "end_char": 38675
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46374,
+          "end_char": 46383
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46902,
+          "end_char": 46911
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48364,
+          "end_char": 48373
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48956,
+          "end_char": 48965
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50201,
+          "end_char": 50210
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59150,
+          "end_char": 59159
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59833,
+          "end_char": 59842
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 206
+    },
+    "wu zetian's": {
+      "canonical": "Wu Zetian's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 133,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "Wu Zetian's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 10509,
+          "end_char": 10520
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12041,
+          "end_char": 12052
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14704,
+          "end_char": 14715
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16383,
+          "end_char": 16394
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16484,
+          "end_char": 16495
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16617,
+          "end_char": 16628
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17528,
+          "end_char": 17539
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18558,
+          "end_char": 18569
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18710,
+          "end_char": 18721
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 21524,
+          "end_char": 21535
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 22106,
+          "end_char": 22117
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25429,
+          "end_char": 25440
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29097,
+          "end_char": 29108
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29943,
+          "end_char": 29954
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32276,
+          "end_char": 32287
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 35697,
+          "end_char": 35708
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36137,
+          "end_char": 36148
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36928,
+          "end_char": 36939
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 39174,
+          "end_char": 39185
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39798,
+          "end_char": 39809
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 40394,
+          "end_char": 40405
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 43124,
+          "end_char": 43135
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 43471,
+          "end_char": 43482
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 44788,
+          "end_char": 44799
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 45085,
+          "end_char": 45096
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 45361,
+          "end_char": 45372
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 47707,
+          "end_char": 47718
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 49476,
+          "end_char": 49487
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 49763,
+          "end_char": 49774
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52879,
+          "end_char": 52890
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55514,
+          "end_char": 55525
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 57374,
+          "end_char": 57385
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 57926,
+          "end_char": 57937
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58504,
+          "end_char": 58515
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58833,
+          "end_char": 58844
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59392,
+          "end_char": 59403
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 163
+    },
+    "li hong": {
+      "canonical": "Li Hong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 30,
+      "passages": [
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-016"
+      ],
+      "aliases": [
+        "Li Hong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16171,
+          "end_char": 16178
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28555,
+          "end_char": 28562
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28984,
+          "end_char": 28991
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29665,
+          "end_char": 29672
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29794,
+          "end_char": 29801
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31009,
+          "end_char": 31016
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31194,
+          "end_char": 31201
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 54223,
+          "end_char": 54230
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 38
+    },
+    "gaozong": {
+      "canonical": "Gaozong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 27,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-018"
+      ],
+      "aliases": [
+        "Gaozong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 13697,
+          "end_char": 13704
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14819,
+          "end_char": 14826
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16149,
+          "end_char": 16156
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 21797,
+          "end_char": 21804
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23203,
+          "end_char": 23210
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23750,
+          "end_char": 23757
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24516,
+          "end_char": 24523
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25549,
+          "end_char": 25556
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25732,
+          "end_char": 25739
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25768,
+          "end_char": 25775
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26165,
+          "end_char": 26172
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 30188,
+          "end_char": 30195
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58579,
+          "end_char": 58586
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 39
+    },
+    "taizong": {
+      "canonical": "Taizong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 20,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004"
+      ],
+      "aliases": [
+        "Taizong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 3852,
+          "end_char": 3859
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4869,
+          "end_char": 4876
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 6443,
+          "end_char": 6450
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7040,
+          "end_char": 7047
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8345,
+          "end_char": 8352
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8718,
+          "end_char": 8725
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9092,
+          "end_char": 9099
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9688,
+          "end_char": 9695
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9725,
+          "end_char": 9732
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 10275,
+          "end_char": 10282
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12599,
+          "end_char": 12606
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12746,
+          "end_char": 12753
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 12884,
+          "end_char": 12891
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 26
+    },
+    "zhang": {
+      "canonical": "Zhang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 16,
+      "passages": [
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Zhang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 46695,
+          "end_char": 46700
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 47359,
+          "end_char": 47364
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48004,
+          "end_char": 48009
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48132,
+          "end_char": 48137
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48708,
+          "end_char": 48713
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 49525,
+          "end_char": 49530
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50081,
+          "end_char": 50086
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50363,
+          "end_char": 50368
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50639,
+          "end_char": 50644
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "li zhe": {
+      "canonical": "Li Zhe",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 15,
+      "passages": [
+        "p-009",
+        "p-012",
+        "p-015"
+      ],
+      "aliases": [
+        "Li Zhe"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30134,
+          "end_char": 30140
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31775,
+          "end_char": 31781
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 42782,
+          "end_char": 42788
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50751,
+          "end_char": 50757
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50904,
+          "end_char": 50910
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 21
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 14,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-010",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2534,
+          "end_char": 2539
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 3652,
+          "end_char": 3657
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 6523,
+          "end_char": 6528
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7232,
+          "end_char": 7237
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11357,
+          "end_char": 11362
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15459,
+          "end_char": 15464
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 34796,
+          "end_char": 34801
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46953,
+          "end_char": 46958
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48036,
+          "end_char": 48041
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 48485,
+          "end_char": 48490
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 49089,
+          "end_char": 49094
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50096,
+          "end_char": 50101
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 54404,
+          "end_char": 54409
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55843,
+          "end_char": 55848
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 34
+    },
+    "tang": {
+      "canonical": "Tang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 13,
+      "passages": [
+        "p-001",
+        "p-003",
+        "p-010",
+        "p-012",
+        "p-018"
+      ],
+      "aliases": [
+        "Tang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 281,
+          "end_char": 285
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7305,
+          "end_char": 7309
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33145,
+          "end_char": 33149
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 42735,
+          "end_char": 42739
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58958,
+          "end_char": 58962
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 23
+    },
+    "consort xiao": {
+      "canonical": "Consort Xiao",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 10,
+      "passages": [
+        "p-005",
+        "p-006"
+      ],
+      "aliases": [
+        "Consort Xiao"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14779,
+          "end_char": 14791
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15716,
+          "end_char": 15728
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16105,
+          "end_char": 16117
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18221,
+          "end_char": 18233
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18488,
+          "end_char": 18500
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19703,
+          "end_char": 19715
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 14
+    },
+    "confucian": {
+      "canonical": "Confucian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-007",
+        "p-010",
+        "p-014"
+      ],
+      "aliases": [
+        "Confucian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 7398,
+          "end_char": 7407
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8287,
+          "end_char": 8296
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 13255,
+          "end_char": 13264
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24045,
+          "end_char": 24054
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33459,
+          "end_char": 33468
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 34919,
+          "end_char": 34928
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46627,
+          "end_char": 46636
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 17
+    },
+    "lady yang": {
+      "canonical": "Lady Yang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-001",
+        "p-002"
+      ],
+      "aliases": [
+        "Lady Yang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 1130,
+          "end_char": 1139
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 1261,
+          "end_char": 1270
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 2591,
+          "end_char": 2600
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 2769,
+          "end_char": 2778
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4060,
+          "end_char": 4069
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-008",
+        "p-014"
+      ],
+      "aliases": [
+        "Two",
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 3932,
+          "end_char": 3935
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18622,
+          "end_char": 18625
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19070,
+          "end_char": 19073
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26206,
+          "end_char": 26209
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46407,
+          "end_char": 46410
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 13
+    },
+    "empress wang's": {
+      "canonical": "Empress Wang's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-011"
+      ],
+      "aliases": [
+        "Empress Wang's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14871,
+          "end_char": 14885
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16264,
+          "end_char": 16278
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 38308,
+          "end_char": 38322
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "chinese": {
+      "canonical": "Chinese",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-018"
+      ],
+      "aliases": [
+        "Chinese"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 15144,
+          "end_char": 15151
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32955,
+          "end_char": 32962
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33428,
+          "end_char": 33435
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33583,
+          "end_char": 33590
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58650,
+          "end_char": 58657
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 11
+    },
+    "second": {
+      "canonical": "second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-001",
+        "p-006",
+        "p-009",
+        "p-016"
+      ],
+      "aliases": [
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2697,
+          "end_char": 2703
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20299,
+          "end_char": 20305
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29691,
+          "end_char": 29697
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 54436,
+          "end_char": 54442
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-012"
+      ],
+      "aliases": [
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 8770,
+          "end_char": 8773
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11566,
+          "end_char": 11569
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15570,
+          "end_char": 15573
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 42436,
+          "end_char": 42439
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "empress wang": {
+      "canonical": "Empress Wang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-005",
+        "p-006"
+      ],
+      "aliases": [
+        "Empress Wang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 15358,
+          "end_char": 15370
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16735,
+          "end_char": 16747
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17154,
+          "end_char": 17166
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18102,
+          "end_char": 18114
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "shangguan yi": {
+      "canonical": "Shangguan Yi",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-007",
+        "p-008"
+      ],
+      "aliases": [
+        "Shangguan Yi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 23921,
+          "end_char": 23933
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24650,
+          "end_char": 24662
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25457,
+          "end_char": 25469
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26081,
+          "end_char": 26093
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "wu shihuo": {
+      "canonical": "Wu Shihuo",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 3,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Wu Shihuo"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 98,
+          "end_char": 107
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 730,
+          "end_char": 739
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 2403,
+          "end_char": 2412
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "half": {
+      "canonical": "half",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-001",
+        "p-004"
+      ],
+      "aliases": [
+        "half"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2503,
+          "end_char": 2507
+        },
+        {
+          "passage_id": "p-001",
+          "start_char": 3161,
+          "end_char": 3165
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11647,
+          "end_char": 11651
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "china": {
+      "canonical": "China",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-003",
+        "p-008"
+      ],
+      "aliases": [
+        "China"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 8028,
+          "end_char": 8033
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26456,
+          "end_char": 26461
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 26788,
+          "end_char": 26793
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "luoyang": {
+      "canonical": "Luoyang",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-006",
+        "p-013"
+      ],
+      "aliases": [
+        "Luoyang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 19911,
+          "end_char": 19918
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19984,
+          "end_char": 19991
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 45227,
+          "end_char": 45234
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "wu shihuo's": {
+      "canonical": "Wu Shihuo's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-001",
+        "p-002"
+      ],
+      "aliases": [
+        "Wu Shihuo's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2522,
+          "end_char": 2533
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 3875,
+          "end_char": 3886
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "buddhist": {
+      "canonical": "Buddhist",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-016"
+      ],
+      "aliases": [
+        "Buddhist"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 9994,
+          "end_char": 10002
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 54317,
+          "end_char": 54325
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "chang'an": {
+      "canonical": "Chang'an",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Chang'an"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 19899,
+          "end_char": 19907
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20110,
+          "end_char": 20118
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "li xian": {
+      "canonical": "Li Xian",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Li Xian"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 29703,
+          "end_char": 29710
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29763,
+          "end_char": 29770
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "third": {
+      "canonical": "third",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30123,
+          "end_char": 30128
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 50949,
+          "end_char": 50954
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "684": {
+      "canonical": "684",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "684"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30178,
+          "end_char": 30181
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32250,
+          "end_char": 32253
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-016"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30667,
+          "end_char": 30672
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 53360,
+          "end_char": 53365
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "zhou": {
+      "canonical": "Zhou",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Zhou"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33153,
+          "end_char": 33157
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 33994,
+          "end_char": 33998
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "the great cloud sutra": {
+      "canonical": "the Great Cloud Sutra",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 2,
+      "passages": [
+        "p-010",
+        "p-013"
+      ],
+      "aliases": [
+        "The Great Cloud Sutra",
+        "the Great Cloud Sutra"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 35301,
+          "end_char": 35322
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 44521,
+          "end_char": 44542
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "lai junchen": {
+      "canonical": "Lai Junchen",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Lai Junchen"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36597,
+          "end_char": 36608
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 39005,
+          "end_char": 39016
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "zhou xing": {
+      "canonical": "Zhou Xing",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Zhou Xing"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36613,
+          "end_char": 36622
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 39096,
+          "end_char": 39105
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "buddha": {
+      "canonical": "Buddha",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Buddha"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 45458,
+          "end_char": 45464
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 45490,
+          "end_char": 45496
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "li yuan's": {
+      "canonical": "Li Yuan's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Li Yuan's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 196,
+          "end_char": 205
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "624": {
+      "canonical": "624",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "624"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 519,
+          "end_char": 522
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "yang": {
+      "canonical": "Yang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Yang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 1290,
+          "end_char": 1294
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "hongnong": {
+      "canonical": "Hongnong",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Hongnong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 1303,
+          "end_char": 1311
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "635": {
+      "canonical": "635",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "635"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2421,
+          "end_char": 2424
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "wu yuanshuang": {
+      "canonical": "Wu Yuanshuang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Wu Yuanshuang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2551,
+          "end_char": 2564
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "wu yuanqing": {
+      "canonical": "Wu Yuanqing",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Wu Yuanqing"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2569,
+          "end_char": 2580
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "a thousand": {
+      "canonical": "a thousand",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "a thousand"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 2804,
+          "end_char": 2814
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "fourteen": {
+      "canonical": "fourteen",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "fourteen"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 3834,
+          "end_char": 3842
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "thousands": {
+      "canonical": "thousands",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "thousands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 4018,
+          "end_char": 4027
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "fifth": {
+      "canonical": "fifth",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "fifth"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 4478,
+          "end_char": 4483
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "hundreds": {
+      "canonical": "hundreds",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "hundreds"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 4665,
+          "end_char": 4673
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "wu mei": {
+      "canonical": "Wu Mei",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Wu Mei"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 5926,
+          "end_char": 5932
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "charming wu": {
+      "canonical": "Charming Wu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Charming Wu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 5934,
+          "end_char": 5945
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "649": {
+      "canonical": "649",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "649"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 11085,
+          "end_char": 11088
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "twenty-five": {
+      "canonical": "twenty-five",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "twenty-five"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 11104,
+          "end_char": 11115
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zero": {
+      "canonical": "zero",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "zero"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 11885,
+          "end_char": 11889
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "prince li zhi": {
+      "canonical": "Prince Li Zhi",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Prince Li Zhi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 12538,
+          "end_char": 12551
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "emperor gaozong": {
+      "canonical": "Emperor Gaozong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Emperor Gaozong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 12558,
+          "end_char": 12573
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "li zhi": {
+      "canonical": "Li Zhi",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Li Zhi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 12784,
+          "end_char": 12790
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "650": {
+      "canonical": "650",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "650"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 13358,
+          "end_char": 13361
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "651": {
+      "canonical": "651",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "651"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 13365,
+          "end_char": 13368
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "652": {
+      "canonical": "652",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "652"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16166,
+          "end_char": 16169
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "654": {
+      "canonical": "654",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "654"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16378,
+          "end_char": 16381
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "princess anding": {
+      "canonical": "Princess Anding",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Princess Anding"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16431,
+          "end_char": 16446
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "664": {
+      "canonical": "664",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "664"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 23905,
+          "end_char": 23908
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tibetan": {
+      "canonical": "Tibetan",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Tibetan"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 26826,
+          "end_char": 26833
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "turkish": {
+      "canonical": "Turkish",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Turkish"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 26849,
+          "end_char": 26856
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "675": {
+      "canonical": "675",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "675"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 29000,
+          "end_char": 29003
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "680": {
+      "canonical": "680",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "680"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30102,
+          "end_char": 30105
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhongzong": {
+      "canonical": "Zhongzong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Zhongzong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30157,
+          "end_char": 30166
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "fourth": {
+      "canonical": "fourth",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "fourth"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30442,
+          "end_char": 30448
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "li dan": {
+      "canonical": "Li Dan",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Li Dan"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30454,
+          "end_char": 30460
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "emperor ruizong": {
+      "canonical": "Emperor Ruizong",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Emperor Ruizong"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 30469,
+          "end_char": 30484
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "li xian's": {
+      "canonical": "Li Xian's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Li Xian's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 32145,
+          "end_char": 32154
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhou dynasty": {
+      "canonical": "Zhou Dynasty",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Zhou Dynasty"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33197,
+          "end_char": 33209
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "daoist": {
+      "canonical": "Daoist",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Daoist"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33470,
+          "end_char": 33476
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the mandate of heaven": {
+      "canonical": "The Mandate of Heaven",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "The Mandate of Heaven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33521,
+          "end_char": 33542
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the son of heaven": {
+      "canonical": "the Son of Heaven",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "the Son of Heaven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33648,
+          "end_char": 33665
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "daughter": {
+      "canonical": "Daughter",
+      "type": "project",
+      "spacy_label": "PRODUCT",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Daughter"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 33675,
+          "end_char": 33683
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "wenshui": {
+      "canonical": "Wenshui",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Wenshui"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 34215,
+          "end_char": 34222
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "maitreya": {
+      "canonical": "Maitreya",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Maitreya"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 35567,
+          "end_char": 35575
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the buddha": {
+      "canonical": "the Buddha",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "the Buddha"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 35577,
+          "end_char": 35587
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "697": {
+      "canonical": "697",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "697"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 38755,
+          "end_char": 38758
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "691": {
+      "canonical": "691",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "691"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 40021,
+          "end_char": 40024
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "di renjie": {
+      "canonical": "Di Renjie",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Di Renjie"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 41949,
+          "end_char": 41958
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "700": {
+      "canonical": "700",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "700"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 42241,
+          "end_char": 42244
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "wu": {
+      "canonical": "Wu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Wu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 42847,
+          "end_char": 42849
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "longmen grottoes": {
+      "canonical": "Longmen Grottoes",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Longmen Grottoes"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 45137,
+          "end_char": 45153
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the vairocana buddha": {
+      "canonical": "the Vairocana Buddha",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "the Vairocana Buddha"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 45312,
+          "end_char": 45332
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhang yizhi": {
+      "canonical": "Zhang Yizhi",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Zhang Yizhi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 46422,
+          "end_char": 46433
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhang changzong": {
+      "canonical": "Zhang Changzong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Zhang Changzong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 46438,
+          "end_char": 46453
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "taiping": {
+      "canonical": "Taiping",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Taiping"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 49383,
+          "end_char": 49390
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "705": {
+      "canonical": "705",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "705"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 49969,
+          "end_char": 49972
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhang jianzhi": {
+      "canonical": "Zhang Jianzhi",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Zhang Jianzhi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 49985,
+          "end_char": 49998
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zetian dasheng": {
+      "canonical": "Zetian Dasheng",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Zetian Dasheng"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 51708,
+          "end_char": 51722
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zetian the great sage": {
+      "canonical": "Zetian the Great Sage",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Zetian the Great Sage"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 51737,
+          "end_char": 51758
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "wei yuanzhong": {
+      "canonical": "Wei Yuanzhong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Wei Yuanzhong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 56925,
+          "end_char": 56938
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "yao chong": {
+      "canonical": "Yao Chong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Yao Chong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 56940,
+          "end_char": 56949
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the qianling mausoleum": {
+      "canonical": "the Qianling Mausoleum",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "the Qianling Mausoleum"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 58524,
+          "end_char": 58546
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "the right dynasty",
+      "passage_id": "p-001",
+      "start_char": 167,
+      "end_char": 184,
+      "label": "DATE"
+    },
+    {
+      "text": "eleven",
+      "passage_id": "p-001",
+      "start_char": 2972,
+      "end_char": 2978,
+      "label": "DATE"
+    },
+    {
+      "text": "those first months",
+      "passage_id": "p-002",
+      "start_char": 4970,
+      "end_char": 4988,
+      "label": "DATE"
+    },
+    {
+      "text": "ten years",
+      "passage_id": "p-003",
+      "start_char": 7020,
+      "end_char": 7029,
+      "label": "DATE"
+    },
+    {
+      "text": "these years",
+      "passage_id": "p-003",
+      "start_char": 9665,
+      "end_char": 9676,
+      "label": "DATE"
+    },
+    {
+      "text": "his later years",
+      "passage_id": "p-003",
+      "start_char": 9774,
+      "end_char": 9789,
+      "label": "DATE"
+    },
+    {
+      "text": "a decade",
+      "passage_id": "p-003",
+      "start_char": 10340,
+      "end_char": 10348,
+      "label": "DATE"
+    },
+    {
+      "text": "four years",
+      "passage_id": "p-004",
+      "start_char": 12815,
+      "end_char": 12825,
+      "label": "DATE"
+    },
+    {
+      "text": "October 655",
+      "passage_id": "p-006",
+      "start_char": 18118,
+      "end_char": 18129,
+      "label": "DATE"
+    },
+    {
+      "text": "the decades",
+      "passage_id": "p-006",
+      "start_char": 19640,
+      "end_char": 19651,
+      "label": "DATE"
+    },
+    {
+      "text": "years later",
+      "passage_id": "p-006",
+      "start_char": 21137,
+      "end_char": 21148,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-008",
+      "start_char": 27058,
+      "end_char": 27063,
+      "label": "DATE"
+    },
+    {
+      "text": "these years",
+      "passage_id": "p-008",
+      "start_char": 27093,
+      "end_char": 27104,
+      "label": "DATE"
+    },
+    {
+      "text": "the early years",
+      "passage_id": "p-008",
+      "start_char": 27804,
+      "end_char": 27819,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of twenty-three",
+      "passage_id": "p-008",
+      "start_char": 29008,
+      "end_char": 29031,
+      "label": "DATE"
+    },
+    {
+      "text": "six weeks",
+      "passage_id": "p-009",
+      "start_char": 30427,
+      "end_char": 30436,
+      "label": "DATE"
+    },
+    {
+      "text": "September 690",
+      "passage_id": "p-010",
+      "start_char": 32909,
+      "end_char": 32922,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-012",
+      "start_char": 41375,
+      "end_char": 41382,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-012",
+      "start_char": 43054,
+      "end_char": 43061,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-012",
+      "start_char": 43390,
+      "end_char": 43397,
+      "label": "DATE"
+    },
+    {
+      "text": "her seventies",
+      "passage_id": "p-014",
+      "start_char": 46359,
+      "end_char": 46372,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-014",
+      "start_char": 47424,
+      "end_char": 47431,
+      "label": "DATE"
+    },
+    {
+      "text": "sixty years",
+      "passage_id": "p-014",
+      "start_char": 47764,
+      "end_char": 47775,
+      "label": "DATE"
+    },
+    {
+      "text": "February 20",
+      "passage_id": "p-015",
+      "start_char": 49956,
+      "end_char": 49967,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-015",
+      "start_char": 50176,
+      "end_char": 50181,
+      "label": "DATE"
+    },
+    {
+      "text": "eighty years old",
+      "passage_id": "p-015",
+      "start_char": 50221,
+      "end_char": 50237,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-015",
+      "start_char": 50588,
+      "end_char": 50595,
+      "label": "DATE"
+    },
+    {
+      "text": "six weeks",
+      "passage_id": "p-015",
+      "start_char": 50990,
+      "end_char": 50999,
+      "label": "DATE"
+    },
+    {
+      "text": "the remaining months",
+      "passage_id": "p-015",
+      "start_char": 51809,
+      "end_char": 51829,
+      "label": "DATE"
+    },
+    {
+      "text": "December 705",
+      "passage_id": "p-015",
+      "start_char": 51855,
+      "end_char": 51867,
+      "label": "DATE"
+    },
+    {
+      "text": "ten months",
+      "passage_id": "p-015",
+      "start_char": 51869,
+      "end_char": 51879,
+      "label": "DATE"
+    },
+    {
+      "text": "those final months",
+      "passage_id": "p-015",
+      "start_char": 51921,
+      "end_char": 51939,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-015",
+      "start_char": 52769,
+      "end_char": 52776,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-016",
+      "start_char": 53151,
+      "end_char": 53156,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-016",
+      "start_char": 53564,
+      "end_char": 53569,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-017",
+      "start_char": 55526,
+      "end_char": 55531,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-017",
+      "start_char": 55588,
+      "end_char": 55595,
+      "label": "DATE"
+    },
+    {
+      "text": "Every morning",
+      "passage_id": "p-017",
+      "start_char": 55646,
+      "end_char": 55659,
+      "label": "TIME"
+    },
+    {
+      "text": "her later years",
+      "passage_id": "p-017",
+      "start_char": 57409,
+      "end_char": 57424,
+      "label": "DATE"
+    },
+    {
+      "text": "half a century",
+      "passage_id": "p-018",
+      "start_char": 60003,
+      "end_char": 60017,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "she": {
+      "text": "She",
+      "mentions": 367,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 94,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 77,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 76,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "what": {
+      "text": "what",
+      "mentions": 50,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018"
+      ]
+    },
+    "wu zetian": {
+      "text": "Wu Zetian",
+      "mentions": 45,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "they": {
+      "text": "They",
+      "mentions": 36,
+      "passages": [
+        "p-001",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 30,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-015"
+      ]
+    },
+    "this": {
+      "text": "This",
+      "mentions": 25,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 25,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 19,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "gaozong": {
+      "text": "Gaozong",
+      "mentions": 17,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-018"
+      ]
+    },
+    "herself": {
+      "text": "herself",
+      "mentions": 14,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-016",
+        "p-018"
+      ]
+    },
+    "taizong": {
+      "text": "Taizong",
+      "mentions": 13,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004"
+      ]
+    },
+    "you": {
+      "text": "you",
+      "mentions": 13,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-012",
+        "p-015",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "power": {
+      "text": "power",
+      "mentions": 12,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-014",
+        "p-017"
+      ]
+    },
+    "the palace": {
+      "text": "the palace",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-011",
+        "p-015"
+      ]
+    },
+    "everything": {
+      "text": "everything",
+      "mentions": 12,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-008",
+        "p-012",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "nothing": {
+      "text": "nothing",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-011",
+        "p-012",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "empress wang": {
+      "text": "Empress Wang",
+      "mentions": 11,
+      "passages": [
+        "p-005",
+        "p-006"
+      ]
+    },
+    "di renjie": {
+      "text": "Di Renjie",
+      "mentions": 11,
+      "passages": [
+        "p-012",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the system": {
+      "text": "the system",
+      "mentions": 9,
+      "passages": [
+        "p-001",
+        "p-004",
+        "p-007",
+        "p-011",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "a woman": {
+      "text": "a woman",
+      "mentions": 9,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-007",
+        "p-014",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "people": {
+      "text": "people",
+      "mentions": 9,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-012",
+        "p-016"
+      ]
+    },
+    "the zhang brothers": {
+      "text": "the Zhang brothers",
+      "mentions": 9,
+      "passages": [
+        "p-014",
+        "p-015"
+      ]
+    },
+    "information": {
+      "text": "information",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-008",
+        "p-011",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the convent": {
+      "text": "The convent",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-010",
+        "p-013"
+      ]
+    },
+    "itself": {
+      "text": "itself",
+      "mentions": 8,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-010",
+        "p-011",
+        "p-015",
+        "p-016",
+        "p-018"
+      ]
+    },
+    "her life": {
+      "text": "her life",
+      "mentions": 8,
+      "passages": [
+        "p-006",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "anyone": {
+      "text": "anyone",
+      "mentions": 7,
+      "passages": [
+        "p-001",
+        "p-003",
+        "p-007",
+        "p-011"
+      ]
+    },
+    "the emperor": {
+      "text": "the emperor",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010"
+      ]
+    },
+    "everyone": {
+      "text": "everyone",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-012",
+        "p-014",
+        "p-016"
+      ]
+    },
+    "the empire": {
+      "text": "the empire",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-008",
+        "p-011",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "li hong": {
+      "text": "Li Hong",
+      "mentions": 7,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-016"
+      ]
+    },
+    "decades": {
+      "text": "decades",
+      "mentions": 7,
+      "passages": [
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "her father": {
+      "text": "her father",
+      "mentions": 6,
+      "passages": [
+        "p-001",
+        "p-002"
+      ]
+    },
+    "women": {
+      "text": "women",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-018"
+      ]
+    },
+    "the historical record": {
+      "text": "The historical record",
+      "mentions": 6,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010"
+      ]
+    },
+    "consort xiao": {
+      "text": "Consort Xiao",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-006"
+      ]
+    },
+    "buddhism": {
+      "text": "Buddhism",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-010",
+        "p-013"
+      ]
+    },
+    "officials": {
+      "text": "officials",
+      "mentions": 6,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "men": {
+      "text": "men",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-007",
+        "p-015"
+      ]
+    },
+    "control": {
+      "text": "control",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-011",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "the court": {
+      "text": "The court",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-012",
+        "p-014"
+      ]
+    },
+    "her children": {
+      "text": "her children",
+      "mentions": 5,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-014"
+      ]
+    },
+    "li zhe": {
+      "text": "Li Zhe",
+      "mentions": 5,
+      "passages": [
+        "p-009",
+        "p-012",
+        "p-015"
+      ]
+    },
+    "the one": {
+      "text": "the one",
+      "mentions": 5,
+      "passages": [
+        "p-009",
+        "p-014",
+        "p-015"
+      ]
+    },
+    "lady yang": {
+      "text": "Lady Yang",
+      "mentions": 4,
+      "passages": [
+        "p-001",
+        "p-002"
+      ]
+    },
+    "himself": {
+      "text": "himself",
+      "mentions": 4,
+      "passages": [
+        "p-001",
+        "p-003",
+        "p-007"
+      ]
+    },
+    "the resentment": {
+      "text": "the resentment",
+      "mentions": 4,
+      "passages": [
+        "p-001",
+        "p-007",
+        "p-017"
+      ]
+    }
+  },
+  "coreference_resolutions": [
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 7,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tang",
+      "token_index": 40,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tang",
+      "token_index": 46,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tang",
+      "token_index": 56,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tang",
+      "token_index": 66,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 118,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 120,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 132,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 140,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 147,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 164,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 173,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 176,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Lady Yang",
+      "token_index": 205,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Lady Yang",
+      "token_index": 214,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Yang",
+      "token_index": 268,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 291,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 312,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 322,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 453,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Wu Shihuo",
+      "token_index": 460,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Lady Yang",
+      "token_index": 481,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 551,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 573,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 584,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 588,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 594,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-001"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 56,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 67,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 96,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 214,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 225,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 229,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 231,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Charming Wu",
+      "token_index": 423,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Charming Wu",
+      "token_index": 432,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Charming Wu",
+      "token_index": 447,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Charming Wu",
+      "token_index": 451,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 565,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 577,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 583,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 596,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 611,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 21,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 40,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian",
+      "token_index": 45,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tang",
+      "token_index": 60,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tang",
+      "token_index": 81,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tang",
+      "token_index": 93,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tang",
+      "token_index": 98,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 222,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 244,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 251,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 254,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 259,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 264,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 350,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 358,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 362,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 368,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 373,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 385,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Taizong",
+      "token_index": 506,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Taizong",
+      "token_index": 511,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Taizong",
+      "token_index": 522,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Taizong",
+      "token_index": 525,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Taizong",
+      "token_index": 529,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 694,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 700,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 15,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 35,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 37,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 40,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 46,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 52,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 215,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 250,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Emperor Gaozong",
+      "token_index": 311,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Taizong",
+      "token_index": 316,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Taizong",
+      "token_index": 323,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Zhi",
+      "token_index": 356,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Li Zhi",
+      "token_index": 363,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Li Zhi",
+      "token_index": 376,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 390,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Wu Zetian",
+      "token_index": 396,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 399,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 413,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 420,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 423,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gaozong",
+      "token_index": 527,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Gaozong",
+      "token_index": 534,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Gaozong",
+      "token_index": 542,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Gaozong",
+      "token_index": 569,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 22,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Empress Wang",
+      "token_index": 144,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Empress Wang",
+      "token_index": 150,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Empress Wang",
+      "token_index": 168,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Empress Wang",
+      "token_index": 184,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Empress Wang",
+      "token_index": 190,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Consort Xiao",
+      "token_index": 209,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Consort Xiao",
+      "token_index": 213,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Consort Xiao",
+      "token_index": 222,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 271,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Li Hong",
+      "token_index": 297,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 304,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 389,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 394,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 396,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 459,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 472,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 474,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 484,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 500,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 504,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 562,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 573,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 600,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 12,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 47,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 87,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 182,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 203,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Consort Xiao",
+      "token_index": 309,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Consort Xiao",
+      "token_index": 313,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Consort Xiao",
+      "token_index": 318,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Consort Xiao",
+      "token_index": 331,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 540,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 547,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 550,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 556,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 50,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 54,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 63,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 68,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 71,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 82,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Gaozong",
+      "token_index": 99,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Gaozong",
+      "token_index": 108,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Gaozong",
+      "token_index": 115,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 159,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 166,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 171,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 176,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 181,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 391,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 400,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Wu Zetian",
+      "token_index": 403,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 407,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 411,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 414,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Wu Zetian",
+      "token_index": 422,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian",
+      "token_index": 425,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 427,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 430,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian",
+      "token_index": 546,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 562,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 573,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 578,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 590,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 594,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian",
+      "token_index": 638,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 662,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian",
+      "token_index": 670,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 674,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 677,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 680,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Shangguan Yi",
+      "token_index": 782,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Shangguan Yi",
+      "token_index": 787,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Gaozong",
+      "token_index": 794,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gaozong",
+      "token_index": 798,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Gaozong",
+      "token_index": 804,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Gaozong",
+      "token_index": 806,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Gaozong",
+      "token_index": 814,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Gaozong",
+      "token_index": 820,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gaozong",
+      "token_index": 43,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Gaozong",
+      "token_index": 46,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gaozong",
+      "token_index": 56,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Gaozong",
+      "token_index": 60,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gaozong",
+      "token_index": 64,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Li Hong",
+      "token_index": 452,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Li Hong",
+      "token_index": 457,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 464,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Li Hong",
+      "token_index": 468,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 470,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Li Hong",
+      "token_index": 473,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Wu Zetian",
+      "token_index": 495,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 499,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 504,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 511,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 567,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 569,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Wu Zetian",
+      "token_index": 629,
+      "distance": 0,
+      "confidence": 1.0,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 7,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Li Xian",
+      "token_index": 19,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Li Hong",
+      "token_index": 33,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Li Hong",
+      "token_index": 39,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Li Hong",
+      "token_index": 43,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 70,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 72,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 82,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 86,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 95,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Zhongzong",
+      "token_index": 125,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Zhongzong",
+      "token_index": 129,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Wu Zetian",
+      "token_index": 151,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 156,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Li Dan",
+      "token_index": 177,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Li Dan",
+      "token_index": 210,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 231,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 239,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 246,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 254,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 269,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 280,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 283,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 289,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 299,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 323,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 335,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 359,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Zhe",
+      "token_index": 428,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Li Xian's",
+      "token_index": 494,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 521,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 550,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 21,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Wu Zetian",
+      "token_index": 23,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 42,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhou Dynasty",
+      "token_index": 61,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhou Dynasty",
+      "token_index": 71,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Zhou Dynasty",
+      "token_index": 75,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 162,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 185,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 193,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Zhou",
+      "token_index": 237,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhou",
+      "token_index": 240,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 330,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 342,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 359,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 526,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 538,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 550,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 556,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 562,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 19,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 31,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 37,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 159,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 181,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 192,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 208,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 225,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Empress Wang's",
+      "token_index": 429,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Empress Wang's",
+      "token_index": 439,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 495,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Wu Zetian",
+      "token_index": 500,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 505,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Lai Junchen",
+      "token_index": 530,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 567,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 572,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 588,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 32,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 42,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 50,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 53,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 56,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 155,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 157,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 161,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 163,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 165,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 168,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 171,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Di Renjie",
+      "token_index": 438,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Di Renjie",
+      "token_index": 441,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Di Renjie",
+      "token_index": 443,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Di Renjie",
+      "token_index": 445,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Di Renjie",
+      "token_index": 448,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Di Renjie",
+      "token_index": 450,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Di Renjie",
+      "token_index": 455,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tang",
+      "token_index": 577,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Li Zhe",
+      "token_index": 584,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Zhe",
+      "token_index": 592,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Wu",
+      "token_index": 596,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 649,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 656,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 659,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 665,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 667,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 671,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 678,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 686,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 691,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 29,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 240,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 246,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 259,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 263,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 317,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Buddha",
+      "token_index": 360,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Buddha",
+      "token_index": 366,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Buddha",
+      "token_index": 373,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Buddha",
+      "token_index": 376,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang Changzong",
+      "token_index": 55,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 64,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 110,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 112,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 118,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 123,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 129,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 136,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 139,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 142,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 145,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 188,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Zhang",
+      "token_index": 192,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 207,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 253,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 266,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 271,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 281,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 286,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 306,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Zhang",
+      "token_index": 308,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 367,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 378,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 390,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 394,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 400,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 436,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 447,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 455,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 497,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 508,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 520,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Taiping",
+      "token_index": 565,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 616,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Zhang",
+      "token_index": 622,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 638,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 646,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 649,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 51,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 59,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 64,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian",
+      "token_index": 67,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 90,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 93,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Zhang",
+      "token_index": 98,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zhang",
+      "token_index": 107,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 119,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Zhang",
+      "token_index": 138,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zhang",
+      "token_index": 151,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Li Zhe",
+      "token_index": 177,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Zhe",
+      "token_index": 185,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Zhe",
+      "token_index": 193,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Li Zhe",
+      "token_index": 196,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Zhe",
+      "token_index": 198,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Zhe",
+      "token_index": 204,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Zhe",
+      "token_index": 213,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Zhe",
+      "token_index": 229,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zetian Dasheng",
+      "token_index": 381,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Zetian Dasheng",
+      "token_index": 387,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Zetian Dasheng",
+      "token_index": 390,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Zetian Dasheng",
+      "token_index": 404,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 7,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 12,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 17,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 36,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 250,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 257,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Li Hong",
+      "token_index": 269,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Li Hong",
+      "token_index": 274,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Li Hong",
+      "token_index": 286,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 35,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Yao Chong",
+      "token_index": 244,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Yao Chong",
+      "token_index": 265,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Yao Chong",
+      "token_index": 274,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 321,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 360,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 433,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 436,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 458,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 462,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 471,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 10,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 84,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Tang",
+      "token_index": 94,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tang",
+      "token_index": 107,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tang",
+      "token_index": 111,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Wu Zetian",
+      "token_index": 120,
+      "distance": 0,
+      "confidence": 1.0,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 172,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 176,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 178,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 183,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 191,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Wu Zetian's",
+      "token_index": 202,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 267,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Wu Zetian",
+      "token_index": 283,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 287,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 297,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 302,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Wu Zetian",
+      "token_index": 308,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    }
+  ],
+  "passage_sentiments": {
+    "p-001": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-002": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-003": {
+      "polarity": "positive",
+      "positive_count": 3,
+      "negative_count": 1
+    },
+    "p-004": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-005": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-006": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-007": {
+      "polarity": "mixed",
+      "positive_count": 2,
+      "negative_count": 2
+    },
+    "p-008": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-009": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-010": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-011": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-012": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-013": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-014": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-015": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-016": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-017": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-018": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Wu Zetian",
+      "nlp_type": "person",
+      "mentions": 178,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Zetian's",
+      "nlp_type": "person",
+      "mentions": 133,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Hong",
+      "nlp_type": "person",
+      "mentions": 30,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Gaozong",
+      "nlp_type": "person",
+      "mentions": 27,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Taizong",
+      "nlp_type": "person",
+      "mentions": 20,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhang",
+      "nlp_type": "person",
+      "mentions": 16,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Zhe",
+      "nlp_type": "person",
+      "mentions": 15,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 14,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tang",
+      "nlp_type": "person",
+      "mentions": 13,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Consort Xiao",
+      "nlp_type": "person",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Confucian",
+      "nlp_type": "group",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lady Yang",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress Wang's",
+      "nlp_type": "organisation",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chinese",
+      "nlp_type": "group",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "second",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress Wang",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shangguan Yi",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Shihuo",
+      "nlp_type": "person",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "half",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "China",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Luoyang",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Shihuo's",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Buddhist",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chang'an",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Xian",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "third",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "684",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhou",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Great Cloud Sutra",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lai Junchen",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhou Xing",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Buddha",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Yuan's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "624",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Yang",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hongnong",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "635",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Yuanshuang",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Yuanqing",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "a thousand",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "fourteen",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thousands",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "fifth",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "hundreds",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu Mei",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charming Wu",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "649",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twenty-five",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "zero",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Prince Li Zhi",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emperor Gaozong",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Zhi",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "650",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "651",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "652",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "654",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Princess Anding",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "664",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tibetan",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Turkish",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "675",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "680",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhongzong",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "fourth",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Dan",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emperor Ruizong",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Li Xian's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhou Dynasty",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Daoist",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Mandate of Heaven",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Son of Heaven",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Daughter",
+      "nlp_type": "project",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wenshui",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maitreya",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Buddha",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "697",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "691",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Di Renjie",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "700",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wu",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Longmen Grottoes",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Vairocana Buddha",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhang Yizhi",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhang Changzong",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Taiping",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "705",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhang Jianzhi",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zetian Dasheng",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zetian the Great Sage",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wei Yuanzhong",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Yao Chong",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Qianling Mausoleum",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

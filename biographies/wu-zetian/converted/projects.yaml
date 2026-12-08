@@ -1,0 +1,231 @@
+type: project
+entries:
+- id: project-wu-zetian-s-reputation-for-competence
+  name: Wu Zetian's reputation for competence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: UNKNOWN
+  properties:
+    objective: build quiet reputation for competence in administrative matters
+    methods: organising documents, remembering precedents, understanding procedures
+    constraints: done so quietly it was not perceived as a threat
+    environment: imperial court that did not value competence in women
+    lifecycle.conceived: UNKNOWN~ (strategic decision to build reputation for usefulness
+      rather than compete for affection)
+    lifecycle.nonstandard.executed: UNKNOWN~ (over ten years as lower-ranking concubine)
+  associations:
+  - entity_ref: Build a reputation for competence and usefulness as a path to power
+    edge_type: embodies
+    confidence: null
+- id: project-network-of-relationships-and-reputation-building
+  name: Network of Relationships and Reputation-Building
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 639~
+  valid_until: '649'
+  properties:
+    objective: build power base through relationships and usefulness
+    duration: approximately one decade
+    scope: imperial court
+    outcome: erased by Taizong's death
+    lifecycle.conceived: 639~ (Wu Zetian began building relationships in Taizong's
+      court)
+    lifecycle.nonstandard.disrupted: 649 (Erased by Taizong's death and Wu Zetian's
+      removal to convent)
+  associations:
+  - entity_ref: Manage and contain aristocratic and scholarly opposition
+    edge_type: contributes-to
+    confidence: null
+- id: project-examination-system-reform
+  name: examination system reform
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: YYYY~
+  description: Reform to open bureaucracy to men of talent regardless of birth
+  properties:
+    initiator: Wu Zetian
+    purpose: Build cadre of officials loyal to Wu Zetian rather than aristocratic
+      families
+    lifecycle.conceived: YYYY~ (Wu Zetian's policy to open bureaucracy to talented
+      men regardless of birth)
+    lifecycle.nonstandard.implemented: YYYY~ (Served both ideological and practical
+      purposes for Wu Zetian)
+  associations:
+  - entity_ref: aristocratic families
+    edge_type: blocks
+    confidence: null
+- id: project-examination-system-expansion
+  name: Examination System Expansion
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: 0670~
+  description: Creation of pathways for commoners to enter bureaucracy through demonstrated
+    ability rather than family connections
+  properties:
+    patron: Wu Zetian
+    significance: Major administrative reform
+    lifecycle.conceived: 0670~ (Part of Wu Zetian's administrative expansion)
+    lifecycle.nonstandard.implemented: 0670~ (Created pathways for commoners in bureaucracy)
+  associations:
+  - entity_ref: Eliminate institutional barriers to direct power recognition
+    edge_type: contributes-to
+    confidence: null
+- id: project-agricultural-reforms
+  name: Agricultural Reforms
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 0670~
+  description: Massive agricultural reforms commissioned by Wu Zetian
+  properties:
+    patron: Wu Zetian
+    scope: Empire-wide
+    lifecycle.nonstandard.commissioned: 0670~ (Part of administrative accomplishments
+      period)
+  associations:
+  - entity_ref: Maintain empire stability through military and diplomatic management
+    edge_type: contributes-to
+    confidence: null
+- id: project-copper-urn
+  name: Copper Urn
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 0685~
+  valid_until: 0697
+  description: vessel placed at palace gates for anonymous accusations
+  properties:
+    purpose: collection of accusations against officials, neighbors, family members
+    status: implemented
+    lifecycle.nonstandard.installed: 0685~ (placed at palace gates as part of secret
+      police system; promised immunity and reward to accusers)
+    lifecycle.conceived: 0670~ (established as mechanism for gathering information)
+    lifecycle.original.conceived: created
+- id: project-interrogation-manual
+  name: Interrogation Manual
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 0685~
+  valid_until: 0697
+  description: documented techniques for interrogation and torture
+  properties:
+    purpose: standardization of interrogation methods
+    creators: Lai Junchen, Zhou Xing
+    status: completed
+    lifecycle.nonstandard.developed: 0685~ (created by Lai Junchen and Zhou Xing as
+      part of secret police operations)
+- id: project-vairocana-buddha
+  name: Vairocana Buddha
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 0675~
+  description: Main statue at Longmen Grottoes, reportedly modeled on Wu Zetian's
+    face
+  properties:
+    type: Religious sculpture
+    location: Longmen Grottoes, Luoyang
+    patron: Wu Zetian
+    lifecycle.conceived: 0675~ (Wu Zetian's commission, modeled on her own face)
+    lifecycle.completed: 0690~ (Carved into limestone at Longmen, with Wu Zetian's
+      cosmetic contributions)
+  associations:
+  - entity_ref: Longmen Grottoes
+    edge_type: at
+    confidence: null
+- id: project-great-cloud-sutra
+  name: Great Cloud Sutra
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 0685~
+  description: Religious text with commissioned commentaries identifying Wu Zetian
+    as prophesied female bodhisattva
+  properties:
+    type: Buddhist theological work
+    purpose: Legitimation of Wu Zetian's rule
+    lifecycle.conceived: 0685~ (Political strategy to legitimize Wu Zetian's rule)
+    lifecycle.nonstandard.commissioned: 0690~ (Commentaries written identifying Wu
+      Zetian as female bodhisattva)
+  associations:
+  - entity_ref: Bodhisattva
+    edge_type: depicts-in
+    confidence: null
+- id: project-sutras
+  name: Sutras
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 0100~
+  description: Buddhist sacred texts promising that suffering has structure and actions
+    have consequences
+  properties:
+    type: Religious texts
+    significance: Core Buddhist scripture appealing to Wu Zetian's systematic mind
+    lifecycle.conceived: 0100~ (Buddhist theological tradition)
+    lifecycle.nonstandard.studied: 0638~ (Wu Zetian's contemplative study in the convent)
+- id: project-administrative-reforms
+  name: administrative reforms
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.8
+  valid_from: 0690~
+  description: Wu Zetian's systemic reforms to imperial administration
+  properties:
+    status: completed
+    scope: examination system, institutional restructuring, knowledge management
+    lifecycle.conceived: 0680~ (as Wu Zetian consolidated power)
+    lifecycle.nonstandard.implemented: 0690~ (throughout Wu Zetian's reign)
+- id: project-wu-zetian-s-stele
+  name: Wu Zetian's Stele
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: YYYY~
+  description: A tall stone monument at Qianling Mausoleum intended to record Wu Zetian's
+    achievements
+  properties:
+    material: stone
+    distinctive_feature: blank - unmarked by carved text
+    purpose: record achievements for posterity, as custom for Chinese emperors
+    lifecycle.conceived: YYYY~ (as monument to record Wu Zetian's reign, following
+      imperial tradition)
+    lifecycle.completed: YYYY~ (left blank—either by successors unable to decide on
+      narrative, or by Wu Zetian's own strategic order)
+  associations:
+  - entity_ref: Qianling Mausoleum
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Create a contested, undeniable historical record through strategic
+      ambiguity
+    edge_type: enables
+    confidence: null

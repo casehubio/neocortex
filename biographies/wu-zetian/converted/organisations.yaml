@@ -1,0 +1,239 @@
+type: organisation
+entries:
+- id: organisation-tang-dynasty
+  name: Tang Dynasty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: UNKNOWN
+  valid_until: '907'
+  traits:
+  - Organisational
+  properties:
+    industry: imperial governance
+    region: China
+    period: Chinese imperial history
+    lifecycle.founded: 618 (Dynasty established in China)
+    lifecycle.nonstandard.referenced: UNKNOWN (context of passage discussing Taizong
+      as Tang emperor)
+    lifecycle.nonstandard.restored: 0705-02-20 (Following abdication of Wu Zetian)
+  associations:
+  - entity_ref: Wu Zetian's Stele
+    edge_type: created-by
+    confidence: null
+- id: organisation-imperial-court
+  name: Imperial Court
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 0600~
+  traits:
+  - Organisational
+  properties:
+    description: Court of the Chinese Emperor
+    location: Chang'an/Luoyang
+    function: Administrative and ceremonial body
+    members: Ministers and officials
+    lifecycle.nonstandard.adjusted-to-new-empress: 0655-10 (Ministers rapidly adjusted
+      to Wu Zetian's elevation as empress)
+    lifecycle.nonstandard.relocated: 0670~ (Imperial court moved from Chang'an to
+      Luoyang)
+- id: organisation-imperial-intelligence-network
+  name: imperial intelligence network
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: YYYY~
+  traits:
+  - Organisational
+  properties:
+    founder: Wu Zetian
+    composition: Informants and loyal eunuchs
+    purpose: Gathering intelligence and maintaining power
+    industry: Intelligence
+    lifecycle.founded: YYYY~ (Wu Zetian built system of informants and loyal eunuchs
+      upon her return to palace)
+    lifecycle.nonstandard.provided-intelligence: 664 (Delivered information about
+      Shangguan Yi's deposition plot in time for Wu Zetian to act)
+  associations:
+  - entity_ref: Build and maintain an intelligence network for political security
+    edge_type: contributed-to
+    confidence: null
+- id: organisation-aristocratic-families
+  name: aristocratic families
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: YYYY~
+  traits:
+  - Organisational
+  properties:
+    composition: Old noble families
+    role: Traditional power base in bureaucracy
+    country: China
+    lifecycle.nonstandard.displaced: YYYY~ (Wu Zetian's examination reform undermined
+      aristocratic families' monopoly on bureaucratic positions)
+- id: organisation-secret-police-network
+  name: Secret Police Network
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: 0685~
+  valid_until: 0697
+  traits:
+  - Organisational
+  properties:
+    industry: state security, intelligence
+    size: extensive, penetrating all levels of society
+    founded: mid-680s
+    dissolved: 0697
+    lifecycle.founded: 0685~ (established by Wu Zetian at palace gates with copper
+      urn for accusations)
+    lifecycle.dissolved: 0697 (became counterproductive; capable officials refusing
+      to serve; bureaucracy hollowing out)
+    lifecycle.nonstandard.expanded: 0690~ (informant network penetrated every level
+      of society; created atmosphere of terror)
+  associations:
+  - entity_ref: Copper Urn
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: Informant Network
+    edge_type: decomposes-into
+    confidence: null
+- id: organisation-informant-network
+  name: Informant Network
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: 0685~
+  valid_until: 0697
+  traits:
+  - Organisational
+  properties:
+    industry: state surveillance, intelligence
+    size: extensive, penetrated every level of society
+    founded: 0685~
+    purpose: ubiquitous spying and denunciation system
+    lifecycle.dissolved: 0697 (dismantled along with broader secret police system)
+    lifecycle.founded: 0685~ (built by Lai Junchen and Zhou Xing to penetrate all
+      levels of society)
+    lifecycle.original.founded: established
+- id: organisation-confucian-historians
+  name: Confucian historians
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 0500~
+  traits:
+  - Organisational
+  properties:
+    role: chroniclers and moral judges
+    ideology: Confucian
+    function: compile historical records
+    lifecycle.nonstandard.compiled_wu_zetian_record: 0705~ (compiled Wu Zetian's historical
+      record after her death)
+- id: organisation-wu-zetian-s-court
+  name: Wu Zetian's court
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 0690~
+  valid_until: 0705~
+  traits:
+  - Organisational
+  properties:
+    role: seat of imperial power
+    leader: Wu Zetian
+    composition: officials, courtiers, family members
+    lifecycle.nonstandard.scandalized: 0697~ (court scandalized by Wu Zetian's relationship
+      with Zhang brothers)
+- id: organisation-wu-zetian-s-intelligence-network
+  name: Wu Zetian's intelligence network
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 0680~
+  traits:
+  - Organisational
+  properties:
+    role: surveillance and information gathering
+    leader: Wu Zetian
+    status: diminished but functional
+    lifecycle.nonstandard.diminished: 0697~ (intelligence network diminished but still
+      functional in Wu Zetian's late life)
+  associations:
+  - entity_ref: corruption of the Zhang brothers
+    edge_type: occasion
+    confidence: null
+- id: organisation-eunuch-network
+  name: Eunuch network
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 0670~
+  traits:
+  - Organisational
+  properties:
+    function: information gathering, intelligence
+    structure: network of eunuchs serving Wu Zetian
+    purpose: surveillance and reporting
+    lifecycle.founded: 0670~ (established to gather intelligence for Wu Zetian)
+- id: organisation-buddhist-monks
+  name: Buddhist monks
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: 0670~
+  traits:
+  - Organisational
+  properties:
+    type: religious community
+    role: spiritual counsellors
+    relationship_to_wu_zetian: offered genuine spiritual counsel
+    lifecycle.nonstandard.offered-counsel: 0680~ (provided genuine spiritual counsel
+      to Wu Zetian, though she assessed political implications first)
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Blind spot regarding non-self-interested motivations
+    edge_type: exemplifies
+    confidence: null
+- id: organisation-intelligence-network
+  name: intelligence network
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: 0680~
+  traits:
+  - Organisational
+  properties:
+    description: Wu Zetian's system for gathering information and monitoring the empire
+    size: large scale
+    industry: intelligence and surveillance
+    lifecycle.founded: 0680~ (as part of Wu Zetian's consolidation of power)
+    lifecycle.original.founded: established

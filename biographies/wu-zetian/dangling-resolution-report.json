@@ -1,0 +1,211 @@
+{
+  "total_dangling": 19,
+  "passages_checked": 9,
+  "matched": 10,
+  "created": 6,
+  "dropped": 4,
+  "dropped_edges": 16,
+  "match_failed": 1,
+  "details": [
+    {
+      "passage_id": "p-001",
+      "dangling_names": [
+        "Wu Yuanshuang",
+        "Wu Yuanqing",
+        "Li Yuan's rebellion",
+        "Sui Dynasty",
+        "Hongnong"
+      ],
+      "resolutions": [
+        {
+          "name": "Wu Yuanshuang",
+          "action": "created",
+          "created_as": "Wu Yuanshuang",
+          "type": "person"
+        },
+        {
+          "name": "Wu Yuanqing",
+          "action": "created",
+          "created_as": "Wu Yuanqing",
+          "type": "person"
+        },
+        {
+          "name": "Li Yuan's rebellion",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a historical event/military campaign, not a persistent entity. The passage references it as background context for Wu Shihuo's rise. The relevant entities are already captured as 'Tang Dynasty' (the successful outcome) and would not benefit from creating a separate node for a transient military event."
+        },
+        {
+          "name": "Sui Dynasty",
+          "action": "created",
+          "created_as": "Sui Dynasty",
+          "type": "organisation"
+        },
+        {
+          "name": "Hongnong",
+          "action": "created",
+          "created_as": "Hongnong",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "bureaucracy"
+      ],
+      "resolutions": [
+        {
+          "name": "bureaucracy",
+          "action": "matched",
+          "match_to": "Imperial Bureaucratic Reform"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Li Zhe",
+        "Maintain absolute political control"
+      ],
+      "resolutions": [
+        {
+          "name": "Li Zhe",
+          "action": "created",
+          "created_as": "Li Zhe",
+          "type": "person"
+        },
+        {
+          "name": "Maintain absolute political control",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "This is a generalized restatement of Wu Zetian's governing objective already well-represented by existing nodes such as 'Maintain power and strategic control within political succession,' 'Neutralize threats from powerful sons,' and 'Secure imperial throne and eliminate threats to power.' It adds no distinct concept beyond these already-modeled goals."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Achieve supreme imperial power"
+      ],
+      "resolutions": [
+        {
+          "name": "Achieve supreme imperial power",
+          "action": "matched",
+          "match_to": "Acquire political power through the imperial system"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Maintain absolute political control and prevent rebellion"
+      ],
+      "resolutions": [
+        {
+          "name": "Maintain absolute political control and prevent rebellion",
+          "action": "dropped",
+          "edges_removed": 4,
+          "reason": "This is a summary description of Wu Zetian's strategic intent rather than a discrete entity or concept in the graph. It conflates multiple existing nodes: 'Secure imperial throne and eliminate threats to power', 'Maintain power and strategic control within political succession', and 'Deter and eliminate threats to her power base'. These component goals are already represented individually in the graph. The dangling name is a paraphrased strategic objective rather than a named entity or system worthy of independent representation."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Li Zhe",
+        "Wu Zetian's",
+        "Secure lasting legacy and historical remembrance (goal, strategic, self-actualisation)",
+        "good governance",
+        "crown prince",
+        "Wu nephews"
+      ],
+      "resolutions": [
+        {
+          "name": "Li Zhe",
+          "action": "matched",
+          "match_to": "Li Zhe"
+        },
+        {
+          "name": "Wu Zetian's",
+          "action": "dropped",
+          "edges_removed": 7,
+          "reason": "This is a possessive pronoun/grammatical artifact, not an entity. The actual entities are referenced elsewhere (Wu Zetian's intelligence network, Wu Zetian's court, etc. are already in the graph)."
+        },
+        {
+          "name": "Secure lasting legacy and historical remembrance",
+          "action": "matched",
+          "match_to": "Maintain internal narrative as just ruler rather than child-destroyer"
+        },
+        {
+          "name": "good governance",
+          "action": "matched",
+          "match_to": "Develop a coherent theory of graduated escalation and governance"
+        },
+        {
+          "name": "crown prince",
+          "action": "matched",
+          "match_to": "Crown Prince Role"
+        },
+        {
+          "name": "Wu nephews",
+          "action": "created",
+          "created_as": "Wu Zetian's nephews",
+          "type": "group"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Li Zhe"
+      ],
+      "resolutions": [
+        {
+          "name": "Li Zhe",
+          "action": "matched",
+          "match_to": "Li Zhe"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Erasure"
+      ],
+      "resolutions": [
+        {
+          "name": "Erasure",
+          "action": "matched",
+          "match_to": "Erasure (fear of historical erasure)"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "Zhou Dynasty",
+        "wu yuanqing",
+        "wu yuanshuang"
+      ],
+      "resolutions": [
+        {
+          "name": "Zhou Dynasty",
+          "action": "match_failed",
+          "reason": "target \"Zhou Dynasty\" not in node set"
+        },
+        {
+          "name": "wu yuanqing",
+          "action": "matched",
+          "match_to": "Wu Yuanqing"
+        },
+        {
+          "name": "wu yuanshuang",
+          "action": "matched",
+          "match_to": "Wu Yuanshuang"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 1
+}

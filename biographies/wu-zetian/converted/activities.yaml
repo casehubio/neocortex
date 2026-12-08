@@ -1,0 +1,226 @@
+type: activity
+entries:
+- id: activity-taming-of-the-wild-horse
+  name: Taming of the Wild Horse
+  confidence_origin: SPECULATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: YYYY~
+  date: YYYY~
+  associations:
+  - entity_ref: Theory of Graduated Escalation and Governance
+    edge_type: exemplifies
+    confidence: null
+- id: activity-imperial-court-audiences
+  name: imperial court audiences
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  valid_from: UNKNOWN
+  date: ongoing
+- id: activity-death-of-princess-anding
+  name: death of Princess Anding
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: 0.0
+  valid_from: '654'
+  activity_type: death event
+  date: '654'
+  associations:
+  - entity_ref: Wu Zetian's fall
+    edge_type: preceded-by
+    confidence: null
+- id: activity-wu-zetian-s-fall
+  name: Wu Zetian's fall
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: -0.9
+  valid_from: 705~
+  activity_type: political downfall
+  date: 705~
+- id: activity-shangguan-yi-affair
+  name: Shangguan Yi Affair
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 0670~
+  date: 0670~
+  associations:
+  - entity_ref: Acquire political power through the imperial system
+    edge_type: resulted-in
+    confidence: null
+- id: activity-western-border-military-management
+  name: Western Border Military Management
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.8
+  valid_from: 0670~
+  associations:
+  - entity_ref: Maintain empire stability through military and diplomatic management
+    edge_type: exemplifies
+    confidence: null
+- id: activity-court-governance-routine
+  name: Court Governance Routine
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: 0670~
+  place_ref: China
+  associations:
+  - entity_ref: Maintain personal safety and control through psychological distance
+    edge_type: enables
+    confidence: null
+- id: activity-patronage-of-arts-and-scholarship
+  name: Patronage of Arts and Scholarship
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 0670~
+  associations:
+  - entity_ref: Patronize and commission cultural and intellectual works
+    edge_type: exemplifies
+    confidence: null
+- id: activity-religious-observances
+  name: Religious observances
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: -0.1
+  valid_from: 0680~
+  date: 0680~
+  associations:
+  - entity_ref: Manage grief through religious observance
+    edge_type: contributes-to
+    confidence: null
+- id: activity-moral-habituation-process
+  name: Moral Habituation Process
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 0685~
+  valid_until: 0697
+  date: 0685-0697
+  participants:
+  - entity_ref: Wu Zetian's father
+  associations:
+  - entity_ref: Maintain internal narrative as just ruler rather than child-destroyer
+    edge_type: contributes-to
+    confidence: null
+- id: activity-corruption-of-the-zhang-brothers
+  name: corruption of the Zhang brothers
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 0697~
+  date: 0697~
+  associations:
+  - entity_ref: vulnerability and loss of invulnerability
+    edge_type: resulted-in
+    confidence: null
+- id: activity-palace-coup-of-705
+  name: Palace Coup of 705
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '0705-02-20'
+  valid_until: '0705-02-20'
+  date: '0705-02-20'
+  place_ref: Small palace confinement
+  associations:
+  - entity_ref: Wu Zetian's father
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Zhang brothers
+    edge_type: resulted-in
+    confidence: null
+- id: activity-abdication-of-wu-zetian
+  name: Abdication of Wu Zetian
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.7
+    dominance: -0.95
+  valid_from: '0705-02-20'
+  date: '0705-02-20'
+  associations:
+  - entity_ref: Tang Dynasty
+    edge_type: resulted-in
+    confidence: null
+- id: activity-zetian-dasheng-great-sage-title
+  name: Zetian Dasheng (Great Sage title)
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.6
+  valid_from: '0705-02-20'
+  activity_type: Honorific conferment
+  date: '0705-02-20'
+- id: activity-continuous-intelligence-operation
+  name: Continuous intelligence operation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: 0670~
+  date: ongoing throughout Wu Zetian's reign
+  associations:
+  - entity_ref: Understand and predict human behavior through systematic intelligence
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Maintain political control and strategic dominance through superior
+      information
+    edge_type: contributes-to
+    confidence: null
+- id: activity-imperial-bureaucratic-reform
+  name: Imperial Bureaucratic Reform
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.8
+  valid_from: YYYY~
+  activity_type: governance reform
+  date: YYYY~
+  associations:
+  - entity_ref: Maintain empire's territorial expansion and administrative strength
+    edge_type: contributes-to
+    confidence: null
+- id: activity-border-expansion
+  name: Border Expansion
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.9
+  valid_from: YYYY~
+  activity_type: territorial expansion
+  date: YYYY~
+  associations:
+  - entity_ref: Maintain empire's territorial expansion and administrative strength
+    edge_type: contributes-to
+    confidence: null
