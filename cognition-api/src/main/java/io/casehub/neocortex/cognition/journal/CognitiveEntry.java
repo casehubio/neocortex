@@ -81,10 +81,16 @@ public sealed interface CognitiveEntry {
                                Instant timestamp) implements CognitiveEntry {}
 
     record NarrativeUpdated(String tenantId, String agentId, EventRef eventRef,
-                            Instant timestamp) implements CognitiveEntry {}
+                            Instant timestamp,
+                            int newEpisodeCount,
+                            List<String> newThemeLabels) implements CognitiveEntry {
+        public NarrativeUpdated { newThemeLabels = List.copyOf(newThemeLabels); }
+    }
 
     record StrategyUpdated(String tenantId, String agentId, EventRef eventRef,
-                           Instant timestamp) implements CognitiveEntry {}
+                           Instant timestamp,
+                           int signalsProcessed, double engagementRate,
+                           int casesStored) implements CognitiveEntry {}
 
     record ReflectionRetrieved(String tenantId, String agentId, EventRef eventRef,
                                Instant timestamp) implements CognitiveEntry {}

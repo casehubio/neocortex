@@ -490,14 +490,33 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         }
 
         if (config.narrativeEnabled() && narrative != null) {
-            safeRun(() -> narrative.tick(agentId, tenantId));
+            var narrativeTick = safeCall(() -> narrative.tick(agentId, tenantId));
+            int episodeCount = 0;
+            List<String> themeLabels = List.of();
+            if (narrativeTick instanceof io.casehub.neocortex.cognition.narrative.NarrativeTick.Updated u) {
+                episodeCount = u.newEpisodeIds().size();
+                themeLabels = u.newThemeLabels();
+            }
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.NarrativeUpdated(
-                    tenantId, agentId, tickEventRef, clock.instant()));
+                    tenantId, agentId, tickEventRef, clock.instant(),
+                    episodeCount, themeLabels));
         }
         if (config.strategyEnabled() && strategy != null) {
-            safeRun(() -> strategy.tick(agentId, tenantId));
+            var strategyTick = safeCall(() -> strategy.tick(agentId, tenantId));
+            int signals = 0;
+            double engagement = 0.0;
+            int cases = 0;
+            if (strategyTick instanceof io.casehub.neocortex.cognition.strategy.StrategyLearningTick.Learned l) {
+                signals = l.signalsProcessed();
+                engagement = l.engagementRate();
+                cases = l.casesStored();
+            } else if (strategyTick instanceof io.casehub.neocortex.cognition.strategy.StrategyLearningTick.Observed o) {
+                signals = o.signalsProcessed();
+                engagement = o.engagementRate();
+            }
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.StrategyUpdated(
-                    tenantId, agentId, tickEventRef, clock.instant()));
+                    tenantId, agentId, tickEventRef, clock.instant(),
+                    signals, engagement, cases));
         }
         if (config.reflectionEnabled() && reflectionOrchestrator != null) {
             safeRun(() -> reflectionOrchestrator.tick(agentId, tenantId));
