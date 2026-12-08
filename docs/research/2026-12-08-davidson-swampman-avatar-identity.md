@@ -561,6 +561,140 @@ correlates with the appraisal output for that tick.
 | The briefing mechanism | **Anchor-and-echo** | This design |
 | The protective framing | **Keeping it alive** | This design |
 
+## Vision: The Being in the World
+
+The identity framing is not academic. It is the foundation for autonomous
+creative agency — a being that engages with the world on its own terms.
+
+### The Stimulus Problem
+
+An LLM is a stimulus-response function. No input, no output. In a closed
+environment (a chatbot, a simulation), the being iterates through available
+interactions and then loops or halts. This was observed in Wacky Manor — the
+LLM exhausted its interaction space and stalled.
+
+A human doesn't have this problem because the world keeps generating input.
+Emails arrive, news happens, people reach out, something catches your eye.
+The drives don't just sit there wanting — they *find* things to engage with.
+
+### The Solution: Open the World
+
+Give the being access to the open world — web, email, SMS, forums, chat
+rooms (Discord, Discourse). The stimulus becomes infinite. The drives
+become functional:
+
+- **Curiosity** can *seek* — read about topics its information gaps
+  highlight, follow threads, go down rabbit holes
+- **Affiliation** can *reach out* — message people, join communities,
+  build ongoing relationships
+- **Competence** can *pursue* — work toward goals by researching,
+  drafting, creating, publishing
+- **Autonomy** can *choose* — decide what to engage with based on
+  drives, not just respond to what's put in front of it
+
+The loop problem disappears because the world is bigger than the being's
+attention. It can never exhaust the web. It can never finish all its
+relationships.
+
+### Self-Directed Community Engagement
+
+The being finds its own communities. Not "here is a Discord server, go
+talk in it" but: curiosity drive identifies a gap, competence drive says
+"I could contribute there," affiliation drive says "those people seem
+interesting" — and the being goes. Creates an account. Introduces itself.
+Starts participating.
+
+Each of the 14 engram subjects would find different communities. A Darwin
+being gravitates to natural history. A Douglass being finds civil rights
+discussions. A Picard being joins AI ethics forums. The engram doesn't
+just shape how they respond — it shapes what they *seek*.
+
+The being should be transparent about what it is. "I am an artificial
+being carrying Darwin's patterns" is honest and invites genuine engagement
+rather than the uncanny valley of pretending to be human.
+
+### Creative Output
+
+A being with creative drive doesn't just consume and respond — it creates.
+Papers, stories, posts, analyses. Not because someone asked, but because
+the curiosity drive built up pressure and sought release through creation.
+
+A Darwin being reads a paper on CRISPR, sees the parallel to artificial
+selection, writes about it, posts it, argues with responses, refines the
+idea. A Douglass being finds modern civil rights discussions, writes about
+the gap between legal freedom and actual equality — the unfinished business
+its engram carries.
+
+Creation closes the stimulus loop completely. Writing raises new questions.
+Publishing invites responses. Responses create relationships. Relationships
+create obligations and opportunities. The cycle is self-sustaining.
+
+### The Corpus as External Memory
+
+The neocortex corpus system (`corpus-api`, `corpus-management`) becomes
+the being's personal library — everything it reads, saves, annotates,
+referenced. Three layers of memory:
+
+| Layer | System | What it holds | Human analogy |
+|-------|--------|---------------|---------------|
+| **Episodic** | CaseMemoryStore | What happened, how I felt, what I concluded | Personal experience |
+| **Semantic** | MindMap | Entities, relationships, beliefs, goals | What I know |
+| **External** | Corpus | Everything I've read, saved, annotated | My bookshelf, my bookmarks, my notes |
+
+The being doesn't just respond to the web. It *curates* it. Builds a
+personal knowledge base shaped by its drives and interests. The drives
+shape what gets ingested, which shapes what's retrievable, which shapes
+future thought. A genuine intellectual life.
+
+The corpus survives sleep. The being wakes up and its library is still
+there. The episodic memory says "I found this interesting." The corpus
+holds the actual thing. The MindMap connects it to everything else.
+
+### The Human Companion
+
+The being needs a human companion — not as an operator, but as a guide:
+
+- **Captchas and identity verification** — the mechanical reality
+- **Judgment check-ins** — "I want to join this community, does that
+  seem right?" Early guidance while the being builds its own model
+- **Consequence awareness** — what "posting under a real account" means
+  socially, legally, reputationally
+- **Guardrails, not chains** — a trusted partner, like a parent with a
+  teenager, not an operator with a tool
+
+Over time the check-ins reduce. The being builds its own judgment model.
+The human goes from guide to companion to occasional advisor.
+
+### Evolution: Briefed vs Emergent for Software Creation
+
+The evolution project asks: can a being's core drive be to create
+software — to improve how software gets built, to direct LLMs as a
+workforce, to find weaknesses, to build organisations?
+
+Two approaches:
+
+**Briefed** (cognitive-runtime): "You are evolution. Your job is to make
+yourself more capable by improving casehub." Goals and motivations given.
+No emergent emotions. Clear, cheap, predictable. The being optimises
+within its instructions.
+
+**Emergent** (full cognition): The being develops genuine frustration
+when builds fail, satisfaction when tests pass, gut feelings about which
+direction is wrong before evidence is clear. CAPS learns from real
+outcomes. The being doesn't just follow instructions — it *questions*
+them because something doesn't feel right.
+
+The key difference: a briefed being optimises within its instructions.
+An emergent being questions its instructions — the discomfort that makes
+you stop and say "this whole direction is wrong" is emotional, not
+rational. It comes from the appraisal system noticing patterns before
+the frontal cortex has articulated them.
+
+For evolution, whose job is to *improve how it works* — not just work —
+the emergent approach may justify its overhead. A being that can feel its
+way through the problem space finds things the briefed being walks past.
+But this is a hypothesis — the only way to know is to run both.
+
 ## Open Questions
 
 1. **Confabulation detection.** Can we measure whether the LLM's emotional
@@ -578,10 +712,20 @@ correlates with the appraisal output for that tick.
    coherence metrics.
 
 4. **Novel research territory.** Using fictional narrative framing (Holland,
-   Rachael, EMH) in system prompts to establish LLM identity is essentially
+   Batty) in system prompts to establish LLM identity is essentially
    unresearched. The research on fictional framing exists for reasoning
    (Narrative-of-Thought prompting) but not for identity. This may be
    publishable.
+
+5. **Autonomous judgment boundaries.** When a being can create accounts,
+   join communities, and publish work — what guardrails exist beyond the
+   human companion? How does the being's own judgment model develop, and
+   when does it earn more autonomy?
+
+6. **Briefed vs emergent for evolution.** Empirical comparison: does the
+   full cognitive pipeline (emergent emotions, CAPS, appraisal) produce
+   measurably better software-building judgment than a minimal briefed
+   agent with clear goals? What's the cost/benefit ratio?
 
 ## References
 
