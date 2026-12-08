@@ -1,0 +1,315 @@
+type: project
+entries:
+- id: project-star-trek-the-next-generation
+  name: 'Star Trek: The Next Generation'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '1987'
+  valid_until: '1994'
+  properties:
+    medium: television series
+    seasons: '7'
+    universe: Star Trek
+    lifecycle.started: '1987'
+    lifecycle.completed: '1994'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-star-trek-generations
+  name: 'Star Trek: Generations'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '1994'
+  properties:
+    medium: motion picture
+    universe: Star Trek
+    type: feature film
+    lifecycle.published: '1994'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-star-trek-first-contact
+  name: 'Star Trek: First Contact'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '1996'
+  properties:
+    medium: motion picture
+    universe: Star Trek
+    type: feature film
+    lifecycle.published: '1996'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-star-trek-insurrection
+  name: 'Star Trek: Insurrection'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '1998'
+  properties:
+    medium: motion picture
+    universe: Star Trek
+    type: feature film
+    lifecycle.published: '1998'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-star-trek-nemesis
+  name: 'Star Trek: Nemesis'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '2002'
+  properties:
+    medium: motion picture
+    universe: Star Trek
+    type: feature film
+    lifecycle.published: '2002'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-star-trek-picard
+  name: 'Star Trek: Picard'
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '2020'
+  valid_until: '2023'
+  properties:
+    medium: television series
+    seasons: '3'
+    universe: Star Trek
+    protagonist: Jean-Luc Picard
+    lifecycle.started: '2020'
+    lifecycle.completed: '2023'
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: decomposes-into
+    confidence: null
+- id: project-uss-stargazer
+  name: USS Stargazer
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: '2333'
+  valid_until: '2355'
+  properties:
+    class: Constellation-class
+    registry: USS Stargazer
+    type: Starship
+    lifecycle.started: 2333 (Picard given command)
+    lifecycle.destroyed: 2355 (Battle of Maxia, too damaged to survive)
+  associations:
+  - entity_ref: Battle of Maxia
+    edge_type: at
+    confidence: null
+  - entity_ref: United Federation of Planets
+    edge_type: located-in
+    confidence: null
+- id: project-the-tapestry
+  name: The Tapestry
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.0
+  valid_from: 2367~
+  properties:
+    type: episode, psychological intervention
+    significance: most penetrating of Q's interventions
+    outcome: Picard achieves self-knowledge through counterfactual
+    lifecycle.conceived: 2367~ (Q's response to Picard's artificial heart failure)
+    lifecycle.occurred: 2367~ (Picard experiences alternate timeline)
+    lifecycle.completed: 2367~ (Picard returns to original timeline with new self-knowledge)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: at
+    confidence: null
+- id: project-all-good-things
+  name: All Good Things...
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 2370~
+  properties:
+    type: episode, final encounter
+    significance: last major encounter between Picard and Q
+    lifecycle.published: 2370~ (Enterprise series finale)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Q
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve romantic partnership and family
+    edge_type: embodies
+    confidence: null
+- id: project-picard-series
+  name: Picard series
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: '2399'
+  properties:
+    type: television series, later chronological period
+    significance: depicts elderly Picard decades after Enterprise, final Q encounter
+    setting: '2399'
+    lifecycle.started: 2399~ (Decades later setting, chronicles later years of Picard)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Q
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Understand truth about paternity and years of exclusion
+    edge_type: occasion
+    confidence: null
+- id: project-borg-neural-implants
+  name: Borg Neural Implants
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 1.0
+    dominance: -0.9
+  valid_from: '2366'
+  valid_until: '2366'
+  properties:
+    objective: Integration of host into Borg collective
+    method: Technological invasion of body and neural pathways
+    target: Jean-Luc Picard
+    lifecycle.nonstandard.implanted: 2366 (Technology implanted into Picard's body
+      during assimilation)
+    lifecycle.nonstandard.removed: 2366 (Implants surgically removed following Picard's
+      rescue)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Loss of Autonomy
+    edge_type: resulted-in
+    confidence: null
+- id: project-alien-probe
+  name: alien probe
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.9
+    dominance: -0.2
+  valid_from: 1368~
+  properties:
+    purpose: carry memory of dying civilization
+    mechanism: neural pathway imprinting
+    origin: Kataan civilization
+    lifecycle.conceived: 1368~ (By Kataan civilization aware of its impending destruction)
+    lifecycle.nonstandard.intercepted-enterprise: 2368 (Locked onto Picard's neural
+      pathways)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Kataan
+    edge_type: created-by
+    confidence: null
+- id: project-ressikan-flute
+  name: Ressikan flute
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: -0.1
+  valid_from: 1368~
+  properties:
+    origin: Kataan civilization
+    material: physical artifact
+    current_owner: Jean-Luc Picard
+    lifecycle.conceived: 1368~ (By Katan on planet Kataan)
+    lifecycle.original.conceived: created
+    lifecycle.nonstandard.materialized: 2368 (Picard regained consciousness holding
+      the flute)
+  associations:
+  - entity_ref: Katan
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain connection to heritage and family legacy despite physical
+      distance
+    edge_type: enables
+    confidence: null
+- id: project-picard-family-vineyard
+  name: Picard family vineyard
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.3
+    dominance: -0.4
+  valid_from: '2371'
+  valid_until: '2371'
+  properties:
+    status: destroyed
+    location: La Barre, France
+    inheritance_chain: Maurice → Robert → René (never inherited)
+    lifecycle.destroyed: 2371 (fire at La Barre eliminated the structure of Picard
+      family continuity)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: located-in
+    confidence: null
+  - entity_ref: La Barre
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Maintain family lineage and vineyard continuity
+    edge_type: contributes-to
+    confidence: null
+- id: project-thalaron-weapon
+  name: thalaron weapon
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.0
+  properties:
+    type: weapon system
+    destructive-capability: extreme
+    lifecycle.nonstandard.detonated: Data triggered thalaron weapon to destroy Scimitar
+      and save Picard
+  associations:
+  - entity_ref: Scimitar
+    edge_type: at
+    confidence: null
+  - entity_ref: 'Star Trek: Nemesis'
+    edge_type: depicted-in
+    confidence: null

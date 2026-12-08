@@ -1,0 +1,1141 @@
+type: current-state
+entries:
+- id: mood-0292
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1320–1340 (Childhood at La Barre): Conflict with Maurice
+    over family obligations vs. personal ambition; fascination with stars creates
+    internal tension; constrained by paternal expectations and agricultural tradition.'
+  timestamp: 1320–1340 (Childhood at La Barre)
+- id: mood-0293
+  mood:
+    pleasure: 0.7
+    arousal: 0.75
+    dominance: 0.65
+  recent_context: 'Mood during 1340–1348 (Starfleet Academy years): Initial rejection
+    creates shame and determination; acceptance validates autonomy; academic excellence
+    and athletic achievement build confidence; intense peer friendships provide emotional
+    outlet.'
+  timestamp: 1340–1348 (Starfleet Academy years)
+- id: mood-0294
+  mood:
+    pleasure: 0.5
+    arousal: 0.65
+    dominance: 0.55
+  recent_context: 'Mood during 1348–2364 (USS Stargazer command & post-Maxia recovery):
+    Professional advancement tempered by ship destruction and self-doubt; court-martial
+    triggers shame and institutional distrust; methodical rebuilding of credibility
+    becomes primary focus; emotional containment deepens.'
+  timestamp: 1348–2364 (USS Stargazer command & post-Maxia recovery)
+- id: mood-0295
+  mood:
+    pleasure: 0.65
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 2364–2373 (Enterprise-D command, early years): Vindication
+    through flagship command; mastery of command philosophy; control over crew and
+    mission; assimilation trauma interrupts equilibrium but is managed through continued
+    professionalism; Data mentorship provides emotional investment.'
+  timestamp: 2364–2373 (Enterprise-D command, early years)
+- id: mood-0296
+  mood:
+    pleasure: 0.45
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during 2373–2379 (Post-assimilation, later Enterprise years):
+    Persistent vulnerability to autonomy loss (assimilation aftermath); Data''s death
+    fractures emotional containment; command authority sustained but increasingly
+    complicated by grief and self-awareness; intimacy remains defended against.'
+  timestamp: 2373–2379 (Post-assimilation, later Enterprise years)
+- id: mood-0297
+  mood:
+    pleasure: 0.3
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during 2399–2402 (Post-Starfleet, Picard series): Loss of
+    institutional framework triggers identity crisis; Irumodic Syndrome threatens
+    autonomy directly; forced reckoning with relationships, legacy, and mortality;
+    emotional containment breaks down; vulnerability becomes unavoidable.'
+  timestamp: 2399–2402 (Post-Starfleet, Picard series)
+- id: mood-0298
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Early service (TNG era): Engaged in continuous learning
+    and integration attempts; uncertain of his own nature but driven by intellectual
+    curiosity. Experiences validation through Picard''s mentorship but remains subordinate
+    in understanding his own personhood.'
+  timestamp: Early service (TNG era)
+- id: mood-0299
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Mid-service (peak TNG): Growing confidence in relational
+    dynamics; deepening bond with Picard creates security. Increased agency in decision-making
+    but still fundamentally questioning his right to autonomy and self-determination.'
+  timestamp: Mid-service (peak TNG)
+- id: mood-0300
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during Crisis and sacrifice (Nemesis era): Ultimate assertion
+    of autonomy through self-sacrifice. Demonstrates full personhood through the most
+    human of choices—valuing others'' lives over own continuation. High arousal reflects
+    existential stakes; dominance emerges through choice itself, not authority.'
+  timestamp: Crisis and sacrifice (Nemesis era)
+- id: mood-0301
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Post-death existence (Picard series): Consciousness
+    preserved but existence fundamentally altered. Continuation without embodiment
+    raises new questions about personhood. Relationship with Picard persists as anchoring
+    force; dominance reflects acceptance of non-corporeal state and engagement with
+    existential questions.'
+  timestamp: Post-death existence (Picard series)
+- id: mood-0302
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Pre-Enterprise (before assignment): Widow managing
+    grief and young son Wesley; professional competence as anchor; underlying trauma
+    from Jack''s death under Picard''s command'
+  timestamp: Pre-Enterprise (before assignment)
+- id: mood-0303
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Early Enterprise assignment (first contact with Picard):
+    Confrontation with guilt-laden history; emotional reactivation; professional role
+    prevents full emotional expression; awareness of Picard''s discomfort'
+  timestamp: Early Enterprise assignment (first contact with Picard)
+- id: mood-0304
+  mood:
+    pleasure: 0.45
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during Mid-Enterprise (sustained tension, pre-Attached): Chronic
+    low-grade emotional activation; suppressed attraction complicated by historical
+    trauma; professional competence maintains stability; recurring cycles of intimacy
+    and retreat'
+  timestamp: Mid-Enterprise (sustained tension, pre-Attached)
+- id: mood-0305
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.45
+  recent_context: 'Mood during Post-Attached through relationship acknowledgement:
+    Brief period of emotional honesty after forced telepathic revelation; vulnerability;
+    recognition of impossible bind; shift toward defensive compartmentalisation'
+  timestamp: Post-Attached through relationship acknowledgement
+- id: mood-0306
+  mood:
+    pleasure: 0.35
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Post-revelation (Jack Jr. existence acknowledged):
+    High distress from exposed deception and decades of exclusion decision; guilt;
+    defensive justification; emotional exhaustion; protective maternal instinct activated'
+  timestamp: Post-revelation (Jack Jr. existence acknowledged)
+- id: mood-0307
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 2305-2320 (childhood and adolescence at La Barre):
+    Restless confinement in provincial life; Maurice''s disapproval of ambitions creates
+    tension; yearning for escape dominates over satisfaction in present environment.'
+  timestamp: 2305-2320 (childhood and adolescence at La Barre)
+- id: mood-0308
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 2320-2360 (absence from La Barre; Starfleet service):
+    Achievement and autonomy in space exploration; psychological distance from family
+    obligation creates relief but also suppressed guilt; La Barre becomes idealized
+    memory rather than present reality.'
+  timestamp: 2320-2360 (absence from La Barre; Starfleet service)
+- id: mood-0309
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 2360-2370 (after Borg encounter and Robert''s death):
+    Trauma and profound guilt; La Barre resurfaces as site of unprocessed loss and
+    the consequences of emotional distance; grief dominates; sense of control diminished.'
+  timestamp: 2360-2370 (after Borg encounter and Robert's death)
+- id: mood-0310
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 2370+ (later reconciliation with vineyard legacy):
+    Integration of La Barre''s values with Starfleet identity; acceptance of rootedness
+    alongside achievement; Château Picard becomes symbol of synthesis rather than
+    renunciation.'
+  timestamp: 2370+ (later reconciliation with vineyard legacy)
+- id: mood-0311
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Pre-Starfleet (Picard''s youth at La Barre): Constrained
+    by father''s expectations; yearning for escape; intellectual curiosity frustrated
+    by provincial limitations. High internal tension.'
+  timestamp: Pre-Starfleet (Picard's youth at La Barre)
+- id: mood-0312
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Early Starfleet career (officer development): Liberation
+    and intellectual engagement; mastery of tactical/diplomatic knowledge; ascending
+    hierarchy. High activation but subordinate to command structure.'
+  timestamp: Early Starfleet career (officer development)
+- id: mood-0313
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Captain of Enterprise-D (peak command): Authority and
+    moral agency; crew mentorship; but emotional containment required; personal sacrifices
+    accumulated. Controlled, accomplished, isolated.'
+  timestamp: Captain of Enterprise-D (peak command)
+- id: mood-0314
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Post-Inner Light reflection: Hard-won wisdom about
+    trade-offs; acceptance of Starfleet''s cost; continued moral clarity but deeper
+    melancholy. Integrated but sobered.'
+  timestamp: Post-Inner Light reflection
+- id: mood-0315
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during During Stargazer service (pre-death): Collaborative
+    officer under Picard''s command; professional engagement with meaningful work,
+    but subordinate to Picard''s authority structure'
+  timestamp: During Stargazer service (pre-death)
+- id: mood-0316
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during At death/immediate aftermath: Violent removal from
+    existence; no subjective experience recorded, but represents maximum disruption
+    to Picard and Beverly''s emotional landscape'
+  timestamp: At death/immediate aftermath
+- id: mood-0317
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Post-death (as ghost/legacy): Exists primarily as emotional
+    catalyst and unresolved guilt in others'' minds; generates high arousal and conflict
+    without agency or pleasure'
+  timestamp: Post-death (as ghost/legacy)
+- id: mood-0318
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during 2364 (Initial Encounter - Farpoint): Q presents humanity
+    trial with theatrical confidence and barely-concealed contempt. High arousal from
+    power display and intellectual engagement with Picard''s resistance. Dominance
+    absolute in position, yet arousal suggests genuine investment in outcome.'
+  timestamp: 2364 (Initial Encounter - Farpoint)
+- id: mood-0319
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.8
+  recent_context: 'Mood during 2365-2369 (The Tapestry Era): Q''s interventions become
+    more nuanced and personally calibrated. Apparent omnipotence masked by sustained
+    focus on single human subject. Pleasure derives from psychological insight rather
+    than mere power assertion. Slight reduction in dominance reflects growing recognition
+    of Picard''s capacity to surprise and resist.'
+  timestamp: 2365-2369 (The Tapestry Era)
+- id: mood-0320
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 2370s-2380s (Decades of Engagement): Relationship stabilizes
+    into pattern of exasperated affection. Q''s arousal decreases as engagement becomes
+    routine, yet pleasure increases—suggesting shift from dominance-satisfaction to
+    relational fulfillment. Dominance slightly reduced as Picard''s confidence grows
+    and Q''s role becomes mentorship rather than judgment.'
+  timestamp: 2370s-2380s (Decades of Engagement)
+- id: mood-0321
+  mood:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during Picard Series (Final Encounters): Q dying and voluntarily
+    spending final moments with Picard. Pleasure highest—genuine care expressed. Arousal
+    lowest—no need for performance or challenge. Dominance surrendered—mortality and
+    vulnerability equalize the relationship. This represents Q''s most honest emotional
+    state.'
+  timestamp: Picard Series (Final Encounters)
+- id: mood-0322
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during pre-Borg encounter (El-Aurian years): Secure in identity
+    and culture; not yet marked by collective trauma. High agency, moderate contentment.'
+  timestamp: pre-Borg encounter (El-Aurian years)
+- id: mood-0323
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during post-Borg assimilation (early Enterprise-D): Trauma-shaped
+    but integrated into new role. Hypervigilance tempered by purpose. Loss of home,
+    gain of intentional presence.'
+  timestamp: post-Borg assimilation (early Enterprise-D)
+- id: mood-0324
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during Hugh encounter period: Acute reactivation of trauma
+    and desire for vengeance. Moral conflict at peak. High arousal, low pleasure,
+    diminished sense of agency in the face of past suffering.'
+  timestamp: Hugh encounter period
+- id: mood-0325
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during post-resolution (integrated wisdom): Trauma integrated
+    into moral understanding. Vengeance acknowledged but mercy chosen. Restored sense
+    of agency through influence rather than force.'
+  timestamp: post-resolution (integrated wisdom)
+- id: mood-0326
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during early-childhood (pre-bridge assignment): Loss of father;
+    supportive mother; precocious intellect; awareness of grief but sheltered from
+    full responsibility. Curious but constrained.'
+  timestamp: early-childhood (pre-bridge assignment)
+- id: mood-0327
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during bridge years (early mentorship with Picard): Excitement
+    of access to restricted spaces; tension from being young/unproven among seasoned
+    officers; pride in competence; underlying confusion about Picard''s initial coldness
+    masking deeper guilt and care.'
+  timestamp: bridge years (early mentorship with Picard)
+- id: mood-0328
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during mid-Starfleet service (deepening mentorship): Increased
+    confidence and integration; earned respect; emerging awareness that conventional
+    paths may not fit his trajectory; beginning to question whether Starfleet defines
+    his purpose.'
+  timestamp: mid-Starfleet service (deepening mentorship)
+- id: mood-0329
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during departure from Starfleet (The Traveler period): Liberation
+    and alignment with authentic calling; bittersweet departure from mentors and familiar
+    structures; sense of moving toward destiny rather than away from obligation. Agency
+    reclaimed.'
+  timestamp: departure from Starfleet (The Traveler period)
+- id: mood-0330
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.72
+  recent_context: 'Mood during 2305-2325 (early adulthood, pre-Starfleet departure):
+    Maurice maintains strict control over vineyard operations and family life. Resistant
+    tension builds as Jean-Luc shows interest in Starfleet. Mood characterized by
+    defensive authoritarianism and simmering frustration with modernization.'
+  timestamp: 2305-2325 (early adulthood, pre-Starfleet departure)
+- id: mood-0331
+  mood:
+    pleasure: 0.25
+    arousal: 0.55
+    dominance: 0.68
+  recent_context: 'Mood during 2325-2350 (after Jean-Luc''s departure): Maurice retreats
+    further into tradition and manual labour. Estrangement from son creates chronic
+    low-grade resentment. Pride in vineyard operation partially compensates for loss
+    of parental authority. Mood: melancholic stubbornness.'
+  timestamp: 2325-2350 (after Jean-Luc's departure)
+- id: mood-0332
+  mood:
+    pleasure: 0.3
+    arousal: 0.45
+    dominance: 0.65
+  recent_context: 'Mood during Later adulthood (infrequent contact with Jean-Luc):
+    Maurice''s rigidity softens slightly with age but fundamental positions remain
+    unmoved. Vindication through Jean-Luc''s occasional failures or struggles in Starfleet
+    provides bitter satisfaction. Mood: resigned, with undercurrents of unprocessed
+    grief and pride.'
+  timestamp: Later adulthood (infrequent contact with Jean-Luc)
+- id: mood-0333
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Post-Jack Crusher death (early service on Enterprise):
+    Picard compensates for grief through command authority and duty; the Enterprise
+    becomes refuge from unprocessed loss. High arousal from suppressed emotion; high
+    dominance through role assumption.'
+  timestamp: Post-Jack Crusher death (early service on Enterprise)
+- id: mood-0334
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during Beverly''s arrival on Enterprise: Guilt transformed
+    into complex attraction; proximity to source of guilt creates emotional turbulence.
+    Increased arousal from interpersonal tension; dominance slightly reduced as emotional
+    vulnerability surfaces.'
+  timestamp: Beverly's arrival on Enterprise
+- id: mood-0335
+  mood:
+    pleasure: 0.15
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Post-Kataan experience: Existential grief over lost
+    lifetime compounds previous losses; heightened awareness of time''s fragility.
+    Very low pleasure; very high arousal from existential dread; dominance compromised
+    by confrontation with mortality and meaning.'
+  timestamp: Post-Kataan experience
+- id: mood-0336
+  mood:
+    pleasure: 0.25
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during Sustained Enterprise command (ongoing tension with
+    Beverly): Homeostasis maintained through denial and role-performance; unresolved
+    dynamic with Beverly becomes structurally stable. Moderate pleasure from mastery;
+    reduced arousal through emotional numbing; high dominance through command authority.'
+  timestamp: Sustained Enterprise command (ongoing tension with Beverly)
+- id: mood-0337
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Earlier years (pre-Jean-Luc''s adolescence): Engaged
+    in family life and vineyard management, with intellectual interest in his son''s
+    development; grounded in domesticity but active in paternal guidance.'
+  timestamp: Earlier years (pre-Jean-Luc's adolescence)
+- id: mood-0338
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during During Jean-Luc''s adolescence and escape (1340s-1350s):
+    Marked by implicit conflict and critical disapproval; loss of control as son rejects
+    provincial values; frustration and tension dominate.'
+  timestamp: During Jean-Luc's adolescence and escape (1340s-1350s)
+- id: mood-0339
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Later years at the vineyard (reconciliation phase):
+    Achievement of reconciliation with his legacy; acceptance of his son''s path and
+    his own role; reduced tension, greater acceptance of what cannot be changed.'
+  timestamp: Later years at the vineyard (reconciliation phase)
+- id: mood-0340
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during early-starfleet-service: High tension between Klingon
+    warrior instincts and Starfleet discipline; seeking validation of identity through
+    external achievement; frequent internal conflict'
+  timestamp: early-starfleet-service
+- id: mood-0341
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during mentorship-with-picard: Growing confidence as bicultural
+    integration becomes possible; Picard''s validation reduces shame about dual heritage;
+    increased autonomy in embracing both identities'
+  timestamp: mentorship-with-picard
+- id: mood-0342
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during house-allegiance-pursuit: High stakes emotional engagement
+    with reclaiming Klingon lineage; assertive pursuit of honor through traditional
+    channels; volatility as external structures demand commitment'
+  timestamp: house-allegiance-pursuit
+- id: mood-0343
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during pre-2366 (before Picard assimilation): The Collective
+    experiences itself as expanding, optimizing, perfecting through assimilation.
+    High arousal from continuous conquest; near-absolute dominance over absorbed species;
+    minimal pleasure-seeking as the Collective does not experience hedonic reward,
+    only the satisfaction of expansion and efficiency.'
+  timestamp: pre-2366 (before Picard assimilation)
+- id: mood-0344
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.85
+  recent_context: 'Mood during 2366-2367 (Picard assimilation and First Contact aftermath):
+    Peak operational intensity. The assimilation of Starfleet''s leader represents
+    a critical strategic victory. Arousal remains extremely high; dominance temporarily
+    challenged by human resistance but reinforced through Locutus. The Collective
+    remains indifferent to pleasure but pursues systematic perfection.'
+  timestamp: 2366-2367 (Picard assimilation and First Contact aftermath)
+- id: mood-0345
+  mood:
+    pleasure: 0.15
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during Post-2367 (following repeated human resistance): The
+    Collective experiences adaptive pressure. Repeated failures to fully assimilate
+    humanity, encounters with individuals like Hugh and Jack Crusher Jr. who resist
+    integration, generate data inconsistencies. Arousal remains elevated but uncertainty
+    increases. Dominance slightly diminished by the emergence of anomalous resistance
+    patterns.'
+  timestamp: Post-2367 (following repeated human resistance)
+- id: mood-0346
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during Hugh encounter (acute phase): High moral distress.
+    Strategic clarity (weaponizing Hugh) conflicts with emerging recognition of Hugh''s
+    personhood. Guinan''s trauma-informed anger intensifies the arousal; Picard''s
+    uncertainty reduces dominance.'
+  timestamp: Hugh encounter (acute phase)
+- id: mood-0347
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Hugh encounter (resolution phase): Post-decision equilibrium.
+    Mercy chosen despite strategic cost. Cognitive integration achieved. Dominance
+    restored through metacognitive clarity, though pleasure remains tempered by the
+    moral cost paid (Borg remain a threat).'
+  timestamp: Hugh encounter (resolution phase)
+- id: mood-0348
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during Pre-Wolf 359 (operational phase): The Borg collective
+    operates with absolute certainty of purpose and near-total control over its environment.
+    No pleasure is derived from individual experience; arousal is maximised through
+    conquest. Dominance is total—the collective permits no resistance.'
+  timestamp: Pre-Wolf 359 (operational phase)
+- id: mood-0349
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.9
+  recent_context: 'Mood during Wolf 359 and assimilation of Picard (2366): Peak operational
+    efficiency combined with the acquisition of a prized strategic asset. Arousal
+    is at maximum due to successful assimilation and imminent conquest. Dominance
+    slightly reduced only by the unforeseen variable of Data''s intervention.'
+  timestamp: Wolf 359 and assimilation of Picard (2366)
+- id: mood-0350
+  mood:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during Post-deactivation command (2367 aftermath): Severely
+    compromised by Data''s sabotage. The collective experiences massive disruption
+    to control systems and loss of unified directive. Arousal drops as the organisation
+    enters recovery mode; dominance collapses temporarily.'
+  timestamp: Post-deactivation command (2367 aftermath)
+- id: mood-0351
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during early-life-on-kataan: Settlement period: establishing
+    family bonds with Eline, finding purpose in community and art creation; moderate
+    engagement with life''s ordinary satisfactions'
+  timestamp: early-life-on-kataan
+- id: mood-0352
+  mood:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during middle-adulthood-kataan: Peak relational security:
+    deep marital intimacy, parental fulfillment, recognized status as cultural knowledge-keeper
+    and flute-master; sense of purpose and generational legacy'
+  timestamp: middle-adulthood-kataan
+- id: mood-0353
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during late-life-kataan: Reflective wisdom phase: elder status,
+    awareness of civilization''s vulnerability, deliberate investment in knowledge
+    preservation; bittersweet acceptance of mortality and generational responsibility'
+  timestamp: late-life-kataan
+- id: mood-0354
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during post-awakening-consciousness: Disorientation and profound
+    grief: loss of an entire world, identity fracture, confrontation with question
+    of reality and authenticity of lived experience; existential shock'
+  timestamp: post-awakening-consciousness
+- id: mood-0355
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during early-adulthood-to-middle-age: Settled life managing
+    the vineyard and family at La Barre. Routine and responsibility provide stability;
+    emotional distance from brother suggests underlying tension or resignation.'
+  timestamp: early-adulthood-to-middle-age
+- id: mood-0356
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during later-years-before-fire: Established in role as patriarch
+    and vintner. Withdrawn emotional state; decades of distance from Jean-Luc suggest
+    acceptance of divergent paths or unresolved resentment.'
+  timestamp: later-years-before-fire
+- id: mood-0357
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during moment-of-fire: Death alongside son René. Acute trauma
+    and loss; dominance collapsed, arousal maximal, pleasure extinguished.'
+  timestamp: moment-of-fire
+- id: mood-0358
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 2333-2335 (Early Command): Elevated confidence and
+    engagement from early command appointment; high arousal from the novelty and responsibility;
+    strong sense of agency and control in mastering a new role.'
+  timestamp: 2333-2335 (Early Command)
+- id: mood-0359
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during 2335-2345 (Established Command): Mature competence
+    brings stable satisfaction; arousal normalizes as command becomes routine; dominance
+    increases as experience solidifies; underlying tension from managing crew safety
+    and federation diplomacy.'
+  timestamp: 2335-2345 (Established Command)
+- id: mood-0360
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during 2355 (Battle of Maxia): Acute crisis activation; tactical
+    control reasserts dominance momentarily, but outcome reveals vulnerability; catastrophic
+    loss of ship and crew generates profound distress and loss of control.'
+  timestamp: 2355 (Battle of Maxia)
+- id: mood-0361
+  mood:
+    pleasure: 0.25
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 2355-2364 (Post-Loss / Rebuilding): Persistent melancholy
+    and self-examination; moderate arousal from professional redemption efforts; severely
+    diminished sense of dominance; court-martial exoneration provides intellectual
+    relief but not emotional resolution.'
+  timestamp: 2355-2364 (Post-Loss / Rebuilding)
+- id: mood-0362
+  mood:
+    pleasure: 0.6
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during pre-fire (assumed 2320s-2350s): Divided between vineyard
+    stewardship (grounding, satisfying) and aspirational cosmic dreaming (stimulating,
+    ambivalent about control). Moderate contentment with underlying tension about
+    whether his life could encompass both.'
+  timestamp: pre-fire (assumed 2320s-2350s)
+- id: mood-0363
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during moment of fire: Catastrophic loss of agency; maximum
+    disorientation. All futures collapsed into a single irreversible moment.'
+  timestamp: moment of fire
+- id: mood-0364
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.0
+  recent_context: 'Mood during During assimilation (moment of loss): Active dissolution
+    of agency; consciousness persists but stripped of control. Extreme distress paired
+    with absolute helplessness.'
+  timestamp: During assimilation (moment of loss)
+- id: mood-0365
+  mood:
+    pleasure: 0.25
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-restoration (physical recovery, psychological
+    persistence): Nominal autonomy restored but haunted by knowledge of its fragility.
+    Hypervigilance about control mixed with lingering sense of contamination.'
+  timestamp: Post-restoration (physical recovery, psychological persistence)
+- id: mood-0366
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during Long-term existential reckoning: Gradual integration
+    of trauma into moral philosophy. Autonomy becomes both more precious and more
+    precarious; vigilance becomes wisdom.'
+  timestamp: Long-term existential reckoning
+- id: mood-0367
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 2364 (commissioning-and-trial): Newly commanded by
+    Picard; humanity under existential scrutiny by Q; high stakes, urgent exploration
+    imperative, external threat to legitimacy'
+  timestamp: 2364 (commissioning-and-trial)
+- id: mood-0368
+  mood:
+    pleasure: 0.65
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during 2364-2379 (operational-span): Established as Federation
+    flagship; crew bonds deepen; repeated validation through survival; sense of purpose
+    tempered by recurring crises and moral dilemmas'
+  timestamp: 2364-2379 (operational-span)
+- id: mood-0369
+  mood:
+    pleasure: 0.3
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during 2379 (nemesis-crisis): Severe damage; crew casualties
+    including Data; existential cost of maintaining Federation values; profound loss
+    amid technical victory'
+  timestamp: 2379 (nemesis-crisis)
+- id: mood-0370
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during Pre-assimilation context (2366): Picard experiences
+    the moment of implantation as violation and loss of control; the technology itself
+    registers as existential threat, triggering acute distress and helplessness.'
+  timestamp: Pre-assimilation context (2366)
+- id: mood-0371
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during During assimilation/Locutus phase: The implants themselves
+    create artificial calm through collective harmony, but Picard''s consciousness
+    fragments between individual suffering and collective purposefulness — a cognitive
+    dissonance.'
+  timestamp: During assimilation/Locutus phase
+- id: mood-0372
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Post-rescue/aftermath: Even after implant removal,
+    the memory of assimilation persists as trauma; the technology represents ongoing
+    psychological wound and vulnerability, lowering sense of agency.'
+  timestamp: Post-rescue/aftermath
+- id: mood-0373
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during early-career (pre-Enterprise-D): Ambitious officer
+    seeking command opportunities; energized by growth but subordinate to DeSoto''s
+    authority'
+  timestamp: early-career (pre-Enterprise-D)
+- id: mood-0374
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during enterprise-d-first-officer (early): High satisfaction
+    in complementary partnership with Picard; elevated status as first officer; reduced
+    anxiety through clear role definition'
+  timestamp: enterprise-d-first-officer (early)
+- id: mood-0375
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during enterprise-d-mid-career (command refusals): Conflict
+    between stated ambitions and actual choices creating mild dysphoria; comfortable
+    in role but aware of stagnation; loss of agency in own trajectory'
+  timestamp: enterprise-d-mid-career (command refusals)
+- id: mood-0376
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during post-picard-intervention: Externally-imposed push toward
+    command creates renewed arousal and slight dominance recovery; emotional conflict
+    between duty to Picard and duty to self'
+  timestamp: post-picard-intervention
+- id: mood-0377
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during mentorship-engagement: Active mentoring relationship
+    characterized by intellectual engagement, purposeful guidance, and the satisfaction
+    of witnessing growth in another. Picard experiences elevated pleasure through
+    meaningful connection and arousal through the dynamic challenge of adapting guidance
+    to individual needs. Dominance reflects the structural asymmetry while remaining
+    constrained by commitment to the mentee''s autonomy.'
+  timestamp: mentorship-engagement
+- id: mood-0378
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during 1987-1994 (TNG era): Establishment phase: reviving
+    a dormant franchise with ensemble dynamics, exploring optimistic futures, strong
+    viewership and cultural legitimacy'
+  timestamp: 1987-1994 (TNG era)
+- id: mood-0379
+  mood:
+    pleasure: 0.6
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during 1994-2002 (Film era: Generations to Nemesis): Experimentation
+    and decline: attempting theatrical scale, shifting focus from ensemble to singular
+    heroes (Picard), declining critical reception, franchise fatigue'
+  timestamp: '1994-2002 (Film era: Generations to Nemesis)'
+- id: mood-0380
+  mood:
+    pleasure: 0.55
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 2020+ (Picard era): Reinvention under pressure: nostalgic
+    reclamation with darker tone, streaming economics, fractured fan reception, existential
+    questions about legacy characters'
+  timestamp: 2020+ (Picard era)
+- id: mood-0381
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 2364 (taking command): Picard assumes command with
+    fully-formed philosophy; sense of purpose and control despite underlying personal
+    emptiness'
+  timestamp: 2364 (taking command)
+- id: mood-0382
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 2365 (after family loss): Simultaneous loss of family
+    and ship; grief channeled into defiant return to command; Enterprise-D becomes
+    grief container'
+  timestamp: 2365 (after family loss)
+- id: mood-0383
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during 2365+ (stabilized command): Enterprise-D functioning
+    as hybrid home/mission; relationships with crew (esp. Guinan) provide emotional
+    ballast'
+  timestamp: 2365+ (stabilized command)
+- id: mood-0384
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Early Career (USS Enterprise-D, Seasons 1-3): Navigating
+    dual role as Starfleet officer and empath; establishing credibility in male-dominated
+    command structure; developing advisory relationship with Picard; experiencing
+    romantic ambivalence'
+  timestamp: Early Career (USS Enterprise-D, Seasons 1-3)
+- id: mood-0385
+  mood:
+    pleasure: 0.65
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Mid Career (Seasons 4-5): Increased confidence in empathic
+    abilities; deeper professional acceptance; romantic tension with Picard unresolved;
+    growing awareness of her role''s limitations'
+  timestamp: Mid Career (Seasons 4-5)
+- id: mood-0386
+  mood:
+    pleasure: 0.58
+    arousal: 0.5
+    dominance: 0.45
+  recent_context: 'Mood during Later Career (Seasons 6-7): Resignation to advisory-only
+    relationship with Picard; bittersweet professional stability; awareness that empathic
+    gifts may limit rather than expand her command prospects'
+  timestamp: Later Career (Seasons 6-7)
+- id: mood-0387
+  mood:
+    pleasure: 0.4
+    arousal: 0.95
+    dominance: 0.7
+  recent_context: 'Mood during 2355-Battle of Maxia (engagement phase): High-stakes
+    first contact with unknown hostile force; command under extreme pressure; tactical
+    problem-solving engaged'
+  timestamp: 2355-Battle of Maxia (engagement phase)
+- id: mood-0388
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 2355-Battle of Maxia (aftermath): Ship destroyed despite
+    tactical success; survival amid loss; transition from action to reckoning with
+    cost'
+  timestamp: 2355-Battle of Maxia (aftermath)
+- id: mood-0389
+  mood:
+    pleasure: 0.75
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Kataan domestic life (counterfactual/implanted memory):
+    Deep contentment in domestic partnership; reduced arousal suggests settled stability;
+    moderate dominance indicates partnership rather than authority structures'
+  timestamp: Kataan domestic life (counterfactual/implanted memory)
+- id: mood-0390
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Post-Kataan consciousness (haunting by counterfactual):
+    Bittersweet reflection; elevated arousal from cognitive dissonance between lived
+    and imagined lives; dominance reasserted through resumption of command role, but
+    constrained by persistent emotional pull of domesticity'
+  timestamp: Post-Kataan consciousness (haunting by counterfactual)
+- id: mood-0391
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during probe-activation: Probe initiates contact with Enterprise-D;
+    Picard experiences disorientation and overwhelming sensory input as consciousness
+    is immersed in Kataan lifetime'
+  timestamp: probe-activation
+- id: mood-0392
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during lifetime-experience: Picard lives as Katan, experiences
+    love, family, mortality, and gradually understands the probe''s purpose; emotional
+    investment in fabricated life'
+  timestamp: lifetime-experience
+- id: mood-0393
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during post-realization: Picard awakens understanding the
+    probe''s true function; bittersweet recognition of being chosen as final witness
+    to Kataan civilization'
+  timestamp: post-realization
+- id: mood-0394
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Pre-fire (construction/early operation): Vineyard as
+    functioning family enterprise; Maurice and Robert''s creative project; represents
+    stability, tradition, continuity'
+  timestamp: Pre-fire (construction/early operation)
+- id: mood-0395
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Post-fire (Jean-Luc''s return/habitation): Vineyard
+    reclaimed as residence; dual consciousness of home-as-sanctuary and home-as-tomb;
+    melancholic obligation to preserve what survives'
+  timestamp: Post-fire (Jean-Luc's return/habitation)
+- id: mood-0396
+  mood:
+    pleasure: 0.4
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during Picard series (production/narrative): Confronting mortality,
+    fractured identity, the weight of decades-old relationships. High arousal from
+    existential stakes; moderate pleasure from possibility of reconciliation; dominance
+    lowered by aging and loss of control over one''s past.'
+  timestamp: Picard series (production/narrative)
+- id: mood-0397
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during During assimilation (Wolf 359): Complete loss of agency;
+    consciousness subsumed into Collective. Extreme arousal paired with absolute powerlessness.'
+  timestamp: During assimilation (Wolf 359)
+- id: mood-0398
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during Immediate post-assimilation (recovery phase): Physical
+    restoration provides minimal relief. Hypervigilance and intrusive memories dominate.
+    Regained bodily autonomy but psychological integrity remains fractured.'
+  timestamp: Immediate post-assimilation (recovery phase)
+- id: mood-0399
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Chronic post-trauma state: Functional recovery masks
+    persistent vulnerability. Attempts to reassert command and control mask underlying
+    fear of loss of agency. Oscillation between competence and doubt.'
+  timestamp: Chronic post-trauma state
+- id: mood-0400
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during pre-probe-activation: Kataan as a civilisation in decline,
+    facing extinction. The planet embodies resignation and careful preparation for
+    the inevitable end—a low-energy state of acceptance mixed with intentional architectural
+    design for posterity.'
+  timestamp: pre-probe-activation
+- id: mood-0401
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during during-picard-activation: The moment of consciousness
+    transfer and lived experience. High arousal from the intensity of compressed experience;
+    moderate pleasure from family/cultural immersion; reduced dominance as Kataan
+    becomes the environment shaping Picard rather than an inert location.'
+  timestamp: during-picard-activation
+- id: mood-0402
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during post-picard-encounter: Kataan''s purpose fulfilled.
+    The planet now exerts dominance over Picard''s memory and identity despite physical
+    absence. Pleasure derives from successful preservation; arousal from the ongoing
+    emotional resonance of the exchange.'
+  timestamp: post-picard-encounter
+- id: mood-0403
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Pre-Starfleet (formative crisis around René''s death):
+    High internal conflict between inherited expectation (vineyard) and emergent identity
+    (explorer). René''s death crystallises the question: continue the lineage or forge
+    new meaning? Arousal elevated by existential stakes; pleasure low due to guilt
+    and loss; dominance low because external obligation (family) dominates internal
+    desire.'
+  timestamp: Pre-Starfleet (formative crisis around René's death)
+- id: mood-0404
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Starfleet service (exploration as life choice): Exploration
+    becomes deliberate identity choice. Pleasure increases through alignment with
+    personal values (discovery, command philosophy); dominance rises as Picard reclaims
+    agency over his trajectory; arousal remains moderate—the existential conflict
+    is resolved but its echo persists.'
+  timestamp: Starfleet service (exploration as life choice)
+- id: mood-0405
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Mid-career reflection (memory 109: philosophical crisis):
+    Picard revisits the cost of his choices—sacrifice of family continuity, potential
+    alienation from lineage. High arousal reflects re-emergence of the core tension;
+    pleasure drops as he confronts what exploration *cost*; dominance fluctuates as
+    he questions whether his choice was authentic self-expression or elaborate avoidance.'
+  timestamp: 'Mid-career reflection (memory 109: philosophical crisis)'
+- id: mood-0406
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during ongoing-mentoring-relationship: Picard''s sustained
+    investment in Data''s personhood journey reflects deep satisfaction in witnessing
+    growth and meaningful connection, balanced against the vulnerability of helping
+    another being navigate existence and self-definition.'
+  timestamp: ongoing-mentoring-relationship
+- id: mood-0407
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during abstract-moral-reasoning: Engaging moral philosophy
+    at distance; high certainty but low engagement with actual human stakes'
+  timestamp: abstract-moral-reasoning
+- id: mood-0408
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during direct-encounter-with-personhood: Confronted with specific
+    individuals (Hugh, Guinan''s historical trauma, Beverly''s patients); higher emotional
+    intensity, reduced sense of control'
+  timestamp: direct-encounter-with-personhood
+- id: mood-0409
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during post-recognition-integration: Moral judgment informed
+    by personhood recognition; increased authenticity and ethical coherence, though
+    greater vulnerability'
+  timestamp: post-recognition-integration
+- id: mood-0410
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during pre-production through release (2002): High-stakes
+    narrative ambition (thalaron extinction threat, Picard''s existential duel) but
+    constrained by franchise expectations; elevated tension around irreversible character
+    outcomes'
+  timestamp: pre-production through release (2002)
+- id: mood-0411
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during narrative progression: Escalating dread as thalaron
+    weapon activation approaches; increasing subordination to external threat; climactic
+    confrontation raises arousal but reduces sense of control'
+  timestamp: narrative progression

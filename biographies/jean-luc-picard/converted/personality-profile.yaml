@@ -1,0 +1,469 @@
+type: personality-profile
+entries:
+- id: personality-unknown
+  entity_ref: unknown
+  frameworks:
+    ocean:
+      openness: 0.85
+      conscientiousness: 0.9
+      extraversion: 0.35
+      agreeableness: 0.72
+      neuroticism: 0.6
+      evidence: 'Openness (0.85): Picard pursues archaeological knowledge, xenolinguistics
+        mastery, and intellectual engagement with alien cultures; demonstrates fascination
+        with exploration and discovery. Conscientiousness (0.90): Exhibits methodical
+        precision in command decisions, maintains rigorous standards (treats Data
+        to human ethical standards), executes command with discipline, and demonstrates
+        persistence (reapplied to Academy after initial rejection). Extraversion (0.35):
+        Reserved and reflective; establishes professional distance while enabling
+        meaningful relationships; energized by internal intellectual processing rather
+        than external social engagement; prefers intimate philosophical discourse
+        to broad socializing. Agreeableness (0.72): Prioritizes crew safety and mission
+        over personal advancement; demonstrates empathy toward Data''s personhood
+        struggles; builds complementary partnerships (Riker) based on mutual challenge;
+        shows moral leadership grounded in principle. Neuroticism (0.60): Significant
+        emotional reactivity to trauma (Borg assimilation crystallized core fear of
+        autonomy loss); experiences command-level grief and complicated bereavement;
+        demonstrates emotional containment as coping mechanism; vulnerability to existential
+        anxiety (Irumodic Syndrome diagnosis) and unresolved family guilt.'
+      confidence: 0.82
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Dominant Introverted Intuition (Ni): Picard synthesizes complex patterns
+        into singular strategic insights (Picard Maneuver demonstrates innovative
+        tactical synthesis); perceives underlying implications of events (grasps existential
+        meaning of Data''s personhood question); demonstrates future-oriented strategic
+        vision in command philosophy. Auxiliary Extraverted Thinking (Te): Applies
+        logical frameworks systematically to external command structure; makes objective
+        decisions informed by counsel while maintaining ownership; establishes authority
+        through competence and rational leadership; demonstrates efficiency-oriented
+        systematic execution. Tertiary Introverted Feeling (Fi): Operates from deeply
+        held personal values (principle-driven moral system); experiences profound
+        grief rooted in authenticity (alternate life as Katan); demonstrates values-based
+        mentorship of Data centered on moral agency and growth. Inferior Extraverted
+        Sensing (Se): Struggles with present-moment awareness; manages trauma through
+        intellectualization rather than embodied processing; vulnerability manifests
+        in sensory/physical violations (Borg implants, artificial heart as symbols
+        of lost autonomy).'
+      confidence: 0.86
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant function: Synthesizes tactical patterns into innovative
+        solutions (Picard Maneuver); perceives strategic implications across time
+        horizons; grasps existential questions about personhood and identity; demonstrates
+        archetypal visionary leadership; constructs integrated command philosophy
+        from diverse experience.'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary function: Applies logical frameworks to external systems
+        (Starfleet hierarchy, command protocol); makes systematic, objective decisions;
+        organizes crew and mission resources efficiently; establishes rational authority
+        structure; demonstrates precision in tactical execution and institutional
+        navigation.'
+    - function: fi
+      weight: 0.18
+      evidence: 'Tertiary function: Operates from principle-based values (moral leadership
+        centered on individual responsibility); experiences deep authentic grief (Katan''s
+        alternate life); demonstrates values-driven mentorship of Data grounded in
+        personhood recognition; experiences guilt rooted in personal integrity violations.'
+    - function: se
+      weight: 0.12
+      evidence: 'Inferior function: Limited present-moment sensory awareness; processes
+        trauma through intellectualization rather than embodied experience; vulnerability
+        to sensory violation (Borg implants experienced as autonomy loss); maintains
+        emotional distance from physical reality through abstraction; artificial heart
+        symbolizes disconnection from embodied selfhood.'
+    - function: ne
+      weight: 0.07
+      evidence: 'Auxiliary functions (shared ~0.13): Limited external possibility
+        exploration; tactical rather than strategic improvisation; prefers established
+        frameworks to novel combinations; some flexibility in mentoring Data through
+        counterfactual reasoning.'
+    - function: si
+      weight: 0.04
+      evidence: Preserves aesthetic appreciation for tradition and craftsmanship (maintains
+        connection to La Barre heritage despite physical distance); honors established
+        protocols and institutional memory; grounds leadership in accumulated experience;
+        some attachment to proven methods.
+    - function: ti
+      weight: 0.02
+      evidence: Minimal independent logical framework building; relies on Te-organized
+        external systems rather than internal logical consistency verification; defers
+        to established institutional reasoning.
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type-5 (Investigator) core: Motivated by desire to understand and
+        achieve competence; pursues mastery of command practice, archaeological knowledge,
+        and xenolinguistics; becomes secretive about emotional pain (Borg trauma,
+        family estrangement); accumulates knowledge as defensive strategy; demonstrates
+        perceptiveness and innovative thinking (Picard Maneuver). Type-5w4 wing: Integration
+        of Individualist motivation manifests as existential authenticity (profound
+        grief for alternate self Katan); expresses dramatic intensity around identity
+        and autonomy (Borg assimilation as core existential fear); demonstrates creative,
+        unconventional approaches to command philosophy; experiences melancholia about
+        personal authenticity and self-determination. The 5w4 integration explains
+        simultaneous drives: competence-seeking and authenticity-preserving; intellectual
+        mastery balanced against existential meaning; detachment alternating with
+        intense personal values.'
+      confidence: 0.8
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: dominance
+      evidence: 'Primary (Conscientiousness/Analytical): Emphasizes accuracy and quality
+        in command decisions; demonstrates systematic, methodical approach to problem-solving;
+        values precision and established protocols; concerned with correctness and
+        thoroughness (court-martial investigation, professional rebuilding); shows
+        deliberate, careful decision-making informed by counsel. Secondary (Dominance):
+        Results-driven focus on mission objectives and command authority; pursues
+        outcomes over relationships in tactical contexts; direct, decisive leadership
+        style; prioritizes institutional credibility restoration and professional
+        vindication; asserts strategic vision with confidence despite opposition.'
+      confidence: 0.78
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: co-ordinator
+      evidence: 'Primary (Monitor Evaluator): Demonstrates sober, strategic judgment;
+        sees all options and judges accurately (tactical assessment at Maxia despite
+        loss); maintains discernment through trauma and loss; exercises measured evaluation
+        of crew capabilities and mission parameters; avoids rashness, prefers comprehensive
+        analysis. Secondary (Co-ordinator): Clarifies command philosophy and goals
+        (establishes authority through competence); promotes team decision-making
+        (builds partnership with Riker based on complementary challenge); delegates
+        effectively within chain of command; maintains organizational clarity despite
+        personal emotional turmoil.'
+      confidence: 0.75
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'High assertiveness, low-moderate cooperativeness: Pursues professional
+        vindication and command authority with focused intensity; demonstrates competitive
+        drive to prove excellence and restore credibility after Stargazer loss; asserts
+        strategic vision despite institutional doubt; maintains command position through
+        superior intellect and moral authority rather than collaborative compromise.
+        However, shows significant secondary Collaborating tendency in mentorship
+        contexts (seeks joint problem-solving with Data around personhood; builds
+        complementary partnership with Riker through mutual challenge). Primary conflict
+        mode remains competitive—pursues institutional and intellectual dominance
+        while suppressing cooperative impulses through emotional containment.'
+      confidence: 0.73
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Green (Analytic-Autonomizing): Strongly motivated by establishing
+        order and making sense of complex systems; pursues understanding and competence
+        as primary drive (archaeological knowledge, xenolinguistics, command mastery);
+        demonstrates methodical, self-reliant approach to problem-solving; constructs
+        logical frameworks for understanding (command philosophy, moral system grounded
+        in individual responsibility); defensive reaction to autonomy threat (Borg
+        assimilation) suggests deep Green value. Secondary Red (Assertive-Directing)
+        is evident in results-driven mission focus and pursuit of command authority,
+        but Green autonomy-preservation and sense-making dominates core motivation.'
+      confidence: 0.79
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 15
+      grandiosity: 35
+      deceitfulness: 20
+      attention_seeking: 28
+      hostility: 32
+      suspiciousness: 48
+      intimacy_avoidance: 72
+      emotional_lability: 55
+      anxiousness: 65
+      risk_taking: 42
+      impulsivity: 28
+      withdrawal: 60
+      evidence: 'Callousness (25): Demonstrates empathy toward Data and crew; prioritizes
+        others'' welfare and safety; shows genuine moral concern; below-average callousness.
+        Manipulativeness (15): Values transparency and principle-based leadership;
+        avoids deception; below-average manipulative tendency. Grandiosity (35): Pursues
+        vindication and institutional recognition; demonstrates confidence in intellectual
+        and tactical superiority; moderate elevation reflecting achievement motivation
+        balanced by self-doubt. Deceitfulness (20): Operates from transparent moral
+        framework; avoids deception; below-average. Attention-seeking (28): Modest
+        elevation reflecting career ambition and institutional visibility pursuit;
+        tempered by reserved social style. Hostility (32): Moderate elevation reflecting
+        competitive drive and assertiveness in conflict; demonstrates capacity for
+        challenge and directness; not predominantly hostile. Suspiciousness (48):
+        Elevated reflecting institutional doubt after Stargazer loss and trauma vulnerability;
+        demonstrates cautious approach to trust after Borg violation; moderate-to-high.
+        Intimacy-avoidance (72): MARKEDLY ELEVATED; establishes professional distance
+        while suppressing emotional connection; maintains emotional containment as
+        primary coping mechanism; avoids vulnerability despite capacity for deep attachment
+        (evident in Katan alternate-life experience). Emotional-lability (55): Moderate
+        elevation reflecting vulnerability to trauma-triggered emotional dysregulation;
+        grief and existential anxiety breakthrough compartmentalization; suppressed
+        but present emotional reactivity. Anxiousness (65): Elevated reflecting persistent
+        anxiety about autonomy loss (Borg trauma crystallized core fear); vulnerability
+        to existential threats (Irumodic Syndrome diagnosis); pervasive underlying
+        anxiety despite surface composure. Risk-taking (42): Moderate reflecting tactical
+        willingness to innovate (Picard Maneuver) balanced against cautious decision-making;
+        mission-driven risk acceptance balanced by systematic evaluation. Impulsivity
+        (28): Below-average; demonstrates deliberate, methodical approach to decisions;
+        emotional containment prevents impulsive reaction. Withdrawal (60): Elevated
+        reflecting introversion and emotional avoidance; uses professional role and
+        intellectual focus as withdrawal mechanism; isolates from family and personal
+        connection despite professional engagement.'
+      confidence: 0.71
+      source: extracted
+    attachment:
+      style: dismissive-avoidant
+      anxiety: 0.65
+      avoidance: 0.74
+      evidence: 'Dismissive-avoidant style with underlying anxious preoccupation:
+        Demonstrates HIGH AVOIDANCE (0.74) through emotional containment as primary
+        coping mechanism; maintains professional distance while suppressing vulnerability;
+        avoids intimate connection despite capacity for it (evident in alternate-life
+        grief with Eline); uses intellectual engagement and mission focus as deactivating
+        strategies; demonstrates decades-long estrangement from family despite unresolved
+        guilt. MODERATE-HIGH ANXIETY (0.65) manifests as underlying preoccupation
+        with autonomy and authenticity; Borg assimilation trauma crystallized fear
+        of control loss; exhibits persistent anxiety about identity and moral agency;
+        grief about lost intimate life (Katan) suggests suppressed attachment longing.
+        The combination suggests fearful-avoidant leaning toward dismissive: desire
+        for meaningful connection (mentorship with Data, partnership with Riker, unresolved
+        feelings about Beverly and Jack) conflicts with defensive avoidance rooted
+        in autonomy threats and early family dynamics (Maurice''s rejection, pressure
+        to conform). Seeks secure attachment (evident in Data relationship free from
+        ''deception or ulterior motive'') while maintaining protective distance.'
+      confidence: 0.76
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        command_and_career: internal
+        moral_agency: internal
+        identity_and_autonomy: mixed
+        family_and_relationships: external
+        physical_health: external
+        institutional_credibility: internal
+      evidence: 'General locus: INTERNAL. Picard attributes outcomes to personal competence,
+        decision-making, and moral agency; demonstrates persistence (reapplication
+        to Academy after rejection); takes responsibility for command decisions; builds
+        authority through personal excellence. Per-domain: Command/Career (INTERNAL):
+        Takes ownership of tactical decisions and institutional credibility; attributes
+        success to personal mastery; experiences Stargazer loss as personal failure
+        despite successful evacuation. Moral Agency (INTERNAL): Operates from principle-based
+        moral system grounded in individual responsibility; holds Data to human ethical
+        standards; attributes moral outcomes to personal choice; Borg trauma specifically
+        threatened this domain (''moral system annihilated by collective''). Identity/Autonomy
+        (MIXED): Demonstrates internal locus regarding self-determination (pursues
+        self-determined destiny against family expectations) but exhibits trauma-induced
+        vulnerability to external control (Borg assimilation crystallized fear of
+        losing autonomous authorship); Irumodic Syndrome threatens cognitive autonomy
+        (external threat to internal control). Family/Relationships (EXTERNAL): Attributes
+        family estrangement to Maurice''s rejection and family expectations; demonstrates
+        guilt about distance but limited sense of control over family dynamics; experiences
+        Beverly''s decision about Jack Crusher Jr. as external imposition; unresolved
+        regarding responsibility. Physical Health (EXTERNAL): Artificial heart represents
+        permanent loss of bodily autonomy; Borg implants experienced as external violation;
+        Irumodic Syndrome threatens cognitive integrity (external threat); limited
+        sense of control over physical integrity post-trauma.'
+      confidence: 0.74
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    evidence: Picard takes command of the Enterprise-D with a fully-formed command
+      philosophy centered on deriving authority from competence and moral leadership.
+      He establishes systematic approaches to command, creates order through institutional
+      trust, and makes decisive decisions while maintaining strategic oversight. His
+      selection of Riker as first officer demonstrates strategic thinking about complementary
+      command structures.
+    confidence: 0.95
+  - rank: 2
+    family: sage
+    sub_archetype: mentor
+    adjectives:
+    - patient
+    - wise
+    - developmental
+    - guiding
+    - insightful
+    evidence: Picard develops a mentoring relationship with Data characterized by
+      a father-son dynamic, holding Data to human standards of ethics and judgment.
+      Through this mentorship, he becomes the encouraging, intellectually engaged
+      father figure that his own father Maurice had never been, using Socratic methods.
+      He believes personhood is defined by capacity for growth, self-awareness, and
+      moral choice—principles he actively instills in Data.
+    confidence: 0.93
+  - rank: 3
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    evidence: Picard demonstrates strategic military acumen through the Picard Maneuver
+      at the Battle of Maxia, improvising a warp tactic that defeats an unknown vessel.
+      Despite the ship's destruction, he evacuates the crew with methodical precision.
+      He pursues mastery of command practice, preserves crew safety in combat, and
+      maintains mission focus over personal comfort and advancement throughout his
+      career.
+    confidence: 0.88
+  - rank: 4
+    family: explorer
+    sub_archetype: seeker
+    adjectives:
+    - questioning
+    - philosophical
+    - introspective
+    - searching
+    - contemplative
+    evidence: Picard prioritizes the mission of exploration over personal advancement
+      and comfort. His fascination with the stars drives him to escape family expectations
+      and pursue self-determined destiny through Starfleet. The Ressikan flute experience
+      triggers profound existential questioning about identity and lived experience.
+      His encounters with Q place humanity on trial, forcing philosophical reflection
+      on human nature, consciousness, and purpose.
+    confidence: 0.85
+  - rank: 5
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - passionate
+    - courageous
+    - articulate
+    - just
+    evidence: Picard advocates for Data's personhood and moral agency, speaking up
+      for an entity that cannot speak for itself against institutional skepticism.
+      He establishes authority through moral leadership and principle rather than
+      force. His command philosophy emphasizes ethical decision-making informed by
+      counsel. He demonstrates courage in defending his principles against institutional
+      doubt following the Stargazer incident.
+    confidence: 0.8
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (Consensus in Star Trek fan typing communities and some academic pop-psychology
+      analyses converge on INTJ (Architect), emphasizing Ni-Te dominant pattern. This
+      assessment independently confirms INTJ based on strategic visionary synthesis
+      (Ni) and systematic logical execution (Te).)
+    - 5w6 or 5w4 (variable) (Fan community and pop-psychology sources vary between
+      5w6 (security-seeking, analytical with loyalty focus) and 5w4 (individualist-influenced,
+      existentially oriented). This assessment identifies 5w4 based on pronounced
+      existential authenticity concerns (Katan grief, autonomy fear), creative unconventional
+      approaches (Picard Maneuver, command philosophy), and integration of personal
+      meaning-making with competence-seeking. The 5w6 reading underestimates existential/identity
+      intensity and undervalues creative innovation.)
+    - C (Conscientiousness/Analytical) primary (Some professional DISC typings emphasize
+      C primary with S secondary (stability/relationship focus), reflecting his crew-safety
+      prioritization. This assessment identifies C primary with D secondary, emphasizing
+      competitive command drive and results-orientation alongside analytical rigor.
+      D secondary better captures Picard's assertive pursuit of institutional vindication
+      and leadership authority.)
+    - Dismissive-avoidant or Avoidant (consensus) (Published analyses consistently
+      identify dismissive-avoidant attachment rooted in family dynamics and trauma
+      responses. This assessment confirms dismissive-avoidant with elevated anxiety
+      component (0.65), recognizing underlying anxious preoccupation with connection
+      and authenticity beneath avoidant defense structure—a more nuanced fearful-avoidant-leaning
+      presentation than purely dismissive.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 20
+      suspiciousness: 15
+      withdrawal: 18
+    evidence: Borg assimilation (2366) shattered Picard's autonomy and identity. Post-rescue,
+      he experienced persistent psychological damage—not physical but existential—manifesting
+      as heightened anxiety about loss of control, emotional volatility in processing
+      the violation, increased suspicion of external threats to his selfhood, and
+      withdrawal into compartmentalization. The loss of USS Stargazer (2355) similarly
+      triggered command-level grief and self-doubt. Learning of his son's existence
+      decades after the fact (later in career) caused his defense mechanisms to 'hold,
+      then fracture,' showing emotional dysregulation under stress of family revelation
+      and exclusion guilt.
+  - mode: flow
+    facet_deltas:
+      attention-seeking: -15
+      emotional-lability: -12
+      withdrawal: -10
+    evidence: Picard excelled at Starfleet Academy as an exceptional student, running
+      marathons and mastering archaeology and xenolinguistics—evidence of deep absorption
+      and peak functioning. During command operations (Battle of Maxia, Enterprise-D
+      command), he demonstrated methodical precision and strategic mastery. In these
+      engaged, high-competence states, his need for external validation diminishes,
+      emotional volatility stabilizes, and his natural isolation tendency reverses
+      through purposeful engagement with crew and mission.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -20
+      emotional-lability: -8
+      manipulativeness: -15
+    evidence: Picard's partnership with William Riker (selected for his principled
+      refusal to allow commanding officers into danger) was built on 'complementary
+      strengths' and mutual challenge. His mentorship of Data was characterized as
+      absolute trust 'free from deception, ulterior motive, or hidden agenda'—Picard
+      became the encouraging father figure Maurice never was. At Academy, he formed
+      'intense friendships' with emotionally available peers (Zweller, Batanides).
+      In these deep collaborative relationships, his habitual distance softens, emotional
+      stability increases, and his tendency toward strategic manipulation diminishes
+      in favor of authentic engagement.
+  - mode: social_hierarchical
+    facet_deltas:
+      grandiosity: 12
+      attention-seeking: 10
+      callousness: 8
+    evidence: Upon assuming command of USS Enterprise (2364), Picard derived 'authority
+      through competence and moral leadership,' establishing clear hierarchical structure.
+      His command philosophy centered on deriving power from demonstrated excellence.
+      When exercising institutional authority—selecting first officers, mentoring
+      Data according to 'human standards,' making decisions that maintained 'professional
+      distance while enabling meaningful working relationships'—he shows mild elevation
+      in grandiosity (confidence in superior judgment), attention-seeking through
+      status/command symbol, and slight callousness in maintaining emotional distance
+      necessary for command decisions (e.g., composure after losing Stargazer and
+      crew, delivering Jack Crusher's body to Beverly).
+  - mode: social_competitive
+    facet_deltas:
+      hostility: 18
+      suspiciousness: 20
+      risk-taking: 15
+    evidence: The Nausicaan fight (post-Academy) where Picard was stabbed through
+      the heart occurred during a confrontation over a romantic rival—his hostility
+      escalated into physical combat. Against the Borg collective, Picard's suspiciousness
+      became acute (fear of assimilation, loss of autonomy). His tactical improvisation
+      at the Battle of Maxia (the Picard Maneuver) demonstrates elevated risk-taking
+      in adversarial contexts. Q's repeated challenges to humanity and Picard specifically
+      throughout their decades-long adversarial relationship ('humanity on trial')
+      prompted Picard to escalate his defensive stance, suspicion of Q's motives,
+      and willingness to take strategic risks to prove humanity's worth.

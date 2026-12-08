@@ -1,0 +1,995 @@
+{
+  "overall_coverage_pct": 57.3,
+  "covered": 26,
+  "fuzzy_matched": 29,
+  "noise_dismissed": 20,
+  "real_gaps": 41,
+  "total_nlp_entities": 116,
+  "classification": {
+    "covered": [
+      {
+        "entity": "Jean-Luc Picard",
+        "nlp_type": "person",
+        "mentions": 31,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Data",
+        "nlp_type": "organisation",
+        "mentions": 27,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "La Barre",
+        "nlp_type": "place",
+        "mentions": 18,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Maurice",
+        "nlp_type": "person",
+        "mentions": 17,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Guinan",
+        "nlp_type": "person",
+        "mentions": 13,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Riker",
+        "nlp_type": "person",
+        "mentions": 12,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Enterprise",
+        "nlp_type": "organisation",
+        "mentions": 9,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Kataan",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Starfleet",
+        "nlp_type": "place",
+        "mentions": 7,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hugh",
+        "nlp_type": "person",
+        "mentions": 7,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Worf",
+        "nlp_type": "person",
+        "mentions": 5,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Locutus",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Katan",
+        "nlp_type": "place",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Eline",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Beverly Crusher",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Jack Crusher",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Wesley Crusher",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Starfleet Academy",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Ferengi",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "William Riker",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Deanna Troi",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Farpoint Station",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "the Inner Light",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Star Trek: Nemesis",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Scimitar",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "El-Aurian",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      }
+    ],
+    "fuzzy_matched": [
+      {
+        "entity": "Picard",
+        "nlp_type": "person",
+        "mentions": 445,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "picard's crew"
+      },
+      {
+        "entity": "Borg",
+        "nlp_type": "person",
+        "mentions": 88,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "borg collective"
+      },
+      {
+        "entity": "Robert",
+        "nlp_type": "person",
+        "mentions": 28,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "robert picard"
+      },
+      {
+        "entity": "Jean-Luc",
+        "nlp_type": "person",
+        "mentions": 25,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jean-luc picard"
+      },
+      {
+        "entity": "Beverly",
+        "nlp_type": "place",
+        "mentions": 16,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "beverly crusher"
+      },
+      {
+        "entity": "Wesley",
+        "nlp_type": "person",
+        "mentions": 16,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "wesley crusher"
+      },
+      {
+        "entity": "Jean-Luc's",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jean-luc picard"
+      },
+      {
+        "entity": "Stargazer",
+        "nlp_type": "person",
+        "mentions": 8,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "uss stargazer"
+      },
+      {
+        "entity": "Ren\u00e9",
+        "nlp_type": "person",
+        "mentions": 7,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "ren\u00e9 picard"
+      },
+      {
+        "entity": "Jack",
+        "nlp_type": "person",
+        "mentions": 5,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jack crusher"
+      },
+      {
+        "entity": "Klingon",
+        "nlp_type": "organisation",
+        "mentions": 5,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "klingon culture"
+      },
+      {
+        "entity": "Nausicaan",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "nausicaan fight"
+      },
+      {
+        "entity": "Nexus",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the nexus"
+      },
+      {
+        "entity": "All Good Things",
+        "nlp_type": "work-of-art",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "all good things..."
+      },
+      {
+        "entity": "Maurice Picard's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "maurice"
+      },
+      {
+        "entity": "the USS Stargazer",
+        "nlp_type": "project",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "uss stargazer"
+      },
+      {
+        "entity": "the Battle of Maxia",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "battle of maxia"
+      },
+      {
+        "entity": "Jack Crusher Jr.",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jack crusher"
+      },
+      {
+        "entity": "Picards",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "picard's crew"
+      },
+      {
+        "entity": "Generations",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "generations crisis"
+      },
+      {
+        "entity": "Starfleet Command",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "starfleet"
+      },
+      {
+        "entity": "Riker or Troi",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "riker"
+      },
+      {
+        "entity": "Riker, Troi, Data",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "riker"
+      },
+      {
+        "entity": "Riker and Data",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "riker"
+      },
+      {
+        "entity": "House",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "house allegiance"
+      },
+      {
+        "entity": "Jack Crusher's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jack crusher"
+      },
+      {
+        "entity": "Traveler",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the traveler"
+      },
+      {
+        "entity": "Klingons",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "klingon culture"
+      },
+      {
+        "entity": "Jean-Luc Picard's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "jean-luc picard"
+      }
+    ],
+    "noise_dismissed": [
+      {
+        "entity": "first",
+        "nlp_type": "unknown",
+        "mentions": 13,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "two",
+        "nlp_type": "unknown",
+        "mentions": 10,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "four",
+        "nlp_type": "unknown",
+        "mentions": 6,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "one",
+        "nlp_type": "unknown",
+        "mentions": 5,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "11,000",
+        "nlp_type": "unknown",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "five",
+        "nlp_type": "unknown",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "359",
+        "nlp_type": "unknown",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "Romulans",
+        "nlp_type": "group",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Cardassians",
+        "nlp_type": "group",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Nausicaans",
+        "nlp_type": "group",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Ressikan",
+        "nlp_type": "group",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "1987\u20131994",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "2020\u20132023",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "seven hundred",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "thirty-nine",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "Three",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "Socratic",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Irumodic Syndrome",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "Cardassian",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "dozens",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      }
+    ],
+    "real_gaps": [
+      {
+        "entity": "Madred",
+        "nlp_type": "person",
+        "mentions": 11,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Troi",
+        "nlp_type": "person",
+        "mentions": 9,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Ch\u00e2teau Picard",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Lily",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Shakespeare",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "France",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Academy",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Romulan",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Federation",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "The Measure of a Man",
+        "nlp_type": "work-of-art",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "The Drumhead",
+        "nlp_type": "work-of-art",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Laris",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Ba'ku",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "The Next Generation*",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Yvette Picard",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Yvette",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Corey Zweller",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Marta Batanides",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Bonestell Recreation Facility",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Zweller",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Constellation",
+        "nlp_type": "project",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "DeSoto",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "android",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Q. Picard",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Gul Madred",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Lakat",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Bruce Maddox",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Norah Satie",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Satie",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Enterprise-D. Beneath",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Earth",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Lily Sloane",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Ahab",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Laris and Zhaban",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Zhaban",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Vash",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Bajor",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Son'a",
+        "nlp_type": "project",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Earl Grey",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Henry V",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Tempest",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      }
+    ]
+  }
+}

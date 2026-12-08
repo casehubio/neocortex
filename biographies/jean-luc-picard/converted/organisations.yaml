@@ -1,0 +1,194 @@
+type: organisation
+entries:
+- id: organisation-uss-enterprise
+  name: USS Enterprise
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.8
+  valid_from: 2364~
+  traits:
+  - Organisational
+  properties:
+    class: Galaxy-class
+    registry: USS Enterprise-D
+    type: Starship
+    crew_size: '700'
+    lifecycle.founded: 2364 (Mission begins, Picard assumes command)
+    lifecycle.nonstandard.assigned_command: 2364~ (Picard given command of Federation
+      flagship)
+    lifecycle.nonstandard.saved: 'protected by Data''s sacrifice in Star Trek: Nemesis'
+  associations:
+  - entity_ref: United Federation of Planets
+    edge_type: located-in
+    confidence: null
+- id: organisation-starfleet-academy
+  name: Starfleet Academy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 2300~
+  traits:
+  - Organisational
+  properties:
+    type: Military Academy
+    affiliation: Federation
+    lifecycle.founded: 2161~ (Federation institution for officer training)
+  associations:
+  - entity_ref: La Barre
+    edge_type: contradicts
+    confidence: null
+- id: organisation-united-federation-of-planets
+  name: United Federation of Planets
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: '2161'
+  traits:
+  - Organisational
+  properties:
+    type: Political Union
+    governing_body: Federation Council
+    lifecycle.founded: 2161 (Political union of spacefaring species)
+  associations:
+  - entity_ref: Ba'ku
+    edge_type: blocks
+    confidence: null
+- id: organisation-the-borg
+  name: The Borg
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 0.95
+    dominance: 0.9
+  valid_from: '2366'
+  traits:
+  - Organisational
+  properties:
+    nature: Collective hive-mind civilization
+    method: Assimilation through technological implants
+    philosophy: Elimination of individual autonomy in service of collective
+    lifecycle.nonstandard.assimilated-picard: 2366 (Captured and assimilated Jean-Luc
+      Picard, transformed him into Locutus)
+    lifecycle.nonstandard.attack-planned: 2366 (Used Picard's knowledge to plan attack
+      at Wolf 359)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Borg Neural Implants
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Wolf 359
+    edge_type: at
+    confidence: null
+  - entity_ref: Prevent loss of control and violation of bodily autonomy
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Borg Collective
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Hugh
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Reclaim agency and selfhood from the Borg
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Establish an unmovable boundary against Borg expansion
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Process and integrate trauma of assimilation through psychological
+      work
+    edge_type: caused-by
+    confidence: null
+- id: organisation-picard-s-crew
+  name: Picard's Crew
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '2366'
+  traits:
+  - Organisational
+  properties:
+    role: Rescue team
+    objective: Recovery of Captain Picard
+    lifecycle.nonstandard.rescued-picard: 2366 (Successfully recovered Picard from
+      Borg assimilation)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+- id: organisation-borg-collective
+  name: Borg Collective
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 0.95
+    dominance: 0.9
+  valid_from: YYYY?
+  traits:
+  - Organisational
+  properties:
+    nature: Hive-mind consciousness
+    structure: Networked assimilated beings
+    philosophy: Elimination of individuality for collective function
+    lifecycle.nonstandard.accessed: 2366 (Data accessed the collective through Picard's
+      neural link to plant sleep command)
+    lifecycle.nonstandard.destroyed_el_aurian_homeworld: YYYY? (Centuries before Picard
+      was born)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Borg Neural Implants
+    edge_type: embodies
+    confidence: null
+- id: organisation-enterprise
+  name: Enterprise
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: '2368'
+  traits:
+  - Organisational
+  properties:
+    type: Starship
+    organisation_parent: Starfleet
+    captain: Jean-Luc Picard
+    lifecycle.nonstandard.intercepted-probe: 2368 (Alien probe locked onto vessel
+      and Picard's neural pathways)
+  associations:
+  - entity_ref: Jack Crusher
+    edge_type: resulted-in
+    confidence: null
+- id: organisation-romulans
+  name: Romulans
+  properties:
+    role: one of Picard's accumulated adversaries
+    context: threat that Beverly considered when protecting Jack Crusher Jr.
+- id: organisation-cardassian-union
+  name: Cardassian Union
+  properties:
+    character: Political and military power; uses torture and interrogation as state
+      instruments
+    conflict_role: Adversarial to Federation; operates through covert missions and
+      detention
+- id: organisation-starfleet-command
+  name: Starfleet Command
+  properties:
+    description: The administrative and command authority governing Starfleet operations
+      within the United Federation of Planets
+    affiliation: United Federation of Planets
+  associations:
+  - entity_ref: Picard Maneuver
+    edge_type: blocks
+    confidence: null

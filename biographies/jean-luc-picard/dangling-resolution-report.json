@@ -1,0 +1,347 @@
+{
+  "total_dangling": 36,
+  "passages_checked": 10,
+  "matched": 19,
+  "created": 18,
+  "dropped": 1,
+  "dropped_edges": 1,
+  "match_failed": 3,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Yvette",
+        "France"
+      ],
+      "resolutions": [
+        {
+          "name": "Yvette",
+          "action": "created",
+          "created_as": "Yvette Picard",
+          "type": "person"
+        },
+        {
+          "name": "France",
+          "action": "matched",
+          "match_to": "La Barre"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Borg"
+      ],
+      "resolutions": [
+        {
+          "name": "Borg",
+          "action": "matched",
+          "match_to": "The Borg"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Jack Crusher Jr.",
+        "Stargazer",
+        "Romulans",
+        "Attached",
+        "All Good Things"
+      ],
+      "resolutions": [
+        {
+          "name": "Jack Crusher Jr.",
+          "action": "created",
+          "created_as": "Jack Crusher Jr.",
+          "type": "person"
+        },
+        {
+          "name": "Stargazer",
+          "action": "matched",
+          "match_to": "USS Stargazer"
+        },
+        {
+          "name": "Romulans",
+          "action": "created",
+          "created_as": "Romulans",
+          "type": "organisation"
+        },
+        {
+          "name": "Attached",
+          "action": "matched",
+          "match_to": "All Good Things..."
+        },
+        {
+          "name": "All Good Things",
+          "action": "matched",
+          "match_to": "All Good Things..."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Borg",
+        "Madred",
+        "torture",
+        "Troi",
+        "Lakat",
+        "Cardassians"
+      ],
+      "resolutions": [
+        {
+          "name": "Borg",
+          "action": "matched",
+          "match_to": "The Borg"
+        },
+        {
+          "name": "Madred",
+          "action": "created",
+          "created_as": "Madred",
+          "type": "person"
+        },
+        {
+          "name": "torture",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Torture is a transient activity/state, not a persistent graph entity. The passage discusses torture as a method and experience, but it is not an entity itself. The relevant nodes are the psychological and cognitive goals (e.g., 'Avoid psychological collapse and belief distortion under torture', 'Refuse to capitulate to Madred's demand', 'Understand Madred as a person rather than an instrument of pain') which already exist in the graph."
+        },
+        {
+          "name": "Troi",
+          "action": "matched",
+          "match_to": "Deanna Troi"
+        },
+        {
+          "name": "Lakat",
+          "action": "created",
+          "created_as": "Lakat",
+          "type": "place"
+        },
+        {
+          "name": "Cardassians",
+          "action": "created",
+          "created_as": "Cardassian Union",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Borg",
+        "Bruce Maddox",
+        "Norah Satie",
+        "The Measure of a Man",
+        "I, Borg",
+        "The Drumhead"
+      ],
+      "resolutions": [
+        {
+          "name": "Borg",
+          "action": "matched",
+          "match_to": "The Borg"
+        },
+        {
+          "name": "Bruce Maddox",
+          "action": "created",
+          "created_as": "Bruce Maddox",
+          "type": "person"
+        },
+        {
+          "name": "Norah Satie",
+          "action": "created",
+          "created_as": "Norah Satie",
+          "type": "person"
+        },
+        {
+          "name": "The Measure of a Man",
+          "action": "match_failed",
+          "reason": "target \"The Measure of a Man\" not in node set"
+        },
+        {
+          "name": "I, Borg",
+          "action": "match_failed",
+          "reason": "target \"I, Borg\" not in node set"
+        },
+        {
+          "name": "The Drumhead",
+          "action": "created",
+          "created_as": "The Drumhead",
+          "type": "activity"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "exploration"
+      ],
+      "resolutions": [
+        {
+          "name": "exploration",
+          "action": "matched",
+          "match_to": "Explore the unknown and experience discovery"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Borg",
+        "Borg Queen",
+        "Lily Sloane"
+      ],
+      "resolutions": [
+        {
+          "name": "Borg",
+          "action": "matched",
+          "match_to": "Borg Collective"
+        },
+        {
+          "name": "Borg Queen",
+          "action": "created",
+          "created_as": "Borg Queen",
+          "type": "person"
+        },
+        {
+          "name": "Lily Sloane",
+          "action": "created",
+          "created_as": "Lily Sloane",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Borg",
+        "Madred",
+        "Ch\u00e2teau Picard",
+        "Laris",
+        "Vash",
+        "Zhaban"
+      ],
+      "resolutions": [
+        {
+          "name": "Borg",
+          "action": "matched",
+          "match_to": "The Borg"
+        },
+        {
+          "name": "Madred",
+          "action": "matched",
+          "match_to": "Madred"
+        },
+        {
+          "name": "Ch\u00e2teau Picard",
+          "action": "matched",
+          "match_to": "Picard family vineyard"
+        },
+        {
+          "name": "Laris",
+          "action": "created",
+          "created_as": "Laris",
+          "type": "person"
+        },
+        {
+          "name": "Vash",
+          "action": "created",
+          "created_as": "Vash",
+          "type": "person"
+        },
+        {
+          "name": "Zhaban",
+          "action": "created",
+          "created_as": "Zhaban",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "Shakespeare"
+      ],
+      "resolutions": [
+        {
+          "name": "Shakespeare",
+          "action": "created",
+          "created_as": "Shakespeare",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "picard",
+        "jack crusher jr.",
+        "yvette picard",
+        "ch\u00e2teau picard",
+        "norah satie",
+        "Starfleet Command",
+        "Ba'ku",
+        "Federation",
+        "Enterprise-E",
+        "Corey Zweller"
+      ],
+      "resolutions": [
+        {
+          "name": "picard",
+          "action": "matched",
+          "match_to": "Jean-Luc Picard"
+        },
+        {
+          "name": "jack crusher jr.",
+          "action": "matched",
+          "match_to": "Jack Crusher Jr."
+        },
+        {
+          "name": "yvette picard",
+          "action": "matched",
+          "match_to": "Yvette Picard"
+        },
+        {
+          "name": "ch\u00e2teau picard",
+          "action": "matched",
+          "match_to": "Picard family vineyard"
+        },
+        {
+          "name": "norah satie",
+          "action": "matched",
+          "match_to": "Norah Satie"
+        },
+        {
+          "name": "Starfleet Command",
+          "action": "created",
+          "created_as": "Starfleet Command",
+          "type": "organisation"
+        },
+        {
+          "name": "Ba'ku",
+          "action": "created",
+          "created_as": "Ba'ku",
+          "type": "place"
+        },
+        {
+          "name": "Federation",
+          "action": "matched",
+          "match_to": "United Federation of Planets"
+        },
+        {
+          "name": "Enterprise-E",
+          "action": "match_failed",
+          "reason": "target \"Enterprise-E\" not in node set"
+        },
+        {
+          "name": "Corey Zweller",
+          "action": "created",
+          "created_as": "Corey Zweller",
+          "type": "person"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

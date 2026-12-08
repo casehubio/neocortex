@@ -1,0 +1,171 @@
+type: activity
+entries:
+- id: activity-battle-of-maxia
+  name: Battle of Maxia
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 1.0
+    dominance: 0.5
+  valid_from: '2355'
+  date: '2355'
+- id: activity-picard-s-court-martial
+  name: Picard's court-martial
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: '2355'
+  date: 2355~
+- id: activity-professional-rebuilding-period
+  name: Professional rebuilding period
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '2355'
+  valid_until: '2364'
+- id: activity-picard-riker-partnership
+  name: Picard-Riker Partnership
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.75
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: '2364'
+- id: activity-nausicaan-fight
+  name: Nausicaan fight
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.3
+  valid_from: 2353~
+  activity_type: combat incident, historical event
+  date: 2353~
+  place_ref: Jean-Luc Picard
+  associations:
+  - entity_ref: artificial heart
+    edge_type: resulted-in
+    confidence: null
+- id: activity-humanity-trial
+  name: humanity trial
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '2364'
+  activity_type: existential judgment, philosophical intervention
+  date: '2364'
+- id: activity-psychological-trauma-from-assimilation
+  name: Psychological Trauma from Assimilation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: 0.95
+    dominance: -0.9
+  valid_from: '2366'
+  date: '2366'
+  place_ref: Wolf 359
+- id: activity-the-inner-light
+  name: The Inner Light
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '2368'
+  valid_until: '2368'
+  activity_type: neural experience
+  date: '2368'
+  participants:
+  - entity_ref: Jean-Luc Picard
+  associations:
+  - entity_ref: alien probe
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: grief for lost life
+    edge_type: resulted-in
+    confidence: null
+- id: activity-borg-assimilation
+  name: Borg assimilation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: 0.95
+    dominance: -0.9
+  valid_from: 2367~
+  activity_type: traumatic transformation
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: caused-by
+    confidence: null
+- id: activity-grief-for-lost-life
+  name: grief for lost life
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: '2368'
+  activity_type: psychological state
+  date: '2368'
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: resulted-in
+    confidence: null
+- id: activity-post-borg-breakdown
+  name: post-Borg breakdown
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.2
+  valid_until: '2371'
+- id: activity-generations-crisis
+  name: Generations crisis
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 1.0
+    dominance: -0.3
+  valid_from: '2371'
+  valid_until: '2371'
+  date: '2371'
+- id: activity-mentorship
+  name: mentorship
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: UNKNOWN
+  associations:
+  - entity_ref: Establish meaningful mentorship that transforms both mentor and mentee
+    edge_type: exemplifies
+    confidence: null
+- id: activity-hugh-encounter
+  name: Hugh encounter
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: YYYY?
+  date: YYYY?
+  place_ref: Hugh
+  associations:
+  - entity_ref: Navigate moral complexity beyond simple rule application
+    edge_type: exemplifies
+    confidence: null
+- id: activity-the-drumhead
+  name: The Drumhead
+  activity_type: Episode
+  associations:
+  - entity_ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: depicts-in
+    confidence: null

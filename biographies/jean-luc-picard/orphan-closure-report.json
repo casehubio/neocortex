@@ -1,0 +1,110 @@
+{
+  "total_orphans": 2,
+  "passages_checked": 10,
+  "gap_entities_found": 24,
+  "edges_added": 38,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 9,
+      "gap_entities": [
+        "Maintain connection to heritage and family legacy despite physical distance",
+        "Achieve mutual understanding with father Maurice",
+        "Preserve aesthetic appreciation for tradition and craftsmanship"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-003",
+      "total_entities": 9,
+      "gap_entities": [
+        "Build meaningful friendships and social connection"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 7,
+      "gap_entities": [
+        "Restore sense of command competence and leadership identity"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 9,
+      "gap_entities": [
+        "Understand truth about paternity and years of exclusion",
+        "Process grief and anger over decades of denial of fatherhood"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 6,
+      "gap_entities": [
+        "Avoid psychological collapse and belief distortion under torture",
+        "Maintain a coherent public narrative of unbroken resistance",
+        "Confront and integrate the fragility of his constructed identity"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 9,
+      "gap_entities": [
+        "Confront authoritarianism and defend individual freedoms against institutional threats",
+        "Maintain permanent vigilance against internal threats to justice within institutions",
+        "Secure legal and philosophical recognition of Data's personhood and rights",
+        "Recognize and validate the personhood and moral agency of sentient beings"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 22,
+      "gap_entities": [
+        "Maintain family lineage and vineyard continuity",
+        "Pursue exploration and starfaring over domestic rootedness"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 7,
+      "gap_entities": [
+        "Preserve the Enterprise-E from Borg assimilation",
+        "Resist reintegration with or seduction by the Borg collective",
+        "Achieve clarity about personal judgment versus institutional governance",
+        "Maintain appropriate boundaries as Wesley's mentor, not father figure"
+      ],
+      "edges_added": 3,
+      "standalone": [
+        {
+          "name": "Maintain appropriate boundaries as Wesley's mentor, not father figure",
+          "reason": "This entity is completely disconnected from the passage content. The passage discusses Picard's response to the Borg, the First Contact incident, Lily Sloane, and the Borg Queen, but contains no mention of Wesley Crusher or Picard's mentorship relationship with him. This entity appears to be misaligned with the thematic content of this passage about trauma and institutional authority."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 10,
+      "gap_entities": [
+        "Find purpose and meaning in retirement",
+        "Maintain and restore the Ch\u00e2teau Picard vineyard",
+        "Escape provincial domesticity through exploration and achievement"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 10,
+      "gap_entities": [
+        "Explore whether different life path would have been more fulfilling"
+      ],
+      "edges_added": 2
+    }
+  ]
+}

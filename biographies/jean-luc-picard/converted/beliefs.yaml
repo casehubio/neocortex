@@ -1,0 +1,634 @@
+type: belief
+entries:
+- id: concept-picard-maneuver
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: '2355'
+  description: Picard Maneuver
+  associations:
+  - entity_ref: Gain admission to Starfleet Academy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop persistence and resilience through repeated effort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Excel academically and demonstrate intellectual capability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build meaningful friendships and social connection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master discipline and emotional restraint
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve recognition and distinction through exceptional performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept personal loss and sacrifice as inherent to identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the inseparability of recklessness and excellence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Battle of Maxia
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Preserve crew safety in combat
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Understand the full implications of personal sacrifice for career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate trauma of assimilation through psychological
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional vulnerability and authenticity with trusted others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional discipline and earned authority as counterbalance
+      to chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid deeper emotional reckoning through sublimation into command
+      persona
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: The Borg
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: at
+    confidence: null
+  - entity_ref: Escape and transcend provincial family dynamics through Starfleet
+      career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage guilt over Jack Crusher's death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acknowledge and confront suppressed feelings through telepathic revelation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional distance from Beverly despite mutual attraction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish genuine romantic feelings from compensatory debt repayment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand truth about paternity and years of exclusion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process grief and anger over decades of denial of fatherhood
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jack Crusher
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: divorced-from
+    confidence: null
+  - entity_ref: Wesley Crusher
+    edge_type: connected-to
+    confidence: null
+  - entity_ref: USS Stargazer
+    edge_type: at
+    confidence: null
+  - entity_ref: Acknowledge and confront suppressed feelings through telepathic revelation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Romulans
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Refuse to capitulate to Madred's demand (say five lights)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Refuse to capitulate to Madred's demand (say five lights)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve independent judgment as an act of resistance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand Madred as a person rather than an instrument of pain
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve independent judgment as an act of resistance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Confront and integrate the fragility of his constructed identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain a coherent public narrative of unbroken resistance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid psychological collapse and belief distortion under torture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Deanna Troi
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Cardassian Union
+    edge_type: participated
+    confidence: null
+  - entity_ref: The Borg
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Recognize and validate the personhood and moral agency of sentient
+      beings
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Channel intellect and rhetoric into defending principles that transcend
+      personal interest
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral consistency even when it demands strategic costs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recognize and reject personal vengeance disguised as strategic necessity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain permanent vigilance against internal threats to justice within
+      institutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Activate moral courage through direct encounter with specific injustices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure legal and philosophical recognition of Data's personhood and
+      rights
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Wolf 359
+    edge_type: at
+    confidence: null
+  - entity_ref: Reclaim agency and selfhood from the Borg
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish an unmovable boundary against Borg expansion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve the Enterprise-E from Borg assimilation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish an unmovable boundary against Borg expansion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate trauma of assimilation through psychological
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist reintegration with or seduction by the Borg collective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain appropriate boundaries as Wesley's mentor, not father figure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve clarity about personal judgment versus institutional governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate trauma of assimilation through psychological
+      work
+    edge_type: requires
+    confidence: null
+  - entity_ref: The Borg
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Maintain appropriate boundaries as Wesley's mentor, not father figure
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Find purpose and meaning in retirement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain and restore the Château Picard vineyard
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional intimacy and romantic connection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend and preserve personal autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve identity and cognitive integrity against disease
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend biological limitations and achieve functional continuity
+      of identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral consistency even when it demands strategic costs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape provincial domesticity through exploration and achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of personal identity and continuity of self
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid deeper emotional reckoning through sublimation into command
+      persona
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Laris
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Vash
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Eline
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Data
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Borg
+    edge_type: participated
+    confidence: null
+  - entity_ref: Madred
+    edge_type: participated
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maintain principled disagreement while genuinely understanding opposing
+      viewpoints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Treat violence as systemic failure, not personal weakness
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Understand other cultures' perspectives as a moral obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain principled disagreement while genuinely understanding opposing
+      viewpoints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand other cultures' perspectives as a moral obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect vulnerable populations from institutional injustice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile duty to Starfleet command with personal intimacy and relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral consistency even when it demands strategic costs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Subordinate personal desire to collective obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape provincial domesticity through exploration and achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional discipline and earned authority as counterbalance
+      to chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find meaning through intellectual and cultural pursuits
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Use Shakespeare as framework for understanding universal human dilemmas
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve reconciliation with paternal legacy and understanding of mortality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain solitary intellectual and aesthetic pleasures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept and integrate the costs of chosen ambitions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore whether different life path would have been more fulfilling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: at
+    confidence: null
+  - entity_ref: Shakespeare
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Eline
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Starfleet Command
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Borg Queen
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Data
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Madred
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Worf
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Ba'ku
+    edge_type: championed
+    confidence: null
+  - entity_ref: United Federation of Planets
+    edge_type: contradicts
+    confidence: null
+- id: concept-command-level-grief
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: '2355'
+  description: Command-level grief
+- id: concept-institutional-doubt
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.6
+  valid_from: '2355'
+  description: Institutional doubt
+- id: concept-command-philosophy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: '2364'
+  description: Command Philosophy
+  associations:
+  - entity_ref: Join Starfleet and pursue space exploration
+    edge_type: requires
+    confidence: null
+- id: concept-chain-of-command
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  valid_from: '2364'
+  description: Chain of Command
+- id: concept-emotional-containment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: -0.2
+    dominance: 0.6
+  valid_from: 2364~
+  description: Emotional Containment
+- id: concept-personhood
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '2364'
+  description: Personhood
+- id: concept-artificial-heart
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 2353~
+  description: artificial heart
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: embodies
+    confidence: null
+- id: concept-self-knowledge
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '2364'
+  description: self-knowledge
+- id: concept-emotional-growth
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '2364'
+  description: emotional growth
+- id: concept-loss-of-autonomy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: 0.9
+    dominance: -0.95
+  valid_from: '2366'
+  description: Loss of Autonomy
+  associations:
+  - entity_ref: Maintain autonomous selfhood and personal identity
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Psychological Trauma from Assimilation
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Borg Collective
+    edge_type: caused-by
+    confidence: null
+- id: concept-duty-and-desire
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: '2368'
+  description: duty and desire
+- id: concept-road-not-taken
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: '2368'
+  description: road not taken
+- id: concept-the-nexus
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: -0.7
+  valid_from: '2371'
+  description: The Nexus
+  associations:
+  - entity_ref: Avoid surrendering to comforting illusions despite personal loss
+    edge_type: contradicts
+    confidence: null
+- id: concept-family-continuity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: '2371'
+  valid_until: '2371'
+  description: family continuity
+- id: concept-four-lights
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.8
+  valid_from: '2371'
+  description: four lights
+  associations:
+  - entity_ref: Avoid surrendering to comforting illusions despite personal loss
+    edge_type: exemplifies
+    confidence: null
+- id: concept-picard-line
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.4
+    dominance: -0.6
+  valid_from: '2371'
+  valid_until: '2371'
+  description: Picard line
+  associations:
+  - entity_ref: family continuity
+    edge_type: embodies
+    confidence: null
+- id: concept-humanity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.0
+  description: humanity
+- id: concept-socratic-method
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.2
+  description: Socratic method
+- id: concept-el-aurian
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.1
+  valid_from: YYYY?
+  description: El-Aurian
+- id: concept-mercy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.1
+  valid_from: YYYY?
+  description: Mercy
+  associations:
+  - entity_ref: Vengeance
+    edge_type: contradicts
+    confidence: null
+- id: concept-vengeance
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: YYYY?
+  description: Vengeance
+- id: concept-moral-sophistication
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: YYYY?
+  description: Moral sophistication
+  associations:
+  - entity_ref: Navigate moral complexity beyond simple rule application
+    edge_type: embodies
+    confidence: null
+- id: concept-klingon-culture
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: UNKNOWN
+  description: Klingon culture
+- id: concept-honor
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: UNKNOWN
+  description: honor
+- id: concept-klingon-warrior-ethics
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  valid_from: UNKNOWN
+  description: Klingon warrior ethics
+- id: concept-cultural-belonging
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: UNKNOWN
+  description: cultural belonging
+- id: concept-guilt
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: UNKNOWN
+  description: guilt
+- id: concept-house-allegiance
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: UNKNOWN
+  description: House allegiance

@@ -1,0 +1,134 @@
+type: place
+entries:
+- id: place-enterprise-d
+  name: Enterprise-D
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: '2364'
+  valid_until: '2371'
+  properties:
+    type: Starship
+    registry: NCC-1701-D
+    commander: Jean-Luc Picard
+- id: place-farpoint-station
+  name: Farpoint Station
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: '2364'
+  properties:
+    type: space station
+    significance: location of Q's first contact with humanity
+- id: place-wolf-359
+  name: Wolf 359
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 1.0
+    dominance: -0.9
+  valid_from: '2366'
+  properties:
+    significance: Site of devastating battle
+    casualties: 39 starships destroyed, 11,000 people killed
+- id: place-kataan
+  name: Kataan
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1000~
+  valid_until: '1368'
+  properties:
+    status: destroyed
+    destroyed_time_before_2368: 1000 years
+- id: place-la-barre
+  name: La Barre
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: '2371'
+  valid_until: '2371'
+  properties:
+    location: France
+    significance: Picard family home and vineyard location
+    status: destroyed 2371
+  associations:
+  - entity_ref: La Barre
+    edge_type: located-in
+    confidence: null
+- id: place-scimitar
+  name: Scimitar
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: -0.6
+  properties:
+    type: Reman warbird
+    affiliation: Reman
+    fate: destroyed
+- id: place-quantum-simulation
+  name: quantum simulation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.7
+  properties:
+    type: digital environment
+    contents: Data's preserved consciousness
+    status: terminated
+- id: place-guinan-s-homeworld
+  name: Guinan's homeworld
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: YYYY?
+  valid_until: YYYY?
+  properties:
+    species: El-Aurian
+    status: Destroyed
+- id: place-the-bar-on-enterprise-d
+  name: The bar on Enterprise-D
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: YYYY?
+  properties:
+    location: Enterprise-D
+    operator: Guinan
+    purpose: Social gathering and counsel
+- id: place-the-bridge
+  name: the bridge
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: UNKNOWN
+  properties:
+    type: starship command center
+    associated_with: Starfleet vessel
+- id: place-lakat
+  name: Lakat
+  properties:
+    character: Cardassian city or region marked by poverty and violence
+    historical_significance: Birthplace of Madred; shaped his worldview and methods
+      through deprivation and brutality
+- id: place-ba-ku
+  name: Ba'ku
+  properties:
+    description: 'Planet inhabited by the Ba''ku people, featured in Star Trek: Insurrection'
+    affiliation: United Federation of Planets

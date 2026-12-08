@@ -1,0 +1,1563 @@
+type: goal
+entries:
+- id: goal-join-starfleet-and-pursue-space-exploration
+  name: Join Starfleet and pursue space exploration
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: When Jean-Luc spoke of Starfleet, Maurice heard rejection. Jean-Luc
+    left and pursued a career in space exploration, commanding starships
+  dependencies:
+  - ref: Achieve command authority in Starfleet
+    edge_type: requires
+  - ref: Explore the unknown and experience discovery
+    edge_type: enables
+  associations:
+  - entity_ref: Achieve mutual understanding with father Maurice
+    edge_type: opposes
+    confidence: null
+- id: goal-achieve-command-authority-in-starfleet
+  name: Achieve command authority in Starfleet
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Everything he chose instead — Starfleet, exploration, command —
+    was its opposite: movement, change, the deliberate pursuit of the unknown'
+- id: goal-maintain-connection-to-heritage-and-family-legacy-despite-ph
+  name: Maintain connection to heritage and family legacy despite physical distance
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The vineyard represented continuity, family, the slow accumulation
+    of meaning through generations of labor... The vineyard remained in his quarters
+    in the form of a bottle of Château Picard, opened on occasions that mattered
+  associations:
+  - entity_ref: Preserve aesthetic appreciation for tradition and craftsmanship
+    edge_type: associated-with
+    confidence: null
+- id: goal-achieve-mutual-understanding-with-father-maurice
+  name: Achieve mutual understanding with father Maurice
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The conflict was never resolved through understanding; it was resolved
+    through departure. Jean-Luc left, and the distance between La Barre and the stars
+    became the distance between father and son
+- id: goal-manage-emotional-compartmentalization-as-coping-mechanism
+  name: Manage emotional compartmentalization as coping mechanism
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: Jean-Luc's later tendency to compartmentalize duty and emotion,
+    to endure silently rather than confront directly, may have its origins in a household
+    where the dominant emotional register was stoic disapproval
+  associations:
+  - entity_ref: Achieve mutual understanding with father Maurice
+    edge_type: opposes
+    confidence: null
+- id: goal-explore-the-unknown-and-experience-discovery
+  name: Explore the unknown and experience discovery
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Everything he chose instead — Starfleet, exploration, command —
+    was its opposite: movement, change, the deliberate pursuit of the unknown'
+  dependencies:
+  - ref: Maintain family lineage and vineyard continuity
+    edge_type: blocks
+- id: goal-preserve-aesthetic-appreciation-for-tradition-and-craftsmans
+  name: Preserve aesthetic appreciation for tradition and craftsmanship
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: What La Barre gave Jean-Luc — aside from an accent he never lost
+    and a palate for good wine — was an aesthetic of rootedness... The vineyard remained
+    in his quarters in the form of a bottle of Château Picard
+  associations:
+  - entity_ref: Escape and transcend provincial family dynamics through Starfleet
+      career
+    edge_type: associated-with
+    confidence: null
+- id: goal-gain-admission-to-starfleet-academy
+  name: Gain admission to Starfleet Academy
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Jean-Luc Picard applied to Starfleet Academy and was rejected on
+    his first attempt...He applied again and was accepted.
+  dependencies:
+  - ref: Excel academically and demonstrate intellectual capability
+    edge_type: requires
+- id: goal-develop-persistence-and-resilience-through-repeated-effort
+  name: Develop persistence and resilience through repeated effort
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The lesson about persistence would become a core operating principle:
+    he did not give up, but he did not rage against refusal either. He adapted, improved,
+    and tried again.'
+- id: goal-excel-academically-and-demonstrate-intellectual-capability
+  name: Excel academically and demonstrate intellectual capability
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: At the Academy, Picard was an exceptional student — driven, intellectually
+    curious...He ran the Academy marathon, he excelled in archaeology and xenolinguistics
+  dependencies:
+  - ref: Achieve recognition and distinction through exceptional performance
+    edge_type: contributes-to
+- id: goal-build-meaningful-friendships-and-social-connection
+  name: Build meaningful friendships and social connection
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: he formed friendships with the intensity of a young man who had
+    left behind the only community he had known. Among his closest companions were
+    Corey Zweller and Marta Batanides.
+  dependencies:
+  - ref: Master discipline and emotional restraint
+    edge_type: contributes-to
+- id: goal-master-discipline-and-emotional-restraint
+  name: Master discipline and emotional restraint
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: he was drawn to people who were spirited, impulsive, and emotionally
+    available in ways that he was learning not to be. He admired in others what he
+    was disciplining out of himself.
+  dependencies:
+  - ref: Achieve recognition and distinction through exceptional performance
+    edge_type: contributes-to
+- id: goal-achieve-recognition-and-distinction-through-exceptional-perf
+  name: Achieve recognition and distinction through exceptional performance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The young man who would pick a fight with a Nausicaan was the same
+    young man who would challenge a Romulan, defy an admiral, or stand alone against
+    the Borg...the fire that made him exceptional.
+- id: goal-accept-personal-loss-and-sacrifice-as-inherent-to-identity
+  name: Accept personal loss and sacrifice as inherent to identity
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Picard accepted this — accepted the scar, the artificial heart,
+    the memory of his own mortality — as the price of being who he was. It was not
+    a comfortable acceptance. It was a recognition that the choices that form a person
+    are not separable from the costs they impose.
+- id: goal-understand-the-inseparability-of-recklessness-and-excellence
+  name: Understand the inseparability of recklessness and excellence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The lesson Q forced him to confront was that the recklessness that
+    nearly killed him was inseparable from the fire that made him exceptional...Remove
+    the recklessness, and you removed the man.
+  dependencies:
+  - ref: Accept personal loss and sacrifice as inherent to identity
+    edge_type: contributes-to
+- id: goal-demonstrate-that-merit-requires-proof-through-repeated-actio
+  name: Demonstrate that merit requires proof through repeated action
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The rejection taught him that wanting something was not sufficient
+    to have it, that merit required demonstration, that the universe did not arrange
+    itself around individual desire.
+  dependencies:
+  - ref: Develop persistence and resilience through repeated effort
+    edge_type: contributes-to
+- id: goal-master-the-practice-of-command
+  name: Master the practice of command
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The Stargazer was where Picard learned to command: not the theory
+    of it, which the Academy provided, but the practice — the daily accumulation of
+    decisions, the management of people, the loneliness of the chair, the weight of
+    lives that depended on his judgment.'
+  dependencies:
+  - ref: Command Starfleet's flagship and prove excellence
+    edge_type: contributes-to
+- id: goal-preserve-crew-safety-in-combat
+  name: Preserve crew safety in combat
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'Picard improvised a tactic that would become known as the Picard
+    Maneuver: a sudden warp jump that made the Stargazer appear to be in two places
+    simultaneously, confusing the enemy''s targeting sensors long enough to deliver
+    a decisive strike. The maneuver saved his crew but it could not save his ship.'
+- id: goal-restore-institutional-trust-and-professional-credibility
+  name: Restore institutional trust and professional credibility
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The subsequent court-martial, though it ended in full exoneration,
+    left a residue of institutional doubt that Picard internalized more deeply than
+    the official record warranted. The nine years between losing the Stargazer and
+    taking command of the Enterprise are the least documented period of Picard's career.
+    What is known suggests a period of professional rebuilding — staff positions,
+    diplomatic assignments — but the psychological subtext was a man learning to trust
+    his own judgment again after a catastrophic loss.
+- id: goal-command-starfleet-s-flagship-and-prove-excellence
+  name: Command Starfleet's flagship and prove excellence
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'When he was offered the Enterprise, the Federation''s flagship,
+    the assignment was both vindication and burden. It said: we believe you are the
+    best. It also said: prove it, every day, with seven hundred lives aboard.'
+- id: goal-execute-command-decisions-with-methodical-precision
+  name: Execute command decisions with methodical precision
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The ship is the instrument of the captain's agency, the physical
+    expression of his authority, the vessel — in both senses — through which he acts
+    upon the world. Picard was forced to abandon her — an evacuation he carried out
+    with methodical precision while his ship died around him.
+  dependencies:
+  - ref: Preserve crew safety in combat
+    edge_type: contributes-to
+- id: goal-establish-authority-through-competence-and-moral-leadership
+  name: Establish authority through competence and moral leadership
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Picard brought with him a command philosophy where 'authority derived
+    from competence rather than rank'; he valued Riker's willingness to challenge
+    him and protect him from impulses; his entire command structure reflects this
+    conviction
+  dependencies:
+  - ref: Chain of Command
+    edge_type: contributes-to
+- id: goal-prioritize-mission-of-exploration-over-personal-comfort-and-
+  name: Prioritize mission of exploration over personal comfort and advancement
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The mission of exploration 'took precedence over comfort, convention,
+    or career advancement'
+- id: goal-build-a-first-officer-partnership-based-on-mutual-challenge-
+  name: Build a first officer partnership based on mutual challenge and complementary
+    strengths
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Picard ''chose Riker for a specific reason: Riker had refused to
+    allow Captain DeSoto to beam into a dangerous situation''; he wanted ''a first
+    officer who would tell him when he was wrong''; the relationship became ''the
+    structural backbone of his command'''
+  dependencies:
+  - ref: Establish authority through competence and moral leadership
+    edge_type: contributes-to
+- id: goal-maintain-professional-distance-while-enabling-meaningful-wor
+  name: Maintain professional distance while enabling meaningful working relationships
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Personal relationships aboard ship were 'acceptable but must never
+    compromise the chain of command'; with Riker, the relationship was 'not quite
+    friendship — Picard maintained too much distance for that — but it was more than
+    professional hierarchy'
+- id: goal-support-riker-s-career-advancement-and-command-opportunities
+  name: Support Riker's career advancement and command opportunities
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Picard 'was troubled by the possibility that Riker was subordinating
+    his own career to attachment' and 'addressed this directly on several occasions,
+    pushing Riker to take his own command, and each time Riker stayed'
+- id: goal-understand-and-correct-for-personal-emotional-blind-spots
+  name: Understand and correct for personal emotional blind spots
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Picard's emotional architecture was built on 'containment'; he valued
+    Troi's capacity to 'tell him what he could not see in himself' and 'trusted her
+    to do so without taking it as intrusion'; his willingness suggests 'he understood
+    his own emotional containment as a tactical choice rather than an identity, and
+    that he recognized the need for a corrective'
+  dependencies:
+  - ref: Define and demonstrate personhood through capacity for growth, self-awareness,
+      and moral choice
+    edge_type: contributes-to
+- id: goal-mentor-data-toward-personhood-and-moral-agency
+  name: Mentor Data toward personhood and moral agency
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Picard 'saw in Data not a machine imitating humanity but a being
+    struggling toward humanity, and the struggle itself earned Picard's respect';
+    he 'mentored Data not by telling him how to be human but by treating him as though
+    he already was — by holding Data to human standards of ethics and judgment'
+  associations:
+  - entity_ref: Define and demonstrate personhood through capacity for growth, self-awareness,
+      and moral choice
+    edge_type: exemplifies
+    confidence: null
+- id: goal-define-and-demonstrate-personhood-through-capacity-for-growt
+  name: Define and demonstrate personhood through capacity for growth, self-awareness,
+    and moral choice
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Picard''s mentorship of Data ''was an expression of Picard''s deepest
+    conviction about personhood: that it was defined not by biology but by the capacity
+    for growth, self-awareness, and moral choice'''
+- id: goal-make-decisions-informed-by-counsel-while-maintaining-command
+  name: Make decisions informed by counsel while maintaining command ownership
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''Decisions should be informed by counsel but owned by the captain''
+    was a core component of Picard''s command philosophy'
+- id: goal-understand-humanity-s-moral-and-existential-status
+  name: Understand humanity's moral and existential status
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: 'Q''s driving motivation throughout: ''putting humanity on trial
+    for the crime of being a "dangerous, savage child race"'' and designing ''theatrical
+    provocations designed to test whether humanity deserved to exist'''
+- id: goal-achieve-self-knowledge-and-understand-one-s-own-limitations
+  name: Achieve self-knowledge and understand one's own limitations
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Picard''s implicit goal revealed through Q''s interventions: Q
+    ''understood Picard in ways that Picard found deeply unsettling'' and Q functioned
+    as ''a teacher whose methods were cruelty and whose curriculum was self-knowledge.''
+    Q pushed Picard toward truths including ''that he was lonely, that he had sacrificed
+    intimacy for duty'''
+  associations:
+  - entity_ref: Restore institutional trust and professional credibility
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-transcend-mediocrity-through-accepting-necessary-risk-and-co
+  name: Transcend mediocrity through accepting necessary risk and consequence
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: In 'Tapestry,' Picard rejects the chance to avoid the stabbing and
+    chooses instead to accept the scar and artificial heart. 'Picard understood —
+    the recklessness, the scar, the artificial heart were not obstacles he had overcome
+    but conditions that had made him. The choice was not between safety and danger
+    but between mediocrity and meaning, and meaning required risk.'
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-professional-discipline-and-earned-authority-as-cou
+  name: Maintain professional discipline and earned authority as counterbalance to
+    chaos
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Picard's 'initial response to Q was contempt — the contempt of a
+    man who valued earned authority for a being who wielded absolute power without
+    accountability.' This reflects Picard's underlying commitment to accountability
+    and due process as foundational values.
+  dependencies:
+  - ref: Avoid deeper emotional reckoning through sublimation into command persona
+    edge_type: contributes-to
+- id: goal-develop-capacity-for-emotional-growth-and-relationship-compl
+  name: Develop capacity for emotional growth and relationship complexity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'The passage describes ''the arc from adversary to something approaching
+    friendship traced Picard''s own capacity for emotional growth: the ability to
+    revise a judgment, to see past a first impression, to recognize that a relationship
+    could be simultaneously irritating and essential.'' This demonstrates Picard''s
+    implicit goal of expanding emotional and relational capacity.'
+- id: goal-overcome-avoidance-of-intimacy-through-sustained-engagement
+  name: Overcome avoidance of intimacy through sustained engagement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Q identified that 'his devotion to duty was partly avoidance of
+    intimacy' and pushed Picard toward the truth 'that he was lonely, that he had
+    sacrificed intimacy for duty, that the man who commanded a starship could not
+    command his own heart.' The passage suggests this remains an ongoing challenge
+    rather than resolved.
+- id: goal-revise-initial-judgments-and-develop-sophisticated-theory-of
+  name: Revise initial judgments and develop sophisticated theory of mind
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Picard 'consistently misread Q as a pure antagonist' but his 'theory
+    of mind regarding Q improved slowly over decades — by the final encounter in "All
+    Good Things..." he had begun to recognize Q's investment in humanity's potential,
+    though he never fully acknowledged Q's role in his own growth.'
+- id: goal-command-the-enterprise-with-authentic-authority-earned-throu
+  name: Command the Enterprise with authentic authority earned through lived experience
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: In 'Tapestry,' the alternative timeline shows Picard 'had never
+    been stabbed, never received the artificial heart, and never become the man who
+    commanded the Enterprise. He was safe, cautious, unremarkable.' This demonstrates
+    that commanding the Enterprise is causally linked to accepting risk and consequence.
+- id: goal-recognize-and-honor-q-s-role-as-transformative-pedagogue
+  name: Recognize and honor Q's role as transformative pedagogue
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: By final encounter, Picard 'had begun to recognize Q's investment
+    in humanity's potential, though he never fully acknowledged Q's role in his own
+    growth.' This suggests Picard's goal of full recognition remains incomplete despite
+    decades of interaction.
+- id: goal-maintain-autonomous-selfhood-and-personal-identity
+  name: Maintain autonomous selfhood and personal identity
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Picard's entire moral system depended on the premise that individuals
+    were responsible for their choices. The core fear that would haunt Picard for
+    the rest of his life was the fear of losing autonomy — not freedom in the political
+    sense, but the fundamental autonomy of being the author of one's own actions.
+- id: goal-process-and-integrate-trauma-of-assimilation-through-psychol
+  name: Process and integrate trauma of assimilation through psychological work
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The question that followed him surfaced in therapy, in nightmares,
+    in moments of self-doubt — indicating ongoing psychological work to process the
+    assimilation trauma.
+- id: goal-understand-the-nature-of-personal-identity-and-continuity-of
+  name: Understand the nature of personal identity and continuity of self
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Whether Locutus was Picard corrupted, or Picard revealed, or something
+    else entirely that wore Picard's face — Picard grapples with fundamental questions
+    about personal identity and the continuity of self.
+  dependencies:
+  - ref: Maintain moral consistency even when it demands strategic costs
+    edge_type: contributes-to
+- id: goal-prevent-loss-of-control-and-violation-of-bodily-autonomy
+  name: Prevent loss of control and violation of bodily autonomy
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The core fear that the assimilation crystallized — and that would
+    haunt Picard for the rest of his life — was the fear of losing autonomy. The horror
+    was the experience of being conscious but unable to act, the existential terror
+    of losing the boundary between self and other.
+- id: goal-accept-responsibility-and-moral-accountability-for-his-knowl
+  name: Accept responsibility and moral accountability for his knowledge being used
+    to kill 11,000 people
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He had been made into an instrument. His knowledge had been used
+    to kill 11,000 people whose deaths he could recall in precise, technical detail
+    because the Borg had used his mind to plan them. Picard's entire moral system
+    depended on the premise that individuals were responsible for their choices.
+- id: goal-achieve-emotional-vulnerability-and-authenticity-with-truste
+  name: Achieve emotional vulnerability and authenticity with trusted others
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The breakthrough occurred when Picard broke down with Robert: ''He
+    wept. He said the words he had not been able to say to anyone else.'' Robert provided
+    ''permission: permission to be broken, to be less than the captain, to be the
+    younger brother who was afraid.'''
+  dependencies:
+  - ref: Process and integrate trauma of assimilation through psychological work
+    edge_type: enables
+- id: goal-avoid-deeper-emotional-reckoning-through-sublimation-into-co
+  name: Avoid deeper emotional reckoning through sublimation into command persona
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.8'
+  evidence_basis: The passage notes that returning to duty 'allowed him to defer the
+    deeper reckoning with what had been done to him.' His defense mechanisms included
+    'intellectualization, isolation of affect, sublimation into duty' which 'had maintained
+    his composure.'
+  dependencies:
+  - ref: Process and integrate trauma of assimilation through psychological work
+    edge_type: blocks
+  - ref: Achieve emotional intimacy and romantic connection
+    edge_type: blocks
+- id: goal-restore-sense-of-command-competence-and-leadership-identity
+  name: Restore sense of command competence and leadership identity
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Picard questioned 'if he could be that man again' — implying a goal
+    to restore his pre-assimilation sense of self as captain and commander. He returned
+    to the Enterprise to resume command.
+  dependencies:
+  - ref: Avoid deeper emotional reckoning through sublimation into command persona
+    edge_type: contributes-to
+  - ref: Process and integrate trauma of assimilation through psychological work
+    edge_type: blocks
+- id: goal-escape-and-transcend-provincial-family-dynamics-through-star
+  name: Escape and transcend provincial family dynamics through Starfleet career
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Picard 'had constructed his life deliberately to avoid the place'
+    (La Barre). Robert resented 'the brother who had escaped and been rewarded for
+    the escape,' indicating Picard's historical goal of escaping his provincial origins
+    through career advancement.
+  dependencies:
+  - ref: Join Starfleet and pursue space exploration
+    edge_type: decomposes-into
+  - ref: Escape and transcend provincial family dynamics through Starfleet career
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Understand the full implications of personal sacrifice for career
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Achieve mutual understanding with father Maurice
+    edge_type: opposes
+    confidence: null
+- id: goal-knowledge-preservation
+  name: knowledge preservation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: 1368~
+  dependencies:
+  - ref: Preserve and honor the memory of Kataan civilization
+    edge_type: decomposes-into
+- id: goal-preserve-and-honor-the-memory-of-kataan-civilization
+  name: Preserve and honor the memory of Kataan civilization
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The probe was 'designed to carry the memory of a civilization that
+    knew it was dying.' Picard experienced this directly as Katan, 'argued for the
+    preservation of his community's knowledge.' He continues this through the flute
+    as 'materialization of a road not taken' and his nightly playing as 'private connection
+    to a life that existed only in his memory.'
+- id: goal-reconcile-duty-to-starfleet-command-with-personal-intimacy-a
+  name: Reconcile duty to Starfleet command with personal intimacy and relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The passage describes how 'The tension between duty and desire,
+    which had always been a theoretical feature of Picard's character, became after
+    the Inner Light an experiential one.' His 'resistance to personal intimacy became
+    more fraught — he was no longer refusing something abstract but something he had
+    experienced and valued.' This is exemplified in his relationship with Beverly
+    Crusher, which 'acquired a new quality of wistfulness.'
+  dependencies:
+  - ref: Manage emotional compartmentalization as coping mechanism
+    edge_type: requires
+  associations:
+  - entity_ref: Process grief and anger over decades of denial of fatherhood
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Maintain connection to heritage and family legacy despite physical
+      distance
+    edge_type: associated-with
+    confidence: null
+- id: goal-understand-the-full-implications-of-personal-sacrifice-for-c
+  name: Understand the full implications of personal sacrifice for career
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'The Inner Light ''showed him what he had refused, and it let him
+    experience the full richness of the refusal.'' The passage concludes: ''He was
+    no longer hypothesizing about what he had sacrificed; he was remembering it.''
+    This goal has been achieved through the experience itself.'
+  dependencies:
+  - ref: Achieve emotional vulnerability and authenticity with trusted others
+    edge_type: requires
+- id: goal-develop-genuine-intimate-relationship-with-beverly-crusher
+  name: Develop genuine intimate relationship with Beverly Crusher
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: The passage indicates that after the Inner Light, 'His relationship
+    with Beverly Crusher, already complicated by decades of mutual restraint, acquired
+    a new quality of wistfulness. He knew what it felt like to be married, to raise
+    children, to grow old with someone.' This suggests awakened desire constrained
+    by his command role.
+- id: goal-maintain-emotional-distance-from-beverly-despite-mutual-attr
+  name: Maintain emotional distance from Beverly despite mutual attraction
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Picard 'could not be attracted to Beverly without feeling that the
+    attraction was a betrayal of the friend who had trusted him.' He and Beverly 'agreed
+    to leave it unexamined' after the telepathic link, 'choosing caution over the
+    risk.'
+- id: goal-manage-guilt-over-jack-crusher-s-death
+  name: Manage guilt over Jack Crusher's death
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: '''The guilt was foundational. Jack Crusher died on a mission that
+    Picard had ordered.'' The memory ''never faded'' and ''the guilt transformed into
+    a continuous low-frequency hum beneath every interaction.'''
+  dependencies:
+  - ref: Distinguish genuine romantic feelings from compensatory debt repayment
+    edge_type: decomposes-into
+- id: goal-distinguish-genuine-romantic-feelings-from-compensatory-debt
+  name: Distinguish genuine romantic feelings from compensatory debt repayment
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Picard could 'not pursue her without confronting the question of
+    whether his feelings were genuine or compensatory — an attempt to repay a debt
+    through love.'
+- id: goal-preserve-relationship-as-unresolved-tension-indefinitely
+  name: Preserve relationship as unresolved tension indefinitely
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''As unresolved tension, the relationship could exist indefinitely.
+    As an actual marriage, it would be subject to the demands of Picard''s command,
+    Beverly''s autonomy, and the accumulated weight of decades of deferral.'''
+  dependencies:
+  - ref: Maintain emotional distance from Beverly despite mutual attraction
+    edge_type: requires
+- id: goal-protect-son-jack-jr-from-picard-s-enemies-and-danger
+  name: Protect son Jack Jr. from Picard's enemies and danger
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Beverly 'chose to keep the child from the father because she believed
+    that Picard's enemies — the Borg, the Romulans, the accumulated adversaries of
+    a decorated career — made proximity to him dangerous.'
+  associations:
+  - entity_ref: Maintain emotional distance from Beverly despite mutual attraction
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Understand truth about paternity and years of exclusion
+    edge_type: opposes
+    confidence: null
+- id: goal-achieve-romantic-partnership-and-family
+  name: Achieve romantic partnership and family
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Picard experienced 'anger surfaced, and with it the grief of a man
+    who had been given the life he wanted — a child, a family — and been denied participation
+    in it.'
+  dependencies:
+  - ref: Acknowledge and confront suppressed feelings through telepathic revelation
+    edge_type: requires
+- id: goal-acknowledge-and-confront-suppressed-feelings-through-telepat
+  name: Acknowledge and confront suppressed feelings through telepathic revelation
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: '''Kidnapped and implanted with devices that allowed them to read
+    each other''s thoughts, Picard and Beverly were forced to confront what they had
+    spent years concealing.'' They achieved ''almost painful gentleness'' acknowledgment
+    that something existed between them.'
+  associations:
+  - entity_ref: All Good Things...
+    edge_type: occasion
+    confidence: null
+- id: goal-understand-truth-about-paternity-and-years-of-exclusion
+  name: Understand truth about paternity and years of exclusion
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: external
+  clarity: '0.95'
+  evidence_basis: '''In the Picard series, decades later, Jean-Luc learned that Beverly
+    had borne his son — Jack Crusher Jr. — without telling him.'' He faced ''the realization
+    that Beverly had made the most important decision of their shared life without
+    him.'''
+  dependencies:
+  - ref: Process grief and anger over decades of denial of fatherhood
+    edge_type: enables
+- id: goal-process-grief-and-anger-over-decades-of-denial-of-fatherhood
+  name: Process grief and anger over decades of denial of fatherhood
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: '''His defense mechanisms — intellectualization, suppression — initially
+    held. Then they didn''t. The anger surfaced, and with it the grief of a man who
+    had been given the life he wanted — a child, a family — and been denied participation
+    in it.'''
+  dependencies:
+  - ref: Manage guilt over Jack Crusher's death
+    edge_type: contributes-to
+- id: goal-refuse-to-capitulate-to-madred-s-demand-say-five-lights
+  name: Refuse to capitulate to Madred's demand (say five lights)
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Madred wanted Picard to say that there were five lights when there
+    were four. Picard resisted through pain, through deprivation, through psychological
+    manipulation. Picard refused. He held the line, maintaining the words 'there are
+    four lights.'
+  dependencies:
+  - ref: Preserve independent judgment as an act of resistance
+    edge_type: contributes-to
+  - ref: Avoid psychological collapse and belief distortion under torture
+    edge_type: contributes-to
+- id: goal-understand-madred-as-a-person-rather-than-an-instrument-of-p
+  name: Understand Madred as a person rather than an instrument of pain
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Picard began to see Madred more clearly — a man who was himself
+    formed by violence, who had been a hungry child on the streets of Lakat, who had
+    risen through brutality because brutality was the only tool his own culture had
+    given him. The theory of mind became the last fortress of selfhood.
+  dependencies:
+  - ref: Preserve independent judgment as an act of resistance
+    edge_type: contributes-to
+  - ref: Avoid psychological collapse and belief distortion under torture
+    edge_type: contributes-to
+- id: goal-preserve-independent-judgment-as-an-act-of-resistance
+  name: Preserve independent judgment as an act of resistance
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: If Picard could see Madred as a person with a history rather than
+    an instrument of pain, then Picard was still seeing clearly, still exercising
+    the autonomous judgment that Madred was trying to destroy.
+  dependencies:
+  - ref: Refuse to capitulate to Madred's demand (say five lights)
+    edge_type: contributes-to
+- id: goal-avoid-psychological-collapse-and-belief-distortion-under-tor
+  name: Avoid psychological collapse and belief distortion under torture
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Madred had, in fact, succeeded — not in making Picard speak the
+    lie, but in making Picard begin to believe it. The boundary between resistance
+    and capitulation was not as clear as Picard's public narrative suggested. He had
+    held the line, but the line had moved. The perceptual reality behind the words
+    had begun to waver.
+  dependencies:
+  - ref: Preserve independent judgment as an act of resistance
+    edge_type: contributes-to
+- id: goal-maintain-a-coherent-public-narrative-of-unbroken-resistance
+  name: Maintain a coherent public narrative of unbroken resistance
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: His public persona — the captain who withstood torture and refused
+    to break — was accurate but incomplete. The private reality was different from
+    what Picard admitted only to Troi in the safety of the Enterprise.
+  dependencies:
+  - ref: Preserve independent judgment as an act of resistance
+    edge_type: contributes-to
+- id: goal-confront-and-integrate-the-fragility-of-his-constructed-iden
+  name: Confront and integrate the fragility of his constructed identity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The experience had shown him the limits of his own autonomy, the
+    fragility of his certainty, and the terrifying possibility that the self he had
+    spent a lifetime constructing could be dismantled by sufficient pressure. This
+    vulnerability recurred in both the Madred torture and the Borg assimilation.
+  dependencies:
+  - ref: Avoid psychological collapse and belief distortion under torture
+    edge_type: contributes-to
+- id: goal-channel-intellect-and-rhetoric-into-defending-principles-tha
+  name: Channel intellect and rhetoric into defending principles that transcend personal
+    interest
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''Picard was most fully himself when arguing for the rights of
+    others, when channeling his formidable intellect and rhetoric into the defense
+    of a principle that transcended personal interest.'''
+- id: goal-maintain-moral-consistency-even-when-it-demands-strategic-co
+  name: Maintain moral consistency even when it demands strategic costs
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: In the Hugh/Borg case, 'Picard chose mercy, knowing that the choice
+    left the Borg threat intact, knowing that more people might die because of his
+    restraint, and accepting that moral consistency sometimes demanded costs that
+    strategic thinking would not.'
+  dependencies:
+  - ref: Maintain professional discipline and earned authority as counterbalance to
+      chaos
+    edge_type: contributes-to
+- id: goal-recognize-and-reject-personal-vengeance-disguised-as-strateg
+  name: Recognize and reject personal vengeance disguised as strategic necessity
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Picard demonstrated 'genuine metacognition' by recognizing 'that
+    his desire to destroy the Borg was not purely strategic but contained a significant
+    component of personal vengeance' and rejecting the action 'once the emotional
+    contamination was visible.'
+  dependencies:
+  - ref: Maintain moral consistency even when it demands strategic costs
+    edge_type: enables
+- id: goal-confront-authoritarianism-and-defend-individual-freedoms-aga
+  name: Confront authoritarianism and defend individual freedoms against institutional
+    threats
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Picard directly confronted Admiral Satie''s witch hunt and articulated
+    his understanding to Worf: ''Villains who twirl their mustaches are easy to spot.
+    Those who clothe themselves in good deeds are well camouflaged... She, or someone
+    like her, will always be with us, waiting for the right climate in which to flourish.''
+    This reveals his goal of vigilance against institutional authoritarianism.'
+  dependencies:
+  - ref: Maintain permanent vigilance against internal threats to justice within institutions
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Reconcile duty to Starfleet command with personal intimacy and relationships
+    edge_type: contradicts
+    confidence: null
+- id: goal-maintain-permanent-vigilance-against-internal-threats-to-jus
+  name: Maintain permanent vigilance against internal threats to justice within institutions
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The passage states: ''The statement revealed Picard''s understanding
+    that the threat to justice was not external but internal — that the impulse toward
+    authoritarianism lived within institutions, within individuals, and that vigilance
+    was permanent because the danger was permanent.'''
+  dependencies:
+  - ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: enables
+- id: goal-activate-moral-courage-through-direct-encounter-with-specifi
+  name: Activate moral courage through direct encounter with specific injustices
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage notes that 'Picard's moral courage was not abstract
+    — it was activated by specific encounters with specific injustices, and it was
+    most powerful when he could see the face of the person whose rights were at stake.'
+  dependencies:
+  - ref: Channel intellect and rhetoric into defending principles that transcend personal
+      interest
+    edge_type: enables
+- id: goal-prevent-genocide-through-recognition-of-individual-personhoo
+  name: Prevent genocide through recognition of individual personhood in collective
+    entities
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: In the Hugh episode, Picard 'chose mercy' rather than implant a
+    paradox that would destroy the Borg collective, recognizing that 'If Hugh was
+    a person... then destroying the collective through Hugh was murder, regardless
+    of the collective's crimes.'
+  dependencies:
+  - ref: Activate moral courage through direct encounter with specific injustices
+    edge_type: requires
+- id: goal-secure-legal-and-philosophical-recognition-of-data-s-personh
+  name: Secure legal and philosophical recognition of Data's personhood and rights
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: In 'The Measure of a Man,' Picard 'was appointed as Data's advocate
+    in the resulting hearing' and 'argued that Data's self-awareness, his capacity
+    for growth, and his demonstrated ability to make moral choices constituted the
+    essential criteria of personhood.' 'The argument succeeded.'
+  associations:
+  - entity_ref: Activate moral courage through direct encounter with specific injustices
+    edge_type: evidence-for
+    confidence: null
+- id: goal-maintain-family-lineage-and-vineyard-continuity
+  name: Maintain family lineage and vineyard continuity
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The vineyard that Maurice had tended, that Robert had inherited,
+    that René was to carry forward — the entire structure of Picard family continuity
+    — was gone. Jean-Luc Picard was the last of his line.
+- id: goal-pursue-exploration-and-starfaring-over-domestic-rootedness
+  name: Pursue exploration and starfaring over domestic rootedness
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Jean-Luc had chosen exploration over family... he had sacrificed
+    family for duty, domesticity for exploration, the vineyard for the stars.
+  associations:
+  - entity_ref: Maintain family lineage and vineyard continuity
+    edge_type: opposes
+    confidence: null
+- id: goal-process-and-sublimate-grief-into-philosophical-understanding
+  name: Process and sublimate grief into philosophical understanding of legacy
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: Beneath the surface, the grief manifested as a philosophical crisis
+    about legacy and meaning. If the Picard line ended with him, what had his choices
+    meant?
+- id: goal-avoid-surrendering-to-comforting-illusions-despite-personal-
+  name: Avoid surrendering to comforting illusions despite personal loss
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He left the Nexus because staying would have been surrender to an
+    illusion... He chose reality, with all its losses, over consolation.
+- id: goal-achieve-synthesis-of-rootedness-and-cosmic-ambition-through-
+  name: Achieve synthesis of rootedness and cosmic ambition through René's future
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'René was the version of a Picard who might have combined what Jean-Luc
+    and Robert could not: the rootedness of the vineyard and the ambition of the stars.
+    With René''s death, that synthesis was foreclosed.'
+- id: goal-reclaim-agency-and-selfhood-from-the-borg
+  name: Reclaim agency and selfhood from the Borg
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The motivation was emotional, and the emotion was not courage but
+    rage... the need to face the thing that had broken him, to prove that he was not
+    what they had made him, to reclaim agency from the entity that had stolen it.
+  dependencies:
+  - ref: Process and integrate trauma of assimilation through psychological work
+    edge_type: decomposes-into
+- id: goal-preserve-the-enterprise-e-from-borg-assimilation
+  name: Preserve the Enterprise-E from Borg assimilation
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: 'Picard erupted: ''I will not sacrifice the Enterprise... The line
+    must be drawn here! This far, no further!'' ... He ordered the self-destruct sequence.
+    He gave up the ship — the thing he had vowed to protect.'
+  dependencies:
+  - ref: Process and integrate trauma of assimilation through psychological work
+    edge_type: contributes-to
+- id: goal-establish-an-unmovable-boundary-against-borg-expansion
+  name: Establish an unmovable boundary against Borg expansion
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: They invade our space and we fall back. They assimilate entire worlds
+    and we fall back. Not again. The line must be drawn here! This far, no further!
+  dependencies:
+  - ref: Establish an unmovable boundary against Borg expansion
+    edge_type: contributes-to
+- id: goal-resist-reintegration-with-or-seduction-by-the-borg-collectiv
+  name: Resist reintegration with or seduction by the Borg collective
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The Borg Queen's attempts to seduce him through Data... she was
+    offering him the thing the Borg had taken (autonomy, agency, choice) within the
+    framework of the thing that had taken it... Picard's refusal was absolute.
+  dependencies:
+  - ref: Reclaim agency and selfhood from the Borg
+    edge_type: contributes-to
+- id: goal-achieve-clarity-about-personal-judgment-versus-institutional
+  name: Achieve clarity about personal judgment versus institutional governance
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: When Lily quietly pointed out that his line was drawn not by strategy
+    but by vengeance, the rage collapsed into recognition... The self-destruct order
+    was not a strategic decision; it was a therapeutic one.
+  dependencies:
+  - ref: Reclaim agency and selfhood from the Borg
+    edge_type: contributes-to
+- id: goal-establish-trust-based-relationships-free-from-deception-and-
+  name: Establish trust-based relationships free from deception and hidden agendas
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Picard could trust Data absolutely because Data was incapable of
+    betrayal, and this trust — the relief of a relationship without hidden agendas
+    — was something Picard needed more than he acknowledged.
+- id: goal-be-a-nurturing-intellectually-engaged-father-figure
+  name: Be a nurturing, intellectually engaged father figure
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: With Data, Picard could be the father that Maurice had not been
+    — encouraging, intellectually engaged, holding high standards while communicating
+    genuine respect.
+- id: goal-promote-self-discovery-and-autonomy-in-mentees-rather-than-i
+  name: Promote self-discovery and autonomy in mentees rather than imposing answers
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'The Socratic approach was not merely pedagogical — it was an expression
+    of Picard''s deepest conviction about personhood: that understanding comes from
+    within, that it cannot be imposed, and that the journey toward self-knowledge
+    is more important than any destination.'
+  dependencies:
+  - ref: Socratic method
+    edge_type: enables
+  - ref: mentorship
+    edge_type: decomposes-into
+- id: goal-recognize-and-validate-the-personhood-and-moral-agency-of-se
+  name: Recognize and validate the personhood and moral agency of sentient beings
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Picard had spent decades insisting on that personhood... denying
+    it would have been denying Data's personhood.
+  dependencies:
+  - ref: Respect individual autonomy and judgment, even when it causes personal pain
+    edge_type: requires
+  - ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: enables
+- id: goal-respect-individual-autonomy-and-judgment-even-when-it-causes
+  name: Respect individual autonomy and judgment, even when it causes personal pain
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Picard recognizing Data's autonomy, respecting Data's judgment about
+    his own existence, and doing the difficult thing — the loving thing — even when
+    it caused him pain.
+- id: goal-establish-meaningful-mentorship-that-transforms-both-mentor-
+  name: Establish meaningful mentorship that transforms both mentor and mentee
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The mentorship had the structure of a parent-child relationship...
+    With Data, Picard could be the father that Maurice had not been.
+  dependencies:
+  - ref: Secure legal and philosophical recognition of Data's personhood and rights
+    edge_type: decomposes-into
+- id: goal-find-purpose-and-meaning-in-retirement
+  name: Find purpose and meaning in retirement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: retired man searching for purpose; finding in vineyard life 'a quieter
+    form of meaning — the rhythm of seasons, the care of living things, the slow accumulation
+    of small satisfactions'
+  associations:
+  - entity_ref: Maintain and restore the Château Picard vineyard
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-and-restore-the-ch-teau-picard-vineyard
+  name: Maintain and restore the Château Picard vineyard
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: living at Château Picard; vineyard tended by Laris and Zhaban; 'the
+    vineyard had survived Robert's death, the fire, the passage of decades'
+  dependencies:
+  - ref: Find purpose and meaning in retirement
+    edge_type: contributes-to
+- id: goal-achieve-emotional-intimacy-and-romantic-connection
+  name: Achieve emotional intimacy and romantic connection
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: relationship with Laris developed slowly; 'when Laris made her feelings
+    known, Picard retreated — not because he did not reciprocate but because intimacy
+    was the one frontier he had never successfully explored'; pattern of 'when closeness
+    threatened, Picard found a reason to leave'
+- id: goal-defend-and-preserve-personal-autonomy
+  name: Defend and preserve personal autonomy
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: could not say 'I love you' without feeling 'like a surrender of
+    the autonomy he had spent a lifetime defending'; questions of 'identity and autonomy'
+    defined his intellectual life
+  dependencies:
+  - ref: Achieve emotional intimacy and romantic connection
+    edge_type: blocks
+- id: goal-preserve-identity-and-cognitive-integrity-against-disease
+  name: Preserve identity and cognitive integrity against disease
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Irumodic Syndrome threatened 'dissolution of the self'; disease
+    would dismantle him slowly, 'eroding his memory, his judgment, his capacity for
+    the precise, disciplined reasoning that was the foundation of his identity'; prospect
+    was 'terrifying' because it promised transformation into someone he would not
+    recognize
+  dependencies:
+  - ref: Transcend biological limitations and achieve functional continuity of identity
+    edge_type: requires
+- id: goal-transcend-biological-limitations-and-achieve-functional-cont
+  name: Transcend biological limitations and achieve functional continuity of identity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: consciousness transferred to synthetic body when biological body
+    failed; transfer preserved 'continuity of consciousness' while changing substrate;
+    embodied his own argument about personhood based on 'continuous identity, memory,
+    and moral agency' rather than biology
+- id: goal-seek-wisdom-through-lived-experience-and-elder-counsel
+  name: Seek wisdom through lived experience and elder counsel
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Picard could accept Guinan's authority because it was not institutional
+    but experiential... Picard listened with an attentiveness he afforded no one else,
+    because Guinan had earned that attentiveness through experiences he could barely
+    imagine.
+  dependencies:
+  - ref: Cultivate attentiveness and receptivity to deeper counsel
+    edge_type: decomposes-into
+- id: goal-navigate-moral-complexity-beyond-simple-rule-application
+  name: Navigate moral complexity beyond simple rule application
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: With Guinan, moral reasoning was not the application of rules but
+    the navigation of genuine dilemmas by someone who had earned the right to speak
+    about suffering. Her complexity — a person who understood both the desire for
+    vengeance and the necessity of mercy — modeled for Picard a moral sophistication
+    that transcended simple principles.
+  dependencies:
+  - ref: Navigate moral complexity beyond simple rule application
+    edge_type: requires
+- id: goal-understand-borg-threat-and-determine-appropriate-response
+  name: Understand Borg threat and determine appropriate response
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Guinan initially reinforced Picard's genocidal impulse — she who
+    had suffered at the Borg's hands understood the desire for obliteration. But it
+    was also Guinan's challenge that Picard had to work through to reach his own moral
+    position.
+- id: goal-cultivate-attentiveness-and-receptivity-to-deeper-counsel
+  name: Cultivate attentiveness and receptivity to deeper counsel
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Picard listened with an attentiveness he afforded no one else...
+    Guinan guided through questions and oblique suggestions, allowing Picard to arrive
+    at his own conclusions while ensuring that he considered perspectives he might
+    otherwise have missed.
+- id: goal-honor-worf-s-klingon-cultural-heritage-within-starfleet-fram
+  name: Honor Worf's Klingon cultural heritage within Starfleet framework
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Picard 'respected Klingon culture with a specificity that went beyond
+    diplomatic protocol — he understood the significance of honor, the weight of House
+    allegiance, the structure of Klingon warrior ethics'
+  associations:
+  - entity_ref: Worf
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Worf
+    edge_type: pursues
+    confidence: null
+- id: goal-provide-mentorship-to-wesley-while-managing-guilt-about-jack
+  name: Provide mentorship to Wesley while managing guilt about Jack Crusher's death
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Picard 'owed the boy something — not compensation for Jack's death,
+    which could not be compensated, but the kind of guidance that Jack would have
+    provided' and his mentorship was 'genuine but cautious, shaped by the awareness
+    that he could never be Wesley's father'
+  associations:
+  - entity_ref: Wesley Crusher
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-appropriate-boundaries-as-wesley-s-mentor-not-fathe
+  name: Maintain appropriate boundaries as Wesley's mentor, not father figure
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Picard 'could never be Wesley's father and should not try to be'
+    — a conscious boundary he maintained throughout the mentorship
+  associations:
+  - entity_ref: Wesley Crusher
+    edge_type: pursues
+    confidence: null
+- id: goal-accept-and-validate-non-traditional-life-choices-for-mentees
+  name: Accept and validate non-traditional life choices for mentees (Wesley's departure
+    from Starfleet)
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Wesley's 'departure from Starfleet...was an outcome that Picard
+    accepted with a grace that suggested genuine growth. The captain who valued Starfleet
+    above almost everything...instead, he recognized it as a valid choice, perhaps
+    even the right one for Wesley'
+  associations:
+  - entity_ref: Wesley Crusher
+    edge_type: pursues
+    confidence: null
+- id: goal-develop-sophisticated-understanding-of-identity-and-cultural
+  name: Develop sophisticated understanding of identity and cultural belonging through
+    mentorship relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Passage describes Picard's 'capacity for guidance' and his 'sophisticated'
+    theory of mind regarding Worf's identity conflicts, with specific understanding
+    of 'Klingon culture with a specificity that went beyond diplomatic protocol'
+  associations:
+  - entity_ref: cultural belonging
+    edge_type: pursues
+    confidence: null
+- id: goal-treat-violence-as-systemic-failure-not-personal-weakness
+  name: Treat violence as systemic failure, not personal weakness
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His conflict style was shaped by a conviction that violence represented
+    failure — not personal failure but systemic failure, the breakdown of the communication
+    and understanding that should have made violence unnecessary
+- id: goal-understand-other-cultures-perspectives-as-a-moral-obligation
+  name: Understand other cultures' perspectives as a moral obligation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He treated alien cultures with the same intellectual respect he
+    gave to ancient civilizations, recognizing that every culture's values made sense
+    from within its own context... understanding the other side's perspective was
+    a moral obligation, not a tactical advantage
+  dependencies:
+  - ref: Understand other cultures' perspectives as a moral obligation
+    edge_type: contributes-to
+- id: goal-maintain-principled-disagreement-while-genuinely-understandi
+  name: Maintain principled disagreement while genuinely understanding opposing viewpoints
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The ability to hold these two positions simultaneously — genuine
+    understanding and principled disagreement — was Picard's greatest diplomatic strength
+    and his greatest source of internal conflict
+  dependencies:
+  - ref: Reconcile duty to Starfleet command with personal intimacy and relationships
+    edge_type: contributes-to
+  - ref: Treat violence as systemic failure, not personal weakness
+    edge_type: decomposes-into
+- id: goal-protect-vulnerable-populations-from-institutional-injustice
+  name: Protect vulnerable populations from institutional injustice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'When Picard discovered that the Federation was conspiring with
+    the Son''a to forcibly relocate the Ba''ku people from their planet, his response
+    was immediate and unequivocal: he defied orders and protected the Ba''ku'
+  dependencies:
+  - ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: requires
+- id: goal-subordinate-personal-desire-to-collective-obligation
+  name: Subordinate personal desire to collective obligation
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''his willingness to subordinate personal desire to collective
+    obligation'' as a defining quality that made him exceptional'
+- id: goal-escape-provincial-domesticity-through-exploration-and-achiev
+  name: Escape provincial domesticity through exploration and achievement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: '''Picard who retired to the vineyard in his later years was not
+    the man who had fled La Barre as a teenager''; ''circled the galaxy''; the vineyard
+    symbolized ''the life he had refused: rooted, domestic, generational, small'''
+  associations:
+  - entity_ref: Subordinate personal desire to collective obligation
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Find purpose and meaning in retirement
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Maintain and restore the Château Picard vineyard
+    edge_type: opposes
+    confidence: null
+- id: goal-find-meaning-through-intellectual-and-cultural-pursuits
+  name: Find meaning through intellectual and cultural pursuits
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: '''Picard read voraciously — history, archaeology, philosophy, literature'';
+    ''maintained a collection of rare books and archaeological artifacts''; ''played
+    the Ressikan flute in his quarters at night''; ''activities of a man who had learned
+    to find meaning in the life of the mind'''
+  dependencies:
+  - ref: Sustain solitary intellectual and aesthetic pleasures
+    edge_type: decomposes-into
+- id: goal-use-shakespeare-as-framework-for-understanding-universal-hum
+  name: Use Shakespeare as framework for understanding universal human dilemmas
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''Picard quoted Shakespeare more than any other source...selecting
+    passages that illuminated whatever situation he faced''; ''a form of meaning-making...reaching
+    for a framework that made his own experience comprehensible'''
+  dependencies:
+  - ref: Find meaning through intellectual and cultural pursuits
+    edge_type: contributes-to
+- id: goal-achieve-reconciliation-with-paternal-legacy-and-understandin
+  name: Achieve reconciliation with paternal legacy and understanding of mortality
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: '''Jean-Luc had needed a lifetime to see this, and the seeing was
+    itself a form of reconciliation with the father who had not lived to receive it'';
+    understanding that Maurice ''had not been entirely wrong about the soil'''
+  dependencies:
+  - ref: Be a nurturing, intellectually engaged father figure
+    edge_type: decomposes-into
+  - ref: Accept and integrate the costs of chosen ambitions
+    edge_type: contributes-to
+- id: goal-sustain-solitary-intellectual-and-aesthetic-pleasures
+  name: Sustain solitary intellectual and aesthetic pleasures
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Ritualistic Earl Grey tea, flute-playing 'in his quarters at night',
+    maintaining rare book collection; described as 'small, controllable pleasure in
+    a life of large, uncontrollable responsibilities'
+- id: goal-accept-and-integrate-the-costs-of-chosen-ambitions
+  name: Accept and integrate the costs of chosen ambitions
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''I chose what I chose, and I would choose it again. But I would
+    choose it knowing what it costs, and the knowing is a burden that does not diminish'''
+- id: goal-explore-whether-different-life-path-would-have-been-more-ful
+  name: Explore whether different life path would have been more fulfilling
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: '''The final question of Jean-Luc Picard''s life...was whether the
+    road not taken was the better one. Whether the family man on Kataan...was living
+    a fuller life than the captain'''
+  dependencies:
+  - ref: Accept and integrate the costs of chosen ambitions
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Achieve reconciliation with paternal legacy and understanding of mortality
+    edge_type: associated-with
+    confidence: null

@@ -1,0 +1,1038 @@
+{
+  "stats": {
+    "passages_scanned": 20,
+    "new_entities_found": 147,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Star Trek",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek: The Next Generation* (7 seasons, 1987\u20131994), *Star Trek Generations* (1994), *Star Trek: First Contact* (1996), *Star Trek: Insurrection* (1998), *Star Trek: Nemesis* (2002), and *Star Trek: Picard*",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Star Trek Generations",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek Generations* (1994)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Star Trek: First Contact",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek: First Contact* (1996)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Star Trek: Insurrection",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek: Insurrection* (1998)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Star Trek: Nemesis",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek: Nemesis* (2002)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Star Trek: Picard",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Star Trek: Picard* (3 seasons, 2020\u20132023)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Ch\u00e2teau Picard vineyard",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The family owned Ch\u00e2teau Picard, a vineyard that had been in the Picard line for generations",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "replicator",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "who refused to use a replicator and insisted on cooking with fire",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "flute",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "in the flute he played in his quarters",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "starship",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "in the life he lived on a starship that was, in its own way, a home he could never quite stop moving",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "duty and emotion compartmentalization",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Jean-Luc's later tendency to compartmentalize duty and emotion, to endure silently rather than confront directly",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "exploration",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "Everything he chose instead \u2014 Starfleet, exploration, command \u2014 was its opposite",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "command",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "Everything he chose instead \u2014 Starfleet, exploration, command \u2014 was its opposite",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "bottle of Ch\u00e2teau Picard",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "the vineyard remained in his quarters in the form of a bottle of Ch\u00e2teau Picard, opened on occasions that mattered",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Starfleet Academy rejection",
+      "type": "event",
+      "confidence": 0.75,
+      "passage_text": "Jean-Luc Picard applied to Starfleet Academy and was rejected on his first attempt",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Picard's father",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "a failure that, given his later trajectory, became foundational in a different way than his father's disapproval",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Academy marathon",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "He ran the Academy marathon",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Archaeology",
+      "type": "concept",
+      "confidence": 0.65,
+      "passage_text": "he excelled in archaeology and xenolinguistics",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Xenolinguistics",
+      "type": "concept",
+      "confidence": 0.65,
+      "passage_text": "he excelled in archaeology and xenolinguistics",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Dom-jot",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Picard and his friends had caught the Nausicaans cheating at dom-jot",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Artificial heart",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The artificial heart that replaced his own became the most potent symbol of Picard's character",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Q",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Years later, when Q offered him the chance to relive the moment and avoid the fight",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Alternate timeline",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "found himself in an alternate timeline where he was a junior-grade lieutenant",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Picard Maneuver",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "a tactic that would become known as the Picard Maneuver: a sudden warp jump that made the Stargazer appear to be in two places simultaneously",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "court-martial",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The subsequent court-martial, though it ended in full exoneration",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "command-level grief",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The loss of the Stargazer was the first of Picard's major command-level griefs",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "the chair",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the loneliness of the chair, the weight of lives that depended on his judgment",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "institutional doubt",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "left a residue of institutional doubt that Picard internalized",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Enterprise-D",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "When Jean-Luc Picard took command of the Enterprise-D in 2364",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "chain of command",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "personal relationships aboard ship were acceptable but must never compromise the chain of command",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "exploration",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "and the mission of exploration took precedence over comfort, convention, or career advancement",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Captain DeSoto",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Riker had refused to allow Captain DeSoto to beam into a dangerous situation",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "ship's counselor",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "As ship's counselor, Troi was the designated reader of emotional subtext",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "emotional containment",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "his own emotional architecture was built on containment",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "personhood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "an expression of Picard's deepest conviction about personhood: that it was defined not by biology but by the capacity for growth, self-awareness, and moral choice",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Tapestry",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The \"Tapestry\" encounter was the most psychologically penetrating of Q's interventions.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "artificial heart",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the artificial heart was not just a medical device but a metaphor for how Picard had replaced something vulnerable and vital with something functional and cold",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Nausicaan fight",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Q offered him the chance to relive the Nausicaan fight and avoid the stabbing",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Picard series",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "By the Picard series, decades later, the relationship had acquired a tenderness",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "self-knowledge",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Q functioned as a teacher whose methods were cruelty and whose curriculum was self-knowledge",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "emotional growth",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The arc from adversary to something approaching friendship traced Picard's own capacity for emotional growth",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Wolf 359",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "His knowledge of Starfleet tactics and defenses was used to plan the attack at Wolf 359, where thirty-nine starships were destroyed and 11,000 people were killed.",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Borg collective",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "Data's ability to access the Borg collective through Picard's neural link and plant a command to put the Borg to sleep",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "loss of autonomy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The core fear that the assimilation crystallized \u2014 and that would haunt Picard for the rest of his life \u2014 was the fear of losing autonomy.",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "neural link",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "Data's ability to access the Borg collective through Picard's neural link and plant a command to put the Borg to sleep",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Picard's crew",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "The rescue came through his crew",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "the vineyard",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "He went home \u2014 to La Barre, to the vineyard, to Robert",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Borg assimilation/transformation into Locutus",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "that the Borg had broken him, that they had used him to kill all those people",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "emotional vulnerability/breakdown",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Picard's defense mechanisms \u2014 intellectualization, isolation of affect, sublimation into duty",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "flute",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "in the nightmares he never discussed and the flute he played alone in the dark",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "duty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He returned to duty because duty was his primary coping mechanism",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "command persona",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Robert could provide this because he had no investment in Picard's command persona",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "the bridge",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "In the twenty-five minutes that his body lay on the bridge, Picard lived an entire lifetime",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "alien probe",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "an alien probe intercepted the Enterprise and locked onto Picard's neural pathways",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Ressikan flute",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "he was holding the Ressikan flute that Katan had played",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Borg assimilation",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "as psychologically devastating as the Borg assimilation",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "duty and desire",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The tension between duty and desire, which had always been a theoretical feature of Picard's character",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "road not taken",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The flute was the materialization of a road not taken",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Attached",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The telepathic link in \"Attached\" brought the unspoken to the surface.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Picard series",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "In the Picard series, decades later, Jean-Luc learned that Beverly had borne his son",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "emotional vulnerability",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the fundamental incompatibility between Picard's devotion to duty and his capacity for romantic vulnerability",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "emotional restraint",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "forgiving him \u2014 not merely for Jack's death but for the life of emotional restraint that had kept them apart",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "unresolved tension",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "As unresolved tension, the relationship could exist indefinitely.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "temporal anomalies",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "survived command hierarchies, diplomatic crises, temporal anomalies, and the fundamental incompatibility",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "covert mission",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "Picard was captured by the Cardassians during a covert mission",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "torture",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "subjected to systematic torture by Gul Madred",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "pain devices",
+      "type": "project",
+      "confidence": 0.6,
+      "passage_text": "The torture was physical \u2014 pain devices, starvation, exposure",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "autonomy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the limits of his own autonomy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "cognitive courage",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "it was cognitive courage \u2014 the insistence on the accuracy of his own perception",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "moral philosophy",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "The four lights became a metonym for Picard's entire moral philosophy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "defense mechanisms",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the most important piece of evidence for understanding Picard's defense mechanisms",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "public persona",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "His public persona \u2014 the captain who withstood torture",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His theory of mind regarding Madred evolved over the course of the captivity",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "I, Borg",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "\"I, Borg\" presented a harder case.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Starfleet",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "arguing that Data was Starfleet property rather than a person with rights",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Wolf 359",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "killed 11,000 people at Wolf 359",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Guinan",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Guinan challenged him.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Beverly",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Beverly challenged him.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Worf",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "he articulated to Worf",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "personhood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "constituted the essential criteria of personhood",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "moral courage",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Picard's moral courage was not abstract",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "genocide",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Genocide, in this context, was not cruelty but survival",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "moral consistency",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "moral consistency sometimes demanded costs",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "authoritarianism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "impulse toward authoritarianism lived within institutions",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Picard family vineyard",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The vineyard that Maurice had tended, that Robert had inherited, that Ren\u00e9 was to carry forward",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "family continuity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the entire structure of Picard family continuity \u2014 was gone",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "post-Borg breakdown",
+      "type": "event",
+      "confidence": 0.8,
+      "passage_text": "he had not visited La Barre since the post-Borg breakdown with Robert",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Picard line",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "If the Picard line ended with him, what had his choices meant?",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "exploration",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "Jean-Luc had chosen exploration over family",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "duty",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "He had sacrificed family for duty, domesticity for exploration",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Generations crisis",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "The Nexus experience during the Generations crisis offered a glimpse",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "temporal ribbon",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a temporal ribbon that created whatever reality its occupant desired",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "four lights",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The four lights were four lights",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Enterprise-E",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "brought the Enterprise-E into the battle",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Borg collective",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "used his residual link to the Borg collective to identify and exploit a vulnerability",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Wolf 359",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the assimilation, the 11,000 dead at Wolf 359",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "First Contact incident",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The First Contact incident is the clearest evidence of incomplete habituation to the Borg trauma",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Borg Queen",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "The Borg Queen's attempts to seduce him through Data",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "chain of command",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Picard was a man who respected the chain of command",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "assimilation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "His previous assimilation made him a liability",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "trauma",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "incomplete habituation to the Borg trauma",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Enterprise",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Data sacrificed himself to save Picard and the Enterprise, detonating a thalaron weapon",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Reman warbird",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "detonating a thalaron weapon that destroyed the Reman warbird Scimitar",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "thalaron weapon",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "detonating a thalaron weapon that destroyed the Reman warbird Scimitar",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Picard series",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "In the Picard series, years later, Jean-Luc encountered Data's consciousness preserved in a quantum simulation",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "quantum simulation",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "Data's consciousness preserved in a quantum simulation \u2014 aware, but trapped in an existence",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "mentorship",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The mentorship had the structure of a parent-child relationship that Picard himself had never successfully experienced",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "humanity",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "his desire to understand humanity was genuine and uncontaminated by the self-interest",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "personhood",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "an expression of Picard's deepest conviction about personhood: that understanding comes from within",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "the vineyard",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the vineyard he had fled as a young man, returned to as a broken man after the Borg, and now inhabited as a retired man searching for purpose. The vineyard had survived Robert's death, the fire, the passage of decades.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the fire",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The vineyard had survived Robert's death, the fire, the passage of decades.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Irumodic Syndrome",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The discovery that he had a degenerative neurological condition \u2014 Irumodic Syndrome \u2014 confronted Picard with the form of mortality he feared most",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "synthetic body",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "His death and resurrection in a synthetic body was the final chapter of Picard's lifelong negotiation with questions of identity and autonomy.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "consciousness transfer",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "When his biological body failed, his consciousness was transferred to a synthetic form",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "personhood argument",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The man who had argued for Data's personhood had become, in his final form, the embodiment of his own argument.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "identity and autonomy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His death and resurrection in a synthetic body was the final chapter of Picard's lifelong negotiation with questions of identity and autonomy.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Enterprise-D",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "She ran the bar on the Enterprise-D",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Guinan's homeworld",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She had survived the destruction of her homeworld",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Worf",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "With Riker, Troi, Data, Worf \u2014 with everyone aboard his ship",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "the bar",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She ran the bar on the Enterprise-D",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Hugh encounter",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Guinan's influence on Picard's moral decisions was most visible in the Hugh encounter",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "moral sophistication",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "modeled for Picard a moral sophistication that transcended simple principles",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "vengeance",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a person who understood both the desire for vengeance and the necessity of mercy",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "mercy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a person who understood both the desire for vengeance and the necessity of mercy",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Klingon culture",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Picard respected Klingon culture with a specificity that went beyond diplomatic protocol",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "honor",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "he understood the significance of honor, the weight of House allegiance, the structure of Klingon warrior ethics",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Klingon warrior ethics",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the structure of Klingon warrior ethics",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "mentorship",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Picard's mentorship extended beyond Riker and Data to Worf and Wesley Crusher",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "cultural belonging",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Worf, the Klingon raised by humans, occupied a unique position in Picard's understanding of identity and cultural belonging",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "bridge",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "he was curt, dismissive, and transparently uncomfortable having a child on the bridge",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "guilt",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the intersection of guilt, loss, and the awareness that Picard had, in a sense, taken this boy's father",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Starfleet",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "Picard's approach to conflict was distinctive among Starfleet captains",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Insurrection crisis",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The Insurrection crisis brought these tensions to a head",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "forced relocation of Ba'ku",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "was conspiring with the Son'a to forcibly relocate the Ba'ku people from their planet",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Archaeological training",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His archaeological training informed this approach",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "understanding as moral obligation",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "he believed that understanding the other side's perspective was a moral obligation, not a tactical advantage",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "violence as systemic failure",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "violence represented failure \u2014 not personal failure but systemic failure, the breakdown of the communication and understanding",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "tension between understanding and principle",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The tension between understanding and principle was the central challenge of Picard's diplomatic career",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Ba'ku planet",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "forcibly relocate the Ba'ku people from their planet",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "command chair",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The command chair imposed a structural isolation that Picard both accepted and reinforced.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "structural isolation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The command chair imposed a structural isolation that Picard both accepted and reinforced.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Hamlet",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "When Picard quoted Hamlet or Henry V or The Tempest, he was not performing erudition",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "the vineyard",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "The Picard who retired to the vineyard in his later years was not the man who had fled La Barre as a teenager.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Picard series",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "the question that animated the Picard series and that his synthetic resurrection left poignantly unanswered",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "synthetic resurrection",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the Picard series and that his synthetic resurrection left poignantly unanswered",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "duty versus desire",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Picard faced \u2014 duty versus desire, justice versus mercy, the claims of the state versus the claims of the heart",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "justice versus mercy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "duty versus desire, justice versus mercy, the claims of the state versus the claims of the heart",
+      "source_passage": "p-020"
+    }
+  ]
+}

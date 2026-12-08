@@ -1,0 +1,1325 @@
+type: relationship
+entries:
+- id: person-jean-luc-picard
+  name: Jean-Luc Picard
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0
+    dominance: 0
+  valid_from: '1987'
+  traits:
+  - Personable
+  properties:
+    fictional: 'True'
+    universe: Star Trek
+    role: starship captain
+    primary_affiliation: Starfleet
+    lifecycle.nonstandard.first-appearance: '1987 (Star Trek: The Next Generation
+      premiere)'
+    lifecycle.nonstandard.assumed_command: 2333 (USS Stargazer, unusually young age)
+    lifecycle.nonstandard.critical_incident: 2355 (Battle of Maxia, developed the
+      Picard Maneuver)
+    lifecycle.nonstandard.command_loss: 2355 (USS Stargazer destroyed, forced evacuation)
+    lifecycle.nonstandard.court_martial: 2355~ (Exonerated but internalized doubt)
+    lifecycle.nonstandard.first-encounter-with-Q: 2364 (Farpoint Station, experienced
+      contempt and anxiety)
+    lifecycle.nonstandard.stabbed: 2353~ (Nausicaan fight, received artificial heart
+      as consequence)
+    lifecycle.nonstandard.tapestry-intervention: 2367~ (Artificial heart failure,
+      relived past decision)
+    lifecycle.nonstandard.emotional-growth: 2399~ (By Picard series, developed tenderness
+      toward Q)
+    lifecycle.nonstandard.assimilated: 2366 (Captured by the Borg, transformed into
+      Locutus)
+    lifecycle.nonstandard.rescued: 2366 (Recovered by his crew through Data's intervention)
+    lifecycle.nonstandard.implants-removed: 2366 (Physical restoration through surgery)
+    lifecycle.nonstandard.experienced-inner-light: 2368 (Enterprise bridge, 25 minutes
+      of objective time)
+    lifecycle.nonstandard.experienced-loss: 2371 (received news of family death and
+      Enterprise-D destruction)
+    lifecycle.nonstandard.mentored: developed mentorship relationship with Data
+    lifecycle.nonstandard.reunion: encountered Data's consciousness in quantum simulation
+      during Picard series
+    lifecycle.nonstandard.first_encounter_with_guinan: YYYY? (Enterprise-D)
+  associations:
+  - entity_ref: 'Star Trek: The Next Generation'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: 'Star Trek: Generations'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: 'Star Trek: First Contact'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: 'Star Trek: Insurrection'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: 'Star Trek: Nemesis'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: 'Star Trek: Picard'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Yvette Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Join Starfleet and pursue space exploration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape and transcend provincial family dynamics through Starfleet
+      career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve command authority in Starfleet
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape and transcend provincial family dynamics through Starfleet
+      career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore the unknown and experience discovery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to heritage and family legacy despite physical
+      distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve aesthetic appreciation for tradition and craftsmanship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile duty to Starfleet command with personal intimacy and relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage emotional compartmentalization as coping mechanism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mutual understanding with father Maurice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape and transcend provincial family dynamics through Starfleet
+      career
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Yvette Picard
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: USS Stargazer
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Master the practice of command
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve crew safety in combat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore institutional trust and professional credibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve self-knowledge and understand one's own limitations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Command Starfleet's flagship and prove excellence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Execute command decisions with methodical precision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Battle of Maxia
+    edge_type: participated
+    confidence: null
+  - entity_ref: Picard's court-martial
+    edge_type: participated
+    confidence: null
+  - entity_ref: Professional rebuilding period
+    edge_type: participated
+    confidence: null
+  - entity_ref: USS Enterprise
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Command-level grief
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Institutional doubt
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Enterprise-D
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Command Philosophy
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Establish authority through competence and moral leadership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize mission of exploration over personal comfort and advancement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a first officer partnership based on mutual challenge and complementary
+      strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional distance while enabling meaningful working relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and correct for personal emotional blind spots
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mentor Data toward personhood and moral agency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Define and demonstrate personhood through capacity for growth, self-awareness,
+      and moral choice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Make decisions informed by counsel while maintaining command ownership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emotional Containment
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: William T. Riker
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Deanna Troi
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Data
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Picard-Riker Partnership
+    edge_type: participated
+    confidence: null
+  - entity_ref: Support Riker's career advancement and command opportunities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: USS Enterprise
+    edge_type: at
+    confidence: null
+  - entity_ref: humanity trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: self-knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: emotional growth
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve self-knowledge and understand one's own limitations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop capacity for emotional growth and relationship complexity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome avoidance of intimacy through sustained engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Revise initial judgments and develop sophisticated theory of mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional discipline and earned authority as counterbalance
+      to chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Command the Enterprise with authentic authority earned through lived
+      experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The Borg
+    edge_type: participated
+    confidence: null
+  - entity_ref: Loss of Autonomy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Psychological Trauma from Assimilation
+    edge_type: participated
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maintain autonomous selfhood and personal identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of personal identity and continuity of self
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate trauma of assimilation through psychological
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of personal identity and continuity of self
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept responsibility and moral accountability for his knowledge being
+      used to kill 11,000 people
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Katan
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Process grief and anger over decades of denial of fatherhood
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to heritage and family legacy despite physical
+      distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile duty to Starfleet command with personal intimacy and relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the full implications of personal sacrifice for career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop genuine intimate relationship with Beverly Crusher
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: duty and desire
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: road not taken
+    edge_type: embodied
+    confidence: null
+  - entity_ref: Picard Maneuver
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Enterprise-D
+    edge_type: pursues
+    confidence: null
+  - entity_ref: post-Borg breakdown
+    edge_type: participated
+    confidence: null
+  - entity_ref: Generations crisis
+    edge_type: participated
+    confidence: null
+  - entity_ref: The Nexus
+    edge_type: participated
+    confidence: null
+  - entity_ref: Explore the unknown and experience discovery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: duty and desire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional distance from Beverly despite mutual attraction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional discipline and earned authority as counterbalance
+      to chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and sublimate grief into philosophical understanding of legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid surrendering to comforting illusions despite personal loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid surrendering to comforting illusions despite personal loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve synthesis of rootedness and cosmic ambition through René's
+      future
+    edge_type: pursues
+    confidence: null
+  - entity_ref: mentorship
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Establish trust-based relationships free from deception and hidden
+      agendas
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be a nurturing, intellectually engaged father figure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote self-discovery and autonomy in mentees rather than imposing
+      answers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recognize and validate the personhood and moral agency of sentient
+      beings
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Respect individual autonomy and judgment, even when it causes personal
+      pain
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve reconciliation with paternal legacy and understanding of mortality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Socratic method
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Personhood
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Guinan
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Seek wisdom through lived experience and elder counsel
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate moral complexity beyond simple rule application
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish trust-based relationships free from deception and hidden
+      agendas
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate moral complexity beyond simple rule application
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand Borg threat and determine appropriate response
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate attentiveness and receptivity to deeper counsel
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Wesley Crusher
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Worf
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Riker
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Data
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jack Crusher
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Klingon culture
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: mentorship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: cultural belonging
+    edge_type: pursues
+    confidence: null
+  - entity_ref: guilt
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Loss of Autonomy
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: at
+    confidence: null
+  - entity_ref: Honor Worf's Klingon cultural heritage within Starfleet framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Honor Worf's Klingon cultural heritage within Starfleet framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Provide mentorship to Wesley while managing guilt about Jack Crusher's
+      death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain appropriate boundaries as Wesley's mentor, not father figure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote self-discovery and autonomy in mentees rather than imposing
+      answers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept and validate non-traditional life choices for mentees (Wesley's
+      departure from Starfleet)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop sophisticated understanding of identity and cultural belonging
+      through mentorship relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Borg Collective
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Hugh
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jack Crusher Jr.
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Yvette Picard
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Kataan
+    edge_type: at
+    confidence: null
+  - entity_ref: Norah Satie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: René Picard
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Enterprise-E
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maurice Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Corey Zweller
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: alien probe
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Eline
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: family continuity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: family continuity
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Pursue exploration and starfaring over domestic rootedness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain family lineage and vineyard continuity
+    edge_type: pursues
+    confidence: null
+- id: person-ferengi
+  name: Ferengi
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.9
+    dominance: -0.5
+  valid_from: '2355'
+  traits:
+  - Personable
+  properties:
+    type: Species
+    first_contact: '2355'
+    encounter_context: Battle of Maxia
+    lifecycle.nonstandard.encountered: 2355 (Battle of Maxia, attacked Stargazer without
+      warning)
+  associations:
+  - entity_ref: Battle of Maxia
+    edge_type: participated
+    confidence: null
+- id: person-deanna-troi
+  name: Deanna Troi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: '2364'
+  traits:
+  - Personable
+  properties:
+    role: Ship's Counselor
+    vessel: Enterprise-D
+    specialty: Empathy, emotional intelligence
+    lifecycle.nonstandard.assigned: 2364 (Ship's Counselor on Enterprise-D)
+    lifecycle.nonstandard.served_under_picard: YYYY? (Enterprise-D)
+  associations:
+  - entity_ref: Understand and correct for personal emotional blind spots
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+- id: person-data
+  name: Data
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: '2364'
+  traits:
+  - Personable
+  properties:
+    rank: Lieutenant
+    role: Operations Officer
+    vessel: Enterprise-D
+    nature: Android
+    lifecycle.died: 'sacrificed self by detonating thalaron weapon to save Picard
+      and Enterprise, destroyed Reman warbird Scimitar in Star Trek: Nemesis'
+    lifecycle.nonstandard.assigned: 2364 (Operations Officer on Enterprise-D)
+    lifecycle.nonstandard.rescued-picard: 2366 (Accessed Borg collective through Picard's
+      neural link to plant sleep command)
+    lifecycle.nonstandard.mentored-by: Picard served as mentor figure
+    lifecycle.nonstandard.preserved: consciousness preserved in quantum simulation
+      years later
+    lifecycle.nonstandard.served_under_picard: YYYY? (Enterprise-D)
+    lifecycle.nonstandard.mentored: UNKNOWN (guidance by Picard)
+  associations:
+  - entity_ref: Mentor Data toward personhood and moral agency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Personhood
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Borg Neural Implants
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Secure legal and philosophical recognition of Data's personhood and
+      rights
+    edge_type: embodied-in
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: mentorship
+    edge_type: participated
+    confidence: null
+  - entity_ref: Secure legal and philosophical recognition of Data's personhood and
+      rights
+    edge_type: pursues
+    confidence: null
+  - entity_ref: humanity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Personhood
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Respect individual autonomy and judgment, even when it causes personal
+      pain
+    edge_type: pursues
+    confidence: null
+  - entity_ref: 'Star Trek: Nemesis'
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: USS Enterprise
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Picard series
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: quantum simulation
+    edge_type: lives-at
+    confidence: null
+- id: person-captain-desoto
+  name: Captain DeSoto
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 2364~
+  traits:
+  - Personable
+  properties:
+    rank: Captain
+    role: Commanding Officer
+    lifecycle.nonstandard.incident: 2364~ (Riker refused to beam DeSoto into dangerous
+      situation)
+- id: person-q
+  name: Q
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: '2364'
+  valid_until: 2399~
+  traits:
+  - Personable
+  properties:
+    role: omnipotent being, teacher, interlocutor
+    occupation: cosmic entity, provocateur
+    nature: omnipotent, capricious
+    lifecycle.died: 2399~ (Picard series, spent final time with Picard)
+    lifecycle.nonstandard.first-contact: 2364 (Farpoint Station, presented humanity
+      on trial)
+    lifecycle.nonstandard.major-intervention: 2367~ (Tapestry encounter, offered Picard
+      chance to relive the Nausicaan fight)
+    lifecycle.nonstandard.final-encounter: 2370~ (All Good Things, reconciliation
+      with Picard)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Farpoint Station
+    edge_type: at
+    confidence: null
+  - entity_ref: humanity trial
+    edge_type: created-by
+    confidence: null
+  - entity_ref: self-knowledge
+    edge_type: enables
+    confidence: null
+  - entity_ref: emotional growth
+    edge_type: enables
+    confidence: null
+  - entity_ref: Understand humanity's moral and existential status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recognize and honor Q's role as transformative pedagogue
+    edge_type: pursues
+    confidence: null
+- id: person-locutus
+  name: Locutus
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: '2366'
+  valid_until: '2366'
+  traits:
+  - Personable
+  properties:
+    meaning: He who has spoken
+    designation: Borg designation for assimilated Picard
+    original_identity: Jean-Luc Picard
+    lifecycle.conceived: 2366 (Picard assimilated and designated as Locutus by the
+      Borg)
+    lifecycle.original.conceived: created
+    lifecycle.nonstandard.ceased: 2366 (Locutus designation ended upon Picard's rescue
+      and restoration)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: created-by
+    confidence: null
+- id: person-katan
+  name: Katan
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.1
+  valid_from: 1000~
+  valid_until: 1000~
+  traits:
+  - Personable
+  properties:
+    planet: Kataan
+    spouse: Eline
+    occupation: community elder, flute player
+    lifecycle.nonstandard.lived-lifetime: 1000~ (Planet Kataan before its destruction)
+    lifecycle.nonstandard.experienced-by-picard: 2368 (Probe imprint transmitted to
+      Picard's neural pathways)
+  associations:
+  - entity_ref: Eline
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Kataan
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: knowledge preservation
+    edge_type: pursues
+    confidence: null
+- id: person-eline
+  name: Eline
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.1
+    dominance: -0.1
+  valid_from: 1000~
+  valid_until: 1000~
+  traits:
+  - Personable
+  properties:
+    planet: Kataan
+    spouse: Katan
+    lifecycle.nonstandard.married-katan: 1000~ (Planet Kataan)
+- id: person-beverly-crusher
+  name: Beverly Crusher
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '2368'
+  traits:
+  - Personable
+  properties:
+    organisation: Starfleet
+    vessel: Enterprise
+    relationship: mutual restraint with Picard
+    lifecycle.nonstandard.relationship-deepened: 2368 (After Picard's experience with
+      the Inner Light)
+  associations:
+  - entity_ref: Distinguish genuine romantic feelings from compensatory debt repayment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect son Jack Jr. from Picard's enemies and danger
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional distance from Beverly despite mutual attraction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jack Crusher
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: at
+    confidence: null
+  - entity_ref: Acknowledge and confront suppressed feelings through telepathic revelation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Jack Crusher
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Jack Crusher Jr.
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Wesley Crusher
+    edge_type: parent-of
+    confidence: null
+- id: person-robert-picard
+  name: Robert Picard
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '2371'
+  valid_until: '2371'
+  traits:
+  - Personable
+  properties:
+    relation: father of Jean-Luc
+    occupation: vineyard owner
+    status: deceased
+    lifecycle.died: 2371 (fire at family home in La Barre)
+  associations:
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Achieve emotional vulnerability and authenticity with trusted others
+    edge_type: enables
+    confidence: null
+  - entity_ref: René Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Maintain family lineage and vineyard continuity
+    edge_type: pursues
+    confidence: null
+- id: person-ren-picard
+  name: René Picard
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: '2371'
+  valid_until: '2371'
+  traits:
+  - Personable
+  properties:
+    relation: son of Robert, grandson of Jean-Luc
+    age: child
+    characteristics: curious, eager, fascinated by the stars
+    status: deceased
+    lifecycle.died: 2371 (fire at family home in La Barre; represented possibility
+      and synthesis of vineyard and stars)
+  associations:
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve synthesis of rootedness and cosmic ambition through René's
+      future
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Maintain family lineage and vineyard continuity
+    edge_type: pursues
+    confidence: null
+- id: person-maurice-picard
+  name: Maurice Picard
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.0
+    dominance: 0.0
+  traits:
+  - Personable
+  properties:
+    relation: ancestor of Jean-Luc
+    occupation: vineyard owner
+    status: deceased
+    lifecycle.nonstandard.founded-vineyard: La Barre, France
+  associations:
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Achieve mutual understanding with father Maurice
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Robert Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Picard family vineyard
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Be a nurturing, intellectually engaged father figure
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Yvette Picard
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Picard Maneuver
+    edge_type: parent-of
+    confidence: null
+- id: person-guinan
+  name: Guinan
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.1
+    dominance: 0.4
+  valid_from: YYYY?
+  traits:
+  - Personable
+  properties:
+    species: El-Aurian
+    age: centuries old
+    role: Bartender
+    occupation: Counselor and Listener
+    homeworld_destroyed: 'True'
+    lifecycle.nonstandard.homeworld_destroyed: YYYY? (By the Borg, centuries before
+      Picard was born)
+    lifecycle.nonstandard.began_service: YYYY? (Became bartender on Enterprise-D)
+  associations:
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: El-Aurian
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Guinan's homeworld
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The bar on Enterprise-D
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Borg Collective
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Moral sophistication
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Mercy
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Vengeance
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Hugh
+    edge_type: collaborated-with
+    confidence: null
+- id: person-william-t-riker
+  name: William T. Riker
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: YYYY
+  traits:
+  - Personable
+  properties:
+    role: First Officer
+    occupation: Starship Commander
+    species: Human
+    lifecycle.nonstandard.served_under_picard: YYYY? (Enterprise-D)
+  associations:
+  - entity_ref: Picard-Riker Partnership
+    edge_type: participated
+    confidence: null
+  - entity_ref: Captain DeSoto
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Support Riker's career advancement and command opportunities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+- id: person-worf
+  name: Worf
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: YYYY
+  traits:
+  - Personable
+  properties:
+    role: Security Chief
+    occupation: Tactical Officer
+    species: Klingon
+    lifecycle.nonstandard.served_under_picard: YYYY? (Enterprise-D)
+    lifecycle.nonstandard.mentored: UNKNOWN (guidance in navigating Klingon heritage
+      and Starfleet duties)
+  associations:
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Klingon culture
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: honor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Klingon warrior ethics
+    edge_type: embodies
+    confidence: null
+  - entity_ref: House allegiance
+    edge_type: pursues
+    confidence: null
+- id: person-hugh
+  name: Hugh
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: YYYY?
+  traits:
+  - Personable
+  properties:
+    species: Borg
+    designation: Individual Borg drone
+    status: Subject of moral dilemma
+    lifecycle.nonstandard.encountered_by_enterprise: YYYY? (Subject of the Hugh encounter)
+  associations:
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: embodied-in
+    confidence: null
+  - entity_ref: Prevent genocide through recognition of individual personhood in collective
+      entities
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+- id: person-wesley-crusher
+  name: Wesley Crusher
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: Starfleet officer, bridge crew member
+    occupation: ensign
+    species: Human
+    father: Jack Crusher
+    lifecycle.nonstandard.joined-starfleet: UNKNOWN (bridge crew member)
+    lifecycle.nonstandard.departed: UNKNOWN (left Starfleet to follow the Traveler)
+  associations:
+  - entity_ref: Jack Crusher
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Enterprise
+    edge_type: at
+    confidence: null
+  - entity_ref: Jack Crusher
+    edge_type: child-of
+    confidence: null
+  - entity_ref: The Traveler
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Starfleet Academy
+    edge_type: at
+    confidence: null
+  - entity_ref: the bridge
+    edge_type: at
+    confidence: null
+- id: person-jack-crusher
+  name: Jack Crusher
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: UNKNOWN
+  valid_until: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: Starfleet officer
+    relationship_to_picard: close friend
+    son: Wesley Crusher
+    status: deceased
+    lifecycle.died: UNKNOWN (death ordered by Picard; father of Wesley Crusher)
+  associations:
+  - entity_ref: USS Stargazer
+    edge_type: at
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: parent-of
+    confidence: null
+- id: person-riker
+  name: Riker
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.2
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: Starfleet officer
+    occupation: first officer
+    relationship_to_picard: mentee
+    lifecycle.nonstandard.mentored: UNKNOWN (guidance by Picard)
+- id: person-the-traveler
+  name: The Traveler
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: mysterious being
+    relationship_to_wesley: guide, influence
+    lifecycle.nonstandard.influenced: UNKNOWN (Wesley Crusher chose to follow the
+      Traveler)
+- id: person-yvette-picard
+  name: Yvette Picard
+  properties:
+    relationship: Jean-Luc Picard's mother
+    household_role: warmer presence, constrained by Maurice's authority
+    stance_on_Jean-Luc's_ambitions: supportive but unable to directly challenge Maurice
+    influence_on_Jean-Luc: modeled emotional compartmentalization and silent endurance
+      rather than direct confrontation
+  associations:
+  - entity_ref: La Barre
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: parent-of
+    confidence: null
+- id: person-jack-crusher-jr
+  name: Jack Crusher Jr.
+  properties:
+    relationship: son of Jean-Luc Picard and Beverly Crusher
+    status: unknown to Picard for decades until revelation in Picard series
+    protection_rationale: kept from Picard by Beverly due to danger from his enemies
+  associations:
+  - entity_ref: Picard Maneuver
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Beverly Crusher
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Borg Collective
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Romulans
+    edge_type: blocks
+    confidence: null
+- id: person-madred
+  name: Madred
+  properties:
+    role: Cardassian interrogator and torturer
+    affiliation: Cardassian Union
+    origin: Lakat
+    character: Skilled interrogator with history of violence and brutality
+    historical_context: Formed by violence; rose through brutality as primary cultural
+      tool
+  associations:
+  - entity_ref: Refuse to capitulate to Madred's demand (say five lights)
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Preserve independent judgment as an act of resistance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Refuse to capitulate to Madred's demand (say five lights)
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Lakat
+    edge_type: lived-at
+    confidence: null
+- id: person-bruce-maddox
+  name: Bruce Maddox
+  properties:
+    role: Starfleet Commander
+    affiliation: Starfleet
+    significance: Sought to disassemble Data for research purposes; argued Data was
+      Starfleet property rather than a person with rights
+  associations:
+  - entity_ref: Data
+    edge_type: pursues
+    confidence: null
+- id: person-norah-satie
+  name: Norah Satie
+  properties:
+    role: Admiral
+    affiliation: Starfleet
+    significance: Conducted paranoid security investigation aboard Enterprise; embodied
+      internal institutional threat to justice through authoritarianism
+  associations:
+  - entity_ref: Confront authoritarianism and defend individual freedoms against institutional
+      threats
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Jean-Luc Picard
+    edge_type: collaborated-with
+    confidence: null
+- id: person-borg-queen
+  name: Borg Queen
+  properties:
+    affiliation: Borg Collective
+    role: collective consciousness representative and tactical commander
+    notable_actions: Attempted seduction of Picard through Data during First Contact;
+      offered Picard partnership as Locutus consort; exploited Picard's trauma architecture
+      with predatory precision
+  associations:
+  - entity_ref: Resist reintegration with or seduction by the Borg collective
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Picard Maneuver
+    edge_type: influenced-by
+    confidence: null
+- id: person-lily-sloane
+  name: Lily Sloane
+  properties:
+    origin: 21st century Earth
+    context: Transported to 2373 during Borg assault on Earth
+    role: Confronted Picard aboard Enterprise-E about his contaminated judgment; provided
+      external perspective that revealed his rage was driven by vengeance rather than
+      strategy
+    significance: Catalyst for Picard's therapeutic self-recognition and willingness
+      to sacrifice the Enterprise
+  associations:
+  - entity_ref: Achieve clarity about personal judgment versus institutional governance
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Picard Maneuver
+    edge_type: championed
+    confidence: null
+- id: person-laris
+  name: Laris
+  properties:
+    origin: Romulan refugee
+    relationship_to_picard: caregiver at Château Picard, romantic interest
+    narrative_role: represents Picard's late-life capacity for intimacy and vulnerability
+    time_period: late 2390s
+  associations:
+  - entity_ref: Picard family vineyard
+    edge_type: lives-at
+    confidence: null
+- id: person-vash
+  name: Vash
+  properties:
+    relationship_to_picard: romantic interest in Picard's past
+    narrative_role: represents one of Picard's romantic attachments before retirement
+    significance: example of connection Picard pursued but did not fully sustain
+- id: person-zhaban
+  name: Zhaban
+  properties:
+    origin: Romulan refugee
+    relationship_to_picard: caregiver at Château Picard
+    relationship_to_laris: partner of Laris
+    narrative_role: represents Picard's moral commitment to helping vulnerable populations
+    time_period: late 2390s
+  associations:
+  - entity_ref: Picard family vineyard
+    edge_type: lives-at
+    confidence: null
+- id: person-shakespeare
+  name: Shakespeare
+  properties:
+    description: Historical playwright and poet whose works Picard uses as a framework
+      for understanding universal human dilemmas
+    significance: Provides literary and philosophical structure for Picard's meaning-making
+      across moral and existential questions
+- id: person-corey-zweller
+  name: Corey Zweller
+  properties:
+    description: Starfleet officer in Jean-Luc Picard's command or acquaintance
+    affiliation: Starfleet

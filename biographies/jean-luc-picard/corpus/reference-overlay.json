@@ -1,0 +1,1985 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-08",
+  "version": "v1.0",
+  "subject": "Jean-Luc Picard",
+  "total_entries": 410,
+  "entries": {
+    "Jean-Luc Picard": {
+      "description": "Fictional starship captain and protagonist of multiple Star Trek television series and films.",
+      "context": "The central character whose life, career, and personal struggles form the subject of this biography.",
+      "links": {
+        "wikipedia": "Jean-Luc_Picard",
+        "wikidata": "Q657094"
+      }
+    },
+    "Star Trek: The Next Generation": {
+      "description": "Television series that premiered in 1987, following the adventures of a Starfleet crew in the 24th century.",
+      "context": "The primary series in which Jean-Luc Picard serves as captain of the USS Enterprise-D for seven seasons.",
+      "links": {
+        "wikipedia": "Star_Trek:_The_Next_Generation",
+        "wikidata": "Q83505"
+      }
+    },
+    "Star Trek: Generations": {
+      "description": "1994 film in the Star Trek franchise featuring the transition between original and next-generation crews.",
+      "context": "First feature film starring Jean-Luc Picard as captain.",
+      "links": {
+        "wikipedia": "Star_Trek_Generations",
+        "wikidata": "Q650685"
+      }
+    },
+    "Star Trek: First Contact": {
+      "description": "1996 science fiction film in the Star Trek franchise depicting humanity's first contact with an alien species.",
+      "context": "Second film featuring Picard as captain, showcasing his leadership during a critical temporal crisis.",
+      "links": {
+        "wikipedia": "Star_Trek_First_Contact",
+        "wikidata": "Q650666"
+      }
+    },
+    "Star Trek: Insurrection": {
+      "description": "1998 science fiction film in the Star Trek franchise exploring themes of ethics and cultural preservation.",
+      "context": "Third film featuring Picard confronting moral dilemmas regarding duty and humanitarian concerns.",
+      "links": {
+        "wikipedia": "Star_Trek_Insurrection",
+        "wikidata": "Q650699"
+      }
+    },
+    "Star Trek: Nemesis": {
+      "description": "2002 film in the Star Trek franchise concluding The Next Generation era with themes of identity and legacy.",
+      "context": "Fourth and final Next Generation film featuring Picard facing personal and command challenges.",
+      "links": {
+        "wikipedia": "Star_Trek_Nemesis",
+        "wikidata": "Q650710"
+      }
+    },
+    "Star Trek: Picard": {
+      "description": "Television series that premiered in 2020, following retired Admiral Picard decades after The Next Generation.",
+      "context": "Recent series depicting Picard in his later years, exploring his legacy and continued relevance.",
+      "links": {
+        "wikipedia": "Star_Trek:_Picard",
+        "wikidata": "Q63346498"
+      }
+    },
+    "Star Trek": {
+      "description": "Long-running science fiction franchise spanning multiple television series, films, and media since 1966.",
+      "context": "The overarching fictional universe in which Jean-Luc Picard exists and operates as a Starfleet officer.",
+      "links": {
+        "wikipedia": "Star_Trek",
+        "wikidata": "Q23505"
+      }
+    },
+    "Escape family expectations and pursue self-determined destiny": {
+      "description": "A personal objective centered on breaking free from predetermined family obligations and charting an independent path.",
+      "context": "A core motivational drive in Picard's character development, reflecting his struggle against family pressure."
+    },
+    "Join Starfleet and pursue space exploration": {
+      "description": "An aspiration to serve in a military/exploratory organization and experience interstellar discovery.",
+      "context": "Picard's foundational career ambition that shapes his entire adult life and professional trajectory."
+    },
+    "Achieve command authority in Starfleet": {
+      "description": "An objective to attain leadership rank and responsibility within a hierarchical military organization.",
+      "context": "Picard's primary professional goal, culminating in his promotion to captain of the Enterprise-D."
+    },
+    "Maintain connection to heritage and family legacy despite physical distance": {
+      "description": "An aim to preserve ties to one's ancestral background and family identity while separated by geographic or temporal factors.",
+      "context": "A secondary personal goal reflecting Picard's internal conflict between duty to Starfleet and bonds to his family in France."
+    },
+    "Resolve tension between duty and personal desire": {
+      "description": "An objective to reconcile competing obligations between professional responsibilities and individual emotional needs.",
+      "context": "A recurring psychological theme in Picard's character arc, defining many of his difficult decisions."
+    },
+    "Achieve mutual understanding with father Maurice": {
+      "description": "A goal of reaching emotional reconciliation and comprehension with one's paternal parent.",
+      "context": "A specific personal relationship goal central to Picard's family dynamics and character development."
+    },
+    "Develop personal identity independent of family obligations": {
+      "description": "An objective to establish a distinct self-concept separate from familial roles and expectations.",
+      "context": "A foundational psychological goal underlying Picard's journey toward maturity and self-actualization."
+    },
+    "Manage emotional compartmentalization as coping mechanism": {
+      "description": "A psychological strategy of separating or isolating emotions to maintain functional capability in stressful situations.",
+      "context": "A core coping mechanism that Picard developed and maintained throughout his life, enabling him to handle trauma and command responsibilities."
+    },
+    "Explore the unknown and experience discovery": {
+      "description": "The pursuit of knowledge and new experiences through investigation of unfamiliar territories or phenomena.",
+      "context": "A fundamental motivating force that shaped Picard's choice of Starfleet service and his approach to leadership and existence."
+    },
+    "Preserve aesthetic appreciation for tradition and craftsmanship": {
+      "description": "The valuing and maintenance of respect for established artistic practices, historical methods, and skilled creation.",
+      "context": "Reflected in Picard's lifelong passion for classical art, literature, archaeology, and fine craftsmanship, particularly Earl Grey tea and Shakespeare."
+    },
+    "Gain admission to Starfleet Academy": {
+      "description": "The objective to secure enrollment in the prestigious military and exploratory training institution of Starfleet.",
+      "context": "Picard's initial major life goal that required overcoming his family's expectations and his own self-doubt about his capabilities."
+    },
+    "Develop persistence and resilience through repeated effort": {
+      "description": "The cultivation of mental toughness and determination by continuing despite setbacks and failures.",
+      "context": "A defining characteristic Picard built during his academy years and beyond, essential to his later success as a captain."
+    },
+    "Excel academically and demonstrate intellectual capability": {
+      "description": "The achievement of superior performance in scholarly pursuits and the proof of intellectual competence.",
+      "context": "A goal Picard pursued to validate his worthiness for Starfleet and to distinguish himself among his peers."
+    },
+    "Build meaningful friendships and social connection": {
+      "description": "The establishment of deep interpersonal bonds and genuine relationships with others.",
+      "context": "Picard worked to form significant friendships during his academy years, though his natural reserve often complicated this pursuit."
+    },
+    "Master discipline and emotional restraint": {
+      "description": "The development of strict self-control, regulated behavior, and the suppression or management of emotional expression.",
+      "context": "A disciplinary ideal Picard internalized during his formative years, contributing to his legendary composure as a captain."
+    },
+    "Achieve recognition and distinction through exceptional performance": {
+      "description": "The attainment of acknowledgment and notable status by performing at superior levels.",
+      "context": "A motivating force throughout Picard's career, driving him to seek positions of greater responsibility and leadership."
+    },
+    "Accept personal loss and sacrifice as inherent to identity": {
+      "description": "The psychological integration of grief, sacrifice, and personal cost as unavoidable aspects of one's character and path.",
+      "context": "A difficult realization Picard came to understand was necessary for meaningful achievement and command responsibility."
+    },
+    "Understand the inseparability of recklessness and excellence": {
+      "description": "The recognition that exceptional achievement often requires risk-taking and that caution alone cannot produce greatness.",
+      "context": "A complex lesson Picard learned through observing others and experiencing the consequences of both boldness and restraint."
+    },
+    "Demonstrate that merit requires proof through repeated action": {
+      "description": "The principle that ability and worth must be substantiated through consistent performance rather than assertion or status.",
+      "context": "A fundamental belief Picard held throughout his career, reflected in his expectations of himself and others."
+    },
+    "USS Stargazer": {
+      "description": "A Federation starship that served as a command vessel for Starfleet.",
+      "context": "Picard's first command, where he distinguished himself in battle but also experienced trauma and loss that shaped his later leadership philosophy.",
+      "links": {
+        "wikipedia": "USS_Stargazer",
+        "wikidata": "Q2535451"
+      }
+    },
+    "USS Enterprise": {
+      "description": "The flagship of the United Federation of Planets and primary vessel of Starfleet's exploration and diplomatic missions.",
+      "context": "Picard's most famous command (the Enterprise-D), where he served for seven seasons and became one of Starfleet's most celebrated captains.",
+      "links": {
+        "wikipedia": "USS_Enterprise_(Star_Trek)",
+        "wikidata": "Q2534409"
+      }
+    },
+    "Battle of Maxia": {
+      "description": "A space conflict between Federation and Ferengi forces during Picard's first command.",
+      "context": "A pivotal early event in Picard's career where his aggressive tactics resulted in victory but also personal controversy and self-doubt.",
+      "links": {
+        "wikipedia": "List_of_Star_Trek_The_Next_Generation_episodes",
+        "wikidata": "Q5283138"
+      }
+    },
+    "Picard Maneuver": {
+      "description": "A starship tactical maneuver involving rapid deceleration to position an attacking vessel within the opponent's weapons range.",
+      "context": "A signature combat technique developed and executed by Picard that demonstrates his innovative tactical thinking and command prowess.",
+      "links": {
+        "wikipedia": "Picard_Maneuver",
+        "wikidata": "Q3382071"
+      }
+    },
+    "Starfleet Academy": {
+      "description": "The military training institution that educates and commissions officers for Starfleet, the Federation's exploratory and defense force.",
+      "context": "The academy where Picard received his foundational training and education as a Starfleet officer.",
+      "links": {
+        "wikipedia": "Starfleet_Academy",
+        "wikidata": "Q1153182"
+      }
+    },
+    "United Federation of Planets": {
+      "description": "An interstellar alliance of multiple species united for mutual defense, exploration, and diplomatic cooperation.",
+      "context": "The governing body whose interests and security Picard serves through his role as a Starfleet captain.",
+      "links": {
+        "wikipedia": "United_Federation_of_Planets",
+        "wikidata": "Q657357"
+      }
+    },
+    "Ferengi": {
+      "description": "A humanoid species from the Star Trek universe known for their capitalist culture and emphasis on profit-driven commerce.",
+      "context": "An alien species that features prominently in Picard's command experiences and diplomatic negotiations.",
+      "links": {
+        "wikipedia": "Ferengi",
+        "wikidata": "Q624435"
+      }
+    },
+    "Command-level grief": {
+      "description": "A psychological and emotional condition experienced by military commanders bearing responsibility for the deaths of their subordinates.",
+      "context": "An emotional burden Picard must confront and overcome as part of his development as a mature commander."
+    },
+    "Institutional doubt": {
+      "description": "Systemic loss of confidence in an organization's leadership, competence, or ability to fulfill its mission.",
+      "context": "The crisis of faith in Starfleet and Picard's command that emerges following traumatic events in his career."
+    },
+    "Picard's court-martial": {
+      "description": "A formal military tribunal convened to judge an officer's conduct and fitness for command.",
+      "context": "A critical turning point in Picard's career where his decisions and judgment are formally scrutinized by Starfleet."
+    },
+    "Professional rebuilding period": {
+      "description": "A phase in which a person reconstructs their career reputation, competence, and institutional standing after setbacks or failure.",
+      "context": "The phase of Picard's career focused on recovering his authority and trustworthiness after his court-martial."
+    },
+    "Master the practice of command": {
+      "description": "The goal of achieving deep expertise and proficiency in the skills required to lead military or organizational operations.",
+      "context": "A core developmental objective for Picard as he seeks to become an exemplary starship captain."
+    },
+    "Preserve crew safety in combat": {
+      "description": "The strategic priority of minimizing casualty and loss among military personnel during conflict.",
+      "context": "A primary motivating goal for Picard's decision-making, reflecting his commitment to protecting those under his command."
+    },
+    "Restore institutional trust and professional credibility": {
+      "description": "The goal of rebuilding confidence in one's competence and judgment among one's organization and peers.",
+      "context": "A central objective for Picard following his court-martial, essential for regaining his position of authority."
+    },
+    "Regain self-trust and overcome self-doubt": {
+      "description": "The personal psychological goal of restoring confidence in one's own judgment and abilities after trauma or failure.",
+      "context": "An internal challenge Picard must resolve to mature as a commander and move past his professional failures."
+    },
+    "Command Starfleet's flagship and prove excellence": {
+      "description": "The aspiration to lead the Federation's most prominent starship and demonstrate superior command capability.",
+      "context": "Picard's ultimate career ambition, representing the pinnacle of achievement and vindication of his command philosophy."
+    },
+    "Execute command decisions with methodical precision": {
+      "description": "The disciplined approach of making tactical and strategic choices through careful analysis and logical deliberation.",
+      "context": "A hallmark of Picard's leadership style and a key skill he develops through his professional maturation."
+    },
+    "William Riker": {
+      "description": "A Starfleet officer who serves as first officer and second-in-command on starship bridges.",
+      "context": "Picard's trusted first officer and right hand on the bridge, essential to his command operations and professional relationship.",
+      "links": {
+        "wikipedia": "William_Riker",
+        "wikidata": "Q1153186"
+      }
+    },
+    "Deanna Troi": {
+      "description": "Betazoid starship counselor and empathic officer in Star Trek: The Next Generation.",
+      "context": "Served as Picard's ship's counselor aboard the Enterprise-D, providing psychological and diplomatic insights to support his command decisions.",
+      "links": {
+        "wikipedia": "Deanna_Troi",
+        "wikidata": "Q732084"
+      }
+    },
+    "Data": {
+      "description": "Sentient android officer in Star Trek: The Next Generation with superhuman intelligence and desire to understand humanity.",
+      "context": "Served as Picard's operations officer and later second officer, representing one of Picard's key crew members whose questions about consciousness and personhood shaped his leadership philosophy.",
+      "links": {
+        "wikipedia": "Data_(Star_Trek)",
+        "wikidata": "Q732013"
+      }
+    },
+    "Captain DeSoto": {
+      "description": "Starfleet captain and commanding officer in Star Trek: The Next Generation.",
+      "context": "Picard's predecessor or colleague in Starfleet command, relevant to understanding Picard's position within the broader naval hierarchy."
+    },
+    "Enterprise-D": {
+      "description": "Flagship starship of the United Federation of Planets, the primary setting of Star Trek: The Next Generation.",
+      "context": "Picard's command vessel and the platform from which he conducted his exploration mission and led his crew.",
+      "links": {
+        "wikipedia": "USS_Enterprise_(NCC-1701-D)",
+        "wikidata": "Q2374158"
+      }
+    },
+    "Command Philosophy": {
+      "description": "Systematic principles and beliefs governing leadership decision-making and crew management.",
+      "context": "Central to Picard's approach to commanding the Enterprise-D, defining how he exercised authority and interacted with his officers."
+    },
+    "Chain of Command": {
+      "description": "Hierarchical structure of authority and responsibility in military and naval organizations.",
+      "context": "Framework that structured Picard's relationship with his first officer and crew, establishing clear lines of accountability.",
+      "links": {
+        "wikipedia": "Chain_of_command",
+        "wikidata": "Q1052163"
+      }
+    },
+    "Exploration": {
+      "description": "The systematic investigation and discovery of unknown territories, phenomena, and civilizations.",
+      "context": "Primary mission objective for Picard and the Enterprise-D, motivating his decisions and priorities as captain.",
+      "links": {
+        "wikipedia": "Exploration",
+        "wikidata": "Q2024379"
+      }
+    },
+    "Emotional Containment": {
+      "description": "The practice of regulating and controlling the expression of emotions in professional or formal settings.",
+      "context": "Aspect of Picard's command style and personal demeanor, contrasting with more emotionally expressive officers like Riker."
+    },
+    "Personhood": {
+      "description": "The philosophical and legal status of being recognized as a person with rights, consciousness, and moral standing.",
+      "context": "Key philosophical concept Picard grappled with through Data's character, particularly regarding androids' rights and consciousness.",
+      "links": {
+        "wikipedia": "Personhood",
+        "wikidata": "Q179533"
+      }
+    },
+    "Picard-Riker Partnership": {
+      "description": "The professional working relationship and command team dynamic between captain and first officer.",
+      "context": "Central collaborative partnership in Picard's command structure, balancing his reserved leadership style with Riker's more instinctive approach."
+    },
+    "Establish authority through competence and moral leadership": {
+      "description": "Leadership approach emphasizing earned respect based on demonstrated expertise and ethical principles rather than rank alone.",
+      "context": "Picard's core strategy for commanding respect and ensuring crew loyalty through professional excellence and principled decision-making."
+    },
+    "Prioritize mission of exploration over personal comfort and advancement": {
+      "description": "Value system that places organizational and exploratory goals above individual achievement or personal convenience.",
+      "context": "Defining principle of Picard's captaincy, guiding his sacrifice of comfort and career opportunities for the Enterprise-D's scientific mission."
+    },
+    "Build a first officer partnership based on mutual challenge and complementary strengths": {
+      "description": "Collaborative leadership model where captain and first officer strengthen each other through constructive disagreement and balanced skills.",
+      "context": "Picard's deliberate approach to working with his first officer Riker, valuing the dynamic tension between their different command styles."
+    },
+    "Maintain professional distance while enabling meaningful working relationships": {
+      "description": "Leadership balance between formal authority boundaries and genuine human connection with subordinates.",
+      "context": "Key tension in Picard's command philosophy, maintaining captain's authority while building trust and understanding with his crew."
+    },
+    "Support Riker's career advancement and command opportunities": {
+      "description": "Mentoring and advocacy for subordinate officers' professional development and promotion prospects.",
+      "context": "Picard's commitment to developing Riker as a potential future captain, demonstrating his investment in his officers' futures."
+    },
+    "Understand and correct for personal emotional blind spots": {
+      "description": "A developmental goal focused on self-awareness and psychological growth through recognition of one's own cognitive and emotional limitations.",
+      "context": "A core objective in Picard's character arc, driving his journey toward greater introspection and interpersonal effectiveness as a leader."
+    },
+    "Mentor Data toward personhood and moral agency": {
+      "description": "An educational and developmental relationship aimed at guiding an android toward autonomous selfhood and ethical decision-making.",
+      "context": "Central to Picard's role as captain and father figure, defining his leadership philosophy through his efforts to help Data develop consciousness and moral capacity."
+    },
+    "Define and demonstrate personhood through capacity for growth, self-awareness, and moral choice": {
+      "description": "A philosophical framework that establishes criteria for what constitutes human or person-like consciousness and agency.",
+      "context": "Fundamental to Picard's understanding of identity and his advocacy for Data's rights, reflecting his core values about dignity and autonomy."
+    },
+    "Make decisions informed by counsel while maintaining command ownership": {
+      "description": "A leadership principle balancing collaborative input with personal accountability and final decision authority.",
+      "context": "Key to Picard's command style as captain, illustrating his approach to being both receptive to advisors and uncompromising in his responsibility."
+    },
+    "Q": {
+      "description": "An omnipotent, mischievous alien entity from Star Trek: The Next Generation who repeatedly tests humanity's worthiness.",
+      "context": "Picard's primary philosophical antagonist and foil, challenging him through cosmic trials and forcing examination of human nature and moral progress.",
+      "links": {
+        "wikipedia": "Q_(Star_Trek)",
+        "wikidata": "Q24876788"
+      }
+    },
+    "Farpoint Station": {
+      "description": "A Federation outpost and deep-space station in the Star Trek universe.",
+      "context": "The setting of the pilot episode where Picard assumes command of the Enterprise-D and first encounters Q.",
+      "links": {
+        "wikipedia": "Farpoint_Station",
+        "wikidata": "Q5433629"
+      }
+    },
+    "The Tapestry": {
+      "description": "A Star Trek: The Next Generation episode in which a character experiences an alternate life through intervention by a supernatural entity.",
+      "context": "A pivotal episode exploring Picard's regrets and self-understanding, examining how painful experiences shaped his character and leadership.",
+      "links": {
+        "wikipedia": "The_Tapestry",
+        "wikidata": "Q3985763"
+      }
+    },
+    "All Good Things...": {
+      "description": "The series finale of Star Trek: The Next Generation featuring time-travel narrative across multiple timelines.",
+      "context": "Concludes Picard's seven-year arc aboard the Enterprise-D, bringing together his relationships and character development through a final confrontation with Q.",
+      "links": {
+        "wikipedia": "All_Good_Things...",
+        "wikidata": "Q4733583"
+      }
+    },
+    "Picard series": {
+      "description": "A Star Trek television series following retired Admiral Jean-Luc Picard in his later years dealing with legacy and new challenges.",
+      "context": "The continuation of Picard's story decades later, exploring his aging, loss, redemption, and ongoing struggle with meaning and purpose.",
+      "links": {
+        "wikipedia": "Picard_(TV_series)",
+        "wikidata": "Q63945850"
+      }
+    },
+    "Nausicaan fight": {
+      "description": "A physical altercation with a member of the Nausicaan species, a warrior race in Star Trek.",
+      "context": "A formative traumatic event from Picard's youth that resulted in serious injury, explored in 'The Tapestry' as crucial to understanding his character development."
+    },
+    "artificial heart": {
+      "description": "A prosthetic cardiac device implanted to replace or supplement a biological heart.",
+      "context": "A physical consequence of the Nausicaan wound, serving as a literal and metaphorical reminder of Picard's mortality and vulnerability throughout his career."
+    },
+    "self-knowledge": {
+      "description": "The philosophical and psychological capacity to understand one's own character, motivations, limitations, and place in the world.",
+      "context": "A central theme in Picard's character arc, repeatedly tested through encounters with Q and introspection about his choices and growth."
+    },
+    "emotional growth": {
+      "description": "Development and maturation of emotional awareness, regulation, and relational capacity over time.",
+      "context": "A primary dimension of Picard's journey from isolated intellectual to leader capable of deep human connection and vulnerability."
+    },
+    "humanity trial": {
+      "description": "A formal proceeding in which the status, rights, or moral worth of human beings or humanity itself is evaluated.",
+      "context": "The central conflict of the TNG episode 'The Measure of a Man,' where Picard must defend Data's personhood and by extension, humanity's claim to moral uniqueness."
+    },
+    "Understand humanity's moral and existential status": {
+      "description": "A philosophical inquiry into humanity's ethical position in the universe and the fundamental nature of human existence and purpose.",
+      "context": "Picard's driving mission throughout the series, particularly sharpened through Q's repeated questions about whether humanity deserves to survive and flourish."
+    },
+    "Achieve self-knowledge and understand one's own limitations": {
+      "description": "A developmental goal focused on gaining accurate insight into one's capabilities, weaknesses, and psychological patterns.",
+      "context": "A central objective in Picard's character arc, driving his willingness to confront his own fallibilities and blind spots throughout his command."
+    },
+    "Transcend mediocrity through accepting necessary risk and consequence": {
+      "description": "A philosophical principle emphasizing that excellence requires willingness to face failure and bear the weight of difficult decisions.",
+      "context": "A key theme in Picard's evolution as a captain, reflecting his journey from cautious protocol-adherence toward decisive leadership that accepts moral ambiguity."
+    },
+    "Maintain professional discipline and earned authority as counterbalance to chaos": {
+      "description": "An organizational principle balancing structured command authority with legitimacy derived from competence and experience.",
+      "context": "Picard's guiding philosophy as captain, using formal discipline and credibility to stabilize his crew amid existential threats and uncertainty."
+    },
+    "Develop capacity for emotional growth and relationship complexity": {
+      "description": "A psychological objective focused on expanding one's ability to navigate nuanced interpersonal dynamics and emotional depth.",
+      "context": "A transformative goal for Picard, moving beyond his initial emotional reserve toward deeper connections with crew and loved ones."
+    },
+    "Overcome avoidance of intimacy through sustained engagement": {
+      "description": "A developmental challenge involving breaking patterns of emotional distance through persistent vulnerability and commitment.",
+      "context": "A personal struggle throughout Picard's narrative, particularly evident in his relationships with Beverly Crusher and his evolving capacity for genuine connection."
+    },
+    "Revise initial judgments and develop sophisticated theory of mind": {
+      "description": "An intellectual and empathetic capacity to reconsider first impressions and understand complex motivations in others.",
+      "context": "Exemplified most notably in Picard's changing assessment of Q, learning to recognize the entity's genuine pedagogical intent beneath provocative behavior."
+    },
+    "Command the Enterprise with authentic authority earned through lived experience": {
+      "description": "A leadership aspiration grounded in credibility built through direct confrontation with real challenges rather than rank alone.",
+      "context": "Picard's ultimate professional goal, achieved through decades of command decisions, moral trials, and survival of existential threats that test his judgment."
+    },
+    "Recognize and honor Q's role as transformative pedagogue": {
+      "description": "An acknowledgment of an antagonistic force's genuine intention to facilitate growth through provocative intervention.",
+      "context": "A late-career realization for Picard that Q's seemingly arbitrary trials were designed to push him toward self-knowledge and human potential."
+    },
+    "Locutus": {
+      "description": "The Borg designation for Picard when assimilated into the Borg Collective, representing his identity subsumed into hive consciousness.",
+      "context": "The traumatic result of Picard's capture at Wolf 359, Locutus serves as a physical and psychological manifestation of his greatest fear\u2014loss of individual identity.",
+      "links": {
+        "wikipedia": "Locutus_of_Borg",
+        "wikidata": "Q16735782"
+      }
+    },
+    "The Borg": {
+      "description": "A cybernetic hive-mind civilization that assimilates biological and technological distinctiveness into collective consciousness.",
+      "context": "Picard's most formidable adversary, representing the existential threat that shapes his command philosophy and forces his confrontation with individual identity, autonomy, and leadership under extreme duress.",
+      "links": {
+        "wikipedia": "Borg_(Star_Trek)",
+        "wikidata": "Q866701"
+      }
+    },
+    "Picard's Crew": {
+      "description": "The ensemble of officers serving under Picard's command aboard the Enterprise.",
+      "context": "The primary social and professional context in which Picard develops his leadership style, emotional capacity, and philosophy of command through sustained relationships with subordinates."
+    },
+    "Starfleet": {
+      "description": "The military and exploratory service organization of the United Federation of Planets, responsible for space exploration and defense.",
+      "context": "The institutional framework defining Picard's professional identity, values, and authority; both the source of his legitimate command and the bureaucratic constraints he must navigate.",
+      "links": {
+        "wikipedia": "Starfleet",
+        "wikidata": "Q858135"
+      }
+    },
+    "Wolf 359": {
+      "description": "A star system location where a major space battle occurred between Starfleet and the Borg Collective.",
+      "context": "The site of a devastating military defeat and Picard's capture and assimilation, an event that fundamentally transforms his psychology and command decisions.",
+      "links": {
+        "wikipedia": "Wolf_359_(Star_Trek)",
+        "wikidata": "Q4234844"
+      }
+    },
+    "Loss of Autonomy": {
+      "description": "The condition of being deprived of independent agency, self-determination, or conscious control over one's actions.",
+      "context": "Picard's central trauma and philosophical preoccupation following his assimilation, manifesting as deep anxiety about identity dissolution and the preservation of individual will."
+    },
+    "Borg Neural Implants": {
+      "description": "Cybernetic technological augmentations integrated into biological neural systems to facilitate hive consciousness connection and enhanced capabilities.",
+      "context": "The invasive technology forcibly embedded in Picard during assimilation, serving as a permanent physical reminder of his trauma and violation of bodily autonomy."
+    },
+    "Borg Collective": {
+      "description": "A fictional hive-mind civilization in Star Trek that assimilates other species by integrating them technologically and biologically into a collective consciousness.",
+      "context": "Picard was assimilated by the Borg Collective and forced to serve as their representative, an experience that becomes central to his psychological trauma and character development throughout his life.",
+      "links": {
+        "wikipedia": "Borg_(Star_Trek)",
+        "wikidata": "Q866873"
+      }
+    },
+    "Psychological Trauma from Assimilation": {
+      "description": "The lasting emotional and psychological injury resulting from forced integration into a hive-mind and loss of individual identity.",
+      "context": "This trauma defines Picard's internal psychological struggle, manifesting as issues with autonomy, identity, and control that he must process throughout his life."
+    },
+    "Maintain autonomous selfhood and personal identity": {
+      "description": "A fundamental psychological goal of preserving one's individual consciousness, agency, and sense of self as distinct from external forces.",
+      "context": "For Picard, this represents his core need to reclaim and protect the individual identity he lost during Borg assimilation."
+    },
+    "Recover sense of self and moral agency after assimilation trauma": {
+      "description": "The psychological objective of regaining personal responsibility, decision-making capacity, and moral conscience following violation of autonomy.",
+      "context": "Picard pursues this goal to reclaim the commander and individual he was before the Borg compromised his will and forced him to act against his values."
+    },
+    "Process and integrate trauma of assimilation through psychological work": {
+      "description": "The therapeutic process of consciously examining, understanding, and emotionally resolving traumatic experiences to achieve psychological healing.",
+      "context": "This represents Picard's internal work to come to terms with his assimilation experience and its lasting psychological effects on his identity and behavior."
+    },
+    "Understand the nature of personal identity and continuity of self": {
+      "description": "A philosophical and psychological inquiry into what constitutes the essential, continuous self across time and changing circumstances.",
+      "context": "Picard grapples with this fundamental question after assimilation forces him to confront whether he remained himself while controlled by the Borg."
+    },
+    "Prevent loss of control and violation of bodily autonomy": {
+      "description": "A protective psychological goal aimed at ensuring one's body and mind remain under one's own voluntary control and free from external domination.",
+      "context": "Picard's assimilation experience creates an acute need to prevent any recurrence of the physical and mental violation he experienced."
+    },
+    "Accept responsibility and moral accountability for his knowledge being used to kill 11,000 people": {
+      "description": "The moral and psychological task of acknowledging one's role in causing harm, even when acting under coercion or violation of one's will.",
+      "context": "While assimilated, Picard's knowledge of Federation tactics was used to orchestrate the Borg attack on Wolf 359, killing thousands; he must reconcile his culpability despite not acting freely."
+    },
+    "Reconnect with pre-captain identity": {
+      "description": "The psychological goal of reclaiming or reintegrating aspects of one's selfhood that existed before assuming a significant role or identity.",
+      "context": "Picard seeks to reconnect with the person he was before becoming captain, in order to recover a fuller sense of self beyond his command role."
+    },
+    "Process and emotionally integrate Borg assimilation trauma": {
+      "description": "The specific therapeutic work of moving traumatic memories and experiences from intellectual acknowledgment into emotional resolution and integration.",
+      "context": "Picard must work to transform his intellectual understanding of his assimilation into genuine emotional healing and acceptance."
+    },
+    "Achieve emotional vulnerability and authenticity with trusted others": {
+      "description": "A relational goal of sharing one's genuine internal experience, fears, and emotional truths with people one trusts, rather than maintaining defensive barriers.",
+      "context": "For Picard, this represents his desire to move beyond the reserved command persona and connect with others through authentic emotional expression."
+    },
+    "Maintain command functionality and duty as primary coping mechanism": {
+      "description": "A psychological defense mechanism where one channels emotional pain and unresolved trauma into professional role fulfillment and work obligations.",
+      "context": "Picard initially copes with his assimilation trauma by sublimating it into his identity as captain, using command responsibilities to avoid deeper psychological work."
+    },
+    "Avoid deeper emotional reckoning through sublimation into command persona": {
+      "description": "A defense mechanism of redirecting emotional energy away from painful internal work by channeling it into role performance and external duties.",
+      "context": "Picard unconsciously uses his captain role as a way to evade the deeper emotional processing his assimilation trauma requires."
+    },
+    "Restore sense of command competence and leadership identity": {
+      "description": "A goal focused on reaffirming one's professional effectiveness, authority, and identity within a position of leadership and responsibility.",
+      "context": "Picard seeks to reclaim his confidence and identity as a commanding officer, which his assimilation experience temporarily compromised."
+    },
+    "Escape and transcend provincial family dynamics through Starfleet career": {
+      "description": "A developmental goal of overcoming the limitations and constraints of one's family background through external achievement and professional identity.",
+      "context": "Picard's Starfleet career represents his means of escaping the parochial expectations and dynamics of his provincial family and origin."
+    },
+    "Katan": {
+      "description": "A fictional character from Star Trek: The Next Generation, a member of the Kataan civilization.",
+      "context": "Katan is Picard's son in the artificial life experienced within the alien probe, representing his family relationship in the alternate lifetime.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "Eline": {
+      "description": "A fictional character from Star Trek: The Next Generation, a member of the Kataan civilization.",
+      "context": "Eline is Picard's wife in the artificial life within the alien probe, representing his domestic partnership and family life.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "Beverly Crusher": {
+      "description": "Chief Medical Officer of the USS Enterprise-D in Star Trek: The Next Generation.",
+      "context": "Crusher is Picard's colleague and love interest who witnesses his recovery after experiencing the probe's artificial lifetime.",
+      "links": {
+        "wikipedia": "Beverly_Crusher",
+        "wikidata": "Q814715"
+      }
+    },
+    "Kataan": {
+      "description": "A fictional planet from Star Trek: The Next Generation that was destroyed thousands of years before the series.",
+      "context": "Kataan is the civilization whose memory and history Picard experiences and preserves through the alien probe's message.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "Enterprise": {
+      "description": "The USS Enterprise-D, the flagship starship of Starfleet in Star Trek: The Next Generation, commanded by Captain Picard.",
+      "context": "The Enterprise is Picard's primary duty and responsibility as captain, representing his commitment to Starfleet service.",
+      "links": {
+        "wikipedia": "USS_Enterprise_(NCC-1701-D)",
+        "wikidata": "Q1050309"
+      }
+    },
+    "alien probe": {
+      "description": "A fictional spacecraft from Star Trek: The Next Generation that launches a holographic message across millennia.",
+      "context": "The probe creates the artificial lifetime experience that profoundly challenges Picard's understanding of duty, family, and existence.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "Ressikan flute": {
+      "description": "A fictional musical instrument from Star Trek: The Next Generation, crafted in the Kataan civilization.",
+      "context": "The flute serves as Picard's tangible connection to his artificial lifetime and the memory of Kataan civilization he is tasked to preserve.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "The Inner Light": {
+      "description": "A Star Trek: The Next Generation episode in which Picard experiences an entire alternate lifetime through an alien probe.",
+      "context": "This episode is the central event that forces Picard to confront his choices between starship command and family life.",
+      "links": {
+        "wikipedia": "The_Inner_Light",
+        "wikidata": "Q5282230"
+      }
+    },
+    "Borg assimilation": {
+      "description": "A major plot arc in Star Trek involving the Borg Collective's capture and partial assimilation of Captain Picard.",
+      "context": "Picard's traumatic assimilation and recovery represents a profound threat to his identity and autonomy, shaping his character development.",
+      "links": {
+        "wikipedia": "The_Best_of_Both_Worlds",
+        "wikidata": "Q4879970"
+      }
+    },
+    "duty and desire": {
+      "description": "A philosophical tension between professional obligations and personal wants.",
+      "context": "This central conflict defines Picard's character, as he struggles between his dedication to Starfleet and yearning for personal fulfillment and family."
+    },
+    "road not taken": {
+      "description": "A concept referencing paths or choices not pursued in life, implying regret or wonder about alternate possibilities.",
+      "context": "Picard experiences the alternate life he might have lived on Kataan, forcing him to contemplate the choices he made and paths he forsook."
+    },
+    "knowledge preservation": {
+      "description": "The act of maintaining, protecting, and transmitting information and cultural heritage across time.",
+      "context": "Picard assumes the responsibility of preserving Kataan's knowledge and civilization for posterity, becoming a guardian of lost culture."
+    },
+    "grief for lost life": {
+      "description": "Emotional sorrow resulting from the loss of a person, relationship, or lived experience.",
+      "context": "Picard experiences profound grief upon awakening from his artificial lifetime, mourning a family and life that were never truly his."
+    },
+    "Preserve and honor the memory of Kataan civilization": {
+      "description": "An objective to maintain and respect the cultural legacy and historical record of an extinct civilization.",
+      "context": "This becomes Picard's driving purpose after the probe experience, making him the custodian of Kataan's extinct culture."
+    },
+    "Maintain connection to lived experience of domestic and family life": {
+      "description": "An aim to sustain personal engagement with relationships, home, and intimate family bonds.",
+      "context": "Through his experience on Kataan, Picard gains appreciation for the domestic life he sacrificed for his career, seeking to honor that experience."
+    },
+    "Reconcile duty to Starfleet command with personal intimacy and relationships": {
+      "description": "A psychological and ethical goal involving balancing professional military obligations with the need for personal emotional connections.",
+      "context": "A central internal conflict for Picard as a Starfleet captain who struggles between his command responsibilities and his capacity for intimate relationships."
+    },
+    "Process and integrate grief from loss of alternate life": {
+      "description": "A therapeutic objective of acknowledging and emotionally resolving the loss of an alternative version of one's existence or unrealized potential life path.",
+      "context": "Picard must come to terms with the life he might have lived and the choices that led him away from different possibilities, particularly regarding family and relationships."
+    },
+    "Understand the full implications of personal sacrifice for career": {
+      "description": "A reflective goal of comprehending the life costs and trade-offs made in pursuit of professional advancement and fulfillment.",
+      "context": "Picard examines what he has forfeited personally\u2014relationships, family, stability\u2014in his pursuit of his Starfleet career and command."
+    },
+    "Develop genuine intimate relationship with Beverly Crusher": {
+      "description": "A relational goal of moving from suppressed attraction into authentic emotional and romantic partnership with another person.",
+      "context": "Picard seeks to transform his long-standing but unacknowledged feelings for Beverly Crusher, the ship's chief medical officer, into an open and genuine relationship."
+    },
+    "Reconcile duty with romantic vulnerability": {
+      "description": "A psychological goal of integrating one's capacity for emotional openness and romantic connection with professional responsibilities and command authority.",
+      "context": "Picard struggles with allowing himself romantic vulnerability while maintaining his effectiveness as a Starfleet captain and leader."
+    },
+    "Maintain emotional distance from Beverly despite mutual attraction": {
+      "description": "A defensive psychological objective of deliberately suppressing romantic expression and emotional intimacy to protect oneself or preserve professional boundaries.",
+      "context": "An earlier coping mechanism where Picard consciously keeps Beverly at an emotional distance despite recognizing their mutual attraction, prioritizing duty over personal connection."
+    },
+    "Manage guilt over Jack Crusher's death": {
+      "description": "A grief-related goal of processing and reducing the psychological burden of responsibility or survivor guilt associated with someone's death.",
+      "context": "Picard carries guilt over the death of Beverly's first husband, Jack Crusher, which complicates his feelings for Beverly and his view of himself."
+    },
+    "Distinguish genuine romantic feelings from compensatory debt repayment": {
+      "description": "A reflective goal of separating authentic emotional attraction from obligation-based or guilt-driven motivation to pursue a relationship.",
+      "context": "Picard must determine whether his feelings for Beverly stem from genuine love or from a sense of debt and responsibility stemming from Jack Crusher's death and her widowhood."
+    },
+    "Integrate Jack's death and Jean-Luc's love into coherent narrative": {
+      "description": "A meaning-making goal of constructing a unified personal narrative that incorporates loss and romantic feelings into a comprehensible life story.",
+      "context": "Picard seeks to understand and accept how Jack Crusher's death, his own feelings for Beverly, and his identity fit together as part of a coherent life narrative."
+    },
+    "Preserve relationship as unresolved tension indefinitely": {
+      "description": "A defensive relationship strategy of maintaining emotional ambiguity and romantic possibility without moving toward resolution or commitment.",
+      "context": "An earlier Picard pattern of keeping his relationship with Beverly in a state of unresolved attraction and unspoken feelings rather than risking acknowledgment or rejection."
+    },
+    "Protect son Jack Jr. from Picard's enemies and danger": {
+      "description": "A parental protection goal of shielding one's child from physical harm and threats resulting from one's own professional or personal conflicts.",
+      "context": "After learning of his biological son Jack Jr., Picard becomes focused on protecting the boy from the enemies and dangers that come with being associated with a prominent Starfleet captain."
+    },
+    "Achieve romantic partnership and family": {
+      "description": "A life aspiration goal combining the desire for committed romantic love with the fulfillment of parenthood and family bonds.",
+      "context": "Picard's ultimate relationship goal of building a complete family life with Beverly and his son Jack Jr., transcending his earlier isolation."
+    },
+    "Acknowledge and confront suppressed feelings through telepathic revelation": {
+      "description": "A breakthrough objective of facing previously hidden or denied emotions when they are exposed through non-standard means such as psychic communication.",
+      "context": "Picard must confront his long-suppressed feelings for Beverly when they are revealed or exposed through telepathic or other extraordinary means that bypass his usual defenses."
+    },
+    "Understand truth about paternity and years of exclusion": {
+      "description": "A revelation and comprehension goal of learning the facts about one's parentage and processing the implications of exclusion from that knowledge.",
+      "context": "Picard must come to understand that Jack Jr. is his biological son and grapple with the fact that Beverly kept this from him for years, excluding him from fatherhood."
+    },
+    "Process grief and anger over decades of denial of fatherhood": {
+      "description": "An emotional processing goal of acknowledging and working through the deep feelings of loss and resentment resulting from years of unknowingly missing paternity.",
+      "context": "Picard must confront profound grief and anger upon learning he has been a father for years without knowing it, having missed his son's childhood and development."
+    },
+    "Maintain cognitive autonomy and perceptual accuracy": {
+      "description": "The philosophical and psychological objective of preserving one's ability to think independently and perceive reality without distortion or external manipulation.",
+      "context": "A core goal Picard pursues during his torture by Cardassian interrogator Madred, resisting attempts to make him doubt his own perceptions and mental faculties."
+    },
+    "Resist external coercion and preserve sovereign selfhood": {
+      "description": "The existential aim of maintaining personal autonomy and refusing to allow others to override one's will, agency, or sense of self.",
+      "context": "Central to Picard's resistance during his captivity, defining his refusal to surrender his identity or values to Madred's authority."
+    },
+    "Refuse to capitulate to Madred's demand (say five lights)": {
+      "description": "A specific act of defiance against coercion, in which one rejects an oppressor's demand to affirm a false statement or reality.",
+      "context": "The literal focal point of Picard's interrogation scenes, where Madred demands he see four lights as five, and Picard's refusal becomes his ultimate assertion of cognitive and moral independence."
+    },
+    "Understand Madred as a person rather than an instrument of pain": {
+      "description": "The moral practice of recognizing the humanity and personhood of one's oppressor, resisting the dehumanization that oppression creates on both sides.",
+      "context": "Part of Picard's deeper moral journey during his torture, moving beyond seeing Madred as a mere tool of the state toward acknowledging his complexity as a human being."
+    },
+    "Preserve independent judgment as an act of resistance": {
+      "description": "The deliberate maintenance of one's capacity to form uncoerced beliefs and decisions, treating autonomous judgment itself as a form of political and personal resistance.",
+      "context": "Picard's fundamental strategy against Madred, treating his refusal to be mentally conquered as inseparable from his broader resistance to totalitarian control."
+    },
+    "Avoid psychological collapse and belief distortion under torture": {
+      "description": "The goal of withstanding extreme duress without fragmenting psychologically or accepting false beliefs as a coping mechanism.",
+      "context": "A primary survival objective during Picard's interrogation, where Madred seeks to break him mentally and alter his fundamental sense of reality."
+    },
+    "Maintain a coherent public narrative of unbroken resistance": {
+      "description": "The effort to present to others a consistent account of one's actions and principles, ensuring that one's public legacy is not fragmented by coercion or internal compromise.",
+      "context": "Part of Picard's post-trauma challenge, as he must reconcile what actually happened during his captivity with how his resistance is perceived and understood by others."
+    },
+    "Confront and integrate the fragility of his constructed identity": {
+      "description": "The psychological work of acknowledging that one's sense of self is partly constructed and vulnerable, rather than monolithic or invulnerable.",
+      "context": "A deeper goal Picard faces after torture, requiring him to accept that his identity, however strong, can be threatened and that integration of this vulnerability is necessary for genuine selfhood."
+    },
+    "Defend the rights and personhood of sentient beings": {
+      "description": "The principle of advocating for the fundamental dignity, autonomy, and moral status of all conscious entities, particularly those marginalized or threatened by power structures.",
+      "context": "A broader philosophical commitment that extends Picard's personal resistance into a universal principle governing his role as a Starfleet captain and leader."
+    },
+    "Channel intellect and rhetoric into defending principles that transcend personal interest": {
+      "description": "The disciplined use of reason and eloquence to advance ideals and values that extend beyond one's own advantage or survival.",
+      "context": "Characteristic of Picard's command style and moral agency, where his articulate defense of principles serves the collective good rather than personal gain."
+    },
+    "Maintain moral consistency even when it demands strategic costs": {
+      "description": "The commitment to upholding one's ethical principles even when doing so creates disadvantages, risks, or requires personal sacrifice.",
+      "context": "Defining feature of Picard's leadership, where adherence to principle often overrides tactical advantage or institutional pressure."
+    },
+    "Recognize and reject personal vengeance disguised as strategic necessity": {
+      "description": "The moral discipline of distinguishing between justified action and revenge motivated by personal grievance, rejecting the latter even when framed as necessary.",
+      "context": "A crucial test for Picard after trauma, requiring him to resist the temptation to pursue vengeance against Madred or the Cardassians under the guise of military strategy."
+    },
+    "Transition moral judgment from abstraction to recognition of individual personhood": {
+      "description": "The ethical evolution from applying universal rules impersonally to engaging with the specific, irreducible humanity of particular people.",
+      "context": "Picard's moral development involves moving from abstract principles toward recognition that justice and ethics must account for the lived reality and personhood of individuals."
+    },
+    "Confront authoritarianism and defend individual freedoms against institutional threats": {
+      "description": "The active resistance to concentrated power and the systematic defense of liberty against threats posed by hierarchical organizations or oppressive regimes.",
+      "context": "A foundational mission for Picard as Starfleet captain, encompassing both his personal resistance to Madred's authority and his broader role defending democratic values against totalitarian forces."
+    },
+    "Maintain permanent vigilance against internal threats to justice within institutions": {
+      "description": "The commitment to continuous scrutiny of one's own institutions and power structures to prevent injustice from becoming normalized or systematized from within.",
+      "context": "An evolved understanding Picard develops, recognizing that oppression and injustice can arise within supposedly righteous institutions, requiring constant internal accountability."
+    },
+    "Activate moral courage through direct encounter with specific injustices": {
+      "description": "A philosophical goal emphasizing the development of ethical bravery through confronting concrete instances of wrongdoing.",
+      "context": "A core motivational theme in Picard's character, driving his leadership decisions and moral interventions throughout his career."
+    },
+    "Prevent genocide through recognition of individual personhood in collective entities": {
+      "description": "An ethical objective focused on protecting populations by affirming the distinct humanity and rights of members within larger groups.",
+      "context": "Reflects Picard's commitment to defending vulnerable populations and his belief that individual identity must be recognized even within collectives."
+    },
+    "Secure legal and philosophical recognition of Data's personhood and rights": {
+      "description": "A specific advocacy goal aimed at establishing the legal status and fundamental rights of an artificial being.",
+      "context": "Central to Picard's relationship with his android officer Data, defining his role as a champion of consciousness and sentience rights.",
+      "links": {
+        "wikipedia": "Data_(character)",
+        "wikidata": "Q6572850"
+      }
+    },
+    "Robert Picard": {
+      "description": "Jean-Luc Picard's older brother, a viniculturist and family man rooted in tradition.",
+      "context": "Represents the Picard family legacy and responsibility to the vineyard; embodies a different life path than Jean-Luc's Starfleet career.",
+      "links": {
+        "wikipedia": "Robert_Picard"
+      }
+    },
+    "Ren\u00e9 Picard": {
+      "description": "Jean-Luc Picard's nephew, the young son of Robert Picard.",
+      "context": "Symbolizes the future of the Picard line and family continuity; his existence raises questions about duty and legacy."
+    },
+    "Maurice Picard": {
+      "description": "An ancestor in the Picard family lineage, representing the family's historical depth.",
+      "context": "Part of the generational history that informs Picard's sense of family obligation and the weight of his family name."
+    },
+    "La Barre": {
+      "description": "A region in France, traditionally associated with vineyards and rural French heritage.",
+      "context": "The location of the Picard family vineyard and ancestral home, grounding Picard's identity in a specific place and agricultural tradition.",
+      "links": {
+        "wikipedia": "La_Barre,_France"
+      }
+    },
+    "Picard family vineyard": {
+      "description": "A multi-generational wine-producing estate in France, managed by the Picard family.",
+      "context": "Represents family legacy, continuity, and responsibility that Picard must reconcile with his Starfleet duties; a source of tension between duty and heritage."
+    },
+    "The Nexus": {
+      "description": "A powerful energy ribbon in Star Trek that offers the ability to experience any reality one desires.",
+      "context": "A pivotal force in Picard's confrontation with his deepest desires and his choices regarding duty versus personal fulfillment.",
+      "links": {
+        "wikipedia": "Star_Trek_Generations",
+        "wikidata": "Q1079969"
+      }
+    },
+    "post-Borg breakdown": {
+      "description": "A period of psychological trauma and recovery following assimilation and rescue by the Borg Collective.",
+      "context": "A defining traumatic event in Picard's life that tests his resilience and shapes his understanding of identity and violation."
+    },
+    "Generations crisis": {
+      "description": "A major temporal and existential conflict involving time paradoxes and encounters across generations.",
+      "context": "A critical episode in Picard's career that forces him to confront philosophical questions about choice, destiny, and what constitutes a meaningful life.",
+      "links": {
+        "wikipedia": "Star_Trek_Generations",
+        "wikidata": "Q1079969"
+      }
+    },
+    "family continuity": {
+      "description": "The concept of preserving generational succession and maintaining ancestral traditions and identity through time.",
+      "context": "A central philosophical concern for Picard, balancing his personal ambitions against his responsibility to continue the Picard legacy."
+    },
+    "duty": {
+      "description": "An ethical obligation or responsibility imposed by circumstance, role, or moral principle.",
+      "context": "Picard's defining character trait, perpetually in tension with personal desire; it guides his decisions as a Starfleet captain and family member."
+    },
+    "four lights": {
+      "description": "A reference to Picard's resistance to torture and psychological manipulation, asserting his perception of reality despite coercion.",
+      "context": "An iconic moment symbolizing Picard's moral strength, integrity, and refusal to surrender his individual truth under duress.",
+      "links": {
+        "wikipedia": "The_Best_of_Both_Worlds_(Star_Trek:_The_Next_Generation)"
+      }
+    },
+    "Picard line": {
+      "description": "The ancestral lineage and hereditary identity of the Picard family across generations.",
+      "context": "The central concern of Picard's family legacy, representing both privilege and burden as he considers his responsibilities to continue it."
+    },
+    "Maintain family lineage and vineyard continuity": {
+      "description": "A goal centered on preserving familial heritage and agricultural legacy across generations.",
+      "context": "Represents Picard's internal conflict between duty to his family's Bordeaux vineyard estate and his calling to Starfleet, reflecting tension between domestic rootedness and ambition."
+    },
+    "Pursue exploration and starfaring over domestic rootedness": {
+      "description": "A goal prioritizing cosmic discovery and space exploration above settled domestic life.",
+      "context": "Embodies Picard's core identity as a starship captain and explorer, often in direct opposition to his family obligations."
+    },
+    "Maintain command composure and professional function during crisis": {
+      "description": "A goal focused on preserving leadership effectiveness and emotional control under extreme pressure.",
+      "context": "Central to Picard's character as a Starfleet captain who must project authority and rational decision-making even when facing personal or existential threats."
+    },
+    "Process and sublimate grief into philosophical understanding of legacy": {
+      "description": "A goal of transforming emotional loss into deeper wisdom about meaning, heritage, and enduring impact.",
+      "context": "Reflects Picard's intellectual and philosophical approach to coping with family death and the question of what continues after personal loss."
+    },
+    "Preserve moral distinction between reality and illusion": {
+      "description": "A goal centered on maintaining clear epistemological boundaries and rejecting false or manipulated perceptions.",
+      "context": "Crucial to Picard's integrity as a rational leader and individual who must resist deception, particularly regarding Borg manipulation or comforting falsehoods."
+    },
+    "Avoid surrendering to comforting illusions despite personal loss": {
+      "description": "A goal of refusing appealing but false alternatives as a means of escaping grief or hardship.",
+      "context": "Demonstrates Picard's commitment to truth and reality over escapism, even when facing profound personal suffering."
+    },
+    "Maintain emotional distance from family relationships": {
+      "description": "A goal of preserving psychological separation and limited emotional engagement with family members.",
+      "context": "Reflects Picard's characteristic emotional restraint and difficulty with intimacy, particularly with family, which creates ongoing internal conflict."
+    },
+    "Achieve synthesis of rootedness and cosmic ambition through Ren\u00e9's future": {
+      "description": "A goal of reconciling domestic legacy with exploratory aspirations through the next generation.",
+      "context": "Suggests Picard's potential resolution of his lifelong conflict by seeing his family and exploration goals continuing through his descendants."
+    },
+    "Reclaim agency and selfhood from the Borg": {
+      "description": "A goal of recovering individual identity and autonomy after assimilation into a collective consciousness.",
+      "context": "Represents Picard's struggle to restore his sense of self and control after his traumatic abduction and assimilation as Locutus of Borg."
+    },
+    "Defeat the Borg threat to Earth and the Federation": {
+      "description": "A goal of eliminating an existential threat posed by a cybernetic collective civilization.",
+      "context": "Picard's primary military and strategic objective as Enterprise captain, driven both by institutional duty and personal vendetta against the assimilators."
+    },
+    "Preserve the Enterprise-E from Borg assimilation": {
+      "description": "A goal of protecting a starship from technological integration into a collective network.",
+      "context": "Specific tactical objective during Borg conflicts, reflecting Picard's responsibility as captain to preserve his vessel and crew."
+    },
+    "Establish an unmovable boundary against Borg expansion": {
+      "description": "A goal of creating a definitive military and territorial limit to collective conquest.",
+      "context": "Reflects Picard's strategic vision of using force to establish a clear frontier beyond which the Borg cannot advance into Federation space."
+    },
+    "Process and integrate trauma from Borg assimilation": {
+      "description": "A goal of psychologically working through and incorporating the experience of forced collective integration.",
+      "context": "Addresses Picard's ongoing struggle to heal from his trauma as Locutus and to prevent that experience from defining or controlling him."
+    },
+    "Resist reintegration with or seduction by the Borg collective": {
+      "description": "A goal of refusing any reabsorption into or psychological attraction to the collective consciousness.",
+      "context": "Reflects the persistent psychological threat that the Borg pose to Picard, given his prior assimilation and the collective's continuing attempts to recruit or recapture him."
+    },
+    "Maintain respect for institutional authority and chain of command": {
+      "description": "A goal of upholding hierarchical military structure and deference to legitimate authority.",
+      "context": "Core to Picard's identity as a Starfleet officer who operates within institutional frameworks despite personal disagreements, reflecting his professional values."
+    },
+    "Achieve clarity about personal judgment versus institutional governance": {
+      "description": "A philosophical objective concerning the balance between individual moral reasoning and adherence to organizational authority.",
+      "context": "A central goal in Picard's character development, reflecting his struggle between following Starfleet protocols and trusting his own ethical judgment."
+    },
+    "Maurice": {
+      "description": "A character in Star Trek: The Next Generation and later appearances, often associated with Picard's personal life.",
+      "context": "A significant person in Picard's biography, mentioned in connection with key episodes involving personal relationships or philosophical challenges.",
+      "links": {
+        "wikidata": "Q3310674"
+      }
+    },
+    "Scimitar": {
+      "description": "A Reman starship that serves as a plot element in Star Trek: Nemesis.",
+      "context": "The location of pivotal events in Picard's later career, involving confrontation with significant adversaries and moral dilemmas.",
+      "links": {
+        "wikidata": "Q2547670"
+      }
+    },
+    "thalaron weapon": {
+      "description": "A fictional destructive technology in Star Trek that causes rapid biological degeneration.",
+      "context": "A project or threat central to Picard's confrontation in Star Trek: Nemesis, forcing ethical and strategic decisions."
+    },
+    "quantum simulation": {
+      "description": "A computational or virtual reality environment created using quantum mechanical principles in science fiction contexts.",
+      "context": "A location or scenario relevant to Picard's experiences, possibly involving testing or exploration of consciousness and identity."
+    },
+    "mentorship": {
+      "description": "The relationship between an experienced guide and a learner, emphasizing personal growth and knowledge transfer.",
+      "context": "A core activity defining much of Picard's character, particularly his relationship with Data and other younger crew members seeking guidance.",
+      "links": {
+        "wikipedia": "Mentorship"
+      }
+    },
+    "humanity": {
+      "description": "The qualities, dignity, and moral status of human beings and sentient life in general.",
+      "context": "A central concept in Picard's philosophy, particularly regarding his efforts to prove Data's personhood and his respect for all sentient beings.",
+      "links": {
+        "wikipedia": "Humanity"
+      }
+    },
+    "Socratic method": {
+      "description": "A philosophical dialogue technique where the teacher poses questions to guide learners toward their own understanding and reasoning.",
+      "context": "Picard's preferred approach to mentorship, reflecting his intellectually engaged style that emphasizes discovery over instruction.",
+      "links": {
+        "wikipedia": "Socratic_method",
+        "wikidata": "Q188689"
+      }
+    },
+    "Establish trust-based relationships free from deception and hidden agendas": {
+      "description": "A commitment to transparent, honest interactions built on mutual respect and authenticity.",
+      "context": "A fundamental goal in Picard's approach to relationships and leadership, particularly evident in his crew dynamics."
+    },
+    "Be a nurturing, intellectually engaged father figure": {
+      "description": "An aspiration to provide supportive, thoughtful guidance while maintaining rigorous intellectual engagement.",
+      "context": "Picard's self-defined role in his relationships with mentees, blending compassion with demanding intellectual standards."
+    },
+    "Promote self-discovery and autonomy in mentees rather than imposing answers": {
+      "description": "An educational philosophy that prioritizes helping others find their own truths and develop independent judgment.",
+      "context": "A key principle guiding Picard's mentorship approach, evident in how he guides Data toward self-understanding."
+    },
+    "Recognize and validate the personhood and moral agency of sentient beings": {
+      "description": "An ethical stance affirming the inherent dignity and decision-making capacity of all conscious entities.",
+      "context": "Fundamental to Picard's advocacy for Data's rights and his broader humanistic philosophy across Star Trek."
+    },
+    "Respect individual autonomy and judgment, even when it causes personal pain": {
+      "description": "An ethical commitment to honoring others' choices and agency, regardless of emotional cost to oneself.",
+      "context": "A defining aspect of Picard's mature leadership and mentorship, requiring him to accept difficult outcomes when others choose their own paths."
+    },
+    "Establish meaningful mentorship that transforms both mentor and mentee": {
+      "description": "A vision of mentoring as a reciprocal relationship where both parties grow and are changed through engagement.",
+      "context": "Picard's understanding of mentorship as a profound human (and cross-species) connection, particularly in his relationship with Data."
+    },
+    "Help Data achieve humanity and self-knowledge through growth": {
+      "description": "A specific objective focused on facilitating an android's development of consciousness, moral understanding, and personal identity.",
+      "context": "Picard's most significant mentoring goal, representing his deepest commitment to recognizing personhood and fostering self-actualization in those under his guidance."
+    },
+    "Allow Data to choose his own death with dignity and autonomy": {
+      "description": "A goal centered on respecting an individual's right to self-determination regarding their own mortality and end-of-life decisions.",
+      "context": "In Picard's later life, this reflects his commitment to honoring the autonomy and personhood of his android officer Data, particularly regarding questions of consciousness and the right to choose one's fate."
+    },
+    "Heal the wound of paternal rejection and inadequacy from Maurice": {
+      "description": "A psychological goal involving reconciliation with and recovery from paternal abandonment or emotional distance.",
+      "context": "Picard's relationship with his father Maurice was marked by estrangement and unmet emotional needs, leaving deep wounds that he seeks to understand and heal in his later years."
+    },
+    "Find purpose and meaning in retirement": {
+      "description": "A existential goal of discovering significance and fulfillment beyond one's primary career or professional identity.",
+      "context": "After leaving Starfleet, Picard struggles to construct meaning and purpose in civilian life, seeking direction beyond his decades of service as a starship captain."
+    },
+    "Maintain and restore the Ch\u00e2teau Picard vineyard": {
+      "description": "A practical goal focused on the stewardship and improvement of a family-owned agricultural property.",
+      "context": "The vineyard in France represents Picard's family heritage and his attempt to reconnect with his roots and preserve something tangible from his family history."
+    },
+    "Achieve emotional intimacy and romantic connection": {
+      "description": "A relational goal of forming deep emotional and romantic bonds with another person.",
+      "context": "Picard pursues meaningful romantic relationships in his later life, seeking the emotional closeness and companionship that eluded him during his career-focused years in Starfleet."
+    },
+    "Defend and preserve personal autonomy": {
+      "description": "A foundational goal of maintaining one's freedom to make decisions and control one's own destiny.",
+      "context": "Throughout his life and especially in retirement, Picard prioritizes independence and self-determination against external forces that would limit his choices."
+    },
+    "Preserve identity and cognitive integrity against disease": {
+      "description": "A goal of maintaining mental clarity, selfhood, and cognitive function in the face of neurological or degenerative illness.",
+      "context": "Picard confronts the progressive threat of Irumodic Syndrome, which threatens his mind and sense of self, driving him to fight for cognitive preservation."
+    },
+    "Transcend biological limitations and achieve functional continuity of identity": {
+      "description": "A goal of overcoming physical constraints to maintain psychological and social continuity of self despite bodily changes.",
+      "context": "Picard seeks to preserve his essential identity and functional capability despite biological aging and illness, exploring medical and technological solutions."
+    },
+    "Establish and maintain principled moral agency": {
+      "description": "A goal of acting according to ethical principles and maintaining the ability to make morally autonomous decisions.",
+      "context": "Picard's core commitment to ethical conduct and principled action remains central to his identity, even as he navigates complex moral dilemmas in retirement."
+    },
+    "Escape from vineyard life as a young man": {
+      "description": "A goal of leaving behind a predetermined or constraining life path in pursuit of broader opportunity and self-determination.",
+      "context": "As a young man, Picard rejected his family's expectation that he would tend the family vineyard, choosing instead to pursue a Starfleet career and broader purpose in the galaxy."
+    },
+    "Understand the nature of personhood and identity": {
+      "description": "A philosophical goal of grappling with fundamental questions about what constitutes consciousness, selfhood, and individuality.",
+      "context": "Picard's encounters with androids, artificial life, and questions of biological continuity drive his deeper inquiry into the metaphysical nature of personhood and identity."
+    },
+    "Avoid vulnerability and emotional exposure through duty and distancing": {
+      "description": "A defensive psychological pattern of using professional obligation and emotional detachment to avoid confronting personal pain.",
+      "context": "Picard's decades of using duty and command responsibilities as a shield against emotional vulnerability reflect his learned avoidance of the intimacy and openness he simultaneously craves."
+    },
+    "Guinan": {
+      "description": "An enigmatic El-Aurian character and bartender aboard the USS Enterprise-D known for her wisdom, longevity, and extrasensory perception.",
+      "context": "Guinan serves as one of Picard's most trusted confidants and closest friends, offering counsel and emotional support throughout his career and providing a bridge between his professional and personal lives.",
+      "links": {
+        "wikipedia": "Guinan",
+        "wikidata": "Q1003314"
+      }
+    },
+    "William T. Riker": {
+      "description": "A Starfleet first officer and captain who served as Jean-Luc Picard's second-in-command aboard the USS Enterprise-D.",
+      "context": "Riker is Picard's closest professional collaborator and loyal friend, embodying a bridge between Picard's command style and the broader crew, and serving as an anchor point for Picard's late-career relationships.",
+      "links": {
+        "wikipedia": "William_Riker",
+        "wikidata": "Q1003305"
+      }
+    },
+    "Worf": {
+      "description": "A Klingon-human Starfleet officer who served as security chief and tactical officer aboard the USS Enterprise-D and later as first officer of the USS Enterprise-E.",
+      "context": "Worf is one of Picard's most valued officers and a close personal friend, representing Picard's ability to transcend prejudice and form deep bonds with those who embrace his values, while also challenging him to honor duty and principles.",
+      "links": {
+        "wikipedia": "Worf",
+        "wikidata": "Q1003307"
+      }
+    },
+    "Hugh": {
+      "description": "A Borg drone who regains individual consciousness and becomes a test case for personhood and integration into organic society.",
+      "context": "Hugh's situation forces Picard to confront whether a former Borg drone possesses rights and personhood, and whether restoring individuality could be weaponized against the Collective.",
+      "links": {
+        "wikidata": "Q3821823"
+      }
+    },
+    "El-Aurian": {
+      "description": "An alien species known for their longevity, wisdom, and ability to listen deeply; nearly extinct due to the Borg.",
+      "context": "Guinan is El-Aurian, and this heritage defines her role as a counselor and moral guide who provides Picard with perspective beyond Starfleet's institutional framework.",
+      "links": {
+        "wikipedia": "El-Aurian",
+        "wikidata": "Q5358845"
+      }
+    },
+    "Guinan's homeworld": {
+      "description": "The El-Aurian home world, destroyed by the Borg Collective.",
+      "context": "This tragic loss shapes Guinan's understanding of the Borg threat and informs her counsel to Picard about responding to Hugh with mercy rather than vengeance."
+    },
+    "The bar on Enterprise-D": {
+      "description": "Ten Forward, the ship's lounge where Guinan serves as bartender and informal counselor to the crew.",
+      "context": "This space functions as the setting where Picard seeks Guinan's wisdom about the Hugh situation, representing a site of genuine relationship beyond formal command authority.",
+      "links": {
+        "wikipedia": "Ten_Forward",
+        "wikidata": "Q2555169"
+      }
+    },
+    "Hugh encounter": {
+      "description": "The interaction between Picard and Hugh, the partially individuated Borg drone.",
+      "context": "This encounter becomes the central moral test through which Picard must navigate competing impulses toward vengeance and mercy, fundamentally shaping his ethical reasoning."
+    },
+    "Mercy": {
+      "description": "Compassionate forbearance and forgiveness extended despite justified grounds for retaliation.",
+      "context": "Mercy represents the ethical stance that Guinan counsels Picard toward in his decision about Hugh, contrasting with institutional logic focused on threat elimination."
+    },
+    "Vengeance": {
+      "description": "Retaliatory harm motivated by past wrongs, particularly the collective suffering inflicted by the Borg.",
+      "context": "Picard must resist the temptation toward vengeance against Hugh and the Borg more broadly, learning to distinguish between justified fear and moral justification for cruelty."
+    },
+    "Moral sophistication": {
+      "description": "The capacity to navigate ethical complexity with nuance rather than applying universal rules mechanically.",
+      "context": "This represents the development Picard achieves through his engagement with Hugh's case, moving beyond Starfleet protocol toward deeper moral reasoning."
+    },
+    "Seek wisdom through lived experience and elder counsel": {
+      "description": "A developmental goal emphasizing learning from those with deeper experience and willingness to be guided.",
+      "context": "Picard pursues this goal by turning to Guinan, whose El-Aurian perspective and direct experience with Borg devastation provide wisdom Starfleet training cannot."
+    },
+    "Navigate moral complexity beyond simple rule application": {
+      "description": "A developmental goal of moving from rule-based ethics toward contextual moral reasoning.",
+      "context": "Picard learns through the Hugh situation that Starfleet protocol is insufficient for genuine moral decision-making in unprecedented ethical circumstances."
+    },
+    "Transcend institutional authority through genuine relationship": {
+      "description": "A developmental goal of accessing wisdom and moral guidance through personal connection rather than hierarchical authority.",
+      "context": "Picard's reliance on Guinan's counsel rather than Starfleet bureaucracy models how authentic moral growth occurs through relationship and trust."
+    },
+    "Achieve moral clarity in specific ethical dilemmas": {
+      "description": "A developmental goal of gaining definitive understanding about how to act rightly in concrete situations.",
+      "context": "Through dialogue with Guinan, Picard achieves the clarity necessary to treat Hugh as an individual worthy of moral consideration rather than as a Borg weapon."
+    },
+    "Understand Borg threat and determine appropriate response": {
+      "description": "A practical goal of assessing the genuine danger posed by the Collective and calibrating response appropriately.",
+      "context": "Picard must weigh legitimate security concerns about the Borg against the ethical demand to treat Hugh as an individual, achieving proportional moral judgment."
+    },
+    "Cultivate attentiveness and receptivity to deeper counsel": {
+      "description": "A developmental goal of becoming open to guidance that transcends one's own institutional perspective.",
+      "context": "Picard demonstrates this growth by genuinely listening to Guinan's perspective rather than defaulting to Starfleet command protocols in his decision about Hugh."
+    },
+    "Wesley Crusher": {
+      "description": "A young Starfleet officer and member of the Enterprise-D bridge crew, the captain's prot\u00e9g\u00e9.",
+      "context": "Wesley represents the institutional framework Picard must partially transcend, embodying rule-based thinking that must be complemented by the deeper moral reasoning Picard develops.",
+      "links": {
+        "wikipedia": "Wesley_Crusher",
+        "wikidata": "Q2574756"
+      }
+    },
+    "Jack Crusher": {
+      "description": "A Starfleet officer and father of Wesley Crusher who died in the line of duty before the events of The Next Generation.",
+      "context": "Picard's first officer and mentor relationship with Jack, whose death profoundly affected Picard and influenced his relationship with Beverly and Wesley throughout the series.",
+      "links": {
+        "wikidata": "Q4155261"
+      }
+    },
+    "Riker": {
+      "description": "First Officer of the USS Enterprise-D and senior command staff member.",
+      "context": "Picard's trusted second-in-command and collaborator in leadership decisions aboard the Enterprise.",
+      "links": {
+        "wikipedia": "William_Riker",
+        "wikidata": "Q3568150"
+      }
+    },
+    "The Traveler": {
+      "description": "Mysterious non-corporeal entity with advanced knowledge of physics and spacetime.",
+      "context": "A figure encountered by Picard whose interventions influenced Wesley Crusher's development and potential.",
+      "links": {
+        "wikipedia": "The_Traveler_(Star_Trek)",
+        "wikidata": "Q6382070"
+      }
+    },
+    "Klingon culture": {
+      "description": "The cultural traditions and societal norms of the Klingon species emphasizing honor, combat, and loyalty.",
+      "context": "Central to understanding Worf's identity and the challenges Picard faces in supporting his integration of dual cultural heritages.",
+      "links": {
+        "wikipedia": "Klingon",
+        "wikidata": "Q3815476"
+      }
+    },
+    "honor": {
+      "description": "A moral principle emphasizing integrity, reputation, and adherence to ethical codes.",
+      "context": "A core value that Picard must balance between Starfleet principles and Klingon cultural expectations when mentoring Worf."
+    },
+    "Klingon warrior ethics": {
+      "description": "The moral code governing Klingon combat practices, blood allegiance, and martial conduct.",
+      "context": "A system of values Picard must respect and integrate within Starfleet's framework when supporting Worf's cultural identity."
+    },
+    "cultural belonging": {
+      "description": "The sense of identity and acceptance within a cultural or social group.",
+      "context": "A central concern for Picard in helping Worf navigate his position as a Klingon raised among humans in Starfleet."
+    },
+    "guilt": {
+      "description": "The emotional burden of responsibility for negative outcomes or past actions.",
+      "context": "Picard's lingering guilt over Jack Crusher's death complicates his relationship with Wesley and his ability to mentor objectively."
+    },
+    "loss": {
+      "description": "The experience of deprivation through death, separation, or absence of something valued.",
+      "context": "Both Picard's loss of Jack Crusher and Wesley's loss of his father are emotional undercurrents shaping their mentorship dynamic."
+    },
+    "House allegiance": {
+      "description": "Loyalty and identity tied to a noble family or organizational unit within Klingon society.",
+      "context": "A fundamental aspect of Klingon identity that Picard must acknowledge and validate while supporting Worf's integration into Starfleet."
+    },
+    "the bridge": {
+      "description": "The command center of a starship where the captain and senior officers conduct operations and make decisions.",
+      "context": "The primary setting where Picard exercises leadership and mentors his officers including Worf and Wesley.",
+      "links": {
+        "wikipedia": "Bridge_(Star_Trek)",
+        "wikidata": "Q4961836"
+      }
+    },
+    "Support Worf's bicultural identity integration": {
+      "description": "The objective of helping someone navigate and synthesize two distinct cultural identities into a coherent whole.",
+      "context": "A key goal for Picard as captain in enabling Worf to thrive as both a Klingon and a Starfleet officer."
+    },
+    "Honor Worf's Klingon cultural heritage within Starfleet framework": {
+      "description": "The goal of validating and accommodating cultural traditions within institutional or organizational constraints.",
+      "context": "Picard's specific mission to ensure that Starfleet respects and integrates Klingon values rather than demanding cultural assimilation from Worf."
+    },
+    "Provide mentorship to Wesley while managing guilt about Jack Crusher's death": {
+      "description": "The objective of offering guidance and support while processing personal emotional trauma and responsibility.",
+      "context": "A complex goal for Picard requiring him to be present for Wesley despite his unresolved feelings about Jack's death."
+    },
+    "Maintain appropriate boundaries as Wesley's mentor, not father figure": {
+      "description": "The goal of providing professional guidance while avoiding the assumption of parental responsibilities or emotional roles.",
+      "context": "Picard's attempt to offer meaningful mentorship to Wesley without overstepping into the paternal role that Wesley has lost."
+    },
+    "Help students become their authentic selves, not reproductions of himself": {
+      "description": "A mentoring principle emphasizing individual development and self-discovery rather than imitation of the mentor.",
+      "context": "A core goal in Picard's approach to mentorship, reflecting his commitment to fostering independence and authenticity in those he guides."
+    },
+    "Accept and validate non-traditional life choices for mentees": {
+      "description": "A mentoring approach that respects unconventional career or life decisions made by those under one's guidance.",
+      "context": "Exemplified in Picard's acceptance of Wesley Crusher's departure from Starfleet, demonstrating his flexibility in supporting mentees' self-determined paths."
+    },
+    "Develop sophisticated understanding of identity and cultural belonging through mentorship relationships": {
+      "description": "An educational goal focused on deepening one's comprehension of how identity forms through cultural context and personal connection.",
+      "context": "Part of Picard's broader mentorship philosophy, enabling mentees to navigate complex questions of who they are and where they belong."
+    },
+    "Exhaust diplomatic solutions before using force": {
+      "description": "A principle of conflict resolution that prioritizes negotiation and peaceful settlement over military intervention.",
+      "context": "Central to Picard's command philosophy and his role as a Starfleet captain committed to exploration and dialogue rather than aggression."
+    },
+    "Treat violence as systemic failure, not personal weakness": {
+      "description": "A framework for understanding violence as resulting from institutional or structural breakdown rather than individual moral failing.",
+      "context": "Reflects Picard's sophisticated approach to ethics, recognizing that violence often emerges from systemic problems requiring structural solutions."
+    },
+    "Understand other cultures' perspectives as a moral obligation": {
+      "description": "An ethical stance holding that comprehending alternative worldviews is a duty, not merely an intellectual exercise.",
+      "context": "Fundamental to Picard's diplomatic approach and his conviction that mutual understanding is essential to coexistence and peace."
+    },
+    "Maintain principled disagreement while genuinely understanding opposing viewpoints": {
+      "description": "An interpersonal capacity to hold firm convictions while authentically grasping the logic and validity of differing perspectives.",
+      "context": "Demonstrates Picard's mature approach to conflict, maintaining moral clarity without dismissing or caricaturing those who disagree with him."
+    },
+    "Protect vulnerable populations from institutional injustice": {
+      "description": "A commitment to defending those with little power from harm caused by organizational or systemic wrongdoing.",
+      "context": "A driving motivation in Picard's decisions to defy authority when institutions fail to protect those they should serve."
+    },
+    "Defy institutional authority when it contradicts moral principles": {
+      "description": "A principle asserting that personal conscience and ethical obligation can supersede obedience to official directives.",
+      "context": "Reflects Picard's willingness to act against Starfleet orders when he judges them morally indefensible, prioritizing principle over hierarchy."
+    },
+    "Reconcile respect for institutional authority with personal conscience": {
+      "description": "A balancing act between honoring legitimate organizational structures and maintaining individual moral agency and responsibility.",
+      "context": "Central to Picard's character, as he navigates the tension between his loyalty to Starfleet and his obligation to ethical principles."
+    },
+    "Separate cultural assessment from moral judgment": {
+      "description": "An analytical approach that distinguishes between understanding how a culture functions and evaluating its moral worth.",
+      "context": "Enables Picard to study alien cultures objectively while maintaining distinct ethical positions, avoiding both cultural relativism and prejudice."
+    },
+    "Maintain moral clarity and principled command": {
+      "description": "A leadership quality combining clear ethical convictions with the ability to make decisions and direct others with integrity.",
+      "context": "Essential to Picard's effectiveness as a starship captain, allowing him to command authority while remaining true to his values."
+    },
+    "Subordinate personal desire to collective obligation": {
+      "description": "A commitment to prioritizing the needs and welfare of the group over individual wants or preferences.",
+      "context": "Demonstrates Picard's sacrifice of personal happiness for his duty to Starfleet and the broader mission of exploration and peace."
+    },
+    "Escape provincial domesticity through exploration and achievement": {
+      "description": "A motivation to transcend the limitations of ordinary life through adventure, discovery, and professional accomplishment.",
+      "context": "Reflects Picard's personal drive that led him from his family vineyard to the captaincy, seeking larger meaning beyond provincial existence."
+    },
+    "Maintain professional distance and command authority": {
+      "description": "A leadership practice of preserving formal boundaries between a commander and subordinates to ensure effective authority and decision-making.",
+      "context": "Part of Picard's approach to command, balancing his mentorship of crew members with the professional distance necessary for captaincy."
+    },
+    "Find meaning through intellectual and cultural pursuits": {
+      "description": "A life goal centered on deriving purpose and fulfillment from engagement with ideas, art, literature, and refined cultural experiences rather than material or social advancement.",
+      "context": "A core motivational drive for Picard, reflecting his character as a Starfleet officer who values philosophy, literature, and intellectual exploration as central to a meaningful existence."
+    },
+    "Use Shakespeare as framework for understanding universal human dilemmas": {
+      "description": "An interpretive approach that applies Shakespearean drama and themes as a lens through which to examine fundamental human conflicts, moral questions, and existential challenges.",
+      "context": "Picard's signature intellectual practice; he repeatedly turns to Shakespeare to contextualize personal struggles and broader ethical dilemmas he encounters.",
+      "links": {
+        "wikipedia": "William_Shakespeare"
+      }
+    },
+    "Achieve reconciliation with paternal legacy and understanding of mortality": {
+      "description": "A developmental goal involving coming to terms with one's father's influence and legacy while developing mature acceptance of human finitude and death.",
+      "context": "A critical psychological objective for Picard as he processes his complex relationship with his father Maurice and confronts his own aging and mortality across his career."
+    },
+    "Sustain solitary intellectual and aesthetic pleasures": {
+      "description": "A life objective focused on preserving opportunities for independent enjoyment of arts, ideas, music, and contemplative experiences without external obligation or compromise.",
+      "context": "Reflects Picard's need to maintain private spaces for personal enrichment and introspection amid the demands of command and duty."
+    },
+    "Accept and integrate the costs of chosen ambitions": {
+      "description": "A developmental milestone involving acknowledging the sacrifices, compromises, and losses that have resulted from pursuing one's professional and personal goals.",
+      "context": "A crucial maturation process for Picard, who must come to terms with how his dedication to Starfleet and his principles has shaped and limited his personal life."
+    },
+    "Explore whether different life path would have been more fulfilling": {
+      "description": "A reflective examination of counterfactual possibilities, questioning whether alternative choices in career, relationships, or priorities would have resulted in greater personal satisfaction.",
+      "context": "Part of Picard's existential questioning in his later years, particularly as he reflects on aging, legacy, and the roads not taken in his life."
+    },
+    "Autonomy threat response cycle": {
+      "description": "A recurrent psychological pattern in which an individual experiences perceived threats to personal independence or agency and responds through characteristic defensive or assertive behaviors.",
+      "context": "A documented pattern in Picard's psychology, reflecting his deep need for autonomy and his reactive responses when that autonomy is challenged by external forces."
+    },
+    "Emotional containment breakdown": {
+      "description": "A psychological state in which an individual's habitual mechanisms for suppressing, managing, or controlling emotional expression become overwhelmed and fail, resulting in unregulated emotional expression.",
+      "context": "An occasional state Picard enters under extreme stress or trauma, representing the limits of his legendary emotional discipline and control."
+    },
+    "Professional vindication cycle": {
+      "description": "A recurrent psychological pattern in which validation through professional achievement or recognition serves to reinforce identity and self-worth following periods of doubt or challenge.",
+      "context": "A pattern evident in Picard's career, where professional successes and vindication of his decisions have been central to his sense of identity and purpose."
+    },
+    "Paternal compensation dynamic": {
+      "description": "A relational pattern in which an individual compensates for deficiencies, disappointments, or unmet needs in the paternal relationship through overinvestment in other relationships or pursuits.",
+      "context": "Operates in Picard's relationships and professional dedication, as he has historically channeled energy away from deep personal connections into his career and mentorship roles."
+    },
+    "Physical violation aftermath": {
+      "description": "A trauma pattern encompassing the psychological and physiological aftereffects of bodily violation, assault, or invasive harm, including both acute and long-term sequelae.",
+      "context": "Relevant to Picard's experience of assimilation by the Borg, an experience of profound physical and psychological violation that continues to impact his identity and sense of bodily autonomy."
+    },
+    "Irumodic Syndrome": {
+      "description": "A fictional degenerative neurological condition characterized by progressive cognitive decline, memory loss, and behavioral changes.",
+      "context": "A medical diagnosis that becomes central to Picard's later life, forcing him to confront mortality, legacy, and the possible loss of the intellectual faculties that define him."
+    },
+    "Synthetic consciousness paradox": {
+      "description": "A philosophical problem concerning whether artificial or synthetic beings can possess genuine consciousness, subjective experience, and moral status equivalent to biological consciousness.",
+      "context": "A central intellectual and ethical concern for Picard, particularly regarding androids like Data and the question of what constitutes personhood and consciousness."
+    },
+    "Relational personhood": {
+      "description": "A philosophical concept proposing that personal identity and human worth are constituted through relationships, interdependence, and social recognition rather than through individual properties alone.",
+      "context": "An emerging understanding for Picard that challenges his habitual independence and suggests that his identity and meaning are fundamentally connected to his relationships with others."
+    },
+    "Autonomy through self-sacrifice": {
+      "description": "A paradoxical concept in which genuine freedom and autonomy are achieved or expressed through the voluntary relinquishment of self-interest or through sacrifice for others or principles.",
+      "context": "A recurring theme in Picard's life, where his deepest expressions of autonomy have often involved surrendering personal preferences or accepting personal costs in service to duty or principle."
+    },
+    "Integration of consciousness": {
+      "description": "The philosophical process of unifying fragmented aspects of mind or awareness into a coherent whole.",
+      "context": "Central to Picard's character arc as he reconciles his rational, commanding persona with emotional vulnerability and personal history."
+    },
+    "Non-corporeal personhood": {
+      "description": "The philosophical concept that consciousness and identity can exist independently of physical form.",
+      "context": "Explored through Picard's encounter with Q and encounters with beings of pure energy, challenging his understanding of what constitutes a person."
+    },
+    "Attached": {
+      "description": "A Star Trek: The Next Generation episode in which Picard becomes emotionally involved with an alien woman during a diplomatic mission.",
+      "context": "Demonstrates Picard's internal conflict between duty and personal desire, revealing his struggle with emotional attachment.",
+      "links": {
+        "wikipedia": "Attached_(Star_Trek:_The_Next_Generation)",
+        "wikidata": "Q4815353"
+      }
+    },
+    "Emotional compartmentalization through professional role": {
+      "description": "The psychological mechanism of separating personal feelings from professional responsibilities to maintain effectiveness.",
+      "context": "A defining characteristic of Picard's leadership style, allowing him to command with authority while suppressing vulnerability."
+    },
+    "Intimacy-withdrawal pattern": {
+      "description": "A relational dynamic in which an individual alternates between seeking closeness and creating distance in personal relationships.",
+      "context": "Reflects Picard's recurring tendency to pursue romantic or deep connections only to retreat into isolation and duty."
+    },
+    "Protective concealment of Wesley's true parentage": {
+      "description": "The act of withholding information about biological parentage to shield someone from difficult truths.",
+      "context": "Picard's decision to keep Wesley unaware of his complicated relationship with Beverly Crusher and Jack Crusher's legacy."
+    },
+    "Ch\u00e2teau Picard": {
+      "description": "A family vineyard estate in La Barre, France, owned by the Picard family for generations.",
+      "context": "Represents Picard's ancestral heritage, personal refuge, and the tension between his desire for a peaceful life and his duty to Starfleet."
+    },
+    "La Barre fire": {
+      "description": "A destructive fire that occurred in the town of La Barre in France.",
+      "context": "A traumatic childhood event that shaped Picard's formative years and contributed to his psychological complexity."
+    },
+    "Picard accent": {
+      "description": "The distinctive manner of speaking associated with Jean-Luc Picard, characterized by precise diction and theatrical delivery.",
+      "context": "An iconic element of Picard's identity that communicates his education, authority, and refined character to crew and adversaries alike."
+    },
+    "Picard family wine": {
+      "description": "Wine produced at Ch\u00e2teau Picard, a multigenerational family enterprise rooted in French tradition.",
+      "context": "Symbolizes Picard's connection to his heritage, mortality, and the life he might have chosen outside Starfleet."
+    },
+    "Negotiation-over-violence philosophy": {
+      "description": "A diplomatic approach prioritizing dialogue, reason, and peaceful resolution above military force.",
+      "context": "The cornerstone of Picard's leadership philosophy and his defining contrast to more militaristic Starfleet approaches."
+    },
+    "Paradoxical leadership identity": {
+      "description": "The coexistence of seemingly contradictory traits or roles within a single leader's character and command style.",
+      "context": "Picard embodies the paradox of the soldier-scholar, the dutiful captain who yearns for peace, and the logical commander driven by humanistic values."
+    },
+    "The Inner Light experience": {
+      "description": "A profound metaphysical encounter in which consciousness is transferred into an alternate reality or simulated existence.",
+      "context": "Picard lives an entire lifetime in minutes, experiencing love, family, and mortality on an alien world, fundamentally altering his perspective on existence.",
+      "links": {
+        "wikipedia": "The_Inner_Light_(Star_Trek:_The_Next_Generation)",
+        "wikidata": "Q3990135"
+      }
+    },
+    "Organizational redemption narrative": {
+      "description": "A story arc in which an institution transforms from corruption, failure, or moral compromise toward integrity and purpose.",
+      "context": "Picard's role in Starfleet and the Federation often involves restoring faith in institutions, overcoming past wrongs, and rebuilding trust."
+    },
+    "Absence as identity-shaping force": {
+      "description": "The philosophical principle that what is missing, absent, or lost can be as formative to identity as what is present.",
+      "context": "Picard's character is profoundly shaped by absences: the lack of family presence, his missing years as Locutus, and the futures he never lived."
+    },
+    "Duty-death paradox": {
+      "description": "A philosophical tension between fulfilling one's obligations and the mortality or sacrifice such duty may require.",
+      "context": "Central to Picard's struggle in Star Trek: The Next Generation and later series, where his command responsibilities often conflict with his personal survival and moral conscience."
+    },
+    "Emotional catalyst without agency": {
+      "description": "A person or force that triggers emotional growth in another while lacking control over outcomes or decisions.",
+      "context": "Describes how other characters, particularly those Picard encounters, become catalysts for his emotional evolution despite having limited control over his responses."
+    },
+    "Psychological transformation through enforced confrontation": {
+      "description": "Personal growth achieved by being forced to face difficult truths, traumas, or uncomfortable realities rather than avoiding them.",
+      "context": "Picard's defining experience, most notably during his assimilation by the Borg and subsequent rehabilitation, where he is compelled to confront his trauma."
+    },
+    "Adversarial care": {
+      "description": "An expression of concern or support that manifests through challenge, opposition, or difficult truth-telling rather than comfort.",
+      "context": "Characterizes relationships in Picard's life where people who oppose or challenge him ultimately demonstrate they care about his wellbeing and growth."
+    },
+    "Relational fulfillment through witnessed transformation": {
+      "description": "Personal satisfaction derived from observing and being present for another person's growth, healing, or change.",
+      "context": "Describes the goal Picard pursues in his mentorships and rehabilitative relationships, finding meaning in fostering others' development."
+    },
+    "Listening and understanding": {
+      "description": "The practice of fully attending to others' perspectives and experiences to achieve genuine comprehension and empathy.",
+      "context": "A core value in Picard's character and leadership philosophy, essential to his diplomatic approach and personal relationships throughout his career."
+    },
+    "Mercy despite vengeance legitimacy": {
+      "description": "The choice to show compassion or forgiveness even when one has justified grounds for retaliation or punishment.",
+      "context": "Exemplified in Picard's treatment of his Borg captors and others who have harmed him, where he chooses redemptive paths over justified revenge."
+    },
+    "Recognition of personhood": {
+      "description": "The acknowledgment of an individual's inherent dignity, autonomy, and right to self-determination.",
+      "context": "Fundamental to Picard's moral framework, particularly in his efforts to recognize the humanity in those dehumanized by circumstance, like assimilated Borg drones."
+    },
+    "Trauma integration into moral understanding": {
+      "description": "The process of incorporating painful experiences into one's ethical framework to deepen compassion and moral judgment.",
+      "context": "Picard's journey of integrating his Borg assimilation trauma into a more complete moral philosophy that informs his leadership and choices."
+    },
+    "El-Aurian cultural identity": {
+      "description": "The cultural heritage and characteristics of the El-Aurians, a species known for their listening abilities and longevity.",
+      "context": "Guinan, Picard's trusted counselor, is El-Aurian, and this cultural identity informs her role as listener and guide in his life and aboard the Enterprise.",
+      "links": {
+        "wikipedia": "Star_Trek:_The_Next_Generation",
+        "wikidata": "Q2374692"
+      }
+    },
+    "Borg assimilation trauma": {
+      "description": "The psychological and physical devastation resulting from being captured and partially absorbed into the Borg Collective's hive mind.",
+      "context": "The pivotal traumatic event in Picard's life that shapes his subsequent character arc, moral philosophy, and relationships across The Next Generation and later series.",
+      "links": {
+        "wikipedia": "Borg_(Star_Trek)",
+        "wikidata": "Q866549"
+      }
+    },
+    "Hugh Danan encounter": {
+      "description": "An interaction with a Borg drone who was separated from the Collective and struggling with individual identity and memories.",
+      "context": "A significant episode in Picard's character development where his merciful choice regarding Hugh Danan becomes a turning point in his healing from Borg trauma.",
+      "links": {
+        "wikipedia": "The_Individual_(Star_Trek:_The_Next_Generation)",
+        "wikidata": "Q5323477"
+      }
+    },
+    "Presence as form of power": {
+      "description": "The subtle but profound influence exerted through one's attention, awareness, and emotional availability rather than through force or authority.",
+      "context": "A key aspect of Picard's mature leadership and therapeutic presence with others, where simply bearing witness to someone's transformation holds transformative power."
+    },
+    "Liminal identity integration": {
+      "description": "The process of integrating and accepting parts of oneself that exist between categories or states, neither fully one identity nor another.",
+      "context": "Picard's ongoing struggle to integrate his experience as both a Starfleet captain and a former Borg drone, synthesizing these contradictory identities."
+    },
+    "Mentorship-through-release": {
+      "description": "A form of guidance that involves allowing someone to develop and find their own path through necessary separation rather than continued direct involvement.",
+      "context": "Describes Picard's approach to mentoring, particularly in his later years, where he empowers others by stepping back and trusting their autonomous growth."
+    },
+    "Paradox of paternal responsibility": {
+      "description": "A psychological tension arising from conflicting duties toward one's own children and obligations to external commitments or authority.",
+      "context": "Central to Picard's internal conflict between his devotion to Starfleet command and his complicated relationship with potential fatherhood, particularly regarding his son Jason Vigo and his feelings for Beverly Crusher."
+    },
+    "Defensive posture toward modernity": {
+      "description": "A psychological pattern of resistance or skepticism toward contemporary changes, often rooted in preference for traditional or established ways.",
+      "context": "Picard's occasional resistance to newer technologies and methods, contrasting with his role as a forward-thinking starship captain, reflecting his classical upbringing and French heritage."
+    },
+    "Conditional love and conformity": {
+      "description": "A family dynamic wherein affection and acceptance are contingent upon adherence to parental expectations or social norms.",
+      "context": "Picard's experience with his father Robert Picard, whose emotional distance and demands for achievement created a pattern of seeking validation through duty and excellence."
+    },
+    "Internalized critical parental voice": {
+      "description": "A psychological construct representing the internalization of parental criticism or judgment that becomes self-directing internal dialogue.",
+      "context": "Picard's self-critical tendency and high standards for himself reflect his father's demanding nature, manifesting in perfectionism and self-judgment throughout his career."
+    },
+    "Vindication through Jean-Luc's struggles": {
+      "description": "A motivational pattern wherein personal achievements and overcoming challenges serve to justify or prove worth in response to past criticism.",
+      "context": "Picard's drive to become an exemplary captain and Starfleet officer represents an attempt to vindicate himself against his father's skepticism and prove his chosen path was worthy."
+    },
+    "Emotional avoidance through duty": {
+      "description": "A coping mechanism wherein individuals suppress or redirect emotional processing by prioritizing work obligations and professional responsibilities.",
+      "context": "Picard frequently channels emotional conflicts into command decisions and duties, using his role as captain to avoid confronting personal feelings about relationships and family."
+    },
+    "Unresolved grief cycle": {
+      "description": "A pattern of recurring, unprocessed mourning that manifests repeatedly in an individual's psychological life without full resolution.",
+      "context": "Picard's unresolved feelings about his father's death, combined with losses of crew members and romantic relationships, create a cycle of suppressed grief that emerges across his life."
+    },
+    "Picard-Beverly mutual suppression dynamic": {
+      "description": "A relational pattern wherein two parties mutually inhibit emotional expression or romantic acknowledgment toward each other.",
+      "context": "Picard and Beverly Crusher maintain a deep connection while both suppressing romantic feelings, maintaining professional boundaries and emotional distance despite their bond."
+    },
+    "Time fragility existential vulnerability": {
+      "description": "An existential anxiety stemming from awareness of time's finite nature and the fragility of human existence and relationships.",
+      "context": "Picard's encounters with temporal anomalies and his experience of the Kataan lifetime heighten his awareness of time's preciousness and mortality's inevitability."
+    },
+    "Command-role emotional numbing": {
+      "description": "A psychological effect wherein the demands of leadership and authority result in suppression or dulling of personal emotional responses.",
+      "context": "Picard's position as starship captain requires emotional restraint and objectivity, which over time contributes to his difficulty accessing and expressing personal feelings."
+    },
+    "Kataan lifetime experience": {
+      "description": "A profound temporal experience wherein consciousness is transferred into an alien civilization's historical record, living an entire lifetime in altered reality.",
+      "context": "Picard's experience on Kataan, where he lived an entire life as a different person across centuries, fundamentally altered his understanding of time, mortality, legacy, and human connection.",
+      "links": {
+        "wikidata": "Q1194267"
+      }
+    },
+    "Intellectual engagement as parental aspiration": {
+      "description": "A family value system prioritizing academic achievement, philosophical inquiry, and mental development as measures of success and parental approval.",
+      "context": "Picard's father valued intellectual pursuits, shaping Picard's own emphasis on education, classical literature, archaeology, and philosophical discourse as paths to validation."
+    },
+    "Generational inversion of values": {
+      "description": "A developmental pattern wherein an individual consciously rejects or inverts the values and priorities of their parent's generation.",
+      "context": "Picard initially rejected his father's traditionalism and pursuit of the family vineyard, choosing Starfleet instead, though he later reconciles with these values."
+    },
+    "Unresolved paternal contradiction": {
+      "description": "A psychological tension arising from contradictory messages or expectations received from a father figure that remain psychologically unintegrated.",
+      "context": "Picard struggles with his father's simultaneous criticism of his Starfleet ambitions and demand for achievement, never fully resolving this contradiction before his father's death."
+    },
+    "Bicultural integration": {
+      "description": "The process of adapting to and blending elements from two distinct cultures while maintaining identity in both.",
+      "context": "Central to Picard's character development as he balances his French heritage and Starfleet identity, later complicated by his assimilation experience."
+    },
+    "Klingon honor codes": {
+      "description": "A system of values emphasizing martial prowess, loyalty, and death with dignity as central to Klingon warrior culture.",
+      "context": "Picard engages with these principles through his relationships with Klingon characters and his command of a Klingon-crewed vessel, testing his understanding of alien moral frameworks.",
+      "links": {
+        "wikidata": "Q28371234"
+      }
+    },
+    "Starfleet principles": {
+      "description": "The foundational ethical and operational doctrines of the United Federation of Planets' military and exploratory service, emphasizing diplomacy, scientific inquiry, and universal rights.",
+      "context": "Picard's core professional identity and moral compass throughout his career, frequently tested by impossible ethical dilemmas.",
+      "links": {
+        "wikidata": "Q1050383"
+      }
+    },
+    "Role-based self-concept": {
+      "description": "The psychological phenomenon where individuals define themselves primarily through their social or professional roles rather than intrinsic qualities.",
+      "context": "Picard's crisis of identity after assimilation involves his struggle to separate himself from the Locutus persona, questioning what remains when his role is stripped away."
+    },
+    "Locutus of Borg": {
+      "description": "The Borg designation for Picard when assimilated, serving as the Collective's voice and representative.",
+      "context": "Picard's traumatic experience as Locutus represents his greatest violation of autonomy and personhood, shaping his subsequent moral stance on individuality and resistance.",
+      "links": {
+        "wikidata": "Q3821821"
+      }
+    },
+    "Ontological erasure": {
+      "description": "The philosophical concept of an entity's complete removal from existence or categorical reality, as if it never was.",
+      "context": "Relevant to Picard's fear of being erased by the Borg Collective, losing not just his freedom but his very existence and historical agency."
+    },
+    "Autonomous resistance capacity": {
+      "description": "The ability of an individual or collective to resist external control and maintain independent agency and decision-making.",
+      "context": "Picard's struggle to retain mental resistance during and after assimilation, and his later ethical assessment of when individuals can meaningfully resist the Collective."
+    },
+    "Jack Crusher Jr.": {
+      "description": "Picard's son, born from a time-displaced relationship, representing his personal connection to legacy and familial continuity.",
+      "context": "Jack's existence and his own experiences with assimilation-like experiences provide Picard with new dimensions to his understanding of autonomy, inheritance, and what he chooses to pass forward."
+    },
+    "Knowledge weaponization": {
+      "description": "The strategic use of information or understanding as a tool for harm, control, or military advantage.",
+      "context": "Picard grapples with whether restoring Hugh's individuality constitutes weaponizing knowledge of his personhood against the Borg Collective."
+    },
+    "Individual personhood recognition": {
+      "description": "The philosophical and legal acknowledgment that a being possesses inherent rights, consciousness, and moral status as a distinct individual.",
+      "context": "Picard repeatedly confronts this question regarding Borg drones, former drones like Hugh, and whether the Collective can be treated as a single entity or composed of enslaved persons."
+    },
+    "Asymmetric moral weight": {
+      "description": "The ethical principle that different entities may have unequal moral claims or value in a given situation, creating dilemmas where rights cannot be equally honored.",
+      "context": "Picard faces asymmetric choices where saving one individual or group necessarily harms another, forcing him to weigh the collective good against individual rights."
+    },
+    "Hugh decision": {
+      "description": "Picard's critical choice whether to use Hugh's restored individuality as a biological weapon against the Borg Collective.",
+      "context": "This decision crystallizes Picard's core ethical conflict: whether instrumental use of a person's autonomy for a greater good violates the very principles he claims to defend."
+    },
+    "Assimilation process": {
+      "description": "The Borg Collective's methodology of absorbing individuals and civilizations into a unified cybernetic consciousness, erasing individual identity.",
+      "context": "Picard's personal trauma through assimilation and his subsequent encounters with victims shape his philosophical understanding of personhood, consent, and the value of diversity.",
+      "links": {
+        "wikidata": "Q28371245"
+      }
+    },
+    "Borg Collective cognitive distortion": {
+      "description": "The Collective's systematic misrepresentation of concepts like individuality, choice, and resistance as inferior or illusory.",
+      "context": "Picard must distinguish genuine moral philosophy from the Collective's propaganda, particularly when evaluating whether resistance to assimilation is rational or psychological denial."
+    },
+    "Borg collective operational states": {
+      "description": "The various functional modes and organizational conditions of the Borg Collective, the cybernetic hive-mind civilization in Star Trek.",
+      "context": "Picard was assimilated by the Borg and later liberated, making their operational states central to his understanding of individuality versus collective consciousness.",
+      "links": {
+        "wikipedia": "Borg_(Star_Trek)"
+      }
+    },
+    "Katan's flute": {
+      "description": "A musical instrument appearing in Star Trek lore, associated with cultural heritage and artistic expression.",
+      "context": "This artifact represents aesthetic sensibility and personal connection to history within Picard's journey toward self-authorship and cultural preservation."
+    },
+    "Consciousness-continuity paradox": {
+      "description": "The philosophical problem of whether consciousness and personal identity persist when duplicated, transferred, or fundamentally altered.",
+      "context": "This paradox defines Picard's existential crisis following his assimilation and resurrection, questioning whether he remains the same person."
+    },
+    "Knowledge preservation as existential act": {
+      "description": "The philosophical concept that preserving knowledge and culture constitutes an affirmation of existence and meaning.",
+      "context": "For Picard, maintaining historical memory and cultural artifacts becomes an act of resistance against annihilation and assertion of human worth."
+    },
+    "Duty to vineyard stewardship": {
+      "description": "The responsibility to maintain and cultivate a winery, symbolizing connection to land, heritage, and legacy.",
+      "context": "Picard's family vineyard in France represents his personal, generational responsibility and earthly roots separate from his Starfleet command."
+    },
+    "Emotional estrangement with Jean-Luc": {
+      "description": "A state of psychological distance or disconnect between individuals who share identity or kinship.",
+      "context": "This describes potential relational fracture within Picard's family or between his present and former selves, reflecting internal division."
+    },
+    "Command-level guilt": {
+      "description": "The moral burden carried by leaders for decisions made under authority that resulted in harm or loss.",
+      "context": "Picard experiences deep guilt over casualties and consequences of his command decisions, particularly following the Borg assimilation incident."
+    },
+    "Tactical paradox of command excellence": {
+      "description": "The contradiction between the strategic skills required for military command and the moral costs such excellence exacts.",
+      "context": "Picard's tactical brilliance as a starship captain stands in tension with his pacifist values and humanitarian ethics."
+    },
+    "Exoneration-vindication gap": {
+      "description": "The psychological distinction between being legally cleared of blame and achieving personal restoration of honor and self-worth.",
+      "context": "Even when exonerated for his actions during assimilation, Picard struggles with internal vindication and self-forgiveness."
+    },
+    "Ancestral-Transcendent Tension": {
+      "description": "The conflict between honoring lineage and earthly origins versus aspiring toward transcendence or universal ideals.",
+      "context": "Picard navigates between his duty to family legacy (the vineyard) and his transcendent mission exploring the galaxy and advancing humanity."
+    },
+    "Pre-fire Period": {
+      "description": "A temporal designation marking the time before a significant destructive or transformative event.",
+      "context": "This period in Picard's life establishes his baseline identity and values before trauma fundamentally altered his understanding of self."
+    },
+    "Moment of Fire": {
+      "description": "A singular catastrophic event marked by destruction, transformation, or profound loss.",
+      "context": "This represents Picard's assimilation by the Borg, the shattering moment that fractured his identity and forced existential reckoning."
+    },
+    "Self-authorship": {
+      "description": "The philosophical and psychological process of consciously determining one's own identity, values, and narrative rather than accepting imposed definitions.",
+      "context": "Picard's central project is reclaiming authorship of his life and identity after the Borg violated his autonomy and consciousness."
+    },
+    "Autonomy as existential foundation": {
+      "description": "The philosophical principle that self-determination and freedom from external control are fundamental to human existence and dignity.",
+      "context": "For Picard, autonomy becomes the core value he must recover and affirm after losing it to the Borg, underpinning his entire recovery."
+    },
+    "Trauma of assimilation": {
+      "description": "The psychological and existential wounds inflicted by forced absorption into a hive-mind collective that erases individual consciousness.",
+      "context": "This is the defining trauma of Picard's later life, creating lasting psychological effects that shape his relationships, decisions, and self-perception."
+    },
+    "Hypervigilance about control": {
+      "description": "A psychological state characterized by heightened alertness and anxiety concerning personal autonomy and decision-making authority.",
+      "context": "Picard's defining trauma response following his assimilation by the Borg, manifesting as obsessive need to maintain command authority and resist external influence."
+    },
+    "Contamination (sense of)": {
+      "description": "A psychological concept involving deep feelings of spiritual or moral defilement resulting from forced violation or invasion.",
+      "context": "Central to Picard's post-traumatic experience after the Borg assimilated him, feeling his mind and body were irreparably tainted by collective consciousness."
+    },
+    "Moral Crucible Function": {
+      "description": "A concept describing a testing situation that forges and clarifies an individual's core ethical values and principles.",
+      "context": "Picard's role as captain regularly places him in impossible ethical dilemmas that define his character and leadership philosophy."
+    },
+    "Federation Principles vs. Moral Necessity Paradox": {
+      "description": "A philosophical tension between adherence to institutional rules and the demands of conscience in extreme situations.",
+      "context": "Picard frequently navigates conflicts between Federation law and what he perceives as moral imperative, particularly regarding individual rights and survival."
+    },
+    "Vessel of Self-Transcendence": {
+      "description": "A concept describing an individual as a conduit through which others achieve transformation beyond their previous limitations.",
+      "context": "Picard serves this function throughout his career, with his mentorship and moral example enabling Data, Riker, and others to transcend their initial constraints."
+    },
+    "Data's Self-Sacrifice at Nemesis": {
+      "description": "A narrative event in which an android character deliberately surrenders his existence to save others.",
+      "context": "Data's choice to sacrifice himself for Picard represents the ultimate culmination of their mentorship relationship and Data's achievement of self-determination.",
+      "links": {
+        "wikipedia": "Star Trek: Nemesis",
+        "wikidata": "Q1159784"
+      }
+    },
+    "Q's Existential Trial of Humanity": {
+      "description": "A series of tests initiated by a powerful being to evaluate whether humanity deserves continued existence.",
+      "context": "Q's recurring trials throughout Picard's career challenge him to defend and exemplify humanity's potential, making Picard the symbolic representative of his species.",
+      "links": {
+        "wikipedia": "Q_(Star_Trek)",
+        "wikidata": "Q2410305"
+      }
+    },
+    "Collective consciousness": {
+      "description": "A philosophical and psychological concept describing unified mind or shared awareness across multiple individuals.",
+      "context": "The Borg Collective represents Picard's greatest psychological antagonist, embodying the antithesis of his values regarding individual autonomy and identity.",
+      "links": {
+        "wikipedia": "Borg_(Star_Trek)",
+        "wikidata": "Q861957"
+      }
+    },
+    "Assimilation trauma": {
+      "description": "A specific psychological condition resulting from forced absorption into a collective entity that overwrites individual identity.",
+      "context": "Picard's core defining trauma, shaping his psychology, command decisions, and relationships throughout his adult life.",
+      "links": {
+        "wikipedia": "Best_of_Both_Worlds",
+        "wikidata": "Q4894779"
+      }
+    },
+    "Consciousness_volition paradox": {
+      "description": "A philosophical problem examining whether consciousness can exist without genuine free will or autonomous choice.",
+      "context": "Central to Picard's exploration of Data's nature and the question of whether artificial consciousness without biological origin possesses authentic volition."
+    },
+    "Loyalty-ambition paradox": {
+      "description": "A conceptual tension between remaining steadfastly committed to others and pursuing personal advancement or goals.",
+      "context": "Picard embodies this paradox through his unwavering loyalty to Starfleet principles and crew while maintaining ambitious intellectual and moral vision."
+    },
+    "Partnership-as-primary-goal": {
+      "description": "A concept prioritizing collaborative relationships and mutual interdependence as the fundamental objective rather than individual achievement.",
+      "context": "Picard's leadership philosophy centers on the value of his crew relationships, particularly his partnerships with Riker, Data, and others, as ends in themselves."
+    },
+    "Internal-external ambition conflict": {
+      "description": "A psychological tension between personal desires for achievement and the demands or expectations imposed by external authority.",
+      "context": "Picard navigates ongoing conflict between his individual intellectual ambitions and his obligations to Starfleet command hierarchy."
+    },
+    "Liberation through difference": {
+      "description": "A concept proposing that freedom and authenticity emerge from embracing what distinguishes oneself from others.",
+      "context": "Picard's mentorship of Data and appreciation for diverse perspectives demonstrates belief that individuality and difference are pathways to genuine liberty."
+    },
+    "Mutual transformation in mentorship": {
+      "description": "A model of mentorship where both guide and student are fundamentally changed through their relationship.",
+      "context": "Picard's relationships with Data, Riker, and younger officers exemplify bidirectional growth, where his mentoring transforms him as much as those he guides."
+    },
+    "Mentorship as autonomy-constrained guidance": {
+      "description": "A leadership approach that provides direction and development while respecting the mentee's independence and decision-making authority.",
+      "context": "Picard's mentoring style with officers like Riker and Data, balancing his authority as captain with allowing subordinates room to grow and make autonomous choices."
+    },
+    "Franchise creative reinvention pattern": {
+      "description": "A strategy for revitalizing long-running media franchises by introducing new creative directions, themes, or formats while maintaining core identity elements.",
+      "context": "Picard's character underwent reinvention across Star Trek productions, most notably in Picard (2020), which recontextualized his legacy and explored aging, loss, and moral complexity."
+    },
+    "Philosophical core of Star Trek": {
+      "description": "The foundational humanistic ideals of Star Trek including belief in human potential, rational problem-solving, moral progress, and the value of diverse perspectives.",
+      "context": "Picard embodies Star Trek's philosophical commitments through his adherence to Federation principles, diplomatic solutions, and faith in ethical reasoning across the original series through subsequent franchises.",
+      "links": {
+        "wikipedia": "Star_Trek",
+        "wikidata": "Q6524"
+      }
+    },
+    "Institutional learning feedback loop": {
+      "description": "A system where organizational experiences, successes, and failures inform policy adjustments and personnel development over time.",
+      "context": "Picard's decades of Starfleet service involved repeated cycles of mission outcomes informing his command philosophy and the Federation's strategic understanding."
+    },
+    "Medium evolution pattern": {
+      "description": "The progression of narrative, visual, and storytelling techniques as a medium (television, film) develops technologically and culturally over time.",
+      "context": "Picard's character evolved from episodic 1987 television storytelling in The Next Generation to serialized, darker narratives in Picard, reflecting changes in television form and audience expectations."
+    },
+    "Franchise fatigue": {
+      "description": "Audience or critical exhaustion resulting from overexposure, repetitive storytelling, or perceived decline in quality within a long-running media franchise.",
+      "context": "By the later stages of The Next Generation and subsequent films, Picard and Star Trek faced franchise fatigue concerns, which later productions attempted to address through thematic renewal."
+    },
+    "Nostalgic reclamation strategy": {
+      "description": "A creative approach that revisits beloved past narratives or characters while recontextualizing them through contemporary themes and perspectives.",
+      "context": "The Picard series deliberately invoked nostalgia for The Next Generation while recasting familiar elements (the Enterprise, Starfleet) through a more cynical, aged perspective."
+    },
+    "Grief containment through command": {
+      "description": "A coping mechanism where individuals channel personal loss and emotional pain into professional duties and leadership responsibilities.",
+      "context": "Picard's command role throughout his career, and particularly in Picard series, served as a container for his grief over lost relationships, lost futures, and the decline of ideals he held."
+    },
+    "Emotional witness role": {
+      "description": "A relational position where someone observes and acknowledges others' emotional experiences without necessarily sharing or solving them.",
+      "context": "Picard frequently served as emotional witness to his crew's crises and personal struggles, offering counsel and presence while maintaining professional distance."
+    },
+    "Home-vocation fusion": {
+      "description": "The integration of personal domestic life and professional work identity such that they become inseparable aspects of a person's existence.",
+      "context": "Picard's starship repeatedly became his home and primary locus of identity, with his quarters serving as both refuge and command center, blending personal and professional space."
+    },
+    "Selective emotional vulnerability pattern": {
+      "description": "A interpersonal style in which a person reveals emotional depths only to specific trusted individuals while maintaining reserve with most others.",
+      "context": "Picard characteristically disclosed vulnerabilities to select crew members like Guinan or Q while projecting composure and control to subordinates and peers."
+    },
+    "Trust hierarchy asymmetry": {
+      "description": "An imbalance in trust relationships where one party (often in a leadership position) expects transparency from others but preserves their own privacy and boundaries.",
+      "context": "Picard's command structure required his crew to report their actions and thoughts while he retained authority to withhold his own deliberations and uncertainties."
+    },
+    "Counselor-as-mirror dynamic": {
+      "description": "A therapeutic relationship where a counselor reflects back a person's feelings and perspectives, facilitating self-understanding rather than offering direct advice.",
+      "context": "Picard's interactions with Counselor Troi followed this pattern, with her role being to hold up a mirror to his emotional blind spots and leadership dilemmas."
+    },
+    "Empathic ability as relational limitation": {
+      "description": "The paradox where heightened emotional sensitivity or empathy in one person can create distance or misunderstanding if others lack equivalent capacity or expression.",
+      "context": "Picard's intellectual and emotional sophistication sometimes created gaps in connection with crew members less verbally or introspectively inclined, particularly with more action-oriented officers."
+    },
+    "Command prospect constraint": {
+      "description": "The restrictions placed on a leader's personal choices, relationships, and autonomy by the demands and expectations of holding command authority.",
+      "context": "Picard's advancement to captain rank constrained his ability to pursue personal relationships, take independent action, and explore identity outside his professional role."
+    },
+    "Kataan (counterfactual domestic life)": {
+      "description": "A fictional scenario depicting an alternative life path involving domestic settlement and family establishment.",
+      "context": "In 'The Inner Light' episode, Picard experiences a complete alternate lifetime on the planet Kataan as a settled family man, exploring themes of choice and the roads not taken in his actual career."
+    },
+    "Counterfactual domesticity": {
+      "description": "A philosophical concept examining hypothetical domestic or familial existences as contrasts to actual lived experience.",
+      "context": "Central to Picard's character arc, particularly in his reflection on sacrifices made for his Starfleet career versus potential domestic happiness he never pursued."
+    },
+    "Roads not taken": {
+      "description": "A metaphorical concept referencing life choices not made and alternative paths not followed.",
+      "context": "A recurring theme in Picard's narrative, examining his solitary career dedication and the personal relationships and family life he foregone."
+    },
+    "Kataan civilization": {
+      "description": "A fictional advanced extraterrestrial society from Star Trek lore.",
+      "context": "The civilization whose message in a probe allows Picard to experience an entire simulated lifetime, providing him insight into human meaning-making across generations.",
+      "links": {
+        "wikipedia": "The_Inner_Light_(Star_Trek:_The_Next_Generation)"
+      }
+    },
+    "Katan (Picard's simulated identity)": {
+      "description": "A fictional character representing an alternate identity or persona adopted within a simulated reality.",
+      "context": "Picard's assumed identity during his simulated lifetime on Kataan, allowing him to experience marriage, children, and community belonging he never achieved in his actual life."
+    },
+    "Consciousness transfer paradox": {
+      "description": "A philosophical problem concerning whether transferred or simulated consciousness maintains personal identity and continuity.",
+      "context": "Relevant to Picard's existential questions about the authenticity of his simulated lifetime experience and whether the memories constitute genuine lived experience.",
+      "links": {
+        "wikidata": "Q2384718"
+      }
+    },
+    "Substrate-independent identity": {
+      "description": "A philosophical concept proposing that personal identity can exist independent of physical or biological substrate.",
+      "context": "Addresses whether Picard's consciousness and identity in the probe's simulation are equivalent to his biological self, relevant to questions of artificial life and personhood in his story.",
+      "links": {
+        "wikidata": "Q4961823"
+      }
+    },
+    "Picard family fire": {
+      "description": "A traumatic event in Picard's backstory involving a destructive fire at his family home.",
+      "context": "A pivotal incident shaping Picard's estrangement from his brother Robert and contributing to his emotional distance and career focus."
+    },
+    "Home-as-sanctuary-and-tomb duality": {
+      "description": "A conceptual framework viewing domestic spaces as simultaneously sources of safety and sites of confinement or death.",
+      "context": "Reflects Picard's conflicted relationship with home and family domesticity, portrayed as both desirable and constraining throughout his character development."
+    },
+    "Generational paradox of legacy": {
+      "description": "A philosophical concept exploring tensions between personal desires and obligations to transmit meaning or values across generations.",
+      "context": "Central to Picard's later arc, examining how his choices affect future generations and what he passes forward through mentorship and family reconciliation."
+    },
+    "Mortality and finitude": {
+      "description": "Philosophical concepts concerning human limitation, death, and the finite span of existence.",
+      "context": "A preoccupying theme in Picard's character, particularly in his aging and later search for meaning, purpose, and legacy before death.",
+      "links": {
+        "wikidata": "Q4687742"
+      }
+    },
+    "Asymmetrical reconciliation": {
+      "description": "A concept describing attempts at healing relationships where parties hold unequal power, understanding, or willingness to reconcile.",
+      "context": "Describes Picard's efforts to bridge relationships with family members, particularly Robert Picard, where reconciliation requires him to yield ground."
+    },
+    "Paternity truth and exclusion": {
+      "description": "A thematic concept examining revelations of biological parentage and resulting emotional or social consequences.",
+      "context": "Relevant to Picard's later discovery of a biological son and his exclusion from that child's earlier life, forcing reevaluation of his identity and legacy."
+    },
+    "Haunting of artificial life": {
+      "description": "A conceptual framework exploring how simulated or artificial experiences intrude upon and disturb natural consciousness.",
+      "context": "Picard is haunted by his simulated lifetime as Katan, with memories and emotions from an artificial existence persistently affecting his waking consciousness and self-understanding."
+    },
+    "Picard's aging": {
+      "description": "The chronological progression of physical decline and mortality that marks Picard's later life.",
+      "context": "A defining concern in Picard's later years, forcing confrontation with legacy, meaning-making, and reconciliation with paths not taken."
+    },
+    "Loss of Agency": {
+      "description": "The psychological condition of being unable to control one's actions or decisions, often resulting from trauma or external coercion.",
+      "context": "Central to Picard's trauma from his assimilation by the Borg, where he had no control over his body or mind as Locutus."
+    },
+    "Hypervigilance and Intrusive Memory": {
+      "description": "A state of heightened alertness combined with unwanted, recurring memories, typical symptoms of post-traumatic stress disorder.",
+      "context": "Describes Picard's ongoing psychological effects from his Borg assimilation, manifesting in disturbing flashbacks and constant vigilance."
+    },
+    "Functional Recovery Masking Persistent Vulnerability": {
+      "description": "The appearance of psychological or emotional healing while underlying fragility and trauma markers remain unresolved.",
+      "context": "Reflects Picard's ability to perform his duties effectively despite carrying deep wounds from assimilation that periodically resurface."
+    },
+    "Psychological Integrity Fracture": {
+      "description": "A fundamental disruption in the coherence of one's sense of self and psychological wholeness.",
+      "context": "Represents the lasting damage to Picard's identity and self-continuity caused by his experience as Locutus and loss of autonomous selfhood."
+    },
+    "Kataan probe": {
+      "description": "A fictional advanced technological device that transmits consciousness and memories across space and time.",
+      "context": "In the Star Trek: The Next Generation episode 'The Inner Light,' this probe allows Picard to experience an entire alternate lifetime, raising questions about identity and unlived possibilities.",
+      "links": {
+        "wikipedia": "The_Inner_Light_(Star_Trek:_The_Next_Generation)"
+      }
+    },
+    "Unlived life": {
+      "description": "The philosophical concept of paths not taken, potential versions of oneself that never came to fruition.",
+      "context": "Explored through Picard's experience with the Kataan probe, forcing him to confront the life he might have lived on Katan had he chosen differently."
+    },
+    "Exploration as differentiation": {
+      "description": "The use of exploration and discovery as a means of establishing individual identity and distinguishing oneself from others.",
+      "context": "Part of Picard's character\u2014his drive to explore defines him professionally and personally, setting him apart as a captain and thinker."
+    },
+    "Exploration as ethical calling": {
+      "description": "The conception of exploration as a moral imperative and sacred duty rather than mere curiosity or ambition.",
+      "context": "Fundamental to Picard's philosophy and leadership\u2014he views Starfleet exploration as driven by ethical principles and responsibility to understand the universe."
+    },
+    "Cost of exploration": {
+      "description": "The personal, relational, and existential sacrifices required to pursue discovery and adventure.",
+      "context": "Picard grapples with what his career in space exploration has cost him in terms of family, stability, and personal relationships throughout his life."
+    },
+    "Escape vs. authenticity": {
+      "description": "The tension between fleeing from one's circumstances and remaining true to one's essential self and values.",
+      "context": "Picard struggles with whether his commitment to Starfleet represents genuine calling or unconscious avoidance of terrestrial relationships and domestic life."
+    },
+    "Mentor-mentee personhood dissolution": {
+      "description": "The erosion of distinct individual identity between a mentor and student through deep relational connection and influence.",
+      "context": "Reflects Picard's complex relationships with mentees like Wesley Crusher and others, where the boundaries of influence and dependency become psychologically blurred."
+    },
+    "Mentoring satisfaction through growth witnessing": {
+      "description": "The fulfillment derived from observing and facilitating the development and maturation of those one guides.",
+      "context": "A key source of meaning for Picard, who finds profound satisfaction in witnessing the professional and personal growth of his crew members and proteges."
+    },
+    "Abstract moral judgment": {
+      "description": "Ethical decision-making based on principles and universal values rather than specific circumstances or emotional responses.",
+      "context": "Characteristic of Picard's command style and intellectual approach\u2014his tendency to resolve dilemmas through reasoned moral philosophy."
+    },
+    "Recognition of individual personhood": {
+      "description": "The acknowledgment and respect for the unique dignity, autonomy, and inherent worth of each distinct being.",
+      "context": "Central to Picard's ethical framework, particularly evident in his landmark defense of Data's sentience and his broader humanism across encounters with diverse lifeforms."
+    },
+    "Witness presence in moral transformation": {
+      "description": "The power of one's attentive observation and emotional presence to facilitate or validate meaningful ethical change in others.",
+      "context": "Picard's role as captain and mentor often involves bearing witness to crew members' moral growth and personal evolution, thereby affirming and strengthening their transformation."
+    },
+    "Hugh (Borg)": {
+      "description": "A Borg drone who regains individuality and becomes a bridge between the Borg Collective and the Federation, appearing in Star Trek: The Next Generation and Picard series.",
+      "context": "Hugh represents Picard's struggle with assimilation and redemption; his journey from drone to individual challenges Picard's understanding of identity and the possibility of reclaiming humanity from the Collective.",
+      "links": {
+        "wikipedia": "Hugh_(Star_Trek)",
+        "wikidata": "Q5922446"
+      }
+    },
+    "Relational moral transformation": {
+      "description": "A philosophical concept describing how individuals change their moral frameworks and values through relationships and connections with others.",
+      "context": "Central to Picard's character arc, as his relationships with crew members, former enemies, and synthetic beings repeatedly force him to reconsider his ethical positions and leadership principles."
+    },
+    "Data's sacrifice": {
+      "description": "The climactic moment in Star Trek: Nemesis where the android Data chooses to die to save the Enterprise and its crew.",
+      "context": "A defining tragedy in Picard's life that tests his ability to accept loss and influences his later quest to understand consciousness, mortality, and what makes life meaningful.",
+      "links": {
+        "wikipedia": "Star_Trek:_Nemesis"
+      }
+    },
+    "Picard's clone-self confrontation": {
+      "description": "An event in which Picard encounters Thomas Riker or similar duplicates, forcing him to confront questions of identity and what constitutes the authentic self.",
+      "context": "Challenges Picard's understanding of personal identity and individuality, raising existential questions that become increasingly relevant as he grapples with synthetic life and consciousness.",
+      "links": {
+        "wikipedia": "Second_Chances"
+      }
+    },
+    "Technological disruption and identity survival": {
+      "description": "A conceptual framework examining how advanced technology\u2014particularly artificial intelligence and synthetic life\u2014threatens, transforms, or redefines individual and collective identity.",
+      "context": "A core thematic concern in Picard's later life and the Picard series, as he confronts synthetic beings, consciousness transference, and the existential questions of what it means to remain human."
+    },
+    "Federation principles": {
+      "description": "The founding ideals of the United Federation of Planets, emphasizing democracy, diversity, cooperation, and the peaceful exploration of space.",
+      "context": "The philosophical and institutional framework that Picard embodies and upholds throughout his career, though he increasingly questions and redefines these principles when they conflict with compassion and individual conscience.",
+      "links": {
+        "wikipedia": "United_Federation_of_Planets"
+      }
+    },
+    "Ideological conflict crystallization": {
+      "description": "A process by which abstract or latent ideological tensions become sharply defined, clarified, and forced into direct confrontation.",
+      "context": "Describes how Picard's internal conflicts between duty and ethics, Federation law and moral conscience, and human exceptionalism and synthetic rights repeatedly reach critical junctures that demand resolution."
+    }
+  }
+}
