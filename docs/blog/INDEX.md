@@ -33,3 +33,4 @@
 | [2026-12-07-mdp05-corpus-converter.md](2026-12-07-mdp05-corpus-converter.md) | 2026-12-07 | Converter hardening: 7 LLM format bugs fixed, all 6 biographical corpora converted to import-ready YAML |
 | [2026-12-08-mdp01-orchestrator-wiring-audit.md](2026-12-08-mdp01-orchestrator-wiring-audit.md) | 2026-12-08 | Coherence audit of higher-cognition orchestrators — CognitiveGoalOrchestrator was wired but not connected to the prompt section |
 | [2026-12-08-mdp02-derive-the-shape-observe-the-content.md](2026-12-08-mdp02-derive-the-shape-observe-the-content.md) | 2026-12-08 | Wiring the affinity system end-to-end: derive RewardProfile from disposition, author domain affinities in YAML, connect orphaned goal seeding in the generator |
+| [2026-12-08-mdp03-the-direction-that-dissolved.md](2026-12-08-mdp03-the-direction-that-dissolved.md) | 2026-12-08 | Belief entrenchment — how 'direction' dissolved into revision fatigue and pattern confirmation |
