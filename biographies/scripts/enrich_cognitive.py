@@ -20,6 +20,8 @@ from llm_client import create_client, model_id
 from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
 from coverage import load_registry, check_enrichment_coverage, format_report
 from pipeline_state import atomic_write
+from pipeline_safety import safe_list, safe_dict
+from pipeline_events import PipelineEventEmitter
 
 CHECKLIST_PROMPT = """You are a cognitive psychologist analysing biographical text through the lens of the neocortex cognitive model. You will be given a passage and the memories/entities already extracted from it.
 
@@ -253,44 +255,39 @@ def validate_enrichment(enrichment):
         if not (lo <= val <= hi):
             errors.append(f"{label} out of range: {val}")
 
-    pad = enrichment.get('pad', {})
-    if isinstance(pad, dict):
-        for dim in ('pleasure', 'arousal', 'dominance'):
-            check_range(pad.get(dim), -1.0, 1.0, f"PAD {dim}")
+    pad = safe_dict(enrichment, 'pad')
+    for dim in ('pleasure', 'arousal', 'dominance'):
+        check_range(pad.get(dim), -1.0, 1.0, f"PAD {dim}")
 
-    for emo in enrichment.get('occ_emotions') or []:
+    for emo in safe_list(enrichment, 'occ_emotions'):
         if isinstance(emo, dict):
             check_range(emo.get('intensity'), 0.0, 1.0, "OCC intensity")
 
-    sec = enrichment.get('sec') or {}
-    if isinstance(sec, dict):
-        for dim in ('relevance', 'novelty', 'urgency', 'controllability', 'adjustability', 'internal_standards', 'external_standards'):
-            check_range(sec.get(dim), 0.0, 1.0, f"SEC {dim}")
-        check_range(sec.get('conduciveness'), -1.0, 1.0, "SEC conduciveness")
+    sec = safe_dict(enrichment, 'sec')
+    for dim in ('relevance', 'novelty', 'urgency', 'controllability', 'adjustability', 'internal_standards', 'external_standards'):
+        check_range(sec.get(dim), 0.0, 1.0, f"SEC {dim}")
+    check_range(sec.get('conduciveness'), -1.0, 1.0, "SEC conduciveness")
 
-    ev = enrichment.get('expectation_violation') or {}
-    if isinstance(ev, dict):
-        check_range(ev.get('prediction_error'), 0.0, 1.0, "prediction_error")
+    ev = safe_dict(enrichment, 'expectation_violation')
+    check_range(ev.get('prediction_error'), 0.0, 1.0, "prediction_error")
 
-    caps_labels = enrichment.get('caps_training_labels') or {}
-    if isinstance(caps_labels, dict):
-        for cat in caps_labels.get('categories') or []:
-            if isinstance(cat, dict):
-                check_range(cat.get('confidence'), 0.0, 1.0, "CAPS label confidence")
+    caps_labels = safe_dict(enrichment, 'caps_training_labels')
+    for cat in safe_list(caps_labels, 'categories'):
+        if isinstance(cat, dict):
+            check_range(cat.get('confidence'), 0.0, 1.0, "CAPS label confidence")
 
-    be = enrichment.get('belief_entrenchment') or {}
-    if isinstance(be, dict):
-        check_range(be.get('resistance'), 0.0, 1.0, "entrenchment resistance")
+    be = safe_dict(enrichment, 'belief_entrenchment')
+    check_range(be.get('resistance'), 0.0, 1.0, "entrenchment resistance")
 
-    for dm in enrichment.get('defense_mechanisms') or []:
+    for dm in safe_list(enrichment, 'defense_mechanisms'):
         if isinstance(dm, dict):
             check_range(dm.get('strength'), 0.0, 1.0, "defense mechanism strength")
 
-    for mr in enrichment.get('moral_reasoning') or []:
+    for mr in safe_list(enrichment, 'moral_reasoning'):
         if isinstance(mr, dict):
             check_range(mr.get('strength'), 0.0, 1.0, "moral reasoning strength")
 
-    for tom in enrichment.get('theory_of_mind') or []:
+    for tom in safe_list(enrichment, 'theory_of_mind'):
         if isinstance(tom, dict):
             check_range(tom.get('confidence'), 0.0, 1.0, "theory of mind confidence")
 
@@ -315,20 +312,21 @@ def apply_enrichment(memory, enrichment):
                       'trait_assignment'):
         if extra_key in enrichment:
             memory[extra_key] = enrichment[extra_key]
-    pad = enrichment.get('pad', {})
-    if isinstance(pad, dict) and 'pad_justification' in pad and 'pad_justification' not in memory:
+    pad = safe_dict(enrichment, 'pad')
+    if 'pad_justification' in pad and 'pad_justification' not in memory:
         memory['pad_justification'] = pad['pad_justification']
-    drive = enrichment.get('drive_impact', {})
-    if isinstance(drive, dict) and 'drive_justification' in drive and 'drive_justification' not in memory:
+    drive = safe_dict(enrichment, 'drive_impact')
+    if 'drive_justification' in drive and 'drive_justification' not in memory:
         memory['drive_justification'] = drive['drive_justification']
-    conf = enrichment.get('confidence', {})
-    if isinstance(conf, dict) and 'confidence_justification' in conf and 'confidence_justification' not in memory:
+    conf = safe_dict(enrichment, 'confidence')
+    if 'confidence_justification' in conf and 'confidence_justification' not in memory:
         memory['confidence_justification'] = conf['confidence_justification']
 
 
 def run_normal(args):
     """Normal mode: enrich passage-level memories using original passages as context."""
     client = create_client()
+    emitter = PipelineEventEmitter(args.events_dir) if getattr(args, 'events_dir', None) else None
 
     with open(args.passages, 'r') as f:
         passages_data = json.load(f)
@@ -337,16 +335,22 @@ def run_normal(args):
 
     passages_by_id = {p['id']: p for p in passages_data['passages']}
     memories_by_passage = {}
-    for i, mem in enumerate(structure.get('memories', [])):
+    for i, mem in enumerate(safe_list(structure, 'memories')):
         pid = mem.get('source_passage')
         if pid:
             memories_by_passage.setdefault(pid, []).append((i, mem))
 
-    enriched_memories = list(structure.get('memories', []))
+    enriched_memories = list(safe_list(structure, 'memories'))
     enrichment_count = 0
+    skipped_items = []
 
     total_memories = sum(len(pairs) for pairs in memories_by_passage.values())
     processed = 0
+
+    if emitter:
+        emitter.step_start('enrich_cognitive', items_total=total_memories)
+
+    step_start = time.monotonic()
 
     for pid, mem_pairs in memories_by_passage.items():
         passage = passages_by_id.get(pid)
@@ -355,24 +359,43 @@ def run_normal(args):
 
         for global_idx, mem in mem_pairs:
             processed += 1
+            mem_id = pid
             print(f"  [{processed}/{total_memories}] {pid}: {mem['text'][:50]}...")
+
+            if emitter:
+                emitter.item_start(processed, total_memories, mem_id, mem['text'][:80])
+
+            t0 = time.monotonic()
             enrichment = enrich_single_memory(client, passage['text'], mem)
+            duration = int((time.monotonic() - t0) * 1000)
+
             if enrichment:
                 valid, errors = validate_enrichment(enrichment)
                 if valid:
                     apply_enrichment(enriched_memories[global_idx], enrichment)
                     enrichment_count += 1
-                    output = {
-                        'stats': {
-                            'total_memories': len(enriched_memories),
-                            'enriched': enrichment_count,
-                            'coverage_pct': round(enrichment_count / max(len(enriched_memories), 1) * 100, 1),
-                        },
-                        'entities': structure.get('entities', []),
-                        'edges': structure.get('edges', []),
-                        'memories': enriched_memories,
-                    }
-                    atomic_write(args.output, output)
+                    if emitter:
+                        emitter.item_complete(processed, total_memories, mem_id, duration_ms=duration)
+                else:
+                    if emitter:
+                        emitter.item_error(processed, total_memories, mem_id,
+                                           'ValidationError', '; '.join(errors), retryable=False)
+            else:
+                skipped_items.append({'item_id': mem_id, 'error': 'enrichment returned None'})
+                if emitter:
+                    emitter.item_skip(processed, total_memories, mem_id, reason='enrichment returned None')
+
+            output = {
+                'stats': {
+                    'total_memories': len(enriched_memories),
+                    'enriched': enrichment_count,
+                    'coverage_pct': round(enrichment_count / max(len(enriched_memories), 1) * 100, 1),
+                },
+                'entities': safe_list(structure, 'entities'),
+                'edges': safe_list(structure, 'edges'),
+                'memories': enriched_memories,
+            }
+            atomic_write(args.output, output)
             time.sleep(0.2)
 
     output = {
@@ -381,13 +404,28 @@ def run_normal(args):
             'enriched': enrichment_count,
             'coverage_pct': round(enrichment_count / max(len(enriched_memories), 1) * 100, 1),
         },
-        'entities': structure.get('entities', []),
-        'edges': structure.get('edges', []),
+        'entities': safe_list(structure, 'entities'),
+        'edges': safe_list(structure, 'edges'),
         'memories': enriched_memories,
     }
     atomic_write(args.output, output)
 
+    step_duration = int((time.monotonic() - step_start) * 1000)
+    if emitter:
+        emitter.step_complete('enrich_cognitive', total=total_memories,
+                              successes=enrichment_count, skips=len(skipped_items),
+                              errors=total_memories - enrichment_count - len(skipped_items),
+                              duration_ms=step_duration)
+
+    if skipped_items:
+        print(f"\n  SKIPPED ITEMS ({len(skipped_items)}):")
+        for s in skipped_items:
+            print(f"    {s['item_id']}: {s['error']}")
+
     print_coverage(enriched_memories, enrichment_count, args.output)
+
+    if emitter:
+        emitter.close()
 
 
 def run_backfill(args):
@@ -397,10 +435,10 @@ def run_backfill(args):
     with open(args.backfill, 'r') as f:
         enriched = json.load(f)
 
-    memories = enriched.get('memories', [])
+    memories = safe_list(enriched, 'memories')
 
-    phase2b_reflections = enriched.get('phase2b_reflections', [])
-    phase2b_moods = enriched.get('phase2b_mood_snapshots', [])
+    phase2b_reflections = safe_list(enriched, 'phase2b_reflections')
+    phase2b_moods = safe_list(enriched, 'phase2b_mood_snapshots')
 
     unenriched = []
     for i, mem in enumerate(memories):
@@ -508,6 +546,7 @@ def main():
     parser.add_argument('--output', '-o', default='enriched.json', help='Output JSON file (normal mode)')
     parser.add_argument('--backfill', help='Path to enriched.json — enrich unenriched memories in-place')
     parser.add_argument('--pass-num', type=int, default=1, help='Convergence pass number (for provenance)')
+    parser.add_argument('--events-dir', help='Directory for progress.jsonl event log')
     args = parser.parse_args()
 
     if args.backfill:

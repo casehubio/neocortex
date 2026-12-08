@@ -25,6 +25,8 @@ from llm_client import create_client, model_id
 from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
 from coverage import load_registry, check_node_coverage, check_memory_coverage, format_report
 from pipeline_state import atomic_write, clamp_confidence
+from pipeline_safety import safe_list, safe_dict
+from pipeline_events import PipelineEventEmitter
 
 ENTITY_SYSTEM = """You are a biographical knowledge graph builder. Extract ENTITIES from the passage.
 
@@ -308,7 +310,7 @@ def infer_cross_passage_edges(client, all_entities, all_memories, edge_dedup, to
         user_prompt = "Entity pairs to evaluate:\n" + '\n'.join(pairs_text)
         result = call_llm(client, CROSS_PASSAGE_EDGE_SYSTEM, None, None,
                           'cross-passage edges', user_prompt=user_prompt)
-        new_edges = result.get('edges', [])
+        new_edges = safe_list(result, 'edges')
         for edge in new_edges:
             if not edge.get('source') or not edge.get('target') or not edge.get('type'):
                 continue
@@ -356,7 +358,7 @@ def extract_passage(client, passage, candidates):
     ent_result = call_llm(client, ENTITY_SYSTEM, text, candidate_text, 'entities')
     goal_result = call_llm(client, GOAL_SYSTEM, text, candidate_text, 'goals')
 
-    all_entities = ent_result.get('entities', []) + goal_result.get('entities', [])
+    all_entities = safe_list(ent_result, 'entities') + safe_list(goal_result, 'entities')
     entity_ctx = build_entity_context(all_entities)
 
     edge_result = call_llm(client, EDGE_SYSTEM, text, candidate_text, 'edges',
@@ -367,14 +369,14 @@ def extract_passage(client, passage, candidates):
     cultural_result = call_llm(client, CULTURAL_CONTEXT_SYSTEM, text, candidate_text,
                                'cultural contexts')
 
-    llm_edges = edge_result.get('edges', [])
-    memories = mem_result.get('memories', [])
+    llm_edges = safe_list(edge_result, 'edges')
+    memories = safe_list(mem_result, 'memories')
 
     return {
         'entities': all_entities,
         'edges': llm_edges,
         'memories': memories,
-        'cultural_contexts': cultural_result.get('cultural_contexts', []),
+        'cultural_contexts': safe_list(cultural_result, 'cultural_contexts'),
     }
 
 
@@ -439,10 +441,10 @@ Identify any NEW entities, edges, or memories implied by these insights."""
 
 def merge_extraction_results(existing: dict, new_results: dict, pass_n: int) -> dict:
     ent_by_key = {}
-    for ent in existing.get('entities', []):
+    for ent in safe_list(existing, 'entities'):
         ent_by_key[ent['name'].lower()] = ent
 
-    for ent in new_results.get('entities', []):
+    for ent in safe_list(new_results, 'entities'):
         key = ent['name'].lower()
         if key in ent_by_key:
             for k, v in ent.items():
@@ -457,7 +459,7 @@ def merge_extraction_results(existing: dict, new_results: dict, pass_n: int) -> 
 
     edge_keys = set()
     merged_edges = []
-    for edge in existing.get('edges', []):
+    for edge in safe_list(existing, 'edges'):
         if not edge.get('source') or not edge.get('target') or not edge.get('type'):
             continue
         key = f"{edge['source'].lower()}|{edge['target'].lower()}|{edge['type']}"
@@ -465,7 +467,7 @@ def merge_extraction_results(existing: dict, new_results: dict, pass_n: int) -> 
             edge_keys.add(key)
             merged_edges.append(edge)
 
-    for edge in new_results.get('edges', []):
+    for edge in safe_list(new_results, 'edges'):
         if not edge.get('source') or not edge.get('target') or not edge.get('type'):
             continue
         key = f"{edge['source'].lower()}|{edge['target'].lower()}|{edge['type']}"
@@ -474,8 +476,8 @@ def merge_extraction_results(existing: dict, new_results: dict, pass_n: int) -> 
             edge['extraction_phase'] = f'convergence-pass-{pass_n}'
             merged_edges.append(edge)
 
-    merged_memories = list(existing.get('memories', []))
-    for mem in new_results.get('memories', []):
+    merged_memories = list(safe_list(existing, 'memories'))
+    for mem in safe_list(new_results, 'memories'):
         mem['extraction_phase'] = f'convergence-pass-{pass_n}'
         mem['extraction_method'] = 'llm-convergence-extract'
         mem['convergence_pass'] = pass_n
@@ -500,10 +502,10 @@ def run_convergence(args):
         structure = json.load(f)
 
     all_generated = []
-    for mem in enriched.get('phase2b_reflections', []):
+    for mem in safe_list(enriched, 'phase2b_reflections'):
         if isinstance(mem, dict) and mem.get('text'):
             all_generated.append(mem)
-    for mem in enriched.get('phase2b_mood_snapshots', []):
+    for mem in safe_list(enriched, 'phase2b_mood_snapshots'):
         if isinstance(mem, dict) and mem.get('text'):
             all_generated.append(mem)
 
@@ -515,9 +517,9 @@ def run_convergence(args):
         print("NEW_MEMORIES=0")
         return
 
-    entity_objects = structure.get('entities', [])
+    entity_objects = safe_list(structure, 'entities')
     known_entities = [e['name'] for e in entity_objects]
-    known_edges = [f"{e['source']}|{e['target']}|{e['type']}" for e in structure.get('edges', []) if e.get('source') and e.get('target') and e.get('type')]
+    known_edges = [f"{e['source']}|{e['target']}|{e['type']}" for e in safe_list(structure, 'edges') if e.get('source') and e.get('target') and e.get('type')]
 
     total_new_entities = 0
     total_new_edges = 0
@@ -532,9 +534,9 @@ def run_convergence(args):
         if not result:
             result = {'entities': [], 'edges': [], 'memories': []}
 
-        new_ent = len(result.get('entities', []))
-        new_edg = len(result.get('edges', []))
-        new_mem = len(result.get('memories', []))
+        new_ent = len(safe_list(result, 'entities'))
+        new_edg = len(safe_list(result, 'edges'))
+        new_mem = len(safe_list(result, 'memories'))
         print(f"    -> {new_ent} entities, {new_edg} edges, {new_mem} memories")
         total_new_entities += new_ent
         total_new_edges += new_edg
@@ -612,6 +614,7 @@ def main():
     parser.add_argument('--limit', type=int, default=0, help='Process only first N passages (0=all)')
     parser.add_argument('--edge-inference-top-n', type=int, default=50,
                         help='Max candidate pairs for cross-passage edge inference (0=skip)')
+    parser.add_argument('--events-dir', help='Directory for progress.jsonl event log')
     args = parser.parse_args()
 
     if args.convergence:
@@ -633,12 +636,12 @@ def main():
     gap_entities = []
     if args.gaps and os.path.exists(args.gaps):
         with open(args.gaps, 'r') as f:
-            gap_entities = json.load(f).get('new_entities', [])
+            gap_entities = safe_list(json.load(f), 'new_entities')
 
     passages = passages_data['passages']
     entities_by_passage = {}
-    for key, ent in baseline.get('entities', {}).items():
-        for pid in ent.get('passages', []):
+    for key, ent in safe_dict(baseline, 'entities').items():
+        for pid in safe_list(ent, 'passages'):
             entities_by_passage.setdefault(pid, []).append(ent)
 
     all_entities = {}
@@ -653,13 +656,13 @@ def main():
         try:
             with open(args.output) as f:
                 existing_output = json.load(f)
-            for ent in existing_output.get('entities', []):
+            for ent in safe_list(existing_output, 'entities'):
                 key = ent['name'].lower()
                 all_entities[key] = ent
-                for pid in ent.get('source_passages', []):
+                for pid in safe_list(ent, 'source_passages'):
                     processed_passages.add(pid)
-            all_edges = existing_output.get('edges', [])
-            all_memories = existing_output.get('memories', [])
+            all_edges = safe_list(existing_output, 'edges')
+            all_memories = safe_list(existing_output, 'memories')
             for e in all_edges:
                 if not e.get('source') or not e.get('target') or not e.get('type'):
                     continue
@@ -671,13 +674,23 @@ def main():
         except (json.JSONDecodeError, IOError):
             pass
 
+    emitter = PipelineEventEmitter(args.events_dir) if getattr(args, 'events_dir', None) else None
+    skipped_items = []
+
     if args.limit > 0:
         passages = passages[:args.limit]
         print(f"  --limit {args.limit}: processing first {len(passages)} passages only")
 
+    if emitter:
+        emitter.step_start('extract_structure', items_total=len(passages))
+
+    step_start = time.monotonic()
+
     for i, passage in enumerate(passages):
         if passage['id'] in processed_passages:
             print(f"  [{i+1}/{len(passages)}] {passage['id']}: SKIPPED (already processed)")
+            if emitter:
+                emitter.item_skip(i + 1, len(passages), passage['id'], reason='already processed')
             continue
 
         candidates = entities_by_passage.get(passage['id'], [])
@@ -691,14 +704,32 @@ def main():
             })
 
         print(f"  [{i+1}/{len(passages)}] {passage['id']}: {passage['section'][:40]}... ({len(candidates)} candidates)")
-        result = extract_passage(client, passage, candidates)
 
-        ent_count = len(result.get('entities', []))
-        edge_count = len(result.get('edges', []))
-        mem_count = len(result.get('memories', []))
+        if emitter:
+            emitter.item_start(i + 1, len(passages), passage['id'], passage.get('section', '')[:80])
+
+        t0 = time.monotonic()
+        try:
+            result = extract_passage(client, passage, candidates)
+        except Exception as e:
+            print(f"    Warning: extraction failed: {e}", file=sys.stderr)
+            skipped_items.append({'item_id': passage['id'], 'error': str(e)})
+            if emitter:
+                emitter.item_error(i + 1, len(passages), passage['id'],
+                                   type(e).__name__, str(e), retryable=False)
+            continue
+
+        ent_count = len(safe_list(result, 'entities'))
+        edge_count = len(safe_list(result, 'edges'))
+        mem_count = len(safe_list(result, 'memories'))
+        duration = int((time.monotonic() - t0) * 1000)
         print(f"    → {ent_count} entities, {edge_count} edges, {mem_count} memories")
 
-        for ent in result.get('entities', []):
+        if emitter:
+            emitter.item_complete(i + 1, len(passages), passage['id'], duration_ms=duration,
+                                  metrics={'entities': ent_count, 'edges': edge_count, 'memories': mem_count})
+
+        for ent in safe_list(result, 'entities'):
             key = ent['name'].lower()
             if key not in all_entities:
                 all_entities[key] = ent
@@ -731,7 +762,7 @@ def main():
                 if gk in ent and gk not in all_entities[key]:
                     all_entities[key][gk] = ent[gk]
 
-        for edge in result.get('edges', []):
+        for edge in safe_list(result, 'edges'):
             edge['source_passage'] = passage['id']
             if 'confidence_origin' not in edge:
                 edge['confidence_origin'] = 'INFERRED'
@@ -739,7 +770,7 @@ def main():
                 edge['validation_tier'] = 'UNVALIDATED'
             collected_edge_types.add(edge['type'])
 
-        for mem in result.get('memories', []):
+        for mem in safe_list(result, 'memories'):
             mem['source_passage'] = passage['id']
             mem['source_start'] = passage['start']
             mem['source_end'] = passage['end']
@@ -757,7 +788,7 @@ def main():
             cc['extraction_phase'] = 'phase-1-structural'
             all_cultural_contexts.append(cc)
 
-        for e in result.get('edges', []):
+        for e in safe_list(result, 'edges'):
             if not e.get('source') or not e.get('target') or not e.get('type'):
                 continue
             ekey = f"{e['source'].lower()}|{e['target'].lower()}|{e['type']}"
@@ -776,6 +807,18 @@ def main():
         atomic_write(args.output, interim)
 
         time.sleep(0.2)
+
+    step_duration = int((time.monotonic() - step_start) * 1000)
+    if emitter:
+        emitter.step_complete('extract_structure', total=len(passages),
+                              successes=len(passages) - len(skipped_items),
+                              skips=0, errors=len(skipped_items),
+                              duration_ms=step_duration)
+
+    if skipped_items:
+        print(f"\n  SKIPPED ITEMS ({len(skipped_items)}):")
+        for s in skipped_items:
+            print(f"    {s['item_id']}: {s['error']}")
 
     print("\nCross-passage edge inference...")
     edge_dedup = infer_cross_passage_edges(client, all_entities, all_memories,
@@ -838,6 +881,9 @@ def main():
     print(f"  Memories: {len(all_memories)}")
     print(f"\n{format_report([node_report, mem_report])}")
     print(f"\nOutput: {args.output}")
+
+    if emitter:
+        emitter.close()
 
 
 if __name__ == '__main__':

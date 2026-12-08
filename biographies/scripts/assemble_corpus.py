@@ -20,6 +20,8 @@ from collections import Counter, defaultdict
 
 import yaml
 
+from pipeline_safety import safe_list, safe_dict
+
 
 # --- Noise detection ---
 
@@ -124,7 +126,7 @@ def jaro_winkler(s1: str, s2: str) -> float:
 def build_coverage_report(entities: list[dict], nlp_baseline: dict) -> dict:
     """Diff LLM entities against NLP baseline with gap classification."""
     llm_names = {e['name'].lower() for e in entities}
-    nlp_entities = nlp_baseline.get('entities', {})
+    nlp_entities = safe_dict(nlp_baseline, 'entities')
 
     covered = []
     fuzzy_matched = []
@@ -255,42 +257,40 @@ def audit_model_coverage(memories: list[dict]) -> dict:
     enriched_count = 0
 
     for mem in memories:
-        cog = mem.get('cognitive', {})
+        cog = safe_dict(mem, 'cognitive')
         if not cog:
             continue
         enriched_count += 1
 
-        pad = cog.get('pad', {})
-        if isinstance(pad, dict) and pad.get('pleasure') is not None:
+        pad = safe_dict(cog, 'pad')
+        if pad.get('pleasure') is not None:
             pad_count += 1
 
-        for emo in cog.get('occ_emotions', []):
+        for emo in safe_list(cog, 'occ_emotions'):
             name = emo.get('type', emo.get('emotion', '')) if isinstance(emo, dict) else str(emo)
             occ_found[name.lower()] += 1
 
-        at = cog.get('action_tendencies', [])
+        at = safe_list(cog, 'action_tendencies')
         for t in flatten_tendencies(at):
             name = t if isinstance(t, str) else t.get('type', '')
             if name:
                 tendencies_found[name.lower()] += 1
 
-        drives = cog.get('drive_impact', {})
-        if isinstance(drives, dict):
-            for axis in ALL_DRIVE_AXES:
-                if drives.get(axis) is not None:
-                    drives_found[axis] += 1
+        drives = safe_dict(cog, 'drive_impact')
+        for axis in ALL_DRIVE_AXES:
+            if drives.get(axis) is not None:
+                drives_found[axis] += 1
 
-        sec = cog.get('sec', {})
-        if isinstance(sec, dict):
-            for dim in ALL_SEC_DIMS:
-                if sec.get(dim) is not None:
-                    sec_found[dim] += 1
+        sec = safe_dict(cog, 'sec')
+        for dim in ALL_SEC_DIMS:
+            if sec.get(dim) is not None:
+                sec_found[dim] += 1
 
-        for st in cog.get('sub_thoughts', []):
+        for st in safe_list(cog, 'sub_thoughts'):
             name = st.get('type', st) if isinstance(st, dict) else str(st)
             sub_thoughts_found[name.lower()] += 1
 
-        for d in cog.get('cognitive_distortions', []):
+        for d in safe_list(cog, 'cognitive_distortions'):
             if isinstance(d, dict):
                 name = d.get('type', '')
             elif isinstance(d, str):
@@ -742,7 +742,7 @@ def derive_entity_pad(nodes: list[dict], memories: list[dict]) -> None:
         subject = mem.get('subject', '')
         if subject:
             entity_pads.setdefault(subject.lower(), []).append(pad)
-        for rel in mem.get('related_entities', []):
+        for rel in safe_list(mem, 'related_entities'):
             if rel:
                 entity_pads.setdefault(rel.lower(), []).append(pad)
 
@@ -1463,8 +1463,8 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
             'event_type': mem.get('event_type', 'observation'),
             'subject': mem['subject'],
             'period': mem.get('period'),
-            'related_entities': mem.get('related_entities', []),
-            'mentioned_entities': mem.get('related_entities', []),
+            'related_entities': safe_list(mem, 'related_entities'),
+            'mentioned_entities': safe_list(mem, 'related_entities'),
             'source_passage': mem.get('source_passage'),
             'source_start': mem.get('source_start'),
             'source_end': mem.get('source_end'),

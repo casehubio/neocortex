@@ -19,6 +19,7 @@ import time
 
 from llm_client import create_client, model_id
 from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
+from pipeline_safety import safe_list, safe_dict
 
 SYSTEM_PROMPT = """You are an entity extraction specialist. You will be given a passage of biographical text and a list of entities already identified by NLP tools.
 
@@ -60,7 +61,7 @@ What entities are mentioned in this passage that are NOT in the list above?"""
                                    max_tokens=1000)
         result = parse_json_response(text)
         if result:
-            entities = result.get('new_entities', [])
+            entities = safe_list(result, 'new_entities')
             report.record_success(passage['id'])
             return entities
         report.record_success(passage['id'])
@@ -86,8 +87,8 @@ def main():
 
     passages = passages_data['passages']
     entities_by_passage = {}
-    for key, ent in baseline.get('entities', {}).items():
-        for pid in ent.get('passages', []):
+    for key, ent in safe_dict(baseline, 'entities').items():
+        for pid in safe_list(ent, 'passages'):
             entities_by_passage.setdefault(pid, []).append(ent['canonical'])
 
     report = ExtractionReport('Gap Sweep')

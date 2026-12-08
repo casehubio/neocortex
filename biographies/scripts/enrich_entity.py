@@ -22,6 +22,7 @@ import time
 from llm_client import create_client, model_id
 from llm_utils import call_llm_with_retry, parse_json_response
 from pipeline_state import atomic_write, clamp_confidence
+from pipeline_safety import safe_list, safe_dict
 
 DRIVES_CAPS_SYSTEM = """You are a cognitive psychologist assessing an entity's motivational drives and situational activation patterns from biographical data.
 
@@ -161,7 +162,7 @@ def gather_entity_context(entity_name: str, entities: list, edges: list, memorie
 
     related_mems = []
     for i, mem in enumerate(memories):
-        related = [r.lower() for r in mem.get('related_entities', [])]
+        related = [r.lower() for r in safe_list(mem, 'related_entities')]
         if name_lower in related or mem.get('subject', '').lower() == name_lower:
             related_mems.append((i, mem))
 
@@ -172,7 +173,7 @@ def gather_entity_context(entity_name: str, entities: list, edges: list, memorie
     neighbours.discard(entity_name)
 
     if len(related_mems) > max_memories:
-        related_mems.sort(key=lambda x: abs(x[1].get('cognitive', {}).get('pad', {}).get('pleasure', 0) or 0), reverse=True)
+        related_mems.sort(key=lambda x: abs(safe_dict(safe_dict(x[1], 'cognitive'), 'pad').get('pleasure', 0) or 0), reverse=True)
         top_mems = related_mems[:max_memories]
         summary = {
             'total': len(related_mems),
@@ -249,7 +250,7 @@ def identify_central_entities(entities: list, edges: list, memories: list, top_p
         name_lower = name.lower()
         edge_count = sum(1 for e in edges if e.get('source', '').lower() == name_lower or e.get('target', '').lower() == name_lower)
         mem_count = sum(1 for m in memories if name_lower in [r.lower() for r in m.get('related_entities', [])] or m.get('subject', '').lower() == name_lower)
-        mention_count = len(ent.get('source_passages', []))
+        mention_count = len(safe_list(ent, 'source_passages'))
         scores[name] = mention_count * 1.0 + edge_count * 2.0 + mem_count * 1.5
 
     sorted_entities = sorted(scores.items(), key=lambda x: x[1], reverse=True)
@@ -265,9 +266,9 @@ def has_new_data(entity_name: str, memories: list, last_synthesis_pass: int) -> 
         if pass_str.startswith('convergence-pass-'):
             mem_pass = int(pass_str.split('-')[-1])
             if mem_pass > last_synthesis_pass:
-                conf = mem.get('confidence', {}).get('value', 1.0)
+                conf = safe_dict(mem, 'confidence').get('value', 1.0)
                 if conf > 0.4:
-                    related = [r.lower() for r in mem.get('related_entities', [])]
+                    related = [r.lower() for r in safe_list(mem, 'related_entities')]
                     if name_lower in related or mem.get('subject', '').lower() == name_lower:
                         return True
     return False
@@ -290,9 +291,9 @@ def main():
     with open(args.structure, 'r') as f:
         structure = json.load(f)
 
-    entities = enriched.get('entities', structure.get('entities', []))
-    edges = enriched.get('edges', structure.get('edges', []))
-    memories = enriched.get('memories', [])
+    entities = safe_list(enriched, 'entities') or safe_list(structure, 'entities')
+    edges = safe_list(enriched, 'edges') or safe_list(structure, 'edges')
+    memories = safe_list(enriched, 'memories')
 
     central = identify_central_entities(entities, edges, memories)
 
@@ -340,7 +341,7 @@ def main():
                 'synthesis_pass': args.pass_num,
             }
 
-            for ref in result.get('reflections', []):
+            for ref in safe_list(result, 'reflections'):
                 if not isinstance(ref, dict):
                     continue
                 ref['domain'] = 'reflection'
@@ -358,7 +359,7 @@ def main():
                     ref['confidence'] = clamp_confidence(ref['confidence'], args.pass_num)
                 reflections.append(ref)
 
-            for mood in result.get('mood_snapshots', []):
+            for mood in safe_list(result, 'mood_snapshots'):
                 if not isinstance(mood, dict):
                     continue
                 if 'text' not in mood:
@@ -385,9 +386,9 @@ def main():
 
         time.sleep(0.3)
 
-        enriched['entity_enrichments'] = {**enriched.get('entity_enrichments', {}), **entity_enrichments}
-        enriched['phase2b_reflections'] = enriched.get('phase2b_reflections', []) + reflections
-        enriched['phase2b_mood_snapshots'] = enriched.get('phase2b_mood_snapshots', []) + mood_snapshots
+        enriched['entity_enrichments'] = {**safe_dict(enriched, 'entity_enrichments'), **entity_enrichments}
+        enriched['phase2b_reflections'] = safe_list(enriched, 'phase2b_reflections') + reflections
+        enriched['phase2b_mood_snapshots'] = safe_list(enriched, 'phase2b_mood_snapshots') + mood_snapshots
         if disposition_profile:
             enriched['disposition_profile'] = disposition_profile
         atomic_write(args.enriched, enriched)
@@ -395,12 +396,12 @@ def main():
         mood_snapshots = []
 
     if args.mode == 'selective':
-        new_count = sum(1 for r in enriched.get('phase2b_reflections', []) if r.get('convergence_pass') == args.pass_num)
+        new_count = sum(1 for r in safe_list(enriched, 'phase2b_reflections') if r.get('convergence_pass') == args.pass_num)
     else:
-        new_count = sum(1 for r in enriched.get('phase2b_reflections', []) if r.get('convergence_pass') == args.pass_num) + sum(1 for m in enriched.get('phase2b_mood_snapshots', []) if m.get('convergence_pass') == args.pass_num)
+        new_count = sum(1 for r in safe_list(enriched, 'phase2b_reflections') if r.get('convergence_pass') == args.pass_num) + sum(1 for m in safe_list(enriched, 'phase2b_mood_snapshots') if m.get('convergence_pass') == args.pass_num)
 
-    total_reflections = len(enriched.get('phase2b_reflections', []))
-    total_moods = len(enriched.get('phase2b_mood_snapshots', []))
+    total_reflections = len(safe_list(enriched, 'phase2b_reflections'))
+    total_moods = len(safe_list(enriched, 'phase2b_mood_snapshots'))
 
     print(f"\nPhase 2b complete:")
     print(f"  Entities enriched: {len(entity_enrichments)}/{len(central)}")
