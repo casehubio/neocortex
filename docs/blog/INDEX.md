@@ -31,3 +31,4 @@
 | [2026-12-07-mdp02-queryable-psychological-portraits.md](2026-12-07-mdp02-queryable-psychological-portraits.md) | 2026-12-07 | Six engrams at 15/15 RICH — AAJ pipeline execution, extraction noise audit, the engram as a standalone queryable psychological portrait |
 | [2026-12-07-mdp03-role-hierarchy.md](2026-12-07-mdp03-role-hierarchy.md) | 2026-12-07 | Replacing flat role strings with a YAML-defined hierarchy, tag-based classification, and functional tags for drive matching |
 | [2026-12-07-mdp05-corpus-converter.md](2026-12-07-mdp05-corpus-converter.md) | 2026-12-07 | Converter hardening: 7 LLM format bugs fixed, all 6 biographical corpora converted to import-ready YAML |
+| [2026-12-08-mdp01-orchestrator-wiring-audit.md](2026-12-08-mdp01-orchestrator-wiring-audit.md) | 2026-12-08 | Coherence audit of higher-cognition orchestrators — CognitiveGoalOrchestrator was wired but not connected to the prompt section |
