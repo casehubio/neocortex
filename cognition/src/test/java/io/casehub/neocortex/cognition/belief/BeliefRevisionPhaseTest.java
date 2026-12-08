@@ -4,7 +4,9 @@ import io.casehub.eidos.api.DispositionSignalStore;
 import io.casehub.neocortex.cognition.personality.DirectIsolatedTransactions;
 import io.casehub.neocortex.cognition.personality.DispositionSignalWriter;
 import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
@@ -29,6 +31,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 
 class BeliefRevisionPhaseTest {
 
@@ -375,6 +378,84 @@ class BeliefRevisionPhaseTest {
         assertThat(weights)
                 .as("Schema supersession should emit disposition signal for driveAxis")
                 .containsKey("affiliation");
+    }
+
+    @Test
+    void contradictionDecay_reducedByRevisionCount() {
+        var beliefId = addBeliefReturningId("Alice is untrustworthy", "agent1", 0.8);
+        store.updateNode(beliefId, NodeUpdate.empty().withPropertiesToSet(Map.of("revision-count", "5")), TENANT);
+
+        addEvidence("Alice helped a stranger", "agent1");
+        response.set("""
+                {"contradictions": [{
+                    "beliefNodeId": "any",
+                    "beliefText": "Alice is untrustworthy",
+                    "contradictingEvidence": "Alice helped a stranger",
+                    "reasoning": "Alice showed kindness",
+                    "contradictionStrength": 1.0,
+                    "revisedBelief": "Alice might be trustworthy"
+                }]}
+                """);
+        phase.run(TENANT, List.of());
+
+        var node = store.getNode(beliefId, TENANT);
+        // Entrenched decay: 0.15 * 1.0 / (1 + 5 * 0.3) = 0.06
+        // newConfidence = 0.8 - 0.06 = 0.74 (stays above 0.3, not superseded)
+        assertThat(node.confidence().value()).isCloseTo(0.74, within(0.02));
+    }
+
+    @Test
+    void revisionCountInherited_acrossSupersession() {
+        var beliefId = addBeliefReturningId("Trust is foolish", "agent1", 0.35);
+        store.updateNode(beliefId, NodeUpdate.empty().withPropertiesToSet(Map.of("revision-count", "2")), TENANT);
+
+        addEvidence("Evidence of trustworthiness", "agent1");
+        response.set("""
+                {"contradictions": [{
+                    "beliefNodeId": "any",
+                    "beliefText": "Trust is foolish",
+                    "contradictingEvidence": "Evidence of trustworthiness",
+                    "reasoning": "Trust was rewarded",
+                    "contradictionStrength": 1.0,
+                    "revisedBelief": "Trust can be earned"
+                }]}
+                """);
+        phase.run(TENANT, List.of());
+
+        var revisedNodes = store.nodesIn(cognitiveSubgraphId, TENANT).stream()
+                .filter(n -> "belief-revision".equals(n.provenance()))
+                .toList();
+        assertThat(revisedNodes).hasSize(1);
+        assertThat(revisedNodes.get(0).property("revision-count"))
+                .as("Revised belief should inherit revision-count + 1")
+                .hasValue("3");
+    }
+
+    @Test
+    void reinforcementScaling_increaseWithRevisionCount() {
+        var beliefId = addBeliefReturningId("People betray trust", "agent1", 0.7);
+        store.updateNode(beliefId, NodeUpdate.empty()
+                .withPropertiesToSet(Map.of("revision-count", "5", "subject", "betrayal")), TENANT);
+
+        addEvidence("betrayal observed again", "agent1");
+        response.set("{\"contradictions\": []}");
+        phase.run(TENANT, List.of());
+
+        var node = store.getNode(beliefId, TENANT);
+        // scaledStep = 0.05 * (1 + 5 * 0.1) = 0.075
+        // newConfidence = 0.7 + 0.075 = 0.775
+        assertThat(node.confidence().value()).isCloseTo(0.775, within(0.02));
+    }
+
+    private String addBeliefReturningId(String text, String agentId, double confidence) {
+        return store.addNode(
+                NodeInput.of(text, cognitiveSubgraphId)
+                        .withTraits(Set.of("Belieflike"))
+                        .withConfidence(Confidence.inferred(confidence, Instant.now()))
+                        .withProvenance("experience-consolidation")
+                        .withPrincipalId(PrincipalId.agent(agentId))
+                        .withProperties(Map.of("cognitiveKind", "belief", "agent-id", agentId)),
+                TENANT);
     }
 
     static class RecordingSignalStore implements DispositionSignalStore {

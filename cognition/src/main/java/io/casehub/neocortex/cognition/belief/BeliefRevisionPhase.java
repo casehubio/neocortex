@@ -3,6 +3,8 @@ package io.casehub.neocortex.cognition.belief;
 import io.casehub.neocortex.cognition.personality.DispositionSignalWriter;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
+import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
+import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -61,27 +63,36 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
     private final MindMapStore mindMapStore;
     private final BeliefRevisionConfig config;
     private final DispositionSignalWriter signalWriter;
+    private final CognitiveDefaultsRegistry registry;
     private volatile SessionPipeline sessionPipeline;
     private volatile boolean signalWriterWarningLogged;
 
     @Inject
     public BeliefRevisionPhase(MindMapStore mindMapStore,
                                Instance<BeliefRevisionConfig> config,
-                               Instance<DispositionSignalWriter> signalWriterInstance) {
+                               Instance<DispositionSignalWriter> signalWriterInstance,
+                               Instance<CognitiveDefaultsRegistry> registryInstance) {
         this(mindMapStore,
              config.isResolvable() ? config.get() : BeliefRevisionConfig.defaults(),
-             signalWriterInstance.isResolvable() ? signalWriterInstance.get() : null);
+             signalWriterInstance.isResolvable() ? signalWriterInstance.get() : null,
+             registryInstance.isResolvable() ? registryInstance.get() : null);
     }
 
     BeliefRevisionPhase(MindMapStore mindMapStore, BeliefRevisionConfig config) {
-        this(mindMapStore, config, null);
+        this(mindMapStore, config, null, null);
     }
 
     BeliefRevisionPhase(MindMapStore mindMapStore, BeliefRevisionConfig config,
                         DispositionSignalWriter signalWriter) {
+        this(mindMapStore, config, signalWriter, null);
+    }
+
+    BeliefRevisionPhase(MindMapStore mindMapStore, BeliefRevisionConfig config,
+                        DispositionSignalWriter signalWriter, CognitiveDefaultsRegistry registry) {
         this.mindMapStore = mindMapStore;
         this.config = config;
         this.signalWriter = signalWriter;
+        this.registry = registry;
     }
 
     @Override
@@ -224,6 +235,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
     private boolean processAgent(String agentId, List<MindMapNode> beliefs,
                                  List<MindMapNode> evidence, String tenantId) {
         var contradictions = detectContradictions(agentId, beliefs, evidence);
+        double resistanceFactor = resolveResistanceFactor(agentId);
 
         Set<String> contradictedBeliefIds = new java.util.HashSet<>();
         for (var c : contradictions) {
@@ -233,18 +245,23 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
             if (beliefNode == null) {continue;}
             contradictedBeliefIds.add(beliefNode.id());
 
+            int revisionCount = readRevisionCount(beliefNode);
             double currentConfidence = beliefNode.confidence().value();
-            double effectiveDecay    = config.beliefDecayPerContradiction() * c.contradictionStrength;
+            double effectiveDecay    = config.beliefDecayPerContradiction() * c.contradictionStrength
+                    / (1.0 + revisionCount * resistanceFactor);
             double newConfidence     = Math.max(0.0, currentConfidence - effectiveDecay);
             if (newConfidence < config.beliefSupersessionThreshold()) {
                 var subjectKey = beliefNode.property("subject").orElse(beliefNode.name());
+                int inheritedCount = revisionCount + 1;
+                var props = new HashMap<>(Map.of("subject", subjectKey,
+                        "revision-count", String.valueOf(inheritedCount)));
                 var newNodeId = mindMapStore.addNode(
                         NodeInput.of(c.revisedBelief, beliefNode.subgraphId())
                                  .withConfidence(Confidence.inferred(
                                          config.revisedBeliefInitialConfidence(), clock.instant()))
                                  .withProvenance(REVISION_PROVENANCE)
                                  .withTraits(Set.of(BELIEF_TRAIT))
-                                 .withProperties(Map.of("subject", subjectKey))
+                                 .withProperties(Map.copyOf(props))
                                  .withPrincipalId(PrincipalId.agent(agentId)),
                         tenantId);
                 mindMapStore.supersede(beliefNode.id(), newNodeId, c.reasoning, tenantId);
@@ -266,7 +283,10 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
                                                                    && ev.name().toLowerCase(java.util.Locale.ROOT)
                                                                         .contains(subjectKey.toLowerCase(java.util.Locale.ROOT)));
             if (supported) {
-                double reinforced = Math.min(currentConfidence + config.beliefReinforcementStep(), 1.0);
+                int revisionCount = readRevisionCount(beliefNode);
+                double scaledStep = config.beliefReinforcementStep()
+                        * (1.0 + revisionCount * config.reinforcementScale());
+                double reinforced = Math.min(currentConfidence + scaledStep, 1.0);
                 mindMapStore.updateNode(beliefNode.id(),
                                         NodeUpdate.empty().withConfidence(
                                                 new Confidence(ConfidenceOrigin.INFERRED, reinforced, clock.instant())),
@@ -307,6 +327,8 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
 
             var revisedProps = new HashMap<>(schemaNode.properties());
             revisedProps.remove("template-id");
+            int revisionCount = readRevisionCount(schemaNode);
+            revisedProps.put("revision-count", String.valueOf(revisionCount + 1));
 
             var revisedNodeId = mindMapStore.addNode(
                     NodeInput.of(best.revisedBelief, schemaNode.subgraphId())
@@ -348,6 +370,22 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
         return terms;
     }
 
+
+    private static int readRevisionCount(MindMapNode node) {
+        return node.property("revision-count")
+                .map(Integer::parseInt)
+                .orElse(0);
+    }
+
+    private double resolveResistanceFactor(String agentId) {
+        if (registry == null) {
+            return config.defaultResistanceFactor();
+        }
+        return registry.forAgent(agentId)
+                .map(CognitiveDefaults::beliefResistanceFactor)
+                .filter(java.util.Objects::nonNull)
+                .orElse(config.defaultResistanceFactor());
+    }
 
     record Contradiction(String beliefNodeId, String beliefText,
                          String contradictingEvidence, String reasoning,
