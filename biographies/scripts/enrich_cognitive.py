@@ -342,6 +342,7 @@ def run_normal(args):
 
     enriched_memories = list(safe_list(structure, 'memories'))
     enrichment_count = 0
+    validation_errors = 0
     skipped_items = []
 
     total_memories = sum(len(pairs) for pairs in memories_by_passage.values())
@@ -359,7 +360,7 @@ def run_normal(args):
 
         for global_idx, mem in mem_pairs:
             processed += 1
-            mem_id = pid
+            mem_id = f"{pid}:{global_idx}"
             print(f"  [{processed}/{total_memories}] {pid}: {mem['text'][:50]}...")
 
             if emitter:
@@ -377,6 +378,7 @@ def run_normal(args):
                     if emitter:
                         emitter.item_complete(processed, total_memories, mem_id, duration_ms=duration)
                 else:
+                    validation_errors += 1
                     if emitter:
                         emitter.item_error(processed, total_memories, mem_id,
                                            'ValidationError', '; '.join(errors), retryable=False)
@@ -414,7 +416,7 @@ def run_normal(args):
     if emitter:
         emitter.step_complete('enrich_cognitive', total=total_memories,
                               successes=enrichment_count, skips=len(skipped_items),
-                              errors=total_memories - enrichment_count - len(skipped_items),
+                              errors=validation_errors,
                               duration_ms=step_duration)
 
     if skipped_items:

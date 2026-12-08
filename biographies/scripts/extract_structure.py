@@ -254,7 +254,7 @@ def infer_cross_passage_edges(client, all_entities, all_memories, edge_dedup, to
     cooccurrence = {}
     for mem in all_memories:
         subject = mem.get('subject', '')
-        related = mem.get('related_entities', [])
+        related = safe_list(mem, 'related_entities')
         if isinstance(related, str):
             related = [r.strip() for r in related.split(',') if r.strip()]
         entities_in_mem = set()
@@ -580,7 +580,7 @@ LAST_EXISTENCE_LABELS = {
 def derive_temporal_from_lifecycle(entities: dict):
     """Derive valid_from/valid_until from lifecycle events when not explicitly set."""
     for ent in entities.values():
-        lifecycle = ent.get('lifecycle', [])
+        lifecycle = safe_list(ent, 'lifecycle')
         if not lifecycle:
             continue
         etype = ent.get('type', 'concept')
@@ -748,7 +748,7 @@ def main():
             if 'valid_until' not in all_entities[key] and 'valid_until' in ent:
                 all_entities[key]['valid_until'] = ent['valid_until']
             if 'lifecycle' in ent:
-                existing_lc = all_entities[key].get('lifecycle', [])
+                existing_lc = safe_list(all_entities[key], 'lifecycle')
                 existing_events = {e['event'] for e in existing_lc}
                 for lc in ent['lifecycle']:
                     if lc.get('event') not in existing_events:

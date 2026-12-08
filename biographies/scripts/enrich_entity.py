@@ -249,7 +249,7 @@ def identify_central_entities(entities: list, edges: list, memories: list, top_p
         name = ent['name']
         name_lower = name.lower()
         edge_count = sum(1 for e in edges if e.get('source', '').lower() == name_lower or e.get('target', '').lower() == name_lower)
-        mem_count = sum(1 for m in memories if name_lower in [r.lower() for r in m.get('related_entities', [])] or m.get('subject', '').lower() == name_lower)
+        mem_count = sum(1 for m in memories if name_lower in [r.lower() for r in safe_list(m, 'related_entities')] or m.get('subject', '').lower() == name_lower)
         mention_count = len(safe_list(ent, 'source_passages'))
         scores[name] = mention_count * 1.0 + edge_count * 2.0 + mem_count * 1.5
 

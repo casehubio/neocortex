@@ -70,6 +70,12 @@ class PipelineEventEmitter:
     def pipeline_error(self, error_class, message, last_step=None):
         self.emit('pipeline_error', error_class=error_class, message=message, last_step=last_step)
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()
+
     def close(self):
         if self._file and not self._file.closed:
             self._file.close()

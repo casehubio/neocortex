@@ -96,6 +96,8 @@ echo "Max passes: $MAX_PASSES"
 if [ "$LIMIT" -gt 0 ]; then echo "Passage limit: $LIMIT"; fi
 echo ""
 
+PIPELINE_START_SECONDS=$SECONDS
+
 # --- Emit pipeline_start event ---
 $VENV -c "
 import sys; sys.path.insert(0, '$SCRIPT_DIR')
@@ -138,10 +140,21 @@ from pipeline_state import PipelineManifest
 m = PipelineManifest('$MANIFEST')
 errors = m.get_error_items()
 skipped = m.get_skipped_items()
-print('Failed items to retry: ' + str(len(errors)) + ' errors, ' + str(len(skipped)) + ' skipped')
+failed_steps = set(item['step'] for item in errors + skipped)
+print('Failed items: ' + str(len(errors)) + ' errors, ' + str(len(skipped)) + ' skipped')
 for item in errors + skipped:
     print('  ' + item['step'] + ': ' + item['item_id'])
+if failed_steps:
+    p = m.data['passes'][-1]
+    steps = p.get('steps_complete', [])
+    cleared = [s for s in steps if s in failed_steps]
+    p['steps_complete'] = [s for s in steps if s not in failed_steps]
+    p['status'] = 'in_progress'
+    p['current_step'] = None
+    m.save()
+    print('Cleared steps for re-run: ' + str(cleared))
 "
+    if [ $? -ne 0 ]; then exit 1; fi
     echo ""
 fi
 
@@ -428,6 +441,8 @@ if [ -d "$BIOS_ROOT" ] && ls "$BIOS_ROOT"/*/engram.json >/dev/null 2>&1; then
     echo ""
 fi
 
+PIPELINE_DURATION_MS=$(( (SECONDS - PIPELINE_START_SECONDS) * 1000 ))
+
 # --- Emit pipeline_complete event ---
 $VENV -c "
 import sys, json; sys.path.insert(0, '$SCRIPT_DIR')
@@ -435,7 +450,7 @@ from pipeline_events import PipelineEventEmitter
 e = PipelineEventEmitter('$CORPUS')
 m = json.load(open('$MANIFEST'))
 total_passes = len(m['passes'])
-e.pipeline_complete(total_duration_ms=0, summary={'total_passes': total_passes, 'converged': m['converged']})
+e.pipeline_complete(total_duration_ms=${PIPELINE_DURATION_MS}, summary={'total_passes': total_passes, 'converged': m['converged']})
 e.close()
 "
 
