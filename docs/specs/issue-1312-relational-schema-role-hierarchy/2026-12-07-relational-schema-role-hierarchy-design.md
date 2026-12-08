@@ -2,7 +2,7 @@
 
 **Issue:** casehubio/neocortex#1312
 **Date:** 2026-12-07
-**Status:** Draft
+**Status:** Implemented
 
 ## Problem
 
@@ -159,13 +159,15 @@ roles:
       trust: { max: 0.3 }
       utility: { min: 0.2 }
 
-  # Intermediates — no conditions (classified when no leaf matches)
+  # Intermediates — classified when no leaf child matches
   affiliate:
     parent: person
     tags: [in-group]
   authority-figure:
     parent: person
     tags: [authoritative]
+    conditions:
+      powerAsymmetry: { min: 0.2 }
   dependent:
     parent: person
     tags: [protectable]
@@ -202,7 +204,7 @@ roles:
 | tool | instrument | power-target |
 | prey | instrument | adversarial, power-target |
 
-Intermediates (affiliate, authority-figure, dependent, adversary, instrument) are valid classification targets — when signals match a category but not a specific leaf, the agent classifies at the intermediate level.
+Intermediates (affiliate, dependent, adversary, instrument) are valid classification targets — when signals match a category but not a specific leaf, the agent classifies at the intermediate level. `authority-figure` has a `powerAsymmetry: { min: 0.2 }` condition so it only matches when a power differential exists, ensuring the classifier can fall back to it when mentor/guardian conditions aren't fully met but authority is present.
 
 #### Functional Tags (8)
 
@@ -223,21 +225,21 @@ A `RoleClassifier` in `cognitive-index` replaces the hand-coded `resolveRole` sw
 
 #### Algorithm
 
-1. **Collect candidates:** All roles whose conditions are satisfied by the current signals. Roles with no conditions (stranger) always match. Intermediates are candidates only when none of their leaf children match.
+1. **Apply recovery constraint (early return):** If the current role has the `adversarial` tag, check whether the current role's conditions are still satisfied. If they are not, return `stranger` immediately — adversarial roles must transition through stranger before reaching any other role. This preserves the asymmetric recovery path from the existing `resolveRole` (obstacle→stranger, threat→stranger) and covers the adversary-intermediate edge case cleanly.
 
-2. **Apply recovery constraint:** If the current role has the `adversarial` tag and a candidate has the `in-group` tag, exclude that candidate — adversarial roles must transition through stranger before reaching affiliative roles. This preserves the asymmetric recovery path from the existing `resolveRole` (obstacle→stranger, threat→stranger, never directly to ally).
+2. **Collect candidates:** All roles whose conditions are satisfied by the current signals. Roles with no conditions (stranger) always match. Intermediates are candidates only when none of their leaf children match. If the current role has the `adversarial` tag, candidates with the `in-group` tag are excluded (adversarial→affiliative transitions must pass through stranger first).
 
 3. **Score candidates:**
-   - `specificity`: number of conditions on the role, normalized by the max across all roles (more specific roles score higher — beloved with 2 conditions scores higher than ally with 1)
-   - `tagProximity`: Jaccard overlap between candidate's tags and currentRole's tags (prefer psychologically similar transitions)
+   - `tightness`: measures how tightly the current signals fit the role's conditions. Computed as `condCount / (1 + totalOvershoot)`, where `totalOvershoot` sums, across all conditions, how far each signal exceeds its threshold (`max(0, value - min)` for min conditions, `max(0, max - value)` for max conditions). Roles with no conditions score 0. A tighter fit (less overshoot) scores higher — beloved with trust exactly at 0.5 scores higher than beloved with trust at 0.9, because the conditions describe the boundary, not the ideal.
+   - `tagProximity`: Jaccard overlap between candidate's tags and currentRole's tags, with a containment override — if the candidate's tags are a superset of the current role's tags (candidate ⊇ current), tagProximity is 1.0. This prevents upgrade penalties: an ally (tags: in-group) upgrading to beloved (tags: in-group, protectable, care-target, intimate) gets full proximity credit because beloved contains all of ally's tags.
    - `stickinessBonus`: +0.3 if candidate is the current role (inertial bias — the current role is sticky against lateral moves without preventing upgrades to more specific roles)
-   - `score = specificity + 0.5 × tagProximity + stickinessBonus`
+   - `score = tightness + 0.5 × tagProximity + stickinessBonus`
 
-4. **Select:** Highest-scoring candidate. Tie-break: prefer deeper tree level (more specific). Require margin: score must exceed the second-best candidate's score by the current role's `hysteresis` value (default 0.1) to trigger a switch.
+4. **Select:** Highest-scoring candidate. If the best candidate is the current role, return it (no transition needed). Otherwise, require margin: score must exceed the second-best candidate's score by the current role's `hysteresis` value (default 0.1) to trigger a switch. When the margin is insufficient, prefer deeper tree level (more specific) — if the best candidate is deeper than the current role, switch to it; otherwise return currentRole.
 
-5. **Fallback:** If no candidate separates from the pack by the hysteresis margin, return currentRole.
+5. **Fallback:** If no candidates are collected, return currentRole.
 
-**Key property: upgrades are not blocked.** Unlike the previous algorithm (which had an early return when current conditions held), this algorithm always evaluates all candidates. A more-specific role (beloved) outcompetes a less-specific one (ally) through higher specificity score, even when the less-specific role's conditions still hold. The stickiness bonus makes the current role resistant to *lateral* moves (ally↔tool) without preventing *upward* moves (ally→beloved).
+**Key property: upgrades are not blocked.** Unlike the previous algorithm (which had an early return when current conditions held), this algorithm always evaluates all candidates. A more-specific role (beloved) outcompetes a less-specific one (ally) through higher tightness score, even when the less-specific role's conditions still hold. The stickiness bonus makes the current role resistant to *lateral* moves (ally↔tool) without preventing *upward* moves (ally→beloved).
 
 #### Personality Modifiers
 
