@@ -1,0 +1,3942 @@
+{
+  "habituation": [
+    {
+      "stimulus": "hanshu",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "54 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "62 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Ban Gu was arrested around 62 CE after someone reported his private historiograp"
+        },
+        {
+          "period": "54-62 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "62 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "62 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Emperor Ming examined the confiscated Hanshu manuscripts, was impressed by their"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "54 CE \u2192 62 CE"
+    },
+    {
+      "stimulus": "ban gu",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "54 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Gu began openly acknowledging Ban Zhao's scholarly contributions to colleagu"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "89-92 CE",
+          "novelty": "familiar",
+          "score": 0.8,
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "54-62 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "novelty": "novel",
+          "score": 0.3,
+          "text_preview": "Ban Zhao converted her grief over Ban Gu's death into rigorous scholarly analysi"
+        },
+        {
+          "period": "adulthood (30+)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Ban Zhao experienced catastrophic grief at Ban Gu's death as a physical assault\u2014"
+        },
+        {
+          "period": "54 CE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "childhood (8-12)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao felt injustice\u2014a dull heat in her chest\u2014when Ban Gu received praise for"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "period": "adulthood (lifelong)",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Ban Zhao never found a way to manage her persistent anger over the unattributed "
+        },
+        {
+          "period": "years after Ban Gu's death",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Ban Zhao obsessively replayed Ban Gu's death in counterfactual scenarios after i"
+        },
+        {
+          "period": "final years",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Ban Zhao realized that her most vivid and cherished memories were not her major "
+        },
+        {
+          "period": "ca. 100 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "62 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao witnessed Empress Dowager Deng's competent governance with admiration w"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Beneath her catastrophic grief, Ban Zhao felt relief that the long, unequal part"
+        },
+        {
+          "period": "ca. 100 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.95,
+          "text_preview": "When scholars or officials attributed the Book of Han solely to Ban Gu, omitting"
+        }
+      ],
+      "direction": "habituating",
+      "span": "54 CE \u2192 adulthood"
+    },
+    {
+      "stimulus": "ban biao",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "54 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "54 CE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "childhood (0-12)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao witnessed her mother's quiet sacrifice\u2014managing household economies, pa"
+        },
+        {
+          "period": "childhood (8-10)",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "54 CE \u2192 childhood (8-10)"
+    },
+    {
+      "stimulus": "han",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "73-102 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Chao joined a military expedition to the Western Regions in 73 CE and spent "
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao served as intermediary between Empress Dowager Deng and male court offi"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao served as the closest intellectual advisor to Empress Dowager Deng thro"
+        }
+      ],
+      "direction": "habituating",
+      "span": "73-102 CE \u2192 106\u2013121 CE"
+    },
+    {
+      "stimulus": "ban chao",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "73-102 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Chao joined a military expedition to the Western Regions in 73 CE and spent "
+        },
+        {
+          "period": "102 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Chao returned to Luoyang in 102 CE but was broken in body by decades of hars"
+        },
+        {
+          "period": "adulthood (30+)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "73-102 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "102 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Ban Zhao experienced profound and uncomplicated grief at Ban Chao's death, mourn"
+        },
+        {
+          "period": "73-102 CE",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Ban Zhao felt envious of Ban Chao's ability to act in the world and shape empire"
+        },
+        {
+          "period": "adulthood (30+)",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "final years",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Ban Zhao realized that her most vivid and cherished memories were not her major "
+        },
+        {
+          "period": "100 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "childhood (0-12)",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        }
+      ],
+      "direction": "habituating",
+      "span": "73-102 CE \u2192 childhood (0-12)"
+    },
+    {
+      "stimulus": "western regions",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "73-102 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ban Chao joined a military expedition to the Western Regions in 73 CE and spent "
+        },
+        {
+          "period": "adulthood (30+)",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "100 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        }
+      ],
+      "direction": "habituating",
+      "span": "73-102 CE \u2192 100 CE"
+    },
+    {
+      "stimulus": "dou xian",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "89 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Gu accepted a position on Dou Xian's staff and accompanied the general on a "
+        },
+        {
+          "period": "89-92 CE",
+          "novelty": "familiar",
+          "score": 0.8,
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "89 CE \u2192 92 CE"
+    },
+    {
+      "stimulus": "the book of han",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "novelty": "familiar",
+          "score": 0.4,
+          "text_preview": "Ban Zhao enriched the Book of Han with attention to cultural practices, astronom"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao experienced preemptive grief and anxiety that the Nujie would overshado"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Beneath her catastrophic grief, Ban Zhao felt relief that the long, unequal part"
+        },
+        {
+          "period": "ca. 100 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "The years working on the Book of Han in the imperial library were the most fulfi"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "92 CE \u2192 ca. 100-110 CE"
+    },
+    {
+      "stimulus": "ma rong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late life, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "c. 100-120 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "c. 100 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ma Rong came to study with Ban Zhao around age twenty when she was in her mid-fi"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ma Rong, a male scholar younger and brilliantly talented, deferred to Ban Zhao's"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "The years working on the Book of Han in the imperial library were the most fulfi"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "late life, early 2nd century CE \u2192 ca. 100-110 CE"
+    },
+    {
+      "stimulus": "nujie",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late life, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "habituated",
+          "score": 0.1,
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao experienced preemptive grief and anxiety that the Nujie would overshado"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao experienced profound intellectual loneliness, unable to find peers or e"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao faced an impossible choice between publicly advocating for women's educ"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Zhao wrote the Nujie as a practical guide counseling women's humility, defer"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        }
+      ],
+      "direction": "habituating",
+      "span": "late life, early 2nd century CE \u2192 adulthood (20s-60s)"
+    },
+    {
+      "stimulus": "book of han",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "adulthood (30+)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood (lifelong)",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Ban Zhao never found a way to manage her persistent anger over the unattributed "
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.95,
+          "text_preview": "When scholars or officials attributed the Book of Han solely to Ban Gu, omitting"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "late 1st century or early 2nd century CE \u2192 adulthood"
+    },
+    {
+      "stimulus": "double consciousness",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "novelty": "habituated",
+          "score": 0.1,
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        }
+      ],
+      "direction": "habituating",
+      "span": "late 1st century or early 2nd century CE \u2192 late 1st century or early 2nd century CE"
+    },
+    {
+      "stimulus": "han imperial court",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Ban Zhao developed a protective strategy of never revealing her methods of readi"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "adulthood \u2192 adulthood"
+    },
+    {
+      "stimulus": "empress dowager deng",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao served as intermediary between Empress Dowager Deng and male court offi"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao served as the closest intellectual advisor to Empress Dowager Deng thro"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Ban Zhao studied historical patterns of female regencies and recognized that Emp"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao witnessed Empress Dowager Deng's competent governance with admiration w"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "adulthood \u2192 106\u2013121 CE"
+    },
+    {
+      "stimulus": "gender discrimination in intellectual work",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood (40s-60s)",
+          "novelty": "familiar",
+          "score": 0.8,
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Ban Zhao experienced habituation to gender-based dismissal over decades: in her "
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "novelty": 0.9,
+          "score": 0.9,
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "adulthood (40s-60s) \u2192 adulthood (40s-60s)"
+    },
+    {
+      "stimulus": "ban zhao's female students",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Ban Zhao experienced acute distress at the cruelty of educating women to see bey"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao taught young women at the Han court who developed analytical curiosity "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "Han Dynasty (early 2nd century CE) \u2192 Han Dynasty (early 2nd century CE)"
+    },
+    {
+      "stimulus": "han court",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao faced an impossible choice between publicly advocating for women's educ"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "novelty": 0.9,
+          "score": 0.9,
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ban Zhao taught young women at the Han court who developed analytical curiosity "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "Han Dynasty (early 2nd century CE) \u2192 Han Dynasty (early 2nd century CE)"
+    },
+    {
+      "stimulus": "cao cheng",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "c. 100-120 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "final years",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Ban Zhao realized that her most vivid and cherished memories were not her major "
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao wanted her son Cao Cheng to share her intellectual passions and misread"
+        },
+        {
+          "period": "c. 192-195 CE",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Cao Cheng was born within years of Ban Zhao's marriage. Motherhood brought an in"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "c. 100-120 CE \u2192 c. 192-195 CE"
+    },
+    {
+      "stimulus": "emperor he",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "100 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "ca. 100 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        },
+        {
+          "period": "92 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "100 CE \u2192 92 CE"
+    },
+    {
+      "stimulus": "misattribution",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "fifties-sixties",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "By her fifties and sixties, Ban Zhao observed the pattern of misattribution with"
+        },
+        {
+          "period": "teens-twenties",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "thirties-forties",
+          "novelty": "habituated",
+          "score": 0.85,
+          "text_preview": "In her thirties and forties, Ban Zhao's emotional response to misattribution sof"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.95,
+          "text_preview": "When scholars or officials attributed the Book of Han solely to Ban Gu, omitting"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "fifties-sixties \u2192 adulthood"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 30,
+      "triggers": [
+        "self-censorship in writing",
+        "Envy of Cao Cheng's simpler, more content life",
+        "Envy of Ban Chao's agency; resentment of her own passive role",
+        "conflict between maternal and scholarly identities",
+        "inability to prevent male mediation",
+        "The requirement that female authority be disguised as scholarly neutrality",
+        "Guilt at benefiting from Cao Shishu's death",
+        "Ban Zhao's warnings about Dou Xian's temporary power",
+        "Father's surprised recognition of her intellectual ability",
+        "exclusion from inheritance despite equal or superior abilities",
+        "Powerlessness during the crisis and ongoing exclusion from credited authorship despite substantial contributions",
+        "lack of romantic love in marriage and unequal power dynamic",
+        "exclusion from the historical project",
+        "need to justify the choice to publicly misrepresent women's education",
+        "social criticism and pressure to remarry",
+        "allowing Ban Gu to claim credit for her insights",
+        "Factional grumbling that she dismissed as routine",
+        "Absence of peer companionship",
+        "accepting the appointment despite its tainted origin",
+        "harshness toward students and scholars",
+        "informant betrayal",
+        "Gap between awareness and behavioral change",
+        "habituation to misattribution",
+        "persistent low-grade frustration at erasure of her scholarly contribution",
+        "advocacy of female submission that contradicts her lived reality",
+        "conflict between celebrating intellectual growth and institutional concern",
+        "injustice of guilt by association",
+        "tension between advocating female education and maintaining patriarchal deference",
+        "Need to justify ongoing work on the Nujie despite integrity erosion",
+        "tension between unprecedented achievement and constrained circumstances"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.64,
+      "span": "54 CE \u2192 childhood (8-10)",
+      "instances": [
+        {
+          "period": "54 CE",
+          "strength": 0.8,
+          "trigger": "exclusion from inheritance despite equal or superior abilities",
+          "protected_from": "rage at unfair treatment and recognition of systemic gender-based devaluation",
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "89 CE",
+          "strength": 0.7,
+          "trigger": "Ban Zhao's warnings about Dou Xian's temporary power",
+          "protected_from": "Awareness that his ambition was leading him into a politically precarious situation",
+          "text_preview": "Ban Gu accepted a position on Dou Xian's staff and accompanied the general on a "
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.45,
+          "trigger": "informant betrayal",
+          "protected_from": "rage at betrayal and injustice",
+          "text_preview": "Ban Gu was arrested around 62 CE after someone reported his private historiograp"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.5,
+          "trigger": "social criticism and pressure to remarry",
+          "protected_from": "shame and self-doubt; reframes widowhood as a choice grounded in loyalty and autonomy rather than a default or failure",
+          "text_preview": "Ban Zhao chose not to remarry after Cao Shishu's death, a socially unusual decis"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.6,
+          "trigger": "Envy of Cao Cheng's simpler, more content life",
+          "protected_from": "Regret over decades spent pursuing recognition rather than presence",
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "54-62 CE",
+          "strength": 0.75,
+          "trigger": "persistent low-grade frustration at erasure of her scholarly contribution",
+          "protected_from": "fuller awareness of injustice, rage at her invisibility, despair about her legacy",
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.75,
+          "trigger": "tension between unprecedented achievement and constrained circumstances",
+          "protected_from": "rage at systemic constraints, despair over lost autonomy",
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "harshness toward students and scholars",
+          "protected_from": "awareness that severity may be excessive or counterproductive",
+          "text_preview": "Ban Zhao developed a morally serious and sometimes rigid approach to historical "
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "advocacy of female submission that contradicts her lived reality",
+          "protected_from": "guilt at participating in the ideological structure that constrains her",
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "period": "c. 190 CE",
+          "strength": 0.6,
+          "trigger": "lack of romantic love in marriage and unequal power dynamic",
+          "protected_from": "despair at the constraints of her life; justified by the exceptionally tolerant nature of Cao Shishu's support for her scholarship",
+          "text_preview": "Ban Zhao experienced an arranged marriage at fourteen to Cao Shishu, entering it"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.6,
+          "trigger": "Need to justify ongoing work on the Nujie despite integrity erosion",
+          "protected_from": "Awareness that the work itself perpetuates inauthenticity",
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        },
+        {
+          "period": "73-102 CE",
+          "strength": 0.65,
+          "trigger": "Envy of Ban Chao's agency; resentment of her own passive role",
+          "protected_from": "Acknowledgment that she desires power and action; anger at the constraints placed on her as a woman; grief over her limited sphere",
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "54 CE",
+          "strength": 0.75,
+          "trigger": "exclusion from the historical project",
+          "protected_from": "rage at institutional sexism and her own powerlessness",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.75,
+          "trigger": "need to justify the choice to publicly misrepresent women's education",
+          "protected_from": "guilt at complicity with patriarchal frameworks and self-betrayal",
+          "text_preview": "Ban Zhao faced an impossible choice between publicly advocating for women's educ"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.6,
+          "trigger": "Absence of peer companionship",
+          "protected_from": "Despair about relational prospects; sustains commitment to teaching as meaningful despite unmet needs",
+          "text_preview": "Ban Zhao found intellectual engagement and a form of connection with her student"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.5,
+          "trigger": "Factional grumbling that she dismissed as routine",
+          "protected_from": "Recognition that she should have detected ideological depth; allows her to frame the error as an understandable misinterpretation rather than a failure of attention",
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "period": "c. 100-120 CE",
+          "strength": 0.6,
+          "trigger": "Gap between awareness and behavioral change",
+          "protected_from": "Responsibility for continued harm; reframes inability to change as a universal human limitation rather than a personal failure",
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "ca. 100 CE",
+          "strength": 0.65,
+          "trigger": "accepting the appointment despite its tainted origin",
+          "protected_from": "Full responsibility for the decision to participate in a system that benefited from her brother's loss",
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.5,
+          "trigger": "self-censorship in writing",
+          "protected_from": "guilt over compromising scholarly integrity",
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.75,
+          "trigger": "The requirement that female authority be disguised as scholarly neutrality",
+          "protected_from": "Awareness of complicity in perpetuating the patriarchal system that requires the disguise",
+          "text_preview": "Ban Zhao suppressed her own irritation at the system's requirement that female a"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.5,
+          "trigger": "conflict between celebrating intellectual growth and institutional concern",
+          "protected_from": "guilt or institutional censure for enabling excess",
+          "text_preview": "Ban Zhao taught young women at the Han court who developed analytical curiosity "
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.75,
+          "trigger": "Powerlessness during the crisis and ongoing exclusion from credited authorship despite substantial contributions",
+          "protected_from": "Rage at injustice and resentment at systemic exclusion; allows her to continue supporting the work without acknowledged grievance",
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.75,
+          "trigger": "tension between advocating female education and maintaining patriarchal deference",
+          "protected_from": "recognition that educated women might resist subordination",
+          "text_preview": "Ban Zhao wrote the Nujie as a practical guide counseling women's humility, defer"
+        },
+        {
+          "period": "childhood (0-12)",
+          "strength": 0.6,
+          "trigger": "allowing Ban Gu to claim credit for her insights",
+          "protected_from": "resentment toward her brother and awareness of her own complicity in her subordination",
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        },
+        {
+          "period": "fifties-sixties",
+          "strength": 0.75,
+          "trigger": "habituation to misattribution",
+          "protected_from": "guilt about accepting injustice; fear that acceptance constitutes complicity",
+          "text_preview": "By her fifties and sixties, Ban Zhao observed the pattern of misattribution with"
+        },
+        {
+          "period": "c. 192-195 CE",
+          "strength": 0.5,
+          "trigger": "conflict between maternal and scholarly identities",
+          "protected_from": "guilt about potentially neglecting either role",
+          "text_preview": "Cao Cheng was born within years of Ban Zhao's marriage. Motherhood brought an in"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.7,
+          "trigger": "Guilt at benefiting from Cao Shishu's death",
+          "protected_from": "Confrontation with her own self-interest and desire for autonomy",
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        },
+        {
+          "period": "92 CE",
+          "strength": 0.7,
+          "trigger": "injustice of guilt by association",
+          "protected_from": "rage at unfair persecution",
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        },
+        {
+          "period": "teens-twenties",
+          "strength": 0.35,
+          "trigger": "inability to prevent male mediation",
+          "protected_from": "despair at structural injustice",
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "childhood (8-10)",
+          "strength": 0.7,
+          "trigger": "Father's surprised recognition of her intellectual ability",
+          "protected_from": "Awareness that her gender diminishes the value placed on her competence even when it is acknowledged",
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 23,
+      "triggers": [
+        "Conflict between her intellectual framework (competence > gender) and reality (many officials reject female rule on principle)",
+        "conflict between social duty (obedience, marital conformity) and core identity (intellectual independence)",
+        "Need to function professionally while managing private distress",
+        "Inability to reconcile private truth with public role",
+        "need to function as court advisor and scholar despite misattribution",
+        "contradiction between Ban Zhao's own exercise of authority and her advocacy for female deference",
+        "legal jeopardy",
+        "conflicting emotions about the appointment's origin",
+        "irreconcilable tension between public position and private intellectual conviction",
+        "irreconcilable conflict between intellectual capability and gendered social expectation",
+        "contradiction between being an educator and operating within an oppressive system",
+        "The conflict between joy at receiving the unprecedented appointment and distress at receiving it 'at her brother's expense'",
+        "need to function in both intellectual and social spheres simultaneously",
+        "conflict between acceptance and grief",
+        "need to maintain different presentations across public and private contexts",
+        "conflict between rational acceptance and emotional grief",
+        "Court environment that rewards deception and punishes transparency",
+        "contradiction between her belief in a rational world and the evidence of Ban Gu's destruction",
+        "Need to function as an advisor and moral educator while harboring doubt about her framework",
+        "incompatibility of competing demands",
+        "need to maintain separate personas (scholar, courtier, mother)",
+        "Conflict between duty to Cao Shishu's memory and desire to exploit widowhood's freedoms",
+        "simultaneous delight and alarm"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "54 CE \u2192 adulthood (20s-60s)",
+      "instances": [
+        {
+          "period": "54 CE",
+          "strength": 0.75,
+          "trigger": "conflict between acceptance and grief",
+          "protected_from": "disruptive emotional expression; she accepts 'with pragmatic equanimity' but the acceptance 'was not painless'",
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.4,
+          "trigger": "legal jeopardy",
+          "protected_from": "total psychological collapse by focusing on survival strategy",
+          "text_preview": "Ban Gu was arrested around 62 CE after someone reported his private historiograp"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.85,
+          "trigger": "irreconcilable conflict between intellectual capability and gendered social expectation",
+          "protected_from": "overt awareness of the full psychological cost of the contradiction; allows functioning in both domains without constant cognitive dissonance",
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.85,
+          "trigger": "Court environment that rewards deception and punishes transparency",
+          "protected_from": "Awareness of her own isolation and the impossibility of genuine intimacy with colleagues",
+          "text_preview": "Ban Zhao developed a protective strategy of never revealing her methods of readi"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "Conflict between her intellectual framework (competence > gender) and reality (many officials reject female rule on principle)",
+          "protected_from": "Acknowledgment that her hierarchy of values may not reflect others' values",
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.85,
+          "trigger": "need to function in both intellectual and social spheres simultaneously",
+          "protected_from": "cognitive dissonance between her private scholarly identity and public prescriptive persona",
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.65,
+          "trigger": "contradiction between being an educator and operating within an oppressive system",
+          "protected_from": "total cognitive dissonance; allows her to continue teaching while acknowledging the system's cruelty",
+          "text_preview": "Ban Zhao experienced acute distress at the cruelty of educating women to see bey"
+        },
+        {
+          "period": "c. 190 CE",
+          "strength": 0.8,
+          "trigger": "conflict between social duty (obedience, marital conformity) and core identity (intellectual independence)",
+          "protected_from": "awareness that she cannot be fully authentic within her role, and guilt about not wanting to be",
+          "text_preview": "Ban Zhao experienced an arranged marriage at fourteen to Cao Shishu, entering it"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "Inability to reconcile private truth with public role",
+          "protected_from": "Acute shame and cognitive dissonance from the contradiction",
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.6,
+          "trigger": "Need to function as an advisor and moral educator while harboring doubt about her framework",
+          "protected_from": "Paralysis from the unresolved doubt; loss of credibility or confidence in her public role",
+          "text_preview": "Ban Zhao experienced persistent cognitive dissonance about whether her theory of"
+        },
+        {
+          "period": "54 CE",
+          "strength": 0.7,
+          "trigger": "conflict between rational acceptance and emotional grief",
+          "protected_from": "overwhelming dissonance between what she thinks she should feel and what she actually feels",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.8,
+          "trigger": "irreconcilable tension between public position and private intellectual conviction",
+          "protected_from": "cognitive dissonance and loss of identity as an intellectual",
+          "text_preview": "Ban Zhao faced an impossible choice between publicly advocating for women's educ"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.7,
+          "trigger": "Need to function professionally while managing private distress",
+          "protected_from": "Overwhelming awareness of injustice while maintaining institutional role",
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        },
+        {
+          "period": "ca. 100 CE",
+          "strength": 0.85,
+          "trigger": "conflicting emotions about the appointment's origin",
+          "protected_from": "Full awareness of complicity in her brother's downfall; risk of shame overwhelming achievement",
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.6,
+          "trigger": "simultaneous delight and alarm",
+          "protected_from": "need to resolve the contradiction directly",
+          "text_preview": "Ban Zhao taught young women at the Han court who developed analytical curiosity "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "need to maintain separate personas (scholar, courtier, mother)",
+          "protected_from": "cognitive dissonance between her values and her survival strategies",
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "across decades",
+          "strength": 0.8,
+          "trigger": "need to maintain different presentations across public and private contexts",
+          "protected_from": "cognitive dissonance between private confidence and public deference",
+          "text_preview": "Ban Zhao used sharp wit and precise irony in private correspondence with trusted"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "strength": 0.7,
+          "trigger": "contradiction between her belief in a rational world and the evidence of Ban Gu's destruction",
+          "protected_from": "complete nihilism; she accepts the world's irrationality 'in part' while preserving a functional narrative of controlled agency",
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "contradiction between Ban Zhao's own exercise of authority and her advocacy for female deference",
+          "protected_from": "cognitive dissonance about whether women should obey or lead",
+          "text_preview": "Ban Zhao wrote the Nujie as a practical guide counseling women's humility, defer"
+        },
+        {
+          "period": "c. 192-195 CE",
+          "strength": 0.4,
+          "trigger": "incompatibility of competing demands",
+          "protected_from": "overwhelming sense of impossible choice",
+          "text_preview": "Cao Cheng was born within years of Ban Zhao's marriage. Motherhood brought an in"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.6,
+          "trigger": "Conflict between duty to Cao Shishu's memory and desire to exploit widowhood's freedoms",
+          "protected_from": "Integration of these competing loyalties; maintained by admitting guilt 'only to herself'",
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        },
+        {
+          "period": "ca. 100 CE",
+          "strength": 0.7,
+          "trigger": "The conflict between joy at receiving the unprecedented appointment and distress at receiving it 'at her brother's expense'",
+          "protected_from": "Full awareness of the ambivalence and moral complexity of accepting an honor built on her brother's death or exclusion",
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "strength": 0.65,
+          "trigger": "need to function as court advisor and scholar despite misattribution",
+          "protected_from": "disabling anger; she separates the emotional wound from her professional performance",
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        }
+      ]
+    },
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 41,
+      "triggers": [
+        "imprisonment and confiscation",
+        "Gendered scrutiny and threat to legitimacy",
+        "frustration at systematic erasure",
+        "restricted autonomy and constrained choices",
+        "acute distress at systemic cruelty and helplessness",
+        "Ban Zhao's own restricted agency as a widow with no political power",
+        "fear of retaliation and loss of agency",
+        "social constraints on women's public intellectual authority",
+        "Unresolved cognitive dissonance about the validity of her theory and her own agency within female constraints",
+        "Anxiety about legacy and institutional erasure",
+        "Anxiety about legacy, mortality, and the distortion of her reputation (fear that the Nujie will overshadow her historical work)",
+        "constrained autonomy and agency denial",
+        "Preemptive grief and sense of powerlessness",
+        "resentment at gendered erasure and restriction of agency",
+        "Persistent anger over unattribution",
+        "blocked desire for direct action",
+        "Frustration at unattributed work and dependence on Ban Gu's position",
+        "unmet need for intellectual companionship and peer recognition",
+        "political danger, constraints on women's speech, risk of retaliation from powerful figures",
+        "blocked ambition to lead the project",
+        "decades of gender-based exclusion from official scholarly authority",
+        "Ban Gu's death and unfinished manuscript",
+        "grief over Cao Shishu's death and loss of marital status",
+        "frustration with inability to exercise authority directly",
+        "restriction on direct intellectual and social agency as a woman",
+        "Injustice of asymmetric scrutiny and double standards",
+        "Injustice of being overlooked relative to Ban Gu despite equal or greater insight",
+        "frustration and powerlessness regarding attribution",
+        "frustration with her intellect being undervalued because of her sex",
+        "anger and frustration at erasure",
+        "Frustration with her own constrained agency; envy of Ban Chao's direct action in the world",
+        "emotional distress from bereavement",
+        "the lesson of Ban Chao's physical cost",
+        "Unmet need for emotional intimacy and peer companionship",
+        "Ambivalent grief and newly available autonomy",
+        "frustration at institutional constraints and inability to claim full intellectual authority",
+        "profound grief at Ban Chao's death and loss of unconditional familial bond",
+        "lifetime of intellectual suppression and gender-based exclusion",
+        "blocked ambition to lead the historical project",
+        "Suppressed irritation at systemic injustice",
+        "need to prove scholarly competence in a male-dominated institutional context"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.69,
+      "span": "54 CE \u2192 childhood (8-10)",
+      "instances": [
+        {
+          "period": "54 CE",
+          "strength": 0.7,
+          "trigger": "blocked ambition to lead the historical project",
+          "protected_from": "despair over lost intellectual authority; redirected into supporting Ban Gu's work and maintaining connection to the project",
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "102 CE",
+          "strength": 0.75,
+          "trigger": "profound grief at Ban Chao's death and loss of unconditional familial bond",
+          "protected_from": "rage at mortality, despair at powerlessness, the void created by his absence",
+          "text_preview": "Ban Chao returned to Luoyang in 102 CE but was broken in body by decades of hars"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "strength": 0.7,
+          "trigger": "social constraints on women's public intellectual authority",
+          "protected_from": "despair about permanent invisibility; rage at gender-based exclusion",
+          "text_preview": "Ban Gu began openly acknowledging Ban Zhao's scholarly contributions to colleagu"
+        },
+        {
+          "period": "92 CE",
+          "strength": 0.8,
+          "trigger": "Ban Gu's death and unfinished manuscript",
+          "protected_from": "Despair about decades of unrecognized labor; powerlessness over loss",
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.6,
+          "trigger": "grief over Cao Shishu's death and loss of marital status",
+          "protected_from": "despair, sense of worthlessness as a widow; channels grief into principled autonomy",
+          "text_preview": "Ban Zhao chose not to remarry after Cao Shishu's death, a socially unusual decis"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "Anxiety about legacy and institutional erasure",
+          "protected_from": "Powerlessness over how her work will be received and remembered",
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "54-62 CE",
+          "strength": 0.6,
+          "trigger": "frustration and powerlessness regarding attribution",
+          "protected_from": "despair and withdrawal; channeled into continued meticulous scholarly work",
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "strength": 0.7,
+          "trigger": "emotional distress from bereavement",
+          "protected_from": "raw grief emotion, by converting it into productive scholarly work",
+          "text_preview": "Ban Zhao converted her grief over Ban Gu's death into rigorous scholarly analysi"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.5,
+          "trigger": "constrained autonomy and agency denial",
+          "protected_from": "rage at systemic constraint by channeling it into the intensity and rigor of her scholarly work",
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.7,
+          "trigger": "restricted autonomy and constrained choices",
+          "protected_from": "rage at limitation, channeling creative energy into dual intellectual-political work",
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.75,
+          "trigger": "Gendered scrutiny and threat to legitimacy",
+          "protected_from": "Rage at injustice and despair at illegitimacy",
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "political danger, constraints on women's speech, risk of retaliation from powerful figures",
+          "protected_from": "rage at systemic constraints, fear of powerlessness, despair at being silenced",
+          "text_preview": "Ban Zhao developed sophisticated techniques for conveying critical historical ju"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "strength": 0.55,
+          "trigger": "need to prove scholarly competence in a male-dominated institutional context",
+          "protected_from": "potential gender-based marginalization or dismissal",
+          "text_preview": "Ban Zhao enriched the Book of Han with attention to cultural practices, astronom"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.85,
+          "trigger": "restriction on direct intellectual and social agency as a woman",
+          "protected_from": "rage at systemic gender constraints and loss of authentic voice",
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.75,
+          "trigger": "acute distress at systemic cruelty and helplessness",
+          "protected_from": "despair about the unchangeability of Han Dynasty constraints; rage at her own complicity",
+          "text_preview": "Ban Zhao experienced acute distress at the cruelty of educating women to see bey"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.8,
+          "trigger": "Unresolved cognitive dissonance about the validity of her theory and her own agency within female constraints",
+          "protected_from": "Despair about the legitimacy of her life choices and the limits of female power; rage at social constraint",
+          "text_preview": "Ban Zhao experienced persistent cognitive dissonance about whether her theory of"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "Preemptive grief and sense of powerlessness",
+          "protected_from": "Despair about the inevitability of the distortion",
+          "text_preview": "Ban Zhao experienced preemptive grief and anxiety that the Nujie would overshado"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.85,
+          "trigger": "unmet need for intellectual companionship and peer recognition",
+          "protected_from": "despair at permanent social isolation",
+          "text_preview": "Ban Zhao experienced profound intellectual loneliness, unable to find peers or e"
+        },
+        {
+          "period": "54 CE",
+          "strength": 0.6,
+          "trigger": "blocked ambition to lead the project",
+          "protected_from": "despair about her intellectual future",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.65,
+          "trigger": "frustration at institutional constraints and inability to claim full intellectual authority",
+          "protected_from": "rage at patriarchal limitation; channeled into actual educational work",
+          "text_preview": "Ban Zhao faced an impossible choice between publicly advocating for women's educ"
+        },
+        {
+          "period": "73-102 CE",
+          "strength": 0.6,
+          "trigger": "blocked desire for direct action",
+          "protected_from": "despair about confinement; channels unfulfilled agency into historical documentation",
+          "text_preview": "Ban Zhao felt envious of Ban Chao's ability to act in the world and shape empire"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "strength": 0.6,
+          "trigger": "decades of gender-based exclusion from official scholarly authority",
+          "protected_from": "rage and despair at systemic barriers; converts unmet ambition into meticulous scholarly excellence",
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "strength": 0.7,
+          "trigger": "lifetime of intellectual suppression and gender-based exclusion",
+          "protected_from": "rage at intellectual marginalization, despair about permanent exclusion",
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.8,
+          "trigger": "Unmet need for emotional intimacy and peer companionship",
+          "protected_from": "Awareness of relational isolation and emotional deprivation",
+          "text_preview": "Ban Zhao found intellectual engagement and a form of connection with her student"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.8,
+          "trigger": "Injustice of asymmetric scrutiny and double standards",
+          "protected_from": "Rage at systemic discrimination; helplessness in the face of institutional sexism",
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        },
+        {
+          "period": "adulthood (lifelong)",
+          "strength": 0.6,
+          "trigger": "Persistent anger over unattribution",
+          "protected_from": "Despair and helplessness; channeled into continued scholarly work, though with diminishing emotional reward",
+          "text_preview": "Ban Zhao never found a way to manage her persistent anger over the unattributed "
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.7,
+          "trigger": "the lesson of Ban Chao's physical cost",
+          "protected_from": "despair about the futility of action",
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "fear of retaliation and loss of agency",
+          "protected_from": "rage at political powerlessness, despair over constrained truth-telling",
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "Anxiety about legacy, mortality, and the distortion of her reputation (fear that the Nujie will overshadow her historical work)",
+          "protected_from": "Despair about the futility of her efforts and the impossibility of controlling how she will be remembered",
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.65,
+          "trigger": "Suppressed irritation at systemic injustice",
+          "protected_from": "Direct anger that would undermine her advisory effectiveness; channeled into scholarly work and translation activity",
+          "text_preview": "Ban Zhao suppressed her own irritation at the system's requirement that female a"
+        },
+        {
+          "period": "across decades",
+          "strength": 0.75,
+          "trigger": "frustration with inability to exercise authority directly",
+          "protected_from": "resentment at accommodation; awareness of compromised position",
+          "text_preview": "Ban Zhao used sharp wit and precise irony in private correspondence with trusted"
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.7,
+          "trigger": "Frustration at unattributed work and dependence on Ban Gu's position",
+          "protected_from": "Direct confrontation or withdrawal; channels into continued scholarly contribution under new conditions of imperial patronage",
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "childhood (0-12)",
+          "strength": 0.6,
+          "trigger": "resentment at gendered erasure and restriction of agency",
+          "protected_from": "rage at systemic unfairness; channeled into motivation to pursue intellectual work and claim recognition",
+          "text_preview": "Ban Zhao witnessed her mother's quiet sacrifice\u2014managing household economies, pa"
+        },
+        {
+          "period": "100 CE",
+          "strength": 0.65,
+          "trigger": "Frustration with her own constrained agency; envy of Ban Chao's direct action in the world",
+          "protected_from": "Acknowledgment of her dissatisfaction with the recorder's role; resentment toward her limited sphere of influence",
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.7,
+          "trigger": "Ban Zhao's own restricted agency as a widow with no political power",
+          "protected_from": "resentment at female constraint; redirected into intellectual and moral authority through writing",
+          "text_preview": "Ban Zhao wrote the Nujie as a practical guide counseling women's humility, defer"
+        },
+        {
+          "period": "childhood (0-12)",
+          "strength": 0.5,
+          "trigger": "frustration with her intellect being undervalued because of her sex",
+          "protected_from": "rage at the injustice of gender-based intellectual hierarchies",
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        },
+        {
+          "period": "fifties-sixties",
+          "strength": 0.6,
+          "trigger": "anger and frustration at erasure",
+          "protected_from": "direct confrontation and protest",
+          "text_preview": "By her fifties and sixties, Ban Zhao observed the pattern of misattribution with"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.75,
+          "trigger": "Ambivalent grief and newly available autonomy",
+          "protected_from": "Raw conflict between mourning and liberation; channeled into intensified scholarly work",
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.7,
+          "trigger": "imprisonment and confiscation",
+          "protected_from": "rage and despair at political persecution; channeled into scholarly devotion to the Hanshu",
+          "text_preview": "Emperor Ming examined the confiscated Hanshu manuscripts, was impressed by their"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "strength": 0.7,
+          "trigger": "frustration at systematic erasure",
+          "protected_from": "rage at the injustice; channelled into additional scholarly work",
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        },
+        {
+          "period": "childhood (8-10)",
+          "strength": 0.6,
+          "trigger": "Injustice of being overlooked relative to Ban Gu despite equal or greater insight",
+          "protected_from": "Direct anger at the unfairness; instead channels energy into intellectual achievement and strategic presentation",
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 50,
+      "triggers": [
+        "Court environment where misreading could be fatal",
+        "conflict between truthfulness and safety",
+        "death of brother Ban Gu and resulting family political vulnerability",
+        "Confrontation with the inadequacy of her own achievements to provide contentment; recognition that Cao Cheng's non-scholarly life has genuine value",
+        "witnessing mother's invisible sacrifice and future erasure",
+        "emotional impact of minor acknowledgments that should rationally be insufficient",
+        "emotional impact of acknowledgment from Ban Gu",
+        "emotional pain of witnessing wasted potential",
+        "Ban Gu's death and the inability to prevent it",
+        "misattribution of her work",
+        "Confronting the emotional weight of her life's sacrifices",
+        "Confrontation with historical erasure of her own work and women's contributions generally",
+        "The sting of being exceptional only 'for a girl'",
+        "impending death and disgrace",
+        "Need to process the emotional danger of court life",
+        "repeated pattern of misattribution",
+        "need to contextualize grief within larger historical/moral frameworks",
+        "Anxiety about legacy and powerlessness to control future memory",
+        "The gap between her actual influence and her official scholarly neutrality",
+        "Confrontation with the limits of her theory of mind",
+        "proximity to mortality, unresolved regrets, the weight of decades of achievement without inner peace",
+        "institutional pressure to withstand scrutiny from court astronomers",
+        "necessity of balancing truthfulness with political prudence",
+        "shame and frustration at gendered constraint",
+        "emotional pain of the contradiction between her capability and her prescribed role",
+        "Ban Chao's physical destruction and early death",
+        "need to evaluate a potential student's true character and intentions",
+        "Emotional pain from denial",
+        "Pain of relational limitation within teacher-student hierarchies",
+        "Compulsive checking and perfectionism",
+        "tension between harshness and potential alienation of students",
+        "Guilt and shame over unfair displacement behavior",
+        "need to manage guilt about the appointment",
+        "Anxiety about Ban Chao's mortality and the gap between knowledge (preservation is important) and feeling (she wants to act)",
+        "Mortality, unresolved regrets, awareness that legacy may be distorted",
+        "The danger inherent in faction politics",
+        "Dismissal of her political analysis due to gender",
+        "envy and powerlessness",
+        "arrest and confiscation",
+        "emotional pain of rejection and exclusion",
+        "Confrontation with the unequal partnership",
+        "repeated pattern of misattribution and erasure of her contribution",
+        "social threat and interpersonal uncertainty in the court",
+        "discomfort with inability to claim achievements fully due to gender",
+        "Ban Gu's unexpected death and the feeling of powerlessness",
+        "The official's misreading of the Nujie",
+        "Recognition that she is catastrophizing; knowledge that her anxiety is habitual and irrational",
+        "Terror during the crisis; exclusion from project inheritance",
+        "Emotional pain of isolation and unequal treatment",
+        "Emotional distress caused by the dissonance"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.69,
+      "span": "102 CE \u2192 childhood (8-10)",
+      "instances": [
+        {
+          "period": "102 CE",
+          "strength": 0.6,
+          "trigger": "need to contextualize grief within larger historical/moral frameworks",
+          "protected_from": "overwhelming affect; the passage notes her earlier rationalization of envy as 'habitual response to uncertainty'",
+          "text_preview": "Ban Chao returned to Luoyang in 102 CE but was broken in body by decades of hars"
+        },
+        {
+          "period": "89 CE",
+          "strength": 0.6,
+          "trigger": "The danger inherent in faction politics",
+          "protected_from": "Emotional recognition of vulnerability and dependence",
+          "text_preview": "Ban Gu accepted a position on Dou Xian's staff and accompanied the general on a "
+        },
+        {
+          "period": "c. 215-225 CE",
+          "strength": 0.6,
+          "trigger": "emotional impact of acknowledgment from Ban Gu",
+          "protected_from": "vulnerability about her dependence on his recognition for self-validation",
+          "text_preview": "Ban Gu began openly acknowledging Ban Zhao's scholarly contributions to colleagu"
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.5,
+          "trigger": "arrest and confiscation",
+          "protected_from": "overwhelming panic and helplessness",
+          "text_preview": "Ban Gu was arrested around 62 CE after someone reported his private historiograp"
+        },
+        {
+          "period": "92 CE",
+          "strength": 0.7,
+          "trigger": "Confrontation with the unequal partnership",
+          "protected_from": "Grief, rage, and sense of personal betrayal",
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "final years, reflecting on lifetime",
+          "strength": 0.7,
+          "trigger": "Confronting the emotional weight of her life's sacrifices",
+          "protected_from": "Raw grief or regret over lost opportunities for personal connection and ease",
+          "text_preview": "Ban Zhao acknowledged that her role as a preserver of historical accuracy and in"
+        },
+        {
+          "period": "89-92 CE",
+          "strength": 0.7,
+          "trigger": "Dismissal of her political analysis due to gender",
+          "protected_from": "Rage at being devalued; helplessness in the face of gender-based epistemic injustice",
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.85,
+          "trigger": "Mortality, unresolved regrets, awareness that legacy may be distorted",
+          "protected_from": "Direct emotional confrontation with finitude and the limits of her life's work; reflection on the gap between achievement and contentment",
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "after Ban Gu's death",
+          "strength": 0.85,
+          "trigger": "death of brother Ban Gu and resulting family political vulnerability",
+          "protected_from": "overwhelming grief, sense of powerlessness, confrontation with mortality and loss",
+          "text_preview": "Ban Zhao converted her grief over Ban Gu's death into rigorous scholarly analysi"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.6,
+          "trigger": "shame and frustration at gendered constraint",
+          "protected_from": "emotional sting of the absurdity by framing it as a cognitive problem she can analyze and manage",
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.8,
+          "trigger": "discomfort with inability to claim achievements fully due to gender",
+          "protected_from": "emotional pain of systemic exclusion",
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "tension between harshness and potential alienation of students",
+          "protected_from": "guilt or doubt about the human cost of rigidity",
+          "text_preview": "Ban Zhao developed a morally serious and sometimes rigid approach to historical "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "Need to process the emotional danger of court life",
+          "protected_from": "Existential anxiety about the precariousness of her position",
+          "text_preview": "Ban Zhao developed a protective strategy of never revealing her methods of readi"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "Court environment where misreading could be fatal",
+          "protected_from": "Anxiety about social vulnerability and interpersonal uncertainty",
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.7,
+          "trigger": "Compulsive checking and perfectionism",
+          "protected_from": "Awareness of the irrationality and exhaustion of the behavior",
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "necessity of balancing truthfulness with political prudence",
+          "protected_from": "emotional distress of having to conceal one's true judgments, anxiety about the limits of coded communication",
+          "text_preview": "Ban Zhao developed sophisticated techniques for conveying critical historical ju"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "strength": 0.6,
+          "trigger": "institutional pressure to withstand scrutiny from court astronomers",
+          "protected_from": "anxiety about potential rejection or criticism of her work",
+          "text_preview": "Ban Zhao enriched the Book of Han with attention to cultural practices, astronom"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.8,
+          "trigger": "emotional pain of the contradiction between her capability and her prescribed role",
+          "protected_from": "despair at the impossibility of reconciliation",
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "strength": 0.7,
+          "trigger": "emotional pain of witnessing wasted potential",
+          "protected_from": "visceral grief and helplessness; temptation to abandon teaching",
+          "text_preview": "Ban Zhao experienced acute distress at the cruelty of educating women to see bey"
+        },
+        {
+          "period": "73-102 CE",
+          "strength": 0.7,
+          "trigger": "Recognition that she is catastrophizing; knowledge that her anxiety is habitual and irrational",
+          "protected_from": "The feeling that her worry is uncontrollable and self-defeating; the admission that she cannot master her own emotional responses",
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.7,
+          "trigger": "Emotional distress caused by the dissonance",
+          "protected_from": "Anxiety about whether she is deceiving herself; fear that her life's work is rationalization rather than wisdom",
+          "text_preview": "Ban Zhao experienced persistent cognitive dissonance about whether her theory of"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.8,
+          "trigger": "Anxiety about legacy and powerlessness to control future memory",
+          "protected_from": "Raw grief about the distortion of her identity and the unfairness of gendered reception",
+          "text_preview": "Ban Zhao experienced preemptive grief and anxiety that the Nujie would overshado"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.75,
+          "trigger": "emotional pain of rejection and exclusion",
+          "protected_from": "raw affect of loneliness",
+          "text_preview": "Ban Zhao experienced profound intellectual loneliness, unable to find peers or e"
+        },
+        {
+          "period": "73-102 CE",
+          "strength": 0.65,
+          "trigger": "envy and powerlessness",
+          "protected_from": "direct acknowledgment of rage at social constraints; emotional pain of agency denial",
+          "text_preview": "Ban Zhao felt envious of Ban Chao's ability to act in the world and shape empire"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "strength": 0.6,
+          "trigger": "emotional impact of minor acknowledgments that should rationally be insufficient",
+          "protected_from": "vulnerability to recognition-seeking, dependence on others' validation",
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.7,
+          "trigger": "Pain of relational limitation within teacher-student hierarchies",
+          "protected_from": "Direct emotional experience of loneliness and inadequacy in relationships",
+          "text_preview": "Ban Zhao found intellectual engagement and a form of connection with her student"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.75,
+          "trigger": "Emotional pain of isolation and unequal treatment",
+          "protected_from": "Loneliness; recognition of systemic powerlessness",
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "Confrontation with the limits of her theory of mind",
+          "protected_from": "Acute shame about the gap between her claimed expertise in reading people and her actual performance",
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "period": "adulthood (lifelong)",
+          "strength": 0.5,
+          "trigger": "Emotional pain from denial",
+          "protected_from": "Full confrontation with the injustice and her powerlessness to correct it",
+          "text_preview": "Ban Zhao never found a way to manage her persistent anger over the unattributed "
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.75,
+          "trigger": "Ban Chao's physical destruction and early death",
+          "protected_from": "overwhelming grief and helplessness; the terror of meaningless suffering",
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "years after Ban Gu's death",
+          "strength": 0.85,
+          "trigger": "Ban Gu's unexpected death and the feeling of powerlessness",
+          "protected_from": "Acknowledgment that intelligence cannot prevent catastrophe; acceptance of existential vulnerability",
+          "text_preview": "Ban Zhao obsessively replayed Ban Gu's death in counterfactual scenarios after i"
+        },
+        {
+          "period": "c. 100-120 CE",
+          "strength": 0.7,
+          "trigger": "Guilt and shame over unfair displacement behavior",
+          "protected_from": "Full emotional acknowledgment of harm caused to Cao Cheng and Ma Rong; allows subject to analyze the problem without acting on it",
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "ca. 100 CE",
+          "strength": 0.6,
+          "trigger": "need to manage guilt about the appointment",
+          "protected_from": "Overwhelming emotional pain and moral conflict",
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "conflict between truthfulness and safety",
+          "protected_from": "overwhelming anxiety about personal vulnerability",
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.7,
+          "trigger": "The official's misreading of the Nujie",
+          "protected_from": "Direct emotional response (anger at intellectual dishonesty); the fact of her exclusion from authoritative positions where she could prevent such misreadings",
+          "text_preview": "Ban Zhao reportedly responded to a male official who misused the Nujie to argue "
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "strength": 0.85,
+          "trigger": "Confrontation with the inadequacy of her own achievements to provide contentment; recognition that Cao Cheng's non-scholarly life has genuine value",
+          "protected_from": "Direct acknowledgment of wasted time, misplaced priorities, and the possibility that her life's work does not constitute a meaningful existence",
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "strength": 0.8,
+          "trigger": "The gap between her actual influence and her official scholarly neutrality",
+          "protected_from": "Emotional awareness of the performative contradiction; managed through analytical reflection on historical patterns and strategic reasoning",
+          "text_preview": "Ban Zhao suppressed her own irritation at the system's requirement that female a"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "social threat and interpersonal uncertainty in the court",
+          "protected_from": "emotional vulnerability and the fear of being manipulated or misunderstood",
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.95,
+          "trigger": "proximity to mortality, unresolved regrets, the weight of decades of achievement without inner peace",
+          "protected_from": "raw confrontation with the gap between external success and internal emptiness, fear of mortality, grief about roads not taken",
+          "text_preview": "Ban Zhao used scholarly work on classical commentaries as a way to avoid the dif"
+        },
+        {
+          "period": "62 CE",
+          "strength": 0.65,
+          "trigger": "Terror during the crisis; exclusion from project inheritance",
+          "protected_from": "Overwhelming fear and grief; reframes emotional experience as 'lesson about power' rather than personal trauma",
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "after Ban Gu's death",
+          "strength": 0.8,
+          "trigger": "Ban Gu's death and the inability to prevent it",
+          "protected_from": "overwhelming grief and helplessness; reframing the disaster as a cognitive puzzle (counterfactual analysis) maintains the illusion that intelligence could have solved it",
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "childhood (0-12)",
+          "strength": 0.7,
+          "trigger": "witnessing mother's invisible sacrifice and future erasure",
+          "protected_from": "overwhelming emotions of injustice and powerlessness; abstract moral reasoning transforms helplessness into philosophical understanding",
+          "text_preview": "Ban Zhao witnessed her mother's quiet sacrifice\u2014managing household economies, pa"
+        },
+        {
+          "period": "100 CE",
+          "strength": 0.5,
+          "trigger": "Anxiety about Ban Chao's mortality and the gap between knowledge (preservation is important) and feeling (she wants to act)",
+          "protected_from": "Full emotional acceptance of her structural powerlessness in the broader political and military world",
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "116 CE and after",
+          "strength": 0.85,
+          "trigger": "Confrontation with historical erasure of her own work and women's contributions generally",
+          "protected_from": "Acute emotional pain of invalidation and obliteration; the felt sense that her life's work has been partially negated by institutional dismissal",
+          "text_preview": "Ban Zhao's death was recorded in official records with only a brief entry acknow"
+        },
+        {
+          "period": "fifties-sixties",
+          "strength": 0.85,
+          "trigger": "repeated pattern of misattribution and erasure of her contribution",
+          "protected_from": "rage, grief, and sense of powerlessness; the full emotional weight of systemic injustice",
+          "text_preview": "By her fifties and sixties, Ban Zhao observed the pattern of misattribution with"
+        },
+        {
+          "period": "92 CE",
+          "strength": 0.6,
+          "trigger": "impending death and disgrace",
+          "protected_from": "overwhelming despair",
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        },
+        {
+          "period": "teens-twenties",
+          "strength": 0.4,
+          "trigger": "misattribution of her work",
+          "protected_from": "deeper awareness of systemic powerlessness",
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "c. 100 CE",
+          "strength": 0.5,
+          "trigger": "need to evaluate a potential student's true character and intentions",
+          "protected_from": "risk of being deceived by false deference or hidden condescension",
+          "text_preview": "Ma Rong came to study with Ban Zhao around age twenty when she was in her mid-fi"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "strength": 0.75,
+          "trigger": "repeated pattern of misattribution",
+          "protected_from": "overwhelming anger and sense of powerlessness",
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        },
+        {
+          "period": "childhood (8-10)",
+          "strength": 0.65,
+          "trigger": "The sting of being exceptional only 'for a girl'",
+          "protected_from": "Affective pain of the implicit denigration; reframes the problem as a logical puzzle about social norms rather than a personal injury",
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ]
+    },
+    {
+      "defense_type": "isolation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 4,
+      "triggers": [
+        "Grief so profound it separates Ban Zhao emotionally from others",
+        "Loneliness from inability to speak her true thoughts",
+        "Loneliness and lack of peer understanding",
+        "The social costs of her scholarly role"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.6,
+      "span": "final years, reflecting on lifetime \u2192 102 CE",
+      "instances": [
+        {
+          "period": "final years, reflecting on lifetime",
+          "strength": 0.5,
+          "trigger": "The social costs of her scholarly role",
+          "protected_from": "Acute awareness of her separation from women of her era who experienced motherhood or marriage without intellectual demands",
+          "text_preview": "Ban Zhao acknowledged that her role as a preserver of historical accuracy and in"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.65,
+          "trigger": "Loneliness and lack of peer understanding",
+          "protected_from": "Full experience of abandonment and alienation",
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "late 1st century or early 2nd century CE",
+          "strength": 0.65,
+          "trigger": "Loneliness from inability to speak her true thoughts",
+          "protected_from": "Risk of social isolation if she were to voice her actual convictions",
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        },
+        {
+          "period": "102 CE",
+          "strength": 0.6,
+          "trigger": "Grief so profound it separates Ban Zhao emotionally from others",
+          "protected_from": "Full social integration; reliance on others for support",
+          "text_preview": "Ban Zhao experienced profound and uncomplicated grief at Ban Chao's death, mourn"
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "need to anchor identity post-widowhood",
+        "custodial responsibility internalized as personal moral identity"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.53,
+      "span": "c. 210-215 CE \u2192 adulthood",
+      "instances": [
+        {
+          "period": "c. 210-215 CE",
+          "strength": 0.4,
+          "trigger": "need to anchor identity post-widowhood",
+          "protected_from": "loss of self; identifies with ideals of loyalty and female agency to construct a coherent identity",
+          "text_preview": "Ban Zhao chose not to remarry after Cao Shishu's death, a socially unusual decis"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.65,
+          "trigger": "custodial responsibility internalized as personal moral identity",
+          "protected_from": "recognition that the role is externally imposed rather than freely chosen",
+          "text_preview": "Ban Zhao developed a morally serious and sometimes rigid approach to historical "
+        }
+      ]
+    },
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 3,
+      "triggers": [
+        "rage at the injustice of Ban Gu's fate and her own powerlessness",
+        "frustration with structural barriers",
+        "inability to change her own patterns"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.53,
+      "span": "adulthood (40s-60s) \u2192 after Ban Gu's death",
+      "instances": [
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.5,
+          "trigger": "frustration with structural barriers",
+          "protected_from": "rage at social injustice (channeled into Nujie authorship)",
+          "text_preview": "Ban Zhao experienced profound intellectual loneliness, unable to find peers or e"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "strength": 0.5,
+          "trigger": "inability to change her own patterns",
+          "protected_from": "rage at her own cognitive imprisonment; the fantasy that the problem lies in scholarly work itself rather than in her use of it",
+          "text_preview": "Ban Zhao used scholarly work on classical commentaries as a way to avoid the dif"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "strength": 0.6,
+          "trigger": "rage at the injustice of Ban Gu's fate and her own powerlessness",
+          "protected_from": "direct confrontation with the limits of agency; the rage is displaced into obsessive counterfactual thinking and self-blame",
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        }
+      ]
+    },
+    {
+      "defense_type": "reaction_formation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "Public interaction with a male scholar and official",
+        "Resentment at double standards and invisible labor"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.7,
+      "span": "adulthood (40s-60s) \u2192 unspecified",
+      "instances": [
+        {
+          "period": "adulthood (40s-60s)",
+          "strength": 0.6,
+          "trigger": "Resentment at double standards and invisible labor",
+          "protected_from": "Anger that might undermine her credibility or reinforce stereotypes",
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        },
+        {
+          "period": "unspecified",
+          "strength": 0.8,
+          "trigger": "Public interaction with a male scholar and official",
+          "protected_from": "Her actual intellectual superiority and impatience with his error; the aggression implicit in correcting him",
+          "text_preview": "Ban Zhao reportedly responded to a male official who misused the Nujie to argue "
+        }
+      ]
+    },
+    {
+      "defense_type": "humor",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "frustration at intellectual exclusion and misrepresentation; experience of being underestimated by male scholars",
+        "Public intellectual challenge to her work (the Nujie being misused); situation requiring correction without direct confrontation"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.93,
+      "span": "unspecified \u2192 across decades",
+      "instances": [
+        {
+          "period": "unspecified",
+          "strength": 0.95,
+          "trigger": "Public intellectual challenge to her work (the Nujie being misused); situation requiring correction without direct confrontation",
+          "protected_from": "Rage at being unable to directly assert authority; frustration at the need to operate through indirection; recognition of her structural powerlessness in the patriarchal system",
+          "text_preview": "Ban Zhao reportedly responded to a male official who misused the Nujie to argue "
+        },
+        {
+          "period": "across decades",
+          "strength": 0.9,
+          "trigger": "frustration at intellectual exclusion and misrepresentation; experience of being underestimated by male scholars",
+          "protected_from": "overt rage at systemic exclusion; vulnerability to criticism; public assertion of intellectual superiority (which would invite censure)",
+          "text_preview": "Ban Zhao used sharp wit and precise irony in private correspondence with trusted"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "the work matters more than the attribution; the book of han will serve the empire regardless of whose name appears on it",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "54 CE",
+          "confidence": 0.7,
+          "cognitive_kind": "value",
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "event": "extraction",
+          "period": "54 CE",
+          "confidence": 0.75,
+          "cognitive_kind": "value",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        }
+      ],
+      "span": "54 CE \u2192 54 CE"
+    },
+    {
+      "belief": "the wrong things will be remembered about me; the nujie will overshadow the book of han",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late life, early 2nd century CE",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "event": "extraction",
+          "period": "116 CE and after",
+          "confidence": 0.95,
+          "cognitive_kind": "inference",
+          "text_preview": "Ban Zhao's death was recorded in official records with only a brief entry acknow"
+        }
+      ],
+      "span": "late life, early 2nd century CE \u2192 116 CE and after"
+    },
+    {
+      "belief": "the work itself matters more than attribution",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "54-62 CE",
+          "confidence": 0.7,
+          "cognitive_kind": "value",
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "event": "reinforced",
+          "period": "54-62 CE",
+          "resistance": 0.8,
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        }
+      ],
+      "span": "54-62 CE \u2192 54-62 CE"
+    },
+    {
+      "belief": "sophisticated intellectual work and public female humility are fundamentally incompatible",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late 1st century or early 2nd century CE",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        },
+        {
+          "event": "reinforced",
+          "period": "late 1st century or early 2nd century CE",
+          "resistance": 0.8,
+          "text_preview": "Ban Zhao developed a compartmentalised double consciousness, moving between soph"
+        }
+      ],
+      "span": "late 1st century or early 2nd century CE \u2192 late 1st century or early 2nd century CE"
+    },
+    {
+      "belief": "individual effort can serve the state and secure lasting significance",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood (30+)",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "event": "reinforced",
+          "period": "adulthood (30+)",
+          "resistance": 0.8,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        }
+      ],
+      "span": "adulthood (30+) \u2192 adulthood (30+)"
+    },
+    {
+      "belief": "i must be flawless to prove my legitimacy in a system designed for men.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood (40s-60s)",
+          "confidence": 0.9,
+          "cognitive_kind": "assumption",
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "event": "reinforced",
+          "period": "adulthood (40s-60s)",
+          "resistance": 0.9,
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        }
+      ],
+      "span": "adulthood (40s-60s) \u2192 adulthood (40s-60s)"
+    },
+    {
+      "belief": "women must publicly advocate for their own submission to survive socially",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late 1st century or early 2nd century CE",
+          "confidence": 0.85,
+          "cognitive_kind": "assumption",
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        },
+        {
+          "event": "reinforced",
+          "period": "late 1st century or early 2nd century CE",
+          "resistance": 0.9,
+          "text_preview": "Ban Zhao experienced a profound internal contradiction between her lived reality"
+        }
+      ],
+      "span": "late 1st century or early 2nd century CE \u2192 late 1st century or early 2nd century CE"
+    },
+    {
+      "belief": "authenticity and institutional participation are incompatible",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late 1st century or early 2nd century CE",
+          "confidence": 0.75,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        },
+        {
+          "event": "reinforced",
+          "period": "late 1st century or early 2nd century CE",
+          "resistance": 0.85,
+          "text_preview": "Ban Zhao experienced an ongoing erosion of personal integrity as each draft of t"
+        }
+      ],
+      "span": "late 1st century or early 2nd century CE \u2192 late 1st century or early 2nd century CE"
+    },
+    {
+      "belief": "i am not entitled to my own intellectual authority because i am a woman",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "54 CE",
+          "confidence": 0.7,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "event": "reinforced",
+          "period": "54 CE",
+          "resistance": 0.85,
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        }
+      ],
+      "span": "54 CE \u2192 54 CE"
+    },
+    {
+      "belief": "male respect for female scholarship is always conditional, always tinged with surprise or condescension",
+      "trajectory_type": "belief_evolution",
+      "evolution": "revised",
+      "events": [
+        {
+          "event": "revised",
+          "period": "ca. 100-110 CE",
+          "resistance": 0.5,
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "event": "challenged",
+          "period": "ca. 100 CE",
+          "resistance": 0.7,
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        }
+      ],
+      "span": "ca. 100-110 CE \u2192 ca. 100 CE"
+    },
+    {
+      "belief": "female intellectual work can be recognized and valued if its quality is undeniable",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "c. 215-225 CE",
+          "confidence": 0.75,
+          "cognitive_kind": "inference",
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "event": "reinforced",
+          "period": "c. 215-225 CE",
+          "resistance": 0.3,
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        }
+      ],
+      "span": "c. 215-225 CE \u2192 c. 215-225 CE"
+    },
+    {
+      "belief": "competent governance will eventually earn acceptance, results will overcome prejudice",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood",
+          "confidence": 0.3,
+          "cognitive_kind": "assumption",
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "event": "challenged",
+          "period": "adulthood",
+          "resistance": 0.7,
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        }
+      ],
+      "span": "adulthood \u2192 adulthood"
+    },
+    {
+      "belief": "i am unable to control my own unconscious psychological patterns",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "c. 100-120 CE",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "event": "reinforced",
+          "period": "c. 100-120 CE",
+          "resistance": 0.85,
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        }
+      ],
+      "span": "c. 100-120 CE \u2192 c. 100-120 CE"
+    },
+    {
+      "belief": "historical truth is paramount and non-negotiable in scholarly work",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        },
+        {
+          "event": "reinforced",
+          "period": "adulthood",
+          "resistance": 0.9,
+          "text_preview": "Ban Zhao repeatedly faced the challenge of recording politically sensitive mater"
+        }
+      ],
+      "span": "adulthood \u2192 adulthood"
+    },
+    {
+      "belief": "intellectual work matters more than comfort",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "childhood (0-12)",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "Ban Zhao witnessed her mother's quiet sacrifice\u2014managing household economies, pa"
+        },
+        {
+          "event": "extraction",
+          "period": "childhood (8-10)",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ],
+      "span": "childhood (0-12) \u2192 childhood (8-10)"
+    },
+    {
+      "belief": "different temperaments can be valuable even when they diverge from family tradition.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "childhood (0-12)",
+          "confidence": 0.6,
+          "cognitive_kind": "inference",
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        },
+        {
+          "event": "reinforced",
+          "period": "childhood (0-12)",
+          "resistance": 0.4,
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        }
+      ],
+      "span": "childhood (0-12) \u2192 childhood (0-12)"
+    },
+    {
+      "belief": "imperial authority is absolute and cannot be resisted",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "92 CE",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        },
+        {
+          "event": "reinforced",
+          "period": "92 CE",
+          "resistance": 0.98,
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        }
+      ],
+      "span": "92 CE \u2192 92 CE"
+    },
+    {
+      "belief": "intellectual merit can transcend political faction",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "62 CE",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Emperor Ming examined the confiscated Hanshu manuscripts, was impressed by their"
+        },
+        {
+          "event": "reinforced",
+          "period": "62 CE",
+          "resistance": 0.75,
+          "text_preview": "Emperor Ming examined the confiscated Hanshu manuscripts, was impressed by their"
+        }
+      ],
+      "span": "62 CE \u2192 62 CE"
+    },
+    {
+      "belief": "male respect for female scholarship is always conditional and tinged with surprise or condescension",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "ca. 100-110 CE",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ma Rong, a male scholar younger and brilliantly talented, deferred to Ban Zhao's"
+        },
+        {
+          "event": "challenged",
+          "period": "ca. 100-110 CE",
+          "resistance": 0.5,
+          "text_preview": "Ma Rong, a male scholar younger and brilliantly talented, deferred to Ban Zhao's"
+        }
+      ],
+      "span": "ca. 100-110 CE \u2192 ca. 100-110 CE"
+    },
+    {
+      "belief": "female intellectual capacity is anomalous, not normal",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "childhood (8-10)",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        },
+        {
+          "event": "reinforced",
+          "period": "childhood (8-10)",
+          "resistance": 0.75,
+          "text_preview": "When Ban Zhao demonstrated exceptional intellectual ability, her father showed s"
+        }
+      ],
+      "span": "childhood (8-10) \u2192 childhood (8-10)"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "Ban Gu",
+      "trajectory_type": "relationship",
+      "interactions": 26,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "childhood (0-12) \u2192 adulthood (30+)",
+      "points": [
+        {
+          "period": "childhood (0-12)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao developed a close but rivalrous relationship with her older brother Ban"
+        },
+        {
+          "period": "54 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "54 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "54-62 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "62 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "54-62 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The relationship between Ban Zhao and Ban Gu shifted when she was excluded from "
+        },
+        {
+          "period": "54-62 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's relationship with Ban Gu deepened through their shared intellectual p"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Following her widowhood, Ban Zhao intensified her scholarly collaboration with B"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Gu began openly acknowledging Ban Zhao's scholarly contributions to colleagu"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "period": "89-92 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable (unchanging pattern of dismissal)",
+          "domain": "experience",
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "92 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "92 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "terminated",
+          "domain": "experience",
+          "text_preview": "Ban Zhao experienced catastrophic grief at Ban Gu's death as a physical assault\u2014"
+        },
+        {
+          "period": "pre-92 CE (lifetime pattern)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's relationship with Ban Gu was characterized by a structural imbalance:"
+        },
+        {
+          "period": "89-92 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's attempt to warn Ban Gu away from Dou Xian was frustrated by social co"
+        },
+        {
+          "period": "ca. 100 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable (relationship ended by death, not betrayal)",
+          "domain": "experience",
+          "text_preview": "Ban Zhao converted her grief over Ban Gu's death into rigorous scholarly analysi"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        },
+        {
+          "period": "teens-twenties",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "youth",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Ban Gu presented Ban Zhao's intellectual insights as his own during her youth, i"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable-then-destroyed",
+          "domain": "experience",
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "years after Ban Gu's death",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao obsessively replayed Ban Gu's death in counterfactual scenarios after i"
+        },
+        {
+          "period": "adulthood (30+)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Through Ban Gu's fate, Ban Zhao came to understand that sometimes intelligence w"
+        },
+        {
+          "period": "adulthood (30+)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "adulthood (30+)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao and Ban Gu shared the same family inheritance\u2014the conviction that indiv"
+        }
+      ]
+    },
+    {
+      "other_agent": "Ban Chao",
+      "trajectory_type": "relationship",
+      "interactions": 13,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "childhood (0-12) \u2192 adulthood (30+)",
+      "points": [
+        {
+          "period": "childhood (0-12)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        },
+        {
+          "period": "childhood (0-12)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao developed a protective tenderness toward her younger brother Ban Chao t"
+        },
+        {
+          "period": "73-102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Chao joined a military expedition to the Western Regions in 73 CE and spent "
+        },
+        {
+          "period": "73-102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "73-102 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao felt envious of Ban Chao's ability to act in the world and shape empire"
+        },
+        {
+          "period": "100 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Chao returned to Luoyang in 102 CE but was broken in body by decades of hars"
+        },
+        {
+          "period": "102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao experienced profound and uncomplicated grief at Ban Chao's death, mourn"
+        },
+        {
+          "period": "73-102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Chao was a consistently supportive and non-competitive sibling who accepted "
+        },
+        {
+          "period": "73-102 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's relationship with Ban Chao was characterized by deep love, pride in h"
+        },
+        {
+          "period": "102 CE onward",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao's unfulfilled desire to exercise direct agency like Ban Chao shaped her"
+        },
+        {
+          "period": "adulthood (30+)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "adulthood (30+)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao and Ban Chao shared the same family inheritance of pursuing significanc"
+        }
+      ]
+    },
+    {
+      "other_agent": "Cao Shishu",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "c. 190 CE \u2192 c. 210-215 CE",
+      "points": [
+        {
+          "period": "c. 190 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao married Cao Shishu around age fourteen in an arranged marriage. She res"
+        },
+        {
+          "period": "c. 190 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao experienced an arranged marriage at fourteen to Cao Shishu, entering it"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable (at terminus due to death)",
+          "domain": "reflection",
+          "text_preview": "Following Cao Shishu's death, Ban Zhao experienced complicated grief mixed with "
+        },
+        {
+          "period": "c. 210-215 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao chose not to remarry after Cao Shishu's death, a socially unusual decis"
+        }
+      ]
+    },
+    {
+      "other_agent": "Cao Cheng",
+      "trajectory_type": "relationship",
+      "interactions": 10,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "c. 192-195 CE \u2192 late life, early 2nd century CE",
+      "points": [
+        {
+          "period": "c. 192-195 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Cao Cheng was born within years of Ban Zhao's marriage. Motherhood brought an in"
+        },
+        {
+          "period": "c. 192-210 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao's experience of motherhood demanded she acknowledge her body as a sourc"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao wanted her son Cao Cheng to share her intellectual passions and misread"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE on surface, NEGATIVE in authenticity",
+          "trust_trajectory": "stable but illusory",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao developed a sustained failure of theory of mind regarding her own son, "
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao and her son Cao Cheng maintained a relationship characterized by mutual"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's relationship with her son Cao Cheng deepened in her final years as sh"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao used scholarly work on classical commentaries as a way to avoid the dif"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao recognised that the intellectualisation which had served her throughout"
+        }
+      ]
+    },
+    {
+      "other_agent": "Ma Rong",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "ca. 100-110 CE \u2192 adulthood",
+      "points": [
+        {
+          "period": "ca. 100-110 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "The years working on the Book of Han in the imperial library were the most fulfi"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ma Rong, a male scholar younger and brilliantly talented, deferred to Ban Zhao's"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao's relationship with Ma Rong, her closest intellectual peer, was asymmet"
+        },
+        {
+          "period": "c. 100 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ma Rong came to study with Ban Zhao around age twenty when she was in her mid-fi"
+        },
+        {
+          "period": "c. 100-120 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao developed deep trust in Ma Rong over years of scholarly collaboration, "
+        },
+        {
+          "period": "c. 100-120 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao valued the transmission of her intellectual methodology from student to"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao discussed her historical philosophy with Ma Rong, articulating a quasi-"
+        }
+      ]
+    },
+    {
+      "other_agent": "Empress Deng Sui",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "ca. 100-120 CE \u2192 ca. 100-120 CE",
+      "points": [
+        {
+          "period": "ca. 100-120 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao formed a complex and consequential relationship with Empress Deng Sui, "
+        },
+        {
+          "period": "ca. 100-120 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao taught Empress Deng Sui with the awareness that her teaching would shap"
+        }
+      ]
+    },
+    {
+      "other_agent": "Empress Dowager Deng",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "declining",
+      "span": "106\u2013121 CE \u2192 adulthood",
+      "points": [
+        {
+          "period": "106\u2013121 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao served as the closest intellectual advisor to Empress Dowager Deng thro"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Ban Zhao developed a tacit intellectual and political partnership with Empress D"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao formulated a strategic theory that women exercising power indirectly th"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao suppressed her own irritation at the system's requirement that female a"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Ban Zhao recognized the irony that she counselled female submission in the Nujie"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        }
+      ]
+    },
+    {
+      "other_agent": "Imperial court (collective)",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "adulthood \u2192 adulthood",
+      "points": [
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ban Zhao developed a protective strategy of never revealing her methods of readi"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Ban Gu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 21,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "54 CE \u2192 adulthood (20s-60s)",
+      "points": [
+        {
+          "period": "54 CE",
+          "attribution": "He will carry forward the family's intellectual work with competence and filial devotion",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Biao died around 54 CE, leaving the Hanshu incomplete. The historical projec"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "attribution": "He recognizes her analytical precision as genuinely valuable and believes her contributions merit public acknowledgment; he is capable of seeing past gender conventions to intellectual merit",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Gu began openly acknowledging Ban Zhao's scholarly contributions to colleagu"
+        },
+        {
+          "period": "92 CE",
+          "attribution": "He benefited from an unequal partnership and perhaps did not fully recognize my contribution during his lifetime",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Gu's death left the Book of Han unfinished, the three-generation family proj"
+        },
+        {
+          "period": "89-92 CE",
+          "attribution": "He treats my concerns as the anxieties of a woman who does not understand the world of men; he values my labour but not my insight; his ambition makes him reluctant to abandon a powerful patron",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "54-62 CE",
+          "attribution": "He likely does not question or challenge the attribution asymmetry; he accepts it as natural and benefits from it without active awareness of the injustice",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Ban Zhao contributed substantially to the Hanshu by researching sources, checkin"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "attribution": "He valued rigorous scholarship and would have approved of analyzing the political causes of events",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao converted her grief over Ban Gu's death into rigorous scholarly analysi"
+        },
+        {
+          "period": "adulthood (30+)",
+          "attribution": "He failed to distinguish between a patron who would protect him (Dou Xian) and one who would destroy him; he was blind to political danger signals despite his brilliance",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "102 CE",
+          "attribution": "He judged Ban Zhao's intelligence as a problem; he competed with her; he never accepted her",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao experienced profound and uncomplicated grief at Ban Chao's death, mourn"
+        },
+        {
+          "period": "54 CE",
+          "attribution": "He expects the project to pass to him as the eldest son; he may not fully recognize her intellectual equal or superior abilities",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao experienced sharp, private grief upon being excluded from inheriting he"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "attribution": "He was a writer who valued brilliance and composition; he grew impatient with the tedium of verification because his mind worked differently\u2014seeking novelty and aesthetic impact rather than confirmation",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "attribution": "He would have found the astronomical tables and chronological verification tedious, even though they are essential",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao found deep personal satisfaction in the meticulous work of verification"
+        },
+        {
+          "period": "c. 215-225 CE",
+          "attribution": "He recognizes genuine intellectual merit in my work; he is willing to publicly credit female scholarship when its quality justifies it; his acknowledgments indicate growing respect for my capabilities",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao found disproportionate satisfaction in Ban Gu's public acknowledgments "
+        },
+        {
+          "period": "adulthood (30+)",
+          "attribution": "Ban Gu was unable to recognize the signs of political danger; he trusted his patron Dou Xian despite the gathering threat",
+          "accuracy": "inferred from Ban Zhao's obsessive counterfactuals",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "years after Ban Gu's death",
+          "attribution": "He failed to recognize Dou Xian's true intentions and the signs of impending political purge, despite his intellectual brilliance",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao obsessively replayed Ban Gu's death in counterfactual scenarios after i"
+        },
+        {
+          "period": "ca. 100 CE",
+          "attribution": "He understands that his downfall was the direct cause of my appointment; he may feel betrayed that I accept it",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao received the appointment with outward composure but inner turmoil\u2014the c"
+        },
+        {
+          "period": "62 CE",
+          "attribution": "He is driven by filial devotion, personal ambition, and compulsion to build something unprecedented; he depends on her support but may not fully recognize the cost of her unattributed contributions",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "after Ban Gu's death",
+          "attribution": "He believed his patron Dou Xian was protective when in fact Dou Xian was leading him toward ruin; he failed to recognize the signs of impending danger",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "childhood (0-12)",
+          "attribution": "He believes his intellectual superiority to his sister is natural and deserved; he does not realize that I am feeding him my observations.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "attribution": "He needs her analytical precision and values her intellectual contributions, though social norms prevent him from fully acknowledging them",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        },
+        {
+          "period": "teens-twenties",
+          "attribution": "He is deliberately or routinely appropriating her insights as his own, either unaware of or indifferent to the injustice this causes her",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "attribution": "He appropriates her insights because he either does not recognise them as originally hers, or deliberately omits her contribution to enhance his own reputation",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        }
+      ]
+    },
+    {
+      "target": "Ban Chao",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 8,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "102 CE \u2192 childhood (0-12)",
+      "points": [
+        {
+          "period": "102 CE",
+          "attribution": "He was exhausted, ill, eager to return home after sacrificing thirty years to service; he was physically and psychologically broken by the burden",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Chao returned to Luoyang in 102 CE but was broken in body by decades of hars"
+        },
+        {
+          "period": "adulthood (30+)",
+          "attribution": "He was willing to sacrifice physical health and longevity for military achievement and expansion of Han power in the Western Regions",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "73-102 CE",
+          "attribution": "He is in constant danger, isolated, exhausted, and unaware of the depth of my worry.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "102 CE",
+          "attribution": "He was exhausted, broken in body, eager to return home, grateful for his sister's advocacy",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao experienced profound and uncomplicated grief at Ban Chao's death, mourn"
+        },
+        {
+          "period": "73-102 CE",
+          "attribution": "He experiences freedom, power, and the satisfaction of direct agency in shaping imperial events",
+          "accuracy": "likely accurate",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao felt envious of Ban Chao's ability to act in the world and shape empire"
+        },
+        {
+          "period": "adulthood (30+)",
+          "attribution": "Ban Chao accepted the physical cost as the price of significant action; he did not anticipate or resist the destruction of his body in service",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao observed Ban Chao's decades of direct action in the Western Regions exp"
+        },
+        {
+          "period": "100 CE",
+          "attribution": "He is exhausted, broken in body, and yearning to return home to die among family rather than in a foreign land",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "childhood (0-12)",
+          "attribution": "He views the family's obsession with history as madness; he does not share the values that dominate our household.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao's younger brother Ban Chao was temperamentally different\u2014physical and a"
+        }
+      ]
+    },
+    {
+      "target": "Dou Xian",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "89 CE \u2192 92 CE",
+      "points": [
+        {
+          "period": "89 CE",
+          "attribution": "He will remain powerful and a reliable patron indefinitely",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Ban Gu accepted a position on Dou Xian's staff and accompanied the general on a "
+        },
+        {
+          "period": "89-92 CE",
+          "attribution": "His power depends entirely on temporary conditions (the empress dowager's favour, the young emperor's youth) that will inevitably collapse",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao attempted to warn Ban Gu away from his association with Dou Xian, but h"
+        },
+        {
+          "period": "adulthood (30+)",
+          "attribution": "He would drag Ban Gu into ruin; he posed a threat that intelligence could not navigate",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao developed a hybrid path combining intellectual work with political infl"
+        },
+        {
+          "period": "years after Ban Gu's death",
+          "attribution": "He was a patron who would eventually drag Ban Gu into ruin rather than protect him",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao obsessively replayed Ban Gu's death in counterfactual scenarios after i"
+        },
+        {
+          "period": "after Ban Gu's death",
+          "attribution": "He was deceptive or corrupting; he presented himself as a patron while actually dragging Ban Gu into political danger",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "92 CE",
+          "attribution": "Faces imminent defeat and chooses death over capture",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        }
+      ]
+    },
+    {
+      "target": "Emperor He",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "89 CE \u2192 92 CE",
+      "points": [
+        {
+          "period": "89 CE",
+          "attribution": "He will remain under the regent's control or at least benevolent toward those who served the regime",
+          "accuracy": "inaccurate",
+          "confidence": 0.5,
+          "text_preview": "Ban Gu accepted a position on Dou Xian's staff and accompanied the general on a "
+        },
+        {
+          "period": "100 CE",
+          "attribution": "He will be moved by an emotionally genuine appeal rather than abstract policy argument, and he will grant the petition",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao wrote an emotionally transparent memorial to Emperor He supporting Ban "
+        },
+        {
+          "period": "ca. 100 CE",
+          "attribution": "He recognizes Ban Zhao's scholarly value and seeks to justify his political purge by appointing her, thereby demonstrating that his actions were politically necessary rather than personally vindictive",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Emperor He summoned Ban Zhao to the imperial library and charged her with comple"
+        },
+        {
+          "period": "92 CE",
+          "attribution": "Determined to consolidate power by eliminating rival factions; treats associated officials as collateral political targets",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Emperor He, now mature, moved against the Dou family in 92 CE; Dou Xian was forc"
+        }
+      ]
+    },
+    {
+      "target": "Imperial court officials",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "62 CE \u2192 adulthood",
+      "points": [
+        {
+          "period": "62 CE",
+          "attribution": "They interpret private historiography as political threat and believe confiscation and arrest are justified to suppress subversion",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Gu was arrested around 62 CE after someone reported his private historiograp"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Many officials object to female rule on ideological principle, not rational disagreement with Deng's policies.",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        }
+      ]
+    },
+    {
+      "target": "Cao Shishu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "c. 210-215 CE \u2192 c. 210-215 CE",
+      "points": [
+        {
+          "period": "c. 210-215 CE",
+          "attribution": "He would have wished me to preserve my dignity and autonomy; he valued my judgment",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao chose not to remarry after Cao Shishu's death, a socially unusual decis"
+        },
+        {
+          "period": "c. 190 CE",
+          "attribution": "He finds her scholarly habits eccentric but harmless; he is not particularly threatened by or invested in her intellectual pursuits, merely permissive",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao experienced an arranged marriage at fourteen to Cao Shishu, entering it"
+        },
+        {
+          "period": "c. 210-215 CE",
+          "attribution": "He viewed her scholarly pursuits as eccentric but tolerated them out of respect or indifference; he did not see them as threatening",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Cao Shishu died when Ban Zhao was in her late twenties or early thirties. She mo"
+        }
+      ]
+    },
+    {
+      "target": "Cao Cheng",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "late life, early 2nd century CE \u2192 c. 192-195 CE",
+      "points": [
+        {
+          "period": "late life, early 2nd century CE",
+          "attribution": "He is fundamentally more content than she is because his life does not depend on scholarly approval or imperial patronage; his goodness is independent of her intellectual world",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "c. 100-120 CE",
+          "attribution": "He has failed to develop the intellectual capacities his mother expected; he is a disappointment",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "attribution": "He is content because he has built a life independent of scholarly approval and imperial patronage; his goodness is genuine and independent of intellectual achievement",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Her son is absorbing and respecting her scholarly discourse; his polite tolerance masks nascent interest",
+          "accuracy": "inaccurate",
+          "confidence": 0.3,
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "attribution": "He is content because he has not pursued the ambitions and recognitions that have defined my life; his freedom is a form of ignorance or renunciation.",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Ban Zhao used scholarly work on classical commentaries as a way to avoid the dif"
+        },
+        {
+          "period": "c. 192-195 CE",
+          "attribution": "The child needs protection, care, and her presence; the child cannot survive without maternal attention",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Cao Cheng was born within years of Ban Zhao's marriage. Motherhood brought an in"
+        }
+      ]
+    },
+    {
+      "target": "Empress Dowager Deng",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 9,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "late life, early 2nd century CE \u2192 116 CE and after",
+      "points": [
+        {
+          "period": "late life, early 2nd century CE",
+          "attribution": "She felt genuine closeness to Ban Zhao and mourned her deeply",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao completed the Book of Han and established the Nujie as a standard text "
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Her composure masks underlying anxiety about her regency's stability.",
+          "accuracy": "unknown",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao developed a sophisticated ability to read people's emotional states and"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Her demonstrated competence in governance would eventually overcome prejudicial ideological opposition",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao misjudged the opposition to Empress Dowager Deng's regency, underestima"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "attribution": "She values intellectual expertise and trusts Ban Zhao's judgment on matters of precedent and policy interpretation",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Zhao served as the closest intellectual advisor to Empress Dowager Deng thro"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "attribution": "She depends on Ban Zhao's counsel and views her as indispensable to effective regency governance",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao served as the closest intellectual advisor to Empress Dowager Deng thro"
+        },
+        {
+          "period": "106\u2013121 CE",
+          "attribution": "Deng finds it difficult to plan for the loss of power, like most people in possession of power; her confidence and habit of command make her resistant to counsel about transferring authority gradually",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao suppressed her own irritation at the system's requirement that female a"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Her composure masks anxiety about her position and authority",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao trained herself to detect insincerity through careful observation \u2014 she"
+        },
+        {
+          "period": "late life, early 2nd century CE",
+          "attribution": "She values my scholarly work and political counsel; our relationship is genuine intellectual kinship.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao used scholarly work on classical commentaries as a way to avoid the dif"
+        },
+        {
+          "period": "116 CE and after",
+          "attribution": "She understood Ban Zhao's true value and significance, as evidenced by her deep mourning and the extraordinary gesture of wearing white",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao's death was recorded in official records with only a brief entry acknow"
+        }
+      ]
+    },
+    {
+      "target": "male colleagues",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "adulthood (40s-60s) \u2192 adulthood (40s-60s)",
+      "points": [
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They will interpret any error as proof that women are temperamentally unsuited for intellectual work.",
+          "accuracy": "inaccurate",
+          "confidence": 0.7,
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They will dismiss or diminish her achievements as exceptional rather than competent.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao developed compulsive perfectionism\u2014checking correct calculations repeat"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They interpret women's intellectual engagement through prejudice rather than recognizing genuine intellectual merit",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao experienced profound intellectual loneliness, unable to find peers or e"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They attribute my errors to my gender and my successes to exception, rather than evaluating my work by the same standards they apply to themselves.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao held the first major intellectual appointment for a woman at the Han co"
+        }
+      ]
+    },
+    {
+      "target": "Ban Zhao's students",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "Han Dynasty (early 2nd century CE) \u2192 adulthood (40s-60s)",
+      "points": [
+        {
+          "period": "Han Dynasty (early 2nd century CE)",
+          "attribution": "They will internalize both their own capability and the futility of exercising it, creating internal division and suffering",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao experienced acute distress at the cruelty of educating women to see bey"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They benefit from and value her intellectual guidance and can engage meaningfully with ideas she teaches",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao found intellectual engagement and a form of connection with her student"
+        },
+        {
+          "period": "adulthood (40s-60s)",
+          "attribution": "They cannot reciprocate as peers due to the structural inequality of the teacher-student relationship",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ban Zhao found intellectual engagement and a form of connection with her student"
+        }
+      ]
+    },
+    {
+      "target": "Ban Zhao (self-reflection)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "73-102 CE \u2192 late life, 60s, early 2nd century CE",
+      "points": [
+        {
+          "period": "73-102 CE",
+          "attribution": "My catastrophizing is a habitual defense against helplessness; I recognize it but cannot control it.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Zhao experienced persistent anxiety while following Ban Chao's military care"
+        },
+        {
+          "period": "late life, 60s, early 2nd century CE",
+          "attribution": "I have pursued recognition as a substitute for genuine contentment, and my intellectual achievements, while real, have not delivered the peace I sought",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao spent extended time visiting her son Cao Cheng at his provincial postin"
+        }
+      ]
+    },
+    {
+      "target": "Ma Rong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "c. 100-120 CE \u2192 ca. 100-110 CE",
+      "points": [
+        {
+          "period": "c. 100-120 CE",
+          "attribution": "He can serve as an intellectual heir and fulfill the role Cao Cheng refused",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Ban Zhao realized she was projecting onto Ma Rong hopes that belonged to her rel"
+        },
+        {
+          "period": "c. 100 CE",
+          "attribution": "He harbors no hidden condescension despite his youth and her age; his respect is genuine, not performative",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ma Rong came to study with Ban Zhao around age twenty when she was in her mid-fi"
+        },
+        {
+          "period": "c. 100 CE",
+          "attribution": "He is committed to excellence and willing to accept correction without defensiveness",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ma Rong came to study with Ban Zhao around age twenty when she was in her mid-fi"
+        },
+        {
+          "period": "ca. 100-110 CE",
+          "attribution": "He is a promising student capable of becoming a distinguished Confucian scholar, worthy of her mentorship and investment",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "The years working on the Book of Han in the imperial library were the most fulfi"
+        }
+      ]
+    },
+    {
+      "target": "Empress Deng Sui",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "ca. 100-120 CE \u2192 ca. 100-120 CE",
+      "points": [
+        {
+          "period": "ca. 100-120 CE",
+          "attribution": "Possesses intelligence matching Ban Zhao's own, with a quick, curious mind capable of strategic thinking required for political power",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Zhao taught Empress Deng Sui with the awareness that her teaching would shap"
+        },
+        {
+          "period": "ca. 100-120 CE",
+          "attribution": "Will become a capable regent with significant influence over imperial governance",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Ban Zhao taught Empress Deng Sui with the awareness that her teaching would shap"
+        }
+      ]
+    },
+    {
+      "target": "Emperor Ming",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "62 CE \u2192 62 CE",
+      "points": [
+        {
+          "period": "62 CE",
+          "attribution": "He is a patron of learning who recognizes scholarly merit when presented to him; he values the intellectual project itself rather than viewing it as political subversion",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Ban Zhao wept with overwhelming relief when she learned of Ban Gu's release and "
+        },
+        {
+          "period": "62 CE",
+          "attribution": "The emperor recognizes that intellectual work has intrinsic value independent of political context and chooses to preserve it",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Emperor Ming examined the confiscated Hanshu manuscripts, was impressed by their"
+        }
+      ]
+    },
+    {
+      "target": "Ban Zhao (self-attribution)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "after Ban Gu's death \u2192 116 CE and after",
+      "points": [
+        {
+          "period": "after Ban Gu's death",
+          "attribution": "I should have recognized the danger more clearly; I should have been more forceful in warning him",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Ban Zhao witnessed her brother Ban Gu's brilliant career destroyed not by intell"
+        },
+        {
+          "period": "116 CE and after",
+          "attribution": "She anticipated this erasure and experienced preemptive grief about the distortion of her legacy before it occurred",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Ban Zhao's death was recorded in official records with only a brief entry acknow"
+        }
+      ]
+    },
+    {
+      "target": "male officials",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "teens-twenties \u2192 adulthood (20s-60s)",
+      "points": [
+        {
+          "period": "teens-twenties",
+          "attribution": "They cite her analyses without attribution because they do not recognize female intellectual authority or assume male mediation is necessary for validation",
+          "accuracy": "partially accurate",
+          "confidence": 0.75,
+          "text_preview": "In her teens and twenties, Ban Zhao responded to misattribution with sharp anger"
+        },
+        {
+          "period": "adulthood (20s-60s)",
+          "attribution": "They cite her work without attribution because they do not recognise female scholars as legitimate intellectual agents, or because institutional norms make female attribution awkward or unthinkable",
+          "accuracy": "unknown",
+          "confidence": 0.65,
+          "text_preview": "Throughout her adult life, Ban Zhao experienced a recurring pattern where her in"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 20,
+    "defense_patterns": 9,
+    "belief_evolutions": 20,
+    "relationship_trajectories": 8,
+    "tom_developments": 16,
+    "total": 73
+  }
+}

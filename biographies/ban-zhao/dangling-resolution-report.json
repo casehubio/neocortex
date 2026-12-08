@@ -1,0 +1,386 @@
+{
+  "total_dangling": 35,
+  "passages_checked": 13,
+  "matched": 32,
+  "created": 11,
+  "dropped": 2,
+  "dropped_edges": 3,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Achieve intellectual excellence and mastery",
+        "Secure recognition for intellectual capability",
+        "Ban Zhao's mother"
+      ],
+      "resolutions": [
+        {
+          "name": "Achieve intellectual excellence and mastery",
+          "action": "matched",
+          "match_to": "Sustain intellectual rigor and discipline"
+        },
+        {
+          "name": "Secure recognition for intellectual capability",
+          "action": "matched",
+          "match_to": "Secure intellectual authority and recognition as a scholar despite gender constraints"
+        },
+        {
+          "name": "Ban Zhao's mother",
+          "action": "created",
+          "created_as": "Ban Zhao's mother",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Pursue scholarly and intellectual work",
+        "Achieve intellectual recognition for scholarly contributions"
+      ],
+      "resolutions": [
+        {
+          "name": "Pursue scholarly and intellectual work",
+          "action": "matched",
+          "match_to": "scholarly work on historical manuscripts"
+        },
+        {
+          "name": "Achieve intellectual recognition for scholarly contributions",
+          "action": "matched",
+          "match_to": "Secure intellectual authority and recognition as a scholar despite gender constraints"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Emperor He",
+        "the Book of Han",
+        "Han",
+        "Luoyang",
+        "the Silk Road"
+      ],
+      "resolutions": [
+        {
+          "name": "Emperor He",
+          "action": "created",
+          "created_as": "Emperor He",
+          "type": "person"
+        },
+        {
+          "name": "the Book of Han",
+          "action": "matched",
+          "match_to": "Book of Han"
+        },
+        {
+          "name": "Han",
+          "action": "matched",
+          "match_to": "Han Dynasty China"
+        },
+        {
+          "name": "Luoyang",
+          "action": "created",
+          "created_as": "Luoyang",
+          "type": "place"
+        },
+        {
+          "name": "the Silk Road",
+          "action": "matched",
+          "match_to": "trade routes"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Emperor He",
+        "Complete the Book of Han",
+        "Empress Dowager Dou",
+        "Emperor Zhang",
+        "Achieve mastery and excellence in historical scholarship"
+      ],
+      "resolutions": [
+        {
+          "name": "Emperor He",
+          "action": "matched",
+          "match_to": "Emperor He"
+        },
+        {
+          "name": "Complete the Book of Han",
+          "action": "matched",
+          "match_to": "Complete the Book of Han (astronomical tables and historical work)"
+        },
+        {
+          "name": "Empress Dowager Dou",
+          "action": "matched",
+          "match_to": "Empress Dowager Deng"
+        },
+        {
+          "name": "Emperor Zhang",
+          "action": "created",
+          "created_as": "Emperor Zhang",
+          "type": "person"
+        },
+        {
+          "name": "Achieve mastery and excellence in historical scholarship",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract goal or state rather than a discrete entity. It represents a general aspiration that is subsumed within more specific nodes like 'Achieve deep interpretive understanding of classical texts', 'Sustain intellectual rigor and discipline', and 'Complete the Book of Han (astronomical tables and historical work)'. Creating a separate node would be redundant."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Emperor He",
+        "Complete the Book of Han",
+        "Empress Deng",
+        "imperial library"
+      ],
+      "resolutions": [
+        {
+          "name": "Emperor He",
+          "action": "matched",
+          "match_to": "Emperor He"
+        },
+        {
+          "name": "Complete the Book of Han",
+          "action": "matched",
+          "match_to": "Complete the Book of Han (astronomical tables and historical work)"
+        },
+        {
+          "name": "Empress Deng",
+          "action": "matched",
+          "match_to": "Empress Dowager Deng"
+        },
+        {
+          "name": "imperial library",
+          "action": "created",
+          "created_as": "imperial library",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Contribute to intellectual and scholarly work"
+      ],
+      "resolutions": [
+        {
+          "name": "Contribute to intellectual and scholarly work",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a transient activity or general action description rather than a discrete entity in Ban Zhao's knowledge graph. It describes an ongoing behavioral pattern or aspiration that is subsumed within more specific nodes already present in the graph, such as 'Contribute to the family's historical scholarship project', 'Scholarly collaboration between Ban Zhao and Ma Rong', 'Share intellectual and scholarly passions with her son', and other scholarship-focused nodes. It lacks the specificity and permanence required for entity status."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "the Book of Han",
+        "Achieve intellectual recognition and scholarly authority",
+        "Deng"
+      ],
+      "resolutions": [
+        {
+          "name": "the Book of Han",
+          "action": "matched",
+          "match_to": "Book of Han"
+        },
+        {
+          "name": "Achieve intellectual recognition and scholarly authority",
+          "action": "matched",
+          "match_to": "Secure intellectual authority and recognition as a scholar despite gender constraints"
+        },
+        {
+          "name": "Deng",
+          "action": "matched",
+          "match_to": "Empress Dowager Deng"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Secure recognition for her intellectual contributions"
+      ],
+      "resolutions": [
+        {
+          "name": "Secure recognition for her intellectual contributions",
+          "action": "matched",
+          "match_to": "Secure intellectual authority and recognition as a scholar despite gender constraints"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "the Book of Han",
+        "Deng",
+        "Achieve recognition as historian and scholar",
+        "the Book of Odes",
+        "Analects"
+      ],
+      "resolutions": [
+        {
+          "name": "the Book of Han",
+          "action": "matched",
+          "match_to": "Book of Han"
+        },
+        {
+          "name": "Deng",
+          "action": "matched",
+          "match_to": "Empress Dowager Deng"
+        },
+        {
+          "name": "Achieve recognition as historian and scholar",
+          "action": "matched",
+          "match_to": "Maintain scholarly recognition and intellectual authority"
+        },
+        {
+          "name": "the Book of Odes",
+          "action": "created",
+          "created_as": "Book of Odes",
+          "type": "project"
+        },
+        {
+          "name": "Analects",
+          "action": "created",
+          "created_as": "Analects",
+          "type": "project"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "reformers",
+        "conservatives"
+      ],
+      "resolutions": [
+        {
+          "name": "reformers",
+          "action": "matched",
+          "match_to": "reformers (Chinese intellectual tradition)"
+        },
+        {
+          "name": "conservatives",
+          "action": "matched",
+          "match_to": "conservatives (Chinese intellectual tradition)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Complete the Book of Han"
+      ],
+      "resolutions": [
+        {
+          "name": "Complete the Book of Han",
+          "action": "matched",
+          "match_to": "Complete the Book of Han (astronomical tables and historical work)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Complete the Book of Han",
+        "the Book of Han",
+        "Deng",
+        "Achieve scholarly recognition",
+        "Cao Shishu's"
+      ],
+      "resolutions": [
+        {
+          "name": "Complete the Book of Han",
+          "action": "matched",
+          "match_to": "Complete the Book of Han (astronomical tables and historical work)"
+        },
+        {
+          "name": "the Book of Han",
+          "action": "matched",
+          "match_to": "Book of Han"
+        },
+        {
+          "name": "Deng",
+          "action": "matched",
+          "match_to": "Empress Dowager Deng"
+        },
+        {
+          "name": "Achieve scholarly recognition",
+          "action": "matched",
+          "match_to": "Maintain scholarly recognition and intellectual authority"
+        },
+        {
+          "name": "Cao Shishu's",
+          "action": "matched",
+          "match_to": "Cao Shishu"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "deng sui",
+        "han",
+        "former han dynasty",
+        "the book of documents",
+        "eastern han",
+        "emperor he",
+        "the book of han",
+        "Xiongnu"
+      ],
+      "resolutions": [
+        {
+          "name": "deng sui",
+          "action": "created",
+          "created_as": "Deng Sui",
+          "type": "person"
+        },
+        {
+          "name": "han",
+          "action": "matched",
+          "match_to": "Han Dynasty China"
+        },
+        {
+          "name": "former han dynasty",
+          "action": "matched",
+          "match_to": "Former Han"
+        },
+        {
+          "name": "the book of documents",
+          "action": "created",
+          "created_as": "Book of Documents",
+          "type": "project"
+        },
+        {
+          "name": "eastern han",
+          "action": "created",
+          "created_as": "Eastern Han",
+          "type": "place"
+        },
+        {
+          "name": "emperor he",
+          "action": "matched",
+          "match_to": "Emperor He"
+        },
+        {
+          "name": "the book of han",
+          "action": "matched",
+          "match_to": "Book of Han"
+        },
+        {
+          "name": "Xiongnu",
+          "action": "created",
+          "created_as": "Xiongnu",
+          "type": "place"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

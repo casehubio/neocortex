@@ -1,0 +1,504 @@
+type: personality-profile
+entries:
+- id: personality-ban-zhao
+  entity_ref: Ban Zhao
+  frameworks:
+    ocean:
+      openness: 0.85
+      conscientiousness: 0.9
+      extraversion: 0.35
+      agreeableness: 0.6
+      neuroticism: 0.72
+      evidence: 'Openness: Ban Zhao pursued intellectual mastery across multiple domains
+        (historical scholarship, astronomical tables, chronological systems, mentoring),
+        demonstrated creative problem-solving (rhetorical wit, strategic accommodation),
+        and was intellectually curious about understanding inherited family values
+        and power structures. Conscientiousness: She exhibited exceptional attention
+        to detail (''meticulous work of verification—confirming dates, checking observational
+        records''), decades of rigorous labor on the Book of Han, mentoring the next
+        generation, and unwavering commitment to family scholarly projects despite
+        personal exclusion. Extraversion: Limited social energy; she worked primarily
+        in solitude or small intellectual circles, avoided public confrontation, and
+        channeled frustration into ''sharp wit...in private correspondence with trusted
+        associates.'' Agreeableness: Moderate—she was protective and devoted to siblings,
+        collaborative with Ban Gu and Ma Rong, but experienced significant anger at
+        intellectual misattribution and dismissal of her authority; she advocated
+        for women''s fulfilment through domestic virtue rather than confronting systemic
+        barriers directly. Neuroticism: High emotional reactivity evident in ''catastrophic
+        grief'' at Ban Gu''s death (physical symptoms: chest compression, difficulty
+        breathing, insomnia), ''visceral terror'' at his arrest, uncontrollable trembling,
+        and acute distress at the cruelty of educating women while denying them power—though
+        she processed these through scholarly work rather than external expression.'
+      confidence: 0.82
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Introverted Intuition (dominant): Ban Zhao synthesized fragmented
+        historical records into cohesive scholarship, identified ''crucial omissions''
+        in historical documents, and grasped deep patterns in power structures (how
+        to navigate them strategically, the intersection of gender and intellectual
+        authority, the political danger of scholarship). She worked toward ''singular
+        insights''—the completion of the Book of Han as a unified historical vision—and
+        sought ''deep underlying meanings'' in family legacy and inherited values.
+        She anticipated consequences (warning Ban Gu about Dou Xian''s political danger)
+        and operated from internal conviction about historical truth''s requirements.
+        Extraverted Thinking (auxiliary): She applied logical organization externally—organizing
+        the imperial library''s resources, structuring historical manuscripts for
+        completion, systematizing her mentoring of Empress Deng Sui. She made objective
+        decisions about how to present knowledge ''in forms acceptable to power''
+        and evaluated scholarly work for efficiency and accuracy. She delegated tasks
+        and shaped intellectual frameworks for others. Introverted Feeling (tertiary):
+        Deep personal values about scholarly integrity, family honor, and intellectual
+        authenticity guided her work; she experienced ''profound and uncomplicated
+        grief'' at Ban Chao''s death (values-driven mourning), and her anger at misattribution
+        was rooted in her ''deepest investment'' in the work—not external validation
+        but internal principle. Extraverted Sensing (inferior): Her weakness in immediate
+        social navigation is evident in her inability to prevent Ban Gu''s political
+        misjudgment despite warnings, and her reliance on indirect communication (rhetorical
+        wit, irony) rather than direct confrontation.'
+      confidence: 0.84
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.36
+      evidence: Ban Zhao synthesized fragmented historical records into unified vision,
+        identified critical patterns in power structures and gender-based discrimination,
+        grasped deep underlying meanings in family legacy, and operated from internal
+        conviction about historical truth. She anticipated future consequences (warning
+        Ban Gu, mentoring future ruler Empress Deng Sui with awareness of state governance
+        implications) and saw singular solutions to complex problems.
+    - function: te
+      weight: 0.22
+      evidence: She organized the imperial library's resources systematically, completed
+        the Book of Han through rigorous verification and cross-referencing, structured
+        mentoring relationships, made objective decisions about presenting knowledge
+        in forms acceptable to power, and evaluated scholarly work for accuracy and
+        efficiency.
+    - function: fi
+      weight: 0.17
+      evidence: Deep personal values about scholarly integrity ('truth requires not
+        only discovery but protection'), family honor and legacy, and intellectual
+        authenticity drove her work. Her profound grief at Ban Chao's death was uncomplicated
+        and values-rooted; her exceptional anger at misattribution stemmed from deepest
+        personal investment in the work, not external recognition.
+    - function: se
+      weight: 0.09
+      evidence: Weak engagement with immediate sensory-social environment; relied
+        on indirect communication (rhetorical wit in private correspondence) rather
+        than direct interpersonal navigation; unable to prevent Ban Gu's political
+        misjudgment despite warnings, suggesting limited effectiveness in real-time
+        social dynamics.
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type-5 (Investigator) core: Ban Zhao was motivated by the desire
+        to understand and be competent—she pursued ''achieve mastery and excellence
+        in historical scholarship,'' worked on astronomical tables and chronological
+        systems, invested decades in verification and analytical precision, and valued
+        ''transmission of her intellectual methodology from student to student across
+        generations more than authorship.'' She accumulated knowledge as a form of
+        security in a constrained position. Type-5 secrecy is evident in her private
+        grief and in processing frustration through rhetorical wit ''in private correspondence
+        with trusted associates'' rather than public expression. Wing-4 (Individualist)
+        manifested as deep emotional authenticity and painful awareness of her uniqueness:
+        she experienced acute distress at the ''cruelty of educating women to see
+        beyond their constraints while denying them the power to transcend those constraints,''
+        and her most vivid memories were intimate, personal moments (father reading
+        aloud, intellectual communion with siblings) rather than major achievements.
+        The 5w4 combination shows her as an atypical scholar—intellectual rigor paired
+        with emotional depth and awareness of existential isolation due to her gender-intellectual
+        position.'
+      confidence: 0.8
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: influence
+      evidence: 'Primary (Conscientiousness/Analytical): Ban Zhao''s personality centered
+        on accuracy, systematic methodology, and quality. She found ''deep personal
+        satisfaction in meticulous work of verification—confirming dates, checking
+        observational records, and cross-referencing.'' Her scholarly contributions
+        were defined by ''analytical precision and her identification of crucial omissions.''
+        She emphasized accuracy over speed and valued precision in historical transmission.
+        Secondary (Influence): Despite her introversion, she exercised considerable
+        persuasive and mentoring influence. She ''taught Empress Deng Sui with awareness
+        that her teaching would shape a future ruler and affect state governance,''
+        responded to male officials with clever irony that converted frustration into
+        intellectual engagement, and built collaborative relationships with Ma Rong
+        and Ban Gu based on respect for her competence. She valued transmission of
+        methodology and shaped intellectual development of others. The combination
+        reflects someone who operates through expertise and analytical credibility
+        first, then leverages that authority to influence others'' thinking.'
+      confidence: 0.78
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: specialist
+      evidence: 'Monitor-Evaluator (primary): Ban Zhao''s core contribution was ''sober,
+        strategic, discerning'' evaluation and judgment. She identified crucial gaps
+        in the Book of Han, verified sources with meticulous accuracy, and saw ''all
+        options'' in complex situations (how to navigate power structures, what knowledge
+        required protection, where scholarly effort should be directed). She evaluated
+        Ban Gu''s judgment and found it wanting (''unable to distinguish between intellectual
+        achievement and political survival''), and her warnings about Dou Xian showed
+        strategic foresight. Specialist (secondary): Her rare, deep expertise in historical
+        methodology, astronomical systems, and chronological verification defined
+        her unique value. She was ''self-starting, single-minded'' in pursuing scholarly
+        mastery and provided knowledge others did not possess. The combination shows
+        someone whose value lies not in generating new possibilities but in critically
+        evaluating proposals, ensuring quality, and providing specialized expertise
+        that others depend upon—classic roles for a brilliant, careful mind operating
+        within constraints.'
+      confidence: 0.76
+      source: extracted
+    thomas_kilmann:
+      primary: avoiding
+      evidence: Ban Zhao's predominant conflict mode was avoiding. When Ban Gu was
+        arrested, she experienced terror but could not directly confront the authorities
+        or the political dynamics. When she attempted to warn Ban Gu away from Dou
+        Xian, her warning was 'frustrated by social convention, his ambition, and
+        his dismissive treatment of her as a woman'—she lacked the assertiveness to
+        push through his resistance. Her response to misattribution of the Book of
+        Han was to experience anger privately but channel it into 'sharp wit and precise
+        irony in private correspondence' rather than direct confrontation. When a
+        male official misused her Nujie, she 'reportedly responded by suggesting he
+        read the text again, disguising' her critique in irony. She accommodated the
+        system (advocating for women's fulfilment through domestic virtue rather than
+        confronting barriers) and sidestepped direct conflict. Only in her scholarly
+        work—where she had formal authority as a specialist—did she exercise more
+        assertive judgment. This pattern reflects both her structural powerlessness
+        as a woman and her temperamental preference for indirect influence over confrontation.
+      confidence: 0.8
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Ban Zhao''s primary motivational value was green (Analytic-Autonomizing):
+        establishing order, making sense of things, and achieving self-reliant mastery.
+        She pursued ''achieve scholarly excellence through rigorous verification and
+        precision,'' ''master astronomical tables and chronological systems,'' and
+        found ''deep personal satisfaction'' in meticulous verification work. She
+        valued her ''secure personal autonomy and independence'' and her intellectual
+        methodology. She approached problems systematically and sought to establish
+        rational order in fragmented historical records. Secondary valence toward
+        blue (Altruistic-Nurturing) is evident in her protective devotion to Ban Chao,
+        her mentoring of Empress Deng Sui, and her concern for ''train and mentor
+        the next generation of scholars.'' However, her primary drive was not helping
+        others but establishing intellectual order and mastery on her own terms—the
+        green motivation.'
+      confidence: 0.79
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 35
+      grandiosity: 42
+      deceitfulness: 32
+      attention_seeking: 48
+      hostility: 58
+      suspiciousness: 62
+      intimacy_avoidance: 68
+      emotional_lability: 71
+      anxiousness: 75
+      risk_taking: 28
+      impulsivity: 22
+      withdrawal: 72
+      evidence: 'Callousness (25, low): Ban Zhao showed substantial empathy and care—protective
+        devotion to Ban Chao, deep collaborative trust with Ma Rong, genuine mentoring
+        of Empress Deng Sui recognizing her ''intelligence that matched her own,''
+        and cherished intimate moments with family. She was not callous. Manipulativeness
+        (35, below average): She used rhetorical wit and irony in private contexts,
+        but this was processing frustration rather than calculated manipulation of
+        others for gain. Her attempts to influence Ban Gu were direct warnings, not
+        manipulation. Grandiosity (42, slightly below average): While she pursued
+        ''achieve scholarly recognition and credit,'' she also valued methodology
+        transmission ''more than authorship of written work,'' suggesting intrinsic
+        rather than narcissistic motivation. Her anger at misattribution was justified
+        by genuine contribution, not inflated self-regard. Deceitfulness (32, low):
+        She was straightforward in her scholarship and mentoring, though she masked
+        frustration through irony. Attention-seeking (48, average): She pursued recognition
+        for intellectual work but also found fulfillment in unrecognized verification;
+        recognition was important but not her primary driver. Hostility (58, elevated):
+        Significant anger at intellectual dismissal and misattribution (''Ban Zhao''s
+        anger returned with intensity''), frustration at the structural cruelty toward
+        educated women, and resentment toward Ban Gu''s systematic dismissal of her
+        judgment. This was justified anger rather than character pathology. Suspiciousness
+        (62, elevated): She learned that ''knowledge must be presented in forms acceptable
+        to power'' and was wary of power structures; she anticipated Ban Gu''s political
+        danger. This reflected rational wariness in a threatening environment, not
+        paranoia. Intimacy-avoidance (68, elevated): After widowhood, she did not
+        remarry despite decades of life remaining; she devoted herself to scholarship
+        instead. She formed deep intellectual partnerships (Ma Rong, Ban Gu) but avoided
+        romantic intimacy. She was ''torn between scholarly work and maternal obligations,''
+        suggesting conflict about relational closeness. Emotional-lability (71, elevated):
+        ''Catastrophic grief'' at Ban Gu''s death with physical symptoms, ''visceral
+        terror'' at his arrest, uncontrollable trembling, intense anger at misattribution,
+        acute distress at systemic cruelty. Her emotions were strong and reactive,
+        though she processed them through work rather than externally expressing them.
+        Anxiousness (75, elevated): She experienced significant anxiety about Ban
+        Gu''s political safety (attempting to warn him, worry about his associations),
+        grief-related insomnia, terror at his arrest. The uncertainty of her intellectual
+        survival in a constrained position created ongoing anxiety. Withdrawal (72,
+        elevated): She preferred solitude and small scholarly circles, processed frustration
+        privately, relied on indirect communication, did not engage in public confrontation,
+        and intensified scholarship as a response to emotional distress. Risk-taking
+        (28, low): She advocated for ''practical accommodation within existing power
+        hierarchies'' rather than confrontation; she did not take public intellectual
+        risks despite her private capabilities. Impulsivity (22, low): Her decisions
+        were carefully considered; she was methodical and planful in her scholarly
+        work and life strategy.'
+      confidence: 0.75
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.78
+      avoidance: 0.69
+      evidence: 'Fearful-avoidant attachment reflects Ban Zhao''s simultaneous desire
+        for intellectual and emotional connection with simultaneous defensive withdrawal.
+        High anxiety (0.78): She experienced intense distress when separated from
+        valued others—''visceral terror'' at Ban Gu''s arrest, ''catastrophic grief''
+        at his death, insomnia and physical symptoms indicating high attachment anxiety.
+        She pursued ''secure familial belonging and affection'' and ''maintain emotional
+        connection with Ban Chao across geographical distance.'' Her attempts to warn
+        Ban Gu and protect him show anxious hypervigilance about his safety. She deeply
+        valued intellectual partnership with Ban Gu and Ma Rong, suggesting attachment-seeking.
+        High avoidance (0.69): Despite these attachment needs, she showed substantial
+        avoidance. She did not remarry after widowhood despite decades of opportunity,
+        instead intensifying scholarly work. She maintained ''intimacy-avoidance''
+        (pursued ''intellectual partnership'' but avoided romantic closeness). She
+        withdrew into scholarship as a response to emotional pain and processed grief
+        privately rather than seeking support. Her reluctance to directly confront
+        Ban Gu about Dou Xian (despite understanding the danger) reflects avoidance
+        of explicit relational conflict. She valued ''secure personal autonomy and
+        independence'' as a core pursuit. The combination suggests someone with strong
+        attachment needs (''secure familial belonging'') but learned through gender-based
+        exclusion and intellectual dismissal to defend against closeness through withdrawal
+        into work and solo competence. Her most fulfilling periods (''years working
+        on the Book of Han...most fulfilling of her life'') involved both intellectual
+        partnership and emotional distance—the optimal distance for a fearful-avoidant
+        attachment.'
+      confidence: 0.79
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        scholarship: internal
+        gender_discrimination: external
+        family_legacy: external
+        political_outcomes: external
+        mentoring_influence: internal
+        intellectual_recognition: mixed
+      evidence: 'General (mixed): Ban Zhao demonstrated internal locus in domains
+        where she had direct control and external where facing systemic constraints.
+        Scholarship (internal): She pursued ''achieve scholarly excellence through
+        rigorous verification and precision'' and found ''deep personal satisfaction
+        in meticulous work,'' reflecting belief that excellence was within her control.
+        She mastered astronomical tables and chronological systems through her own
+        effort. Mentoring (internal): She believed teaching Empress Deng Sui would
+        ''shape a future ruler and affect state governance,'' showing internal locus
+        regarding her influence on others'' intellectual development. Gender discrimination
+        (external): She pursued ''navigate and strategically overcome gender-based
+        intellectual discrimination,'' but her strategy was accommodation rather than
+        change—''practical accommodation within existing power hierarchies.'' She
+        experienced ''acute distress at the cruelty of educating women to see beyond
+        their constraints while denying them the power to transcend those constraints,''
+        reflecting recognition that women''s transcendence was externally controlled.
+        Her attempts to warn Ban Gu failed due to ''his dismissive treatment of her
+        as a woman''—she recognized her influence was limited by external gender-based
+        dismissal. Family legacy (external): She pursued ''secure familial belonging''
+        but was excluded from inheriting her father''s historical project ''while
+        supporting Ban Gu''s''—the legacy passed through male inheritance despite
+        her superior capability. Her attempts to shape Ban Gu''s political survival
+        failed. Political outcomes (external): She could not prevent Ban Gu''s arrest
+        or his political misjudgment despite warnings; she could only respond to events
+        shaped by others'' decisions and political power. Intellectual recognition
+        (mixed): She experienced intense anger at misattribution of the Book of Han,
+        suggesting she believed recognition should be internal to her actual contribution,
+        yet she also accepted that ''knowledge must be presented in forms acceptable
+        to power''—recognizing that how knowledge was received depended on external
+        political acceptance, not on her control.'
+      confidence: 0.8
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sage
+    sub_archetype: null
+    adjectives:
+    - empirical
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Ban Zhao's life work centered on historical scholarship, particularly
+      completing the Hanshu. She experienced 'deep personal satisfaction in the meticulous
+      work of verification—confirming dates, checking observational records, and cross-referencing.'
+      She achieved 'mastery and excellence in historical scholarship' through 'rigorous
+      verification and precision,' mastering 'astronomical tables and chronological
+      systems.' Her scholarly methodology was so respected that she 'valued the transmission
+      of her intellectual methodology from student to student across generations more
+      than the authorship of her written work.'
+    confidence: 0.95
+  - rank: 2
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - persistent
+    - courageous
+    - empathic
+    - articulate
+    - just
+    evidence: 'Ban Zhao pursued multiple forms of advocacy: she worked to ''Navigate
+      and strategically overcome gender-based intellectual discrimination'' and to
+      ''Overcome dismissal of female intellectual authority.'' She created the Lessons
+      for Women to ''Advocate for practical accommodation within existing power hierarchies''
+      while simultaneously experiencing ''acute distress at the cruelty of educating
+      women to see beyond their constraints while denying them the power to transcend
+      those constraints.'' Her response to misattribution of her work and her sharp
+      wit with male officials (disguised as deference) reveal her principled resistance
+      to injustice, even as she strategically worked within existing systems.'
+    confidence: 0.9
+  - rank: 3
+    family: caregiver
+    sub_archetype: mentor
+    adjectives:
+    - patient
+    - wise
+    - developmental
+    - guiding
+    - experienced
+    - insightful
+    evidence: Ban Zhao pursued the goal to 'Train and mentor the next generation of
+      scholars' and 'Shape the intellectual and political development of a future
+      ruler' through her relationship with Empress Deng Sui. She 'formed a complex
+      and consequential relationship with Empress Deng Sui, recognizing in her an
+      intelligence that matched her own and teaching her.' She also 'developed deep
+      trust in Ma Rong over years of scholarly collaboration,' with Ma Rong adopting
+      her methodology. Her mentorship was characterized by transmission of intellectual
+      wisdom and development of her students' potential across generations.
+    confidence: 0.88
+  - rank: 4
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - principled
+    - emancipating
+    evidence: 'Ban Zhao pursued systematic liberation within constraints: she worked
+      to ''Exercise direct agency and shape historical events rather than merely record
+      them,'' and to ''Secure personal autonomy and independence.'' Her creation of
+      the Lessons for Women, while advocating accommodation, simultaneously aimed
+      to emancipate women''s intellectual potential within existing structures. She
+      challenged the male-dominated scholarly world through demonstrated excellence
+      and mentoring other women, creating pathways for female intellectual authority
+      that did not exist before her.'
+    confidence: 0.8
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - No formal published personality typings located (Ban Zhao has been extensively
+      studied in historical and literary scholarship, but modern personality framework
+      assessments (MBTI, Enneagram, etc.) are not standard in academic literature
+      about her. Historical analyses emphasize her as a 'female intellectual pioneer,'
+      'dutiful daughter and widow,' and 'author of the Nujie (Lessons for Women).'
+      No contradictions with this assessment are evident—the historical record supports
+      the INTJ/Type-5w4 profile of a strategically brilliant, emotionally complex
+      scholar operating within severe constraints.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 35
+      emotional-lability: 28
+      hostility: 18
+    evidence: 'Ban Gu''s arrest (c. 62 CE) triggered visceral terror—''cold constriction
+      in her throat and uncontrollable trembling'' [memory 1]. His death produced
+      catastrophic grief manifesting as physical symptoms: ''compression in her chest,
+      difficulty breathing, insomnia, and haunting'' [memory 0]. Ban Chao''s death
+      across geographical distance produced ''profound and uncomplicated grief'' [memory
+      3]. The misattribution of the Book of Han decades later produced acute anger
+      that ''returned with intensity'' [memory 8], revealing sustained hostility under
+      recognition-threat stress.'
+  - mode: flow
+    facet_deltas:
+      anxiousness: -25
+      emotional-lability: -20
+      hostility: -15
+      withdrawal: -18
+    evidence: Ban Zhao found 'deep personal satisfaction in the meticulous work of
+      verification—confirming dates, checking observational records, and cross-referencing'
+      [memory 5]. The years working on the Book of Han in the imperial library were
+      'the most fulfilling of Ban Zhao's life, providing access to resources no private
+      scholar could access' [memory 6]. Teaching Empress Deng Sui with awareness of
+      shaping a future ruler gave her work 'a sense of profound purpose' [memory 7].
+      In flow states, her baseline anxiety, emotional reactivity, and interpersonal
+      withdrawal all diminished.
+  - mode: social_collaborative
+    facet_deltas:
+      hostility: -22
+      suspiciousness: -18
+      intimacy-avoidance: -20
+    evidence: Ma Rong 'deferred to Ban Zhao's authority without apparent resentment,
+      challenging her long-held assumptions' [memory 12]. Ban Zhao 'developed deep
+      trust in Ma Rong over years of scholarly collaboration' and 'valued the transmission
+      of her intellectual methodology from student to student across generations more
+      than the authorship of her written work' [memories 15, 16]. Her relationship
+      with Empress Deng Sui involved forming 'a complex and consequential relationship,
+      recognizing in her an intelligence that matched her own' [memory 13]. True scholarly
+      collaboration reduced her baseline hostility, suspiciousness, and interpersonal
+      distance.
+  - mode: social_competitive
+    facet_deltas:
+      hostility: 25
+      suspiciousness: 28
+      attention-seeking: 20
+      grandiosity: -12
+    evidence: 'Ban Zhao''s relationship with Ban Gu was ''characterized by a structural
+      imbalance: he valued her scholarship, research, and labor but systematically
+      dismissed her judgment and analysis because she was a woman'' [memory 38]. She
+      experienced ''painful recognition that Ban Gu valued her scholarship and labor
+      but systematically dismissed her judgment'' [memory 36]. When scholars attributed
+      the Book of Han solely to Ban Gu, ''Ban Zhao''s anger returned with intensity''
+      [memory 8]. Her response to dismissal by male officials employed ''sharp wit
+      and precise irony'' to ''convert frustration into entertainment'' [memory 24],
+      indicating elevated hostility and suspiciousness in competitive contexts. However,
+      she did not develop grandiosity—recognizing Ma Rong''s equal brilliance challenged
+      her assumptions [memory 12].'
+  - mode: social_hierarchical
+    facet_deltas:
+      anxiousness: 20
+      manipulativeness: 15
+      deceitfulness: 12
+      attention-seeking: 18
+    evidence: Ban Zhao navigated institutional power through her appointment to the
+      imperial library by Emperor He—'an unprecedented appointment as no woman had
+      ever held such a position' [memory 23]. She taught Empress Deng Sui with awareness
+      that her teaching would 'shape a future ruler and affect state governance' [memory
+      7]. Her attempt to warn Ban Gu away from Dou Xian was 'frustrated by social
+      convention, his ambition, and his dismissive treatment of her as a woman,' demonstrating
+      strategic navigation of hierarchical constraints [memory 39]. She 'learned that
+      truth requires not only discovery but protection, and that knowledge must be
+      presented in forms acceptable to power' [memory 32]—indicating deployment of
+      strategic accommodation and selective presentation to navigate authority structures.
+      Under hierarchical pressure, she showed elevated anxiety about institutional
+      consequences, alongside strategic communication choices.

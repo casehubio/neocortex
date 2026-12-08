@@ -1,0 +1,84 @@
+type: activity
+entries:
+- id: activity-habituation-to-insult
+  name: habituation to insult
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: -0.5
+    dominance: 0.1
+  valid_from: YYYY~
+  date: YYYY~
+  associations:
+  - entity_ref: Ban Zhao's female students
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Achieve emotional resilience to gender-based dismissal
+    edge_type: contributes-to
+    confidence: null
+- id: activity-scholarly-collaboration-between-ban-zhao-and-ma-rong
+  name: scholarly collaboration between Ban Zhao and Ma Rong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 0100~
+  valid_until: 0115~
+  date: 0100~
+- id: activity-habituation-to-misattribution
+  name: Habituation to misattribution
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 1st century
+  date: across Ban Zhao's adult lifespan
+  associations:
+  - entity_ref: Redirect energy from protest to scholarly productivity
+    edge_type: enables
+    confidence: null
+  - entity_ref: Misattribution
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Historical research
+    edge_type: enables
+    confidence: null
+- id: activity-historical-research
+  name: Historical research
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1st century
+  date: across Ban Zhao's scholarly career
+- id: activity-intellectual-transformation-through-education
+  name: intellectual transformation through education
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: 0100~
+  date: 0100~
+  place_ref: Han court
+- id: activity-tutoring-an-empress
+  name: tutoring an empress
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: '?'
+  date: '?'
+- id: activity-counterfactual-thinking-about-ban-gu-s-death
+  name: counterfactual thinking about Ban Gu's death
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: '?'
+  date: '?'

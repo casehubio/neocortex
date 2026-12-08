@@ -1,0 +1,286 @@
+type: belief
+entries:
+- id: concept-private-historiography
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.9
+  valid_from: '54'
+  description: private historiography
+  associations:
+  - entity_ref: Ban Gu
+    edge_type: motivated-by
+    confidence: null
+- id: concept-imperial-sponsorship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.5
+    dominance: 0.8
+  valid_from: '62'
+  description: imperial sponsorship
+  associations:
+  - entity_ref: Hanshu
+    edge_type: enables
+    confidence: null
+- id: concept-intellectual-inheritance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.8
+  valid_from: '54'
+  description: intellectual inheritance
+- id: concept-motherhood
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: 197~
+  description: motherhood
+  associations:
+  - entity_ref: Preserve personal integrity and authenticity despite public performance
+    edge_type: requires
+    confidence: null
+- id: concept-widowhood
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: 210~
+  description: widowhood
+  associations:
+  - entity_ref: Secure independent agency in scholarship and analysis
+    edge_type: enables
+    confidence: null
+- id: concept-romantic-love
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: -0.3
+    dominance: -0.4
+  valid_from: 194~
+  description: romantic love
+- id: concept-female-education
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: 0100~
+  description: female education
+  associations:
+  - entity_ref: marital harmony
+    edge_type: enables
+    confidence: null
+  - entity_ref: Create conditions for eventual female independence through education
+    edge_type: contributes-to
+    confidence: null
+- id: concept-women-s-domestic-roles
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.2
+    dominance: -0.6
+  valid_from: 0001~
+  description: women's domestic roles
+- id: concept-double-consciousness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 0080~
+  description: double consciousness
+  associations:
+  - entity_ref: Achieve emotional resilience to gender-based dismissal
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Nujie
+    edge_type: exemplifies
+    confidence: null
+- id: concept-theory-of-mind
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 0080~
+  description: theory of mind
+- id: concept-female-rule
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 0088~
+  description: female rule
+  associations:
+  - entity_ref: regency
+    edge_type: exemplifies
+    confidence: null
+- id: concept-regency
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: 0088~
+  description: regency
+- id: concept-power-dynamics
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: 0050~
+  description: power dynamics
+- id: concept-perfectionism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: YYYY~
+  description: perfectionism
+  associations:
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: embodies
+    confidence: null
+- id: concept-gender-discrimination-in-intellectual-work
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.5
+    dominance: -0.6
+  valid_from: YYYY~
+  description: gender discrimination in intellectual work
+  associations:
+  - entity_ref: perfectionism
+    edge_type: causes
+    confidence: null
+  - entity_ref: intellectual loneliness
+    edge_type: caused-by
+    confidence: null
+- id: concept-intellectual-loneliness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: -0.3
+    dominance: -0.4
+  valid_from: YYYY~
+  description: intellectual loneliness
+- id: concept-intellectual-method-transmission
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 0100~
+  description: intellectual method transmission
+  associations:
+  - entity_ref: methodological commitments
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-methodological-commitments
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: 0090~
+  description: methodological commitments
+- id: concept-defensive-strategies-in-female-scholarship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 0070~
+  description: defensive strategies in female scholarship
+  associations:
+  - entity_ref: male perception of women's intellectual work
+    edge_type: motivated-by
+    confidence: null
+- id: concept-male-perception-of-women-s-intellectual-work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.6
+  valid_from: 0070~
+  description: male perception of women's intellectual work
+- id: concept-misattribution
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: 1st century
+  description: Misattribution
+- id: concept-female-propriety
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1st century
+  description: Female propriety
+- id: concept-male-mediation-of-women-s-intellectual-work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.7
+  valid_from: 1st century
+  description: Male mediation of women's intellectual work
+  associations:
+  - entity_ref: Misattribution
+    edge_type: causes
+    confidence: null
+- id: concept-women-s-education
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 0100~
+  description: women's education
+  associations:
+  - entity_ref: domestic harmony
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: intellectual transformation through education
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-chinese-intellectual-history
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 0100~
+  description: Chinese intellectual history
+- id: concept-unresolved-tension-between-liberating-potential-and-constrai
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.8
+    dominance: -0.5
+  valid_from: 0100~
+  description: unresolved tension between liberating potential and constraining framework
+  associations:
+  - entity_ref: Chinese intellectual history
+    edge_type: influenced-by
+    confidence: null
+- id: concept-family-inheritance-service-to-state
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: '?'
+  description: family inheritance (service to state)

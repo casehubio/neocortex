@@ -1,0 +1,90 @@
+type: place
+entries:
+- id: place-former-han
+  name: Former Han
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 206BC
+  valid_until: 9CE
+  properties:
+    alternative_name: Former Han dynasty
+    type: dynasty, historical period
+    scope: Chinese imperial dynasty
+- id: place-han-dynasty-china
+  name: Han Dynasty China
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 180~
+  properties:
+    region: China
+    period: Han Dynasty
+    social_structure: patriarchal, arranged marriages, respectable families
+- id: place-han-imperial-court
+  name: Han imperial court
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 0045~
+  properties:
+    location: China
+    period: Han Dynasty
+    character: environment of power dynamics and political intrigue
+- id: place-han-court
+  name: Han court
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: YYYY~
+  properties:
+    type: imperial court
+    dynasty: Han
+    character: male-dominated intellectual environment
+- id: place-western-regions
+  name: Western Regions
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: '?'
+  properties:
+    region_type: geographical area under Han expansion
+    significance: location of Ban Chao's military campaigns and service
+- id: place-luoyang
+  name: Luoyang
+  properties:
+    role: Capital of the Han Empire where Ban Chao returned in 102 CE
+    significance: Location where Ban Chao died after his return from the Western Regions
+    historical_context: Major city of Eastern Han Dynasty
+- id: place-imperial-library
+  name: imperial library
+  properties:
+    description: The official library at the Han imperial court in Luoyang where Ban
+      Zhao was summoned by Emperor He to complete the Book of Han, housing archives,
+      astronomical records, and official documents from across the empire
+    associated_with: '[''Han imperial court'', ''Luoyang'', ''Book of Han'']'
+- id: place-eastern-han
+  name: Eastern Han
+  properties:
+    also_known_as: '[''Later Han'', ''Eastern Han Dynasty'']'
+    historical_period: 25-220 CE
+    significance: The Han Dynasty period in which Ban Zhao lived and worked
+    relationship_to_former_han: Continuation after Former Han Dynasty
+- id: place-xiongnu
+  name: Xiongnu
+  properties:
+    also_known_as: '[''Xiong-nu'', ''Hsiung-nu'']'
+    classification: Nomadic confederation and regional power
+    historical_significance: Major geopolitical force on Han Dynasty borders
+    relevance_to_ban_zhao: Subject of historical records and military concerns affecting
+      Han governance and Ban Chao's assignments

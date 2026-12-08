@@ -1,0 +1,1359 @@
+type: goal
+entries:
+- id: goal-navigate-and-strategically-overcome-gender-based-intellectua
+  name: Navigate and strategically overcome gender-based intellectual discrimination
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She learned to present insights through Ban Gu, 'feeding him observations
+    that he would then articulate as his own. This was not resentment; it was strategy.
+    She understood, even as a child, that the same idea carried more weight when spoken
+    by a male voice, and she adapted to this reality with a pragmatism that would
+    become her signature intellectual stance.'
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: enables
+  - ref: Contribute to the family's historical scholarship project
+    edge_type: enables
+  - ref: Secure independent agency in scholarship and analysis
+    edge_type: enables
+  - ref: Maintain scholarly recognition and intellectual authority
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Gain recognition and respect for female scholarly authority
+    edge_type: pursues
+    confidence: null
+- id: goal-contribute-to-the-family-s-historical-scholarship-project
+  name: Contribute to the family's historical scholarship project
+  confidence_origin: INFERRED
+  content_domain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The household orbited around Ban Biao's historical project. 'For
+    Ban Zhao, the library was not a room in the house; it was the house. She could
+    not remember a time before she understood that the past required custodians, and
+    that her family had been appointed to the task.' She studied alongside Ban Gu
+    and engaged in detailed textual analysis.
+  dependencies:
+  - ref: Establish methodological standards of rigorous scholarship (primary sources,
+      date verification, independent examination)
+    edge_type: requires
+- id: goal-understand-and-navigate-inherited-family-values
+  name: Understand and navigate inherited family values
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She absorbed the lesson that 'intellectual work matters more than
+    comfort' by observing her mother's sacrifice. She 'felt a child is puzzled by
+    a rule that everyone follows but no one explains,' regarding the invisibility
+    of her mother's contributions and the valorisation of her father's work.
+  dependencies:
+  - ref: Contribute to the family's historical scholarship project
+    edge_type: enables
+  - ref: Find intellectual companionship and peer understanding
+    edge_type: enables
+  - ref: Identify and cultivate genuine intellectual respect from male scholars
+    edge_type: enables
+- id: goal-protect-the-family-s-intellectual-work-and-legacy
+  name: Protect the family's intellectual work and legacy
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'When Ban Gu was arrested: ''Ban Zhao was terrified. The fear was
+    not abstract --- it was visceral, a cold constriction in her throat, a trembling
+    in her hands that she could not control. Her brother was in prison. The family''s
+    life work was in the hands of officials who might destroy it.'''
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: contributes-to
+- id: goal-navigate-power-structures-to-ensure-intellectual-survival-an
+  name: Navigate power structures to ensure intellectual survival and success
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''She had learned that intellectual work existed at the pleasure
+    of power, that the same scholarship that brought glory could bring destruction,
+    and that the difference between the two outcomes was not the quality of the work
+    but the disposition of whoever happened to be reading it. This lesson --- that
+    truth requires not only discovery but protection, that knowledge must be presented
+    in forms that power finds acceptable --- became foundational to her approach to
+    every subsequent intellectual project.'''
+  dependencies:
+  - ref: Protect the family's intellectual work and legacy
+    edge_type: contributes-to
+- id: goal-advocate-for-practical-accommodation-within-existing-power-h
+  name: Advocate for practical accommodation within existing power hierarchies
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''It explained why her Lessons for Women would counsel accommodation
+    rather than resistance: not because she believed accommodation was just, but because
+    she had watched resistance nearly destroy her family.'''
+- id: goal-maintain-family-cohesion-and-support-despite-personal-disapp
+  name: Maintain family cohesion and support despite personal disappointment
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''She helped him from the beginning --- researching sources, checking
+    dates, drafting sections on topics Ban Gu found tedious or peripheral. Her contributions
+    were substantial but uncredited.'' She ''accepted this exclusion with the same
+    pragmatic equanimity she had brought to their childhood competition'' despite
+    the internal pain.'
+- id: goal-maintain-scholarly-partnership-with-ban-gu
+  name: Maintain scholarly partnership with Ban Gu
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'channelled her widowhood into intensified scholarly work, assisting
+    Ban Gu with renewed dedication.' They 'worked together more closely during this
+    period than at any time since childhood, and the old competitive tension softened
+    into something closer to genuine partnership'
+- id: goal-honor-cao-shishu-s-memory-respectfully
+  name: Honor Cao Shishu's memory respectfully
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Among her reasons for not remarrying was 'genuine respect for Cao
+    Shishu's memory.' She 'mourned him as a decent man who had treated her well,'
+    and carried guilt about 'benefiting from her husband's death'
+- id: goal-secure-ban-chao-s-safe-return-from-the-western-regions
+  name: Secure Ban Chao's safe return from the Western Regions
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Ban Zhao 'by then a figure of considerable influence at court ---
+    wrote a memorial to Emperor He supporting her brother's request' for permission
+    to return home. She used emotionally transparent language to convey 'genuine anguish'
+    and 'wanted her brother to come home before he died in a foreign land.' The emperor
+    granted the request.
+  dependencies:
+  - ref: Maintain emotional connection with Ban Chao across geographical distance
+    edge_type: decomposes-into
+- id: goal-exercise-direct-agency-and-shape-historical-events-rather-th
+  name: Exercise direct agency and shape historical events rather than merely record
+    them
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Ban Zhao 'felt, at times, a restless hunger for the kind of agency
+    her brother exercised. She wanted to shape events, not merely record them.' The
+    passage notes this desire was 'never fully articulated, never acted upon' but
+    became 'the source of a persistent inner tension that informed her later writing
+    about women's roles.'
+  associations:
+  - entity_ref: Advocate for women finding fulfilment through domestic virtue
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Preserve historical knowledge and ensure generals' achievements are
+      remembered
+    edge_type: opposes
+    confidence: null
+- id: goal-preserve-historical-knowledge-and-ensure-generals-achievemen
+  name: Preserve historical knowledge and ensure generals' achievements are remembered
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao 'knew, intellectually, that preservation was as important
+    as action, that without the historian the general's achievements would be forgotten
+    within a generation.' She was engaged in 'recording things --- preserving the
+    past, analysing the decisions of dead men' through the Book of Han project.
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: contributes-to
+- id: goal-advocate-for-women-finding-fulfilment-through-domestic-virtu
+  name: Advocate for women finding fulfilment through domestic virtue
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: Ban Zhao 'counselled women to find fulfilment in domestic virtue
+    rather than public action' in her later writing. The passage notes this reflected
+    her 'arguing against her own deepest impulses, and the argument had the quality
+    of someone trying to convince themselves.'
+- id: goal-maintain-emotional-connection-with-ban-chao-across-geographi
+  name: Maintain emotional connection with Ban Chao across geographical distance
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Ban Zhao 'followed his career from a distance, reading his dispatches
+    and official reports with a mixture of pride, anxiety, and something that resembled
+    envy.' She constructed 'elaborate mental scenarios' about him and experienced
+    physical relief when each dispatch arrived safely, showing sustained emotional
+    engagement.
+- id: goal-maintain-scholarly-recognition-and-intellectual-authority
+  name: Maintain scholarly recognition and intellectual authority
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Ban Zhao understood the political dynamics at least as well as Ban
+    Gu did --- better, perhaps, because she observed from outside the system rather
+    than from within it. But her understanding was dismissed because of its source
+  dependencies:
+  - ref: Translate female authority into male-acceptable scholarly precedent
+    edge_type: contributes-to
+  - ref: Protect the family's intellectual work and legacy
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Develop deeper appreciation for non-intellectual ways of living
+    edge_type: conflicts
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: associated-with
+    confidence: null
+- id: goal-secure-independent-agency-in-scholarship-and-analysis
+  name: Secure independent agency in scholarship and analysis
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Ban Gu valued her scholarship but not her judgment, her research
+    but not her analysis, her labour but not her insight. the door to the Book of
+    Han was now, finally, indisputably open to her
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: enables
+- id: goal-warn-ban-gu-away-from-political-danger-with-dou-xian
+  name: Warn Ban Gu away from political danger with Dou Xian
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao saw the danger before Ban Gu did. She recognised in Dou
+    Xian the characteristics of a man whose power depended on the emperor's youth
+    and the empress dowager's favour --- both temporary conditions. She tried to warn
+    Ban Gu, but her warnings were hampered by several factors
+  dependencies:
+  - ref: Protect the family's intellectual work and legacy
+    edge_type: contributes-to
+- id: goal-master-astronomical-tables-and-chronological-systems
+  name: Master astronomical tables and chronological systems
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Her work on the astronomical tables 'involved reconciling decades
+    of observational records, identifying errors in previous compilations, and constructing
+    a coherent chronological framework that could withstand scrutiny from court astronomers.'
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: contributes-to
+  - ref: Gain recognition and respect for female scholarly authority
+    edge_type: contributes-to
+- id: goal-gain-recognition-and-respect-for-female-scholarly-authority
+  name: Gain recognition and respect for female scholarly authority
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: For Ban Zhao, 'accustomed to a lifetime of having her competence
+    qualified by her gender, Ma Rong's respect was both gratifying and disorienting.'
+    She challenged her 'settled assumption that male respect for female scholarship
+    was always conditional.'
+  dependencies:
+  - ref: Sustain intellectual rigor and discipline
+    edge_type: requires
+- id: goal-shape-the-intellectual-and-political-development-of-a-future
+  name: Shape the intellectual and political development of a future ruler
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She taught Empress Deng Sui 'history, classical texts, and mathematics'
+    and recognized that 'the quality of her teaching might affect the governance of
+    the empire' --- she was 'forming the mind that would guide the state.'
+  dependencies:
+  - ref: Exercise direct agency and shape historical events rather than merely record
+      them
+    edge_type: contributes-to
+  - ref: Gain recognition and respect for female scholarly authority
+    edge_type: contributes-to
+- id: goal-complete-family-legacy-and-honor-ban-gu-s-unfinished-work
+  name: Complete family legacy and honor Ban Gu's unfinished work
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She 'received it at her brother's expense' with 'the turmoil of
+    a sister' and later recognized she was 'not merely completing her family's project'
+    but transcending it through her broader impact.
+- id: goal-access-to-elite-scholarly-resources-and-intellectual-autonom
+  name: Access to elite scholarly resources and intellectual autonomy
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She worked 'in the imperial library with access to resources that
+    no private scholar could command --- archives, astronomical records, official
+    documents from across the empire.' The years were 'the most fulfilling of her
+    life.'
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: enables
+  - ref: Master astronomical tables and chronological systems
+    edge_type: enables
+- id: goal-marital-harmony
+  name: marital harmony
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 0001~
+- id: goal-maintain-scholarly-integrity-and-authentic-self-expression
+  name: Maintain scholarly integrity and authentic self-expression
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Ban Zhao experienced 'a small erosion of integrity, a widening of
+    the gap between her public position and her private understanding, a deepening
+    of the loneliness that comes from saying less than you think.' Each draft required
+    her to 'suppress part of what she knew to be true.'
+- id: goal-create-conditions-for-eventual-female-independence-through-e
+  name: Create conditions for eventual female independence through education
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.4
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.5'
+  evidence_basis: What Ban Zhao 'actually meant was itself unstable—shifting between
+    genuine conviction, strategic accommodation, and a hope she could not quite formulate
+    that the education she advocated would eventually make the submission she counselled
+    unnecessary.'
+- id: goal-complete-the-book-of-han-astronomical-tables-and-historical-
+  name: Complete the Book of Han (astronomical tables and historical work)
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Ban Zhao 'was completing the most sophisticated sections of the
+    Book of Han' and worked on astronomical tables that treated her 'as an intellect
+    without regard to gender.'
+  dependencies:
+  - ref: Achieve broader impact and influence
+    edge_type: contributes-to
+  - ref: Demonstrate that women possess equal intellectual capacity to men
+    edge_type: contributes-to
+  - ref: Preserve historical knowledge and ensure generals' achievements are remembered
+    edge_type: enables
+  - ref: Complete family legacy and honor Ban Gu's unfinished work
+    edge_type: contributes-to
+  - ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: contributes-to
+- id: goal-create-practical-domestic-guidance-for-women-s-conduct
+  name: Create practical domestic guidance for women's conduct
+  confidence_origin: STATED
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The Nujie was written as 'a practical guide to women's conduct that
+    counsels humility, deference, industriousness, and obedience to husbands' and
+    'was widely circulated and immediately influential.'
+- id: goal-exercise-female-power-indirectly-to-achieve-substantive-outc
+  name: Exercise female power indirectly to achieve substantive outcomes while avoiding
+    backlash
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao 'had concluded, through decades of observation, that women
+    who sought power directly --- who claimed authority in their own name --- provoked
+    resistance that destroyed both them and their projects. Women who exercised power
+    indirectly --- through the men or institutions they influenced --- could achieve
+    the same outcomes without the backlash. This was not a capitulation to injustice;
+    it was a strategy for navigating injustice.'
+  associations:
+  - entity_ref: Exercise female power indirectly to achieve substantive outcomes while
+      avoiding backlash
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-prepare-empress-dowager-deng-for-loss-of-power-through-insti
+  name: Prepare Empress Dowager Deng for loss of power through institutional succession
+    planning
+  confidence_origin: STATED
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao 'tried to prepare Empress Dowager Deng for this eventuality,
+    counselling her to build institutional support rather than personal loyalty, to
+    create precedents that would outlast her tenure, and to begin transferring power
+    to Emperor An gradually rather than waiting for the inevitable confrontation.
+    The advice was sound, historically grounded, and largely ignored.'
+- id: goal-translate-female-authority-into-male-acceptable-scholarly-pr
+  name: Translate female authority into male-acceptable scholarly precedent
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Ban Zhao 'served as an intermediary between Empress Dowager Deng
+    and the male officials who found it difficult to accept direction from a woman.
+    She translated Deng's decisions into the language of precedent and classical authority,
+    making them seem less like the personal judgments of a female regent and more
+    like the natural application of established principles.'
+  dependencies:
+  - ref: Exercise intellectual influence indirectly through powerful allies
+    edge_type: contributes-to
+  - ref: Promote competent and just governance through female regency
+    edge_type: contributes-to
+- id: goal-understand-historical-patterns-of-female-regency-and-power-s
+  name: Understand historical patterns of female regency and power succession
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Ban Zhao ''had studied this pattern in the histories she had compiled.
+    She knew how the story usually ended: the regent deposed, exiled, or killed; her
+    family purged; her policies reversed.'''
+  dependencies:
+  - ref: Prepare Empress Dowager Deng for loss of power through institutional succession
+      planning
+    edge_type: enables
+- id: goal-promote-competent-and-just-governance-through-female-regency
+  name: Promote competent and just governance through female regency
+  confidence_origin: INFERRED
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao admired 'Empress Dowager Deng's competence and her governance
+    was good for the empire,' and she worked to amplify Deng's policies through her
+    scholarly authority and intermediary role, contributing to decisions on famine
+    relief, education, and factional politics management.
+- id: goal-maintain-productive-intellectual-partnership-with-empress-do
+  name: Maintain productive intellectual partnership with Empress Dowager Deng
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The passage states the relationship was 'built on a foundation of
+    mutual respect, shared intellectual values, and a tacit understanding about the
+    nature of female power' and that it was 'the most politically consequential of
+    Ban Zhao's life.'
+  dependencies:
+  - ref: Exercise intellectual influence indirectly through powerful allies
+    edge_type: enables
+  - ref: Promote competent and just governance through female regency
+    edge_type: enables
+- id: goal-develop-sophisticated-emotional-and-interpersonal-reading-ab
+  name: Develop sophisticated emotional and interpersonal reading ability
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao's decades at court sharpened her ability to read people's
+    intentions — a survival skill. She had spent her life observing power dynamics
+    and compiled a taxonomy of signals that people emitted when their words and intentions
+    diverged.
+  dependencies:
+  - ref: Secure survival and advancement through court navigation
+    edge_type: enables
+- id: goal-secure-survival-and-advancement-through-court-navigation
+  name: Secure survival and advancement through court navigation
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: In an environment where misreading a colleague's allegiance could
+    be fatal, reading people's intentions was a survival skill. She discussed these
+    observations with no one because to reveal them was to give others the tools to
+    manipulate you.
+- id: goal-share-intellectual-and-scholarly-passions-with-her-son
+  name: Share intellectual and scholarly passions with her son
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Ban Zhao wanted Cao Cheng to share her intellectual passions, and
+    she interpreted his polite tolerance as nascent interest rather than dutiful endurance.
+    When she sent him copies of her work, he acknowledged them promptly and said nothing
+    of substance. She chose to read his silence as respectful absorption rather than
+    indifference.
+- id: goal-promote-competence-based-meritocracy-over-gender-based-discr
+  name: Promote competence-based meritocracy over gender-based discrimination
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Ban Zhao operated with a hierarchy of values where competence was
+    above gender and results above tradition. She misjudged opposition to female rule,
+    assuming that competent governance would eventually earn acceptance and that results
+    would overcome prejudice. She underestimated that some officials objected to the
+    principle of female rule itself.
+  associations:
+  - entity_ref: female rule
+    edge_type: contradicts
+    confidence: null
+- id: goal-avoid-revealing-the-mechanisms-of-her-social-reading-to-main
+  name: Avoid revealing the mechanisms of her social reading to maintain advantage
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: She discussed these observations with no one. The court was not
+    a place where you revealed your methods of reading people, because to reveal them
+    was to give others the tools to manipulate you.
+  dependencies:
+  - ref: Secure survival and advancement through court navigation
+    edge_type: contributes-to
+- id: goal-achieve-emotional-resilience-to-gender-based-dismissal
+  name: Achieve emotional resilience to gender-based dismissal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: -0.1
+    dominance: 0.2
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'By her sixties, the response was barely perceptible: a momentary
+    registration, like noting a familiar sound from outside a window, followed by
+    a return to whatever she had been doing. The habituation was not healing --- the
+    wound remained, the injustice was unchanged --- but the acute edge had worn smooth
+    through sheer repetition.'
+  associations:
+  - entity_ref: Maintain scholarly integrity and authentic self-expression
+    edge_type: contradicts
+    confidence: null
+- id: goal-find-intellectual-companionship-and-peer-understanding
+  name: Find intellectual companionship and peer understanding
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.2
+    dominance: -0.4
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She had no peers --- no other women who occupied comparable intellectual
+    roles, with whom she could share the particular experience of being brilliant
+    in a system designed for men. The loneliness of her position was something she
+    rarely discussed.
+  dependencies:
+  - ref: Build equitable intellectual relationship with Ma Rong
+    edge_type: decomposes-into
+  - ref: Gain recognition and respect for female scholarly authority
+    edge_type: contributes-to
+- id: goal-build-equitable-intellectual-relationship-with-ma-rong
+  name: Build equitable intellectual relationship with Ma Rong
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.6
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: 'Ma Rong was the closest thing she had to a peer, but even with
+    Ma Rong, the relationship was asymmetric: he looked up to her, which meant she
+    could not look across at him. The vertical nature of the relationship --- teacher
+    and student rather than colleague and colleague --- was both its strength and
+    its limitation. He gave her respect; he could not give her companionship.'
+  dependencies:
+  - ref: Find intellectual companionship and peer understanding
+    edge_type: contributes-to
+- id: goal-transcend-perfectionism-s-exhausting-demands
+  name: Transcend perfectionism's exhausting demands
+  confidence_origin: SPECULATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: The perfectionism was not entirely neurotic --- the stakes were
+    real, and mistakes would have consequences --- but it exceeded what the situation
+    required, driven by an internal standard that no amount of external validation
+    could satisfy.
+- id: goal-process-and-manage-emotional-pain-through-intellectual-analy
+  name: Process and manage emotional pain through intellectual analysis
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: 'When Ban Gu died, ''she did not merely grieve; she studied the
+    political dynamics that had produced his death.'' This pattern recurred: ''emotion
+    arising, then being channelled into analytical frameworks.'' Understanding gave
+    her ''a measure of control over the uncontrollable, reducing the chaos of grief
+    to the order of explanation.'''
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: enables
+  associations:
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-social-harmony-and-avoid-conflict-through-strategic
+  name: Maintain social harmony and avoid conflict through strategic deference
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: She presented herself in public as 'modest, deferential, and uncertain
+    — not because she was any of these things, but because a woman who appeared confident
+    and assertive in a male-dominated environment would be perceived as aggressive
+    and inappropriate.' Her rhetorical manoeuvres 'maintained social harmony' while
+    advancing her position.
+  associations:
+  - entity_ref: Preserve personal integrity and authenticity despite public performance
+    edge_type: contradicts
+    confidence: null
+- id: goal-exercise-intellectual-influence-indirectly-through-powerful-
+  name: Exercise intellectual influence indirectly through powerful allies
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'chose to exercise power through Empress Dowager Deng rather
+    than seeking authority in her own name,' and 'told herself that indirect influence
+    was more effective than direct confrontation.' She served as a trusted advisor,
+    composing analyses 'that might be useful' in response to political vulnerabilities.
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: contributes-to
+  - ref: Promote competent and just governance through female regency
+    edge_type: contributes-to
+- id: goal-preserve-personal-integrity-and-authenticity-despite-public-
+  name: Preserve personal integrity and authenticity despite public performance
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage describes 'the gap between the private Ban Zhao and
+    the public Ban Zhao' as 'wide enough to cause discomfort, and the discomfort intensified
+    over time.' By her sixties, 'the deference was mechanical — she could produce
+    it on cue, like an actor performing a role.' This discomfort suggests an underlying
+    goal to maintain authenticity that was increasingly frustrated.
+  dependencies:
+  - ref: scholarly work on historical manuscripts
+    edge_type: requires
+  - ref: Maintain family cohesion and support despite personal disappointment
+    edge_type: requires
+- id: goal-convert-frustration-into-private-intellectual-and-emotional-
+  name: Convert frustration into private intellectual and emotional satisfaction
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: In 'private correspondence and conversation with trusted associates,
+    she was sharply witty — deploying irony with a precision that converted frustration
+    into entertainment.' Humour 'provided her with the private satisfaction of having
+    won' and served as 'arguably her most effective' defence mechanism.
+  dependencies:
+  - ref: Maintain social harmony and avoid conflict through strategic deference
+    edge_type: enables
+  associations:
+  - entity_ref: intellectual loneliness
+    edge_type: addresses
+    confidence: null
+  - entity_ref: Process and manage emotional pain through intellectual analysis
+    edge_type: associated-with
+    confidence: null
+- id: goal-identify-and-cultivate-genuine-intellectual-respect-from-mal
+  name: Identify and cultivate genuine intellectual respect from male scholars
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Ma Rong's respect was straightforward and based on quality of work
+    rather than novelty of gender. This unsettled Ban Zhao's lifelong assumption that
+    male respect for female scholarship was always qualified and conditional.
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: contributes-to
+  associations:
+  - entity_ref: male perception of women's intellectual work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise intellectual influence indirectly through powerful allies
+    edge_type: associated-with
+    confidence: null
+- id: goal-transmit-intellectual-methodology-to-future-generations-of-s
+  name: Transmit intellectual methodology to future generations of scholars
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The transmission of intellectual method from teacher to student,
+    unacknowledged but real, gave Ban Zhao a form of immortality that she valued more
+    than the authorship of the Nujie or even the completion of the Book of Han. Methods
+    lived on in the people who used them, transmitted from mind to mind across generations.
+  dependencies:
+  - ref: Exercise direct agency and shape historical events rather than merely record
+      them
+    edge_type: contributes-to
+  - ref: Gain recognition and respect for female scholarly authority
+    edge_type: contributes-to
+- id: goal-develop-ma-rong-as-a-preeminent-scholar-carrying-her-methodo
+  name: Develop Ma Rong as a preeminent scholar carrying her methodological legacy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She invested in Ma Rong's development with an intensity that exceeded
+    normal pedagogical interest, monitoring his progress, worrying about his career
+    prospects, feeling a surge of pride when his work was praised.
+  dependencies:
+  - ref: Transmit intellectual methodology to future generations of scholars
+    edge_type: contributes-to
+- id: goal-establish-methodological-standards-of-rigorous-scholarship-p
+  name: Establish methodological standards of rigorous scholarship (primary sources,
+    date verification, independent examination)
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He adopted her methodological commitments --- the insistence on
+    primary sources, the careful verification of dates, the refusal to accept received
+    interpretations without examination.
+  dependencies:
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: contributes-to
+  - ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: enables
+- id: goal-secure-intellectual-authority-and-recognition-as-a-scholar-d
+  name: Secure intellectual authority and recognition as a scholar despite gender
+    constraints
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She had spent decades operating under the assumption that male respect
+    for female scholarship was always qualified. The defensive strategies --- the
+    performed humility, the indirect influence, the carefully managed public persona
+    --- had been her lifelong approach.
+  dependencies:
+  - ref: Maintain scholarly recognition and intellectual authority
+    edge_type: enables
+  associations:
+  - entity_ref: Preserve historical knowledge and ensure generals' achievements are
+      remembered
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-test-ma-rong-s-sincerity-and-expose-hidden-condescension-tow
+  name: Test Ma Rong's sincerity and expose hidden condescension toward her as a female
+    scholar
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She tested him early --- assigning him tasks of crushing difficulty,
+    criticising his work with a severity that would have discouraged a less committed
+    student, watching for the moment when his deference would crack and reveal the
+    condescension she expected beneath it.
+  dependencies:
+  - ref: Identify and cultivate genuine intellectual respect from male scholars
+    edge_type: contributes-to
+- id: goal-question-and-revise-assumptions-about-universal-constraints-
+  name: Question and revise assumptions about universal constraints on women's intellectual
+    work
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Ma Rong's respect forced her to question whether her lifelong defensive
+    strategies had been necessary responses to a universal condition or habitual responses
+    to a condition that was more variable than she had assumed. If Ma Rong could respect
+    her without qualification, perhaps others could too.
+  dependencies:
+  - ref: male perception of women's intellectual work
+    edge_type: requires
+- id: goal-accept-cao-cheng-as-he-is-rather-than-as-an-intellectual-hei
+  name: Accept Cao Cheng as he is rather than as an intellectual heir
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was aware of projecting onto Ma Rong hopes that belonged more
+    properly to her relationship with Cao Cheng. She caught herself in this displacement
+    occasionally and felt guilty about it --- guilty toward Cao Cheng, who deserved
+    a mother who accepted him as he was. The guilt did not change her behaviour.
+- id: goal-manage-internal-psychological-complexity-around-displacement
+  name: Manage internal psychological complexity around displacement and unresolved
+    maternal grief
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The guilt added another layer to the internal complexity she managed
+    daily. She was aware of the emotional dynamic and caught herself in displacement
+    occasionally and felt guilty about it.
+  dependencies:
+  - ref: Accept Cao Cheng as he is rather than as an intellectual heir
+    edge_type: requires
+- id: goal-establish-historical-accuracy-as-foundation-for-governance
+  name: Establish historical accuracy as foundation for governance
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She believed with religious conviction that accurate historical
+    recording was the foundation of civilised governance. The chain of reasoning from
+    historical accuracy to political wisdom was held with an intensity that gave it
+    the force of personal creed.
+  dependencies:
+  - ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: requires
+  - ref: Maintain integrity in historical practice despite scholarly shortcuts
+    edge_type: requires
+- id: goal-develop-techniques-for-conveying-truth-under-political-const
+  name: Develop techniques for conveying truth under political constraint
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'She had to balance truthfulness against prudence. She developed
+    techniques for conveying critical judgments through implication rather than statement:
+    careful selection of details, juxtaposition of proclamation with outcome. These
+    techniques were a sophisticated form of truth-telling adapted to conditions where
+    direct statement was dangerous.'
+  dependencies:
+  - ref: Record politically sensitive material truthfully despite retaliation risk
+    edge_type: enables
+  - ref: Develop techniques for conveying truth under political constraint
+    edge_type: decomposes-into
+- id: goal-record-politically-sensitive-material-truthfully-despite-ret
+  name: Record politically sensitive material truthfully despite retaliation risk
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Her commitment to accuracy was tested most severely in sections
+    dealing with politically sensitive topics. When composing accounts of emperors
+    whose descendants held power, she had to balance truthfulness against prudence—recording
+    failures and mistakes that the living might prefer to forget.
+- id: goal-maintain-integrity-in-historical-practice-despite-scholarly-
+  name: Maintain integrity in historical practice despite scholarly shortcuts
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She could be harsh with students who took shortcuts, unforgiving
+    of scholars who distorted the record for political advantage, and dismissive of
+    literary approaches to history that prioritised elegance over accuracy. The harshness
+    was the intensity of someone who felt the weight of what she was protecting.
+  dependencies:
+  - ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: contributes-to
+- id: goal-operate-effectively-in-world-that-restricts-women-s-direct-s
+  name: Operate effectively in world that restricts women's direct speech
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The double layer of apparent compliance concealing actual assessment
+    was the same structure as the Nujie, the same structure as her public deference
+    at court, the same structure as her entire approach to operating in a world that
+    did not permit women to speak plainly.
+  dependencies:
+  - ref: Develop techniques for conveying truth under political constraint
+    edge_type: requires
+- id: goal-achieve-proper-attribution-for-her-work-on-the-book-of-han
+  name: Achieve proper attribution for her work on the Book of Han
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.4
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: When a scholar or official referred to the work as Ban Gu's history
+    — omitting her contribution entirely, as though the decades she had spent completing
+    it were invisible — the anger returned with its original intensity, undiminished
+    by repetition. She never found a way to manage this particular anger, and it remained
+    active until the end of her life.
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: decomposes-into
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: contributes-to
+- id: goal-redirect-energy-from-protest-to-scholarly-productivity
+  name: Redirect energy from protest to scholarly productivity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.5
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The habituation was adaptive in the sense that it freed her energy
+    for work rather than protest, but maladaptive in the sense that it normalised
+    something that should not have been normal.
+- id: goal-manage-emotional-responses-to-misattribution-through-habitua
+  name: Manage emotional responses to misattribution through habituation
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: 'In her thirties and forties, the response softened: she still noticed
+    each instance, still felt a flicker of the old anger, but the anger was muted
+    by familiarity. She had experienced the pattern so many times that individual
+    instances no longer surprised her. By her fifties and sixties, the response was
+    almost clinical.'
+- id: goal-establish-women-s-education-through-the-nujie
+  name: Establish women's education through the Nujie
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The Nujie was established as a standard text for women's education,
+    though its reception continued to trouble her.
+  dependencies:
+  - ref: Create conditions for eventual female independence through education
+    edge_type: contributes-to
+  - ref: Demonstrate that women possess equal intellectual capacity to men
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Control how her legacy will be remembered
+    edge_type: influences
+    confidence: null
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: associated-with
+    confidence: null
+- id: goal-control-how-her-legacy-will-be-remembered
+  name: Control how her legacy will be remembered
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She worried that the wrong things would be remembered. That the
+    Nujie would be remembered and the Book of Han forgotten. That she would be remembered
+    as the woman who counselled submission rather than the scholar who completed a
+    national history.
+  associations:
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: associated-with
+    confidence: null
+- id: goal-extend-intellectual-influence-through-students
+  name: Extend intellectual influence through students
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Her students --- Ma Rong above all --- were pursuing careers that
+    would extend her intellectual influence into the next generation.
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Establish women's education through the Nujie
+    edge_type: associated-with
+    confidence: null
+- id: goal-maintain-connection-with-family-despite-intellectual-pursuit
+  name: Maintain connection with family despite intellectual pursuits
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She spent time with Cao Cheng during these years, travelling to
+    visit him at his provincial posting and staying for extended periods. The visits
+    were awkward but warm.
+  dependencies:
+  - ref: Develop deeper appreciation for non-intellectual ways of living
+    edge_type: enables
+- id: goal-develop-deeper-appreciation-for-non-intellectual-ways-of-liv
+  name: Develop deeper appreciation for non-intellectual ways of living
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: She began, in her sixties, to appreciate this independence in a
+    way she had not been able to earlier... He had built a life that did not depend
+    on the approval of scholars or the patronage of emperors, and there was a solidity
+    to his existence that her own life, for all its achievements, lacked. She envied
+    him this.
+- id: goal-achieve-deep-interpretive-understanding-of-classical-texts
+  name: Achieve deep interpretive understanding of classical texts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.53
+    dominance: 0.45
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She worked on commentaries on classical texts during these final
+    years --- the Book of Odes, the Analects, various historical and philosophical
+    works. The commentaries were detailed, rigorous, and informed by a lifetime of
+    reading that gave her an interpretive depth few scholars could match.
+  associations:
+  - entity_ref: Manage internal psychological complexity around displacement and unresolved
+      maternal grief
+    edge_type: conflicts
+    confidence: null
+- id: goal-advocate-for-accurate-historical-recording-and-against-summa
+  name: Advocate for accurate historical recording and against summary erasure
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: the historian whose life's work was the accurate recording of the
+    past was herself recorded with the kind of summary abbreviation she had spent
+    decades arguing against.
+  dependencies:
+  - ref: Sustain intellectual rigor and discipline
+    edge_type: requires
+  associations:
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: associated-with
+    confidence: null
+- id: goal-domestic-harmony
+  name: domestic harmony
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 0100~
+  associations:
+  - entity_ref: Nujie
+    edge_type: embodies
+    confidence: null
+- id: goal-understand-the-relationship-between-women-s-education-and-so
+  name: Understand the relationship between women's education and social status
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The question that haunted Ban Zhao's intellectual life --- the question
+    she raised in the Nujie and never answered, that she explored through her teaching
+    and never resolved --- was whether educating women would change their status or
+    merely make them more effective within unchanged constraints.
+- id: goal-advocate-for-women-s-education-as-instrumental-to-domestic-h
+  name: Advocate for women's education as instrumental to domestic harmony
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She had argued for education instrumentally, as a tool for domestic
+    harmony.
+  dependencies:
+  - ref: Secure intellectual authority and recognition as a scholar despite gender
+      constraints
+    edge_type: contributes-to
+  associations:
+  - entity_ref: women's education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain social harmony and avoid conflict through strategic deference
+    edge_type: opposes
+    confidence: null
+- id: goal-develop-intellectual-and-analytical-capacities-in-female-stu
+  name: Develop intellectual and analytical capacities in female students
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Ban Zhao saw this transformation in her students --- the young women
+    she taught at court who began to ask questions that went beyond the curriculum,
+    who wanted to understand not just what had happened in history but why.
+  associations:
+  - entity_ref: Ban Zhao's female students
+    edge_type: pursues
+    confidence: null
+- id: goal-demonstrate-that-women-possess-equal-intellectual-capacity-t
+  name: Demonstrate that women possess equal intellectual capacity to men
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Delight because they confirmed that her capacities were not unique
+    --- that women, given the opportunity, would develop exactly the abilities she
+    had spent her life demonstrating were possible.
+- id: goal-maintain-public-position-and-protect-students-access-to-educ
+  name: Maintain public position and protect students' access to education
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: The admission would have undermined her public position and potentially
+    endangered her students, whose access to education depended on the fiction that
+    it served male interests.
+  dependencies:
+  - ref: Avoid admitting the insufficiency of the Nujie's argument publicly
+    edge_type: requires
+- id: goal-resolve-the-tension-between-education-s-liberating-potential
+  name: Resolve the tension between education's liberating potential and social constraints
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: the tension between the door and the line --- between the liberating
+    potential of education and the constraining framework in which she had advocated
+    it --- was the most honest expression of her own unresolved struggle
+  dependencies:
+  - ref: Understand the relationship between women's education and social status
+    edge_type: requires
+- id: goal-avoid-admitting-the-insufficiency-of-the-nujie-s-argument-pu
+  name: Avoid admitting the insufficiency of the Nujie's argument publicly
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She discussed this problem with no one, because to discuss it would
+    have been to admit that the Nujie's argument was insufficient --- that education
+    for domestic harmony was a half-measure that might create more suffering than
+    it alleviated.
+- id: goal-create-intellectually-capable-women-despite-systemic-constra
+  name: Create intellectually capable women despite systemic constraints
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She was creating minds that the world was not ready to use, and
+    the cruelty of this --- giving someone the capacity to see beyond their constraints
+    without the power to transcend them --- was something she felt acutely.
+  associations:
+  - entity_ref: women's education
+    edge_type: pursues
+    confidence: null
+- id: goal-secure-lasting-significance-through-state-service
+  name: Secure lasting significance through state service
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The three Ban siblings embodied 'the conviction that individual
+    effort could serve the state and secure lasting significance.' This family inheritance
+    shaped all three siblings' life choices.
+- id: goal-navigate-political-danger-through-intelligence-and-foresight
+  name: Navigate political danger through intelligence and foresight
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Ban Zhao 'replayed this failure obsessively' after Ban Gu's death,
+    'constructing alternative scenarios' about how intelligence could have prevented
+    his political destruction. She sought to believe 'the world was rational enough
+    to be navigated safely' through strategic thinking.
+- id: goal-understand-the-limits-of-intelligence-and-control
+  name: Understand the limits of intelligence and control
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Ban Zhao 'accepted in part' the frightening alternative 'that sometimes
+    intelligence was not enough, that sometimes the world destroyed good people for
+    bad reasons.' This understanding deepened her melancholy as she aged.
+- id: goal-tutor-an-empress-and-exercise-political-influence
+  name: Tutor an empress and exercise political influence
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''Ban Gu could not have tutored an empress. Only Ban Zhao... could
+    have done both.'' This accomplishment is presented as a concrete achievement of
+    her hybrid path.'
+  dependencies:
+  - ref: Achieve broader impact and influence
+    edge_type: contributes-to
+- id: goal-combine-scholarship-with-direct-action-and-power
+  name: Combine scholarship with direct action and power
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''Her own path --- the third option, neither pure scholarship nor
+    pure action but a hybrid that combined intellectual work with political influence
+    --- had produced results that neither of her brothers'' paths could have achieved.'''
+- id: goal-avoid-the-physical-costs-of-direct-action
+  name: Avoid the physical costs of direct action
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Ban Zhao observed that ''the cost of action was physical: the body
+    consumed in service to the state, used up and discarded.'' Ban Chao died ''old,
+    broken, dying within months of his return,'' illustrating this cost.'
+- id: goal-avoid-the-psychological-isolation-of-pure-scholarship
+  name: Avoid the psychological isolation of pure scholarship
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'Ban Zhao recognized ''the cost of scholarship was different: not
+    physical but psychological, the slow erosion of certainty... the loneliness of
+    understanding more than you could communicate.'''
+- id: goal-achieve-broader-impact-and-influence
+  name: Achieve broader impact and influence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''Her own path... had produced results that neither of her brothers''
+    paths could have achieved'' and ''the irony --- that the sibling who faced the
+    greatest limitations achieved the broadest impact.'''
+- id: goal-secure-freedom-from-constraints-and-limitations
+  name: Secure freedom from constraints and limitations
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''She would have preferred fewer constraints and narrower achievements
+    to the expansive, compromised, brilliantly improvised career that circumstance
+    had forced upon her.'' Her gender ''both constrained and enabled'' her path.'
+- id: goal-understand-personal-life-significance
+  name: Understand personal life significance
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'What remained was something simpler and more difficult: the need
+    to understand what her life had meant, not to others but to herself.'
+  dependencies:
+  - ref: Cherish intimate family connections
+    edge_type: decomposes-into
+- id: goal-sustain-intellectual-rigor-and-discipline
+  name: Sustain intellectual rigor and discipline
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: the discipline of thought, the refusal to let the past dissolve
+    into fog... the role had cost her more than she had anticipated
+- id: goal-shape-governance-policy-with-empress-dowager-deng
+  name: Shape governance policy with Empress Dowager Deng
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: the governance they had shaped together would survive the transition
+    to male rule
+  associations:
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: associated-with
+    confidence: null
+- id: goal-cherish-intimate-family-connections
+  name: Cherish intimate family connections
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: the moments she remembered most vividly were not the achievements...
+    but the small, unrecorded exchanges. Her father reading aloud in the evening...
+    Ban Gu arguing with her... Ban Chao's laugh... Cao Shishu's quiet patience...
+    Cao Cheng as an infant, his hand gripping her finger with a strength that seemed
+    to claim her entire future. These moments, which had seemed incidental when they
+    occurred, turned out to be the substance of her life
+- id: goal-navigate-professional-ambition-without-sacrificing-relations
+  name: Navigate professional ambition without sacrificing relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: she had spent decades pursuing significance while significance had
+    been present all along was both consoling and devastating; She thought about all
+    the things she had wanted to say and had not said, all the truths she had known
+    and had not spoken, all the compromises she had made and could not undo
+  dependencies:
+  - ref: Cherish intimate family connections
+    edge_type: requires

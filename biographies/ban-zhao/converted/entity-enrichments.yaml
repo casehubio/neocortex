@@ -1,0 +1,3918 @@
+type: entity-enrichment
+entries:
+- id: enrichment-ban-zhao
+  entity_ref: Ban Zhao
+  drive_baselines:
+    curiosity:
+      baseline: 0.92
+      justification: 'Ban Zhao demonstrates exceptional intellectual curiosity across
+        multiple domains: deep engagement with historical manuscripts, meticulous
+        verification of dates and sources, keen observation of scholarly methodology,
+        and sustained interest in understanding power structures and gender dynamics.
+        Her pursuit of ''Achieve intellectual excellence and mastery'' and ''Contribute
+        to intellectual and scholarly work of historical significance'' are core motivations.
+        The formative experience of scholarly satisfaction (memory 53) and her transmission
+        of intellectual methodology (memory 105) indicate curiosity extends beyond
+        immediate tasks to broader intellectual frameworks.'
+    competence:
+      baseline: 0.89
+      justification: 'Ban Zhao shows powerful competence motivation evidenced by multiple
+        direct pursuits: ''Achieve intellectual excellence and mastery,'' ''Secure
+        recognition for intellectual capability,'' ''Achieve scholarly recognition
+        and credit for intellectual contributions,'' and ''Demonstrate that women
+        possess equal intellectual capacity to men.'' Her visceral reactions to misattribution
+        (memory 118-119) and disproportionate satisfaction at Ban Gu''s public acknowledgments
+        (memory 29) reveal deep investment in competence recognition. The achievement
+        of earning imperial charge to complete the Book of Han (memory 50) validates
+        her exceptional capability orientation.'
+    affiliation:
+      baseline: 0.76
+      justification: 'Ban Zhao pursues ''Secure familial belonging and affection,''
+        ''Maintain family cohesion and support despite personal disappointment,''
+        and ''Be a protective and devoted mother.'' She maintains emotional connection
+        with Ban Chao across distance (memory 42), experiences overwhelming relief
+        at Ban Gu''s release (memory 14), and grieves profoundly at Ban Chao''s death
+        (memory 35). However, her affiliation is contextual and filtered through intellectual
+        partnership rather than purely relational: deep trust develops with Ma Rong
+        through collaboration (memory 101), and her relationship with Empress Deng
+        Sui is ''complex and consequential'' (memory 56). Affiliation is secondary
+        to competence and intellectual goals.'
+    autonomy:
+      baseline: 0.84
+      justification: 'Ban Zhao actively pursues ''Secure personal autonomy and independence,''
+        ''Exercise direct agency and shape historical events rather than merely record
+        them,'' and ''Navigate power structures to ensure intellectual survival and
+        success.'' She demonstrates strategic autonomy through ''Advocate for practical
+        accommodation within existing power hierarchies'' and uses ''sharp wit and
+        precise irony'' to navigate constraints (memory 95). However, her autonomy
+        is bounded: she pursues ''Achieve intellectual victory while maintaining apparent
+        deference,'' indicating she navigates rather than directly confronts. The
+        contradiction with ''romantic love'' and her emphasis on widowhood exemplify
+        autonomy through role choice rather than rebellion.'
+  caps_patterns:
+  - pattern: intellectual_recognition_trigger → competence_validation → sustained_scholarly_intensity
+    frequency: 5
+    confidence: 0.93
+    input_activations:
+      competence_recognition: 0.95
+      mastery: 0.88
+      acceptance: 0.72
+  - pattern: familial_threat_or_sibling_danger → protective_assertion → strategic_intervention
+    frequency: 4
+    confidence: 0.91
+    input_activations:
+      psychological_threat: 0.89
+      social_threat: 0.76
+      agency_granted: 0.68
+  - pattern: gender_discrimination_encounter → intellectual_excellence_pursuit → demonstration_of_capability
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      social_threat: 0.87
+      competence_recognition: 0.92
+      agency_granted: 0.71
+  - pattern: work_misattribution_or_erasure → visceral_distress → assertion_of_intellectual_ownership
+    frequency: 3
+    confidence: 0.88
+    input_activations:
+      reward_removal: 0.91
+      competence_recognition: 0.85
+      powerlessness: 0.79
+  - pattern: scholarly_collaboration_opportunity → intellectual_engagement → sustained_partnership
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      mastery: 0.89
+      competence_recognition: 0.84
+      acceptance: 0.77
+  - pattern: sibling_in_political_peril → anxiety_constriction → advocacy_and_protective_warning
+    frequency: 3
+    confidence: 0.87
+    input_activations:
+      psychological_threat: 0.92
+      social_threat: 0.78
+      powerlessness: 0.68
+  - pattern: teaching_or_mentoring_opportunity → intellectual_transmission → satisfaction_through_legacy
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      mastery: 0.86
+      competence_recognition: 0.8
+      acceptance: 0.73
+  - pattern: male_scholar_deference_or_recognition → validation_of_capability → intensified_scholarly_work
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      competence_recognition: 0.88
+      acceptance: 0.75
+      mastery: 0.79
+  - pattern: loss_of_family_member → grief_integration → continued_intellectual_work_as_memorial
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      reward_removal: 0.84
+      psychological_threat: 0.71
+      mastery: 0.76
+  - pattern: confrontation_of_intellectual_constraint → strategic_accommodation →
+      covert_agency_exercise
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      controlled: 0.81
+      agency_granted: 0.62
+      social_threat: 0.73
+  behavioural_attractors:
+  - name: defiance-through-excellence
+    description: When confronted with gender-based intellectual dismissal or discrimination,
+      Ban Zhao responds by intensifying scholarly rigor, achieving results that cannot
+      be ignored, and ensuring her contributions are explicitly documented and credited.
+    trigger: Omission of credit, attribution to others, suggestion of intellectual
+      limitation based on gender, or exclusion from scholarly circles
+    response: Pursue exceptional scholarly work, demand explicit acknowledgment, mentor
+      students to carry forward her methods, create written defenses of women's intellectual
+      capability (Lessons for Women), use wit and irony in private correspondence
+      to establish intellectual dominance
+    strength: 0.9
+  - name: protective-activism-for-family
+    description: When family members face external threat (political danger, physical
+      harm, geographic separation), Ban Zhao mobilizes all available influence and
+      resources to mitigate risk, often at personal cost to her scholarly work.
+    trigger: Ban Gu's arrest and political vulnerability, Ban Chao's military campaigns
+      and return in declining health, awareness of Dou Xian's factional power and
+      threat to Ban Gu
+    response: Warn of danger, appeal to authorities for clemency or sponsorship, intensify
+      emotional connection across distance, complete work left unfinished by threatened
+      family members, leverage imperial connections
+    strength: 0.85
+  - name: methodological-rigour-as-identity
+    description: Ban Zhao channels emotional intensity and anxiety into meticulous
+      verification work—date-checking, source-confirmation, independent examination
+      of historical documents. This practice serves both scholarly integrity and emotional
+      regulation.
+    trigger: Scholarly uncertainty, emotional turbulence, need to establish authority,
+      commitment to historical truth, periods of personal loss or family crisis
+    response: Intensify verification work, establish clearer methodological standards,
+      mentor students in rigorous practices, resist scholarly shortcuts, produce documented
+      evidence of work quality
+    strength: 0.88
+  - name: strategic-deference-within-hierarchy
+    description: Rather than confronting power structures directly, Ban Zhao learns
+      to work within them by appearing compliant with gender norms while subtly exercising
+      intellectual authority and maintaining independence of thought.
+    trigger: Interaction with male authorities, need to secure resources or protection,
+      desire to advance scholarly work, awareness of political danger, teaching imperial
+      family members
+    response: Demonstrate women's virtue alongside intellect, frame scholarly work
+      as service rather than ambition, use irony and wit in private contexts, teach
+      methodology indirectly through relationship-building, appear deferential while
+      maintaining scholarly standards
+    strength: 0.82
+  - name: reconciliation-through-work
+    description: When experiencing personal grief, loss, or disappointed expectations,
+      Ban Zhao redirects emotional intensity into collaborative or significant scholarly
+      projects, transforming personal pain into intellectual contribution.
+    trigger: Widowhood, Ban Chao's prolonged absence or return in broken health, grief
+      over Ban Gu's death, disappointment in family expectations or romantic relationships
+    response: Intensify scholarly partnership work, complete unfinished projects of
+      deceased loved ones, teach students as surrogate family, create written works
+      that memorialize and honor, channel energy into historical documentation
+    strength: 0.84
+- id: enrichment-ban-gu
+  entity_ref: Ban Gu
+  drive_baselines:
+    curiosity:
+      baseline: 0.9
+      justification: Ban Gu's life work centered on historical investigation and documentation.
+        He pursued the completion of the Hanshu with scholarly rigor, examining historical
+        manuscripts and seeking to understand the Former Han Dynasty comprehensively.
+        This intellectual drive to investigate, verify, and comprehend historical
+        truth is a defining characteristic.
+    competence:
+      baseline: 0.85
+      justification: Ban Gu demonstrates exceptionally high competence motivation
+        throughout his biography. He inherited scholarly authority from his father,
+        was recognized by emperors for his abilities, and maintained intellectual
+        authority as a central life goal. His scholarly work and official positions
+        reflect consistent pursuit of mastery and expert recognition.
+    affiliation:
+      baseline: 0.65
+      justification: Ban Gu shows moderate affiliation drive evidenced by his family
+        collaboration (with Ban Zhao), his relationships with imperial patrons (Emperor
+        Ming, Emperor Zhang), and his willingness to work alongside Dou Xian. However,
+        his primary motivations center on achievement and autonomy rather than relational
+        harmony; he values relationships instrumentally for enabling his scholarly
+        and political goals.
+    autonomy:
+      baseline: 0.75
+      justification: Ban Gu demonstrates strong autonomy motivation reflected in his
+        pursuits to navigate political danger through intelligence, secure lasting
+        significance through state service, and maintain scholarly recognition. However,
+        his autonomy is constrained by imperial court dynamics and factional politics,
+        creating tension between his agency and external control. He actively sought
+        to exercise choice and foresight despite systemic powerlessness.
+  caps_patterns:
+  - pattern: intellectual challenge → scholarly investigation → MASTERY_ASSERTION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      achievement: 0.9
+      agency_granted: 0.7
+      mastery: 0.85
+  - pattern: paternal inheritance (incomplete historical project) → familial obligation
+      → COMPETENCE_PURSUIT
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      achievement: 0.8
+      mastery: 0.75
+      secure_attachment: 0.6
+  - pattern: imperial patronage (Emperor Ming/Zhang championing) → political opportunity
+      → AFFILIATION_AND_ADVANCEMENT
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      reward: 0.8
+      acceptance: 0.75
+      agency_granted: 0.7
+  - pattern: political factional danger (Dou Xian association) → recognition of powerlessness
+      → STRATEGIC_WITHDRAWAL
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      psychological_threat: 0.85
+      powerlessness: 0.8
+      controlled: 0.75
+  - pattern: recognition of intellectual limitations and uncontrollable fate → existential
+      reflection → ACCEPTANCE_OF_CONSTRAINT
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      psychological_threat: 0.7
+      failure: 0.65
+      powerlessness: 0.75
+  - pattern: collaborative scholarly work (with Ban Zhao) → mutual competence recognition
+      → SUSTAINED_ENGAGEMENT
+    frequency: 4
+    confidence: 0.81
+    input_activations:
+      competence_recognition: 0.8
+      acceptance: 0.7
+      mastery: 0.75
+  - pattern: imperial court blockade or political obstruction → intelligence application
+      → AUTONOMY_ASSERTION_THROUGH_FORESIGHT
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      controlled: 0.8
+      psychological_threat: 0.7
+      agency_granted: 0.5
+  behavioural_attractors:
+  - name: intellectual-dependence-on-power
+    description: Ban Gu consistently seeks institutional patronage to advance his
+      scholarly work, but each alliance creates vulnerability. He moves from Emperor
+      Ming to Emperor Zhang to Dou Xian, each time believing that proximity to power
+      will secure his project.
+    trigger: Obstacles to completing the Book of Han, need for library access, desire
+      for scholarly legitimacy
+    response: Cultivate relationships with powerful patrons; accept positions on official
+      staffs; align his work with imperial interests
+    strength: 0.85
+  - name: scholastic-perfectionism-with-urgency
+    description: Ban Gu experiences the historical project as both his greatest achievement
+      and an existential necessity. He works with meticulous attention to detail while
+      driven by awareness that institutional protection is temporary.
+    trigger: Access to historical materials, periods of stability, awareness of mortality
+      or political danger
+    response: Intensify scholarly labor; pursue comprehensive verification of sources;
+      accelerate progress on the Book of Han
+    strength: 0.8
+  - name: political-navigation-through-intelligence
+    description: When facing institutional danger or competitive threats, Ban Gu attempts
+      to outthink opponents and predict political shifts. He believes that intellectual
+      foresight can substitute for direct power.
+    trigger: Political instability, threats from rivals (Dou Xian), loss of patronage,
+      court factionalism
+    response: Gather intelligence; anticipate factional realignments; position himself
+      strategically; attempt to maintain multiple patronage relationships
+    strength: 0.75
+  - name: instrumentalization-of-collaboration
+    description: Ban Gu collaborates closely with Ban Zhao and others but maintains
+      hierarchical boundaries. He values their contributions to the work while managing
+      public attribution to preserve his status as primary author.
+    trigger: Need for collaborative labor on the Book of Han, public recognition events,
+      attribution conflicts
+    response: Acknowledge contributions privately; credit collaborators to retain
+      their engagement; maintain public narrative of single authorship
+    strength: 0.7
+  - name: existential-anchoring-in-legacy
+    description: Ban Gu experiences the Book of Han as the primary repository of his
+      worth and significance. Threats to the work trigger acute existential distress;
+      completion becomes a matter of survival, not mere achievement.
+    trigger: Threats to the work's completion, arrest, loss of patronage, awareness
+      of time's limits, misattribution
+    response: Prioritize the work above personal safety; pour energy into completion;
+      experience relief and stabilization only when the project advances
+    strength: 0.85
+- id: enrichment-nujie
+  entity_ref: Nujie
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: Nujie as a project embodies intellectual inquiry into women's
+        education and conduct. The related memories show Ban Zhao's sophisticated
+        engagement with philosophical contradictions (double consciousness, intellectual
+        methodology transmission), indicating the project itself pursues understanding
+        of complex social problems. However, curiosity is constrained by ideological
+        necessity—inquiry must serve prescribed outcomes rather than open exploration.
+    competence:
+      baseline: 0.85
+      justification: 'Nujie demonstrates exceptional execution: Ban Zhao authored
+        a text that became canonical, influenced both reformers and conservatives,
+        and established a standard curriculum. The project exemplifies mastery of
+        practical guidance creation and intellectual work. Yet competence is paradoxically
+        undermined by its own success—the work is praised precisely for advocating
+        female limitation, creating a tension between demonstrated capability and
+        prescribed role.'
+    affiliation:
+      baseline: 0.6
+      justification: Nujie pursues marital harmony and domestic roles, suggesting
+        integration within social structures. However, the memories reveal profound
+        intellectual loneliness (87) and lack of peer understanding. The project contributes
+        to female education and community standards, but Ban Zhao's internal experience
+        suggests affiliation needs are unmet—the project creates connection through
+        prescription rather than authentic belonging.
+    autonomy:
+      baseline: 0.35
+      justification: 'Nujie is fundamentally constrained by historical and ideological
+        necessity. While Ban Zhao controlled her legacy through the work (memory 65,
+        109), the project itself advocates female submission and operates within severe
+        structural limitations. The core contradiction (memories 60, 73, 137) is autonomy-suppressing:
+        intellectual agency expressed through counseling obedience. Agency is exercised
+        in *how* to frame constraint, not whether to pursue it.'
+  caps_patterns:
+  - pattern: intellectual_capability_meets_structural_constraint → compartmentalization
+      → DUAL_MESSAGING
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      competence_recognition: 0.9
+      controlled: 0.85
+      psychological_threat: 0.8
+      agency_granted: 0.4
+  - pattern: legacy_control_opportunity → preemptive_anxiety → INSTRUMENTAL_FRAMING
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      agency_granted: 0.75
+      reward_removal: 0.7
+      social_threat: 0.65
+      mastery: 0.8
+  - pattern: contradiction_between_advocacy_and_private_doubt → compartmentalized_reflection
+      → TRUTH_ENCODING
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      psychological_threat: 0.8
+      mastery: 0.75
+      powerlessness: 0.7
+      acceptance: 0.4
+  - pattern: erosion_of_integrity_through_iterative_drafting → resistance_through_refinement
+      → PRECISION_ESCALATION
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      psychological_threat: 0.85
+      aversive_removal: 0.65
+      competence_recognition: 0.7
+      controlled: 0.75
+  - pattern: intellectual_work_reduction_to_evidence_of_propriety → recognition_as_containment
+      → STRATEGIC_WITHDRAWAL
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.8
+      social_threat: 0.75
+      gender_discrimination: 0.85
+      mastery: 0.65
+  behavioural_attractors:
+  - name: strategic-compartmentalisation
+    description: Ban Zhao maintained separate intellectual and public personas, using
+      socially acceptable language (domestic harmony, female propriety) to encode
+      subversive content (women's education, intellectual capability). The Nujie itself
+      became this split personality made visible.
+    trigger: Situations where authentic expression would be rejected or suppressed
+      by power structures
+    response: Encode progressive ideas in conservative language; create texts that
+      work on multiple interpretive levels; prioritize long-term transmission over
+      short-term authenticity
+    strength: 0.9
+  - name: intellectual-preemptive-defense
+    description: Ban Zhao anticipated how her work would be misused and experienced
+      grief about this misuse before it occurred. She simultaneously worked to shape
+      how her legacy would be remembered, trying to establish alternative frameworks
+      of interpretation.
+    trigger: Recognition that one's work could be weaponized or misunderstood by future
+      generations
+    response: Create meta-textual layers and hints; establish direct mentorship chains;
+      document one's methodology explicitly; express private doubts about one's public
+      positions
+    strength: 0.75
+  - name: integrity-sacrifice-for-systemic-change
+    description: 'Ban Zhao experienced each draft of the Nujie as an erosion of personal
+      integrity, yet she completed and circulated it anyway. This suggests a core
+      attracting pattern: willingness to compromise individual authenticity for the
+      possibility of systemic advancement.'
+    trigger: Confrontation with an impossible choice between personal coherence and
+      collective progress
+    response: Accept the compromise; complete the work despite internal contradiction;
+      focus on methodology and transmission rather than content; experience preemptive
+      grief
+    strength: 0.85
+- id: enrichment-ban-chao
+  entity_ref: Ban Chao
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Ban Chao's military career in the Western Regions for three decades
+        demonstrates sustained intellectual curiosity about foreign territories, trade
+        routes, and expansion of Han influence. His biographical record shows deliberate
+        investigation and engagement with new cultures and strategic challenges. However,
+        the memories emphasize action over contemplation, suggesting curiosity is
+        instrumentalized toward practical achievement rather than pure intellectual
+        exploration.
+    competence:
+      baseline: 0.89
+      justification: Ban Chao exemplifies high competence drive through decades of
+        successful military expedition leadership, establishment of trade routes,
+        and securing lasting imperial significance. The edge 'pursues → Secure lasting
+        significance through state service' and his status as exemplifying the Han
+        dynasty directly indicate strong mastery orientation. His achievements in
+        the Western Regions represent sustained competence-seeking behavior at the
+        highest level.
+    affiliation:
+      baseline: 0.68
+      justification: Memory [36] and [37] characterize Ban Chao as 'consistently supportive
+        and non-competitive' with his sister, with 'deep love' and reciprocal pride.
+        The edge 'enabled-by → Provide protective support for Ban Chao' suggests family
+        bonds were meaningful. However, his 30-year absence in the Western Regions
+        and focus on imperial service over domestic relationships indicates affiliation,
+        while present, was subordinate to achievement and autonomy drives.
+    autonomy:
+      baseline: 0.85
+      justification: Ban Chao's 30-year career in the Western Regions establishing
+        trade routes and military dominion represents extreme autonomy-seeking behavior—direct
+        action to shape empire without institutional constraint. Memory [32] notes
+        Ban Zhao's envy of his 'ability to act in the world and shape empires.' The
+        biographical pattern shows consistent pursuit of agency, territorial control,
+        and independent decision-making in frontier contexts.
+  caps_patterns:
+  - pattern: Frontier opportunity → leadership capability → DIRECT_ACTION_AUTONOMY_ASSERTION
+    frequency: 5
+    confidence: 0.94
+    input_activations:
+      agency_granted: 0.9
+      mastery: 0.85
+      choice_available: 0.88
+      competence_recognition: 0.8
+  - pattern: Imperial challenge in underdeveloped territory → strategic assessment
+      → COMPETENCE_PURSUIT_THROUGH_MILITARY_ACTION
+    frequency: 5
+    confidence: 0.91
+    input_activations:
+      achievement: 0.87
+      mastery: 0.84
+      performance_judged: 0.75
+      agency_granted: 0.82
+  - pattern: Family duty inheritance → state service opportunity → ALIGNED_AUTONOMY_WITH_FAMILIAL_LEGACY
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      modeling_observed: 0.79
+      competence_recognition: 0.81
+      agency_granted: 0.78
+      acceptance: 0.72
+  - pattern: Sibling emotional need (Ban Zhao's anxiety) → protective non-competition
+      → SECURE_ATTACHMENT_EXPRESSION
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      secure_attachment: 0.82
+      acceptance: 0.76
+      modeling_observed: 0.68
+  - pattern: Physical hardship accumulation over decades → bodily deterioration →
+      COST_OF_AUTONOMY_ASSERTION
+    frequency: 2
+    confidence: 0.78
+    input_activations:
+      aversive_removal: 0.71
+      physical_threat: 0.73
+      powerlessness: 0.65
+  - pattern: Imperial recognition and state legacy → lasting significance secured
+      → COMPETENCE_DRIVE_FULFILLED
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      competence_recognition: 0.88
+      mastery: 0.86
+      reward: 0.81
+      acceptance: 0.74
+  behavioural_attractors:
+  - name: action-as-identity
+    description: Ban Chao's self-conception depends on direct, consequential activity—military
+      leadership, diplomatic negotiation, territorial expansion. Inactivity or confinement
+      creates psychological crisis.
+    trigger: Opportunities for concrete action in service to empire; threats of constraint
+      or obsolescence
+    response: Pursue active engagement; expand sphere of influence; undertake increasingly
+      difficult campaigns and missions
+    strength: 0.85
+  - name: steady-loyalty-to-achievers
+    description: Consistent psychological comfort with intellectually superior siblings;
+      no apparent competitive resentment. Ban Chao accepts his role as the action-oriented
+      complement to Gu and Zhao's intellectual work.
+    trigger: Sibling achievement or intellectual distinction
+    response: Support without envy; allow others' excellence without defensive response;
+      maintain pride in complementary role
+    strength: 0.8
+  - name: embodied-empire-service
+    description: Ban Chao translates the family inheritance (pursuit of state significance)
+      through physical presence and military capability rather than intellectual production.
+      His body becomes the instrument of loyalty.
+    trigger: Challenges to Han stability or opportunities to expand empire
+    response: Deploy physical capability; accept hardship and health cost; prioritize
+      tangible imperial outcomes over personal comfort
+    strength: 0.9
+- id: enrichment-ma-rong
+  entity_ref: Ma Rong
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: Ma Rong's participation in scholarly collaboration on the Book
+        of Han, his role in intellectual method transmission, and his status as a
+        'brilliantly talented' scholar all indicate strong intrinsic motivation to
+        understand complex historical and methodological problems. His engagement
+        with Ban Zhao's sophisticated scholarly work suggests sustained intellectual
+        curiosity.
+    competence:
+      baseline: 0.82
+      justification: Described as 'brilliantly talented' and chosen by Ban Zhao as
+        her closest intellectual peer and successor in transmitting methodological
+        commitments. His contribution to major scholarly works and his role in extending
+        intellectual influence through students demonstrate high mastery motivation
+        and demonstrated excellence.
+    affiliation:
+      baseline: 0.78
+      justification: His participation in scholarly collaboration with Ban Zhao, his
+        role as a student and later peer in an asymmetric but deeply trusting relationship,
+        and his involvement in collaborative work (Book of Han, Nujie) all indicate
+        strong motivation for meaningful intellectual partnership and professional
+        bonding.
+    autonomy:
+      baseline: 0.65
+      justification: While Ma Rong 'deferred to Ban Zhao's authority without apparent
+        resistance,' he maintained his own scholarly identity and was chosen as successor
+        specifically for transmitting methodological commitments forward. This suggests
+        moderate autonomy drive—he valued intellectual partnership over dominance,
+        yet actively shaped intellectual direction as collaborator rather than subordinate.
+  caps_patterns:
+  - pattern: Intellectual mastery opportunity → recognition of superior knowledge
+      → Engaged collaboration with deference to expertise
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      mastery: 0.85
+      competence_recognition: 0.8
+      acceptance: 0.75
+      modeling_observed: 0.7
+  - pattern: Exposure to innovative methodological framework → intellectual challenge
+      → Active apprenticeship and integration of method
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      mastery: 0.82
+      performance_judged: 0.7
+      agency_granted: 0.65
+      modeling_observed: 0.8
+  - pattern: Collaborative scholarly problem-solving with peer of demonstrated excellence
+      → sustained engagement → Deepened trust and reciprocal respect
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      secure_attachment: 0.75
+      acceptance: 0.8
+      mastery: 0.78
+      competence_recognition: 0.75
+  - pattern: Opportunity to transmit acquired knowledge and method to next generation
+      → agency in shaping intellectual tradition → Continued scholarly influence
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      agency_granted: 0.8
+      mastery: 0.75
+      competence_recognition: 0.7
+      reward: 0.65
+  - pattern: Encounter with intellectually sophisticated woman scholar challenging
+      gender assumptions → perspective integration → Modified understanding of intellectual
+      capability boundaries
+    frequency: 2
+    confidence: 0.78
+    input_activations:
+      psychological_threat: 0.6
+      competence_recognition: 0.8
+      modeling_observed: 0.85
+      agency_granted: 0.7
+  behavioural_attractors:
+  - name: deference-as-strategic-positioning
+    description: Ma Rong adopts respectful, subordinate institutional stance while
+      maintaining complete intellectual autonomy and rigor in scholarly work.
+    trigger: Interaction with established authority figures, particularly female scholars
+      with demonstrated mastery; contexts where gender hierarchies create structural
+      asymmetries.
+    response: Explicit acknowledgment of mentor's authority combined with rigorous,
+      uncompromising scholarly contribution; refusal to perform intellectual subordination
+      despite social positioning.
+    strength: 0.85
+  - name: methodology-as-transmission-vector
+    description: Ma Rong gravitates toward understanding and extending scholarly methods
+      rather than merely collecting findings; actively teaches and spreads intellectual
+      approaches learned.
+    trigger: Exposure to sophisticated methodological frameworks; opportunities to
+      mentor students or collaborate; periods of scholarly consolidation.
+    response: Deliberate practice of transmitting method across generations; collaborative
+      articulation of historical/intellectual philosophy; documented contribution
+      to intellectual method transmission.
+    strength: 0.8
+  - name: intellectual-authenticity-over-hierarchy
+    description: Ma Rong prioritizes genuine scholarly engagement and mutual respect
+      over comfortable position-maintenance; challenges implicit gender assumptions
+      through demonstrated competence.
+    trigger: Situations where institutional hierarchy threatens to override intellectual
+      integrity; recognition of artificial constraints on women's intellectual work;
+      collaborative scholarship requiring mutual vulnerability.
+    response: Straightforward, unconditional professional respect regardless of gender;
+      willingness to work in asymmetric structures if intellectual substance remains
+      intact; active contribution to challenging gender-bound perceptions.
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: formative-apprenticeship
+      to: collaborative-partnership
+      period: circa 100-110 CE (approximate, over 10+ years)
+      trigger: Ma Rong matured intellectually; Ban Zhao developed deep trust after
+        years of observation; shifted from teacher-student hierarchy to genuine intellectual
+        peers working on Book of Han
+    - from: collaborative-partnership
+      to: intellectual-legacy
+      period: post-110 CE
+      trigger: Ma Rong internalizes Ban Zhao's methodological commitments and assumes
+        responsibility for transmitting them to his own students; relationship becomes
+        model for intellectual transmission across generations
+  - other_agent: Ma Rong's students
+    transitions:
+    - from: none
+      to: mentor-apprentice
+      period: post-110 CE (later career)
+      trigger: Ma Rong establishes himself as teacher, directly replicating the mentorship
+        model he experienced with Ban Zhao
+  goal_coherence:
+    summary: 'Ma Rong''s goal system centers on intellectual mastery, scholarly contribution,
+      and transmitting knowledge through mentorship. Primary goals include: (1) achieving
+      mastery in classical scholarship and historical methodology, (2) contributing
+      substantively to major intellectual works (Book of Han), (3) establishing himself
+      as a respected scholar, and (4) perpetuating intellectual methods through teaching.
+      These goals are deeply intertwined with his relationship with Ban Zhao, who
+      serves as both mentor and intellectual authority figure.'
+    conflicts:
+    - goals:
+      - establishing independent scholarly authority
+      - deferring to Ban Zhao's intellectual leadership
+      nature: Potential tension between developing autonomous scholarly voice and
+        maintaining deference to mentor; however, evidence suggests Ma Rong resolved
+        this through genuinely respecting Ban Zhao's superior intellect rather than
+        experiencing it as constraint.
+    synergies:
+    - goals:
+      - achieving mastery in scholarship
+      - contributing to Book of Han
+      nature: Collaborative contribution to major work serves as direct vehicle for
+        skill development and intellectual advancement.
+    - goals:
+      - establishing scholarly reputation
+      - transmitting methodology to students
+      nature: Becoming recognized scholar enables dissemination of learned methods
+        to next generation, creating legacy.
+    - goals:
+      - learning from Ban Zhao
+      - extending intellectual influence through students
+      nature: Direct apprenticeship relationship enables absorption of methodological
+        commitments that can be transmitted downstream.
+- id: enrichment-cao-cheng
+  entity_ref: Cao Cheng
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: As Ban Zhao's son, Cao Cheng was exposed to intellectual pursuits
+        and scholarly environments. However, the biographical record suggests his
+        curiosity was moderate and contextual rather than consuming. Ban Zhao's misreading
+        of his 'polite tolerance' for her intellectual passions indicates he did not
+        share her intense drive. His intellectual engagement appears selective rather
+        than intrinsically motivated across domains.
+    competence:
+      baseline: 0.72
+      justification: Cao Cheng achieved a provincial administrative posting, demonstrating
+        solid professional competence and career success. This baseline reflects functional
+        mastery in public service roles. However, there is no evidence of exceptional
+        achievement-striving or distinction beyond competent role performance, suggesting
+        his competence drive was well-developed but not exceptional.
+    affiliation:
+      baseline: 0.78
+      justification: The relationship record is characterized by 'mutual affection'
+        and deepening connection, particularly in Ban Zhao's final years. Cao Cheng
+        maintained connection with family despite intellectual pursuits (explicitly
+        noted as a contribution area). His willingness to host his mother during provincial
+        posting and the eventual relationship deepening suggests strong affiliation
+        orientation, though complicated by misattunement in earlier years.
+    autonomy:
+      baseline: 0.68
+      justification: Cao Cheng's pattern suggests moderate autonomy needs. He achieved
+        independent provincial posting and appears to have developed his own life
+        trajectory separate from his mother's intellectual ambitions. However, the
+        sustained parental pressure and his 'polite tolerance' suggest he did not
+        assert strong autonomy early. His later independence was achieved through
+        quiet differentiation rather than explicit autonomy assertion.
+  caps_patterns:
+  - pattern: Maternal projection of intellectual expectations → polite tolerance →
+      quiet disengagement while maintaining affection
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      modeling_observed: 0.85
+      controlled: 0.72
+      competence_recognition: 0.65
+      acceptance: 0.78
+  - pattern: Parental misattunement regarding son's interests → sustained relationship
+      maintenance despite mismatch → eventual deepening through acceptance shift
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      secure_attachment: 0.75
+      acceptance: 0.68
+      rejection: 0.35
+      agency_granted: 0.72
+  - pattern: Independent achievement in provincial administration → demonstration
+      of competence outside mother's sphere → maternal recognition and pride
+    frequency: 2
+    confidence: 0.79
+    input_activations:
+      mastery: 0.76
+      agency_granted: 0.8
+      competence_recognition: 0.74
+      acceptance: 0.72
+  - pattern: Family obligation during mother's visits → shift from intellectual pressure
+      to cherished relational moments → foundation of deepened connection
+    frequency: 2
+    confidence: 0.82
+    input_activations:
+      secure_attachment: 0.81
+      sharing: 0.75
+      reward: 0.78
+      agency_granted: 0.68
+  behavioural_attractors:
+  - name: quiet-tolerance-of-misunderstanding
+    description: Cao Cheng habitually accepts parental misinterpretation of his interests
+      and capacities without direct confrontation, maintaining the relationship through
+      polite engagement rather than authentic disclosure
+    trigger: Mother's projection of intellectual expectations; assumption that politeness
+      equals genuine interest
+    response: Tolerant participation in mother's scholarly pursuits; avoidance of
+      correction; maintenance of affection despite unmet expectations
+    strength: 0.85
+  - name: stability-through-provincial-distance
+    description: Cao Cheng's provincial posting appears to provide both literal and
+      emotional distance that allows the relationship to shift from active misunderstanding
+      to passive appreciation
+    trigger: Intensity of parental projection and unmet expectations in closer proximity
+    response: Acceptance of posting; hosting mother's visits; allowing relationship
+      to develop through presence rather than intellectual exchange
+    strength: 0.75
+  - name: embodiment-of-balanced-living
+    description: Cao Cheng's approach to life (maintaining family connections, valuing
+      presence over achievement) becomes increasingly attractive to his mother as
+      she recognizes her own imbalance
+    trigger: Ban Zhao's gradual realization of her missed equilibrium; envy of his
+      simpler satisfaction
+    response: Living authentically without performative achievement; modeling contentment
+      through modest provincial life
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: idealized_intellectual_partnership
+      to: mutual_misunderstanding
+      period: early_adulthood
+      trigger: Ban Zhao recognized her son's polite tolerance rather than genuine
+        passionate engagement with her intellectual pursuits
+    - from: mutual_misunderstanding
+      to: appreciation_through_presence
+      period: later_years
+      trigger: Ban Zhao's extended visit to Cao Cheng's provincial posting allowed
+        her to appreciate his life and choices on their own terms
+    - from: appreciation_through_presence
+      to: deepened_connection
+      period: final_years
+      trigger: Ban Zhao's shift from viewing Cao Cheng as intellectual heir to valuing
+        their personal relationship and family moments as life's substance
+  goal_coherence:
+    summary: Cao Cheng's goal system is primarily defined by his role as Ban Zhao's
+      son and the inheritor of her intellectual legacy, though biographical evidence
+      suggests he may have had different personal priorities. The central tension
+      involves Ban Zhao's projection of her scholarly ambitions onto him versus his
+      apparent preference for a more balanced life integrating family, provincial
+      service, and intellectual engagement at a measured pace.
+    conflicts:
+    - goals:
+      - Pursue intellectual passions (as Ban Zhao envisioned)
+      - Maintain authentic personal autonomy
+      nature: Ban Zhao's projection of her own scholarly intensity onto Cao Cheng
+        created misalignment between her expectations and his genuine inclinations;
+        he tolerated rather than embraced her intellectual framework
+    - goals:
+      - Meet mother's expectations for scholarly achievement
+      - Develop own definition of success
+      nature: Cao Cheng navigated between filial duty and personal authenticity, requiring
+        him to maintain affection while gently declining to fulfill Ban Zhao's hoped-for
+        intellectual partnership
+    synergies:
+    - goals:
+      - Maintain family connection
+      - Intellectual engagement
+      nature: Eventually Ban Zhao came to appreciate that Cao Cheng's balanced approach
+        to life—integrating provincial service, family presence, and measured intellectual
+        contribution—was itself a coherent lifestyle that did not require her validation
+    - goals:
+      - Fulfill filial duties
+      - Develop as a person
+      nature: Cao Cheng's willingness to host his mother during provincial visits
+        created a bridge where Ban Zhao could observe his life on his terms, leading
+        to her eventual shift from judgment to appreciation
+- id: enrichment-ban-biao
+  entity_ref: Ban Biao
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: Ban Biao pursued comprehensive historical scholarship (Hanshu
+        project), studied the Book of Documents, and explicitly taught intellectual
+        subjects to his children. His drive to understand and document the Former
+        Han Dynasty demonstrates sustained intellectual engagement and knowledge-seeking
+        behavior.
+    competence:
+      baseline: 0.82
+      justification: He initiated and led the Hanshu project, mastered classical texts
+        (Book of Documents), and was recognized as an authority sufficient to instruct
+        his children in rigorous scholarship. His intellectual standing enabled him
+        to frame family vocation around historical expertise.
+    affiliation:
+      baseline: 0.58
+      justification: While he maintained family bonds (married, three children, taught
+        them), his primary mode of connection was intellectual instruction rather
+        than emotional warmth. He expressed affection through scholarship and learning
+        rather than direct nurturing, suggesting moderate but instrumentalized affiliation
+        drives.
+    autonomy:
+      baseline: 0.72
+      justification: He self-directed the Hanshu project and chose scholarship as
+        a family vocation independent of court pressure. However, he remained embedded
+        in patriarchal structures (decisions about children's inheritance) and classical
+        education systems, suggesting strong but contextually-constrained autonomy.
+  caps_patterns:
+  - pattern: intellectual_demonstration → recognition_of_competence → sustained_engagement_and_instruction
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      achievement: 0.85
+      mastery: 0.8
+      competence_recognition: 0.78
+  - pattern: family_responsibility → affection_through_teaching → intellectual_mentoring_of_children
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      social: 0.72
+      modeling_observed: 0.75
+      acceptance: 0.65
+  - pattern: ambitious_scholarship_project → autonomy_drive → self-directed_historical_research
+    frequency: 5
+    confidence: 0.86
+    input_activations:
+      autonomy: 0.8
+      agency_granted: 0.72
+      mastery: 0.82
+  - pattern: mortality_awareness → project_incompletion → legacy_vulnerability → family_succession_anxiety
+    frequency: 2
+    confidence: 0.79
+    input_activations:
+      psychological_threat: 0.75
+      powerlessness: 0.68
+      reward_removal: 0.72
+  - pattern: unexpected_child_ability → positive_surprise → elevated_investment_in_that_child's_education
+    frequency: 2
+    confidence: 0.77
+    input_activations:
+      achievement: 0.8
+      competence_recognition: 0.75
+      mastery: 0.73
+  behavioural_attractors:
+  - name: scholarly-transmission
+    description: Consistently channeled family resources, attention, and instruction
+      toward historical and textual scholarship. Expressed affection and recognition
+      through intellectual mentorship rather than emotional display.
+    trigger: Recognition of intellectual ability or curiosity in family members; periods
+      of historical study or research
+    response: Intensive teaching; delegation of scholarly tasks; intellectual challenge
+      and rigor; inclusion in family historical projects
+    strength: 0.85
+  - name: incomplete-work-anxiety
+    description: Demonstrated tension between the ambition of historical scholarship
+      and the finitude of individual life. Never fully resolved the gap between project
+      scope and personal completion.
+    trigger: Awareness of mortality; lack of progress on Hanshu; recognition that
+      work may pass to heirs
+    response: Intensified engagement with family training; delegation of scholarly
+      responsibility to children; possible anxious acceleration of work
+    strength: 0.75
+  - name: merit-based-recognition
+    description: Showed surprise and particular attention when children demonstrated
+      exceptional intellectual ability, as if merit-based achievement (rather than
+      birth order or expectation) was the true measure of worth.
+    trigger: Unexpected intellectual achievement by children, particularly daughters
+      or younger heirs
+    response: Increased investment in teaching; inclusion in scholarly work; recognition
+      and sometimes elevation above conventional expectations
+    strength: 0.7
+- id: enrichment-book-of-han
+  entity_ref: Book of Han
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: The Book of Han represents a monumental intellectual endeavor
+        requiring sustained scholarly investigation, compilation of historical records,
+        and analytical synthesis. As a project exemplifying contribution to intellectual
+        work, it reflects a creator system driven by deep inquiry into historical
+        truth and comprehensive knowledge documentation.
+    competence:
+      baseline: 0.9
+      justification: 'The project demanded exceptional technical and scholarly mastery
+        across multiple domains: historiography, mathematics, literary composition,
+        and institutional navigation. Ban Zhao''s decades of sophisticated mathematical
+        and intellectual work, combined with Ma Rong and Ban Gu''s contributions,
+        demonstrates baseline orientation toward demonstrating and refining expertise
+        at the highest level.'
+    affiliation:
+      baseline: 0.65
+      justification: While the project involved collaboration (Ban Zhao, Ban Gu, Ma
+        Rong) and imperial championing by Emperor He, the persistent conflict around
+        attribution and Ban Zhao's isolated struggle with misattribution suggest affiliation
+        needs were secondary to achievement drives. The eventual compartmentalization
+        of identity indicates relationship maintenance was sacrificed for intellectual
+        goals.
+    autonomy:
+      baseline: 0.75
+      justification: The project required navigating institutional constraints (imperial
+        patronage, gender-based scholarly exclusion) while maintaining intellectual
+        agency. Ban Zhao's development of a 'hybrid path combining intellectual work
+        with political influence' indicates autonomy was actively asserted within
+        structural constraints rather than freely available.
+  caps_patterns:
+  - pattern: competence_recognition → attribution_violation → PERSISTENT_ANGER_UNRESOLVED
+    frequency: 5
+    confidence: 0.95
+    input_activations:
+      competence_recognition: 0.95
+      performance_judged: 0.9
+      betrayal: 0.85
+      psychological_threat: 0.8
+  - pattern: intellectual_mastery_opportunity → compartmentalization_activation →
+      DUAL_CONSCIOUSNESS_SUSTAINED
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      mastery: 0.9
+      agency_granted: 0.6
+      controlled: 0.75
+      choice_available: 0.65
+  - pattern: institutional_constraint → strategic_influence_seeking → POLITICAL_INTELLECTUAL_HYBRID
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      controlled: 0.8
+      powerlessness: 0.6
+      dominance: 0.65
+      agency_granted: 0.7
+  - pattern: collaborative_intellectual_work → knowledge_transmission_priority → METHODOLOGICAL_CONTINUITY
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      mastery: 0.85
+      sharing: 0.75
+      acceptance: 0.65
+      competence_recognition: 0.8
+  - pattern: decades_of_unrecognized_labor → misattribution_permanence → CHRONIC_UNRESOLVED_GRIEVANCE
+    frequency: 5
+    confidence: 0.93
+    input_activations:
+      reward_removal: 0.9
+      betrayal: 0.9
+      abandonment: 0.75
+      psychological_threat: 0.85
+  behavioural_attractors:
+  - name: institutionalised-scholarship
+    description: Sustained engagement with large-scale collaborative intellectual
+      projects under imperial patronage, translating personal scholarship into documented,
+      transmissible methodology.
+    trigger: Access to resources, court favour, opportunity to structure knowledge
+      systematically
+    response: Intensive, methodical work extending across years; careful documentation
+      of processes; mentoring of successors to embed intellectual approach in institutional
+      practice
+    strength: 0.9
+  - name: defiant-attribution-consciousness
+    description: Heightened attention to and reaction against erasure or misattribution
+      of intellectual work; oscillation between detailed documentation efforts and
+      unmanaged anger when efforts prove insufficient.
+    trigger: Observation of sole attribution to male collaborators; historical record
+      consolidation omitting female contribution; awareness of institutional bias
+    response: 'Initially: increased documentation, explicit mentoring, attempts to
+      establish methodological lineage; ultimately: persistent unresolved anger, inability
+      to prevent or remedy historical distortion'
+    strength: 0.85
+  - name: compartmentalised-positioning
+    description: Strategic navigation between intellectual authenticity and political/institutional
+      necessity; maintaining sophisticated scholarly work while functioning within
+      court hierarchies and gender constraints.
+    trigger: Need to preserve intellectual work amid institutional limitations; requirement
+      to operate within existing power structures to access resources
+    response: 'Dual-consciousness operation: authoritative scholarship paired with
+      strategic deference; leverage of court relationships to protect work while maintaining
+      necessary social positioning'
+    strength: 0.8
+- id: enrichment-empress-dowager-deng
+  entity_ref: Empress Dowager Deng
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Empress Dowager Deng pursued systematic governance reform and
+        intellectual partnership with Ban Zhao. Her engagement with historical patterns,
+        court dynamics, and policy implementation suggests active inquiry into how
+        to exercise power effectively. However, her focus is instrumentally directed
+        toward governance goals rather than pure epistemic exploration.
+    competence:
+      baseline: 0.89
+      justification: Central to her identity and legacy. She pursued 'competent and
+        just governance' as an explicit goal, executed 15-year regency, and was recognized
+        by Ban Zhao as a model of capable female rule. Her entire biographical narrative
+        is organized around demonstrating and exercising competence in a contested
+        domain.
+    affiliation:
+      baseline: 0.58
+      justification: She built strategic intellectual partnership with Ban Zhao and
+        maintained court relationships necessary for governance. However, the relational
+        dynamic appears instrumental—designed to consolidate support and translate
+        policy rather than driven by intrinsic affiliative needs. She operates within
+        necessary relational networks but is not primarily motivated by connection.
+    autonomy:
+      baseline: 0.76
+      justification: Her regency itself represents assertion of agency in a constrained
+        domain. She pursued governance autonomously despite systemic opposition to
+        female rule. However, her autonomy operated within structural limits—she was
+        a Dowager Empress, not reigning independently, suggesting her autonomy drive
+        is high but enacted within carefully navigated constraints.
+  caps_patterns:
+  - pattern: competence_recognition → system_endorsement → GOVERNANCE_ASSERTION
+    frequency: 5
+    confidence: 0.91
+    input_activations:
+      competence_recognition: 0.88
+      mastery: 0.85
+      agency_granted: 0.72
+      social_threat: 0.45
+  - pattern: male_opposition → prejudice_encountered → STRATEGIC_COLLABORATION
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      social_threat: 0.78
+      psychological_threat: 0.65
+      exclusion: 0.72
+      controlled: 0.68
+      acceptance: 0.55
+  - pattern: governance_challenge → intellectual_analysis → COMPETENCE_DEMONSTRATION
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      mastery: 0.82
+      performance_judged: 0.8
+      competence_recognition: 0.76
+      achievement: 0.79
+      agency_granted: 0.68
+  - pattern: ideological_resistance → capability_evidence → PERSISTENCE_IN_ROLE
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      psychological_threat: 0.73
+      social_threat: 0.75
+      mastery: 0.71
+      performance_judged: 0.7
+      autonomy: 0.74
+  - pattern: trusted_advisor_available → intellectual_delegation → SHARED_GOVERNANCE_MODEL
+    frequency: 4
+    confidence: 0.79
+    input_activations:
+      secure_attachment: 0.68
+      acceptance: 0.65
+      competence_recognition: 0.8
+      mastery: 0.72
+      affiliation: 0.62
+  behavioural_attractors:
+  - name: competence-as-legitimacy
+    description: Consistently pursues demonstration of capable, just governance as
+      the primary means to validate female regency and overcome resistance.
+    trigger: Challenges to female authority or institutional skepticism about women's
+      capacity to rule
+    response: Intensified focus on administrative excellence, merit-based appointments,
+      careful policy implementation to prove worth through results
+    strength: 0.85
+  - name: intellectual-partnership-cultivation
+    description: Actively seeks out and deepens relationships with trusted intellectual
+      advisors (like Ban Zhao) who can bridge between her authority and male-dominated
+      court structures.
+    trigger: Need to influence or persuade male officials; desire to extend effective
+      governance reach
+    response: Invests in advisory relationships, creates spaces for collaborative
+      intellectual work, uses advisors as translators and intermediaries
+    strength: 0.8
+  - name: strategic-visibility-modulation
+    description: Carefully calibrates public visibility and direct authority display—sometimes
+      prominent, sometimes working through advisors—to manage ideological backlash.
+    trigger: Rising resistance to female rule; perception that direct authority is
+      being questioned
+    response: Adjusts between direct governance action and behind-the-scenes influence;
+      relies more heavily on intermediaries when opposition intensifies
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: formal court hierarchy
+      to: trusted intellectual partnership
+      period: early-regency
+      trigger: recognition of Ban Zhao's intellectual acuity and political sophistication;
+        shared commitment to competent governance
+    - from: trusted intellectual partnership
+      to: close advisory relationship with mutual influence
+      period: mid-regency (15 years)
+      trigger: sustained collaboration on policy, demonstrated reliability, and Ban
+        Zhao's development as intermediary between female regent and male officials
+  - other_agent: Ban Gu
+    transitions:
+    - from: court official
+      to: influenced subordinate
+      period: regency period
+      trigger: Empress Dowager Deng's authority and intellectual influence over court
+        and administration
+  - other_agent: Han imperial court (male officials)
+    transitions:
+    - from: potential supporters
+      to: ideological resistors
+      period: regency period
+      trigger: ongoing presence of female authority challenges traditional power distribution;
+        institutional sexism outweighs recognition of competent governance
+  goal_coherence:
+    summary: Empress Dowager Deng's primary goal is to establish and maintain competent,
+      just governance through female regency at the Han imperial court. This goal
+      is intrinsically tied to her identity and embodies a vision of female rule as
+      both legitimate and effective. The goal system reflects a commitment to demonstrating
+      that gender does not determine administrative capability.
+    conflicts:
+    - goals:
+      - Promote competent and just governance through female regency
+      - Maintain political stability and male court acceptance
+      nature: 'Structural conflict: advancing female regency threatens traditional
+        patriarchal power structures, creating resistance from male officials whose
+        cooperation is necessary for effective governance. The more visibly successful
+        the female regency, the greater the ideological backlash.'
+    synergies:
+    - goals:
+      - Promote competent and just governance through female regency
+      - Embody female rule
+      nature: 'Reinforcing synergy: competent governance serves as empirical proof
+        of female capability, strengthening the legitimacy and visibility of female
+        rule as a viable model.'
+- id: enrichment-cao-shishu
+  entity_ref: Cao Shishu
+  drive_baselines:
+    curiosity:
+      baseline: 0.45
+      justification: As a figure known primarily through his relationship to Ban Zhao
+        rather than independent biographical record, Cao Shishu shows modest curiosity.
+        He is characterized as 'steady' and 'decent'—traits suggesting stability and
+        adherence to social norms rather than intellectual exploration. The absence
+        of records of independent scholarly or cultural pursuits suggests curiosity
+        was present but not a dominant motivational axis.
+    competence:
+      baseline: 0.55
+      justification: Cao Shishu's steadiness and the respect Ban Zhao held for him
+        suggest adequate social and personal competence. He appears to have successfully
+        navigated Han Dynasty social expectations and maintained a marriage with a
+        woman of scholarly family. However, he left no independent legacy of mastery
+        or achievement, indicating competence was functional rather than striving.
+    affiliation:
+      baseline: 0.7
+      justification: His success in an arranged marriage and Ban Zhao's respect for
+        him indicate genuine relational capacity. He fulfilled the role of husband
+        in a way that generated lasting emotional connection rather than indifference.
+        The fact that Ban Zhao mourned him as 'decent' and refused remarriage suggests
+        he created meaningful attachment, placing affiliation as a stable baseline
+        drive.
+    autonomy:
+      baseline: 0.35
+      justification: Cao Shishu operated within rigid Han Dynasty patriarchal and
+        social structures with no recorded resistance or deviation. His role appears
+        to have been acceptance of prescribed position rather than active assertion
+        of agency. His early death also precluded extended autonomy expression. The
+        drive appears subordinate to social conformity.
+  caps_patterns:
+  - pattern: social_role_activation → normative_behavior → acceptance_in_marriage
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      acceptance: 0.75
+      modeling_observed: 0.6
+      reward: 0.65
+  - pattern: relational_stability → emotional_investment → spouse_attachment
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      secure_attachment: 0.7
+      reward: 0.7
+      affiliation: 0.75
+  - pattern: structured_social_context → conformity → stability_maintenance
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      controlled: 0.65
+      modeling_observed: 0.7
+      reward: 0.6
+  behavioural_attractors:
+  - name: mourning-through-devotion
+    description: Transform grief and guilt into scholarly and filial obligation; channel
+      emotional pain into intellectual work and family service
+    trigger: Death of spouse; recognition of widowhood's freedom; guilt about personal
+      benefit from loss
+    response: Increased dedication to written works, family legacy, and intellectual
+      pursuits; reframing husband's memory as motivating force; refusing remarriage
+      as act of fidelity
+    strength: 0.85
+  - name: respect-over-passion
+    description: Privilege steady, dependable relationships over emotional intensity;
+      value stability and reliability as grounds for commitment
+    trigger: Marital or intimate relationships; evaluation of human character
+    response: Cultivate appreciation for husband's steadiness; maintain loyalty based
+      on respect rather than romantic attachment; sustain commitment through duty
+      rather than affect
+    strength: 0.75
+  - name: paradox-integration
+    description: 'Hold contradictory truths simultaneously: grief and freedom, guilt
+      and gratification, public achievement and private meaning'
+    trigger: Reflection on major life transitions; examination of personal motivations;
+      assessment of life's substance
+    response: Acknowledge both poles without resolving tension; find intellectual
+      and spiritual sophistication in ambivalence; use complexity as source of wisdom
+    strength: 0.7
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: arranged-formation
+      to: established-respect
+      period: early marriage (around age 14 onwards)
+      trigger: Ban Zhao's initial obedience developing into genuine respect for his
+        steadiness
+    - from: established-respect
+      to: terminated-by-death
+      period: late twenties/early thirties of Ban Zhao
+      trigger: Cao Shishu's death
+  goal_coherence:
+    summary: Cao Shishu's goal system centers on being a steady, reliable husband
+      and maintaining family stability. As a historical figure known primarily through
+      Ban Zhao's perspective, his goals appear focused on fulfilling his role as spouse
+      and providing the security and respect that Ban Zhao valued in their marriage.
+    conflicts: []
+    synergies:
+    - goals:
+      - being a steadfast husband
+      - providing family stability
+      nature: Direct reinforcement—steadiness enables stability and fulfills marital
+        duty
+- id: enrichment-dou-xian
+  entity_ref: Dou Xian
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: As a military general and political operator in the Han court,
+        Dou Xian would need to understand court dynamics, intelligence about rivals,
+        and strategic information. However, his drive appears more instrumental (curiosity
+        serving power) than intrinsic. The relational focus suggests curiosity is
+        subordinate to competence and autonomy drives.
+    competence:
+      baseline: 0.9
+      justification: Dou Xian accumulated substantial military and political power,
+        commanding military campaigns and wielding influence over the young Emperor
+        He. His entire trajectory reflects high achievement orientation and mastery-seeking.
+        The collaborative relationship with Ban Gu and his championing of the emperor
+        both evidence competence assertion.
+    affiliation:
+      baseline: 0.4
+      justification: While Dou Xian maintained strategic relationships (sibling bond
+        with Empress Dowager, collaboration with Ban Gu, influence over Emperor He),
+        these appear instrumentally motivated rather than authentically relational.
+        No evidence of emotional intimacy or genuine connection. The relationships
+        serve power consolidation, not belonging.
+    autonomy:
+      baseline: 0.85
+      justification: Dou Xian's core motivation centered on control and independence.
+        He wielded significant agency during Emperor He's youth, blocked potential
+        competitors (Ban Gu ultimately), and resisted subordination. His suicide when
+        Emperor He matured and autonomy was removed suggests autonomy was foundational
+        to his self-concept.
+  caps_patterns:
+  - pattern: youth_of_emperor → power_vacuum_opportunity → AGGRESSIVE_POWER_CONSOLIDATION
+    frequency: 5
+    confidence: 0.95
+    input_activations:
+      agency_granted: 0.9
+      competence_recognition: 0.85
+      mastery: 0.8
+      dominance: 0.9
+  - pattern: emperor_maturation → loss_of_control → ESCALATING_AUTONOMY_DEFENSE
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      controlled: 0.9
+      powerlessness: 0.85
+      psychological_threat: 0.8
+      reward_removal: 0.85
+  - pattern: potential_rival_threat → competitive_threat_perception → PREEMPTIVE_BLOCKING
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      competition: 0.85
+      dominance: 0.75
+      social_threat: 0.8
+      mastery: 0.65
+  - pattern: strategic_ally_presentation → instrumental_relationship_formation → COLLABORATION_FOR_POWER
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.75
+      mastery: 0.7
+      acceptance: 0.5
+      modeling_observed: 0.6
+  - pattern: family_advantage_visibility → kinship_leverage → POLITICAL_RESOURCE_EXTRACTION
+    frequency: 3
+    confidence: 0.75
+    input_activations:
+      abundance: 0.8
+      dominance: 0.75
+      competence_recognition: 0.7
+      agency_granted: 0.75
+  - pattern: total_autonomy_loss_inevitability → existential_control_loss → FINAL_AUTONOMY_ASSERTION
+    frequency: 1
+    confidence: 0.9
+    input_activations:
+      powerlessness: 0.95
+      controlled: 0.95
+      psychological_threat: 0.95
+      reward_removal: 0.9
+  behavioural_attractors:
+  - name: consolidation-through-patronage
+    description: Attracted individuals of talent and intellect into his bureaucratic
+      sphere, likely to both benefit from their abilities and control their influence
+    trigger: Availability of talented officials; periods of institutional power
+    response: Recruit capable subordinates, provide opportunities and advancement,
+      but maintain ultimate authority
+    strength: 0.85
+  - name: elimination-of-intellectual-threat
+    description: Actively blocked or contained scholars and historians whose independent
+      status or voice might challenge his narrative or authority
+    trigger: Recognition of intellectual figures with autonomous influence or critical
+      perspective
+    response: Restrict positions, limit access to power, prevent advancement or publication
+    strength: 0.8
+  - name: dependency-on-institutional-structures
+    description: Leveraged existing power structures (the regency, the military hierarchy,
+      court positions) rather than building independent bases of power
+    trigger: Transition to formal bureaucratic office; reliance on familial status
+    response: Maximize authority within existing institutions rather than develop
+      alternative power sources
+    strength: 0.75
+- id: enrichment-women-s-education
+  entity_ref: women's education
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: Women's education as a concept emerged from and continues to
+        generate profound intellectual inquiry—the core memories show persistent grappling
+        with fundamental contradictions about education's nature and purpose. The
+        concept itself embodies the question of whether education transforms consciousness
+        and identity.
+    competence:
+      baseline: 0.78
+      justification: The concept is pursued through demonstration of intellectual
+        capability (Ban Zhao's own scholarship, the Nujie framework). Competence is
+        both a means and an end—education develops competence, and competence validates
+        the pursuit of education despite systemic constraints.
+    affiliation:
+      baseline: 0.72
+      justification: 'The concept bridges toward domestic harmony and social cohesion
+        as a stated instrumental goal. However, the memories reveal tension: affiliation-seeking
+        (harmony) conflicts with authenticity-seeking (intellectual truth). The concept
+        maintains affiliation as rhetorical frame while harboring doubt about its
+        sufficiency.'
+    autonomy:
+      baseline: 0.81
+      justification: 'Women''s education is fundamentally about agency and self-determination—the
+        ability to think, choose, and act independently. The concept contains inherent
+        tension: it requires operating within systemic constraints while pursuing
+        liberation from those constraints. Memories show acute distress at this paradox.'
+  caps_patterns:
+  - pattern: intellectual_contradiction → curiosity_activation → deepened_inquiry_despite_moral_conflict
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      achievement: 0.85
+      autonomy: 0.78
+      psychological_threat: 0.65
+  - pattern: systemic_constraint → autonomy_threat → dual_advocacy_strategy
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      controlled: 0.9
+      powerlessness: 0.7
+      agency_granted: 0.6
+      psychological_threat: 0.75
+  - pattern: competence_demonstration → affiliation_conflict → legacy_integration
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      competence_recognition: 0.88
+      acceptance: 0.65
+      exclusion: 0.7
+      mastery: 0.82
+  - pattern: moral_distress_at_constraint → intellectual_persistence → transformation_despite_framing
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      psychological_threat: 0.8
+      aversive_removal: 0.65
+      agency_granted: 0.55
+      choice_available: 0.6
+  - pattern: authenticity_doubt → public_advocacy_continuation → private_epistemic_reserve
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      psychological_threat: 0.72
+      controlled: 0.78
+      agency_granted: 0.5
+      reward: 0.62
+  behavioural_attractors:
+  - name: instrumental-advocacy-compromise
+    description: Strategic framing of women's education as serving existing social
+      structures (domestic harmony) rather than challenging them, in order to gain
+      institutional acceptance and access.
+    trigger: Confrontation with systemic resistance to women's education; recognition
+      that ideological purity forecloses practical possibility.
+    response: Reframe educational argument within acceptable social logic; advocate
+      for women's capability in service of family/state rather than individual autonomy.
+    strength: 0.85
+  - name: embodied-demonstration-over-argument
+    description: 'Response to unresolvable contradictions in textual advocacy: lead
+      through example rather than treatise; demonstrate women''s intellectual capacity
+      through one''s own life and teaching.'
+    trigger: Recognition that theoretical argument cannot contain or resolve the fundamental
+      tension between education and constraint.
+    response: Channel intellectual energy into teaching, scholarship, and personal
+      exemplification rather than into resolving contradictions theoretically.
+    strength: 0.8
+  - name: witnessing-and-distress-integration
+    description: Acknowledgment of the psychological cost of education without attempting
+      to minimize or deny it; integration of witnessing others' suffering into ongoing
+      commitment to educational work.
+    trigger: Observing newly educated women's acute awareness of their constraints;
+      recognition that education brings both clarity and pain.
+    response: Continue educational advocacy while holding awareness of its paradoxical
+      effects; refuse false comfort narratives while persisting in the work.
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: abstract principle
+      to: lived contradiction
+      period: Throughout Ban Zhao's life
+      trigger: Personal experience of education's transformative power coupled with
+        observation of systemic constraints and the distress transformation causes
+    - from: strategic justification
+      to: philosophical doubt
+      period: Post-Nujie composition
+      trigger: Recognition that the domestic harmony argument was instrumental positioning
+        rather than sufficient intellectual truth
+    - from: private doubt
+      to: embodied legacy
+      period: Final synthesis
+      trigger: Integration of contradiction through personal exemplification rather
+        than rhetorical resolution
+  - other_agent: Nujie
+    transitions:
+    - from: strategic vehicle
+      to: constrained instrument
+      period: Throughout composition and legacy
+      trigger: The text advocates for education-for-harmony, but Ban Zhao's private
+        reflections reveal awareness of this as compromise, not truth
+  goal_coherence:
+    summary: 'Women''s education as a concept serves multiple, partially conflicting
+      purposes: instrumental domesticity (harmony within patriarchal structures),
+      intellectual transformation (liberation of mind), and systemic resistance (creating
+      capable women despite constraints). The core tension is between education-for-accommodation
+      versus education-for-transcendence.'
+    conflicts:
+    - goals:
+      - Advocate for women's education as instrumental to domestic harmony
+      - Create intellectually capable women despite systemic constraints
+      nature: Fundamental contradiction between justifying women's education within
+        patriarchal frameworks (harmony) versus cultivating genuine intellectual capacity
+        that may exceed or resist those frameworks
+    - goals:
+      - women's education
+      - domestic harmony
+      nature: Education intellectually transforms subjects; transformation may destabilize
+        rather than harmonize domestic arrangements, creating acute psychological
+        distress
+    synergies:
+    - goals:
+      - women's education
+      - intellectual transformation through education
+      nature: Education necessarily produces transformation; these are mutually reinforcing
+        aspects of the same phenomenon
+    - goals:
+      - Create intellectually capable women despite systemic constraints
+      - intellectual transformation through education
+      nature: Both involve actualizing women's cognitive potential; constraint-navigation
+        and transformation are synergistic processes
+- id: enrichment-hanshu
+  entity_ref: Hanshu
+  drive_baselines:
+    curiosity:
+      baseline: 0.92
+      justification: Hanshu is fundamentally a knowledge-creation project driven by
+        systematic historical inquiry. The project's core purpose is to comprehensively
+        document and understand the Former Han dynasty through exhaustive research,
+        source verification, and chronological reconstruction. This represents extreme
+        curiosity operationalized as institutional scholarship.
+    competence:
+      baseline: 0.89
+      justification: 'The project demonstrates sustained mastery-orientation across
+        three generations of the Ban family. Each contributor (Ban Biao, Ban Gu, Ban
+        Zhao) added specialized competencies: original research design, administrative-historical
+        expertise, and textual verification. The work''s survival through imperial
+        scrutiny and eventual sponsorship validates the technical excellence embedded
+        in the project.'
+    affiliation:
+      baseline: 0.71
+      justification: While primarily a scholarly endeavor, Hanshu is fundamentally
+        a family enterprise requiring trust, collaboration, and shared commitment
+        across Ban Biao, Ban Gu, and Ban Zhao. The project's continuation through
+        crisis (Ban Biao's death, Ban Gu's arrest) demonstrates strong relational
+        bonds. Imperial championing adds institutional affiliation dimension.
+    autonomy:
+      baseline: 0.62
+      justification: 'Hanshu operates under structural constraints: initial dependence
+        on imperial context for legitimacy, the arrest incident revealing state vulnerability
+        to political denunciation, and ultimate reliance on Emperor Ming''s favor.
+        However, the family''s private scholarship during Ban Gu''s detention and
+        Ban Zhao''s autonomous contributions to editing suggest meaningful agency
+        within constraints. Not fully autonomous but not entirely controlled.'
+  caps_patterns:
+  - pattern: intellectual_mastery_opportunity → sustained_commitment → expansive_knowledge_work
+    frequency: 5
+    confidence: 0.95
+    input_activations:
+      mastery: 0.95
+      competence_recognition: 0.88
+      agency_granted: 0.79
+  - pattern: intergenerational_knowledge_transfer → familial_obligation → continued_scholarship_despite_barriers
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      secure_attachment: 0.85
+      modeling_observed: 0.88
+      acceptance: 0.8
+  - pattern: political_threat_to_scholarship → crisis_activation → resilience_through_family_protection
+    frequency: 3
+    confidence: 0.9
+    input_activations:
+      social_threat: 0.92
+      psychological_threat: 0.87
+      controlled: 0.88
+      secure_attachment: 0.76
+  - pattern: institutional_legitimacy_withdrawal → vulnerability_exposure → dependence_on_patronage
+    frequency: 2
+    confidence: 0.88
+    input_activations:
+      reward_removal: 0.84
+      powerlessness: 0.79
+      social_threat: 0.81
+      abundance: 0.0
+  - pattern: imperial_validation → resource_abundance → project_completion_enablement
+    frequency: 2
+    confidence: 0.91
+    input_activations:
+      reward: 0.93
+      competence_recognition: 0.89
+      abundance: 0.9
+      aversive_removal: 0.85
+  behavioural_attractors:
+  - name: transgenerational-knowledge-transfer
+    description: The project operates as a relay system where incomplete work automatically
+      passes to the next generation of family scholars, with each contributor assuming
+      responsibility for advancement and completion.
+    trigger: Incapacity or death of primary steward; unfinished scholarly work remains
+      within family domain
+    response: Successor inherits both materials and authority; resumes work with accumulated
+      refinements and new contributions
+    strength: 0.95
+  - name: vulnerability-to-political-arbitrage
+    description: Private scholarly work remains under constant threat from state scrutiny;
+      security depends on demonstrating value to those in power rather than on independent
+      institutional protection.
+    trigger: Court denunciation; confiscation of private manuscripts; criminalization
+      of historiography without official sanction
+    response: Crisis becomes opportunity for imperial endorsement; confiscated work
+      attracts patronage through demonstrated quality; vulnerability converts to institutional
+      protection
+    strength: 0.85
+  - name: emotional-investment-in-intellectual-continuity
+    description: Hanshu evokes deep emotional responses from contributors; completion
+      is experienced not as abstract scholarly goal but as family vindication and
+      personal liberation.
+    trigger: Threats to project (arrest, seizure, uncertainty about continuation);
+      reversals in legal status
+    response: Intense emotional investment; weeping, relief, collective commitment
+      to preservation; scholarly work becomes inseparable from family honor
+    strength: 0.8
+- id: enrichment-misattribution
+  entity_ref: Misattribution
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: Misattribution as a concept emerges from systematic observation
+        of patterns in intellectual labor and credit allocation. The related memories
+        show Ban Zhao moving from emotional reactivity to 'clinical detachment' and
+        'deepest investigation,' indicating sustained analytical engagement with understanding
+        the mechanism rather than mere experience of it.
+    competence:
+      baseline: 0.65
+      justification: Misattribution represents a threat to competence recognition
+        and intellectual validation. The concept itself is defined through failed
+        or thwarted competence acknowledgment—the drive is present as a negative valence
+        (what should be recognized but isn't), making competence a central organizing
+        principle.
+    affiliation:
+      baseline: 0.45
+      justification: Misattribution involves social dynamics (court officials, male
+        mediation, scholarly attribution), but as a concept it describes fracture
+        in affiliation rather than its presence. The pattern shows institutional and
+        relational mechanisms that undermine belonging and collaborative credit.
+    autonomy:
+      baseline: 0.7
+      justification: Misattribution is fundamentally about loss of agency in narration
+        and authorship. The concept centers on how intellectual work becomes appropriated,
+        credited to others, or mediated through male gatekeepers—making autonomy violation
+        the core structural feature.
+  caps_patterns:
+  - pattern: competence_recognition failure → awareness_of_institutional_erasure →
+      CLINICAL_DETACHMENT
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      competence_recognition: 0.0
+      performance_judged: 0.85
+      exclusion: 0.8
+      controlled: 0.75
+  - pattern: intellectual_authorship_contested → male_mediation_activated → AUTONOMY_VIOLATION
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      controlled: 0.85
+      powerlessness: 0.8
+      exclusion: 0.75
+      reward_removal: 0.7
+  - pattern: repeated_attribution_erasure → habituation_mechanism → EMOTIONAL_BLUNTING
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      reward_removal: 0.85
+      psychological_threat: 0.7
+      exclusion: 0.65
+      abandonment: 0.6
+  - pattern: societal_institutionalization_of_misattribution → normalization → SYSTEMIC_ANALYSIS
+    frequency: 4
+    confidence: 0.8
+    input_activations:
+      modeling_observed: 0.8
+      controlled: 0.75
+      exclusion: 0.7
+      social_threat: 0.65
+  behavioural_attractors:
+  - name: pursuit-despite-erasure
+    description: Ban Zhao continues intellectual work (Book of Han, scholarship) even
+      as it is systematically misattributed to male relatives or mediated through
+      male authority structures.
+    trigger: Recognition that work will be attributed elsewhere; structural barriers
+      to sole female attribution
+    response: Persist in contribution; focus on the work itself rather than attribution;
+      create frameworks (like guidance texts) that cannot be easily misattributed
+    strength: 0.85
+  - name: emotional-modulation-over-time
+    description: 'Automatic adjustment of emotional response to misattribution as
+      a coping mechanism: acute anger → softened resentment → clinical detachment,
+      reducing the psychological cost of repeated harm.'
+    trigger: Each repeated instance of misattribution; accumulation of erasure over
+      decades
+    response: Gradual numbing and cognitive reframing; shift from anger toward systems
+      understanding; possible dissociation from outcome
+    strength: 0.78
+  - name: defiance-through-documentation
+    description: When misattribution becomes severe or threatens legacy, produce explicit
+      records (Lessons for Women, notes on authorship) that make erasure more difficult.
+    trigger: Risk of complete erasure; institutional attribution to others; threat
+      to intellectual legacy
+    response: Create self-authored, self-attributed work that documents her own voice
+      and contribution; assert authorship through form itself
+    strength: 0.72
+- id: enrichment-complete-the-book-of-han
+  entity_ref: Complete the Book of Han
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: The goal involves mastering complex astronomical tables and chronological
+        systems, requiring sustained intellectual inquiry into historical documentation
+        and verification methods. This is a knowledge-intensive scholarly pursuit.
+    competence:
+      baseline: 0.9
+      justification: The goal explicitly emphasizes 'rigorous verification and precision'
+        and 'scholarly excellence.' Both Ban Gu and Ban Zhao pursued this goal with
+        demonstrated mastery of historiography and technical knowledge systems.
+    affiliation:
+      baseline: 0.65
+      justification: While the goal involves collaboration between Ban Gu and Ban
+        Zhao (suggesting relational investment), the primary driver is individual
+        scholarly achievement. The affiliation motivation is present but secondary
+        to competence and autonomy drives.
+    autonomy:
+      baseline: 0.75
+      justification: The goal involves proving women's scholarly capacity and achieving
+        broader influence, suggesting resistance to external constraints on intellectual
+        authority. The pursuit represents self-directed intellectual agency despite
+        social limitations.
+  caps_patterns:
+  - pattern: competence_recognition → scholarly_excellence_pursuit → sustained_rigorous_verification
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      competence_recognition: 0.95
+      performance_judged: 0.85
+      mastery: 0.9
+      agency_granted: 0.6
+  - pattern: social_exclusion_threat → prove_women's_capacity → autonomous_scholarly_achievement
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      social_threat: 0.85
+      exclusion: 0.8
+      controlled: 0.7
+      agency_granted: 0.45
+  - pattern: task_complexity → mastery_motivation → precision_and_verification_focus
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      mastery: 0.95
+      performance_judged: 0.8
+      competence_recognition: 0.85
+      choice_available: 0.75
+  - pattern: collaborative_opportunity → shared_scholarly_goal → interdependent_excellence
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      acceptance: 0.75
+      modeling_observed: 0.7
+      competence_recognition: 0.8
+      mastery: 0.85
+  - pattern: legacy_contribution → broader_impact_pursuit → sustained_autonomy_assertion
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.9
+      agency_granted: 0.65
+      reward: 0.75
+      mastery: 0.85
+  behavioural_attractors:
+  - name: precision-as-proof
+    description: Channeling ambition into methodological excellence as a defense against
+      dismissal; using rigor to establish credibility
+    trigger: Confrontation with skepticism about women's scholarly abilities or the
+      legitimacy of one's work
+    response: Intensify verification processes, master technical systems (astronomy,
+      chronology), demonstrate mastery through precision
+    strength: 0.85
+  - name: collaborative-continuation
+    description: Willingness to inherit and complete work initiated by others (Ban
+      Gu) rather than abandoning it, suggesting commitment to intellectual legacy
+      over individual novelty
+    trigger: Incomplete scholarly projects requiring continuation or finishing
+    response: Assume responsibility; integrate predecessor's work into one's own effort;
+      treat completion as scholarly duty
+    strength: 0.8
+  - name: goal-multiplication
+    description: Framing a single intellectual achievement as serving multiple purposes
+      simultaneously—personal excellence, women's representation, historical influence
+    trigger: Opportunities to frame work as having broader social significance
+    response: Emphasize multivalent outcomes; link technical completion to larger
+      systemic challenges
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Ban Gu
+    transitions:
+    - from: collaborative_initiator
+      to: deceased_legacy_bearer
+      period: Before Ban Gu's death
+      trigger: Ban Gu's imprisonment and death; transition from active collaboration
+        to Ban Zhao inheriting the unfinished work
+  - other_agent: Ban Zhao
+    transitions:
+    - from: inactive_potential
+      to: active_continuator
+      period: Post Ban Gu death
+      trigger: Family obligation and scholarly commitment to complete Ban Gu's work;
+        recognition of Ban Zhao's unique capacity to continue the project
+  goal_coherence:
+    summary: 'The core goal is to complete the Book of Han, a monumental historical
+      compilation. This goal is pursued by both Ban Gu (initiator) and Ban Zhao (continuator
+      after Ban Gu''s death). The goal is supported by two instrumental sub-goals:
+      mastering astronomical tables and chronological systems, and achieving scholarly
+      excellence through rigorous verification and precision. Completion of the Book
+      of Han contributes to two higher-level goals: achieving broader impact and influence,
+      and proving women''s scholarly capacity (particularly relevant for Ban Zhao).
+      The goal system is well-integrated with strong synergies across all components.'
+    conflicts: []
+    synergies:
+    - goals:
+      - Complete the Book of Han
+      - Master astronomical tables and chronological systems
+      nature: Direct instrumental synergy—mastering technical systems is necessary
+        for accurate compilation of historical records
+    - goals:
+      - Complete the Book of Han
+      - Achieve scholarly excellence through rigorous verification and precision
+      nature: Direct instrumental synergy—rigorous verification methods ensure the
+        quality and credibility of the historical work
+    - goals:
+      - Complete the Book of Han
+      - Achieve broader impact and influence
+      nature: Consequential synergy—completing a major scholarly work naturally extends
+        one's intellectual influence and legacy
+    - goals:
+      - Complete the Book of Han
+      - Prove women's scholarly capacity
+      nature: Symbolic synergy—Ban Zhao's completion of the work after Ban Gu demonstrates
+        women's capability in rigorous scholarship, particularly significant given
+        the male-dominated academic environment of Han Dynasty China
+- id: enrichment-emperor-ming
+  entity_ref: Emperor Ming
+  drive_baselines:
+    curiosity:
+      baseline: 0.78
+      justification: Emperor Ming examined confiscated Hanshu manuscripts and was
+        impressed by their scholarly value, demonstrating active intellectual engagement.
+        His championing of both Ban Gu and the Hanshu text suggests genuine interest
+        in knowledge preservation and advancement. However, curiosity is instrumentalized
+        through state power rather than purely intrinsic.
+    competence:
+      baseline: 0.82
+      justification: His role as emperor and his ability to recognize scholarly merit,
+        make consequential decisions about manuscripts and personnel, and sponsor
+        intellectual work all reflect strong competence drive. The decision to release
+        Ban Gu and validate the Hanshu demonstrates discernment and authority exercised
+        with judgment.
+    affiliation:
+      baseline: 0.55
+      justification: While Emperor Ming demonstrates capacity to appreciate others'
+        work and facilitate Ban Zhao's relief through Ban Gu's release, his primary
+        motivations appear state-centered rather than relationship-centered. His championing
+        seems motivated by institutional value (Hanshu's importance) rather than personal
+        connection. Affiliation is present but subordinate to competence and autonomy
+        drives.
+    autonomy:
+      baseline: 0.89
+      justification: As emperor, Ming possesses ultimate decision-making authority.
+        His examination of manuscripts, choice to champion specific works, and power
+        to release political prisoners all reflect maximal autonomy. His motivations
+        are self-directed through imperial prerogative. The biographical record shows
+        no constraints on his agency in these scholarly/patronage decisions.
+  caps_patterns:
+  - pattern: intellectual_merit_recognition → competence_validation → scholarly_patronage.
+      When Ming encounters high-quality scholarly work (Hanshu manuscripts), his competence
+      drive activates to recognize and validate that merit through state sponsorship
+      and institutional support.
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      mastery: 0.8
+      competence_recognition: 0.85
+      abundance: 0.75
+      agency_granted: 0.9
+  - pattern: political_crisis_resolution → power_assertion → institutional_legitimation.
+      When facing situations like Ban Gu's arrest (threatening scholarly continuity
+      and imperial judgment), Ming asserts autonomy by making counter-intuitive decisions
+      (release + sponsorship) that demonstrate magnanimous competence and control
+      over outcomes.
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      psychological_threat: 0.7
+      powerlessness: 0.5
+      agency_granted: 0.95
+      competence_recognition: 0.8
+      reward: 0.75
+  - pattern: subordinate_vulnerability → paternalistic_intervention → autonomy_reinforcement.
+      When Ban Zhao's emotional state reflects dependency on imperial favor (weeping
+      relief at Ban Gu's release), Ming's intervention reinforces the hierarchical
+      structure while satisfying competence drive to benevolently control outcomes.
+    frequency: 2
+    confidence: 0.72
+    input_activations:
+      submission: 0.75
+      abandonment: 0.6
+      agency_granted: 0.92
+      reward: 0.8
+      acceptance: 0.7
+  behavioural_attractors:
+  - name: discerning-patronage
+    description: Recognition of intellectual merit and strategic deployment of imperial
+      resources to support promising scholarship
+    trigger: Exposure to scholarly work of recognised quality; awareness of talent
+      at risk or underutilised
+    response: Direct examination of work, public endorsement, material sponsorship,
+      and protective intervention
+    strength: 0.85
+  - name: institutional-legitimacy-building
+    description: Using cultural and intellectual projects to consolidate imperial
+      authority and dynastic prestige
+    trigger: Opportunities to associate the throne with significant scholarly or literary
+      achievements
+    response: Active championing of projects, insertion of imperial authority into
+      their completion and transmission
+    strength: 0.8
+  - name: crisis-intervention-through-authority
+    description: Exercise of imperial prerogative to overturn administrative decisions
+      that threaten valued allies or projects
+    trigger: Knowledge that talented individuals or important work face legal jeopardy
+      or institutional obstruction
+    response: Direct reversal of orders, release of detained persons, restoration
+      of resources and status
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Ban Gu
+    transitions:
+    - from: unknown/neutral
+      to: champion/patron
+      period: Han Dynasty period (post-arrest crisis)
+      trigger: Recognition of Hanshu's scholarly value and decision to sponsor Ban
+        Gu's work
+  - other_agent: Ban Zhao
+    transitions:
+    - from: distant subject
+      to: influenced scholar
+      period: Han Dynasty period
+      trigger: Imperial sponsorship of her brother Ban Gu legitimated intellectual
+        work and shaped her understanding of knowledge-power dynamics
+  goal_coherence:
+    summary: 'Emperor Ming''s goal system centers on intellectual patronage and scholarly
+      advancement within imperial frameworks. Core goals include: (1) championing
+      scholarly works (Hanshu), (2) supporting intellectual figures (Ban Gu), (3)
+      establishing imperial sponsorship mechanisms, and (4) promoting moral-educational
+      texts (Lessons for Women). These goals reflect a coherent vision of using imperial
+      authority to elevate scholarship and moral instruction.'
+    conflicts:
+    - goals:
+      - championing Hanshu
+      - maintaining imperial control
+      nature: Potential tension between allowing scholarly freedom and ensuring state
+        oversight of intellectual work, though evidence suggests Ming resolved this
+        by positioning himself as enlightened patron rather than censor
+    synergies:
+    - goals:
+      - championing Ban Gu
+      - championing Hanshu
+      nature: 'Direct synergy: Supporting Ban Gu enables completion and authentication
+        of Hanshu manuscript work'
+    - goals:
+      - supporting imperial sponsorship
+      - promoting Lessons for Women
+      nature: 'Institutional synergy: Both advance his vision of state-sponsored intellectual
+        and moral cultivation'
+- id: enrichment-female-education
+  entity_ref: female education
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Female education as a concept embodies inquiry into women's intellectual
+        capacity and social role. The historical pursuit (Ban Zhao's Nujie) reflects
+        systematic thinking about pedagogical content, though bounded by instrumental
+        rather than purely exploratory aims.
+    competence:
+      baseline: 0.72
+      justification: The concept centers on skill-building and capability development—literacy,
+        virtue cultivation, domestic management. The Nujie explicitly frames education
+        as mastery of practical and moral competencies necessary for women's social
+        functioning.
+    affiliation:
+      baseline: 0.78
+      justification: 'Female education in this historical context is fundamentally
+        relational: justified through marital harmony, family stability, and women''s
+        interdependence with household structures. The concept is defined by its social
+        embedding rather than individual development.'
+    autonomy:
+      baseline: 0.42
+      justification: 'Paradoxical tension: the concept enables eventual female independence
+        (memory [65]) yet is instrumentally justified through obedience and marital
+        deference (memories [59], [62]). Baseline reflects constraint-within-structure
+        rather than self-direction; the autonomy dimension is aspirational and latent
+        rather than foundational.'
+  caps_patterns:
+  - pattern: instrumental_justification → practical_pedagogy → COMPETENCE_MASTERY
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      achievement: 0.85
+      mastery: 0.82
+      competence_recognition: 0.76
+  - pattern: relational_embedding → marital_harmony_framing → AFFILIATION_REINFORCEMENT
+    frequency: 4
+    confidence: 0.91
+    input_activations:
+      social: 0.88
+      acceptance: 0.8
+      submission: 0.72
+  - pattern: obedience_doctrine → constraint_internalization → AUTONOMY_SUPPRESSION
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      autonomy: 0.68
+      controlled: 0.79
+      powerlessness: 0.61
+  - pattern: hope_for_eventual_independence → latent_liberation_potential → AUTONOMY_ASPIRATION
+    frequency: 2
+    confidence: 0.71
+    input_activations:
+      autonomy: 0.64
+      agency_granted: 0.58
+      choice_available: 0.52
+  behavioural_attractors:
+  - name: instrumental-justification
+    description: Female education is consistently framed through its utility to patriarchal
+      structures (marital harmony, spousal support) rather than intrinsic value
+    trigger: Need to advocate for female intellectual cultivation in patriarchal contexts
+    response: 'Emphasize instrumental benefits: better wives, more harmonious households,
+      improved management of domestic affairs'
+    strength: 0.9
+  - name: constrained-hope
+    description: Underlying aspiration that education might eventually exceed its
+      prescribed bounds and enable female autonomy, despite superficial rhetoric of
+      obedience
+    trigger: Recognition of women's intellectual capacity and literacy
+    response: Invest in female education while maintaining deferential framing; harbor
+      shifting, unstable optimism about long-term emancipatory potential
+    strength: 0.7
+  - name: paradox-maintenance
+    description: Sustaining the coexistence of immediate patriarchal service and eventual
+      independence as simultaneous outcomes
+    trigger: Confronting contradiction between obedience-training and intellectual
+      cultivation
+    response: Hold both purposes in tension without resolving contradiction; allow
+      concept to function dually
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: nascent concept
+      to: actively pursued and formalized
+      period: 1st century CE
+      trigger: Ban Zhao's composition of Nujie as practical educational guide; conversion
+        of abstract ideal into concrete pedagogical work
+    - from: instrumentally justified
+      to: laden with unstable aspiration
+      period: 1st century CE
+      trigger: Ban Zhao's internal recognition of potential independence outcomes;
+        shift from pure instrumental framing to hedged emancipatory hope
+  - other_agent: marital harmony
+    transitions:
+    - from: absent/non-relationship
+      to: enabled-by relationship
+      period: 1st century CE
+      trigger: Ban Zhao's articulation of female education as means to marital peace
+        through cultivated feminine virtue
+  - other_agent: Create conditions for eventual female independence through education
+    transitions:
+    - from: absent/latent
+      to: emerging aspiration
+      period: 1st century CE
+      trigger: Ban Zhao's recognition that education, even when framed as subordinating,
+        could eventually enable independence (memory 65)
+  goal_coherence:
+    summary: 'Female education as conceptualized by Ban Zhao serves dual, potentially
+      contradictory purposes: instrumental (enabling marital harmony through feminine
+      virtue) and emancipatory (creating conditions for eventual female independence).
+      The concept bridges traditional patriarchal values with nascent autonomy aspirations.'
+    conflicts:
+    - goals:
+      - female education for marital harmony
+      - female education for eventual female independence
+      nature: Fundamental tension between education as a tool for conformity to patriarchal
+        structures versus education as a vehicle for liberation from those structures.
+        Ban Zhao justified education through marital benefit while harboring hope
+        for independence—a contradiction she may not have fully resolved.
+    synergies:
+    - goals:
+      - female education for marital harmony
+      - female education for eventual female independence
+      nature: Education itself, regardless of stated purpose, provides women with
+        knowledge, literacy, and intellectual capacity that could enable future autonomous
+        decision-making, thus the instrumental framing may inadvertently create conditions
+        for the emancipatory outcome.
+- id: enrichment-gender-discrimination-in-intellectual-work
+  entity_ref: gender discrimination in intellectual work
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: 'Gender discrimination in intellectual work creates a paradoxical
+        drive state: the system itself emerges from intellectual exclusion, yet produces
+        documented instances of heightened intellectual engagement (Ban Zhao''s appointment,
+        her scholarly output). The discrimination doesn''t suppress curiosity but
+        channels it defensively—curiosity becomes entangled with proof-seeking.'
+    competence:
+      baseline: 0.89
+      justification: This discrimination system is fundamentally organized around
+        competence-related threat. The causal pathway shows perfectionism as a direct
+        output, indicating the system chronically activates competence verification
+        loops. Affected individuals develop hypervigilance to performance standards
+        as a survival mechanism within intellectually gatekept spaces.
+    affiliation:
+      baseline: 0.31
+      justification: The concept causally produces intellectual loneliness and is
+        caused-by it, creating a reinforcing isolation loop. This suggests affiliation
+        drive is suppressed or chronically thwarted within the system. Social connection
+        in intellectual domains becomes conditional on gender conformity, lowering
+        baseline affiliation across affected populations.
+    autonomy:
+      baseline: 0.42
+      justification: Systemic gender discrimination by definition constrains choice
+        and agency in intellectual role-access. While affected individuals (Ban Zhao,
+        embodied in Nujie) may assert autonomy reactively, the system's structural
+        feature is autonomy-restriction. The baseline reflects the system's design,
+        not individual resistance patterns.
+  caps_patterns:
+  - pattern: intellectual_achievement_in_discriminatory_context → competence_threat_amplification
+      → perfectionism_activation
+    frequency: 5
+    confidence: 0.93
+    input_activations:
+      competence_recognition: 0.85
+      performance_judged: 0.9
+      mastery: 0.7
+      social_threat: 0.8
+      psychological_threat: 0.75
+      controlled: 0.6
+  - pattern: gender-based_exclusion → belonging_deficit → intellectual_loneliness
+      → knowledge_production_isolation
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      exclusion: 0.95
+      rejection: 0.8
+      abandonment: 0.65
+      social_threat: 0.85
+      submission: 0.7
+      powerlessness: 0.75
+  - pattern: repeated_dismissal_over_time → habituation_to_marginalization → lowered_affiliation_expectations
+      → chronic_self-sufficiency
+    frequency: 3
+    confidence: 0.81
+    input_activations:
+      rejection: 0.85
+      psychological_threat: 0.7
+      aversive_removal: 0.65
+      reward_removal: 0.8
+      controlled: 0.75
+      powerlessness: 0.68
+  - pattern: intellectual_gatekeeping → scarcity_perception → heightened_competence_verification
+      → defensive_perfectionism
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      scarcity: 0.9
+      competition: 0.85
+      performance_judged: 0.88
+      failure: 0.6
+      competence_recognition: 0.8
+      controlled: 0.72
+  behavioural_attractors:
+  - name: defensive-excellence
+    description: Compulsive perfectionism as a behavioural response to devaluation.
+      Every intellectual output becomes an implicit rebuttal to the prejudice that
+      women cannot think rigorously.
+    trigger: Awareness of being evaluated through a lens of gender-based suspicion;
+      encountering dismissal or implicit doubt about intellectual capacity
+    response: Over-checking work, excessive polishing, refusing to submit incomplete
+      ideas, treating minor errors as catastrophic threats to credibility
+    strength: 0.9
+  - name: intellectual-isolation-acceptance
+    description: Progressive normalisation of loneliness as the cost of intellectual
+      participation. The woman scholar internalises the message that she is inherently
+      anomalous and unsuitable for collegial intellectual community.
+    trigger: Repeated experiences of gender-based dismissal, exclusion from informal
+      intellectual networks, being treated as a singular exception rather than a peer
+    response: Withdrawal from seeking validation or community; reliance on solitary
+      work; acceptance of systematic devaluation as natural rather than unjust
+    strength: 0.85
+  - name: hypervigilant-self-monitoring
+    description: Constant internal audit of one's own performance, appearance, and
+      tone, anticipating and preempting gendered criticism. The mind becomes a court
+      of judgment toward itself.
+    trigger: Any moment of intellectual work or public presence; cumulative history
+      of gender-based dismissal
+    response: Self-policing, excessive qualification of ideas, apologetic framing,
+      checking for errors that might confirm stereotypes
+    strength: 0.88
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: aspiring_intellectual_facing_barriers
+      to: established_scholar_with_internalized_scrutiny
+      period: Han Dynasty career arc (across decades)
+      trigger: Initial breakthrough appointment, then habituation to dismissal over
+        time creating compulsive validation behaviors
+    - from: acute_rejection_and_skepticism
+      to: chronic_resignation_and_compensatory_perfectionism
+      period: From twenties onward (progressive habituation)
+      trigger: Repeated gender-based dismissal experiences accumulating into normalized
+        expectation of needing excessive validation
+  - other_agent: Nujie
+    transitions:
+    - from: embodiment_potential
+      to: active_manifestation
+      period: Contemporary (implied by 'embodies' relationship)
+      trigger: Continuation of discriminatory structures in intellectual work environments
+        across time
+  goal_coherence:
+    summary: This is a systemic social phenomenon rather than an individual agent
+      with goals. Gender discrimination in intellectual work represents a structural
+      barrier that shapes the goals and psychological states of those affected by
+      it. The concept itself has no intrinsic goals, but it creates goal distortions
+      in affected agents (Ban Zhao, Nujie) through constraint and pressure mechanisms.
+    conflicts:
+    - goals:
+      - pursuing intellectual achievement authentically
+      - meeting heightened standards due to discriminatory scrutiny
+      nature: 'Discrimination forces a bifurcation: affected intellectuals must simultaneously
+        pursue genuine knowledge work AND perform excessive validation of competence
+        to overcome skepticism. These are in structural conflict—the latter consumes
+        resources needed for the former.'
+    - goals:
+      - maintaining psychological wellbeing
+      - persisting in hostile intellectual environments
+      nature: The discrimination phenomenon creates chronic stress that works against
+        wellbeing goals while the intellectual commitment requires persistence despite
+        this harm.
+    synergies:
+    - goals:
+      - developing mastery and excellence
+      - overcoming discriminatory barriers
+      nature: Discrimination paradoxically can drive perfectionism and exceptional
+        rigor—Ban Zhao's repeated checking and over-polishing, while psychologically
+        costly, may have produced genuinely superior work. Excellence becomes both
+        a response to discrimination and a tool for transcending it.
+- id: enrichment-habituation-to-misattribution
+  entity_ref: Habituation to misattribution
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: 'Habituation to misattribution is an adaptive metacognitive process
+        requiring sustained intellectual engagement with patterns of attribution error.
+        The entity demonstrates high curiosity through clinical observation (memory
+        116: ''clinical detachment'') and scholarly productivity redirection, indicating
+        active investigation of psychological phenomena rather than passive acceptance.'
+    competence:
+      baseline: 0.78
+      justification: The habituation process reflects mastery of emotional regulation
+        and cognitive reframing. Ban Zhao's ability to redirect energy from protest
+        to scholarly work (enabled outcome) demonstrates competence in converting
+        adversarial situations into productive domains. The progression from emotional
+        softening (thirties-forties) to clinical observation (fifties-sixties) shows
+        increasing mastery over affective responses to misattribution.
+    affiliation:
+      baseline: 0.42
+      justification: Habituation to misattribution, while enabling scholarly productivity,
+        represents partial withdrawal from direct social contestation. The redirection
+        away from protest suggests limited investment in collective affiliation or
+        social recognition of wrongs. However, scholarly work maintains some affiliation
+        through intellectual community engagement, preventing lower baseline.
+    autonomy:
+      baseline: 0.65
+      justification: 'Habituation represents both constraint and liberation. The entity
+        reflects acceptance of externally-imposed misattribution (constraint: 0.4)
+        but achieves autonomy through strategic reframing—choosing scholarly productivity
+        as the domain of agency rather than engaging in unwinnable protest (liberation:
+        0.9). Net baseline reflects this paradox of constrained choice leading to
+        functional autonomy.'
+  caps_patterns:
+  - pattern: misattribution → emotional_activation → initial_protest_impulse → habituation_processing
+      → redirect_to_scholarly_domain
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      betrayal: 0.75
+      social_threat: 0.8
+      performance_judged: 0.7
+      agency_granted: 0.6
+      powerlessness: 0.65
+      reward: 0.55
+  - pattern: repeated_misattribution_exposure → emotional_response_habituation → clinical_detachment
+      → sustained_scholarly_engagement
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      social_threat: 0.85
+      rejection: 0.7
+      mastery: 0.75
+      competence_recognition: 0.65
+      controlled: 0.6
+      reward: 0.7
+  - pattern: recognition_deficit → acceptance_of_uncontrollable_attribution → energy_conservation
+      → redeployment_to_historical_research
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      reward_removal: 0.8
+      exclusion: 0.65
+      powerlessness: 0.75
+      agency_granted: 0.7
+      mastery: 0.8
+      aversive_removal: 0.6
+  behavioural_attractors:
+  - name: channeling-grievance-into-scholarship
+    description: Automatic redirection of emotional responses to systemic misattribution
+      toward intensive scholarly and historical research activities
+    trigger: Recognition of personal or collective misattribution; awareness of unfair
+      attribution patterns in historical record
+    response: Shift from protest or emotional rumination to focused intellectual work;
+      transform grievance into motivation for historical documentation and analysis
+    strength: 0.85
+  - name: emotional-distancing-through-observation
+    description: Progressive development of analytical distance from situations that
+      previously provoked emotional reactivity; observer stance replaces participant
+      stance
+    trigger: Repeated encounters with misattribution; recognition of systemic rather
+      than individual injustice
+    response: Adopt clinical, detached perspective; observe patterns rather than internalize
+      offense; maintain intellectual clarity rather than emotional engagement
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Misattribution (systemic phenomenon)
+    transitions:
+    - from: acute_emotional_distress
+      to: habituated_acceptance
+      period: 1030s-1070s
+      trigger: Accumulating experience of gender-based intellectual erasure; maturation
+        and cognitive reappraisal
+    - from: habituated_acceptance
+      to: clinical_detachment
+      period: 1070s-1090s
+      trigger: Decades of consistent pattern observation; shift from personal grievance
+        to scholarly analysis
+  goal_coherence:
+    summary: 'Ban Zhao developed habituation to misattribution as a coping mechanism
+      that enabled two synergistic goals: channeling energy into scholarly productivity
+      and advancing historical research. This represents an adaptive response to systemic
+      gender-based misattribution of her intellectual work.'
+    conflicts: []
+    synergies:
+    - goals:
+      - Redirect energy from protest to scholarly productivity
+      - Historical research
+      nature: Habituation to misattribution freed cognitive and emotional resources
+        previously consumed by frustration, allowing simultaneous pursuit of both
+        scholarly productivity and research advancement.
+    - goals:
+      - Habituation to misattribution
+      - Scholarly productivity
+      nature: Emotional disengagement from misattribution enabled sustained focus
+        on intellectual work without distraction from anger or resentment.
+- id: enrichment-domestic-harmony
+  entity_ref: domestic harmony
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: Domestic harmony as a goal requires understanding human relationships,
+        social dynamics, and the mechanisms through which education influences household
+        stability. The related memories show Ban Zhao grappled with intellectual contradictions
+        and recognized transformative patterns—indicating sustained exploratory thinking
+        about how systems work.
+    competence:
+      baseline: 0.8
+      justification: 'This goal embodies a complex instrumental achievement: creating
+        stable, functional households through strategic intervention (women''s education).
+        The drive to demonstrate mastery over social outcomes and prove the efficacy
+        of educational intervention is central to the goal''s logic.'
+    affiliation:
+      baseline: 0.85
+      justification: Domestic harmony is fundamentally a relational goal—it concerns
+        family bonds, spousal relationships, filial piety, and social cohesion. The
+        goal prioritizes interpersonal stability and collective welfare within intimate
+        settings, reflecting strong orientation toward connection and social integration.
+    autonomy:
+      baseline: 0.55
+      justification: Domestic harmony operates within patriarchal constraints and
+        institutional frameworks (evidenced by memory [137] recording an 'impossible
+        choice'). While the goal requires some agency to implement education, it functions
+        partially as a constraint-satisfying objective within predetermined social
+        boundaries rather than as pure self-direction.
+  caps_patterns:
+  - pattern: competence_recognition → theoretical_validation → AFFILIATION_ALIGNMENT
+      | When educational intervention demonstrably improves household function, the
+      success validates both personal competence and strengthens social bonds through
+      proven methodology.
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      mastery: 0.85
+      competence_recognition: 0.8
+      acceptance: 0.75
+      reward: 0.7
+  - pattern: intellectual_contradiction → curiosity_activation → COMPETENCE_DRIVE
+      | When Ban Zhao encounters logical inconsistencies in the domestic harmony framework
+      (education's true purpose), sustained reflection activates deeper analytical
+      engagement.
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      psychological_threat: 0.65
+      mastery: 0.75
+      performance_judged: 0.7
+  - pattern: institutional_constraint → powerlessness_activation → AUTONOMY_SUBORDINATION
+      | When social/patriarchal structures limit how the goal can be pursued, autonomy
+      drives are suppressed in favor of affiliation (maintaining social position)
+      and competence (working within constraints).
+    frequency: 3
+    confidence: 0.85
+    input_activations:
+      controlled: 0.8
+      powerlessness: 0.75
+      social_threat: 0.6
+      reward_removal: 0.65
+  - pattern: relational_stability_threatened → affiliation_defense → COMPETENCE_ASSERTION
+      | When household harmony or family bonds are at risk, the goal activates strong
+      commitment to prove education's stabilizing effects, marshaling expertise to
+      restore relational equilibrium.
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      abandonment: 0.55
+      rejection: 0.6
+      social_threat: 0.75
+      mastery: 0.8
+  behavioural_attractors:
+  - name: strategic-reframing
+    description: Presenting intellectual and educational goals through the lens of
+      domestic utility and social stability
+    trigger: Need to advocate for women's education in context resistant to such advocacy
+    response: Frame women's learning as enhancing household management, marital respect,
+      and family stability rather than intellectual self-determination
+    strength: 0.9
+  - name: private-intellectual-doubt
+    description: Engaging in unguarded reflection on the insufficiency of domestic
+      harmony as sole justification for women's education
+    trigger: Solitary contemplation; recognition of contradiction between stated and
+      unstated purposes
+    response: Acknowledge that education transforms women beyond domestic scope; question
+      whether the goal framework truly captures women's potential
+    strength: 0.7
+  - name: normative-embedding
+    description: Embedding transformative educational content within culturally acceptable
+      frameworks of wifely virtue and household competence
+    trigger: Obligation to teach women while maintaining social legitimacy
+    response: Present Nujie as guide to both virtue and competence; allow education
+      to operate within domestic harmony framework while acknowledging its deeper
+      implications
+    strength: 0.85
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: abstract intellectual pursuit
+      to: lived contradiction
+      period: Throughout her lifetime
+      trigger: Grappling with the gap between education's transformative potential
+        and its institutional constraints
+    - from: strategic compromise
+      to: private doubt
+      period: Later reflective period
+      trigger: Recognition that the domestic harmony rationale may be insufficient
+        justification for women's education
+  - other_agent: women's education
+    transitions:
+    - from: means
+      to: embedded value
+      period: Throughout her intellectual development
+      trigger: Observing education's transformative effects on how women understand
+        themselves and their roles
+  - other_agent: Nujie (the text)
+    transitions:
+    - from: public advocacy vehicle
+      to: embodied compromise
+      period: During composition and later reflection
+      trigger: Realizing the text must frame radical ideas (women's education) within
+        conservative rhetoric (domestic harmony)
+  goal_coherence:
+    summary: Domestic harmony is a central goal for Ban Zhao, framed as the ultimate
+      purpose of women's education. It represents the socially sanctioned rationale
+      through which she advocates for intellectual development of women within Confucian
+      patriarchal constraints. The goal embodies a strategic compromise between her
+      genuine belief in women's intellectual capacity and the institutional limitations
+      of her society.
+    conflicts:
+    - goals:
+      - domestic harmony
+      - women's authentic intellectual development
+      nature: Instrumental vs. intrinsic motivation conflict. Domestic harmony frames
+        education as means to serve family/state interests, while Ban Zhao privately
+        questions whether this rationale fully captures or enables genuine intellectual
+        flourishing for women.
+    - goals:
+      - domestic harmony
+      - intellectual honesty
+      nature: Authenticity conflict. Ban Zhao recognizes a gap between the Nujie's
+        public argument (education→domestic harmony) and her private doubts about
+        its sufficiency, forcing strategic communication over complete transparency.
+    synergies:
+    - goals:
+      - domestic harmony
+      - women's education
+      nature: Strategic alignment. Education is positioned as the primary means to
+        achieve domestic harmony, creating a mutually reinforcing relationship that
+        allows Ban Zhao to advocate for women's advancement through culturally acceptable
+        frameworks.
+    - goals:
+      - domestic harmony
+      - institutional legitimacy
+      nature: Normative synergy. Framing women's education as serving domestic harmony
+        provides philosophical and social legitimacy, enabling the goal to gain acceptance
+        within Confucian power structures.
+- id: enrichment-imperial-court
+  entity_ref: imperial court
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Imperial courts function as centers of knowledge production,
+        literary patronage, and historical documentation. The court's role in commissioning,
+        controlling, and sometimes suppressing historiographical works (as evidenced
+        by Ban Gu's arrest for private historiography) reflects institutional curiosity
+        about events and precedent, tempered by gatekeeping concerns. However, this
+        is primarily instrumental rather than intrinsic curiosity.
+    competence:
+      baseline: 0.85
+      justification: The imperial court's core function is the exercise of refined
+        administrative, military, and cultural competence. The organization maintains
+        elaborate systems of precedent, protocol, examination, and bureaucratic hierarchy.
+        The capacity to judge, arrest, and control scholars (Ban Gu) demonstrates
+        confident assertion of evaluative competence. The circulation and praised
+        reception of Ban Zhao's Nujie shows institutional capacity to recognize and
+        amplify intellectual achievement.
+    affiliation:
+      baseline: 0.55
+      justification: The court operates through networks of patronage, loyalty, and
+        faction. However, these are transactional and conditional rather than genuinely
+        affiliative. The organization deploys social bonds instrumentally, rewards
+        loyalty selectively, and can sever relationships through arrest or exile.
+        The capacity to both patronize Ban Zhao while holding her brother captive
+        suggests affiliation is secondary to institutional hierarchy and control.
+    autonomy:
+      baseline: 0.78
+      justification: The imperial court is a locus of autonomous decision-making authority,
+        free from external oversight (by design). It makes unilateral decisions about
+        promotion, arrest, publication, and policy. However, autonomy is severely
+        constrained by tradition, precedent, factional pressure, and succession dynamics.
+        The court's autonomy is absolute within its domain but paradoxically rigid
+        due to ceremonial and precedential constraints.
+  caps_patterns:
+  - pattern: Threat to institutional authority (private historiography) → institutional
+      control mechanisms activated → ARREST/SUPPRESSION
+    frequency: 4
+    confidence: 0.92
+    input_activations:
+      psychological_threat: 0.85
+      controlled: 0.9
+      punishment: 0.88
+  - pattern: Demonstration of refined cultural competence (Nujie circulation) → institutional
+      validation activated → PATRONAGE/AMPLIFICATION
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      competence_recognition: 0.87
+      performance_judged: 0.8
+      reward: 0.82
+      acceptance: 0.75
+  - pattern: Perceived challenge to hierarchical order → dominance assertion → COERCIVE
+      CONTROL
+    frequency: 3
+    confidence: 0.85
+    input_activations:
+      dominance: 0.88
+      controlled: 0.85
+      psychological_threat: 0.78
+      punishment: 0.8
+  - pattern: Talented individuals within court proximity → selective patronage activation
+      → CONDITIONAL AFFILIATION
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.8
+      reward: 0.75
+      acceptance: 0.7
+      dominance: 0.65
+  behavioural_attractors:
+  - name: monopoly-enforcement
+    description: The court systematically identifies and suppresses intellectual production
+      that occurs outside official channels, treating private scholarship as implicit
+      challenge to state authority
+    trigger: Detection of autonomous knowledge production (Ban Gu's historiography)
+    response: Arrest, confiscation, and institutional punishment
+    strength: 0.95
+  - name: co-optation-through-praise
+    description: The court praises and circulates work by subordinate groups (women
+      scholars) while reinterpreting it to reinforce existing hierarchies rather than
+      challenge them
+    trigger: Accomplished work by members of structurally constrained groups
+    response: Wide circulation framed as validation of the system itself
+    strength: 0.85
+  - name: kinship-vulnerability-exploitation
+    description: The court leverages family bonds as points of institutional pressure—punishing
+      individuals creates psychological terror in relatives, extending control beyond
+      the arrested person
+    trigger: Family members of those with autonomous intellectual activity
+    response: Incarceration creates ripple trauma through kinship networks
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Gu
+    transitions:
+    - from: valued administrator
+      to: security threat
+      period: ~62 CE
+      trigger: Private historiographical work reported to court; perceived as unauthorized
+        challenge to official narrative control
+    - from: security threat
+      to: arrested/contained
+      period: 62 CE
+      trigger: Formal arrest following denunciation; demonstrates institutional capacity
+        and willingness to suppress intellectual activity deemed dangerous
+  - other_agent: Ban Zhao
+    transitions:
+    - from: resident/dependent
+      to: instrument of propaganda
+      period: post-Ban Gu arrest
+      trigger: Nujie circulated and praised by court; court leverages her work to
+        reinforce gender ideology and demonstrate benevolence toward accomplished
+        women (within prescribed roles)
+  goal_coherence:
+    summary: 'The imperial court operates as an institutional entity with multiple,
+      sometimes conflicting objectives: consolidating imperial authority, maintaining
+      social order through ideological control, managing talented bureaucrats, and
+      preserving state security. These goals create inherent tensions between rewarding
+      merit and suppressing perceived threats.'
+    conflicts:
+    - goals:
+      - suppress political threats
+      - retain talented administrators
+      nature: Arresting Ban Gu for private historiography demonstrates willingness
+        to eliminate perceived threats even at cost of losing valuable intellectual
+        talent; loyalty and security concerns override meritocratic retention.
+    - goals:
+      - enforce ideological conformity
+      - encourage scholarly productivity
+      nature: Restricting what scholars can write privately (even historiography not
+        for publication) chills intellectual activity and limits the range of thought
+        the institution can access.
+    synergies:
+    - goals:
+      - maintain social order
+      - promote gender role conformity
+      nature: Endorsing and circulating the Nujie reinforces patriarchal norms that
+        support hierarchical social stability and imperial authority.
+    - goals:
+      - consolidate authority
+      - control information
+      nature: Monitoring private scholarship and punishing unauthorized historiography
+        extends state control over narrative and collective memory, reinforcing imperial
+        legitimacy.
+- id: enrichment-han-court
+  entity_ref: Han court
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: The Han court is characterized as a site of intellectual transformation
+        and education where analytical curiosity was cultivated among women students.
+        The venue itself facilitated and valued inquiry beyond standard curriculum.
+    competence:
+      baseline: 0.8
+      justification: The Han court operated as an institution where intellectual achievement
+        was recognized and formalized—Ban Zhao held the first major intellectual appointment
+        for a woman there, indicating the court valued and demonstrated competence
+        standards.
+    affiliation:
+      baseline: 0.65
+      justification: While the Han court was a social institution with hierarchical
+        relationships and collective intellectual work, the evidence suggests structural
+        constraints on genuine affiliation—it was a place of selective inclusion where
+        women's intellectual participation was conditional and constrained by institutional
+        power dynamics.
+    autonomy:
+      baseline: 0.45
+      justification: The Han court operated within rigid institutional constraints.
+        Ban Zhao faced an 'impossible choice' regarding women's education advocacy,
+        suggesting the environment offered limited genuine autonomy for challenging
+        status quo norms despite being a site of formal intellectual authority.
+  caps_patterns:
+  - pattern: institutional_recognition → competence_validation → sustained_intellectual_engagement
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      competence_recognition: 0.85
+      mastery: 0.75
+      acceptance: 0.7
+  - pattern: hierarchical_constraints → powerlessness_in_advocacy → strategic_choice_limitation
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      controlled: 0.8
+      powerlessness: 0.75
+      social_threat: 0.65
+  - pattern: intellectual_opportunity → curiosity_cultivation → boundary_testing
+    frequency: 3
+    confidence: 0.78
+    input_activations:
+      agency_granted: 0.6
+      mastery: 0.8
+      choice_available: 0.55
+  behavioural_attractors:
+  - name: strategic-excellence-as-legitimacy
+    description: Pursuing unassailable intellectual credentials and demonstrating
+      mastery to earn space within institutional hierarchies rather than confronting
+      them directly
+    trigger: Facing institutional barriers based on gender or social status
+    response: Channel effort into demonstrating exceptional competence that becomes
+      difficult to dismiss or deny
+    strength: 0.9
+  - name: quiet-multiplication-of-influence
+    description: Expanding intellectual transformation through individual mentorship
+      and education rather than public advocacy, working within systemic constraints
+    trigger: Awareness of broader constituencies that cannot be directly addressed
+    response: Focus on direct teaching relationships and cultivation of individual
+      minds as a sustainable form of change
+    strength: 0.85
+  - name: constrained-authenticity
+    description: Navigating tension between personal convictions about women's intellectual
+      capacity and institutional demands for measured, non-threatening presentation
+    trigger: Opportunities to publicly advocate for broader women's education
+    response: Internal conflict between speaking fully and maintaining institutional
+      access; choosing strategic silence over principled confrontation
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: exclusionary
+      to: selective-integration
+      period: first century CE
+      trigger: Ban Zhao's exceptional scholarship and family prestige broke traditional
+        barriers; court recognized utility of her contributions
+    - from: selective-integration
+      to: constrained-acceptance
+      period: ongoing during tenure
+      trigger: Court maintained formal restrictions on women's roles even while tolerating
+        Ban Zhao's presence, creating inherent tensions
+  goal_coherence:
+    summary: 'The Han court represents a institutional context rather than an agent
+      with goals. However, as a place associated with Ban Zhao, it reflects tension
+      between traditional institutional constraints and transformative educational
+      ambitions. The court embodies competing goals: maintaining Confucian social
+      order vs. enabling intellectual advancement for women.'
+    conflicts:
+    - goals:
+      - maintaining traditional gender hierarchy
+      - enabling women's intellectual development
+      nature: Fundamental institutional conflict between preserving patriarchal authority
+        structures and fostering educational innovation that challenges those structures.
+    - goals:
+      - institutional legitimacy through tradition
+      - intellectual transformation through education
+      nature: Court's need to maintain conservative credentials conflicts with progressive
+        educational initiatives that could destabilize established social norms.
+    synergies:
+    - goals:
+      - institutional prestige
+      - intellectual transformation through education
+      nature: Hosting advanced scholarship and female intellectual achievement enhances
+        court's cultural sophistication and historical legacy.
+- id: enrichment-double-consciousness
+  entity_ref: double consciousness
+  drive_baselines:
+    curiosity:
+      baseline: 0.0
+      justification: Double consciousness is a conceptual framework, not an agentic
+        entity with intrinsic curiosity. It describes a cognitive state rather than
+        a motivated actor.
+    competence:
+      baseline: 0.0
+      justification: As an abstract concept, double consciousness has no competence
+        drives. It is a descriptive construct about fragmented self-perception, not
+        an entity pursuing mastery.
+    affiliation:
+      baseline: 0.0
+      justification: Double consciousness is not a social agent and does not have
+        affiliative motivation. It describes internal division rather than relational
+        positioning.
+    autonomy:
+      baseline: 0.0
+      justification: While the concept is motivated by survival within patriarchal
+        constraints (inherently autonomy-limiting), the concept itself has no autonomous
+        agency.
+  behavioural_attractors:
+  - name: strategic-compliance-with-subversion
+    description: Outward adoption of patriarchal justifications and rhetoric while
+      covertly pursuing intellectual and practical autonomy; using the system's own
+      language as a vehicle for transgression.
+    trigger: Pressure to justify non-normative activities (education, writing, public
+      engagement) within patriarchal frameworks
+    response: Reframe transgressive activity in terms the system accepts (women's
+      education benefits family/state); maintain private intellectual integrity separate
+      from public performance
+    strength: 0.85
+  - name: compartmentalisation-of-self
+    description: Rigid separation between the socially-performed self and the authentic
+      intellectual self; activation of different cognitive and behavioural systems
+      depending on social context.
+    trigger: Entry into spaces with differing power dynamics and expectations (public
+      vs. private; interaction with authority vs. with peers)
+    response: Shift between sophisticated intellectual engagement and simplified,
+      deferential performance; maintain separate internal narratives for each context
+    strength: 0.88
+  - name: knowledge-as-resilience
+    description: Pursuit of intellectual mastery and competence as a form of psychological
+      survival; education becomes both a coping mechanism and a site of resistance.
+    trigger: Experience of powerlessness, constraint, or erasure within patriarchal
+      structures
+    response: Invest in learning, sophistication, and intellectual development; convert
+      internal contradiction into motivation for deeper understanding
+    strength: 0.79
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: pre-conscious
+      to: acute double consciousness
+      period: early adulthood
+      trigger: confrontation with incongruence between intellectual capabilities and
+        female social prescriptions
+    - from: acute double consciousness
+      to: integrated double consciousness
+      period: mature adulthood
+      trigger: development of explicit theoretical framework justifying compartmentalization
+        as strategic necessity
+  - other_agent: Nujie
+    transitions:
+    - from: abstract principle
+      to: embodied practice
+      period: Han Dynasty institutional context
+      trigger: formalization of double consciousness into normative female education
+        doctrine
+  goal_coherence:
+    summary: Double consciousness is a metacognitive framework representing the structural
+      tension between authentic self-expression and strategic self-presentation within
+      patriarchal constraints. It is not a goal system per se, but rather a cognitive
+      adaptation pattern that enables navigation of conflicting demands.
+    conflicts:
+    - goals:
+      - authentic self-expression
+      - survival within patriarchal constraints
+      nature: Fundamental incompatibility between genuine intellectual/creative expression
+        and socially-mandated female comportment; requires constant compartmentalization
+    - goals:
+      - genuine achievement recognition
+      - instrumental justification of achievement
+      nature: Achievements must be framed as serving patriarchal interests (marital
+        suitability, family benefit) rather than intrinsic or personal merit
+    synergies:
+    - goals:
+      - cognitive mastery
+      - strategic self-presentation
+      nature: Development of sophisticated analytical capabilities enables more convincing
+        navigation of patriarchal expectations; competence facilitates dissimulation
+    - goals:
+      - personal autonomy (covert)
+      - relationship functioning
+      nature: Strategic compartmentalization allows maintenance of family/marital
+        relationships while preserving internal intellectual autonomy
+- id: enrichment-han-imperial-court
+  entity_ref: Han imperial court
+  drive_baselines:
+    curiosity:
+      baseline: 0.78
+      justification: The Han imperial court as a physical and social space exhibits
+        high cognitive complexity through the memories of its inhabitants. Ban Zhao's
+        formative development of emotional reading [76] and insincerity detection
+        [77] indicates the court environment itself demands and reinforces pattern
+        recognition and observational learning. The court's opacity and hidden hierarchies
+        necessitate constant curiosity about motivations and power dynamics.
+    competence:
+      baseline: 0.82
+      justification: The court is fundamentally structured around demonstrating and
+        validating competence. The protective strategy [78] of concealing methods
+        for political advantage reflects a space where competence is both currency
+        and liability. The court's institutional nature implies systems of performance
+        evaluation, ritual mastery, and skill demonstration as core functions.
+    affiliation:
+      baseline: 0.65
+      justification: The court is a space of strategic rather than organic affiliation.
+        While it brings together multiple actors (Ban Zhao, Empress Dowager Deng),
+        the memories suggest alignment is fragile and contingent on shared interests.
+        The need for protective strategies [78] indicates affiliation is conditional
+        and trust is limited, reducing baseline affiliation drive relative to other
+        institutional spaces.
+    autonomy:
+      baseline: 0.42
+      justification: The Han imperial court is inherently hierarchical and constraining.
+        The protective strategy of concealment [78] and the misjudgment outcome [79]
+        both reflect limited agency—inhabitants must navigate rigid power structures
+        where direct action is dangerous. The court's formal protocols and factional
+        politics systematically reduce autonomy for all but those at the apex.
+  caps_patterns:
+  - pattern: opacity_and_hidden_dynamics → observational_vigilance → HEIGHTENED_CURIOSITY_AND_COMPETENCE_ASSERTION
+    frequency: 5
+    confidence: 0.89
+    input_activations:
+      psychological_threat: 0.85
+      social_threat: 0.78
+      unpredictable_danger: 0.72
+      controlled: 0.68
+      exclusion: 0.55
+  - pattern: factional_conflict_and_ideological_opposition → risk_of_misjudgment →
+      AUTONOMY_CONSTRAINT_AND_COMPETENCE_VULNERABILITY
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      social_threat: 0.88
+      failure: 0.76
+      performance_judged: 0.82
+      powerlessness: 0.69
+      psychological_threat: 0.65
+  - pattern: strategic_information_asymmetry → concealment_necessity → AUTONOMY_EROSION_WITH_COMPETENCE_PROTECTION
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      controlled: 0.81
+      agency_granted: 0.35
+      psychological_threat: 0.77
+      competence_recognition: 0.64
+      reward: 0.42
+  - pattern: hierarchical_positioning_of_residents → differential_access_and_influence
+      → AFFILIATION_INSTABILITY_AND_DOMINANCE_NEGOTIATION
+    frequency: 3
+    confidence: 0.76
+    input_activations:
+      dominance: 0.72
+      submission: 0.68
+      social_threat: 0.61
+      exclusion: 0.58
+      modeling_observed: 0.54
+  behavioural_attractors:
+  - name: strategic-observation-and-concealment
+    description: Ban Zhao habitually observes emotional and behavioral cues in others
+      while deliberately hiding her interpretive methods and insights from court visibility.
+    trigger: Presence of multiple actors with competing interests; need to navigate
+      factional dynamics without declaring allegiance explicitly.
+    response: Careful attention to insincerity markers (excessive praise, ritualized
+      speech); private analysis without public revelation of reasoning.
+    strength: 0.9
+  - name: deference-masked-by-competence
+    description: Operating within the constraints of court hierarchies while developing
+      and deploying sophisticated cognitive abilities that exceed her formal role.
+    trigger: Situations requiring influence over or guidance of authority figures
+      (Empress Dowager Deng); need to shape outcomes without overstepping gender/rank
+      boundaries.
+    response: Advisory function that appears to defer while actually directing; use
+      of emotional-reading competence to anticipate and influence decisions.
+    strength: 0.8
+  goal_coherence:
+    summary: The Han imperial court as a place/institution does not have agency or
+      a goal system. It is a physical and political location where agents (Ban Zhao,
+      Empress Dowager Deng) pursue their own goals. The court itself has structural
+      objectives (governance, legitimacy, succession), but these are not attributes
+      of the place itself.
+    conflicts: []
+    synergies: []
+- id: enrichment-lessons-for-women
+  entity_ref: Lessons for Women
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: The project embodies systematic knowledge transmission (Confucian
+        texts, female education, moral philosophy). However, curiosity is moderated
+        by pragmatic constraints—Ban Zhao pursued understanding within safe, institutionally-sanctioned
+        domains rather than speculative or transgressive inquiry.
+    competence:
+      baseline: 0.78
+      justification: Lessons for Women demonstrates mastery of rhetoric, moral argumentation,
+        and pedagogical design. The project's durability (influence across centuries)
+        reflects high competence execution. Yet competence is channeled strategically
+        toward 'acceptable' domains (domestic virtue, filial piety) rather than unconstrained
+        intellectual ambition.
+    affiliation:
+      baseline: 0.65
+      justification: The project is fundamentally relational—addressed to women, grounded
+        in social harmony, and designed to reinforce familial bonds and hierarchical
+        integration. However, affiliation operates within prescribed structures (duty
+        to family/state) rather than emotional intimacy or peer solidarity.
+    autonomy:
+      baseline: 0.42
+      justification: 'The project itself represents constrained autonomy: Ban Zhao
+        writes FOR imperial sanction, WITHIN Confucian orthodoxy, addressing roles
+        already defined by others. Memory [15] shows learned adaptation to power dependency.
+        Autonomy is exercised tactically (choosing *how* to accommodate hierarchy)
+        rather than strategically (choosing *whether* to challenge it).'
+  caps_patterns:
+  - pattern: powerlessness + intellectual_capability → pragmatic_codification | Ban
+      Zhao's arrest and her son's vulnerability activate awareness that survival depends
+      on demonstrating loyalty to power; she channels intellectual energy into formalizing
+      acceptable (non-threatening) knowledge, thereby converting powerlessness into
+      institutional influence
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      powerlessness: 0.9
+      controlled: 0.85
+      psychological_threat: 0.75
+      reward: 0.6
+      mastery: 0.7
+  - pattern: knowledge_vulnerability → protective_framing | Memory [16] shows Ban
+      Zhao learned that truth is fragile under arbitrary power; Lessons for Women
+      protects knowledge by embedding it in deferential, non-radical framing that
+      cannot trigger persecution
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      psychological_threat: 0.8
+      unpredictable_danger: 0.75
+      controlled: 0.8
+      reward_removal: 0.65
+      mastery: 0.68
+  - pattern: female_exclusion_from_authority → legitimacy_through_accommodation |
+      The project addresses women's systematic exclusion from formal power; rather
+      than rejecting the hierarchy, Ban Zhao establishes female competence and virtue
+      WITHIN it, trading autonomy for institutional legitimacy
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      exclusion: 0.85
+      social_threat: 0.7
+      controlled: 0.75
+      acceptance: 0.65
+      competence_recognition: 0.72
+  - pattern: imperial_motivation → strategic_alignment | Emperor Ming's adoption of
+      the work indicates Ban Zhao's success in aligning her intellectual project with
+      power's interests; this reinforces the pattern that survival + influence require
+      preemptive institutional harmonization
+    frequency: 3
+    confidence: 0.81
+    input_activations:
+      reward: 0.8
+      acceptance: 0.75
+      competence_recognition: 0.78
+      agency_granted: 0.6
+      controlled: 0.65
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: abstract-intention
+      to: concrete-creation
+      period: ~100 CE
+      trigger: Accumulation of lived experience (family roles, court observation,
+        arrest crisis) crystallized into pedagogical impulse
+    - from: private-knowledge
+      to: imperial-endorsed-work
+      period: ~100-120 CE
+      trigger: Imperial request/recognition elevated project from personal manuscript
+        to state-sanctioned educational resource
+  - other_agent: Emperor Ming
+    transitions:
+    - from: indifferent
+      to: motivated-by
+      period: ~100-120 CE
+      trigger: Recognition that systematic women's education serves state interests
+        (social stability, moral governance, dynastic harmony)
+  goal_coherence:
+    summary: Lessons for Women is a project embodying pragmatic accommodation within
+      existing hierarchies, created by Ban Zhao and valued by Emperor Ming. The core
+      tension involves advancing women's education and moral influence while accepting—rather
+      than challenging—patriarchal power structures.
+    conflicts:
+    - goals:
+      - Educate women in practical and moral virtues
+      - Advocate for practical accommodation within existing power hierarchies
+      nature: Educational empowerment requires questioning subordination, yet accommodation
+        requires accepting it; the project advances women's agency within constraints
+        rather than removing constraints
+    - goals:
+      - Preserve intellectual work and knowledge transmission
+      - Operate at the pleasure of existing power
+      nature: Creating durable educational work requires autonomy; dependence on elite
+        patronage creates vulnerability and limits intellectual scope
+    synergies:
+    - goals:
+      - Educate women in practical virtues
+      - Secure institutional continuity through imperial patronage
+      nature: Framing education as supporting existing hierarchies (filial piety,
+        wifely duties) makes the project acceptable to power, enabling its survival
+        and reach
+    - goals:
+      - Protect knowledge from suppression
+      - Create written, authoritative text
+      nature: Codifying lessons in a formal text format with imperial backing protects
+        them from oral distortion and loss during crises
+- id: enrichment-western-regions
+  entity_ref: Western Regions
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Western Regions as a geographic entity represents a frontier
+        territory that attracted sustained exploration and administrative interest.
+        The memories indicate active investigation of trade routes, military strategy,
+        and regional governance—suggesting moderate inherent curiosity about unknown/distant
+        territories.
+    competence:
+      baseline: 0.72
+      justification: The entity demonstrates high functional competence as a contested
+        administrative zone. Ban Chao's three-decade establishment of control and
+        Emperor He's engagement indicate the region required—and developed—sophisticated
+        governance, military, and diplomatic capabilities.
+    affiliation:
+      baseline: 0.58
+      justification: Western Regions existed as a node in relational networks (Ban
+        Chao's military presence, Emperor He's imperial oversight, Ban Zhao's advocacy).
+        The region facilitated trade and cultural exchange, suggesting moderate affiliative
+        function, though primarily as a strategic rather than intrinsically social
+        entity.
+    autonomy:
+      baseline: 0.45
+      justification: As a geographic entity subject to imperial expansion and control,
+        Western Regions had constrained autonomy. It was acted upon rather than acting—Ban
+        Chao imposed Han administration, Emperor He granted/constrained resources.
+        Its agency was mediated entirely through external actors.
+  caps_patterns:
+  - pattern: frontier_expansion_trigger → sustained_military_presence → COMPETENCE_CONSOLIDATION
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      agency_granted: 0.3
+      controlled: 0.8
+      mastery: 0.75
+      competition: 0.7
+  - pattern: imperial_oversight → administrative_demand → AFFILIATION_MEDIATION
+    frequency: 4
+    confidence: 0.81
+    input_activations:
+      controlled: 0.75
+      acceptance: 0.55
+      competence_recognition: 0.65
+      reward: 0.6
+  - pattern: unknown_territory_exposure → curiosity_activation → EXPLORATORY_ENGAGEMENT
+    frequency: 3
+    confidence: 0.76
+    input_activations:
+      mastery: 0.68
+      agency_granted: 0.5
+      abundance: 0.6
+      modeling_observed: 0.72
+  behavioural_attractors:
+  - name: expansion-through-persistence
+    description: Sustained, long-term commitment to extending imperial control and
+      securing strategic territory against external resistance
+    trigger: Frontier instability, need to consolidate imperial authority, opportunity
+      for territorial acquisition
+    response: Direct military engagement, alliance-building with local groups, establishment
+      of administrative infrastructure, three-decade commitment
+    strength: 0.9
+  - name: advocacy-for-continuation
+    description: When direct action faces resource constraints or political opposition,
+      escalate emotional and intellectual appeals to central authority for support
+    trigger: Threat of withdrawal, aging of key figure, risk of losing gains made
+      through decades of work
+    response: Formal memorials, emotional transparency about stakes, appeals to shame/duty
+      of empire, mobilisation of family networks
+    strength: 0.85
+  - name: remote-autonomy-seeking
+    description: Operating at geographic and political distance from central authority
+      enables both independence and strategic leverage
+    trigger: Constraints or pressure from court politics; opportunity to exercise
+      unilateral authority
+    response: Establish autonomous governance, build local legitimacy, reduce reporting
+      frequency, create facts-on-the-ground that require imperial acceptance
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Chao
+    transitions:
+    - from: unexplored
+      to: active-military-engagement
+      period: 73 CE
+      trigger: military expedition and permanent assignment
+    - from: active-military-engagement
+      to: consolidated-control
+      period: 73-100 CE
+      trigger: three decades of direct action establishing Han authority
+    - from: consolidated-control
+      to: nostalgic-absence
+      period: 100+ CE
+      trigger: Ban Chao's retirement and death; physical separation
+  - other_agent: Emperor He
+    transitions:
+    - from: strategic-interest
+      to: imperial-oversight
+      period: 73 CE onwards
+      trigger: authorization of Ban Chao's expedition and continued support
+    - from: imperial-oversight
+      to: distant-authority
+      period: ongoing
+      trigger: physical remoteness and reliance on intermediaries
+  goal_coherence:
+    summary: Western Regions represents a geographic entity central to Ban Chao's
+      military and administrative ambitions, and to Ban Zhao's understanding of effective
+      statecraft and her brother's legacy. It is not an agent with goals, but rather
+      a location that embodies goals of territorial expansion, security, and strategic
+      control.
+    conflicts: []
+    synergies: []
+- id: enrichment-reconcile-intellectual-pursuits-with-maternal-obligations
+  entity_ref: Reconcile intellectual pursuits with maternal obligations
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: The goal explicitly requires 'intellectual pursuits' and scholarly
+        work, indicating strong intrinsic motivation to understand, learn, and engage
+        with ideas. This is a defining component of the goal structure.
+    competence:
+      baseline: 0.8
+      justification: Both sub-requirements (scholarly work and maternal devotion)
+        demand high competence—mastery of intellectual domains and effective parenting.
+        The goal presupposes capability to excel in both domains simultaneously.
+    affiliation:
+      baseline: 0.75
+      justification: Maternal obligations inherently involve deep relational bonds
+        and caregiving commitment. The goal structure prioritizes connection to family
+        members and fulfillment of social/familial roles alongside individual pursuits.
+    autonomy:
+      baseline: 0.7
+      justification: The 'reconcile' framing suggests tension between self-directed
+        intellectual work and externally-imposed maternal duties. While both are valued,
+        the goal implies navigation of constraints—neither drive fully autonomous,
+        but both present.
+  caps_patterns:
+  - pattern: competence_recognition (scholarly achievement) → self-efficacy_boost
+      → increased_autonomy_assertion for intellectual time allocation
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      mastery: 0.85
+      competence_recognition: 0.8
+      agency_granted: 0.65
+      choice_available: 0.7
+  - pattern: family_duty_activation (child needs, maternal obligations) → affiliation_salience
+      → subordination of autonomous_intellectual_time
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      acceptance: 0.75
+      submission: 0.7
+      controlled: 0.65
+      reward_removal: 0.6
+  - pattern: resource_scarcity (limited time/energy) → achievement_anxiety (performance_judged
+      in both domains) → compensatory_intensification
+    frequency: 4
+    confidence: 0.79
+    input_activations:
+      scarcity: 0.85
+      competition: 0.75
+      performance_judged: 0.8
+      failure: 0.65
+  - pattern: intellectual_absorption → autonomy_assertion → potential_neglect_perception
+      → guilt_activation → renewed_maternal_devotion_prioritization
+    frequency: 3
+    confidence: 0.75
+    input_activations:
+      agency_granted: 0.8
+      mastery: 0.75
+      exclusion: 0.6
+      psychological_threat: 0.65
+  behavioural_attractors:
+  - name: sequential-excellence
+    description: Allocating intensive, focused periods to each domain rather than
+      attempting simultaneous balance, allowing deep engagement in both roles
+    trigger: Awareness of competing demands or complexity in managing simultaneous
+      pursuits
+    response: Reorganizing time into dedicated scholarly phases and devoted maternal
+      phases, treating each as a complete commitment
+    strength: 0.75
+  - name: knowledge-to-parenting-translation
+    description: Converting intellectual insights and disciplinary knowledge into
+      improved maternal practice and family education
+    trigger: Completion of scholarly work or synthesis of intellectual ideas
+    response: Applying refined understanding to child-rearing, moral education, and
+      family discourse
+    strength: 0.8
+  - name: mentoring-through-example
+    description: Demonstrating intellectual engagement and scholarly commitment to
+      children as a form of maternal influence
+    trigger: Opportunities to involve children in learning or model scholarly behavior
+    response: Openly pursuing intellectual work, explaining reasoning processes, inviting
+      children into understanding
+    strength: 0.78
+  relationship_stages:
+  - other_agent: Pursue scholarly and intellectual work
+    transitions:
+    - from: primary identity
+      to: constrained pursuit
+      period: upon motherhood
+      trigger: assumption of maternal obligations
+  - other_agent: Be a protective and devoted mother
+    transitions:
+    - from: absent/potential
+      to: defining obligation
+      period: upon first child
+      trigger: transition to motherhood
+  goal_coherence:
+    summary: 'Ban Zhao pursues the meta-goal of reconciling intellectual pursuits
+      with maternal obligations. This is a integrative goal that attempts to harmonize
+      two demanding life domains: scholarly work and motherhood. The goal structure
+      shows this is not merely a personal ambition but a requirement emerging from
+      her status as a mother.'
+    conflicts:
+    - goals:
+      - Pursue scholarly and intellectual work
+      - Be a protective and devoted mother
+      nature: Time and attention allocation conflict. Intensive scholarly work demands
+        focus and extended study periods; devoted motherhood requires constant availability
+        and responsiveness to children's needs. These create zero-sum competition
+        for cognitive and temporal resources.
+    synergies:
+    - goals:
+      - Pursue scholarly and intellectual work
+      - Be a protective and devoted mother
+      nature: Modeling and transmission. Intellectual work demonstrates to children
+        the value of learning and discipline; motherhood provides context for applying
+        knowledge to practical wisdom about family and society.
+    - goals:
+      - Reconcile intellectual pursuits with maternal obligations
+      - motherhood
+      nature: Definitional integration. Motherhood as a life stage/role necessitates
+        this reconciliation; the meta-goal makes motherhood sustainable without abandoning
+        intellectual identity.
+- id: enrichment-achieve-intellectual-recognition-and-scholarly-authority
+  entity_ref: Achieve intellectual recognition and scholarly authority
+  drive_baselines:
+    curiosity:
+      baseline: 0.92
+      justification: The goal centers on intellectual recognition and scholarly authority,
+        requiring sustained engagement with complex ideas, texts, and knowledge systems.
+        Ban Zhao's documented scholarly work and historiographical contributions demonstrate
+        habitual curiosity-driven behavior across domains (history, literature, ethics).
+    competence:
+      baseline: 0.89
+      justification: Achieving scholarly authority is fundamentally a competence-driven
+        goal. The pursuit requires demonstration of mastery, production of authoritative
+        texts (Book of Han), and establishment of intellectual credibility—all core
+        competence motivations.
+    affiliation:
+      baseline: 0.71
+      justification: While the goal emphasizes individual authority, the edge 'Exercise
+        intellectual influence indirectly through powerful allies' indicates significant
+        reliance on social networks and collaborative structures. Recognition itself
+        is inherently social. However, the indirect nature suggests affiliation is
+        instrumental rather than primary.
+    autonomy:
+      baseline: 0.68
+      justification: The goal pursues intellectual authority and recognition—forms
+        of autonomy in thought and voice. However, the reliance on 'powerful allies'
+        for indirect influence, combined with historical constraints on women's direct
+        authority, suggests autonomy operates within structural limitations. Agency
+        is exercised strategically rather than directly asserted.
+  caps_patterns:
+  - pattern: intellectual_challenge → sustained_analysis → scholarly_output
+    frequency: 5
+    confidence: 0.94
+    input_activations:
+      mastery: 0.9
+      competence_recognition: 0.85
+      agency_granted: 0.6
+  - pattern: emotional_adversity → reframe_as_intellectual_problem → channeled_into_scholarship
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      psychological_threat: 0.75
+      reward: 0.8
+      mastery: 0.85
+  - pattern: recognition_opportunity → leverage_ally_networks → indirect_influence_exertion
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      acceptance: 0.7
+      competence_recognition: 0.9
+      controlled: 0.65
+  - pattern: authority_barriers → intellectual_excellence_intensification → overcome_through_quality
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      social_threat: 0.8
+      controlled: 0.75
+      mastery: 0.88
+  - pattern: formal_restrictions → channel_influence_through_writing_mentorship →
+      authority_consolidation
+    frequency: 3
+    confidence: 0.81
+    input_activations:
+      powerlessness: 0.6
+      agency_granted: 0.65
+      competence_recognition: 0.85
+  behavioural_attractors:
+  - name: scholarly-contribution-as-legitimation
+    description: Demonstrates expertise and insight through producing substantial
+      intellectual work (texts, analyses, frameworks) that gain institutional recognition
+      and durability
+    trigger: Desire for authority combined with structural barriers to direct claim
+    response: Invest in creating enduring scholarly contributions; build reputation
+      through the quality and utility of intellectual output
+    strength: 0.85
+  - name: indirect-influence-through-alliance
+    description: Cultivates relationships with individuals or institutions holding
+      formal power; exerts intellectual influence by becoming essential advisor or
+      contributor to their authority
+    trigger: Recognition of inability to wield direct authority; presence of powerful
+      allies or patrons
+    response: Position oneself as indispensable intellectual resource; align scholarly
+      output with patron's interests and institutional needs
+    strength: 0.8
+  - name: intellectualization-of-emotional-struggle
+    description: Transforms personal pain, constraint, or frustration into analytical
+      insight; channels emotional material into scholarly productivity
+    trigger: Experience of emotional pain, limitation, or injustice
+    response: Analyze the experience intellectually; extract generalizable principles;
+      integrate into scholarly framework
+    strength: 0.75
+  - name: legacy-through-institutionalization
+    description: Seeks recognition not through ephemeral influence but through creating
+      or contributing to enduring institutional knowledge structures (texts, canons,
+      traditions)
+    trigger: Awareness of mortality or structural transience; desire for lasting impact
+    response: Direct effort toward canonical or institutional contribution; prioritize
+      work that becomes part of transmitted knowledge
+    strength: 0.78
+  relationship_stages:
+  - other_agent: Ban Zhao
+    transitions:
+    - from: aspiring scholar
+      to: established authority
+      period: ongoing throughout career
+      trigger: completion and recognition of scholarly works, particularly the Book
+        of Han
+  - other_agent: Powerful allies (patronage network)
+    transitions:
+    - from: sought resource
+      to: instrumental partners
+      period: early to mid-career
+      trigger: need for patronage to enable scholarly work and dissemination
+  goal_coherence:
+    summary: 'Achieve intellectual recognition and scholarly authority is a primary
+      goal pursued by Ban Zhao through multiple reinforcing pathways: direct scholarly
+      work (the Book of Han), emotional processing via intellectual means, and indirect
+      influence through powerful allies. The goal represents both intrinsic scholarly
+      ambition and instrumentally-motivated authority-seeking.'
+    conflicts:
+    - goals:
+      - Achieve intellectual recognition and scholarly authority
+      - Process and manage emotional pain through intellectual analysis
+      nature: 'Potential conflict between emotional authenticity and strategic presentation:
+        intellectual work designed for recognition may require different framing or
+        suppression of emotional content compared to cathartic intellectual processing.'
+    - goals:
+      - Achieve intellectual recognition and scholarly authority
+      - Exercise intellectual influence indirectly through powerful allies
+      nature: Tension between autonomous scholarly authority (direct recognition)
+        and dependent authority (mediated through allies' patronage and endorsement).
+    synergies:
+    - goals:
+      - Achieve intellectual recognition and scholarly authority
+      - the Book of Han
+      nature: 'Direct synergy: the Book of Han is a concrete vehicle for achieving
+        scholarly recognition—a major historical work that would establish authority.'
+    - goals:
+      - Achieve intellectual recognition and scholarly authority
+      - Exercise intellectual influence indirectly through powerful allies
+      nature: 'Complementary synergy: allies amplify reach and legitimacy of scholarly
+        work; patronage enables publication and circulation.'
+    - goals:
+      - Achieve intellectual recognition and scholarly authority
+      - Process and manage emotional pain through intellectual analysis
+      nature: 'Potential synergy: channeling emotional pain into intellectual rigor
+        and depth of analysis may produce more compelling scholarly work.'
+- id: enrichment-male-perception-of-women-s-intellectual-work
+  entity_ref: male perception of women's intellectual work
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: The concept involves examining and questioning assumptions about
+        women's intellectual capabilities, requiring investigative and analytical
+        engagement with contested beliefs and evidence. However, as a structural social
+        pattern rather than an individual agent, curiosity is moderate rather than
+        intrinsically driven.
+    competence:
+      baseline: 0.72
+      justification: The concept centers on recognition and validation of intellectual
+        work—a competence-domain issue. It reflects tension between demonstrated scholarly
+        capability and male-gatekept acknowledgment of that competence. The recognition-seeking
+        implicit in edges indicates competence as a primary axis.
+    affiliation:
+      baseline: 0.58
+      justification: The concept involves relationship dynamics with male scholars
+        and institutional acceptance, but framed through a lens of respect and recognition
+        rather than belonging. Affiliation is present but conditional and fraught—respect
+        is pursued more than genuine affiliation.
+    autonomy:
+      baseline: 0.68
+      justification: Central to the concept is the removal of constraints ('universal
+        constraints on women's intellectual work') and the right to intellectual agency
+        without defensive positioning. Autonomy is a key underlying driver—women's
+        intellectual work should proceed without gatekeeping or gendered legitimacy
+        burden.
+  caps_patterns:
+  - pattern: male dismissal/gatekeeping of women's scholarship → defensive scholarly
+      strategies → COMPETENCE_ASSERTION_THROUGH_RIGOR
+    frequency: 5
+    confidence: 0.89
+    input_activations:
+      social_threat: 0.85
+      exclusion: 0.8
+      performance_judged: 0.82
+      controlled: 0.75
+      competence_recognition: 0.7
+  - pattern: internalized doubts about intellectual legitimacy → questioning assumptions
+      → REFRAMING_THROUGH_EVIDENCE
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      psychological_threat: 0.78
+      achievement: 0.72
+      mastery: 0.65
+      competence_recognition: 0.75
+  - pattern: male scholar recognition opportunity → cultivation of genuine respect
+      → AUTONOMY_THROUGH_PEER_VALIDATION
+    frequency: 3
+    confidence: 0.81
+    input_activations:
+      acceptance: 0.7
+      competence_recognition: 0.88
+      agency_granted: 0.68
+      reward: 0.65
+      dominance: 0.45
+  - pattern: universal constraints narrative invoked → critical examination of assumptions
+      → AUTONOMY_ASSERTION
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      controlled: 0.82
+      powerlessness: 0.7
+      choice_available: 0.6
+      psychological_threat: 0.72
+      agency_granted: 0.55
+  behavioural_attractors:
+  - name: defensive-intellectual-positioning
+    description: Female scholars adopt protective strategies—over-documentation, explicit
+      methodology statements, preemptive citation of credentials—to counteract anticipated
+      delegitimization.
+    trigger: Interaction with or anticipation of male scholarly evaluation; publication
+      in mixed-gender intellectual spaces
+    response: Increase rigor signaling, strengthen evidentiary presentation, establish
+      authority markers before work is critiqued
+    strength: 0.8
+  - name: assumption-interrogation-cycle
+    description: Continuous questioning and revision of what constraints are genuinely
+      universal versus what are projections of male bias onto women's intellectual
+      capacity.
+    trigger: Encountering claims about women's natural intellectual limitations or
+      appropriate intellectual domains
+    response: Critical examination of evidence, historical counter-examples, reconstruction
+      of alternative intellectual genealogies
+    strength: 0.7
+  - name: respect-cultivation-effort
+    description: Deliberate identification and engagement with male scholars who demonstrate
+      genuine intellectual respect for women's work, treating such respect as an achievement
+      to be built rather than a default.
+    trigger: Recognition of a male scholar's work that cites, engages seriously with,
+      or builds upon female scholarship
+    response: Prioritize collaboration, explicit acknowledgment, strategic alliance-building
+      around shared intellectual projects
+    strength: 0.6
+  relationship_stages:
+  - other_agent: male scholars (generic category represented by Ma Rong exemplar)
+    transitions:
+    - from: dismissive/patronizing
+      to: defensive engagement
+      period: ongoing
+      trigger: female scholars deploying defensive strategies and intellectual challenges
+    - from: defensive engagement
+      to: genuine intellectual respect (aspirational)
+      period: hypothetical future
+      trigger: sustained demonstration of intellectual merit and questioning of universal
+        constraints
+  - other_agent: Ma Rong (exemplar of problematic male perception)
+    transitions:
+    - from: respected male scholar
+      to: cautionary exemplar
+      period: ongoing
+      trigger: recognition of bias in male perception of women's intellectual work
+  goal_coherence:
+    summary: 'This is a conceptual entity representing male perception of women''s
+      intellectual work, not an individual with a goal system. However, the edges
+      reveal an implicit goal system of some female scholar(s) or feminist scholar(s)
+      who seek to: (1) challenge male perceptions through defensive scholarship strategies,
+      (2) use Ma Rong as an exemplar of problematic male perception, (3) question
+      universal constraints on women''s intellectualism, and (4) cultivate genuine
+      intellectual respect from male scholars.'
+    conflicts:
+    - goals:
+      - defensive strategies in female scholarship
+      - identify and cultivate genuine intellectual respect from male scholars
+      nature: Defensive posturing may undermine trust-building needed for respect
+        cultivation; protective scholarly strategies can be perceived as adversarial
+        rather than collaborative
+    - goals:
+      - question and revise assumptions about universal constraints
+      - cultivate genuine intellectual respect from male scholars
+      nature: Fundamental critique of male-imposed constraints may threaten male scholars'
+        intellectual authority, creating resistance to respect-building efforts
+    synergies:
+    - goals:
+      - question and revise assumptions about universal constraints
+      - identify and cultivate genuine intellectual respect from male scholars
+      nature: Demonstrating intellectual rigor in challenging assumptions can earn
+        respect if male scholars engage with the evidence on merit
+    - goals:
+      - defensive strategies in female scholarship
+      - question and revise assumptions about universal constraints
+      nature: Both aim to protect and expand intellectual space for women; defensive
+        strategies can support the intellectual work of assumption-questioning
+- id: enrichment-achieve-deep-interpretive-understanding-of-classical-texts
+  entity_ref: Achieve deep interpretive understanding of classical texts
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: The goal of achieving deep interpretive understanding of classical
+        texts is fundamentally curiosity-driven. It represents intrinsic motivation
+        to explore meaning, engage with complex ideas, and develop nuanced comprehension
+        of philosophical and literary works. Classical text study requires sustained
+        intellectual curiosity about human knowledge and wisdom.
+    competence:
+      baseline: 0.78
+      justification: Deep interpretive understanding requires mastery development
+        and skill refinement. This goal involves building expertise in textual analysis,
+        hermeneutics, and classical knowledge. The pursuit demonstrates competence
+        motivation through seeking challenging intellectual tasks and demonstrating
+        mastery over domain-specific knowledge.
+    affiliation:
+      baseline: 0.35
+      justification: While classical texts often contain social and relational wisdom,
+        the stated goal is individually-focused interpretation rather than collaborative
+        meaning-making. However, classical texts are traditionally studied within
+        scholarly communities, suggesting moderate baseline affiliation motivation
+        for intellectual belonging.
+    autonomy:
+      baseline: 0.62
+      justification: Interpretive understanding involves autonomous meaning-making
+        rather than passive reception. The pursuit of independent understanding of
+        texts suggests moderate-to-strong autonomy drive. However, classical texts
+        operate within established traditions and interpretive conventions, which
+        constrains pure autonomy.
+  caps_patterns:
+  - pattern: Encounter complex philosophical text → activate curiosity and competence
+      drives → engage in sustained analytical interpretation
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      mastery: 0.85
+      competence_recognition: 0.7
+      agency_granted: 0.65
+  - pattern: Confronted with demand to integrate personal experience → experience
+      conflict with intellectualized interpretation preference → resist affective-experiential
+      engagement
+    frequency: 3
+    confidence: 0.88
+    input_activations:
+      controlled: 0.75
+      psychological_threat: 0.6
+      powerlessness: 0.55
+  - pattern: Engage with canonical texts (Odes, Analects) → activate scholarly competence
+      and cultural knowledge mastery → reinforce interpretive understanding goal
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      mastery: 0.8
+      competence_recognition: 0.75
+      abundance: 0.65
+  - pattern: Pursue individual textual interpretation → activate autonomy drive →
+      assert independent meaning-making against received interpretations
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      agency_granted: 0.7
+      choice_available: 0.65
+      competence_recognition: 0.6
+  behavioural_attractors:
+  - name: scholarly-immersion
+    description: Sustained engagement with canonical texts through close reading,
+      annotation, and interpretive synthesis
+    trigger: Encounter with classical works (Odes, Analects) or questions of textual
+      meaning
+    response: Directed cognitive focus; systematic analysis; construction of interpretive
+      frameworks
+    strength: 0.85
+  - name: intellectualization-avoidance-oscillation
+    description: Oscillation between deep textual analysis and withdrawal when interpretation
+      feels disconnected from embodied/emotional reality
+    trigger: Realization that intellectual understanding lacks grounding in lived
+      experience
+    response: Pause, reflection, attempt to reconnect abstract meaning to personal/existential
+      context
+    strength: 0.7
+  - name: integrative-hermeneutics
+    description: Attempt to synthesize classical wisdom with personal reflection;
+      treating texts as vehicles for self-understanding rather than mere objects of
+      study
+    trigger: Moments when textual meaning resonates with personal experience or existential
+      questions
+    response: Deepened engagement; simultaneous analytical and reflective processing;
+      seeking coherence between text and self
+    strength: 0.75
+  relationship_stages:
+  - other_agent: the Book of Odes
+    transitions:
+    - from: nascent
+      to: active_engagement
+      period: ongoing
+      trigger: commitment to interpretive study as foundational intellectual practice
+  - other_agent: Analects
+    transitions:
+    - from: nascent
+      to: active_engagement
+      period: ongoing
+      trigger: commitment to interpretive study as foundational intellectual practice
+  goal_coherence:
+    summary: Ban Zhao pursues deep interpretive understanding of classical texts (the
+      Book of Odes and Analects) as a primary intellectual goal. This goal reflects
+      a commitment to scholarly mastery and philosophical comprehension of foundational
+      Confucian works.
+    conflicts:
+    - goals:
+      - Achieve deep interpretive understanding of classical texts
+      - Reflect on and integrate life experience rather than intellectualize it
+      nature: Tension between analytical/scholarly approaches (textual interpretation)
+        and experiential/phenomenological approaches (lived wisdom integration). The
+        goal system contains a conflict between prioritizing intellectual exegesis
+        versus embodied knowledge.
+    synergies:
+    - goals:
+      - Achieve deep interpretive understanding of classical texts
+      - Reflect on and integrate life experience rather than intellectualize it
+      nature: 'Potential synergy: deep classical understanding can be enriched and
+        validated through life experience; conversely, lived experience can illuminate
+        textual meaning in hermeneutic circles.'
+- id: enrichment-imperial-sponsorship
+  entity_ref: imperial sponsorship
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: 'Imperial sponsorship as a concept demonstrates strong curiosity-driven
+        institutional behavior: the emperor examines confiscated manuscripts, recognizes
+        scholarly value, and maintains interest in historical-literary projects. The
+        sponsorship model itself reflects systematic inquiry into knowledge preservation
+        and dissemination.'
+    competence:
+      baseline: 0.82
+      justification: Imperial sponsorship is fundamentally a competence-validation
+        mechanism. It enables Ban Gu's scholarly work and the Hanshu's completion
+        by providing resources, legitimacy, and institutional support. The concept
+        embodies mastery recognition and performance endorsement through official
+        channels.
+    affiliation:
+      baseline: 0.68
+      justification: Imperial sponsorship creates institutional bonding between patron
+        (Emperor Ming) and scholarly community (Ban Gu). It represents hierarchical
+        but meaningful social integration—the sponsored scholar gains social standing
+        and connection to imperial authority structures.
+    autonomy:
+      baseline: 0.45
+      justification: 'While sponsorship grants resources and agency for scholarly
+        work, it inherently involves subordination to imperial authority and control.
+        The concept implies conditional autonomy: freedom to work is granted but constrained
+        by patron expectations and state objectives.'
+  caps_patterns:
+  - pattern: recognition_of_merit → institutional_validation → RESOURCE_ALLOCATION
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      competence_recognition: 0.85
+      mastery: 0.78
+      abundance: 0.82
+      reward: 0.8
+  - pattern: scholarly_contribution → hierarchical_endorsement → AFFILIATION_STRENGTHENING
+    frequency: 4
+    confidence: 0.87
+    input_activations:
+      acceptance: 0.76
+      modeling_observed: 0.72
+      dominance: 0.65
+      reward: 0.74
+  - pattern: resource_provision → work_enablement → AUTONOMY_CONSTRAINT
+    frequency: 3
+    confidence: 0.81
+    input_activations:
+      agency_granted: 0.7
+      controlled: 0.68
+      abundance: 0.75
+      choice_available: 0.55
+  - pattern: manuscript_examination → quality_evaluation → COMPETENCE_COMMITMENT
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      competence_recognition: 0.82
+      performance_judged: 0.8
+      mastery: 0.76
+      reward: 0.78
+  behavioural_attractors:
+  - name: merit-recognition-reciprocity
+    description: Imperial power identifies scholarly excellence and provides resources;
+      in exchange, scholarship legitimates state authority and historical record.
+    trigger: Presentation of intellectually significant work to state authority
+    response: Examination, evaluation, and conditional commitment of imperial resources
+      and protection
+    strength: 0.85
+  - name: institutional-embedding
+    description: Once sponsorship begins, the sponsored work becomes embedded in state
+      structures, gaining permanence but also constraints.
+    trigger: Shift from private to official patronage
+    response: Integration into bureaucratic systems, standardization, controlled circulation
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Ban Gu
+    transitions:
+    - from: potential
+      to: actualized
+      period: 75-76 CE
+      trigger: Emperor Ming's examination and approval of Hanshu manuscripts
+  - other_agent: Emperor Ming
+    transitions:
+    - from: absent
+      to: established
+      period: 75-76 CE
+      trigger: Imperial examination of confiscated manuscripts, recognition of scholarly
+        value
+  goal_coherence:
+    summary: Imperial sponsorship is not an agentic entity with goals, but rather
+      a institutional mechanism/relationship. As a concept, it represents the structural
+      enablement of scholarly work through state patronage. It emerges from Emperor
+      Ming's evaluative judgment and Ban Gu's literary production, and in turn enables
+      the completion and preservation of the Hanshu.
+    conflicts: []
+    synergies:
+    - goals:
+      - State legitimacy through cultural patronage
+      - Preservation of scholarly knowledge
+      nature: Sponsorship serves both imperial interests (cultural authority) and
+        scholarly interests (resource provision)

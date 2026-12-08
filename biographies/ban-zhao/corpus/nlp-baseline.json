@@ -1,0 +1,8720 @@
+{
+  "stats": {
+    "total_entities": 70,
+    "total_temporal": 68,
+    "total_noun_chunks": 1834,
+    "by_type": {
+      "person": 26,
+      "work-of-art": 4,
+      "place": 10,
+      "group": 3,
+      "unknown": 20,
+      "organisation": 6,
+      "project": 1
+    },
+    "by_tier": {
+      "central": 11,
+      "supporting": 24,
+      "peripheral": 35
+    },
+    "coreference_resolutions": 449,
+    "passage_sentiments": {
+      "neutral": 2,
+      "mixed": 3,
+      "negative": 10,
+      "positive": 4
+    }
+  },
+  "entities": {
+    "ban zhao": {
+      "canonical": "Ban Zhao",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 208,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Ban Zhao"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 210,
+          "end_char": 218
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 885,
+          "end_char": 893
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1267,
+          "end_char": 1275
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1695,
+          "end_char": 1703
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2055,
+          "end_char": 2063
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2636,
+          "end_char": 2644
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2829,
+          "end_char": 2837
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 3838,
+          "end_char": 3846
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4041,
+          "end_char": 4049
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4369,
+          "end_char": 4377
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5518,
+          "end_char": 5526
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 6376,
+          "end_char": 6384
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7469,
+          "end_char": 7477
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8589,
+          "end_char": 8597
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9437,
+          "end_char": 9445
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 10350,
+          "end_char": 10358
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 10627,
+          "end_char": 10635
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11218,
+          "end_char": 11226
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11975,
+          "end_char": 11983
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 13935,
+          "end_char": 13943
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14185,
+          "end_char": 14193
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14711,
+          "end_char": 14719
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15253,
+          "end_char": 15261
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15946,
+          "end_char": 15954
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17070,
+          "end_char": 17078
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18394,
+          "end_char": 18402
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19137,
+          "end_char": 19145
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19884,
+          "end_char": 19892
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 21174,
+          "end_char": 21182
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23201,
+          "end_char": 23209
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23396,
+          "end_char": 23404
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23856,
+          "end_char": 23864
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25520,
+          "end_char": 25528
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 26333,
+          "end_char": 26341
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 26390,
+          "end_char": 26398
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 26855,
+          "end_char": 26863
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 27163,
+          "end_char": 27171
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 27849,
+          "end_char": 27857
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28093,
+          "end_char": 28101
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28653,
+          "end_char": 28661
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29106,
+          "end_char": 29114
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 31162,
+          "end_char": 31170
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32044,
+          "end_char": 32052
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32652,
+          "end_char": 32660
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32988,
+          "end_char": 32996
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 33091,
+          "end_char": 33099
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 33813,
+          "end_char": 33821
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 34571,
+          "end_char": 34579
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35232,
+          "end_char": 35240
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35859,
+          "end_char": 35867
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 36261,
+          "end_char": 36269
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 36678,
+          "end_char": 36686
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 37940,
+          "end_char": 37948
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 38854,
+          "end_char": 38862
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39818,
+          "end_char": 39826
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 40583,
+          "end_char": 40591
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 47257,
+          "end_char": 47265
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 47281,
+          "end_char": 47289
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 48088,
+          "end_char": 48096
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 48981,
+          "end_char": 48989
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49676,
+          "end_char": 49684
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50417,
+          "end_char": 50425
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51786,
+          "end_char": 51794
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 53894,
+          "end_char": 53902
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 56113,
+          "end_char": 56121
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 59421,
+          "end_char": 59429
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60376,
+          "end_char": 60384
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 62488,
+          "end_char": 62496
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 64302,
+          "end_char": 64310
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 65906,
+          "end_char": 65914
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66657,
+          "end_char": 66665
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66883,
+          "end_char": 66891
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67434,
+          "end_char": 67442
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 68587,
+          "end_char": 68595
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 69395,
+          "end_char": 69403
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 69951,
+          "end_char": 69959
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 240
+    },
+    "ban gu": {
+      "canonical": "Ban Gu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 96,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-010",
+        "p-012",
+        "p-015",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Ban Gu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2663,
+          "end_char": 2669
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 3681,
+          "end_char": 3687
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 3757,
+          "end_char": 3763
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4054,
+          "end_char": 4060
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4209,
+          "end_char": 4215
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4418,
+          "end_char": 4424
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4802,
+          "end_char": 4808
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5601,
+          "end_char": 5607
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5609,
+          "end_char": 5615
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5777,
+          "end_char": 5783
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 6162,
+          "end_char": 6168
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 6967,
+          "end_char": 6973
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7059,
+          "end_char": 7065
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7577,
+          "end_char": 7583
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8262,
+          "end_char": 8268
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8536,
+          "end_char": 8542
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9288,
+          "end_char": 9294
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 13344,
+          "end_char": 13350
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 13413,
+          "end_char": 13419
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 13672,
+          "end_char": 13678
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14198,
+          "end_char": 14204
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 18016,
+          "end_char": 18022
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18713,
+          "end_char": 18719
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19168,
+          "end_char": 19174
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19481,
+          "end_char": 19487
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19947,
+          "end_char": 19953
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20249,
+          "end_char": 20255
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20588,
+          "end_char": 20594
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20806,
+          "end_char": 20812
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 21452,
+          "end_char": 21458
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 21979,
+          "end_char": 21985
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23783,
+          "end_char": 23789
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24500,
+          "end_char": 24506
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 37549,
+          "end_char": 37555
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 44242,
+          "end_char": 44248
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 56820,
+          "end_char": 56826
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66635,
+          "end_char": 66641
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66830,
+          "end_char": 66836
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67551,
+          "end_char": 67557
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 69297,
+          "end_char": 69303
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70785,
+          "end_char": 70791
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71872,
+          "end_char": 71878
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 118
+    },
+    "ban zhao's": {
+      "canonical": "Ban Zhao's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 63,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "Ban Zhao's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 17820,
+          "end_char": 17830
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19756,
+          "end_char": 19766
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20972,
+          "end_char": 20982
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32178,
+          "end_char": 32188
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 33273,
+          "end_char": 33283
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 37009,
+          "end_char": 37019
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39184,
+          "end_char": 39194
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 40787,
+          "end_char": 40797
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 43973,
+          "end_char": 43983
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 46573,
+          "end_char": 46583
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 48601,
+          "end_char": 48611
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49191,
+          "end_char": 49201
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49877,
+          "end_char": 49887
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50258,
+          "end_char": 50268
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 53285,
+          "end_char": 53295
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 56592,
+          "end_char": 56602
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 62818,
+          "end_char": 62828
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 63593,
+          "end_char": 63603
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67005,
+          "end_char": 67015
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67159,
+          "end_char": 67169
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 87
+    },
+    "deng": {
+      "canonical": "Deng",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 44,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-016",
+        "p-019"
+      ],
+      "aliases": [
+        "Deng"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 26600,
+          "end_char": 26604
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31959,
+          "end_char": 31963
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32394,
+          "end_char": 32398
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32912,
+          "end_char": 32916
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 34222,
+          "end_char": 34226
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 34300,
+          "end_char": 34304
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 34379,
+          "end_char": 34383
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 34796,
+          "end_char": 34800
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35144,
+          "end_char": 35148
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35923,
+          "end_char": 35927
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 36023,
+          "end_char": 36027
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 36497,
+          "end_char": 36501
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 37372,
+          "end_char": 37376
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39040,
+          "end_char": 39044
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39135,
+          "end_char": 39139
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39291,
+          "end_char": 39295
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 45086,
+          "end_char": 45090
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 62588,
+          "end_char": 62592
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 72127,
+          "end_char": 72131
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 56
+    },
+    "ban chao": {
+      "canonical": "Ban Chao",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 39,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Ban Chao"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2674,
+          "end_char": 2682
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 4987,
+          "end_char": 4995
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5158,
+          "end_char": 5166
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5563,
+          "end_char": 5571
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 5634,
+          "end_char": 5642
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14265,
+          "end_char": 14273
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14902,
+          "end_char": 14910
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15342,
+          "end_char": 15350
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 15800,
+          "end_char": 15808
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 16816,
+          "end_char": 16824
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17303,
+          "end_char": 17311
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17730,
+          "end_char": 17738
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 18036,
+          "end_char": 18044
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66643,
+          "end_char": 66651
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66856,
+          "end_char": 66864
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 69339,
+          "end_char": 69347
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70921,
+          "end_char": 70929
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 47
+    },
+    "ma rong": {
+      "canonical": "Ma Rong",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 39,
+      "passages": [
+        "p-007",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-019"
+      ],
+      "aliases": [
+        "Ma Rong"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 25262,
+          "end_char": 25269
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 43533,
+          "end_char": 43540
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 43596,
+          "end_char": 43603
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 48954,
+          "end_char": 48961
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49555,
+          "end_char": 49562
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49808,
+          "end_char": 49815
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50754,
+          "end_char": 50761
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50980,
+          "end_char": 50987
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51536,
+          "end_char": 51543
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 52697,
+          "end_char": 52704
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 55509,
+          "end_char": 55516
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 59772,
+          "end_char": 59779
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 72022,
+          "end_char": 72029
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 51
+    },
+    "cao cheng": {
+      "canonical": "Cao Cheng",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 24,
+      "passages": [
+        "p-004",
+        "p-010",
+        "p-013",
+        "p-016",
+        "p-019"
+      ],
+      "aliases": [
+        "Cao Cheng"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 11162,
+          "end_char": 11171
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39566,
+          "end_char": 39575
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39616,
+          "end_char": 39625
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 39834,
+          "end_char": 39843
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 40346,
+          "end_char": 40355
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50821,
+          "end_char": 50830
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51028,
+          "end_char": 51037
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51457,
+          "end_char": 51466
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60713,
+          "end_char": 60722
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60861,
+          "end_char": 60870
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71183,
+          "end_char": 71192
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 34
+    },
+    "the book of han": {
+      "canonical": "the Book of Han",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 22,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "The Book of Han",
+        "the Book of Han"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 6004,
+          "end_char": 6019
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 7820,
+          "end_char": 7835
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14219,
+          "end_char": 14234
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 21031,
+          "end_char": 21046
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 22207,
+          "end_char": 22222
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 22793,
+          "end_char": 22808
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23041,
+          "end_char": 23056
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24925,
+          "end_char": 24940
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29939,
+          "end_char": 29954
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 44473,
+          "end_char": 44488
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 46001,
+          "end_char": 46016
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 49852,
+          "end_char": 49867
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50528,
+          "end_char": 50543
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 54064,
+          "end_char": 54079
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 58511,
+          "end_char": 58526
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 58811,
+          "end_char": 58826
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 59493,
+          "end_char": 59508
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60069,
+          "end_char": 60084
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 69373,
+          "end_char": 69388
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70217,
+          "end_char": 70232
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70542,
+          "end_char": 70557
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 72780,
+          "end_char": 72795
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 46
+    },
+    "nujie": {
+      "canonical": "Nujie",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 22,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-019"
+      ],
+      "aliases": [
+        "Nujie"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 27369,
+          "end_char": 27374
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 28316,
+          "end_char": 28321
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29853,
+          "end_char": 29858
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 30331,
+          "end_char": 30336
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 30656,
+          "end_char": 30661
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 30954,
+          "end_char": 30959
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 36807,
+          "end_char": 36812
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 43250,
+          "end_char": 43255
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 44964,
+          "end_char": 44969
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 45686,
+          "end_char": 45691
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 48026,
+          "end_char": 48031
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 50496,
+          "end_char": 50501
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 55293,
+          "end_char": 55298
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 56941,
+          "end_char": 56946
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 59644,
+          "end_char": 59649
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60039,
+          "end_char": 60044
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 60303,
+          "end_char": 60308
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 63657,
+          "end_char": 63662
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 65299,
+          "end_char": 65304
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70631,
+          "end_char": 70636
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71800,
+          "end_char": 71805
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 72803,
+          "end_char": 72808
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 42
+    },
+    "ban gu's": {
+      "canonical": "Ban Gu's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 18,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-015",
+        "p-018"
+      ],
+      "aliases": [
+        "Ban Gu's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 7703,
+          "end_char": 7711
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 8116,
+          "end_char": 8124
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18340,
+          "end_char": 18348
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19040,
+          "end_char": 19048
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19540,
+          "end_char": 19548
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19716,
+          "end_char": 19724
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23751,
+          "end_char": 23759
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35287,
+          "end_char": 35295
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 58579,
+          "end_char": 58587
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 58952,
+          "end_char": 58960
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67109,
+          "end_char": 67117
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 30
+    },
+    "ma rong's": {
+      "canonical": "Ma Rong's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 15,
+      "passages": [
+        "p-007",
+        "p-013"
+      ],
+      "aliases": [
+        "Ma Rong's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 25360,
+          "end_char": 25369
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 25605,
+          "end_char": 25614
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51123,
+          "end_char": 51132
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 51764,
+          "end_char": 51773
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 52198,
+          "end_char": 52207
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 19
+    },
+    "dou xian": {
+      "canonical": "Dou Xian",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 11,
+      "passages": [
+        "p-006",
+        "p-009"
+      ],
+      "aliases": [
+        "Dou Xian"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18639,
+          "end_char": 18647
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19112,
+          "end_char": 19120
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19198,
+          "end_char": 19206
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20490,
+          "end_char": 20498
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 35329,
+          "end_char": 35337
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 15
+    },
+    "han": {
+      "canonical": "Han",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Han"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 494,
+          "end_char": 497
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5969,
+          "end_char": 5972
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14522,
+          "end_char": 14525
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 26287,
+          "end_char": 26290
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32582,
+          "end_char": 32585
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 40874,
+          "end_char": 40877
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 68460,
+          "end_char": 68463
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71742,
+          "end_char": 71745
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 24
+    },
+    "dou": {
+      "canonical": "Dou",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 8,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-012"
+      ],
+      "aliases": [
+        "Dou"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18571,
+          "end_char": 18574
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18806,
+          "end_char": 18809
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 19374,
+          "end_char": 19377
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20478,
+          "end_char": 20481
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 23114,
+          "end_char": 23117
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 44419,
+          "end_char": 44422
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 14
+    },
+    "dou xian's": {
+      "canonical": "Dou Xian's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-018"
+      ],
+      "aliases": [
+        "Dou Xian's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18853,
+          "end_char": 18863
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 67571,
+          "end_char": 67581
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 11
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-008",
+        "p-011",
+        "p-017"
+      ],
+      "aliases": [
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 3722,
+          "end_char": 3727
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 9015,
+          "end_char": 9020
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 10800,
+          "end_char": 10805
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 27970,
+          "end_char": 27975
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 40814,
+          "end_char": 40819
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 64538,
+          "end_char": 64543
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 18
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-016",
+        "p-019"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 9764,
+          "end_char": 9767
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 24803,
+          "end_char": 24806
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 29985,
+          "end_char": 29988
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 32126,
+          "end_char": 32129
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 62782,
+          "end_char": 62785
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 69946,
+          "end_char": 69949
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 18
+    },
+    "ban": {
+      "canonical": "Ban",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-019"
+      ],
+      "aliases": [
+        "Ban"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 15002,
+          "end_char": 15005
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 21102,
+          "end_char": 21105
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 70997,
+          "end_char": 71000
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 12
+    },
+    "ban biao": {
+      "canonical": "Ban Biao",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003"
+      ],
+      "aliases": [
+        "Ban Biao"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 397,
+          "end_char": 405
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1250,
+          "end_char": 1258
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2394,
+          "end_char": 2402
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5907,
+          "end_char": 5915
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "cao shishu": {
+      "canonical": "Cao Shishu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Cao Shishu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 10367,
+          "end_char": 10377
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 10454,
+          "end_char": 10464
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 10786,
+          "end_char": 10796
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11093,
+          "end_char": 11103
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 11954,
+          "end_char": 11964
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "cao shishu's": {
+      "canonical": "Cao Shishu's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-019"
+      ],
+      "aliases": [
+        "Cao Shishu's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 12656,
+          "end_char": 12668
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71056,
+          "end_char": 71068
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-012",
+        "p-015",
+        "p-019"
+      ],
+      "aliases": [
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 13211,
+          "end_char": 13214
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 45311,
+          "end_char": 45314
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 56615,
+          "end_char": 56618
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 58446,
+          "end_char": 58449
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 72622,
+          "end_char": 72625
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 13
+    },
+    "ce": {
+      "canonical": "CE",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006"
+      ],
+      "aliases": [
+        "CE"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 8112,
+          "end_char": 8114
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 14320,
+          "end_char": 14322
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 17766,
+          "end_char": 17768
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20396,
+          "end_char": 20398
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-006",
+        "p-018"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 21081,
+          "end_char": 21086
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66612,
+          "end_char": 66617
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66679,
+          "end_char": 66684
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 66987,
+          "end_char": 66992
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "second": {
+      "canonical": "second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-008",
+        "p-012"
+      ],
+      "aliases": [
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 27357,
+          "end_char": 27363
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 30051,
+          "end_char": 30057
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 45542,
+          "end_char": 45548
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 47609,
+          "end_char": 47615
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "chinese": {
+      "canonical": "Chinese",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 3,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-017"
+      ],
+      "aliases": [
+        "Chinese"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14526,
+          "end_char": 14533
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 20789,
+          "end_char": 20796
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 65839,
+          "end_char": 65846
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "luoyang": {
+      "canonical": "Luoyang",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-005",
+        "p-019"
+      ],
+      "aliases": [
+        "Luoyang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 17751,
+          "end_char": 17758
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 71596,
+          "end_char": 71603
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "emperor zhang": {
+      "canonical": "Emperor Zhang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Emperor Zhang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18459,
+          "end_char": 18472
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 18762,
+          "end_char": 18775
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "empress deng": {
+      "canonical": "Empress Deng",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-009"
+      ],
+      "aliases": [
+        "Empress Deng"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 26346,
+          "end_char": 26358
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31779,
+          "end_char": 31791
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "106": {
+      "canonical": "106",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "106"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 31771,
+          "end_char": 31774
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31986,
+          "end_char": 31989
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "shang": {
+      "canonical": "Shang",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Shang"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 31835,
+          "end_char": 31840
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 31859,
+          "end_char": 31864
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "empress": {
+      "canonical": "Empress",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-012"
+      ],
+      "aliases": [
+        "Empress"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 34780,
+          "end_char": 34787
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 45070,
+          "end_char": 45077
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "empress dowager deng": {
+      "canonical": "Empress Dowager Deng",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-012"
+      ],
+      "aliases": [
+        "Empress Dowager Deng"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 36627,
+          "end_char": 36647
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 46131,
+          "end_char": 46151
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "third": {
+      "canonical": "third",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-012",
+        "p-018"
+      ],
+      "aliases": [
+        "third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 46607,
+          "end_char": 46612
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 69090,
+          "end_char": 69095
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "45": {
+      "canonical": "45",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "45"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 235,
+          "end_char": 237
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "fufeng": {
+      "canonical": "Fufeng",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Fufeng"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 244,
+          "end_char": 250
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "wei river": {
+      "canonical": "Wei River",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Wei River"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 270,
+          "end_char": 279
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "shaanxi": {
+      "canonical": "Shaanxi",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Shaanxi"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 302,
+          "end_char": 309
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ban biao's": {
+      "canonical": "Ban Biao's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Ban Biao's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1385,
+          "end_char": 1395
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the book of documents": {
+      "canonical": "the Book of Documents",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "the Book of Documents"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2987,
+          "end_char": 3008
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ten": {
+      "canonical": "ten",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "ten"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 3097,
+          "end_char": 3100
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "hanshu": {
+      "canonical": "Hanshu",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Hanshu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5996,
+          "end_char": 6002
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "62": {
+      "canonical": "62",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "62"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 8109,
+          "end_char": 8111
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "emperor ming": {
+      "canonical": "Emperor Ming",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Emperor Ming"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 9140,
+          "end_char": 9152
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "lessons for women": {
+      "canonical": "Lessons for Women",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Lessons for Women"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 10111,
+          "end_char": 10128
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "73": {
+      "canonical": "73",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "73"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14317,
+          "end_char": 14319
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the silk road": {
+      "canonical": "the Silk Road",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "the Silk Road"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14410,
+          "end_char": 14423
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the tarim basin": {
+      "canonical": "the Tarim Basin",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "the Tarim Basin"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14440,
+          "end_char": 14455
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "persia": {
+      "canonical": "Persia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Persia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14459,
+          "end_char": 14465
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the eastern han": {
+      "canonical": "the Eastern Han",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "the Eastern Han"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 14694,
+          "end_char": 14709
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "100": {
+      "canonical": "100",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "100"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16937,
+          "end_char": 16940
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "china": {
+      "canonical": "China",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "China"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 16967,
+          "end_char": 16972
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "102": {
+      "canonical": "102",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "102"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 17762,
+          "end_char": 17765
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "88": {
+      "canonical": "88",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "88"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18481,
+          "end_char": 18483
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "xiongnu": {
+      "canonical": "Xiongnu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Xiongnu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18922,
+          "end_char": 18929
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "89": {
+      "canonical": "89",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "89"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 18933,
+          "end_char": 18935
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "92": {
+      "canonical": "92",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "92"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 20393,
+          "end_char": 20395
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "treatise on astronomy": {
+      "canonical": "Treatise on Astronomy",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Treatise on Astronomy"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 23993,
+          "end_char": 24014
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "confucian": {
+      "canonical": "Confucian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Confucian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 25318,
+          "end_char": 25327
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "deng sui": {
+      "canonical": "Deng Sui",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Deng Sui"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 26181,
+          "end_char": 26189
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "seven": {
+      "canonical": "seven",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "seven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 27498,
+          "end_char": 27503
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "121": {
+      "canonical": "121",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "121"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 32009,
+          "end_char": 32012
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "empress dowager deng's": {
+      "canonical": "Empress Dowager Deng's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Empress Dowager Deng's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 37877,
+          "end_char": 37899
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "humour": {
+      "canonical": "Humour",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Humour"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 47748,
+          "end_char": 47754
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "cao cheng's": {
+      "canonical": "Cao Cheng's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Cao Cheng's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 61168,
+          "end_char": 61179
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the book of odes": {
+      "canonical": "the Book of Odes",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "the Book of Odes"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 61813,
+          "end_char": 61829
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "analects": {
+      "canonical": "Analects",
+      "type": "project",
+      "spacy_label": "PRODUCT",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Analects"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 61835,
+          "end_char": 61843
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "116": {
+      "canonical": "116",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "116"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 62509,
+          "end_char": 62512
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "half": {
+      "canonical": "half",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "half"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 65379,
+          "end_char": 65383
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ban chao's": {
+      "canonical": "Ban Chao's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Ban Chao's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 68268,
+          "end_char": 68278
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "two centuries",
+      "passage_id": "p-002",
+      "start_char": 861,
+      "end_char": 874,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of eight",
+      "passage_id": "p-002",
+      "start_char": 3012,
+      "end_char": 3028,
+      "label": "DATE"
+    },
+    {
+      "text": "Two years",
+      "passage_id": "p-002",
+      "start_char": 3735,
+      "end_char": 3744,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-002",
+      "start_char": 5257,
+      "end_char": 5264,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-003",
+      "start_char": 6114,
+      "end_char": 6121,
+      "label": "DATE"
+    },
+    {
+      "text": "roughly sixteen years old",
+      "passage_id": "p-003",
+      "start_char": 6183,
+      "end_char": 6208,
+      "label": "DATE"
+    },
+    {
+      "text": "twelve",
+      "passage_id": "p-003",
+      "start_char": 6402,
+      "end_char": 6408,
+      "label": "DATE"
+    },
+    {
+      "text": "a single dynasty",
+      "passage_id": "p-003",
+      "start_char": 7256,
+      "end_char": 7272,
+      "label": "DATE"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-003",
+      "start_char": 9540,
+      "end_char": 9544,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of fourteen",
+      "passage_id": "p-004",
+      "start_char": 10385,
+      "end_char": 10404,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-004",
+      "start_char": 11058,
+      "end_char": 11063,
+      "label": "TIME"
+    },
+    {
+      "text": "a few years",
+      "passage_id": "p-004",
+      "start_char": 11189,
+      "end_char": 11200,
+      "label": "DATE"
+    },
+    {
+      "text": "her late twenties",
+      "passage_id": "p-004",
+      "start_char": 12016,
+      "end_char": 12033,
+      "label": "DATE"
+    },
+    {
+      "text": "early thirties",
+      "passage_id": "p-004",
+      "start_char": 12037,
+      "end_char": 12051,
+      "label": "DATE"
+    },
+    {
+      "text": "three decades",
+      "passage_id": "p-005",
+      "start_char": 14493,
+      "end_char": 14506,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks old",
+      "passage_id": "p-005",
+      "start_char": 15194,
+      "end_char": 15203,
+      "label": "DATE"
+    },
+    {
+      "text": "under decades",
+      "passage_id": "p-005",
+      "start_char": 16879,
+      "end_char": 16892,
+      "label": "DATE"
+    },
+    {
+      "text": "nearly thirty years",
+      "passage_id": "p-005",
+      "start_char": 16984,
+      "end_char": 17003,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-005",
+      "start_char": 17495,
+      "end_char": 17500,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-005",
+      "start_char": 17812,
+      "end_char": 17818,
+      "label": "DATE"
+    },
+    {
+      "text": "her remaining years",
+      "passage_id": "p-005",
+      "start_char": 18219,
+      "end_char": 18238,
+      "label": "DATE"
+    },
+    {
+      "text": "The years",
+      "passage_id": "p-006",
+      "start_char": 18319,
+      "end_char": 18328,
+      "label": "DATE"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-006",
+      "start_char": 21406,
+      "end_char": 21410,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-006",
+      "start_char": 21623,
+      "end_char": 21630,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-006",
+      "start_char": 22136,
+      "end_char": 22143,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-007",
+      "start_char": 23513,
+      "end_char": 23520,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-007",
+      "start_char": 24209,
+      "end_char": 24216,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-007",
+      "start_char": 24908,
+      "end_char": 24913,
+      "label": "DATE"
+    },
+    {
+      "text": "the second century",
+      "passage_id": "p-007",
+      "start_char": 25340,
+      "end_char": 25358,
+      "label": "DATE"
+    },
+    {
+      "text": "the last decade",
+      "passage_id": "p-008",
+      "start_char": 27293,
+      "end_char": 27308,
+      "label": "DATE"
+    },
+    {
+      "text": "the first century",
+      "passage_id": "p-008",
+      "start_char": 27312,
+      "end_char": 27329,
+      "label": "DATE"
+    },
+    {
+      "text": "the first decade of the",
+      "passage_id": "p-008",
+      "start_char": 27333,
+      "end_char": 27356,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries",
+      "passage_id": "p-008",
+      "start_char": 27776,
+      "end_char": 27785,
+      "label": "DATE"
+    },
+    {
+      "text": "two millennia",
+      "passage_id": "p-008",
+      "start_char": 28297,
+      "end_char": 28310,
+      "label": "DATE"
+    },
+    {
+      "text": "the morning",
+      "passage_id": "p-008",
+      "start_char": 30076,
+      "end_char": 30087,
+      "label": "TIME"
+    },
+    {
+      "text": "the afternoon",
+      "passage_id": "p-008",
+      "start_char": 30283,
+      "end_char": 30296,
+      "label": "TIME"
+    },
+    {
+      "text": "morning",
+      "passage_id": "p-008",
+      "start_char": 30478,
+      "end_char": 30485,
+      "label": "TIME"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-009",
+      "start_char": 31885,
+      "end_char": 31891,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-009",
+      "start_char": 33378,
+      "end_char": 33385,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-009",
+      "start_char": 34022,
+      "end_char": 34027,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-010",
+      "start_char": 37020,
+      "end_char": 37027,
+      "label": "DATE"
+    },
+    {
+      "text": "her sixties",
+      "passage_id": "p-011",
+      "start_char": 42152,
+      "end_char": 42163,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-012",
+      "start_char": 44103,
+      "end_char": 44110,
+      "label": "DATE"
+    },
+    {
+      "text": "her sixties",
+      "passage_id": "p-012",
+      "start_char": 47450,
+      "end_char": 47461,
+      "label": "DATE"
+    },
+    {
+      "text": "the second century",
+      "passage_id": "p-013",
+      "start_char": 49009,
+      "end_char": 49027,
+      "label": "DATE"
+    },
+    {
+      "text": "mid-fifties",
+      "passage_id": "p-013",
+      "start_char": 49090,
+      "end_char": 49101,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-013",
+      "start_char": 49768,
+      "end_char": 49773,
+      "label": "DATE"
+    },
+    {
+      "text": "the second century",
+      "passage_id": "p-013",
+      "start_char": 50221,
+      "end_char": 50239,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-013",
+      "start_char": 51756,
+      "end_char": 51761,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-013",
+      "start_char": 51947,
+      "end_char": 51954,
+      "label": "DATE"
+    },
+    {
+      "text": "her fifties and sixties",
+      "passage_id": "p-015",
+      "start_char": 58033,
+      "end_char": 58056,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-015",
+      "start_char": 58650,
+      "end_char": 58657,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-015",
+      "start_char": 59108,
+      "end_char": 59115,
+      "label": "DATE"
+    },
+    {
+      "text": "her last years",
+      "passage_id": "p-016",
+      "start_char": 59405,
+      "end_char": 59419,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries",
+      "passage_id": "p-016",
+      "start_char": 59629,
+      "end_char": 59638,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries",
+      "passage_id": "p-016",
+      "start_char": 60272,
+      "end_char": 60281,
+      "label": "DATE"
+    },
+    {
+      "text": "these years",
+      "passage_id": "p-016",
+      "start_char": 60730,
+      "end_char": 60741,
+      "label": "DATE"
+    },
+    {
+      "text": "her sixties",
+      "passage_id": "p-016",
+      "start_char": 61058,
+      "end_char": 61069,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-016",
+      "start_char": 61590,
+      "end_char": 61597,
+      "label": "DATE"
+    },
+    {
+      "text": "these final years",
+      "passage_id": "p-016",
+      "start_char": 61791,
+      "end_char": 61808,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-016",
+      "start_char": 63465,
+      "end_char": 63472,
+      "label": "DATE"
+    },
+    {
+      "text": "the years",
+      "passage_id": "p-018",
+      "start_char": 67480,
+      "end_char": 67489,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-018",
+      "start_char": 68319,
+      "end_char": 68326,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-018",
+      "start_char": 68539,
+      "end_char": 68545,
+      "label": "DATE"
+    },
+    {
+      "text": "her final year or",
+      "passage_id": "p-019",
+      "start_char": 69928,
+      "end_char": 69945,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-019",
+      "start_char": 70064,
+      "end_char": 70071,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-019",
+      "start_char": 71438,
+      "end_char": 71445,
+      "label": "DATE"
+    },
+    {
+      "text": "decades earlier",
+      "passage_id": "p-019",
+      "start_char": 71695,
+      "end_char": 71710,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "she": {
+      "text": "She",
+      "mentions": 290,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 112,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "ban zhao": {
+      "text": "Ban Zhao",
+      "mentions": 73,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 59,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 48,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "ban gu": {
+      "text": "Ban Gu",
+      "mentions": 39,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-010",
+        "p-012",
+        "p-015",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "what": {
+      "text": "what",
+      "mentions": 24,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-006",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the book": {
+      "text": "the Book",
+      "mentions": 23,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "han": {
+      "text": "Han",
+      "mentions": 23,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 22,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the nujie": {
+      "text": "The Nujie",
+      "mentions": 22,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "women": {
+      "text": "women",
+      "mentions": 21,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "they": {
+      "text": "they",
+      "mentions": 18,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-014",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "her life": {
+      "text": "her life",
+      "mentions": 18,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "ban chao": {
+      "text": "Ban Chao",
+      "mentions": 16,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-018"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 16,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "decades": {
+      "text": "decades",
+      "mentions": 15,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "herself": {
+      "text": "herself",
+      "mentions": 15,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-012",
+        "p-013",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "the work": {
+      "text": "the work",
+      "mentions": 14,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-015",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "ma rong": {
+      "text": "Ma Rong",
+      "mentions": 13,
+      "passages": [
+        "p-007",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "itself": {
+      "text": "itself",
+      "mentions": 12,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-016",
+        "p-018"
+      ]
+    },
+    "someone": {
+      "text": "someone",
+      "mentions": 12,
+      "passages": [
+        "p-005",
+        "p-008",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "this": {
+      "text": "This",
+      "mentions": 11,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-008",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "power": {
+      "text": "power",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-009",
+        "p-012",
+        "p-014",
+        "p-018"
+      ]
+    },
+    "cao cheng": {
+      "text": "Cao Cheng",
+      "mentions": 11,
+      "passages": [
+        "p-004",
+        "p-010",
+        "p-013",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "which": {
+      "text": "which",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-006",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "education": {
+      "text": "education",
+      "mentions": 10,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-017"
+      ]
+    },
+    "empress dowager deng": {
+      "text": "Empress Dowager Deng",
+      "mentions": 9,
+      "passages": [
+        "p-009",
+        "p-012",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "scholarship": {
+      "text": "scholarship",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-010",
+        "p-012",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "a woman": {
+      "text": "a woman",
+      "mentions": 7,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-012",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "her work": {
+      "text": "her work",
+      "mentions": 7,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015"
+      ]
+    },
+    "the world": {
+      "text": "the world",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "court": {
+      "text": "court",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-010",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "the past": {
+      "text": "the past",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-014",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the kind": {
+      "text": "the kind",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-016"
+      ]
+    },
+    "men": {
+      "text": "men",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-013",
+        "p-015"
+      ]
+    },
+    "the system": {
+      "text": "the system",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-013",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "the relationship": {
+      "text": "The relationship",
+      "mentions": 6,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-014",
+        "p-016"
+      ]
+    },
+    "the response": {
+      "text": "the response",
+      "mentions": 6,
+      "passages": [
+        "p-011",
+        "p-015"
+      ]
+    },
+    "history": {
+      "text": "history",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-014",
+        "p-017"
+      ]
+    },
+    "her father": {
+      "text": "Her father",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-010",
+        "p-019"
+      ]
+    },
+    "her mother": {
+      "text": "Her mother",
+      "mentions": 5,
+      "passages": [
+        "p-002"
+      ]
+    },
+    "a way": {
+      "text": "a way",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-012",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "an intensity": {
+      "text": "an intensity",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-013",
+        "p-014"
+      ]
+    },
+    "nothing": {
+      "text": "nothing",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-006",
+        "p-010",
+        "p-016"
+      ]
+    },
+    "both": {
+      "text": "both",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-010",
+        "p-018"
+      ]
+    },
+    "work": {
+      "text": "work",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-011",
+        "p-015"
+      ]
+    },
+    "the project": {
+      "text": "The project",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006"
+      ]
+    },
+    "the empire": {
+      "text": "the empire",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-009"
+      ]
+    }
+  },
+  "coreference_resolutions": [
+    {
+      "pronoun": "Her",
+      "resolved_to": "Fufeng",
+      "token_index": 37,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao",
+      "token_index": 45,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Biao",
+      "token_index": 72,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao",
+      "token_index": 77,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao",
+      "token_index": 86,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 140,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 147,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 157,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 167,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 202,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao's",
+      "token_index": 228,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Biao's",
+      "token_index": 236,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Biao's",
+      "token_index": 245,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao's",
+      "token_index": 248,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Biao's",
+      "token_index": 251,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 282,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 338,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 355,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 363,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 375,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 379,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Biao",
+      "token_index": 411,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao",
+      "token_index": 419,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Biao",
+      "token_index": 422,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Biao",
+      "token_index": 434,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 442,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 467,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 478,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 489,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 493,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 517,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 628,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 632,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 638,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 651,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Zhao",
+      "token_index": 666,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 729,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 752,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Gu",
+      "token_index": 759,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 762,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 767,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 779,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 802,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 839,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 844,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 851,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 860,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Gu",
+      "token_index": 865,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 928,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Chao",
+      "token_index": 974,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Chao",
+      "token_index": 994,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Chao",
+      "token_index": 996,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 998,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 1003,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 1009,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 1011,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Biao",
+      "token_index": 28,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 85,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 119,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 126,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 135,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 208,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 215,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 219,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Ban Gu",
+      "token_index": 227,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Gu",
+      "token_index": 248,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao",
+      "token_index": 296,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Gu",
+      "token_index": 318,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu's",
+      "token_index": 336,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu's",
+      "token_index": 343,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ban Gu's",
+      "token_index": 345,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu's",
+      "token_index": 377,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 490,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 513,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 519,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 522,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 527,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Emperor Ming",
+      "token_index": 621,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Gu",
+      "token_index": 636,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 661,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 675,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 688,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Shishu",
+      "token_index": 17,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 68,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 75,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Shishu",
+      "token_index": 97,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Cao Shishu",
+      "token_index": 102,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Shishu",
+      "token_index": 104,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Shishu",
+      "token_index": 108,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Shishu",
+      "token_index": 112,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 168,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 170,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 178,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 193,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 207,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 304,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 325,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao",
+      "token_index": 327,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 335,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 339,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao",
+      "token_index": 343,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 569,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 573,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 613,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 632,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 668,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 673,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 681,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 32,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 63,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao",
+      "token_index": 101,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao",
+      "token_index": 108,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 141,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban",
+      "token_index": 157,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ban Zhao",
+      "token_index": 196,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ban Chao",
+      "token_index": 219,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 228,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 251,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 255,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 342,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 482,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 498,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Chao",
+      "token_index": 510,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Zhao",
+      "token_index": 539,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 541,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 556,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 560,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Chao",
+      "token_index": 588,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 591,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 595,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao",
+      "token_index": 602,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Chao",
+      "token_index": 606,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Chao",
+      "token_index": 656,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 681,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 694,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 700,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 711,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 716,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 720,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 723,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Ban Chao",
+      "token_index": 732,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Chao",
+      "token_index": 740,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Emperor Zhang",
+      "token_index": 43,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dou",
+      "token_index": 57,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Emperor Zhang",
+      "token_index": 85,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Dou",
+      "token_index": 94,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 160,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Dou",
+      "token_index": 211,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 219,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Gu's",
+      "token_index": 235,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 313,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 335,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 360,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 364,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 367,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 371,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 374,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 378,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Gu",
+      "token_index": 390,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dou Xian",
+      "token_index": 415,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 471,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 545,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 576,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 583,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 593,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 600,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 614,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 616,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 635,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 637,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 704,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 730,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 42,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 102,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 108,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 192,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 252,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Gu",
+      "token_index": 258,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 276,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 412,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong's",
+      "token_index": 417,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong's",
+      "token_index": 427,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 430,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 446,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 450,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ma Rong's",
+      "token_index": 463,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong's",
+      "token_index": 473,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong's",
+      "token_index": 477,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 496,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 611,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 635,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 651,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 674,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 693,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 697,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 702,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 707,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 30,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 175,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 191,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 199,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 204,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 209,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 323,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 382,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 389,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 397,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 409,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 418,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 744,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 751,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 780,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Shang",
+      "token_index": 23,
+      "distance": 0,
+      "confidence": 1.0,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Shang",
+      "token_index": 28,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 47,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 61,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 127,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 157,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 240,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 273,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 282,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 363,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 393,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 449,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 505,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 509,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 526,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 530,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 534,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 546,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 562,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 621,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Ban Gu's",
+      "token_index": 632,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian",
+      "token_index": 643,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Dou Xian",
+      "token_index": 648,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian",
+      "token_index": 654,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian",
+      "token_index": 660,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dou Xian",
+      "token_index": 670,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dou Xian",
+      "token_index": 678,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 763,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 807,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ban Zhao",
+      "token_index": 832,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 888,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 901,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 7,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 31,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 41,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 77,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 80,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 87,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Deng",
+      "token_index": 90,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 97,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 108,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 131,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 185,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao",
+      "token_index": 193,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 210,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 213,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 339,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 388,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 402,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 409,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 441,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 444,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng",
+      "token_index": 480,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng",
+      "token_index": 491,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 503,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 508,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao",
+      "token_index": 510,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 514,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 530,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao",
+      "token_index": 532,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 535,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Zhao",
+      "token_index": 538,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 655,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 21,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 27,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 31,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 44,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 50,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 491,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong",
+      "token_index": 508,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 512,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 516,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ma Rong",
+      "token_index": 522,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ma Rong",
+      "token_index": 548,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 550,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 15,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 43,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 49,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 57,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou",
+      "token_index": 80,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dou",
+      "token_index": 113,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 194,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 223,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 225,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 235,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 448,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 461,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 477,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 490,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 582,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 587,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 597,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 605,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Humour",
+      "token_index": 655,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Humour",
+      "token_index": 661,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Humour",
+      "token_index": 674,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 813,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 822,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Zhao",
+      "token_index": 17,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 26,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 29,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Zhao",
+      "token_index": 34,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 46,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 64,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 66,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 70,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 77,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 96,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 104,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 118,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ma Rong",
+      "token_index": 122,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 139,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 143,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao",
+      "token_index": 150,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 185,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 187,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 216,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 222,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 249,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 275,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 344,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 371,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ma Rong",
+      "token_index": 399,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ma Rong's",
+      "token_index": 416,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ma Rong's",
+      "token_index": 421,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ma Rong's",
+      "token_index": 431,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ma Rong's",
+      "token_index": 442,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ma Rong's",
+      "token_index": 444,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ma Rong",
+      "token_index": 484,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 500,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 512,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 527,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 539,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 551,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 616,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 623,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 629,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 636,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong's",
+      "token_index": 640,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 687,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 704,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 724,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 19,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 34,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 110,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 126,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 152,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ma Rong",
+      "token_index": 402,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 504,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 18,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 44,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 47,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 55,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu",
+      "token_index": 91,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu's",
+      "token_index": 363,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Gu's",
+      "token_index": 371,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu's",
+      "token_index": 404,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu's",
+      "token_index": 439,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu's",
+      "token_index": 457,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 16,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 28,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 38,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 80,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 93,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ma Rong",
+      "token_index": 107,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 198,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 208,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng",
+      "token_index": 283,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng",
+      "token_index": 289,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Cheng",
+      "token_index": 301,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Cao Cheng",
+      "token_index": 304,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Cheng",
+      "token_index": 308,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Cao Cheng",
+      "token_index": 318,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "hers",
+      "resolved_to": "Cao Cheng's",
+      "token_index": 344,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng's",
+      "token_index": 351,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Cao Cheng's",
+      "token_index": 363,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 611,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Deng",
+      "token_index": 617,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 666,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 12,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 22,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 25,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 49,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 137,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 143,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 421,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 430,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 435,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 446,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Zhao",
+      "token_index": 452,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 59,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 83,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 111,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 117,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 123,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 142,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban Zhao's",
+      "token_index": 149,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Zhao",
+      "token_index": 163,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Dou Xian's",
+      "token_index": 183,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian's",
+      "token_index": 194,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dou Xian's",
+      "token_index": 200,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian's",
+      "token_index": 211,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dou Xian's",
+      "token_index": 213,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Ban Chao's",
+      "token_index": 311,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao's",
+      "token_index": 341,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Chao's",
+      "token_index": 352,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 519,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 551,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 554,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban Zhao",
+      "token_index": 15,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Zhao",
+      "token_index": 26,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ban Gu",
+      "token_index": 168,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 173,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ban",
+      "token_index": 209,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ban",
+      "token_index": 211,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban",
+      "token_index": 214,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Shishu's",
+      "token_index": 224,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Cao Shishu's",
+      "token_index": 230,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Shishu's",
+      "token_index": 237,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Cao Cheng",
+      "token_index": 249,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Cheng",
+      "token_index": 252,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Cheng",
+      "token_index": 261,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Cao Cheng",
+      "token_index": 283,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Cao Cheng",
+      "token_index": 290,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 379,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ban Gu",
+      "token_index": 386,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ban Gu",
+      "token_index": 392,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "hers",
+      "resolved_to": "Ban Gu",
+      "token_index": 399,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ban Gu",
+      "token_index": 401,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ma Rong",
+      "token_index": 409,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 412,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ma Rong",
+      "token_index": 416,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ma Rong",
+      "token_index": 419,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Deng",
+      "token_index": 442,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 448,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 461,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Deng",
+      "token_index": 472,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    }
+  ],
+  "passage_sentiments": {
+    "p-001": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-002": {
+      "polarity": "mixed",
+      "positive_count": 3,
+      "negative_count": 3
+    },
+    "p-003": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-004": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 1
+    },
+    "p-005": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 4
+    },
+    "p-006": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 3
+    },
+    "p-007": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-008": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-009": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-010": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-011": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-012": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 4
+    },
+    "p-013": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-014": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-015": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-016": {
+      "polarity": "mixed",
+      "positive_count": 3,
+      "negative_count": 2
+    },
+    "p-017": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 0
+    },
+    "p-018": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-019": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 0
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Ban Zhao",
+      "nlp_type": "person",
+      "mentions": 208,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Gu",
+      "nlp_type": "person",
+      "mentions": 96,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Zhao's",
+      "nlp_type": "person",
+      "mentions": 63,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Deng",
+      "nlp_type": "person",
+      "mentions": 44,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Chao",
+      "nlp_type": "person",
+      "mentions": 39,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ma Rong",
+      "nlp_type": "person",
+      "mentions": 39,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cao Cheng",
+      "nlp_type": "person",
+      "mentions": 24,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Book of Han",
+      "nlp_type": "work-of-art",
+      "mentions": 22,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nujie",
+      "nlp_type": "place",
+      "mentions": 22,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Gu's",
+      "nlp_type": "person",
+      "mentions": 18,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ma Rong's",
+      "nlp_type": "person",
+      "mentions": 15,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dou Xian",
+      "nlp_type": "person",
+      "mentions": 11,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Han",
+      "nlp_type": "group",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dou",
+      "nlp_type": "person",
+      "mentions": 8,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dou Xian's",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban",
+      "nlp_type": "person",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Biao",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cao Shishu",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cao Shishu's",
+      "nlp_type": "organisation",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "CE",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "second",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chinese",
+      "nlp_type": "group",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Luoyang",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emperor Zhang",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress Deng",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "106",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shang",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress Dowager Deng",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "third",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "45",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Fufeng",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wei River",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shaanxi",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Biao's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Book of Documents",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "ten",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hanshu",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "62",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emperor Ming",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lessons for Women",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "73",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Silk Road",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Tarim Basin",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Persia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Eastern Han",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "100",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "China",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "102",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "88",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Xiongnu",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "89",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "92",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Treatise on Astronomy",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Confucian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Deng Sui",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "seven",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "121",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Empress Dowager Deng's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Humour",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cao Cheng's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Book of Odes",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Analects",
+      "nlp_type": "project",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "116",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "half",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ban Chao's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

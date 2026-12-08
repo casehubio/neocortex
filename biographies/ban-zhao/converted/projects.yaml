@@ -1,0 +1,231 @@
+type: project
+entries:
+- id: project-hanshu
+  name: Hanshu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '30'
+  description: comprehensive history of the Former Han dynasty, structured with imperial
+    biographies, chronological tables, treatises on institutions, and biographies
+    of notable figures
+  properties:
+    alternative_name: Book of Han
+    scope: single dynasty historiography
+    status: in progress
+    primary_author: Ban Gu
+    contributors: Ban Biao (founder), Ban Zhao (researcher, uncredited)
+    lifecycle.conceived: 30~ (Ban Biao began compiling sources and establishing framework)
+    lifecycle.nonstandard.inherited: 54 (passed to Ban Gu upon Ban Biao's death)
+    lifecycle.nonstandard.confiscated: 62 (manuscripts seized by imperial court on
+      suspicion of unauthorized historiography)
+    lifecycle.nonstandard.authorized: 62 (Emperor Ming approved project and appointed
+      Ban Gu to official position to continue it)
+  associations:
+  - entity_ref: Former Han
+    edge_type: embodies
+    confidence: null
+- id: project-lessons-for-women
+  name: Lessons for Women
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: '62'
+  description: ethical and practical guidance emphasizing accommodation over resistance
+  properties:
+    author: Ban Zhao
+    type: didactic work, instructional text
+    philosophy: shaped by observation that intellectual work exists at pleasure of
+      power
+    lifecycle.conceived: 62~ (Ban Zhao developed foundational philosophy following
+      Hanshu crisis)
+  associations:
+  - entity_ref: Advocate for practical accommodation within existing power hierarchies
+    edge_type: embodies
+    confidence: null
+- id: project-scholarly-work-on-historical-manuscripts
+  name: scholarly work on historical manuscripts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 194~
+  description: collaborative historical scholarship with Ban Gu
+  properties:
+    status: ongoing
+    collaborators: Ban Zhao, Ban Gu
+    nature: analytical, chronological, source identification
+    lifecycle.started: 194~ (early in Ban Zhao's marriage, spending hours with historical
+      manuscripts)
+    lifecycle.nonstandard.intensified: 210~ (renewed dedication following widowhood,
+      closer collaboration with Ban Gu)
+- id: project-nujie
+  name: Nujie
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: 0090~
+  properties:
+    alternative_title: Lessons for Women
+    language: Chinese
+    author: Ban Zhao
+    chapters: '7'
+    subjects: '["women''s conduct", ''wifely submission'', ''domestic skills'', ''modesty'',
+      ''education'']'
+    lifecycle.conceived: 0090~ (China)
+    lifecycle.completed: 0110~ (China, written during last decade of first century
+      or first decade of second century)
+    lifecycle.published: 0110~ (China)
+    lifecycle.coined: YYYY~ (prescriptive text defining women's roles in Han society)
+    lifecycle.nonstandard.circulated: 0110~ (widely distributed among educated classes)
+  associations:
+  - entity_ref: female education
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: marital harmony
+    edge_type: pursues
+    confidence: null
+  - entity_ref: women's domestic roles
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: Create practical domestic guidance for women's conduct
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: gender discrimination in intellectual work
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Advocate for women's education as instrumental to domestic harmony
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Female propriety
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Establish women's education through the Nujie
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Control how her legacy will be remembered
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Chinese intellectual history
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: women's education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: concurrent-with
+    confidence: null
+- id: project-book-of-han
+  name: Book of Han
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 0080~
+  properties:
+    author: Ban Zhao
+    type: national history
+    content: sophisticated astronomical tables and historical records
+    language: Chinese
+    lifecycle.conceived: 0080~ (China)
+    lifecycle.completed: 0100~ (China, completed in most sophisticated sections)
+  associations:
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Nujie
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Misattribution
+    edge_type: caused-by
+    confidence: null
+- id: project-ban-zhao-s-intellectual-appointment
+  name: Ban Zhao's intellectual appointment
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: YYYY~
+  description: first woman to hold major intellectual appointment at Han court
+  properties:
+    status: ongoing during passage
+    significance: historic, unprecedented
+    lifecycle.conceived: YYYY~ (Han court recognition of Ban Zhao's intellectual merit)
+    lifecycle.started: YYYY~ (appointment to major intellectual role)
+- id: project-commentaries-on-classical-texts
+  name: commentaries on classical texts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 0100~
+  properties:
+    author: Ban Zhao
+    collaborator: Ma Rong
+    subject: classical texts
+    status: completed
+    lifecycle.conceived: 0100~ (Ban Zhao's scholarly project)
+    lifecycle.completed: 0110~ (with assistance from Ma Rong)
+- id: project-trade-routes
+  name: trade routes
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '?'
+  properties:
+    objective: economic and strategic connectivity
+    agent: Ban Chao
+    outcome: secured
+    lifecycle.nonstandard.secured: '? (through Ban Chao''s military campaigns in Western
+      Regions)'
+  associations:
+  - entity_ref: Han Empire
+    edge_type: contributes-to
+    confidence: null
+- id: project-book-of-odes
+  name: Book of Odes
+  description: Classical Chinese text on which Ban Zhao wrote commentaries in her
+    final years
+  properties:
+    category: classical text subject of scholarly commentary
+  associations:
+  - entity_ref: Achieve deep interpretive understanding of classical texts
+    edge_type: contributes-to
+    confidence: null
+- id: project-analects
+  name: Analects
+  description: Classical Chinese philosophical text attributed to Confucius, on which
+    Ban Zhao wrote commentaries in her final years
+  properties:
+    category: classical text subject of scholarly commentary
+  associations:
+  - entity_ref: Achieve deep interpretive understanding of classical texts
+    edge_type: contributes-to
+    confidence: null
+- id: project-book-of-documents
+  name: Book of Documents
+  properties:
+    also_known_as: '[''Shujing'']'
+    classification: Classical Chinese text
+    significance: Foundational Confucian canonical work alongside Analects and Book
+      of Odes
+    relevance_to_ban_zhao: Part of classical intellectual curriculum

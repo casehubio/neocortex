@@ -1,0 +1,742 @@
+type: current-state
+entries:
+- id: mood-0247
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 60-80 CE (Youth and Early Scholarship): Intellectually
+    vibrant but constrained by gender; energized by learning alongside Ban Gu and
+    father''s historical work, yet aware of limited formal recognition. Pleasure from
+    scholarly discovery tempered by awareness of exclusion.'
+  timestamp: 60-80 CE (Youth and Early Scholarship)
+- id: mood-0248
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 80-97 CE (Marriage and Widowhood Transition): Marriage
+    provides social stability but limited intellectual outlet. Widowhood brings crisis
+    and grief, yet also liberation. Rising arousal from increased responsibility and
+    scholarly intensity as Emperor He''s commission approaches.'
+  timestamp: 80-97 CE (Marriage and Widowhood Transition)
+- id: mood-0249
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 97-110 CE (Peak Scholarly Partnership and Political
+    Danger): Highest intellectual satisfaction from collaborative completion of Book
+    of Han, but severe arousal from Ban Gu''s arrest and the exposure to court factionalism.
+    Increased dominance as she becomes the recognized intellectual authority after
+    Ban Gu''s death, yet constrained by need for caution.'
+  timestamp: 97-110 CE (Peak Scholarly Partnership and Political Danger)
+- id: mood-0250
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 110-120 CE (Late Scholarship and Teaching): Profound
+    satisfaction from mentoring Empress Deng Sui and Ma Rong; intellectual authority
+    firmly established. Reduced arousal as she navigates away from direct court politics
+    into pedagogical work. High dominance from her position as the preeminent intellectual
+    guide of her era.'
+  timestamp: 110-120 CE (Late Scholarship and Teaching)
+- id: mood-0251
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 120+ CE (Legacy and Reflection): Deep satisfaction
+    in having secured both intellectual legacy (through students and written work)
+    and family memory. Low arousal from increasing age and withdrawal from active
+    court life. Highest dominance: her interpretations of women''s virtue and scholarship
+    now shape imperial thinking.'
+  timestamp: 120+ CE (Legacy and Reflection)
+- id: mood-0252
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 54-70 CE (Early historiographical work under Ban Biao''s
+    legacy): Ban Gu inherits his father''s unfinished historical project with both
+    intellectual excitement and the weight of family obligation. Working independently
+    on the Hanshu, he experiences the satisfaction of scholarly mastery but constrained
+    by his status as an outsider without institutional backing.'
+  timestamp: 54-70 CE (Early historiographical work under Ban Biao's legacy)
+- id: mood-0253
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 70-75 CE (Rise under Emperor Ming''s patronage): Emperor
+    Ming''s championship elevates Ban Gu''s status dramatically. He gains access to
+    imperial resources, library privileges, and scholarly recognition. Arousal moderates
+    as he establishes a stable position, but dominance increases through institutional
+    legitimacy and the ability to shape the official historical narrative.'
+  timestamp: 70-75 CE (Rise under Emperor Ming's patronage)
+- id: mood-0254
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 75-92 CE (Political service and imperial collaboration):
+    Ban Gu navigates the dual demands of court politics and scholarly work. The need
+    to maintain imperial favor while completing the Book of Han creates chronic tension.
+    His collaboration with Dou Xian increases arousal; pleasure remains moderate as
+    the work progresses but political dependencies accumulate.'
+  timestamp: 75-92 CE (Political service and imperial collaboration)
+- id: mood-0255
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 92 CE (Arrest and threat to legacy): Ban Gu''s arrest
+    strips him of institutional protection and control. The threat to his life and
+    his uncompleted work generates acute distress. Pleasure collapses as his decades
+    of labor face erasure; arousal peaks with existential fear; dominance plummets
+    as external forces beyond his influence determine his fate.'
+  timestamp: 92 CE (Arrest and threat to legacy)
+- id: mood-0256
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 92 CE (Release and final work): Ban Gu''s release and
+    Emperor Zhang''s sponsorship restore partial stability, but the experience has
+    fundamentally altered his psychology. He completes the Book of Han with urgency
+    and determination, motivated by awareness that institutional protection remains
+    contingent and time is finite.'
+  timestamp: 92 CE (Release and final work)
+- id: mood-0257
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during During Nujie composition (early 2nd century CE): Intellectually
+    engaged but emotionally constrained; high cognitive tension from the impossible
+    choice between authenticity and strategic compromise; low sense of control over
+    her own voice and legacy'
+  timestamp: During Nujie composition (early 2nd century CE)
+- id: mood-0258
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.35
+  recent_context: 'Mood during Post-Nujie circulation and reception: Preemptive grief
+    and anxiety about being misread; recognition that her work was being weaponized
+    to reinforce submission even as it enabled education; intellectually lonely, unable
+    to claim credit for her strategy'
+  timestamp: Post-Nujie circulation and reception
+- id: mood-0259
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 73-102 CE (Western Regions campaigns): Ban Chao in
+    direct action—commanding military expeditions, establishing trade routes, shaping
+    imperial boundaries. High arousal from strategic challenge; dominance through
+    concrete achievement; pleasure tempered by isolation and physical hardship.'
+  timestamp: 73-102 CE (Western Regions campaigns)
+- id: mood-0260
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  recent_context: 'Mood during 102 CE onward (return to Luoyang, final years): Physical
+    decline and loss of capacity for action. Reduced pleasure as body fails; low arousal
+    from confinement; severely diminished dominance as agency becomes impossible.
+    Likely accompanied by existential dissonance—identity built on action now impossible
+    to maintain.'
+  timestamp: 102 CE onward (return to Luoyang, final years)
+- id: mood-0261
+  mood:
+    pleasure: 0.75
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during age-20s (initial study with Ban Zhao): Intellectually
+    energized by access to sophisticated scholarship and direct mentorship from established
+    authority; deference adopted as strategic positioning within institutional constraints
+    rather than internal diminishment.'
+  timestamp: age-20s (initial study with Ban Zhao)
+- id: mood-0262
+  mood:
+    pleasure: 0.85
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during collaborative years on Book of Han: Deep fulfillment
+    through substantive intellectual partnership; asymmetric relationship structure
+    (Ban Zhao as primary authority) paradoxically enabled authentic engagement without
+    competitive threat; growing recognition of own methodological contributions.'
+  timestamp: collaborative years on Book of Han
+- id: mood-0263
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during post-Ban Zhao transmission phase: Responsibility as
+    intellectual inheritor; active role in extending methodological commitments through
+    students and collaborative work (e.g., with Nujie); consolidation of scholarly
+    authority previously exercised in partnership context.'
+  timestamp: post-Ban Zhao transmission phase
+- id: mood-0264
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during childhood (concurrent with Ban Zhao''s early motherhood):
+    Protected by intense maternal care; early bonding shaped by Ban Zhao''s protective
+    intensity and intellectual energy, though mismatch in interests already emerging'
+  timestamp: childhood (concurrent with Ban Zhao's early motherhood)
+- id: mood-0265
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during adolescence-young adulthood (Ban Zhao''s peak scholarly
+    pursuits): Navigating mother''s misreading of his polite interest as genuine intellectual
+    passion; experiencing mutual affection alongside mutual misunderstanding; quiet
+    acceptance of disappointment'
+  timestamp: adolescence-young adulthood (Ban Zhao's peak scholarly pursuits)
+- id: mood-0266
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during adulthood at provincial posting (Ban Zhao''s later
+    years): Deepening relationship with mother as she shifts perspective; experiencing
+    validation not for achievements but for who he is; mutual appreciation of simpler
+    life'
+  timestamp: adulthood at provincial posting (Ban Zhao's later years)
+- id: mood-0267
+  mood:
+    pleasure: 0.75
+    arousal: 0.2
+    dominance: 0.6
+  recent_context: 'Mood during post-parental recognition (implicit from Ban Zhao''s
+    reframing): Vindication of his life choices through mother''s eventual envy; valued
+    for maintaining family connection and balanced existence rather than intellectual
+    contribution'
+  timestamp: post-parental recognition (implicit from Ban Zhao's reframing)
+- id: mood-0268
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during early-career (c. 30-40 CE): Engaged in ambitious historical
+    scholarship during the Later Han period; working on the Hanshu project with intellectual
+    energy; building authority as a scholar and father'
+  timestamp: early-career (c. 30-40 CE)
+- id: mood-0269
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during mid-career (c. 40-50 CE): Continuing historical work
+    while managing family, training children; some tension between project completion
+    and domestic responsibilities; recognition of exceptional children creating both
+    pride and pressure'
+  timestamp: mid-career (c. 40-50 CE)
+- id: mood-0270
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during late-career (c. 50-54 CE): Aware of mortality; Hanshu
+    still incomplete; increasing reliance on Ban Gu and other family members; anxiety
+    about legacy and unfinished work'
+  timestamp: late-career (c. 50-54 CE)
+- id: mood-0271
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during During composition (c. 100-120 CE): Active intellectual
+    engagement, collaborative work with Ban Gu, imperial endorsement creating scholarly
+    legitimacy; high cognitive stimulation balanced by awareness of gender-based institutional
+    constraints.'
+  timestamp: During composition (c. 100-120 CE)
+- id: mood-0272
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during Post-completion, awareness of misattribution (c. 120-140
+    CE): Persistent anger and helplessness as historical record consolidates around
+    Ban Gu''s sole authorship; high arousal from unresolved injustice, severely diminished
+    sense of control despite intellectual achievements.'
+  timestamp: Post-completion, awareness of misattribution (c. 120-140 CE)
+- id: mood-0273
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Later reflection (c. 140+ CE): Partial acceptance through
+    redirection toward mentorship and the Nujie; low-grade chronic frustration persisting
+    alongside renewed focus on methodological transmission as alternative legacy pathway.'
+  timestamp: Later reflection (c. 140+ CE)
+- id: mood-0274
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during During regency (106-121 CE): Active governance phase:
+    exercising authority, implementing competent administration, working closely with
+    Ban Zhao. High engagement but aware of precariousness.'
+  timestamp: During regency (106-121 CE)
+- id: mood-0275
+  mood:
+    pleasure: 0.75
+    arousal: 0.75
+    dominance: 0.8
+  recent_context: 'Mood during Peak regency influence (110-120 CE): Consolidation
+    of power, strong intellectual partnerships, demonstrable governance success. Highest
+    confidence in sustaining female rule through merit.'
+  timestamp: Peak regency influence (110-120 CE)
+- id: mood-0276
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-regency transition: Loss of direct authority,
+    shift to advisory role, awareness that institutional resistance to female power
+    remains despite demonstrated competence.'
+  timestamp: Post-regency transition
+- id: mood-0277
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during c. 45-59 CE (marriage to Cao Shishu): Arranged marriage
+    entered with obedience; respect for husband''s steadiness; constrained but stable
+    emotional state; intellectual potential beginning to emerge but not yet activated'
+  timestamp: c. 45-59 CE (marriage to Cao Shishu)
+- id: mood-0278
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during c. 59-80 CE (widowhood, early to mid-career): Complicated
+    grief mixed with recognition of newfound freedom; guilt about benefiting from
+    husband''s death; heightened emotional complexity; increased agency in scholarly
+    and familial pursuits; mourning performed through work'
+  timestamp: c. 59-80 CE (widowhood, early to mid-career)
+- id: mood-0279
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during c. 80-120 CE (late career, reflection): Achievement
+    and recognition stabilized; paradoxical realization that most cherished substance
+    came from intimate rather than monumental moments; bittersweet acceptance of widowhood''s
+    role in shaping her life; Cao Shishu''s memory dignified through retrospection'
+  timestamp: c. 80-120 CE (late career, reflection)
+- id: mood-0280
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 70-92 CE (peak dominance): Military success, control
+    over young emperor, sister''s regency providing structural support, court influence
+    at zenith'
+  timestamp: 70-92 CE (peak dominance)
+- id: mood-0281
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during 92 CE (collapse): Emperor He reaches maturity and moves
+    decisively against Dou family; power structures dissolve; forced suicide'
+  timestamp: 92 CE (collapse)
+- id: mood-0282
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During formulation of Nujie (advocacy phase): High
+    intellectual engagement and passion for women''s education, but constrained by
+    systemic powerlessness and the necessity of rhetorical compromise. Acute awareness
+    of the gap between what could be argued versus what could be safely advocated.'
+  timestamp: During formulation of Nujie (advocacy phase)
+- id: mood-0283
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Teaching and witnessing educated women''s transformation:
+    Satisfaction from intellectual impact, but tempered by witnessing the distress
+    that comes with women''s expanded awareness of their own constraints. Modest sense
+    of agency through teaching despite larger systemic limitations.'
+  timestamp: Teaching and witnessing educated women's transformation
+- id: mood-0284
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during Reflection on legacy and unresolved contradictions:
+    Mature acceptance of paradox and compromise, recognizing that embodied demonstration
+    may accomplish more than perfect theoretical consistency, but with lingering doubt
+    about whether instrumental framing truly serves women''s interests or merely perpetuates
+    justifications for their limitation.'
+  timestamp: Reflection on legacy and unresolved contradictions
+- id: mood-0285
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during ~50-54 CE (Ban Biao''s leadership): Active historiographical
+    work with imperial resources; scholarly autonomy; building foundational framework
+    for comprehensive Han history'
+  timestamp: ~50-54 CE (Ban Biao's leadership)
+- id: mood-0286
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during ~54-62 CE (Ban Gu''s early stewardship): Continuing
+    inherited work under less certain conditions; growing scholarly depth but increasing
+    vulnerability to political scrutiny'
+  timestamp: ~54-62 CE (Ban Gu's early stewardship)
+- id: mood-0287
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during ~62 CE (arrest and uncertainty): Project seized by
+    authorities; manuscripts confiscated; creator imprisoned; institutional survival
+    in doubt'
+  timestamp: ~62 CE (arrest and uncertainty)
+- id: mood-0288
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during ~62-75 CE (Emperor Ming''s sponsorship): Imperial validation
+    and protection; resources secured; completion becomes institutionally guaranteed;
+    Hanshu gains official legitimacy'
+  timestamp: ~62-75 CE (Emperor Ming's sponsorship)
+- id: mood-0289
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during teens-twenties (early encounters with misattribution):
+    Sharp anger and frustration at intellectual work being attributed to others; high
+    activation but low sense of agency or control over the system perpetuating erasure.'
+  timestamp: teens-twenties (early encounters with misattribution)
+- id: mood-0290
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during thirties-forties (accommodation and continued work):
+    Emotional response softens; continued pursuit of intellectual work despite misattribution;
+    emotional dysregulation decreases as cognitive acceptance increases, though resentment
+    persists.'
+  timestamp: thirties-forties (accommodation and continued work)
+- id: mood-0291
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during fifties-sixties (clinical observation): Detached observation
+    of the misattribution pattern; reduced emotional reactivity suggests either acceptance,
+    resignation, or reframing through philosophical distance; possible increase in
+    sense of agency through understanding rather than protest.'
+  timestamp: fifties-sixties (clinical observation)
+- id: mood-0292
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during During pursuit of Book of Han completion: Engaged in
+    intellectually demanding work with clear historical significance; satisfaction
+    from rigorous scholarly practice tempered by awareness of external barriers and
+    male institutional control'
+  timestamp: During pursuit of Book of Han completion
+- id: mood-0293
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Upon contemplating goal''s broader implications: Recognition
+    that completion will generate scholarly influence and challenge gender assumptions
+    about women''s intellectual capacity; some tension between personal satisfaction
+    and larger social statement'
+  timestamp: Upon contemplating goal's broader implications
+- id: mood-0294
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during 57-75 CE (Ming''s reign): Secure in power, intellectually
+    engaged with Han scholarship and administration. High sense of control and cultural
+    authority through patronage. The discovery and sponsorship of Ban Gu''s work provided
+    intellectual satisfaction and dynastic legitimacy.'
+  timestamp: 57-75 CE (Ming's reign)
+- id: mood-0295
+  mood:
+    pleasure: 0.75
+    arousal: 0.5
+    dominance: 0.85
+  recent_context: 'Mood during 75 CE onwards (sponsorship period): Sustained engagement
+    with imperial scholarship projects. Confidence in ability to protect favoured
+    scholars and shape intellectual legacy. Moderate arousal as institutional routines
+    stabilise around patronage structures.'
+  timestamp: 75 CE onwards (sponsorship period)
+- id: mood-0296
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Han Dynasty context (c. 45-116 CE): Female education
+    exists as a constrained aspiration—valued but bounded by patriarchal frameworks;
+    high arousal from tension between potential and restriction; low dominance reflects
+    subordinate positioning'
+  timestamp: Han Dynasty context (c. 45-116 CE)
+- id: mood-0297
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Ideological evolution (across Ban Zhao''s advocacy):
+    Increasing engagement with the possibility of education enabling independence,
+    though still framed within obedience; heightened arousal from the unstable hope;
+    slightly elevated dominance as the concept gains agency through Nujie'
+  timestamp: Ideological evolution (across Ban Zhao's advocacy)
+- id: mood-0298
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.25
+  recent_context: 'Mood during 1st-century Han court (Ban Zhao''s formative period):
+    Early recognition as intellectual anomaly creates simultaneous pride (appointment)
+    and hypervigilance (constant evaluation). High arousal from threat-sensing and
+    performance pressure. Low dominance reflects systematic institutional undermining
+    despite individual achievement.'
+  timestamp: 1st-century Han court (Ban Zhao's formative period)
+- id: mood-0299
+  mood:
+    pleasure: 0.4
+    arousal: 0.55
+    dominance: 0.2
+  recent_context: 'Mood during Mid-career (decades of habituation): Resignation replaces
+    acute pain. The work itself generates modest pleasure, but arousal remains elevated
+    due to internalised perfectionist vigilance. Dominance further eroded as the person
+    accepts their structural marginality as unchangeable.'
+  timestamp: Mid-career (decades of habituation)
+- id: mood-0300
+  mood:
+    pleasure: 0.3
+    arousal: 0.65
+    dominance: 0.15
+  recent_context: 'Mood during Embodied in Nujie (concept persistence): The concept
+    itself carries the affective residue of discrimination: persistent tension between
+    visibility (the woman intellectual must be seen to prove capability) and invisibility
+    (her contributions are systematised into abstract structures, her personhood erased).
+    High arousal reflects ongoing activation of threat-response schemas.'
+  timestamp: Embodied in Nujie (concept persistence)
+- id: mood-0301
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1030s-1040s (thirties-forties): Emotional response
+    to misattribution still acute; awareness of injustice present but beginning to
+    soften; mixed frustration and emerging acceptance'
+  timestamp: 1030s-1040s (thirties-forties)
+- id: mood-0302
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during 1050s-1060s (fifties-sixties): Clinical detachment
+    achieved; observation of misattribution patterns with emotional distance; redirected
+    energy toward scholarly work increases sense of purpose and control'
+  timestamp: 1050s-1060s (fifties-sixties)
+- id: mood-0303
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during phase-of-nujie-composition: Intellectually engaged
+    but constrained by need to frame women''s education within domestic harmony framework;
+    simultaneous satisfaction in teaching and frustration with ideological limitations'
+  timestamp: phase-of-nujie-composition
+- id: mood-0304
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during phase-of-private-reflection: Doubt-laden recognition
+    that domestic harmony alone cannot justify or contain the scope of women''s intellectual
+    potential; tension between public position and private understanding'
+  timestamp: phase-of-private-reflection
+- id: mood-0305
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during ~62 CE (Ban Gu arrest and aftermath): Court demonstrates
+    its capacity for sudden enforcement and ideological monopoly; institutional threat
+    is palpable and real'
+  timestamp: ~62 CE (Ban Gu arrest and aftermath)
+- id: mood-0306
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during ~80-100 CE (Nujie circulation period): Court consolidates
+    control over meaning-making by domesticating female intellectual work into patriarchal
+    validation'
+  timestamp: ~80-100 CE (Nujie circulation period)
+- id: mood-0307
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Han court appointment era: Unprecedented intellectual
+    achievement and recognition, tempered by constant navigation of institutional
+    constraints and the need for strategic restraint in advocating for broader change'
+  timestamp: Han court appointment era
+- id: mood-0308
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Teaching period at court: Fulfillment from intellectual
+    mentorship and witnessing student growth, offset by awareness of limited scope
+    and systemic barriers beyond her influence'
+  timestamp: Teaching period at court
+- id: mood-0309
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during During double consciousness activation: Internal contradiction
+    between authentic self and performed compliance creates heightened arousal; pleasure
+    diminished by suppression of genuine expression; dominance low as one operates
+    within imposed constraints while maintaining surface conformity.'
+  timestamp: During double consciousness activation
+- id: mood-0310
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during In spaces of intellectual freedom (private study, women''s
+    networks): Pleasure elevated when authentic self can be expressed; arousal sustained
+    by the intellectual engagement and emotional intensity of genuine thought; dominance
+    slightly improved in environments where one''s competence is recognised.'
+  timestamp: In spaces of intellectual freedom (private study, women's networks)
+- id: mood-0311
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Han imperial court (general): High-stakes environment
+    of power, observation, and strategic restraint. Intellectual engagement tempered
+    by constant surveillance and the need to mask one''s perceptions. For Ban Zhao:
+    periods of efficacy mixed with acute awareness of limited direct influence.'
+  timestamp: Han imperial court (general)
+- id: mood-0312
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 73-100 CE (Ban Chao''s expedition and establishment
+    phase): Active expansion, military achievement, strategic mastery of hostile territory;
+    high stakes and high accomplishment'
+  timestamp: 73-100 CE (Ban Chao's expedition and establishment phase)
+- id: mood-0313
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 100-105 CE (Ban Chao''s later service and petition
+    phase): Aging, seeking validation and succession; emotional investment in legacy
+    and family continuation; uncertainty about withdrawal'
+  timestamp: 100-105 CE (Ban Chao's later service and petition phase)
+- id: mood-0314
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during Active intellectual and maternal engagement: Periods
+    when both intellectual work and maternal duties are actively being pursued, creating
+    a sense of purposeful multivalence and meaningful presence in multiple domains'
+  timestamp: Active intellectual and maternal engagement
+- id: mood-0315
+  mood:
+    pleasure: 0.4
+    arousal: 0.75
+    dominance: 0.45
+  recent_context: 'Mood during Perceived conflict or choice points: Moments when obligations
+    appear to demand exclusive attention or when external pressure suggests these
+    roles are incompatible'
+  timestamp: Perceived conflict or choice points
+- id: mood-0316
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during during-scholarly-pursuits: Engaged in intellectual
+    work; satisfaction from contributing meaningful knowledge, but constrained by
+    structural limitations on direct authority'
+  timestamp: during-scholarly-pursuits
+- id: mood-0317
+  mood:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during recognition-achieved: Scholarly work acknowledged;
+    sense of lasting impact through institutional contribution and indirect influence'
+  timestamp: recognition-achieved
+- id: mood-0318
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during barriers-to-recognition: Confronting structural obstacles
+    to direct authority; heightened emotional activation, compensatory intellectual
+    intensification'
+  timestamp: barriers-to-recognition
+- id: mood-0319
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during ongoing-structural-pattern: The affective tenor of
+    this concept involves chronic undervaluation (low pleasure), persistent need for
+    vigilance and strategic response (high arousal), and structural powerlessness
+    in defining one''s own intellectual legitimacy (low dominance). Female scholars
+    must constantly negotiate space for their work within frameworks they did not
+    create.'
+  timestamp: ongoing-structural-pattern
+- id: mood-0320
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during during-scholarly-engagement: Active intellectual pursuit
+    of textual meaning; sustained concentration; moderate autonomy in interpretive
+    choices'
+  timestamp: during-scholarly-engagement
+- id: mood-0321
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during during-conflicted-intellectualization: Awareness that
+    pure analysis disconnects from lived experience; tension between cerebral mastery
+    and embodied understanding; sense of limitation in abstract-only approaches'
+  timestamp: during-conflicted-intellectualization
+- id: mood-0322
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Han Dynasty context (circa 70-100 CE): Imperial sponsorship
+    of the Hanshu represents state confidence in scholarly authority and cultural
+    consolidation; high pleasure from successful patronage, elevated dominance through
+    state apparatus channeling resources toward approved intellectual projects.'
+  timestamp: Han Dynasty context (circa 70-100 CE)

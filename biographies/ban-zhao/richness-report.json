@@ -1,0 +1,134 @@
+{
+  "subject": "unknown",
+  "total_memories": 323,
+  "total_nodes": 168,
+  "total_edges": 439,
+  "dimensions": [
+    {
+      "dimension": "affect",
+      "grade": "RICH",
+      "evidence_count": 97,
+      "total_applicable": 98,
+      "coverage_pct": 0.9897959183673469,
+      "detail": "97/98 experience memories have non-trivial PAD"
+    },
+    {
+      "dimension": "occ_emotions",
+      "grade": "RICH",
+      "evidence_count": 19,
+      "total_applicable": 98,
+      "coverage_pct": 0.9897959183673469,
+      "detail": "19 distinct OCC types across 97/98 memories"
+    },
+    {
+      "dimension": "sec_appraisal",
+      "grade": "RICH",
+      "evidence_count": 97,
+      "total_applicable": 98,
+      "coverage_pct": 0.9897959183673469,
+      "detail": "97/98 experience memories have SEC appraisal"
+    },
+    {
+      "dimension": "action_tendencies",
+      "grade": "RICH",
+      "evidence_count": 97,
+      "total_applicable": 98,
+      "coverage_pct": 0.9897959183673469,
+      "detail": "97/98 memories with non-trivial tendencies, 10 distinct types"
+    },
+    {
+      "dimension": "drive_impact",
+      "grade": "RICH",
+      "evidence_count": 91,
+      "total_applicable": 98,
+      "coverage_pct": 0.9285714285714286,
+      "detail": "91/98 experience memories have \u22653-axis drive impact"
+    },
+    {
+      "dimension": "caps_inputs",
+      "grade": "RICH",
+      "evidence_count": 90,
+      "total_applicable": 98,
+      "coverage_pct": 0.9183673469387755,
+      "detail": "90/98 memories with \u22653 active CAPS inputs, 74 distinct fields"
+    },
+    {
+      "dimension": "goal_system",
+      "grade": "RICH",
+      "evidence_count": 94,
+      "total_applicable": 98,
+      "coverage_pct": 0.7857142857142857,
+      "detail": "94 goal nodes, 77/98 memories with goal impacts, 7 distinct statuses"
+    },
+    {
+      "dimension": "relationships",
+      "grade": "RICH",
+      "evidence_count": 16,
+      "total_applicable": 19,
+      "coverage_pct": 0.0,
+      "detail": "16 person nodes, 19 relationship memories, 21 entities with BDI, 24 relationship edges"
+    },
+    {
+      "dimension": "cognitive_distortions",
+      "grade": "RICH",
+      "evidence_count": 16,
+      "total_applicable": 98,
+      "coverage_pct": 0.9081632653061225,
+      "detail": "16 distinct distortion types across 89/98 memories"
+    },
+    {
+      "dimension": "moral_reasoning",
+      "grade": "RICH",
+      "evidence_count": 75,
+      "total_applicable": 98,
+      "coverage_pct": 0.7653061224489796,
+      "detail": "75 structured + 18 keyword hits, 7 moral foundations"
+    },
+    {
+      "dimension": "defense_mechanisms",
+      "grade": "RICH",
+      "evidence_count": 71,
+      "total_applicable": 98,
+      "coverage_pct": 0.7244897959183674,
+      "detail": "71 structured (16 types) + 23 keyword hits"
+    },
+    {
+      "dimension": "theory_of_mind",
+      "grade": "RICH",
+      "evidence_count": 72,
+      "total_applicable": 98,
+      "coverage_pct": 0.0,
+      "detail": "72 structured (84 targets), 21 entity enrichments, 43 BDI entries, 6 keyword hits"
+    },
+    {
+      "dimension": "cultural_context",
+      "grade": "RICH",
+      "evidence_count": 75,
+      "total_applicable": 98,
+      "coverage_pct": 0.7653061224489796,
+      "detail": "75 structured (103 stances), 29 keyword hits, 31 concept/org nodes"
+    },
+    {
+      "dimension": "sub_thoughts",
+      "grade": "RICH",
+      "evidence_count": 95,
+      "total_applicable": 98,
+      "coverage_pct": 0.9693877551020408,
+      "detail": "95/98 memories with \u22653 sub-thought types, 7 distinct types"
+    },
+    {
+      "dimension": "habituation",
+      "grade": "RICH",
+      "evidence_count": 16,
+      "total_applicable": 98,
+      "coverage_pct": 0.9387755102040817,
+      "detail": "92/98 with habituation data: 33 novel, 42 familiar, 16 habituated"
+    }
+  ],
+  "summary": {
+    "rich": 15,
+    "adequate": 0,
+    "thin": 0,
+    "total": 15
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "total_orphans": 1,
+  "passages_checked": 10,
+  "gap_entities_found": 33,
+  "edges_added": 46,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 8,
+      "gap_entities": [
+        "Navigate and strategically overcome gender-based intellectual discrimination",
+        "Secure Ban Chao's safe return from the Western Regions",
+        "Gain recognition and respect for female scholarly authority",
+        "Find intellectual companionship and peer understanding",
+        "Identify and cultivate genuine intellectual respect from male scholars",
+        "Establish methodological standards of rigorous scholarship (primary sources, date verification, independent examination)"
+      ],
+      "edges_added": 6,
+      "standalone": [
+        {
+          "name": "Secure Ban Chao's safe return from the Western Regions",
+          "reason": "This entity refers to a future event beyond the scope of this passage, which covers only Ban Zhao's childhood and early family dynamics. Ban Chao is mentioned as a character but his military service and need for security from the Western Regions is not discussed in this biographical excerpt."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 6,
+      "gap_entities": [
+        "Preserve historical knowledge and ensure generals' achievements are remembered",
+        "Complete the Book of Han (astronomical tables and historical work)"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 8,
+      "gap_entities": [
+        "Navigate and strategically overcome gender-based intellectual discrimination",
+        "Protect the family's intellectual work and legacy",
+        "Maintain scholarly recognition and intellectual authority",
+        "Secure independent agency in scholarship and analysis",
+        "Warn Ban Gu away from political danger with Dou Xian",
+        "Process and manage emotional pain through intellectual analysis"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 9,
+      "gap_entities": [
+        "Gain recognition and respect for female scholarly authority",
+        "Complete family legacy and honor Ban Gu's unfinished work",
+        "Access to elite scholarly resources and intellectual autonomy"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 7,
+      "gap_entities": [
+        "Promote competent and just governance through female regency"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 8,
+      "gap_entities": [
+        "Convert frustration into private intellectual and emotional satisfaction",
+        "Identify and cultivate genuine intellectual respect from male scholars",
+        "Advocate for women's education as instrumental to domestic harmony"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain integrity in historical practice despite scholarly shortcuts"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 10,
+      "gap_entities": [
+        "Secure intellectual authority and recognition as a scholar despite gender constraints",
+        "Establish women's education through the Nujie",
+        "Control how her legacy will be remembered",
+        "Extend intellectual influence through students",
+        "Maintain connection with family despite intellectual pursuits",
+        "Advocate for accurate historical recording and against summary erasure"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-018",
+      "total_entities": 21,
+      "gap_entities": [
+        "Secure freedom from constraints and limitations"
+      ],
+      "edges_added": 1
+    },
+    {
+      "passage_id": "p-019",
+      "total_entities": 11,
+      "gap_entities": [
+        "Maintain scholarly recognition and intellectual authority",
+        "Secure intellectual authority and recognition as a scholar despite gender constraints",
+        "Establish women's education through the Nujie",
+        "Shape governance policy with Empress Dowager Deng"
+      ],
+      "edges_added": 6
+    }
+  ]
+}

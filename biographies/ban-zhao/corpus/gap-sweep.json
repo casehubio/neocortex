@@ -1,0 +1,793 @@
+{
+  "stats": {
+    "passages_scanned": 19,
+    "new_entities_found": 112,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Former Han dynasty",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "a comprehensive history of the Former Han dynasty",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Eastern Han",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "one of the great military commanders of the Eastern Han",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Western Regions",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "spending decades in the Western Regions as a diplomat and general",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "historical project",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "compiling materials for a comprehensive history of the Former Han dynasty --- a project of such immense scope",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "library",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "For Ban Zhao, the library was not a room in the house; it was the house",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "gender discrimination in intellectual recognition",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "she was exceptional for a girl, which meant that girls were normally expected to be otherwise",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Ban Zhao's mother",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Her mother --- whose personal name the records do not preserve, as was common for women of the period",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Former Han",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "the history of the Former Han",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "imperial biographies",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "imperial biographies, chronological tables, treatises on institutions, and biographies of notable figures",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "chronological tables",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "imperial biographies, chronological tables, treatises on institutions, and biographies of notable figures",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "treatises on institutions",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "imperial biographies, chronological tables, treatises on institutions, and biographies of notable figures",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "private historiography",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "private historiography could be construed as an attempt to establish an alternative narrative",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "official record",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "alternative narrative to the official record, which was tantamount to political subversion",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "imperial court",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "reported to the court that Ban Gu was privately compiling",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "imperial sponsorship",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "appointed him to an official position with a mandate to continue the history under imperial sponsorship",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "motherhood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Ban Zhao experienced motherhood with an intensity that surprised her",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "widowhood",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "She chose not to remarry, a decision that was socially permissible for a widow of good family but unusual enough to attract comment",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "scholarly work",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "She channelled her widowhood into intensified scholarly work, assisting Ban Gu with renewed dedication",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "historical manuscripts",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "Many husbands would have forbidden a wife from spending hours with historical manuscripts",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "women of her social class",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "Ban Zhao married Cao Shishu around the age of fourteen, as was customary for women of her social class",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "romantic love",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the concept of romantic love as a basis for marriage was foreign to her cultural context",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Western Regions",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "their brother Ban Chao was making history of a different kind. In 73 CE, he joined a military expedition to the Western Regions --- the vast territories along the Silk Road",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Emperor He",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "wrote a memorial to Emperor He supporting her brother's request",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "preservation of history",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Ban Zhao was recording things --- preserving the past, analysing the decisions of dead men",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "domestic virtue",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "When she counselled women to find fulfilment in domestic virtue rather than public action",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "women's roles",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the source of a persistent inner tension that informed her later writing about women's roles",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "military expedition",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "In 73 CE, he joined a military expedition to the Western Regions",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "memorial to Emperor He",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "Ban Zhao --- by then a figure of considerable influence at court --- wrote a memorial to Emperor He supporting her brother's request",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Emperor He",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "The young Emperor He was dominated by the Dou family",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Empress Dowager Dou",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "specifically the Empress Dowager Dou and her brother Dou Xian",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Dou Xian's staff",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "He accepted a position on Dou Xian's staff",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "regency",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "who served as regent and effectively controlled the government",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "imperial patronage",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Ban Gu, who had enjoyed imperial patronage under Emperor Zhang",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "campaign against the Xiongnu",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "accompanying the general on a campaign against the Xiongnu in 89 CE",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "commemorative inscription",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "composing a commemorative inscription celebrating the victory",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Dou faction",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "drawn into the Dou faction's orbit",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "guilt by proximity",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "not personal wrongdoing but guilt by proximity, the kind of political logic",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Emperor He",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Emperor He, recognising the scholarly value of the Book of Han",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Dou faction",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "perhaps seeking to demonstrate that his purge of the Dou faction had been politically necessary",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "imperial library",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "summoned Ban Zhao to the imperial library",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Treatise on Astronomy",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "the kind of systematic tabulation --- the 'Treatise on Astronomy' and the chronological tables",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "chronological tables",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "the 'Treatise on Astronomy' and the chronological tables --- that required mathematical precision",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "astronomical tables",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "Her work on the astronomical tables was particularly remarkable",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Han dynasty",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "who would later become one of the most capable regents in Han dynasty history",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Emperor He",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "When Emperor He died in 106 CE",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Emperor An",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "she continued as regent for the child Emperor An",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "regency",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Empress Deng assumed the regency for the infant Emperor Shang",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "female power",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "tacit understanding about the nature of female power that neither woman ever stated explicitly",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "indirect female influence",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "women who exercised power indirectly --- through the men or institutions they influenced",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Han court",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "managed the complex factional politics of the Han court",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "famine relief",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "how previous dynasties had handled famine relief",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Empress Dowager Deng",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "when Empress Dowager Deng's composure masked anxiety",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "She had modelled others' minds using her own hierarchy of values",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "female rule",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "some officials objected not to Deng's policies but to the principle of female rule itself",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "imperial courts",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "Ban Zhao, who understood the dynamics of imperial courts with brilliant precision",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "regency",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "She misjudged the depth of opposition to Empress Dowager Deng's regency",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "male colleagues",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "a dismissive comment from a male colleague about women's scholarship",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "students",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "through the company of her students, who provided intellectual engagement if not emotional understanding",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "women scholars",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "she had no other women who occupied comparable intellectual roles",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "perfectionism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "This awareness produced a perfectionism that was both productive and exhausting",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "intellectual appointment at the Han court",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "Ban Zhao's position as the first woman to hold a major intellectual appointment at the Han court",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "loneliness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The loneliness of her position was something she rarely discussed",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "gender discrimination",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "every error she made would be attributed to her gender",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "intellectualisation",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The most prominent was intellectualisation --- the conversion of emotional experience into analytical material.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "rationalisation",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Her second major defence was rationalisation --- the construction of principled justifications for accommodations that were actually pragmatic.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "reaction formation",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Her third defence was reaction formation --- the expression of sentiments opposite to her actual feelings as a way of managing social expectations.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "defence mechanisms",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Ban Zhao's psychological architecture was built around a small number of defence mechanisms",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "irony",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "deploying irony with a precision that converted frustration into entertainment",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "factional alignments",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "analysing the factional alignments and policy errors that had led to the Dou family's fall",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "complementary roles",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "she framed the accommodation of patriarchal norms as a coherent philosophy of complementary roles",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "patriarchal norms",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the accommodation of patriarchal norms as a coherent philosophy",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "intellectual method transmission",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The transmission of intellectual method from teacher to student, unacknowledged but real, gave Ban Zhao a form of immortality that she valued more than the authorship of the Nujie or even the completion of the Book of Han.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "methodological commitments",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He adopted her methodological commitments --- the insistence on primary sources, the careful verification of dates, the refusal to accept received interpretations without examination",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "defensive strategies",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "forcing her to question whether her lifelong defensive strategies --- the performed humility, the indirect influence, the carefully managed public persona --- had been necessary responses to a universal condition or habitual responses to a condition that was more variable than she had assumed.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "scholarly collaboration",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "The trust deepened over years of close scholarly collaboration. Ma Rong assisted with the final sections of the Book of Han and with Ban Zhao's commentaries on classical texts.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "commentaries on classical texts",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "Ma Rong assisted with the final sections of the Book of Han and with Ban Zhao's commentaries on classical texts.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "gender and intellectual work",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "it began, slowly, to revise her settled beliefs about how men perceived women's intellectual work",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "civilised governance",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "accurate historical recording was the foundation of civilised governance",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "historical accuracy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "This chain of reasoning --- from historical accuracy to political wisdom",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "political wisdom",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "from historical accuracy to political wisdom --- was not original to Ban Zhao",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "truth-telling",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "These techniques were not euphemism or evasion; they were a sophisticated form of truth-telling adapted to conditions where direct statement was dangerous",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "public deference at court",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "The double layer --- apparent compliance concealing actual assessment --- was the same structure as the Nujie, the same structure as her public deference at court",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "historical philosophy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She discussed her historical philosophy with Ma Rong",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "witness",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "The historian, she argued, was not a storyteller but a witness",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "irreversibility of time",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "it derived its authority not from divine command but from the irreversibility of time",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Male authority figures at court",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "male officials citing her analyses without attribution at court",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Female education",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "the Nujie being praised by men as evidence of female propriety rather than recognised as a sophisticated argument for female education",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Female propriety",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the Nujie being praised by men as evidence of female propriety",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Misattribution",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "she began to treat misattribution as a weather condition --- annoying, predictable, and beyond her control",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Historical research",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "the same analytical detachment she brought to historical research",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Male filter/mediation of women's work",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Something she had created or discovered was processed through a male filter before receiving recognition",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Habituation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Her response to this stimulus changed over time, following a clear arc of habituation",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "court",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the young women she taught at court",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "education",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The question that haunted Ban Zhao's intellectual life --- the question she raised in the Nujie and never answered, that she explored through her teaching and never resolved --- was whether educating women would change their status",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "domestic harmony",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "She had argued for education instrumentally, as a tool for domestic harmony",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "women's education and social status",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "whether educating women would change their status or merely make them more effective within unchanged constraints",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "students",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "the young women she taught at court who began to ask questions that went beyond the curriculum",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Chinese intellectual history",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The question survived her. It echoed through centuries of Chinese intellectual history",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "reformers",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "invoked by reformers who argued that Ban Zhao had opened a door she did not intend",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "conservatives",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "and by conservatives who argued she had drawn a line she intended to enforce",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Western Regions",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "His decades in the Western Regions had demonstrated what could be accomplished through direct action",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "empress",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Ban Gu could not have tutored an empress",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "family inheritance (conviction about serving the state)",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "embodied three different responses to the same family inheritance: the conviction that individual effort could serve the state and secure lasting significance",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Han authority",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "peoples brought under Han authority",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "trade routes (secured)",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "trade routes secured",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "patron (Dou Xian as)",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "Dou Xian's invitation",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Empress Dowager Deng",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "She thought about Empress Dowager Deng, about whether the governance they had shaped together would survive the transition to male rule.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "garden of her residence in Luoyang",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She walked in the garden of her residence in Luoyang, moving slowly now",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "imperial library",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "not the appointment to the imperial library",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "astronomical tables",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "turning slowly in her mind like the patterns of stars in the astronomical tables she had compiled",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "scholarly work and intellectual contribution",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the act of working, the discipline of thought, the refusal to let the past dissolve into fog",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "transition to male rule",
+      "type": "event",
+      "confidence": 0.8,
+      "passage_text": "whether the governance they had shaped together would survive the transition to male rule",
+      "source_passage": "p-019"
+    }
+  ]
+}

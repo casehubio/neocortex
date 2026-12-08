@@ -1,0 +1,1132 @@
+type: relationship
+entries:
+- id: person-ban-gu
+  name: Ban Gu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '38'
+  valid_until: 0092~
+  traits:
+  - Personable
+  properties:
+    role: historian, official, project director
+    occupation: scholar, official historian
+    gender: male
+    family: son of Ban Biao, brother of Ban Zhao
+    age_at_father_death: approximately sixteen years old
+    lifecycle.born: 38~ (approximately sixteen years old around 54 CE)
+    lifecycle.died: 0092~
+    lifecycle.nonstandard.inherited: 54 (inherited Hanshu project from father Ban
+      Biao)
+    lifecycle.nonstandard.arrested: 62 (arrested for compiling national history without
+      imperial authorisation)
+    lifecycle.published: 62 (released by Emperor Ming, appointed to official position)
+    lifecycle.original.published: released
+    lifecycle.nonstandard.collaborated: 210~ (renewed scholarly collaboration with
+      sister Ban Zhao following her widowhood)
+    lifecycle.nonstandard.served at court: 0060~ (Han imperial court, with political
+      allies)
+  associations:
+  - entity_ref: Ban Biao
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Ban Chao
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Hanshu
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectual inheritance
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: scholarly work on historical manuscripts
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Dou Xian
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Emperor Zhang
+    edge_type: championed
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Warn Ban Gu away from political danger with Dou Xian
+    edge_type: blocks
+    confidence: null
+  - entity_ref: power dynamics
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Han imperial court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: created-by
+    confidence: null
+  - entity_ref: family inheritance (service to state)
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Navigate political danger through intelligence and foresight
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure lasting significance through state service
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the limits of intelligence and control
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Emperor He
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Misattribution
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Cao Cheng
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: imperial court
+    edge_type: at
+    confidence: null
+  - entity_ref: imperial sponsorship
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Xiongnu
+    edge_type: participated
+    confidence: null
+- id: person-ban-biao
+  name: Ban Biao
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '3'
+  valid_until: '54'
+  traits:
+  - Personable
+  properties:
+    role: historian, founder of Hanshu project
+    occupation: scholar, historian
+    gender: male
+    family: father of Ban Gu and Ban Zhao
+    lifecycle.born: 3~ (estimated based on death date of approximately 54 CE)
+    lifecycle.conceived: 30~ (began compilation of Hanshu)
+    lifecycle.died: 54 (left Hanshu incomplete, project passed to son Ban Gu)
+  associations:
+  - entity_ref: Contribute to the family's historical scholarship project
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ban Zhao's female students
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Hanshu
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Former Han
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ban Zhao's mother
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Book of Documents
+    edge_type: taught-by
+    confidence: null
+- id: person-emperor-ming
+  name: Emperor Ming
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 1.0
+  valid_from: '58'
+  traits:
+  - Personable
+  properties:
+    role: emperor, patron of scholarship
+    occupation: imperial ruler
+    gender: male
+    lifecycle.nonstandard.examined: 62 (examined confiscated Hanshu manuscripts and
+      authorized Ban Gu to continue work)
+  associations:
+  - entity_ref: Ban Gu
+    edge_type: championed
+    confidence: null
+  - entity_ref: Hanshu
+    edge_type: championed
+    confidence: null
+  - entity_ref: imperial sponsorship
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Lessons for Women
+    edge_type: motivated-by
+    confidence: null
+- id: person-cao-shishu
+  name: Cao Shishu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: -0.2
+    dominance: -0.1
+  valid_from: 194~
+  valid_until: 210~
+  traits:
+  - Personable
+  properties:
+    role: minor official, husband
+    occupation: minor official
+    social_class: respectable family
+    character: competent, conventional, unremarkable, steady
+    marital_status: married to Ban Zhao
+    relationship_to_ban_zhao: husband
+    lifecycle.died: 210~ (Ban Zhao in late twenties or early thirties; exact date
+      uncertain)
+    lifecycle.nonstandard.married: 194~ (arranged marriage to Ban Zhao, age fourteen)
+  associations:
+  - entity_ref: Ban Gu
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: widowhood
+    edge_type: exemplifies
+    confidence: null
+- id: person-cao-cheng
+  name: Cao Cheng
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 197~
+  traits:
+  - Personable
+  properties:
+    role: son
+    relationship_to_ban_zhao: son
+    relationship_to_cao_shishu: son
+    birth_date_approximate: 197~
+    lifecycle.born: 197~ (within a few years of Ban Zhao's marriage to Cao Shishu)
+    lifecycle.nonstandard.appointed magistrate: 0090~ (provincial posting)
+    lifecycle.nonstandard.received scholarly works from mother: 0105~ (remained indifferent
+      to mother's intellectual work)
+  associations:
+  - entity_ref: Ban Zhao's female students
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Han imperial court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Share intellectual and scholarly passions with her son
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Share intellectual and scholarly passions with her son
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Maintain connection with family despite intellectual pursuits
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Cao Shishu
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: motherhood
+    edge_type: exemplifies
+    confidence: null
+- id: person-empress-dowager-deng
+  name: Empress Dowager Deng
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: 0081~
+  valid_until: 0121~
+  traits:
+  - Personable
+  properties:
+    role: regent, empress dowager
+    gender: female
+    title: Empress Dowager
+    political_position: regent
+    lifecycle.died: 0121~
+    lifecycle.nonstandard.began regency: 0088~ (Han imperial court)
+    lifecycle.nonstandard.faced factional opposition: 0110~ (resistance to female
+      rule)
+- id: person-ma-rong
+  name: Ma Rong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: -0.3
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    role: student of Ban Zhao
+    relationship: closest peer figure, though asymmetric
+    regard: respects Ban Zhao
+    lifecycle.born: 0080~ (Han Dynasty China)
+    lifecycle.nonstandard.relationship-formed: YYYY~ (became Ban Zhao's student; closest
+      thing to peer relationship)
+    lifecycle.nonstandard.began_studying: 0100~ (came to study with Ban Zhao around
+      turn of second century)
+    lifecycle.nonstandard.collaborated: 0100~ (assisted with final sections of Book
+      of Han and commentaries on classical texts)
+    lifecycle.nonstandard.became_influential: 0130~ (eventually became one of most
+      influential scholars of second century)
+  associations:
+  - entity_ref: Ban Zhao's female students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: scholarly collaboration between Ban Zhao and Ma Rong
+    edge_type: participated
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: methodological commitments
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: intellectual method transmission
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: male perception of women's intellectual work
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Extend intellectual influence through students
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Ban Zhao's female students
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Nujie
+    edge_type: collaborated-with
+    confidence: null
+- id: person-ban-zhao-s-female-students
+  name: Ban Zhao's female students
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: 0100~
+  traits:
+  - Personable
+  properties:
+    role: learners, court women
+    relationship: students of Ban Zhao
+    characteristics: intellectually curious, analytically inclined
+    lifecycle.nonstandard.educated: 0100~ (by Ban Zhao at court)
+  associations:
+  - entity_ref: Sustain intellectual rigor and discipline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate and strategically overcome gender-based intellectual discrimination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contribute to the family's historical scholarship project
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gain recognition and respect for female scholarly authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and navigate inherited family values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure Ban Chao's safe return from the Western Regions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find intellectual companionship and peer understanding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ban Biao
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Ban Chao
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Ban Zhao's mother
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hanshu
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Preserve historical knowledge and ensure generals' achievements are
+      remembered
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect the family's intellectual work and legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectual inheritance
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Navigate power structures to ensure intellectual survival and success
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for practical accommodation within existing power hierarchies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lessons for Women
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Maintain family cohesion and support despite personal disappointment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cao Shishu
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Cao Cheng
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: scholarly work on historical manuscripts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure independent agency in scholarship and analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain family cohesion and support despite personal disappointment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve personal integrity and authenticity despite public performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Honor Cao Shishu's memory respectfully
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly partnership with Ban Gu
+    edge_type: pursues
+    confidence: null
+  - entity_ref: motherhood
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: widowhood
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: romantic love
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: scholarly work on historical manuscripts
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure Ban Chao's safe return from the Western Regions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional connection with Ban Chao across geographical distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise direct agency and shape historical events rather than merely
+      record them
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve historical knowledge and ensure generals' achievements are
+      remembered
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for women finding fulfilment through domestic virtue
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emperor He
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Luoyang
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: trade routes
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Warn Ban Gu away from political danger with Dou Xian
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure independent agency in scholarship and analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate and strategically overcome gender-based intellectual discrimination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and manage emotional pain through intellectual analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect the family's intellectual work and legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish methodological standards of rigorous scholarship (primary
+      sources, date verification, independent examination)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master astronomical tables and chronological systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gain recognition and respect for female scholarly authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transmit intellectual methodology to future generations of scholars
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape the intellectual and political development of a future ruler
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete family legacy and honor Ban Gu's unfinished work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Access to elite scholarly resources and intellectual autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise direct agency and shape historical events rather than merely
+      record them
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ma Rong
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: imperial library
+    edge_type: at
+    confidence: null
+  - entity_ref: Nujie
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: created-by
+    confidence: null
+  - entity_ref: female education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: double consciousness
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Establish women's education through the Nujie
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional resilience to gender-based dismissal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly integrity and authentic self-expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create practical domestic guidance for women's conduct
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise intellectual influence indirectly through powerful allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise female power indirectly to achieve substantive outcomes while
+      avoiding backlash
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise female power indirectly to achieve substantive outcomes while
+      avoiding backlash
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prepare Empress Dowager Deng for loss of power through institutional
+      succession planning
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Translate female authority into male-acceptable scholarly precedent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand historical patterns of female regency and power succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain productive intellectual partnership with Empress Dowager
+      Deng
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote competent and just governance through female regency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Develop sophisticated emotional and interpersonal reading ability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure survival and advancement through court navigation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain productive intellectual partnership with Empress Dowager
+      Deng
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Share intellectual and scholarly passions with her son
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Share intellectual and scholarly passions with her son
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote competence-based meritocracy over gender-based discrimination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly integrity and authentic self-expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid revealing the mechanisms of her social reading to maintain advantage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Han imperial court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: theory of mind
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: power dynamics
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Cao Cheng
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Han court
+    edge_type: at
+    confidence: null
+  - entity_ref: Ban Zhao's intellectual appointment
+    edge_type: created-by
+    confidence: null
+  - entity_ref: perfectionism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: gender discrimination in intellectual work
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: intellectual loneliness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Translate female authority into male-acceptable scholarly precedent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional resilience to gender-based dismissal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find intellectual companionship and peer understanding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert frustration into private intellectual and emotional satisfaction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend perfectionism's exhausting demands
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and manage emotional pain through intellectual analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain social harmony and avoid conflict through strategic deference
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise intellectual influence indirectly through powerful allies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for women's education as instrumental to domestic harmony
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and cultivate genuine intellectual respect from male scholars
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve personal integrity and authenticity despite public performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert frustration into private intellectual and emotional satisfaction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Ma Rong
+    edge_type: championed
+    confidence: null
+  - entity_ref: scholarly collaboration between Ban Zhao and Ma Rong
+    edge_type: participated
+    confidence: null
+  - entity_ref: commentaries on classical texts
+    edge_type: created-by
+    confidence: null
+  - entity_ref: methodological commitments
+    edge_type: embodies
+    confidence: null
+  - entity_ref: intellectual method transmission
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transmit intellectual methodology to future generations of scholars
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete the Book of Han (astronomical tables and historical work)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop Ma Rong as a preeminent scholar carrying her methodological
+      legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish methodological standards of rigorous scholarship (primary
+      sources, date verification, independent examination)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Test Ma Rong's sincerity and expose hidden condescension toward her
+      as a female scholar
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Question and revise assumptions about universal constraints on women's
+      intellectual work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept Cao Cheng as he is rather than as an intellectual heir
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage internal psychological complexity around displacement and unresolved
+      maternal grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: defensive strategies in female scholarship
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Identify and cultivate genuine intellectual respect from male scholars
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish historical accuracy as foundation for governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop techniques for conveying truth under political constraint
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Record politically sensitive material truthfully despite retaliation
+      risk
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain integrity in historical practice despite scholarly shortcuts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Operate effectively in world that restricts women's direct speech
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop techniques for conveying truth under political constraint
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ma Rong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Misattribution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intellectual authority and recognition as a scholar despite
+      gender constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve proper attribution for her work on the Book of Han
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve proper attribution for her work on the Book of Han
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual and analytical capacities in female students
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Redirect energy from protest to scholarly productivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage emotional responses to misattribution through habituation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Habituation to misattribution
+    edge_type: participated
+    confidence: null
+  - entity_ref: Historical research
+    edge_type: participated
+    confidence: null
+  - entity_ref: Male mediation of women's intellectual work
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Control how her legacy will be remembered
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend intellectual influence through students
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection with family despite intellectual pursuits
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop deeper appreciation for non-intellectual ways of living
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve deep interpretive understanding of classical texts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage internal psychological complexity around displacement and unresolved
+      maternal grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: women's education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: domestic harmony
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ban Zhao's female students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Understand the relationship between women's education and social status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that women possess equal intellectual capacity to men
+    edge_type: pursues
+    confidence: null
+  - entity_ref: unresolved tension between liberating potential and constraining framework
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Han court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: family inheritance (service to state)
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: tutoring an empress
+    edge_type: participated
+    confidence: null
+  - entity_ref: counterfactual thinking about Ban Gu's death
+    edge_type: participated
+    confidence: null
+  - entity_ref: Tutor an empress and exercise political influence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Combine scholarship with direct action and power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid the physical costs of direct action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid the psychological isolation of pure scholarship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve broader impact and influence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the limits of intelligence and control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure lasting significance through state service
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that women possess equal intellectual capacity to men
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain scholarly recognition and intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand personal life significance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advocate for accurate historical recording and against summary erasure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain intellectual rigor and discipline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish women's education through the Nujie
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cherish intimate family connections
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate professional ambition without sacrificing relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shape governance policy with Empress Dowager Deng
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cao Shishu
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Han Dynasty China
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: Han imperial court
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: imperial court
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: Dou Xian
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Emperor Ming
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Han dynasty
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: female rule
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: theory of mind
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Former Han
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Book of Documents
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Eastern Han
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Secure freedom from constraints and limitations
+    edge_type: pursues
+    confidence: null
+- id: person-reformers-chinese-intellectual-tradition
+  name: reformers (Chinese intellectual tradition)
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 0150~
+  traits:
+  - Personable
+  properties:
+    role: social and intellectual reformers
+    period: centuries after Ban Zhao
+    interpretation: Ban Zhao opened a door unintentionally
+    lifecycle.nonstandard.invoked: 0150~ (Ban Zhao's legacy in support of women's
+      education expansion)
+  associations:
+  - entity_ref: Nujie
+    edge_type: influenced-by
+    confidence: null
+- id: person-conservatives-chinese-intellectual-tradition
+  name: conservatives (Chinese intellectual tradition)
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 0150~
+  traits:
+  - Personable
+  properties:
+    role: conservative thinkers and advocates
+    period: centuries after Ban Zhao
+    interpretation: Ban Zhao drew a line she intended to enforce
+    lifecycle.nonstandard.invoked: 0150~ (Ban Zhao's legacy in support of limited
+      women's education)
+  associations:
+  - entity_ref: Nujie
+    edge_type: influenced-by
+    confidence: null
+- id: person-ban-chao
+  name: Ban Chao
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '?'
+  valid_until: '?'
+  traits:
+  - Personable
+  properties:
+    role: military commander, administrator
+    occupation: military officer, expansionist
+    gender: male
+    family_relations: brother of Ban Zhao and Ban Gu
+    achievements: expanded empires, secured trade routes, brought peoples under Han
+      authority
+    lifecycle.died: '? (old, broken, within months of return from Western Regions)'
+    lifecycle.nonstandard.served: '? (Western Regions, decades of service)'
+  associations:
+  - entity_ref: Ban Biao
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Secure Ban Chao's safe return from the Western Regions
+    edge_type: enables
+    confidence: null
+  - entity_ref: Western Regions
+    edge_type: at
+    confidence: null
+  - entity_ref: Han Dynasty China
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Luoyang
+    edge_type: at
+    confidence: null
+  - entity_ref: Han Dynasty China
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: family inheritance (service to state)
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Han Empire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: trade routes
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secure lasting significance through state service
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cao Cheng
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Cao Shishu
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Eastern Han
+    edge_type: participated
+    confidence: null
+  - entity_ref: Emperor He
+    edge_type: at
+    confidence: null
+- id: person-dou-xian
+  name: Dou Xian
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: '?'
+  traits:
+  - Personable
+  properties:
+    role: patron
+    gender: male
+    relationship_to_ban_gu: patron who invited Ban Gu, led to his downfall
+    lifecycle.nonstandard.purged: '? (political purge that destroyed Ban Gu)'
+  associations:
+  - entity_ref: Emperor He
+    edge_type: championed
+    confidence: null
+  - entity_ref: Empress Deng Sui
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: collapsed-with
+    confidence: null
+  - entity_ref: Ban Gu
+    edge_type: blocks
+    confidence: null
+- id: person-ban-zhao-s-mother
+  name: Ban Zhao's mother
+  properties:
+    relationship_to_ban_zhao: mother
+    historical_period: Eastern Han Dynasty
+    role: household manager, enabler of intellectual work
+    notable_characteristics: quiet efficiency, invisible labor supporting family scholarship,
+      economic sacrifice for intellectual pursuits
+    personal_name: unknown (not preserved in historical records)
+- id: person-emperor-he
+  name: Emperor He
+  properties:
+    role: Han Dynasty emperor
+    period: Eastern Han
+    relationship_to_ban_zhao: Imperial authority figure who granted Ban Chao's petition
+      for return from Western Regions
+    historical_significance: Recipient of Ban Zhao's emotional memorial supporting
+      her brother's repatriation
+  associations:
+  - entity_ref: Dou Xian
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Ban Zhao's female students
+    edge_type: championed
+    confidence: null
+  - entity_ref: Book of Han
+    edge_type: championed
+    confidence: null
+  - entity_ref: Western Regions
+    edge_type: at
+    confidence: null
+- id: person-emperor-zhang
+  name: Emperor Zhang
+  properties:
+    role: Han Dynasty emperor
+    relationship_to_ban_family: Imperial patron of Ban Gu
+    historical_period: Pre-88 CE
+    significance: Provided political protection and patronage to Ban Gu before his
+      death in 88 CE
+- id: person-deng-sui
+  name: Deng Sui
+  properties:
+    role: Han Dynasty official and husband of Empress Dowager Deng
+    historical_period: Han Dynasty
+    significance: Political figure connected to imperial court power structures
