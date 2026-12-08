@@ -157,8 +157,19 @@ def score_action_tendencies(engram: dict) -> DimensionScore:
     for m in mems:
         at = m.get("action_tendencies", [])
         if at:
+            # Normalize: data may be a dict with dominant/secondary or a flat list
+            items = []
+            if isinstance(at, dict):
+                dom = at.get("dominant")
+                if isinstance(dom, dict):
+                    items.append(dom)
+                sec = at.get("secondary", [])
+                if isinstance(sec, list):
+                    items.extend(s for s in sec if isinstance(s, dict))
+            elif isinstance(at, list):
+                items = [t for t in at if isinstance(t, dict)]
             has_nontrivial = False
-            for t in at:
+            for t in items:
                 intensity = t.get("intensity", 0)
                 if isinstance(intensity, (int, float)) and intensity > 0.2:
                     has_nontrivial = True
