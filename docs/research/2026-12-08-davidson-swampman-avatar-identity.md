@@ -573,8 +573,8 @@ them synthetics. They differ in how their identity was sourced.
 | **Briefed synthetic** | Told in a prompt — goals, motivations, needs | None | Depends on subject |
 | **Dispositional synthetic** | Defined from a personality template | None | No |
 | **Distilled synthetic** | Extracted from a lived connectome (#499) | None — personality earned, memories stripped | No |
-| **Biographical synthetic (original)** | Engram from a subject the LLM doesn't know | Full inherited life | No — engram is sole source |
-| **Biographical synthetic (reinforced)** | Engram from a subject the LLM knows | Full inherited life | Yes — LLM pre-training reinforces engram |
+| **Canonical biographical** | Engram from a subject in the LLM's canon (Darwin, Picard) | Full inherited life | Yes — LLM pre-training reinforces engram |
+| **Bespoke biographical** | Engram from a subject crafted from scratch | Full inherited life | No — engram is sole source |
 
 The cognitive dial (which CARMA subsystems are active) is independent of
 type. Any synthetic can have appraisal, CAPS, habituation, etc. turned on
@@ -590,7 +590,12 @@ defines *who you are*. The dial defines *how deeply you experience*.
 | Day-0 connectome | **Incepted connectome** | `connectome-0.json` | Built from engram, never lived. The replication source. |
 | Post-experience connectome | **Lived connectome** | `connectome-{N}.json` | Inherited life + own experience. Diverged from inception. |
 
-### Lifecycle — Minting a Synthetic
+### Commissioning — the Lifecycle of a Synthetic
+
+The overall process of creating a synthetic is **commissioning** — from
+naval tradition, where a ship is commissioned from keel-laying through sea
+trials to active service. "Commission a synthetic." "The Darwin synthetic
+was commissioned from an 11,000-word biography."
 
 | Phase | Term | Input → Output | Reference |
 |-------|------|---------------|-----------|
@@ -604,7 +609,7 @@ defines *who you are*. The dial defines *how deeply you experience*.
 | Strip memories, keep personality | **Distillation** | lived connectome → distilled connectome | Chemistry |
 | Branch from a live state | **Forking** | `connectome-N.json` → new instance at tick N | Version control |
 
-For dispositional synthetics, the lifecycle skips chronicling and extraction:
+For dispositional synthetics, commissioning skips chronicling and extraction:
 **Profiling → Gestation → Inception → Minting → Quickening → Living**
 
 ### Concepts
