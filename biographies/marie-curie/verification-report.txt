@@ -1,0 +1,87 @@
+Import Readiness: FAIL
+  Findings: 41 (critical=1, fixable=4, warning=35, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Russian' (x1)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 109 goal nodes (warn threshold: 60) (x109)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Maria' → 'Marie Curie' (x11)
+    Source: extraction -> Fix: post_processing
+  [FIXABLE] subject_alignment: Memory subject 'Marie' → 'Marie Curie' (x82)
+    Source: extraction -> Fix: post_processing
+  [FIXABLE] subject_alignment: Memory subject 'Pierre' → 'Pierre Curie' (x7)
+    Source: extraction -> Fix: post_processing
+  [FIXABLE] subject_alignment: Memory subject 'Langevin' → 'Paul Langevin' (x5)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Maria Salomea Sklodowska' not found in nodes (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Achieve scientific mastery and academic excellence' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Refuse commercial exploitation of scientific discoveries' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x10)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x19)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x10)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affair-with' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x10)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x12)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'taught-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-in' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'blocked' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicted-in' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'buried-at' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'interred-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'participates-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'lived-at' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occasion' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x3)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x3)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x3)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

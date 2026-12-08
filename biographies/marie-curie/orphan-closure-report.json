@@ -1,0 +1,106 @@
+{
+  "total_orphans": 1,
+  "passages_checked": 10,
+  "gap_entities_found": 26,
+  "edges_added": 39,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 6,
+      "gap_entities": [
+        "Develop anticipatory vigilance through intense observation",
+        "Process grief and loss through emotional discipline and composure",
+        "Master paternal scientific legacy and inherited intellectual authority"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-004",
+      "total_entities": 8,
+      "gap_entities": [
+        "Prove women's intellectual equality with men"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 23,
+      "gap_entities": [
+        "Advance research on magnetic properties of steel"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 7,
+      "gap_entities": [
+        "Secure scientific research opportunities without direct competition with established male researchers",
+        "Balance motherhood and scientific work without forced choice",
+        "Achieve complete absorption in intellectually demanding scientific work",
+        "Let work speak for itself without seeking external validation or triumph"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 7,
+      "gap_entities": [
+        "Advance understanding of atomic physics through radioactivity research",
+        "Secure scientific recognition and validation of contributions"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 8,
+      "gap_entities": [
+        "Process grief and loss through emotional discipline and composure",
+        "Provide superior intellectual and material education to her children",
+        "Understand the nature of loss and the universe through rational inquiry",
+        "Maintain professional distance and wariness toward institutional bodies",
+        "Maintain partnership with Pierre through mutual sacrifice and shared scientific commitment"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 7,
+      "gap_entities": [
+        "Establish herself as a scientist independent of Pierre's legacy",
+        "Seek emotional and intellectual partnership after loss",
+        "Critique structural misogyny in scientific and social institutions"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 7,
+      "gap_entities": [
+        "Accept limitations with stoic pragmatism rather than complaint",
+        "Establish self-worth and identity through demonstrable proof rather than feeling or belief",
+        "Maximize accessibility of scientific methods and knowledge"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 5,
+      "gap_entities": [
+        "Train the next generation in precise scientific practice",
+        "Transform radioactivity from pure discovery into applied tool",
+        "Build a foundation for future scientists to pursue science ethically"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-019",
+      "total_entities": 20,
+      "gap_entities": [
+        "Europe"
+      ],
+      "edges_added": 2
+    }
+  ]
+}

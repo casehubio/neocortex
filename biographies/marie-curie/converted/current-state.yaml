@@ -1,0 +1,1136 @@
+type: current-state
+entries:
+- id: mood-0317
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1891-1894 (Warsaw and early Paris): High intellectual
+    excitement, purposefulness in pursuing science, but constrained by financial dependence,
+    patriotic duty to Poland, and lack of institutional access. Dutiful but frustrated.'
+  timestamp: 1891-1894 (Warsaw and early Paris)
+- id: mood-0318
+  mood:
+    pleasure: 0.8
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1894-1906 (Courtship through Pierre''s death): Peak
+    satisfaction: found intellectual equal, collaborative partnership, shared vision.
+    Discovery of polonium and radium. High arousal from research intensity. Dominance
+    restored through joint recognition. Sudden collapse after Pierre''s death.'
+  timestamp: 1894-1906 (Courtship through Pierre's death)
+- id: mood-0319
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1906-1911 (Radium Institute development, Academy rejection,
+    Langevin affair): Bifurcated mood: deep satisfaction from scientific achievement
+    (Nobel Prize 1911), rigorous laboratory leadership, control over institutional
+    direction. But high arousal from public scandal, Academy rejection, threat to
+    reputation. Defensive dominance—fighting to maintain standing.'
+  timestamp: 1906-1911 (Radium Institute development, Academy rejection, Langevin
+    affair)
+- id: mood-0320
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1911-1934 (Post-affair consolidation, mentorship, isolation):
+    Stabilized through institutional control: the Radium Institute became her emotional
+    anchor, doctoral students her dependents. Pleasure from scientific standards maintained,
+    dominance from irreplaceability. But increasing social isolation, unacknowledged
+    illness, reduced pleasure as health declined.'
+  timestamp: 1911-1934 (Post-affair consolidation, mentorship, isolation)
+- id: mood-0321
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1891-1893 (Early Paris, Sorbonne): Intellectual liberation
+    and unrestricted access to education; overwhelming sense of possibility mixed
+    with awareness of outsider status and resource scarcity. High energy, low social
+    power.'
+  timestamp: 1891-1893 (Early Paris, Sorbonne)
+- id: mood-0322
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1893-1898 (Independent radioactivity research, pre-discovery):
+    Absorption in systematic, solitary measurement work; growing confidence in rigorous
+    methodology; emerging recognition but persistent gatekeeping. Purposeful, determined,
+    isolated.'
+  timestamp: 1893-1898 (Independent radioactivity research, pre-discovery)
+- id: mood-0323
+  mood:
+    pleasure: 0.9
+    arousal: 0.95
+    dominance: 0.65
+  recent_context: 'Mood during 1898-1903 (Polonium and radium discoveries, collaboration
+    with Pierre): Peak intellectual achievement and meaningful collaboration; first
+    genuine peer validation and institutional recognition; shared purpose with Pierre.
+    High engagement, increasing social leverage.'
+  timestamp: 1898-1903 (Polonium and radium discoveries, collaboration with Pierre)
+- id: mood-0324
+  mood:
+    pleasure: 0.6
+    arousal: 0.85
+    dominance: 0.5
+  recent_context: 'Mood during 1903-1906 (Nobel Prize, then Pierre''s death): Public
+    recognition mixed with deep discomfort at visibility; loss of collaborative partner
+    and emotional anchor. Recognition without comfort, acclaim without choice.'
+  timestamp: 1903-1906 (Nobel Prize, then Pierre's death)
+- id: mood-0325
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.65
+  recent_context: 'Mood during 1906-1920 (Assuming Pierre''s lecture, WWI, Irène collaboration):
+    Determined reconstruction of scientific identity independent of Pierre''s legacy;
+    public duty mixed with internal grief; mobilization through service and work.
+    Stronger institutional position, sustained melancholy.'
+  timestamp: 1906-1920 (Assuming Pierre's lecture, WWI, Irène collaboration)
+- id: mood-0326
+  mood:
+    pleasure: 0.65
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1920-1934 (Interwar maturity, Irène''s confirmation
+    of artificial radioactivity): Vindication through scientific lineage and rigorous
+    methodology; maturation of Irène as independent scientist; unresolved tension
+    between privacy and public persona. Quiet strength, carefully managed boundaries.'
+  timestamp: 1920-1934 (Interwar maturity, Irène's confirmation of artificial radioactivity)
+- id: mood-0327
+  mood:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1894-1895 (courtship): Actively pursuing intellectual
+    partnership with Marie through letters blending love and research vision; high
+    emotional and intellectual engagement; some constraint from Marie''s initial resistance
+    but confidence in eventual persuasion.'
+  timestamp: 1894-1895 (courtship)
+- id: mood-0328
+  mood:
+    pleasure: 0.8
+    arousal: 0.75
+    dominance: 0.6
+  recent_context: 'Mood during 1895-1906 (scientific partnership): Collaborative discovery
+    period with Marie; shared notebooks, complementary strengths, joint work on radioactivity.
+    High pleasure and arousal from intellectual partnership; reduced dominance due
+    to genuine equality and mutual respect. Dreams of expanded laboratory infrastructure.'
+  timestamp: 1895-1906 (scientific partnership)
+- id: mood-0329
+  mood:
+    pleasure: 0.0
+    arousal: 0.95
+    dominance: 0.0
+  recent_context: 'Mood during 1906 (death and aftermath for Marie): Sudden death
+    by accident eliminates Pierre entirely; this snapshot reflects the vacuum he left—the
+    sharp rupture of a partnership that had become the organizing principle of both
+    their lives. His absence becomes a structuring force on Marie''s subsequent decades.'
+  timestamp: 1906 (death and aftermath for Marie)
+- id: mood-0330
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1895-1898: Early collaboration with Marie; systematic
+    discovery of polonium and radium; exhilaration of frontier research in converted
+    shed; control over experimental design and interpretation.'
+  timestamp: 1895-1898
+- id: mood-0331
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1898-1903: Nobel Prize recognition but initial omission
+    of Marie''s name; physical deterioration from radiation; tension between public
+    acclaim and principled refusal to commercialize; dependence on institutional validation
+    through Nobel Committee.'
+  timestamp: 1898-1903
+- id: mood-0332
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1903-1906 (until accident): Securing university position;
+    managing scientific integrity amid recognition; growing physical burden; protective
+    stance toward privacy; waning control as public intrusion increased.'
+  timestamp: 1903-1906 (until accident)
+- id: mood-0333
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1897-1906 (childhood, before Pierre''s death): Early
+    childhood in a household structured around scientific work; Marie present but
+    emotionally distant; Irène developing precocious scientific interest; relatively
+    secure attachment to intellectual pursuits'
+  timestamp: 1897-1906 (childhood, before Pierre's death)
+- id: mood-0334
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1906-1920 (post-Pierre''s death through adolescence):
+    Marie''s emotional withdrawal following Pierre''s death; Irène age 8-22; heightened
+    anxiety about maternal approval; intensified focus on scientific achievement as
+    means of connection; emotional turbulence masked by laboratory work'
+  timestamp: 1906-1920 (post-Pierre's death through adolescence)
+- id: mood-0335
+  mood:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1920-1934 (young adulthood and early scientific career):
+    Marriage to Frédéric Joliot; collaborative scientific partnership; confirmation
+    of artificial radioactivity; recognition through Nobel Prize; Marie''s approval
+    and joy at discovery; sense of achieving both personal and familial destiny'
+  timestamp: 1920-1934 (young adulthood and early scientific career)
+- id: mood-0336
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1934 onwards (after Marie''s death): Loss of mother;
+    shift from seeking approval to embodying her legacy; increased sense of agency
+    and responsibility; need to continue and justify her mother''s work; the laboratory
+    no longer shared space but inherited responsibility'
+  timestamp: 1934 onwards (after Marie's death)
+- id: mood-0337
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1898-1902 (initial radium research with Pierre): Discovery
+    phase: intellectual exhilaration, equal partnership with Pierre, sense of unveiling
+    nature''s secrets. High energy and agency.'
+  timestamp: 1898-1902 (initial radium research with Pierre)
+- id: mood-0338
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1902-1906 (completion of pure radium isolation, Pierre''s
+    death): Achievement mixed with grief. Marie completes radium isolation post-Pierre,
+    but emotional devastation reduces pleasure. Maintains arousal through continuation
+    of work as coping mechanism.'
+  timestamp: 1902-1906 (completion of pure radium isolation, Pierre's death)
+- id: mood-0339
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1906-1920 (sustained radium work with declining health):
+    Chronic illness begins manifesting. Pleasure diminishes but scientific commitment
+    maintains arousal. Increasing denial about causation. Loss of physical dominance
+    offset by intellectual persistence.'
+  timestamp: 1906-1920 (sustained radium work with declining health)
+- id: mood-0340
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during 1920-1934 (final decades, radium work continues despite
+    severe illness): Severe pain, repeated surgeries, anemia. Pleasure minimal. Arousal
+    sustained only by scientific purpose. Dominance eroded by physical incapacity.
+    Work becomes obligation and identity anchor rather than joy.'
+  timestamp: 1920-1934 (final decades, radium work continues despite severe illness)
+- id: mood-0341
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1904-1910 (collaboration with Curies): Intellectually
+    stimulated through collaboration with Pierre Curie; positioned as rising scientist
+    in prestigious French institution; pleasure tempered by awareness of power differential
+    in mentorship dynamic'
+  timestamp: 1904-1910 (collaboration with Curies)
+- id: mood-0342
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1910-1912 (Langevin affair period): Emotionally and
+    intellectually alive in connection with Marie Curie; high arousal from transgressive
+    intimacy; dominance declining as social pressure intensifies and moral conflict
+    emerges'
+  timestamp: 1910-1912 (Langevin affair period)
+- id: mood-0343
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during 1912 onwards (aftermath/retreat): Regained social/institutional
+    dominance through retreat to marriage; pleasure diminished by guilt and loss;
+    low arousal suggests emotional withdrawal and return to safe institutional identity'
+  timestamp: 1912 onwards (aftermath/retreat)
+- id: mood-0344
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.25
+  recent_context: 'Mood during 1867-1883 (Childhood and Education in Russian-Occupied
+    Warsaw): Intellectually stimulated by learning but constrained by suppression
+    of Polish language and culture; excluded from formal education despite academic
+    excellence; oscillating between determination and frustration at systemic barriers.'
+  timestamp: 1867-1883 (Childhood and Education in Russian-Occupied Warsaw)
+- id: mood-0345
+  mood:
+    pleasure: 0.4
+    arousal: 0.65
+    dominance: 0.3
+  recent_context: 'Mood during 1883-1891 (Post-Gymnasium: Governess Years and Clandestine
+    Study): Engaged in secret resistance through the Floating University; experiencing
+    prolonged separation from intellectual community; caught between duty to family
+    (governess work) and burning desire to pursue science; ambivalent about remaining
+    in Poland.'
+  timestamp: '1883-1891 (Post-Gymnasium: Governess Years and Clandestine Study)'
+- id: mood-0346
+  mood:
+    pleasure: 0.55
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1891-1906 (Early Years in France: Laboratory and Marriage):
+    Liberated by access to education and research; energised by scientific collaboration
+    with Pierre; initial guilt about leaving Poland gradually modulated by recognition
+    that her work could serve Poland indirectly; dominance increasing through scientific
+    achievement.'
+  timestamp: '1891-1906 (Early Years in France: Laboratory and Marriage)'
+- id: mood-0347
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1906-1932 (Established Fame and Return Initiatives):
+    High professional dominance offset by persistent internal conflict about Poland;
+    celebrated as Polish proof-of-achievement while remaining distant; launching the
+    Radium Institute as redemptive act; bittersweet dominance—power wielded from exile.'
+  timestamp: 1906-1932 (Established Fame and Return Initiatives)
+- id: mood-0348
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1932-1934 (Final Years and Polonisation of Legacy):
+    Physically declining but psychologically committed to Poland''s scientific future;
+    the Radium Institute represents resolution of the paradox; pleasure diminished
+    by illness but arousal maintained through sense of unfinished patriotic purpose.'
+  timestamp: 1932-1934 (Final Years and Polonisation of Legacy)
+- id: mood-0349
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1891-1893: Marie arrives in Paris for university; first
+    time institutional access aligns with ambition. High engagement and intellectual
+    stimulation, but marked by awareness of being watched, evaluated, and anomalous.'
+  timestamp: 1891-1893
+- id: mood-0350
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1893-1906: Post-licence, collaborative research with
+    Pierre; period of scientific productivity and partnership. Arousal remains high
+    due to research intensity. Dominance increases modestly through recognition, but
+    undermined by gendered attribution of discoveries.'
+  timestamp: 1893-1906
+- id: mood-0351
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during 1911-1912: Langevin scandal: acute social weaponisation.
+    France transforms from sanctuary to hostile territory. Extreme arousal from public
+    humiliation; pleasure collapses; dominance plummets as her narrative is controlled
+    by press and social judgment.'
+  timestamp: 1911-1912
+- id: mood-0352
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1912-1934: Post-scandal reconstruction: Marie channels
+    pain into scientific work (''more French than the French''). Moderate pleasure
+    from accomplishment and restored respectability; arousal reduced through deliberate
+    focus; dominance recovers through institutional achievement but remains constrained
+    by memory of vulnerability.'
+  timestamp: 1912-1934
+- id: mood-0353
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1906-1912 (Post-Pierre, Institute conception-to-operation):
+    Acute grief transmuted into obsessive scientific labour; high activation from
+    campaign and construction; dominance through meticulous control of every institutional
+    detail; pleasure muted by ongoing loss but stimulated by purpose-restoration.'
+  timestamp: 1906-1912 (Post-Pierre, Institute conception-to-operation)
+- id: mood-0354
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1912-1920s (Institute maturation): Sustained satisfaction
+    from Institute productivity and reputation; moderate arousal from ongoing research
+    demands; strong dominance through established authority over mentorship and standards;
+    pleasure conditional on student loyalty and institutional success.'
+  timestamp: 1912-1920s (Institute maturation)
+- id: mood-0355
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.8
+  recent_context: 'Mood during Throughout Institute leadership (baseline institutional
+    role): Chronic low pleasure underlying high-functioning exterior (grief never
+    resolved, only channelled); persistent arousal from perfectionism and risk awareness
+    (radioactive hazard); dominant positioning as sole authority preserving scientific
+    integrity and Pierre''s memory.'
+  timestamp: Throughout Institute leadership (baseline institutional role)
+- id: mood-0356
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1906-1920 (childhood/early adolescence): Early childhood
+    marked by mother''s emotional withdrawal following father''s death; awareness
+    of being the ''different'' child relative to Irène''s scientific inclinations.
+    Developing artistic talents in constrained emotional environment. High arousal
+    from family tension, low dominance due to implicit hierarchy favoring science.'
+  timestamp: 1906-1920 (childhood/early adolescence)
+- id: mood-0357
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.65
+  recent_context: 'Mood during 1920-1935 (late adolescence/early adulthood): Building
+    independent identity through music and artistic pursuits. Increasing confidence
+    in own gifts. Conscious refusal to accept mother''s value hierarchy. Growing emotional
+    maturity and social grace. Moderate arousal from ongoing tension with Marie''s
+    bias, but increasing dominance as Ève establishes her own path.'
+  timestamp: 1920-1935 (late adolescence/early adulthood)
+- id: mood-0358
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during 1935-1945 (early adulthood/biography period): Engaged
+    in biographical work on Marie Curie—combining rigorous scholarship with emotional
+    understanding. High arousal from intellectual and emotional intensity of the project.
+    High pleasure from reconciling her two selves (artist and analyst). Highest dominance
+    as Ève claims authorship of the narrative about her mother''s life.'
+  timestamp: 1935-1945 (early adulthood/biography period)
+- id: mood-0359
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during 1911 (Langevin affair eruption): Public exposure, media
+    frenzy, loss of control over narrative; physical and psychological collapse beginning'
+  timestamp: 1911 (Langevin affair eruption)
+- id: mood-0360
+  mood:
+    pleasure: 0.05
+    arousal: 0.6
+    dominance: 0.15
+  recent_context: 'Mood during 1911-1912 (aftermath/hospitalization): Severe physical
+    symptoms, withdrawal, medical care; betrayal by scientific community; isolation
+    as coping mechanism'
+  timestamp: 1911-1912 (aftermath/hospitalization)
+- id: mood-0361
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 1885-1891 (pre-Paris): Anticipatory phase: Maria sacrificing
+    present wellbeing (governess work) with Paris as distant promise. High arousal
+    from delayed gratification and dependency on sister''s success; low dominance
+    as her future remained contingent.'
+  timestamp: 1885-1891 (pre-Paris)
+- id: mood-0362
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1891-1895 (early Paris/Sorbonne): Liberation phase:
+    First unrestricted intellectual freedom despite material hardship. High pleasure
+    from discovery and belonging; elevated dominance from agency in choosing her path;
+    high arousal from novelty and intensity of study.'
+  timestamp: 1891-1895 (early Paris/Sorbonne)
+- id: mood-0363
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1895-1911 (scientific establishment/early scandal):
+    Achievement phase transitioning to vulnerability: Professional recognition and
+    Nobel Prize elevated dominance, but Parisian public judgment and the Langevin
+    scandal degraded pleasure and triggered psychological collapse. Arousal moderates
+    as she retreats into protective isolation.'
+  timestamp: 1895-1911 (scientific establishment/early scandal)
+- id: mood-0364
+  mood:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1911+ (post-scandal resilience): Hardened acceptance:
+    Paris remains home but emotionally distant. Moderate pleasure from continued scientific
+    work; lowered arousal as emotional walls solidify; maintained dominance through
+    professional persistence despite social ostracism.'
+  timestamp: 1911+ (post-scandal resilience)
+- id: mood-0365
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1898-1906 (early radioactivity research with Pierre):
+    Collaborative discovery phase: intellectual excitement of uncovering natural phenomena,
+    shared purpose with beloved partner, sense of scientific mastery and possibility'
+  timestamp: 1898-1906 (early radioactivity research with Pierre)
+- id: mood-0366
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.6
+  recent_context: 'Mood during 1906-1915 (immediately after Pierre''s death through
+    Radium Institute establishment): Acute grief transmuted into obsessive institutional
+    building; radioactivity research becomes container for mourning and mechanism
+    for honoring shared dream; high activation but diminished pleasure'
+  timestamp: 1906-1915 (immediately after Pierre's death through Radium Institute
+    establishment)
+- id: mood-0367
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1915-1934 (later radioactivity research amid bodily
+    deterioration): Continuing pursuit despite increasing physical cost; awareness
+    of contamination accumulated in laboratory notebooks; commitment overrides bodily
+    signals; reduced pleasure and dominance as illness progresses'
+  timestamp: 1915-1934 (later radioactivity research amid bodily deterioration)
+- id: mood-0368
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1890s-1900s (collaborative years with Curies): Active
+    scientific collaboration, shared discovery, rising institutional recognition;
+    energized by peer respect and productive partnership.'
+  timestamp: 1890s-1900s (collaborative years with Curies)
+- id: mood-0369
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1900s-1910s (institutional engagement, French Academy
+    years): Navigating academic hierarchies, maintaining professional legitimacy,
+    witnessing colleagues'' betrayals; intellectually stimulated but socially cautious.'
+  timestamp: 1900s-1910s (institutional engagement, French Academy years)
+- id: mood-0370
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1910s-1920s (supporting Marie''s later work, health
+    concerns): Attempting to mentor/protect Marie while respecting her autonomy; witnessing
+    her self-harm through overwork; concern mixed with respect for her resistance
+    to intervention.'
+  timestamp: 1910s-1920s (supporting Marie's later work, health concerns)
+- id: mood-0371
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1898-1911 (early laboratory years, with Pierre): Discovery
+    phase: isolation of radium, Nobel Prize, collaborative work with Pierre. High
+    engagement, sense of control over research direction, intellectual euphoria despite
+    emerging physical symptoms.'
+  timestamp: 1898-1911 (early laboratory years, with Pierre)
+- id: mood-0372
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1911-1920 (mid-career, post-Pierre): Continuing research
+    amid increasing isolation (scientific ostracism, personal grief). Physical symptoms
+    accelerating. Laboratory becomes refuge from external hostility, but internal
+    bodily awareness growing.'
+  timestamp: 1911-1920 (mid-career, post-Pierre)
+- id: mood-0373
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1931 (late career, visible decline): Severe physical
+    deterioration (cataracts, blood abnormalities, hand damage). Laboratory work becomes
+    increasingly effortful. Mood sustained by ideology of scientific purpose rather
+    than pleasure or agency. Colleagues witnessing decline with mounting concern.'
+  timestamp: 1920-1931 (late career, visible decline)
+- id: mood-0374
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during early-career (1890s-1900s): Belief in pure science
+    as noble pursuit remains largely unchallenged; laboratory work feels transcendent
+    and self-justifying'
+  timestamp: early-career (1890s-1900s)
+- id: mood-0375
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during radium-discovery-to-industry (1900-1920): Growing awareness
+    that scientific discoveries become commodified and commercialized; tension between
+    ideals and reality increases'
+  timestamp: radium-discovery-to-industry (1900-1920)
+- id: mood-0376
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during late-career (1920-1934): Acute recognition that atomic
+    energy will serve military interests; foundational belief in science''s purity
+    increasingly untenable and painful'
+  timestamp: late-career (1920-1934)
+- id: mood-0377
+  mood:
+    pleasure: 0.6
+    arousal: 0.85
+    dominance: 0.65
+  recent_context: 'Mood during WWI period (goal-active): High arousal from urgency
+    and direct impact; pleasure from purpose alignment and partnership; moderate dominance
+    reflecting acceptance of constraints but determination to overcome them through
+    ingenuity rather than authority.'
+  timestamp: WWI period (goal-active)
+- id: mood-0378
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.55
+  recent_context: 'Mood during During field deployment: Elevated pleasure from concrete
+    helping and observable outcomes; highest arousal from danger and intensity; dominance
+    lower due to accepting subordination to mission needs and technical/environmental
+    constraints.'
+  timestamp: During field deployment
+- id: mood-0379
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.25
+  recent_context: 'Mood during 1867-1890 (formative years in Russian-controlled Warsaw):
+    Polish identity suppressed; language and history censored; childhood shaped by
+    cultural loss and constrained agency under imperial rule'
+  timestamp: 1867-1890 (formative years in Russian-controlled Warsaw)
+- id: mood-0380
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1932-1934 (Radium Institute establishment): Return
+    to Warsaw as accomplished scientist; agency expressed through institution-building;
+    reclamation of homeland as scientific and cultural centre'
+  timestamp: 1932-1934 (Radium Institute establishment)
+- id: mood-0381
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1906 (immediate aftermath of Pierre''s death): Acute
+    grief; overwhelming loss of partnership, intellectual companionship, and daily
+    structure. High physiological activation, reduced sense of agency or control.'
+  timestamp: 1906 (immediate aftermath of Pierre's death)
+- id: mood-0382
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1906-1915 (early intensive work phase): Grief channeled
+    into Nobel Prize work and radioactivity research. Moderate restoration of pleasure
+    through achievement and intellectual absorption; arousal sustained by grief-driven
+    intensity; some recovery of agency through scientific success.'
+  timestamp: 1906-1915 (early intensive work phase)
+- id: mood-0383
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1920s-1930s (reconstruction phase): Chronic grief transformed
+    into biographical reconstruction and legacy-building. Pleasure muted by ongoing
+    loss but stabilized through narrative control; arousal diminished as acute pain
+    becomes existential; dominance fragmented between public scientific authority
+    and private historical rewriting.'
+  timestamp: 1920s-1930s (reconstruction phase)
+- id: mood-0384
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1898-1911 (emergence phase): Radium discovery excites
+    scientific community; commercial applications begin but remain peripheral to pure
+    research narrative.'
+  timestamp: 1898-1911 (emergence phase)
+- id: mood-0385
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1912-1920 (commercial expansion): Industry rapidly
+    scales; safety concerns emerge but are suppressed; profit motives increasingly
+    visible; Curie growing distressed.'
+  timestamp: 1912-1920 (commercial expansion)
+- id: mood-0386
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1920-1934 (mass production & harm realisation): Industry
+    fully commercialised; thousands of dial painters poisoned; Curie witnesses scale
+    of hidden harm; her ethical framework collapses.'
+  timestamp: 1920-1934 (mass production & harm realisation)
+- id: mood-0387
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1898-1911 (Marie''s Nobel years): Active scientific
+    pursuit, recognition, and breakthrough discoveries. High arousal from intellectual
+    engagement and social validation; dominance from intellectual mastery and contribution
+    to knowledge.'
+  timestamp: 1898-1911 (Marie's Nobel years)
+- id: mood-0388
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1911-1934 (Marie''s later years, Irène''s rise): Satisfaction
+    in Irène''s achievements but tempered by health decline and social ostracism.
+    Pleasure sustains through proxy achievement; dominance maintained through intellectual
+    legacy rather than direct accomplishment.'
+  timestamp: 1911-1934 (Marie's later years, Irène's rise)
+- id: mood-0389
+  mood:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 1920s-1930s (Irène''s scientific ascent): Irène''s
+    own Nobel Prize pursuit and achievements. High pleasure from meaningful work and
+    maternal pride; arousal from competitive scientific environment; dominance from
+    mastery and recognition.'
+  timestamp: 1920s-1930s (Irène's scientific ascent)
+- id: mood-0390
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during During affair (circa 1910-1911): Intellectual stimulation
+    and romantic connection with Marie; heightened emotional and cognitive engagement;
+    simultaneous anxiety about maintaining dual commitments and social consequences'
+  timestamp: During affair (circa 1910-1911)
+- id: mood-0391
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during Post-affair resolution: Reconciliation with Jeanne;
+    reestablishment of domestic stability; residual tension between desire for intellectual
+    partnership and marital obligation; possible shame or regret'
+  timestamp: Post-affair resolution
+- id: mood-0392
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1898-1911 (early atomic research): Excitement of scientific
+    discovery; radioactivity understood as pure knowledge; military applications not
+    yet salient'
+  timestamp: 1898-1911 (early atomic research)
+- id: mood-0393
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1920-1934 (interwar period, military interest emerges):
+    Growing awareness that atomic knowledge is being militarised; scientist experiences
+    loss of control over implications of discovery; tension between pride in contribution
+    and horror at weaponisation'
+  timestamp: 1920-1934 (interwar period, military interest emerges)
+- id: mood-0394
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 1934 (final year, unresolved tension): Persistent cognitive
+    dissonance between foundational belief in science''s nobility and observable reality
+    of military application; sense of powerlessness; approaching death without resolution'
+  timestamp: 1934 (final year, unresolved tension)
+- id: mood-0395
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during During pursuit of scientific mastery: Engaged in research
+    and academic work; high intrinsic motivation and intellectual stimulation; constrained
+    dominance reflects awareness of institutional hierarchies and gender-based exclusions'
+  timestamp: During pursuit of scientific mastery
+- id: mood-0396
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during When access to resources is restricted: Frustration
+    and anxiety at inability to progress; heightened effort to overcome barriers;
+    low dominance reflects powerlessness against systemic constraints'
+  timestamp: When access to resources is restricted
+- id: mood-0397
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1898-1902 (Radium isolation campaigns): Driven by high
+    arousal (intense labour, competition with rivals, physical struggle with tons
+    of pitchblende residue), moderate pleasure (satisfaction of progress), but dominance
+    tempered by institutional resistance and need to prove claims to skeptical scientific
+    establishment. Physical exhaustion and chemical danger create sustained activation.'
+  timestamp: 1898-1902 (Radium isolation campaigns)
+- id: mood-0398
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1902-1911 (Post-isolation, pre-Nobel recognition):
+    Achievement of pure radium increases pleasure and dominance (scientific authority
+    strengthens), but arousal remains elevated by ongoing struggle for sole-discoverer
+    recognition, patent disputes, and institutional marginalization despite technical
+    success.'
+  timestamp: 1902-1911 (Post-isolation, pre-Nobel recognition)
+- id: mood-0399
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during Ève''s cultivation of artistic identity (1910s-1930s):
+    Artistic pursuits provided genuine joy and self-expression; the arousal reflects
+    active engagement in creative work; dominance reflects autonomy in defining her
+    own path despite family pressure toward science.'
+  timestamp: Ève's cultivation of artistic identity (1910s-1930s)
+- id: mood-0400
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Marie''s experience of Ève''s artistic passion (1900s-1930s):
+    Marie''s low pleasure reflects discomfort with what she could not understand or
+    control; moderate arousal from confusion and concern; low dominance reflects her
+    inability to shape Ève''s choices or comprehend her inner world.'
+  timestamp: Marie's experience of Ève's artistic passion (1900s-1930s)
+- id: mood-0401
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1903-1911: Active recognition of Marie Curie''s work;
+    institutional engagement with scientific excellence; high engagement with achievement
+    validation'
+  timestamp: 1903-1911
+- id: mood-0402
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during 1920s-1930s: Post-mortem institutional authority over
+    Curie''s legacy; passive role in historical reconstruction; institutional power
+    consolidated through narrative control'
+  timestamp: 1920s-1930s
+- id: mood-0403
+  mood:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.8
+  recent_context: 'Mood during 1910-1911 (radium isolation & Nobel award): Achievement
+    of pure radium isolation and international recognition despite personal scandal;
+    assertion of scientific legitimacy over social pressure'
+  timestamp: 1910-1911 (radium isolation & Nobel award)
+- id: mood-0404
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during 1911 (award ceremony): Public vindication in Stockholm;
+    defiant acceptance of prize despite Swedish Academy''s suggestion to decline;
+    reclamation of scientific authority'
+  timestamp: 1911 (award ceremony)
+- id: mood-0405
+  mood:
+    pleasure: 0.2
+    arousal: 0.85
+    dominance: 0.3
+  recent_context: 'Mood during 1911-1914 (Langevin affair and media coverage): Intense
+    public scrutiny, moral judgment, loss of privacy; newspapers weaponized intimate
+    details; high distress and helplessness against public narrative'
+  timestamp: 1911-1914 (Langevin affair and media coverage)
+- id: mood-0406
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1914-1934 (Habituation to media intrusion): Learned
+    emotional distance from press coverage; maintained public persona while privately
+    containing pain; reduced reactivity but persistent vulnerability'
+  timestamp: 1914-1934 (Habituation to media intrusion)
+- id: mood-0407
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1898-1910 (early collaboration with Marie): Shared
+    laboratory discovery, pioneering radioactivity research, but subordinate role
+    to Marie Curie''s prominence; excitement of frontier science tempered by institutional
+    invisibility'
+  timestamp: 1898-1910 (early collaboration with Marie)
+- id: mood-0408
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1910-1920 (mid-career): Established researcher but
+    witnessing Marie''s betrayal by scientific community; professional security mixed
+    with solidarity with wronged collaborator'
+  timestamp: 1910-1920 (mid-career)
+- id: mood-0409
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1920-1934 (later years, Marie''s declining health):
+    Increased institutional recognition for own work, but darkened by helpless observation
+    of Marie''s physical deterioration from radiation exposure; scientific accomplishment
+    shadowed by mortality awareness'
+  timestamp: 1920-1934 (later years, Marie's declining health)
+- id: mood-0410
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1898-1903 (active laboratory research): High engagement
+    in discovery work; intense focus on isolating radioactive elements; sustained
+    arousal from intellectual challenge; moderate dominance through pioneering research
+    contributions despite institutional barriers as a woman scientist.'
+  timestamp: 1898-1903 (active laboratory research)
+- id: mood-0411
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1903-1911 (continuing research amid health decline):
+    Pleasure derived from scientific achievement tempered by emerging physical symptoms;
+    arousal maintained through competitive pressure and public recognition; dominance
+    slightly diminished as health complications create constraints on laboratory work.'
+  timestamp: 1903-1911 (continuing research amid health decline)
+- id: mood-0412
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1906-1920 (Early mentorship phase): Excitement of building
+    the institute and training new researchers; high engagement but emerging tension
+    between idealism and control'
+  timestamp: 1906-1920 (Early mentorship phase)
+- id: mood-0413
+  mood:
+    pleasure: 0.4
+    arousal: 0.75
+    dominance: 0.8
+  recent_context: 'Mood during 1920-1934 (Peak mentorship intensity): Deep investment
+    in students'' work; heightened vigilance over standards; oscillating between pride
+    in their progress and resentment when they seek independence'
+  timestamp: 1920-1934 (Peak mentorship intensity)
+- id: mood-0414
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during 1934+ (Late period, post-Marie''s death context): Lingering
+    emotional imprint of unresolved mentor-mentee dynamics; students carry conflicted
+    loyalty and internalized perfectionism'
+  timestamp: 1934+ (Late period, post-Marie's death context)
+- id: mood-0415
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1867-1878 (childhood, pre-mother''s death): Secure
+    attachment phase with intellectual stimulation; mother present but demanding discipline;
+    sister provides companionship. Theory of Self forming around duty and familial
+    bonds.'
+  timestamp: 1867-1878 (childhood, pre-mother's death)
+- id: mood-0416
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1878-1891 (adolescence, post-mother''s death through
+    early adulthood): Acute grief and loss restructure self-perception. Maternal absence
+    intensifies need to prove worth through achievement. Theory of Self becomes increasingly
+    bound to sacrifice and unflinching commitment.'
+  timestamp: 1878-1891 (adolescence, post-mother's death through early adulthood)
+- id: mood-0417
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1891-1906 (early scientific career and marriage): Theory
+    of Self crystallizes: identity validated through scientific discovery and willingness
+    to endure physical cost. Collaboration with Pierre reinforces demonstration-based
+    trust. Pain becomes measure of authenticity.'
+  timestamp: 1891-1906 (early scientific career and marriage)
+- id: mood-0418
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1906-1934 (widowhood and continued research): Theory
+    of Self fully actualized through solitary commitment despite radiation exposure.
+    Demonstrates that worth is independent of relationships—proven through body''s
+    deterioration. Identity = sacrifice made visible.'
+  timestamp: 1906-1934 (widowhood and continued research)
+- id: mood-0419
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during early-scientific-career: Active pursuit of pure scientific
+    discovery; high intellectual engagement and hope in the institution''s nobility'
+  timestamp: early-scientific-career
+- id: mood-0420
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during recognition-of-exploitation: Awareness of radium industry
+    extraction and military weaponisation; distress at corrupted applications, reduced
+    sense of control'
+  timestamp: recognition-of-exploitation
+- id: mood-0421
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during legacy-building: Channel frustration into institutional
+    change and mentorship; moderate optimism tempered by realistic assessment of ongoing
+    corruption'
+  timestamp: legacy-building
+- id: mood-0422
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.75
+  recent_context: 'Mood during 1898-1911 (peak radioactivity research): Engaged in
+    groundbreaking discovery work; sense of intellectual mastery and historical significance;
+    physical symptoms present but minimized or reframed as insignificant compared
+    to scientific importance.'
+  timestamp: 1898-1911 (peak radioactivity research)
+- id: mood-0423
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1911-1934 (later research despite declining health):
+    Continued dedication to work despite increasing physical deterioration; maintained
+    engagement through denial and reframing of symptoms; laboratory became increasingly
+    central to identity as body became less reliable.'
+  timestamp: 1911-1934 (later research despite declining health)
+- id: mood-0424
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1891-1893: Student years at Sorbonne: intellectual
+    freedom, rigorous engagement, achieving academic excellence despite obstacles'
+  timestamp: 1891-1893
+- id: mood-0425
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1893-1906: Early research phase at Sorbonne: collaborative
+    work with Pierre, groundbreaking discoveries, but constrained formal position'
+  timestamp: 1893-1906
+- id: mood-0426
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 1906-1920s: Post-Pierre period: tenacious campaigning
+    for laboratory resources, increased institutional authority, sustained engagement
+    despite grief'
+  timestamp: 1906-1920s
+- id: mood-0427
+  mood:
+    pleasure: 0.8
+    arousal: 0.75
+    dominance: 0.7
+  recent_context: 'Mood during collaborative-partnership-formation: Active pursuit
+    of intellectual partnership with recognized equal standing; shared scientific
+    vision generates both satisfaction and energized engagement; moderate dominance
+    reflects negotiated equality rather than hierarchy or subordination.'
+  timestamp: collaborative-partnership-formation
+- id: mood-0428
+  mood:
+    pleasure: 0.85
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during early-partnership-establishment: Initial formation
+    phase of collaborative partnership; high pleasure from mutual recognition; elevated
+    arousal from novel joint discovery; dominance slightly reduced by explicit commitment
+    to equal standing as foundational principle.'
+  timestamp: early-partnership-establishment
+- id: mood-0429
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1898-1902: Intensive collaboration on radioactivity
+    research; discovery of polonium and radium; sense of pioneering work and shared
+    purpose with Pierre'
+  timestamp: 1898-1902
+- id: mood-0430
+  mood:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.75
+  recent_context: 'Mood during 1902-1906: Completing doctoral thesis demonstrating
+    radioactivity as fundamental atomic property; recognition through scientific community;
+    sustained collaborative momentum'
+  timestamp: 1902-1906
+- id: mood-0431
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during general-scientific-career: Engaged in pure research;
+    satisfaction from discovery and moral alignment. Moderate arousal from defending
+    this stance against external pressures. Lower dominance reflects constraint by
+    ethical principle rather than assertion of control.'
+  timestamp: general-scientific-career
+- id: mood-0432
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during moments-of-commercialization-pressure: High arousal
+    from internal/external conflict. Low pleasure from compromise temptation. Very
+    low dominance—experiencing constraint and loss of agency when market forces encroach.'
+  timestamp: moments-of-commercialization-pressure
+- id: mood-0433
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1911 (Nobel Prize in Chemistry award): Stockholm as
+    site of scientific recognition but also institutional pressure and moral scrutiny
+    regarding Curie''s personal life'
+  timestamp: 1911 (Nobel Prize in Chemistry award)

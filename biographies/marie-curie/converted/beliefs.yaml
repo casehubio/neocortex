@@ -1,0 +1,374 @@
+type: belief
+entries:
+- id: concept-piezoelectricity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1880'
+  description: Piezoelectricity
+- id: concept-science-as-vocation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: '1894'
+  description: Science as vocation
+- id: concept-intellectual-equality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.95
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: '1895'
+  description: Intellectual equality
+- id: concept-patriotic-duty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1894'
+  description: Patriotic duty
+- id: concept-radium
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: '1898'
+  description: Radium
+  associations:
+  - entity_ref: radium extraction process
+    edge_type: enables
+    confidence: null
+  - entity_ref: radioactive decay
+    edge_type: causes
+    confidence: null
+  - entity_ref: the laboratory (Marie's)
+    edge_type: at
+    confidence: null
+- id: concept-polonium
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: '1898'
+  description: Polonium
+- id: concept-radioactive-properties
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1898~
+  description: Radioactive Properties
+- id: concept-atomic-weight
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: '1910'
+  description: Atomic Weight
+- id: concept-radioactivity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: 1898~
+  description: radioactivity
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Radium Institute
+    edge_type: pursues
+    confidence: null
+- id: concept-patriarchal-mentorship-model
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.6
+  valid_from: 1890~
+  description: patriarchal mentorship model
+- id: concept-physics
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: 1890~
+  description: physics
+- id: concept-mathematics
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 1890~
+  description: mathematics
+- id: concept-scientific-achievement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: 1890~
+  description: scientific achievement
+  associations:
+  - entity_ref: Ève Curie
+    edge_type: exemplifies
+    confidence: null
+- id: concept-artistic-passion
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: 1904~
+  description: artistic passion
+  associations:
+  - entity_ref: scientific achievement
+    edge_type: contradicts
+    confidence: null
+- id: concept-female-researchers
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1920s
+  description: female researchers
+- id: concept-emotional-architecture
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: -0.5
+    dominance: 0.5
+  valid_from: 1920~
+  description: emotional architecture
+- id: concept-interwar-period
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: '1920'
+  valid_until: '1939'
+  description: interwar period
+- id: concept-radiation-biology
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1890s~
+  description: radiation biology
+- id: concept-denial
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1920s
+  description: denial
+  associations:
+  - entity_ref: Avoid acknowledging that radium/the work is harming her health
+    edge_type: embodies
+    confidence: null
+- id: concept-theory-of-self
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1878~
+  description: Theory of Self
+  associations:
+  - entity_ref: Pain as Measure of Commitment
+    edge_type: causes-by
+    confidence: null
+  - entity_ref: Trust Model Based on Demonstration
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-trust-model-based-on-demonstration
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 1878~
+  description: Trust Model Based on Demonstration
+- id: concept-pain-as-measure-of-commitment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: 1878~
+  description: Pain as Measure of Commitment
+- id: concept-progress-as-difficult-and-slow
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1870~
+  description: Progress as Difficult and Slow
+- id: concept-double-consciousness-of-exile-and-outsider-status
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 1891~
+  description: Double consciousness of exile and outsider status
+  associations:
+  - entity_ref: Achieve scientific excellence and indispensability through rigorous
+      work
+    edge_type: motivated-by
+    confidence: null
+- id: concept-polish-patriotism-and-national-identity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: '1867'
+  description: Polish patriotism and national identity
+- id: concept-european-scientific-community
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1891~
+  description: European scientific community
+  associations:
+  - entity_ref: Europe
+    edge_type: located-in
+    confidence: null
+- id: concept-intellectual-democracy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 1895~
+  description: intellectual democracy
+- id: concept-erasure
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: '1903'
+  description: erasure
+  associations:
+  - entity_ref: Nobel Committee
+    edge_type: caused-by
+    confidence: null
+- id: concept-grief
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1906'
+  description: grief
+  associations:
+  - entity_ref: Understand the nature of loss and the universe through rational inquiry
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: caused-by
+    confidence: null
+- id: concept-scientific-knowledge-as-property-of-humanity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1895~
+  description: scientific knowledge as property of humanity
+- id: concept-science-as-collective-enterprise
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1895~
+  description: science as collective enterprise
+- id: concept-purity-of-scientist-identity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 1895~
+  description: purity of scientist identity
+- id: concept-asceticism
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 1891~
+  description: asceticism
+- id: concept-financial-constraint
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.5
+  valid_from: 1891~
+  description: financial constraint
+- id: concept-radioactive-decay
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: '1898'
+  description: radioactive decay
+- id: concept-purity-of-science
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 1890~
+  description: purity of science
+  associations:
+  - entity_ref: military interest in atomic energy
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: radium industry
+    edge_type: contradicts
+    confidence: null
+- id: concept-disinterested-pursuit-of-truth
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 1880~
+  description: disinterested pursuit of truth
+  associations:
+  - entity_ref: purity of science
+    edge_type: exemplifies
+    confidence: null
+- id: concept-artificial-radioactivity
+  description: artificial radioactivity

@@ -1,0 +1,151 @@
+type: activity
+entries:
+- id: activity-marie-and-pierre-s-wedding
+  name: Marie and Pierre's wedding
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1895-07-26'
+  activity_type: civil ceremony
+  date: '1895-07-26'
+  place_ref: Pierre Curie
+- id: activity-pierre-s-courtship-of-marie
+  name: Pierre's courtship of Marie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: 1894-04
+  valid_until: '1895-07-26'
+  activity_type: romantic pursuit
+  place_ref: Pierre Curie
+- id: activity-langevin-affair
+  name: Langevin Affair
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1910'
+  activity_type: scandal
+  date: 1911~
+  place_ref: France
+  associations:
+  - entity_ref: Defend scientific integrity against personal scandal
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Navigate the gap between authentic identity and survival-required
+      performance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Protect reputation by eliminating romantic vulnerability
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Langevin's wife
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: newspaper articles about Marie's personal life
+    edge_type: concurrent-with
+    confidence: null
+- id: activity-radioactive-contamination-monitoring
+  name: radioactive contamination monitoring
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1914'
+  valid_until: '1934'
+  date: Ongoing during institute operation
+  associations:
+  - entity_ref: Monitor and document radioactive safety hazards
+    edge_type: contributes-to
+    confidence: null
+- id: activity-piano-practice
+  name: piano practice
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1910~
+  date: childhood and adolescence
+- id: activity-four-o-clock-tea
+  name: four o'clock tea
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.4
+    dominance: 0.0
+  valid_from: 1920~
+  date: daily
+  place_ref: garden
+- id: activity-newspaper-articles-about-marie-s-personal-life
+  name: newspaper articles about Marie's personal life
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: '1910'
+  associations:
+  - entity_ref: Manage and adapt to public fame and media intrusion
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: blocks
+    confidence: null
+- id: activity-marie-s-health-decline
+  name: Marie's health decline
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1920s
+  valid_until: '1934'
+  activity_type: physiological deterioration
+  date: 1920s-1934
+  associations:
+  - entity_ref: Radium
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Marie's work in radioactivity
+    edge_type: caused-by
+    confidence: null
+- id: activity-marie-s-daily-rituals
+  name: Marie's daily rituals
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.5
+  valid_from: 1920s
+  valid_until: '1934'
+  date: 1920s-1934
+- id: activity-talented-researchers-departing-for-industry
+  name: talented researchers departing for industry
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1910~
+  activity_type: career transition
+  date: 1910~
+- id: activity-electrometer
+  name: electrometer
+- id: activity-teaching-cooperative
+  name: teaching cooperative
+- id: event-first-world-war
+  name: First World War
+  associations:
+  - entity_ref: Save wounded soldiers through mobile radiological technology
+    edge_type: motivated
+    confidence: null
+- id: activity-american-tour
+  name: American tour
+  place_ref: the United States

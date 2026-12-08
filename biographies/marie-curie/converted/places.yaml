@@ -1,0 +1,224 @@
+type: place
+entries:
+- id: place-poland
+  name: Poland
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: '1795'
+  properties:
+    country: Poland
+    type: nation-state
+  associations:
+  - entity_ref: Warsaw
+    edge_type: located-in
+    confidence: null
+- id: place-france
+  name: France
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '1870'
+  properties:
+    country: France
+    type: nation-state
+- id: place-paris
+  name: Paris
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 1911~
+  properties:
+    country: France
+    type: city
+    significance: location of Marie's residence and research
+- id: place-stockholm
+  name: Stockholm
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '1911'
+  properties:
+    country: Sweden
+    type: city
+    significance: location of Nobel Prize ceremony
+- id: place-laboratory
+  name: laboratory
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1890~
+  properties:
+    type: scientific research facility
+    associated_scientist: Marie Curie
+    purpose: scientific research, physics experiments
+- id: place-europe
+  name: Europe
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1920s
+  properties:
+    region: continent
+    context: scientific research centres
+- id: place-garden
+  name: garden
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: -0.5
+    dominance: 0.2
+  valid_from: 1910~
+  properties:
+    location: Radium Institute grounds
+    purpose: site of four o'clock tea rituals
+    planted_by: Marie
+- id: place-the-laboratory-marie-s
+  name: the laboratory (Marie's)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: 1890s~
+  properties:
+    significance: centre of Marie's work and life
+    location: implied to be in France, possibly Paris
+    function: research facility for radioactivity studies
+    temporality: space where Marie believed the body's limitations did not apply
+- id: place-the-shed-on-the-rue-lhomond
+  name: the shed on the Rue Lhomond
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1890s~
+  properties:
+    location: Rue Lhomond, Paris, France
+    significance: early research location where Marie and André Debierne worked together
+    function: initial laboratory for radioactivity research
+    historical_period: early period of Marie's research
+- id: place-the-garret
+  name: The garret
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.4
+  valid_from: 1894~
+  properties:
+    type: residence
+    condition: poor, cold
+    significance: site of early scientific work and hardship
+- id: place-warsaw
+  name: Warsaw
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: '1317'
+  properties:
+    city: Warsaw
+    country: Poland
+    relationship_to_subject: capital of Poland, location of University of Warsaw and
+      Radium Institute
+  associations:
+  - entity_ref: Congress Kingdom
+    edge_type: located-in
+    confidence: null
+- id: place-garret
+  name: garret
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.3
+    dominance: -0.4
+  valid_from: 1891~
+  valid_until: 1900~
+  properties:
+    type: attic dwelling, modest lodging
+    significance: Marie's residence during early years of financial constraint
+    location: Paris, France (inferred)
+- id: place-congress-kingdom
+  name: Congress Kingdom
+  properties:
+    description: Russian-controlled administrative zone of partitioned Poland that
+      included Warsaw
+    historical_period: 19th century
+    governing_power: Russian Tsar
+    significance: Marie Curie's birthplace; zone of systematic cultural suppression
+  associations:
+  - entity_ref: Russia
+    edge_type: located-in
+    confidence: null
+- id: place-government-gymnasium-warsaw
+  name: government gymnasium (Warsaw)
+  properties:
+    type: educational institution
+    location: Warsaw
+    employer: Russian imperial administration
+    significance: Where Marie's father taught mathematics and physics; site of his
+      professional demotion for Polish identity
+- id: place-russia
+  name: Russia
+  properties:
+    role: Imperial power controlling Congress Kingdom partition of Poland
+    policies: Suppression of Polish language in schools, banning of Polish history
+      instruction, demotion of visibly Polish teachers
+    significance: Systemic oppressor shaping Marie Curie's early understanding of
+      identity concealment and survival through performance
+- id: place-latin-quarter
+  name: Latin Quarter
+  properties:
+    location: Paris
+    significance: where Marie rented her sixth-floor garret
+    description: district in Paris associated with intellectual and university life
+- id: place-school-of-physics
+  name: School of Physics
+  properties:
+    location: Rue Lhomond, Paris
+    significance: housed the leaking shed where Marie and Pierre conducted their legendary
+      radioactivity research and isolation work
+- id: place-the-united-states
+  name: the United States
+  properties:
+    context: destination of Marie Curie's 1921 tour
+- id: place-sancellemoz
+  name: Sancellemoz
+  properties:
+    type: sanatorium
+    location: French Alps
+    significance: location where Marie Curie died on 4 July 1934
+  associations:
+  - entity_ref: Europe
+    edge_type: located-in
+    confidence: null
+- id: place-sceaux
+  name: Sceaux
+  properties:
+    country: France
+    significance: burial location of Marie and Pierre Curie
+- id: place-panth-on
+  name: Panthéon
+  properties:
+    location: Paris, France
+    significance: monument where Marie Curie's remains were transferred in 1995, making
+      her the first woman interred there on her own merits
+  associations:
+  - entity_ref: Paris
+    edge_type: located-in
+    confidence: null

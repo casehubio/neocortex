@@ -1,0 +1,1164 @@
+{
+  "stats": {
+    "passages_scanned": 23,
+    "new_entities_found": 165,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Polish language",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Polish language was banned in schools.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Polish history",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Polish history could not be taught.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Polish identity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Polish identity was something you carried privately, like a document sewn into the lining of a coat",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "government gymnasium",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "a teacher of mathematics and physics at a government gymnasium",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "scientific instruments",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "He kept scientific instruments at home \u2014 a glass case full of them in the dining room",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "private girls' school",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "the headmistress of a private girls' school",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "typhus",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Her oldest sister Zofia died of typhus in January 1876.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "tuberculosis",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "already ill with tuberculosis when Maria was old enough to form memories",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "sanitariums",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "The trips to sanitariums that always failed",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "faith",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the deaths had killed her faith",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "gymnasium class",
+      "type": "place",
+      "confidence": 0.6,
+      "passage_text": "Maria was the best student in her gymnasium class",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "gold medal",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "earning a gold medal",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "positivist philosophy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The students studied Polish literature, natural science, and positivist philosophy",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "positivism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The positivists argued that Poland's liberation would come not through armed revolt but through education",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "natural science",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "The students studied Polish literature, natural science, and positivist philosophy",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Polish literature",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "The students studied Polish literature, natural science, and positivist philosophy",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a belief that would later allow her to dismiss reasonable concerns about radium's dangers as obstacles to progress",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Szczuki",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "a rural estate north of Warsaw",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "beet-sugar factory",
+      "type": "place",
+      "confidence": 0.7,
+      "passage_text": "She conducted small chemistry experiments in a beet-sugar factory associated with the estate",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Tsarist police",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "moving locations to evade the Tsarist police",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "clandestine network",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "a clandestine network of Polish intellectuals",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Sorbonne",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "registered at the Sorbonne",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Latin Quarter",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "sixth-floor garret in the Latin Quarter",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Gymnasium Gold Medal",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "proof that the gymnasium gold medal had not been a fluke",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Physics Laboratory",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "A woman in the physics laboratory was unusual",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Positivism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "she had internalised the positivist conviction that personal comfort was irrelevant to the pursuit of knowledge",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Licence in Physics",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "She completed her licence in physics in 1893",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Licence in Mathematics",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "her licence in mathematics in 1894",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "piezoelectricity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "he and his brother Jacques had discovered piezoelectricity",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "magnetic properties of steel",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "who thought Pierre might have laboratory space Marie could use for her research on the magnetic properties of steel",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "science as vocation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "here was someone who understood that science was not a profession but a vocation, not a means to status but an end in itself",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "intellectual equality",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Their relationship was built on a foundation that neither had experienced before: intellectual equality",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "patriotic duty",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the patriotic duty was still alive in her, the conviction that she owed her education to her country and must repay it by teaching there",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Radioactivity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "She coined the term \"radioactivity\" to describe it.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Uranic rays",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Henri Becquerel had recently discovered that uranium compounds emitted rays that could fog photographic plates \u2014 a phenomenon he called \"uranic rays.\"",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Polonium",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "In July 1898, they announced the discovery of polonium, named for Marie's homeland.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Radium",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "In December, they announced radium.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Electrometer",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She began systematic measurements of the rays' intensity using an electrometer Pierre and Jacques had developed",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Pitchblende",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "The discovery that pitchblende \u2014 the uranium ore \u2014 was more radioactive than pure uranium was the turning point.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Doctoral thesis (Marie's on radioactivity)",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Marie's doctoral thesis, presented in June 1903, was the culmination: a systematic, exhaustive demonstration that radioactivity was an atomic property",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Uranium",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Henri Becquerel had recently discovered that uranium compounds emitted rays",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "radioactivity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "coined the term \"radioactivity\"",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "radiation-induced fatigue",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Pierre with radiation-induced fatigue he did not yet recognise",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "chronic radiation exposure",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "which may have been the early effects of chronic radiation exposure",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "the laboratory",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "she had built her identity around work, around the laboratory, around the quiet accumulation of evidence",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "erasure",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "It was the scar tissue of erasure",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Nobel lecture",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "When they finally delivered the Nobel lecture in June 1905",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "gold medal from Warsaw",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "the gold medal from Warsaw and the licences from the Sorbonne and now the Nobel Prize formed a chain of evidence",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "\u00c8ve",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Ir\u00e8ne and \u00c8ve, aged eight and two, lost not only their father",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "horse-drawn wagon",
+      "type": "object",
+      "confidence": 0.85,
+      "passage_text": "struck by a horse-drawn wagon. The rear wheel of the wagon crushed his skull",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "electrometer",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "The apparatus was the electrometer she and Pierre had used together",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "radioactivity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "She spoke about radioactivity with a precision",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "measurement of radium's properties",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "teaching cooperative",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "she organised a teaching cooperative with other scientists' families",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "grief",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The grief that followed was the most psychologically revealing period of Marie's life",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Pierre's last lecture",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "began speaking at exactly the point where Pierre's last lecture had ended",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Pierre's death",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "After Pierre's death, Marie set herself a task",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "isolation of pure radium metal",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Marie set herself a task that was part science and part memorial: the isolation of pure radium metal",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Langevin affair",
+      "type": "event",
+      "confidence": 0.88,
+      "passage_text": "Marie's response to the Langevin affair revealed the limits of her emotional defences",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Langevin's wife",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Langevin's wife had obtained letters between Marie and Paul and given them to the press",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Marie's children",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Her children were terrified",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "atomic weight",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "weighed on a balance, and assigned a definitive atomic weight",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "radioactive properties",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "They had proven radium's existence through its radioactive properties",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Marie's house",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "A mob gathered outside her house",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Pierre's death",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "It was the first emotional connection Marie had made since Pierre's death",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the Langevin affair",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "after the Langevin affair, she never again formed a romantic relationship",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Svante Arrhenius",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Svante Arrhenius, who had supported her Nobel Prize, wrote to suggest she not attend the ceremony",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "emotional intimacy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "They found in each other the combination of intellectual partnership and emotional intimacy that Marie had lost when Pierre died",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "intellectual partnership",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the combination of intellectual partnership and emotional intimacy",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "structural misogyny",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The press coverage was gendered in a way that exposed the structural misogyny of early twentieth-century France",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the press",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "When his wife discovered the affair and went to the press",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "this was a failure of theory of mind that cost her enormously",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "garret years in Paris",
+      "type": "event",
+      "confidence": 0.7,
+      "passage_text": "more isolated than she had been since her garret years in Paris",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the Sorbonne",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "She negotiated with the Sorbonne and the Pasteur Institute",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "patriarchal mentorship model",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She was reproducing, without recognising it, the patriarchal mentorship model she had experienced with Lippmann and others",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "purpose-built laboratory",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "Before Pierre's death, they had dreamed together of a proper laboratory \u2014 a purpose-built facility where radioactivity could be studied",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "radioactivity",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a purpose-built facility where radioactivity could be studied with adequate space, equipment, and funding",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "radioactive contamination levels",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "She kept a notebook in which she recorded the radioactive contamination levels in the laboratory",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "doctoral students",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "Her relationship with her doctoral students was complex and not always healthy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Petites Curies",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Marie's solution was mobile X-ray units \u2014 automobiles equipped with X-ray apparatus and dynamos \u2014 that could be driven to field hospitals. She called them \"petites Curies,\" and she built, equipped, and often drove them herself.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "mobile X-ray units",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "Marie's solution was mobile X-ray units \u2014 automobiles equipped with X-ray apparatus and dynamos \u2014 that could be driven to field hospitals.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "field hospitals",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "X-ray equipment could save them, but the machines were large, fragile, and confined to hospitals far behind the lines. Marie's solution was mobile X-ray units \u2014 automobiles equipped with X-ray apparatus and dynamos \u2014 that could be driven to field hospitals.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "front lines",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "The problem was that wounded soldiers near the front lines were dying because surgeons could not locate bullets and shrapnel embedded in their bodies.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "trenches",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She trained her seventeen-year-old daughter Ir\u00e8ne as an X-ray technician and sent her to field hospitals near the trenches.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "positivist ideology",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the blind spot was reinforced by the same positivist ideology that had sustained her since the Floating University: progress required sacrifice, and the sacrifice of the individual body was the smallest unit of cost that could be paid.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "wounded soldiers",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "The problem was that wounded soldiers near the front lines were dying because surgeons could not locate bullets and shrapnel embedded in their bodies.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "laboratory",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "the person she was in the laboratory",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "physics",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "interested in music and literature rather than physics",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "scientific knowledge",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the currency of their relationship was one she controlled: scientific knowledge",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "radium isolation",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "isolating radium",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "mathematics",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She taught Ir\u00e8ne physics and mathematics personally",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "piano",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "When \u00c8ve practised piano for hours",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "biography of Marie Curie",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "write the definitive biography of Marie Curie",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "scientific achievement",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "did not centre on scientific achievement",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "artistic passion",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "if artistic passion was as valid as scientific passion",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The element she had discovered, isolated, and given to the world",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "extraction process",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "she and Pierre had deliberately declined to patent the extraction process",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "laboratory",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "her laboratory's supply was inadequate for the research she wanted to pursue",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "scientific knowledge",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "believing that scientific knowledge belonged to humanity",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "American women",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "American women would buy Marie Curie a gram of radium",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "fundraising campaign",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Meloney launched a fundraising campaign",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "American tour",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The American tour was a trial",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "fame",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "it was a distortion field that converted the person into a symbol",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "scientific work",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the actual texture of scientific work: the tedium, the failed experiments",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "public imagination",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The Marie Curie of public imagination",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "garret",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "the same stoicism she had brought to the garret, the governess years, and Pierre's death",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Langevin affair",
+      "type": "event",
+      "confidence": 0.95,
+      "passage_text": "Each new article about the Langevin affair \u2014 and they resurfaced periodically, whenever a journalist needed a scandal",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "four o'clock tea",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "At four o'clock every afternoon, Marie took tea with her senior researchers in the garden she had planted",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "garden",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "Marie took tea with her senior researchers in the garden she had planted",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "interwar period",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "In the years between the wars",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "female researchers",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "she actively recruited female researchers at a time when most laboratories excluded them",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "emotional architecture",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "people who had learned to navigate Marie's emotional architecture: approach through science, respect the walls, do not probe",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "She had built her life around radium. She had sacrificed her health, her relationships, her privacy, and her emotional wellbeing for the study of radioactivity.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "radioactivity",
+      "type": "concept",
+      "confidence": 0.92,
+      "passage_text": "She had sacrificed her health, her relationships, her privacy, and her emotional wellbeing for the study of radioactivity.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the laboratory",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the laboratory was a space where the body's limitations did not apply",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "denial",
+      "type": "concept",
+      "confidence": 0.88,
+      "passage_text": "The denial was not ignorance \u2014 she understood radiation biology better than almost anyone alive",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "radiation biology",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "she understood radiation biology better than almost anyone alive",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the shed on the Rue Lhomond",
+      "type": "place",
+      "confidence": 0.88,
+      "passage_text": "Andr\u00e9 Debierne, who had worked with her since the shed on the Rue Lhomond",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "artificial radioactivity",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "announced the discovery of artificial radioactivity",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "radioactive isotopes",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "radioactive isotopes could be created in the laboratory",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "aluminium",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "a small piece of aluminium that had been bombarded with alpha particles",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "alpha particles",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "bombarded with alpha particles",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "positrons",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "was now emitting positrons",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "radium itself",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "aplastic anaemia",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "of aplastic anaemia \u2014 the destruction of her bone marrow",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Biblioth\u00e8que nationale",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "stored in lead-lined boxes at the Biblioth\u00e8que nationale",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "rigorous measurement techniques",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "her insistence on the most rigorous possible measurement techniques",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Marie Curie's mother",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "When her mother and sister died",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Marie Curie's sister",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "When her mother and sister died",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Marie Curie's father",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "the instruments in her father's glass case",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Pierre",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Pierre earned her trust by offering to give up his career for hers",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Theory of Self",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Marie Curie's theory of self was constructed around a single axiom",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Proof through measurement and evidence",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "she was what she could prove...what she could demonstrate through measurement, replication, and evidence",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Trust model based on demonstration",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Her trust model was built on demonstration rather than disclosure",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "The garret",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "conditions that would have stopped most people \u2014 the garret, the shed, the radiation",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "The shed",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "conditions that would have stopped most people \u2014 the garret, the shed, the radiation",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Governess bargain",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "She trusted Bronya because Bronya had kept her side of the governess bargain",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "her willingness to perform the same operation hundreds of times was what ultimately isolated radium",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "shared notebooks",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "left traces in their shared notebooks: a question in Pierre's handwriting followed by a calculation in Marie's",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "the laboratory",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the boundary between their minds was permeable in the laboratory in a way it was not outside it",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "intellectual democracy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "in a spirit of genuine intellectual democracy",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "erasure",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She was, without realising it, performing the same erasure that the Nobel Committee had attempted in 1903",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "grief",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "it was motivated by the only emotion powerful enough to override her commitment to evidence: grief",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The decision not to patent radium was Marie's most consequential moral choice",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "radium extraction process",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Patenting the radium extraction process would have made them wealthy",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "scientific knowledge as collective property",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "scientific knowledge was the property of humanity, not of individuals",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "science as collective enterprise",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the belief that science was a collective enterprise, that each researcher built on the work of predecessors",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "purity of scientist identity",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the purity of her self-concept as a scientist who served truth rather than profit",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "asceticism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The asceticism that had been necessity in her garret years became ideology in her later ones",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "garret",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "asceticism that had been necessity in her garret years",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "researchers from other laboratories",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "actively trained researchers from other laboratories in the techniques she had developed",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Biblioth\u00e8que nationale de France",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "Marie Curie's laboratory notebooks are stored in the Biblioth\u00e8que nationale de France in lead-lined boxes",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Marie Curie's laboratory notebooks",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Marie Curie's laboratory notebooks are stored in the Biblioth\u00e8que nationale de France",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "radium",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Marie handled radium without protection while writing in them",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "radioactive decay",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the light coming from the destruction of atoms",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "vial of radium salts",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She kept a vial of radium salts by her bed",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "self-destruction",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The notebooks are contaminated with radium because Marie handled radium without protection while writing in them",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "pursuit of knowledge",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "what you think a life spent in the pursuit of knowledge is worth",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "radium industry",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "She had watched radium become an industry \u2014 a commercial enterprise driven by profit rather than knowledge, sold by companies that cared nothing about atomic structure and everything about the market for luminous watch dials and cancer treatments.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "military (atomic energy interest)",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "She had watched the military begin to take interest in atomic energy, though the weapons that would eventually prove her fears justified were still a decade away.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "scientific community",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "She had watched the scientific community she had idealised reveal itself as a political institution, capable of exclusion, bias, and self-interest.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "purity of science",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "whether science would remain pure or be captured by power",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "disinterested pursuit of truth",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "if it was not the disinterested pursuit of truth she had believed in since the Floating University",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "atomic weapons",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "though the weapons that would eventually prove her fears justified were still a decade away",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "luminous watch dials",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "sold by companies that cared nothing about atomic structure and everything about the market for luminous watch dials and cancer treatments",
+      "source_passage": "p-023"
+    }
+  ]
+}

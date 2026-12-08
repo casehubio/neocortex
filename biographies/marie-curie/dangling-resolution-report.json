@@ -1,0 +1,540 @@
+{
+  "total_dangling": 64,
+  "passages_checked": 12,
+  "matched": 38,
+  "created": 26,
+  "dropped": 4,
+  "dropped_edges": 5,
+  "match_failed": 1,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Maria",
+        "Vladislav Sklodowski",
+        "Bronislawa",
+        "Zofia",
+        "Polish identity",
+        "the Congress Kingdom",
+        "Hela",
+        "government gymnasium",
+        "Russian",
+        "Russia"
+      ],
+      "resolutions": [
+        {
+          "name": "Maria",
+          "action": "matched",
+          "match_to": "Marie Curie"
+        },
+        {
+          "name": "Vladislav Sklodowski",
+          "action": "matched",
+          "match_to": "Marie's father"
+        },
+        {
+          "name": "Bronislawa",
+          "action": "matched",
+          "match_to": "Marie's mother"
+        },
+        {
+          "name": "Zofia",
+          "action": "created",
+          "created_as": "Zofia Sklodowska",
+          "type": "person"
+        },
+        {
+          "name": "Polish identity",
+          "action": "matched",
+          "match_to": "Preserve and express Polish identity despite systemic suppression"
+        },
+        {
+          "name": "the Congress Kingdom",
+          "action": "created",
+          "created_as": "Congress Kingdom",
+          "type": "place"
+        },
+        {
+          "name": "Hela",
+          "action": "matched",
+          "match_to": "Marie's sister"
+        },
+        {
+          "name": "government gymnasium",
+          "action": "created",
+          "created_as": "government gymnasium (Warsaw)",
+          "type": "place"
+        },
+        {
+          "name": "Russian",
+          "action": "match_failed",
+          "reason": "target \"Russia\" not in node set"
+        },
+        {
+          "name": "Russia",
+          "action": "created",
+          "created_as": "Russia",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Maria",
+        "Kazimierz Zorawski"
+      ],
+      "resolutions": [
+        {
+          "name": "Maria",
+          "action": "matched",
+          "match_to": "Marie Curie"
+        },
+        {
+          "name": "Kazimierz Zorawski",
+          "action": "created",
+          "created_as": "Kazimierz Zorawski",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Casimir Dluski",
+        "Licence in Physics",
+        "Licence in Mathematics",
+        "Zorawski",
+        "Latin Quarter",
+        "Positivism",
+        "Physics Laboratory"
+      ],
+      "resolutions": [
+        {
+          "name": "Casimir Dluski",
+          "action": "created",
+          "created_as": "Casimir Dluski",
+          "type": "person"
+        },
+        {
+          "name": "Licence in Physics",
+          "action": "matched",
+          "match_to": "Access higher education and scientific opportunity"
+        },
+        {
+          "name": "Licence in Mathematics",
+          "action": "matched",
+          "match_to": "Access higher education and scientific opportunity"
+        },
+        {
+          "name": "Zorawski",
+          "action": "matched",
+          "match_to": "Kazimierz Zorawski"
+        },
+        {
+          "name": "Latin Quarter",
+          "action": "created",
+          "created_as": "Latin Quarter",
+          "type": "place"
+        },
+        {
+          "name": "Positivism",
+          "action": "matched",
+          "match_to": "Embody positivist asceticism as ideological commitment"
+        },
+        {
+          "name": "Physics Laboratory",
+          "action": "matched",
+          "match_to": "the laboratory (Marie's)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Henri Becquerel",
+        "Eug\u00e8ne Curie",
+        "Uranic rays",
+        "the School of Physics"
+      ],
+      "resolutions": [
+        {
+          "name": "Henri Becquerel",
+          "action": "created",
+          "created_as": "Henri Becquerel",
+          "type": "person"
+        },
+        {
+          "name": "Eug\u00e8ne Curie",
+          "action": "created",
+          "created_as": "Eug\u00e8ne Curie",
+          "type": "person"
+        },
+        {
+          "name": "Uranic rays",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a transient historical term for the phenomenon later renamed 'radioactivity' by Marie Curie. It describes a physical phenomenon rather than a stable entity worthy of graph representation. The concept is subsumed by the existing node 'radioactivity' which Marie coined to replace this terminology."
+        },
+        {
+          "name": "the School of Physics",
+          "action": "created",
+          "created_as": "School of Physics",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "the Nobel Prize",
+        "Henri Becquerel",
+        "Maintain scientific identity and independence",
+        "G\u00f6sta Mittag-Leffler"
+      ],
+      "resolutions": [
+        {
+          "name": "the Nobel Prize",
+          "action": "matched",
+          "match_to": "Nobel Prize in Chemistry (1911)"
+        },
+        {
+          "name": "Henri Becquerel",
+          "action": "matched",
+          "match_to": "Henri Becquerel"
+        },
+        {
+          "name": "Maintain scientific identity and independence",
+          "action": "matched",
+          "match_to": "Sustain a scientific identity despite social contradictions and marginalization"
+        },
+        {
+          "name": "G\u00f6sta Mittag-Leffler",
+          "action": "created",
+          "created_as": "G\u00f6sta Mittag-Leffler",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Ir\u00e8ne",
+        "the Sorbonne",
+        "Paul Appell",
+        "Convert grief into research and intellectual inquiry",
+        "electrometer",
+        "horse-drawn wagon",
+        "the Faculty of Sciences",
+        "Continue scientific work after Pierre's death",
+        "teaching cooperative",
+        "Pierre's last lecture"
+      ],
+      "resolutions": [
+        {
+          "name": "Ir\u00e8ne",
+          "action": "matched",
+          "match_to": "Ir\u00e8ne Curie"
+        },
+        {
+          "name": "the Sorbonne",
+          "action": "matched",
+          "match_to": "Sorbonne"
+        },
+        {
+          "name": "Paul Appell",
+          "action": "created",
+          "created_as": "Paul Appell",
+          "type": "person"
+        },
+        {
+          "name": "Convert grief into research and intellectual inquiry",
+          "action": "matched",
+          "match_to": "Understand the nature of loss and the universe through rational inquiry"
+        },
+        {
+          "name": "electrometer",
+          "action": "created",
+          "created_as": "electrometer",
+          "type": "activity"
+        },
+        {
+          "name": "horse-drawn wagon",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient object involved in a specific accident event, not a persistent entity worthy of graph representation. It is merely the instrument of Pierre's fatal accident, not an agent or entity with ongoing relevance to the narrative."
+        },
+        {
+          "name": "the Faculty of Sciences",
+          "action": "created",
+          "created_as": "Faculty of Sciences",
+          "type": "organisation"
+        },
+        {
+          "name": "Continue scientific work after Pierre's death",
+          "action": "matched",
+          "match_to": "Advance scientific research through adequate radium supply"
+        },
+        {
+          "name": "teaching cooperative",
+          "action": "created",
+          "created_as": "teaching cooperative",
+          "type": "activity"
+        },
+        {
+          "name": "Pierre's last lecture",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a specific historical event (the content of a particular lecture) rather than a persistent entity. It is contextually important to the narrative of Marie's acceptance lecture but does not represent an ongoing concept or agent in the knowledge graph."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Maintain professional identity separate from personal life"
+      ],
+      "resolutions": [
+        {
+          "name": "Maintain professional identity separate from personal life",
+          "action": "matched",
+          "match_to": "Navigate the gap between authentic identity and survival-required performance"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Zorawski",
+        "the Langevin affair",
+        "Jeanne",
+        "structural misogyny",
+        "Svante Arrhenius"
+      ],
+      "resolutions": [
+        {
+          "name": "Zorawski",
+          "action": "matched",
+          "match_to": "Kazimierz Zorawski"
+        },
+        {
+          "name": "the Langevin affair",
+          "action": "matched",
+          "match_to": "Langevin Affair"
+        },
+        {
+          "name": "Jeanne",
+          "action": "matched",
+          "match_to": "Langevin's wife"
+        },
+        {
+          "name": "structural misogyny",
+          "action": "matched",
+          "match_to": "Critique structural misogyny in scientific and social institutions"
+        },
+        {
+          "name": "Svante Arrhenius",
+          "action": "created",
+          "created_as": "Svante Arrhenius",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Ir\u00e8ne",
+        "positivist ideology",
+        "the First World War"
+      ],
+      "resolutions": [
+        {
+          "name": "Ir\u00e8ne",
+          "action": "matched",
+          "match_to": "Ir\u00e8ne Curie"
+        },
+        {
+          "name": "positivist ideology",
+          "action": "matched",
+          "match_to": "Embody positivist asceticism as ideological commitment"
+        },
+        {
+          "name": "the First World War",
+          "action": "created",
+          "created_as": "First World War",
+          "type": "event"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Preserve authentic self-identity against public mythologization",
+        "American tour",
+        "Academy",
+        "Marie Meloney",
+        "Warren Harding",
+        "the United States",
+        "Madame Curie"
+      ],
+      "resolutions": [
+        {
+          "name": "Preserve authentic self-identity against public mythologization",
+          "action": "matched",
+          "match_to": "Be recognized and seen accurately for her true abilities"
+        },
+        {
+          "name": "American tour",
+          "action": "created",
+          "created_as": "American tour",
+          "type": "activity"
+        },
+        {
+          "name": "Academy",
+          "action": "matched",
+          "match_to": "The French Academy of Sciences"
+        },
+        {
+          "name": "Marie Meloney",
+          "action": "created",
+          "created_as": "Marie Meloney",
+          "type": "person"
+        },
+        {
+          "name": "Warren Harding",
+          "action": "created",
+          "created_as": "Warren Harding",
+          "type": "person"
+        },
+        {
+          "name": "the United States",
+          "action": "created",
+          "created_as": "the United States",
+          "type": "place"
+        },
+        {
+          "name": "Madame Curie",
+          "action": "matched",
+          "match_to": "Navigate the gap between authentic identity and survival-required performance"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "the Nobel Prize",
+        "artificial radioactivity",
+        "Sancellemoz",
+        "Sceaux",
+        "Panth\u00e9on",
+        "Fr\u00e9d\u00e9ric Joliot",
+        "aplastic anaemia",
+        "Alps"
+      ],
+      "resolutions": [
+        {
+          "name": "the Nobel Prize",
+          "action": "matched",
+          "match_to": "Nobel Prize in Chemistry (1911)"
+        },
+        {
+          "name": "artificial radioactivity",
+          "action": "created",
+          "created_as": "artificial radioactivity",
+          "type": "concept"
+        },
+        {
+          "name": "Sancellemoz",
+          "action": "created",
+          "created_as": "Sancellemoz",
+          "type": "place"
+        },
+        {
+          "name": "Sceaux",
+          "action": "created",
+          "created_as": "Sceaux",
+          "type": "place"
+        },
+        {
+          "name": "Panth\u00e9on",
+          "action": "created",
+          "created_as": "Panth\u00e9on",
+          "type": "place"
+        },
+        {
+          "name": "Fr\u00e9d\u00e9ric Joliot",
+          "action": "created",
+          "created_as": "Fr\u00e9d\u00e9ric Joliot",
+          "type": "person"
+        },
+        {
+          "name": "aplastic anaemia",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Medical condition/diagnosis; a transient health state describing the pathological outcome rather than an entity with agency or significance independent of Marie's death. The condition itself is not a graph entity but a symptom of radiation exposure."
+        },
+        {
+          "name": "Alps",
+          "action": "matched",
+          "match_to": "Europe"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "Maria Salomea Sklodowska",
+        "the french academy",
+        "the Nobel Committee",
+        "svante arrhenius",
+        "zorawski",
+        "wounded soldiers",
+        "americans",
+        "maria salomea sklodowska"
+      ],
+      "resolutions": [
+        {
+          "name": "Maria Salomea Sklodowska",
+          "action": "matched",
+          "match_to": "Marie Curie"
+        },
+        {
+          "name": "the french academy",
+          "action": "matched",
+          "match_to": "The French Academy of Sciences"
+        },
+        {
+          "name": "the Nobel Committee",
+          "action": "matched",
+          "match_to": "Nobel Committee"
+        },
+        {
+          "name": "svante arrhenius",
+          "action": "matched",
+          "match_to": "Svante Arrhenius"
+        },
+        {
+          "name": "zorawski",
+          "action": "matched",
+          "match_to": "Kazimierz Zorawski"
+        },
+        {
+          "name": "wounded soldiers",
+          "action": "matched",
+          "match_to": "Save wounded soldiers through mobile radiological technology"
+        },
+        {
+          "name": "americans",
+          "action": "matched",
+          "match_to": "American women"
+        },
+        {
+          "name": "maria salomea sklodowska",
+          "action": "matched",
+          "match_to": "Marie Curie"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

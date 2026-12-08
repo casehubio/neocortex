@@ -1,0 +1,1732 @@
+type: relationship
+entries:
+- id: person-marie-curie
+  name: Marie Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1867'
+  valid_until: '1934'
+  traits:
+  - Personable
+  properties:
+    nationality: Polish
+    role: physicist, researcher
+    occupation: scientist
+    lifecycle.born: 1867 (Poland)
+    lifecycle.started: 1890s (research into radioactivity)
+    lifecycle.died: 1934 (complications from radiation exposure)
+    lifecycle.nonstandard.met: 1894-04 (introduced by Józef Wierusz-Kowalski)
+    lifecycle.nonstandard.married: 1895-07-26 (civil ceremony in France)
+    lifecycle.nonstandard.research-milestone: 1910 (isolation of pure radium metal)
+    lifecycle.nonstandard.award-received: 1911 (Nobel Prize in Chemistry)
+    lifecycle.nonstandard.took-up-campaign: 1906~ (After Pierre's death, petitioned
+      for laboratory resources)
+    lifecycle.nonstandard.negotiated-institute-creation: 1911~ (With Sorbonne and
+      Pasteur Institute)
+    lifecycle.nonstandard.oversaw-construction: 1911-1914 (Radium Institute, attention
+      to architectural detail)
+    lifecycle.nonstandard.left: 1891~ (Poland, emigrated to France)
+    lifecycle.nonstandard.discovered: 1898~ (polonium, named after Poland)
+    lifecycle.nonstandard.partnership-formed: 1895~ (with Pierre Curie)
+    lifecycle.nonstandard.isolated-radium: 1898~ (through systematic experimentation)
+    lifecycle.nonstandard.partnership-ended: 1906 (Pierre's death)
+    lifecycle.nonstandard.canonised-partner: 1920~ (constructed memorial version of
+      shared work)
+  associations:
+  - entity_ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve and express Polish identity despite systemic suppression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance through intense observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate the gap between authentic identity and survival-required
+      performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Marie's father
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Marie's mother
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Zofia Sklodowska
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Marie's sister
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Warsaw
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Poland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Preserve and express Polish identity despite systemic suppression
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Migrate to France to pursue advanced scientific education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve and express Polish identity despite systemic suppression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fund sister's medical education in Paris, then receive reciprocal
+      support
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve romantic partnership and marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain fierce independence and refuse to subordinate work to relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Migrate to France to pursue advanced scientific education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Return to Poland and repay educational debt through teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bronya Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Kazimierz Zorawski
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Preserve and express Polish identity despite systemic suppression
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Sorbonne
+    edge_type: participated
+    confidence: null
+  - entity_ref: Bronya Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Casimir Dluski
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Latin Quarter
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove women's intellectual equality with men
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Migrate to France to pursue advanced scientific education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish a distinctive scientific identity and persona
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend provincial origins through intellectual achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve recognition and belonging in the French scientific community
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Embody positivist asceticism as ideological commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Embody positivist asceticism as ideological commitment
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Access higher education and scientific opportunity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Access higher education and scientific opportunity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Kazimierz Zorawski
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Poland
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: the laboratory (Marie's)
+    edge_type: at
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Research on magnetic properties of steel
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Poland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Pursue science as a vocation, not a profession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Science as vocation
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Return to Poland and repay educational debt through teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Patriotic duty
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Create collaborative scientific partnership with shared vision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual partnership based on complementary strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Intellectual equality
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Be recognized and seen accurately for her true abilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reject conventional femininity and social rituals
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contribute to humanity's collective scientific progress
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Balance motherhood and scientific work without forced choice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure scientific research opportunities without direct competition
+      with established male researchers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify new chemical elements through systematic measurement and
+      analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance understanding of atomic physics through radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve complete absorption in intellectually demanding scientific
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Let work speak for itself without seeking external validation or triumph
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jacques Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: radioactivity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Demonstrate radioactivity as fundamental atomic property through rigorous
+      doctoral thesis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: School of Physics
+    edge_type: at
+    confidence: null
+  - entity_ref: Advance understanding of atomic physics through radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure scientific recognition and validation of contributions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Critique structural misogyny in scientific and social institutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain a scientific identity despite social contradictions and marginalization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge systemic gender bias in science
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve independent scientific validation without male intermediation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Bronya Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Warsaw
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: radioactivity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: erasure
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Paul Appell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ève Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Advance scientific research through adequate radium supply
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of loss and the universe through rational inquiry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain partnership with Pierre through mutual sacrifice and shared
+      scientific commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept professorship at the Sorbonne
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional distance and wariness toward institutional bodies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Provide superior intellectual and material education to her children
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of loss and the universe through rational inquiry
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: electrometer
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: radioactivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Radium
+    edge_type: pursues
+    confidence: null
+  - entity_ref: teaching cooperative
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Isolation of Pure Radium Metal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Isolate pure radium metal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve undeniable scientific proof
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure scientific recognition and validation of contributions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure scientific recognition and validation of contributions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be recognized and seen accurately for her true abilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate the gap between authentic identity and survival-required
+      performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend scientific integrity against personal scandal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Paul Langevin
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Langevin Affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Stockholm
+    edge_type: at
+    confidence: null
+  - entity_ref: Radium
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Polonium
+    edge_type: created-by
+    confidence: null
+  - entity_ref: The Swedish Academy
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The French Academy of Sciences
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Marie's children
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Seek emotional and intellectual partnership after loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be judged by scientific merit rather than private life
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect reputation by eliminating romantic vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand scientific institutions as pure meritocracies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Critique structural misogyny in scientific and social institutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain professional distance and wariness toward institutional bodies
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Langevin's wife
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Kazimierz Zorawski
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Jean Perrin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: André Debierne
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Critique structural misogyny in scientific and social institutions
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Establish a purpose-built laboratory for radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Radium Institute
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Create architectural expression of scientific values in physical space
+    edge_type: pursues
+    confidence: null
+  - entity_ref: radioactivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain rigorous scientific standards and excellence in research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: radioactive contamination monitoring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Monitor and document radioactive safety hazards
+    edge_type: pursues
+    confidence: null
+  - entity_ref: doctoral students at Radium Institute
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Develop promising doctoral students and nurture scientific talent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain student loyalty and institutional dependence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish a purpose-built laboratory for radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gabriel Lippmann
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: patriarchal mentorship model
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Save wounded soldiers through mobile radiological technology
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and deploy practical solutions quickly, circumventing bureaucracy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master new technical skills to serve mission needs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure direct access to front lines and combat zones
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific progress through personal sacrifice and dedication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific progress through personal sacrifice and dedication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop genuine intellectual partnership with Irène
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Embody positivist asceticism as ideological commitment
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ève Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: scientific knowledge as property of humanity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: laboratory
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: physics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: radium isolation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Develop promising doctoral students and nurture scientific talent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure validation that sacrificing domestic life was a worthwhile
+      choice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledging that non-scientific paths can be equally valid
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve the narrative of noble sacrifice for scientific knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Nurture Irène's scientific development as validation of her life choices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Minimize or devalue Ève's artistic talents relative to scientific
+      achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: scientific achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: mathematics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific research through adequate radium supply
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize accessibility of scientific methods and knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be recognized and seen accurately for her true abilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conduct impeccable scientific work through measurement and evidence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Redirect public discourse from biography toward actual scientific
+      content
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Endure public scrutiny as transactional necessity for research funding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept limitations with stoic pragmatism rather than complaint
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The French Academy of Sciences
+    edge_type: blocked
+    confidence: null
+  - entity_ref: American tour
+    edge_type: participated
+    confidence: null
+  - entity_ref: Navigate the gap between authentic identity and survival-required
+      performance
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Radium Institute
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: female researchers
+    edge_type: championed
+    confidence: null
+  - entity_ref: Train the next generation in precise scientific practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific research through adequate radium supply
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conduct impeccable scientific work through measurement and evidence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage and adapt to public fame and media intrusion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Separate personal criticism from scientific critique
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build intellectual community and trusted relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Heal from emotional wounds of public scandal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: four o'clock tea
+    edge_type: participated
+    confidence: null
+  - entity_ref: Langevin Affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: emotional architecture
+    edge_type: embodies
+    confidence: null
+  - entity_ref: interwar period
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Radium
+    edge_type: pursues
+    confidence: null
+  - entity_ref: radiation biology
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: denial
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: the laboratory (Marie's)
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the shed on the Rue Lhomond
+    edge_type: at
+    confidence: null
+  - entity_ref: Marie's work in radioactivity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Marie's health decline
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marie's daily rituals
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain rigorous scientific standards and excellence in research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain scientific work in adverse conditions (garret, shed, radiation
+      exposure)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledging that radium/the work is harming her health
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve the narrative of noble sacrifice for scientific knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure scientific measurements and discoveries outlast her lifetime
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert independence and reject external judgment about her capabilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain scientific work in adverse conditions (garret, shed, radiation
+      exposure)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Train the next generation in precise scientific practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate rigorous methodology against scientific criticism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a foundation for future scientists to pursue science ethically
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform radioactivity from pure discovery into applied tool
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sancellemoz
+    edge_type: at
+    confidence: null
+  - entity_ref: Sceaux
+    edge_type: buried-at
+    confidence: null
+  - entity_ref: Panthéon
+    edge_type: interred-at
+    confidence: null
+  - entity_ref: Radium
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Theory of Self
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Conduct impeccable scientific work through measurement and evidence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish self-worth and identity through demonstrable proof rather
+      than feeling or belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Never be emotionally vulnerable or trust people over data
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve progress and meaning through endurance and pain
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate trustworthiness through demonstrated competence and commitment
+      in action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain scientific work in adverse conditions (garret, shed, radiation
+      exposure)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Trust Model Based on Demonstration
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain partnership with Pierre through mutual sacrifice and shared
+      scientific commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bronya Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Irène Joliot-Curie
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Governess Bargain
+    edge_type: participated
+    confidence: null
+  - entity_ref: Evaluate trustworthiness through demonstrated competence and commitment
+      in action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The garret
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: the shed on the Rue Lhomond
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: Progress as Difficult and Slow
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Warsaw
+    edge_type: at
+    confidence: null
+  - entity_ref: Maintain Polish identity and cultural connection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve scientific excellence and indispensability through rigorous
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome outsider status and gain acceptance in France
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Support Polish scientific advancement and education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resolve the existential tension between Polish and French identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Compensate for leaving Poland through resource contribution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Double consciousness of exile and outsider status
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Polish patriotism and national identity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: European scientific community
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: University of Warsaw
+    edge_type: blocked
+    confidence: null
+  - entity_ref: Radium Institute in Warsaw
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Achieve intellectual partnership based on complementary strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Isolate and understand radium through systematic experimental work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: shared notebooks
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Preserve and elevate Pierre's scientific legacy and memory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain rigorous scientific standards and excellence in research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Replace Pierre's complementary intellectual and emotional contributions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve recognition and belonging in the French scientific community
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain scientific work in adverse conditions (garret, shed, radiation
+      exposure)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Nobel Committee
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: radium extraction process
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Resist commercialization and militarization of scientific discoveries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize accessibility of scientific methods and knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: scientific knowledge as property of humanity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: science as collective enterprise
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: purity of scientist identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: asceticism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Live according to ascetic moral standards
+    edge_type: pursues
+    confidence: null
+  - entity_ref: researchers from other laboratories
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: garret
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: American women
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: financial constraint
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Model absolute scientific commitment for others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contribute to humanity's collective scientific progress
+    edge_type: pursues
+    confidence: null
+  - entity_ref: talented researchers departing for industry
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Marie Curie's laboratory notebooks
+    edge_type: created-by
+    confidence: null
+  - entity_ref: vial of radium salts
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Contribute to humanity's collective scientific progress
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize scientific pursuit over personal safety and health
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain a scientific identity despite social contradictions and marginalization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Appreciate and find beauty in natural phenomena despite their danger
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Document radioactivity research through meticulous record-keeping
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend the apparent incompatibility of being a woman and a scientist
+    edge_type: pursues
+    confidence: null
+  - entity_ref: purity of science
+    edge_type: pursues
+    confidence: null
+  - entity_ref: disinterested pursuit of truth
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Floating University
+    edge_type: at
+    confidence: null
+  - entity_ref: Ève Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Curie's scientific work and legacy
+    edge_type: created-by
+    confidence: null
+  - entity_ref: radium industry
+    edge_type: enabled
+    confidence: null
+  - entity_ref: military interest in atomic energy
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Preserve the purity and integrity of science
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist commercialization and militarization of scientific discoveries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a foundation for future scientists to pursue science ethically
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Paul Langevin
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Paul Langevin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Poland
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: artistic passion
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Marie's mother
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Zofia Sklodowska
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Marie's father
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Sorbonne
+    edge_type: at
+    confidence: null
+  - entity_ref: Nobel Committee
+    edge_type: championed
+    confidence: null
+  - entity_ref: The French Academy of Sciences
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Save wounded soldiers through mobile radiological technology
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: married-to
+    confidence: null
+  - entity_ref: newspaper articles about Marie's personal life
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Poland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Advance research on magnetic properties of steel
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Europe
+    edge_type: associated-with
+    confidence: null
+- id: person-pierre-curie
+  name: Pierre Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1859'
+  valid_until: '1906'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    role: physicist
+    occupation: scientist
+    age_at_meeting: '35'
+    achievements: discovered piezoelectricity with brother Jacques
+    lifecycle.died: 1906 (Paris)
+    lifecycle.born: 1859 (France)
+    lifecycle.nonstandard.discovered: 1880 (piezoelectricity, with brother Jacques)
+    lifecycle.nonstandard.met: 1894-04 (introduced to Marie via Józef Wierusz-Kowalski)
+    lifecycle.nonstandard.married: 1895-07-26 (civil ceremony)
+    lifecycle.nonstandard.petitioned-university: 1900~-1906 (For laboratory resources,
+      repeatedly denied)
+    lifecycle.nonstandard.partnership-formed: 1895~ (with Marie Curie)
+  associations:
+  - entity_ref: Piezoelectricity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Pursue science as a vocation, not a profession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Science as vocation
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Create collaborative scientific partnership with shared vision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual partnership based on complementary strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Intellectual equality
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Eugène Curie
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Identify new chemical elements through systematic measurement and
+      analysis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance understanding of atomic physics through radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jacques Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: School of Physics
+    edge_type: at
+    confidence: null
+  - entity_ref: Secure scientific recognition and validation of contributions
+    edge_type: enables
+    confidence: null
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: enables
+    confidence: null
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Irène Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ève Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: electrometer
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Radium
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Polonium
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Establish a purpose-built laboratory for radioactivity research
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize accessibility of scientific methods and knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sceaux
+    edge_type: buried-at
+    confidence: null
+  - entity_ref: Achieve intellectual partnership based on complementary strengths
+    edge_type: pursues
+    confidence: null
+  - entity_ref: shared notebooks
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Resist commercialization and militarization of scientific discoveries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: scientific knowledge as property of humanity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Sorbonne
+    edge_type: at
+    confidence: null
+  - entity_ref: Nobel Committee
+    edge_type: championed
+    confidence: null
+  - entity_ref: radioactivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Radium Institute
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: the laboratory (Marie's)
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Advance research on magnetic properties of steel
+    edge_type: pursues
+    confidence: null
+- id: person-j-zef-wierusz-kowalski
+  name: Józef Wierusz-Kowalski
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: '1894'
+  traits:
+  - Personable
+  properties:
+    nationality: Polish
+    role: physicist
+    occupation: scientist
+    lifecycle.coined: 1894-04 (facilitated meeting between Marie and Pierre)
+    lifecycle.original.coined: introduced
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Advance research on magnetic properties of steel
+    edge_type: enables
+    confidence: null
+- id: person-jacques-curie
+  name: Jacques Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.2
+  valid_from: '1855'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    role: physicist
+    occupation: scientist
+    relationship: brother of Pierre Curie
+    lifecycle.nonstandard.discovered: 1880 (piezoelectricity, with brother Pierre)
+  associations:
+  - entity_ref: Pierre Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Piezoelectricity
+    edge_type: created-by
+    confidence: null
+- id: person-paul-langevin
+  name: Paul Langevin
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1872'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    role: physicist
+    occupation: scientist
+    lifecycle.nonstandard.referenced: 1895 (as peer in Pierre's scientific discussions)
+    lifecycle.nonstandard.relationship-began: 1910~ (affair with Marie Curie)
+    lifecycle.nonstandard.failed to act when needed: 1911~ (during personal crisis
+      period)
+  associations:
+  - entity_ref: Pierre Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Langevin Affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Kazimierz Zorawski
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+- id: person-jean-perrin
+  name: Jean Perrin
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1870'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    role: physicist
+    occupation: scientist
+    lifecycle.nonstandard.referenced: 1895 (as peer in Pierre's scientific discussions)
+    lifecycle.nonstandard.relationship-began: 1920s~ (became Marie's closest friend
+      in her later years)
+  associations:
+  - entity_ref: Pierre Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maintain rigorous scientific standards and excellence in research
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Svante Arrhenius
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The French Academy of Sciences
+    edge_type: at
+    confidence: null
+- id: person-langevin-s-wife
+  name: Langevin's wife
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 1911~
+  traits:
+  - Personable
+  properties:
+    role: spouse
+    relationship: wife of Paul Langevin
+    gender: female
+    lifecycle.nonstandard.disclosed-letters: 1911~ (gave Marie-Paul correspondence
+      to press)
+  associations:
+  - entity_ref: Langevin Affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: Langevin's wife
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Paul Langevin
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Pierre Curie
+    edge_type: concurrent-with
+    confidence: null
+- id: person-marie-s-children
+  name: Marie's children
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 1911~
+  traits:
+  - Personable
+  properties:
+    relationship: children of Marie and Pierre Curie
+    count: multiple
+    lifecycle.nonstandard.experienced-trauma: 1911~ (frightened by mob during Langevin
+      affair scandal)
+- id: person-claude-regaud
+  name: Claude Regaud
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1914'
+  traits:
+  - Personable
+  properties:
+    role: Director of Biology Division, Radium Institute
+    occupation: Biologist, Laboratory Director
+    lifecycle.nonstandard.appointed: 1914 (Director of Biology Division, Radium Institute)
+  associations:
+  - entity_ref: Radium Institute
+    edge_type: at
+    confidence: null
+- id: person-lippmann
+  name: Lippmann
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: 1890~
+  traits:
+  - Personable
+  properties:
+    role: Mentor, Academic Supervisor
+    occupation: Physicist or Scientist
+    relationship: Marie's former mentor
+    lifecycle.nonstandard.mentored-marie: 1890~-1900~ (Established patriarchal mentorship
+      model that Marie would later reproduce)
+- id: person-doctoral-students-at-radium-institute
+  name: doctoral students at Radium Institute
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: '1914'
+  valid_until: '1934'
+  traits:
+  - Personable
+  properties:
+    role: Research trainees, Laboratory workers
+    occupation: Student researchers
+    supervisor: Marie Curie
+    relationship-type: Complex, not always healthy mentorship
+    lifecycle.nonstandard.mentored: 1914-1934 (By Marie Curie with exacting standards
+      and complex emotional dynamics)
+    lifecycle.nonstandard.left-institute: Ongoing (Some accepted positions elsewhere,
+      causing Marie to feel betrayed)
+    lifecycle.nonstandard.published-independently: Ongoing (Marie took personal offense
+      at independent publication)
+  associations:
+  - entity_ref: Radium Institute
+    edge_type: at
+    confidence: null
+- id: person-ir-ne-curie
+  name: Irène Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1897'
+  traits:
+  - Personable
+  properties:
+    role: scientist, physicist, daughter
+    occupation: researcher
+    birth_year: '1897'
+    parent: Marie Curie
+    traits_description: methodical, reserved, intellectually brilliant, emotionally
+      contained
+    lifecycle.born: 1897 (daughter of Marie Curie)
+  associations:
+  - entity_ref: Save wounded soldiers through mobile radiological technology
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ève Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: scientific knowledge as property of humanity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: laboratory
+    edge_type: at
+    confidence: null
+  - entity_ref: physics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: mathematics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: scientific achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Frédéric Joliot
+    edge_type: married-to
+    confidence: null
+  - entity_ref: artificial radioactivity
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Train the next generation in precise scientific practice
+    edge_type: enables
+    confidence: null
+  - entity_ref: Vindicate rigorous methodology against scientific criticism
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Build a foundation for future scientists to pursue science ethically
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: participates-in
+    confidence: null
+- id: person-ve-curie
+  name: Ève Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1904'
+  traits:
+  - Personable
+  properties:
+    role: artist, musician, biographer, daughter
+    occupation: musician, writer, biographer
+    birth_year: '1904'
+    parent: Marie Curie
+    traits_description: artistic, sociable, interested in music and literature, emotionally
+      expressive
+    lifecycle.born: 1904 (daughter of Marie Curie)
+  associations:
+  - entity_ref: artistic passion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: piano practice
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marie Curie biography
+    edge_type: created-by
+    confidence: null
+- id: person-andr-debierne
+  name: André Debierne
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: -0.2
+  valid_from: 1890s~
+  traits:
+  - Personable
+  properties:
+    relationship_to_marie: long-time colleague
+    role: colleague, protector
+    occupation: researcher
+    work_history: worked with Marie since the shed on the Rue Lhomond
+    lifecycle.nonstandard.collaboration-began: 1890s~ (began working with Marie in
+      the shed on the Rue Lhomond)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: the shed on the Rue Lhomond
+    edge_type: at
+    confidence: null
+  - entity_ref: the laboratory (Marie's)
+    edge_type: at
+    confidence: null
+- id: person-bronya-curie
+  name: Bronya Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: '1869'
+  traits:
+  - Personable
+  properties:
+    role: sister
+    relationship_to_subject: sister
+    occupation: governess
+    lifecycle.nonstandard.governess agreement fulfilled: 1890~ (Poland, mutual support
+      arrangement)
+  associations:
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Casimir Dluski
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Governess Bargain
+    edge_type: participated
+    confidence: null
+- id: person-ir-ne-joliot-curie
+  name: Irène Joliot-Curie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: '1897'
+  traits:
+  - Personable
+  properties:
+    role: daughter
+    relationship_to_subject: daughter
+    occupation: scientist
+    lifecycle.born: 1897 (Paris)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: child-of
+    confidence: null
+- id: person-marie-s-mother
+  name: Marie's mother
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1835~
+  valid_until: 1878~
+  traits:
+  - Personable
+  properties:
+    role: mother
+    relationship_to_subject: mother
+    status: deceased
+    lifecycle.died: 1878~ (childhood loss formative to Marie's worldview)
+  associations:
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance through intense observation
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Theory of Self
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: child-of
+    confidence: null
+- id: person-marie-s-sister
+  name: Marie's sister
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1860~
+  valid_until: 1877~
+  traits:
+  - Personable
+  properties:
+    role: sister
+    relationship_to_subject: sister
+    status: deceased
+    lifecycle.died: 1877~ (childhood loss foundational to Marie's trust model)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Theory of Self
+    edge_type: contributed-to
+    confidence: null
+- id: person-marie-s-father
+  name: Marie's father
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 1823~
+  traits:
+  - Personable
+  properties:
+    role: father, educator
+    relationship_to_subject: father
+    occupation: teacher
+    lifecycle.nonstandard.influenced daughter's trust in instruments: 1870~ (provided
+      glass case of scientific instruments)
+  associations:
+  - entity_ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: enables
+    confidence: null
+  - entity_ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: enabled
+    confidence: null
+  - entity_ref: government gymnasium (Warsaw)
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: parent-of
+    confidence: null
+- id: person-american-women
+  name: American women
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1900~
+  traits:
+  - Personable
+  properties:
+    group: 'True'
+    role: benefactors, charity providers
+    nationality: American
+    significance: provided financial support to Marie
+    lifecycle.nonstandard.provided-aid: 1900~ (offered charity to support Marie's
+      research and livelihood)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: occasion
+    confidence: null
+- id: person-researchers-from-other-laboratories
+  name: researchers from other laboratories
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: 1900~
+  traits:
+  - Personable
+  properties:
+    group: 'True'
+    role: students, collaborators, trainees
+    significance: beneficiaries of Marie's open teaching and methodology sharing
+    lifecycle.nonstandard.trained: 1900~ (Marie actively taught techniques developed
+      in her laboratory)
+    lifecycle.nonstandard.departed: 1910~ (some left for better-paying industry positions)
+- id: person-zofia-sklodowska
+  name: Zofia Sklodowska
+  properties:
+    relationship: Marie Curie's oldest sister
+    cause_of_death: typhus
+    death_date: January 1876
+    significance: Early familial loss that shaped Marie's emotional discipline and
+      grief processing
+  associations:
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: motivated-by
+    confidence: null
+- id: person-kazimierz-zorawski
+  name: Kazimierz Zorawski
+  properties:
+    relationship_to_marie: romantic interest during governess years
+    context: mathematics student, eldest son of Zorawski family, rejected marriage
+      due to parental opposition based on Marie's status as governess
+    significance: formative experience of romantic rejection that shaped Marie's subsequent
+      fierce independence and refusal to subordinate work to relationships
+- id: person-casimir-dluski
+  name: Casimir Dluski
+  properties:
+    relationship_to_marie: husband of Bronya Curie
+    nationality: Polish
+    character: gregarious
+    role_in_narrative: hosted Marie upon her arrival in Paris
+  associations:
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+- id: person-henri-becquerel
+  name: Henri Becquerel
+  properties:
+    role: physicist who discovered uranic rays
+    discovery: uranium compounds emit rays that fog photographic plates
+    significance: provided initial phenomenon that Marie Curie built upon in her doctoral
+      research
+  associations:
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+- id: person-eug-ne-curie
+  name: Eugène Curie
+  properties:
+    relationship: Pierre Curie's father
+    occupation: retired physician
+    role: provided childcare support for Irène, enabling Marie to continue laboratory
+      work
+  associations:
+  - entity_ref: Balance motherhood and scientific work without forced choice
+    edge_type: enables
+    confidence: null
+- id: person-g-sta-mittag-leffler
+  name: Gösta Mittag-Leffler
+  properties:
+    role: Swedish mathematician
+    action: Alerted Pierre Curie to Marie's omission from the 1903 Nobel Prize in
+      Physics nomination and urged intervention
+  associations:
+  - entity_ref: Pierre Curie
+    edge_type: championed
+    confidence: null
+- id: person-paul-appell
+  name: Paul Appell
+  properties:
+    role: dean of the Faculty of Sciences at the Sorbonne
+    relationship_to_marie: colleague who delivered news of Pierre's death
+  associations:
+  - entity_ref: Faculty of Sciences
+    edge_type: lives-at
+    confidence: null
+- id: person-svante-arrhenius
+  name: Svante Arrhenius
+  properties:
+    role: Swedish chemist and Nobel Prize supporter
+    significance: Supported Marie Curie's Nobel Prize but later urged her not to attend
+      the 1911 ceremony during the Langevin affair, demonstrating scientific community's
+      gendered response to her personal life
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: championed
+    confidence: null
+  - entity_ref: The French Academy of Sciences
+    edge_type: at
+    confidence: null
+- id: person-marie-meloney
+  name: Marie Meloney
+  properties:
+    profession: American journalist
+    role: initiator of radium fundraising campaign for Marie Curie
+    date_of_visit: '1920'
+  associations:
+  - entity_ref: Advance scientific research through adequate radium supply
+    edge_type: enabled
+    confidence: null
+- id: person-warren-harding
+  name: Warren Harding
+  properties:
+    role: President of the United States
+    significance: presented gram of radium to Marie Curie at White House in May 1921
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+- id: person-fr-d-ric-joliot
+  name: Frédéric Joliot
+  properties:
+    relationship: husband of Irène Curie
+    significance: co-discoverer of artificial radioactivity in 1934
+    field: nuclear physics

@@ -1,0 +1,1538 @@
+type: goal
+entries:
+- id: goal-understand-the-world-through-precise-measurement-and-scienti
+  name: Understand the world through precise measurement and scientific inquiry
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Maria was fascinated by her father's scientific instruments and
+    'young Maria would press her face against the glass, fascinated by objects whose
+    purpose she could not yet understand but whose precision she could feel.' Her
+    father 'explained each one to her with the patience of a man who had been denied
+    the laboratory he deserved and was building a smaller one in his children's minds.'
+  associations:
+  - entity_ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-preserve-and-express-polish-identity-despite-systemic-suppre
+  name: Preserve and express Polish identity despite systemic suppression
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The passage describes how 'Polish identity was something you carried
+    privately, like a document sewn into the lining of a coat — always present, never
+    displayed, punishable if discovered.' Maria's father exemplified this through
+    his 'deep patriotism' despite 'systematic demotion by Russian administrators for
+    being too visibly Polish.'
+  dependencies:
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: enables
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Return to Poland and repay educational debt through teaching
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-develop-anticipatory-vigilance-through-intense-observation
+  name: Develop anticipatory vigilance through intense observation
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: In response to her mother's terminal illness, 'She developed a habit
+    of intense observation as a defence against helplessness — if she could notice
+    everything, perhaps she could anticipate the worst. The habit would serve her
+    well in laboratories.'
+  dependencies:
+  - ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: enables
+  associations:
+  - entity_ref: Process grief and loss through emotional discipline and composure
+    edge_type: associated-with
+    confidence: null
+- id: goal-process-grief-and-loss-through-emotional-discipline-and-comp
+  name: Process grief and loss through emotional discipline and composure
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Following the deaths of her sister and mother, 'Maria responded
+    to these losses not with visible despair but with a terrible, precocious composure.'
+    She channeled grief into emotional withdrawal and later into questioning religious
+    faith rather than emotional expression.
+  dependencies:
+  - ref: Navigate the gap between authentic identity and survival-required performance
+    edge_type: contributes-to
+  - ref: Avoid public emotional performance and maintain privacy
+    edge_type: contributes-to
+  - ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: enables
+- id: goal-master-paternal-scientific-legacy-and-inherited-intellectual
+  name: Master paternal scientific legacy and inherited intellectual authority
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Her father was 'a man of precise intellect and deep patriotism'
+    who had been systematically diminished by administrators. He invested in Maria's
+    education through scientific instruments and explanation, implicitly transferring
+    his thwarted intellectual aspirations to her.
+  dependencies:
+  - ref: Understand the world through precise measurement and scientific inquiry
+    edge_type: contributes-to
+- id: goal-navigate-the-gap-between-authentic-identity-and-survival-req
+  name: Navigate the gap between authentic identity and survival-required performance
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: 'The passage states that Maria ''breathed from birth: the understanding
+    that the truth of who you were and the truth you were permitted to show the world
+    were different things, and that survival depended on managing the gap between
+    them.'''
+  dependencies:
+  - ref: Preserve and express Polish identity despite systemic suppression
+    edge_type: decomposes-into
+- id: goal-fund-sister-s-medical-education-in-paris-then-receive-recipr
+  name: Fund sister's medical education in Paris, then receive reciprocal support
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'In 1885, Maria struck a bargain with Bronislawa: ''Maria would
+    work as a governess to fund Bronya''s education; then Bronya, once established,
+    would fund Maria''s.'' She accepted this deferral with stoicism and waited six
+    years until Bronya wrote in 1891 that she was established enough to help.'
+  dependencies:
+  - ref: Migrate to France to pursue advanced scientific education
+    edge_type: enables
+- id: goal-achieve-romantic-partnership-and-marriage
+  name: Achieve romantic partnership and marriage
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Maria fell in love with Kazimierz Zorawski and ''they wanted to
+    marry.'' His parents refused on class grounds, and Kazimierz capitulated to social
+    convention. Maria wrote: ''the dream of my life has become a reality only to vanish
+    again.'' The passage notes this created a template for interpreting romantic betrayal
+    and fueled her fierce independence.'
+  associations:
+  - entity_ref: Maintain fierce independence and refuse to subordinate work to relationships
+    edge_type: contradicts
+    confidence: null
+- id: goal-maintain-fierce-independence-and-refuse-to-subordinate-work-
+  name: Maintain fierce independence and refuse to subordinate work to relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The passage notes that Maria's rejection by Kazimierz produced 'a
+    source of the fierce independence that would make her refuse to subordinate her
+    work to any relationship again.' This became a defining pattern in how she structured
+    her life.
+- id: goal-migrate-to-france-to-pursue-advanced-scientific-education
+  name: Migrate to France to pursue advanced scientific education
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: When Bronya wrote in 1891 that she was established enough to help,
+    'Maria had been waiting for six years. She packed a single trunk and boarded a
+    train for France.' France was one of the few places where women could earn advanced
+    degrees.
+  dependencies:
+  - ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: enables
+  - ref: Prove women's intellectual equality with men
+    edge_type: enables
+- id: goal-prove-women-s-intellectual-equality-with-men
+  name: Prove women's intellectual equality with men
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Each first-place finish was data: proof that the gymnasium gold
+    medal had not been a fluke, proof that a woman from partitioned Poland could match
+    and exceed anyone in France. A Polish woman who consistently outperformed the
+    French men was an anomaly.'
+  dependencies:
+  - ref: Achieve recognition and belonging in the French scientific community
+    edge_type: contributes-to
+- id: goal-establish-a-distinctive-scientific-identity-and-persona
+  name: Establish a distinctive scientific identity and persona
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'The name change was deliberate: a shedding of the provincial governess,
+    an assumption of the person she intended to become. She was building a persona
+    — the austere scientist, indifferent to social niceties, devoted only to truth.'
+  dependencies:
+  - ref: Achieve recognition and belonging in the French scientific community
+    edge_type: enables
+  - ref: Prove women's intellectual equality with men
+    edge_type: contributes-to
+- id: goal-transcend-provincial-origins-through-intellectual-achievemen
+  name: Transcend provincial origins through intellectual achievement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The name change was deliberate: a shedding of the provincial governess,
+    an assumption of the person she intended to become. The deprivation was not suffering;
+    it was proof of seriousness.'
+  dependencies:
+  - ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: requires
+- id: goal-achieve-recognition-and-belonging-in-the-french-scientific-c
+  name: Achieve recognition and belonging in the French scientific community
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was aware that she was being watched with a curiosity that had
+    condescension woven through it. Marie's response to this attention was to become
+    invisible through excellence, speaking only when she had something precise to
+    say.
+- id: goal-embody-positivist-asceticism-as-ideological-commitment
+  name: Embody positivist asceticism as ideological commitment
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The asceticism was partly necessity and partly ideology: she had
+    internalised the positivist conviction that personal comfort was irrelevant to
+    the pursuit of knowledge, and she wore her poverty like armour.'
+  dependencies:
+  - ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: contributes-to
+- id: goal-advance-research-on-magnetic-properties-of-steel
+  name: Advance research on magnetic properties of steel
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She was introduced to Pierre 'who thought Pierre might have laboratory
+    space Marie could use for her research on the magnetic properties of steel'
+  dependencies:
+  - ref: Create collaborative scientific partnership with shared vision
+    edge_type: contributes-to
+- id: goal-pursue-science-as-a-vocation-not-a-profession
+  name: Pursue science as a vocation, not a profession
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She recognized in Pierre someone 'who understood that science was
+    not a profession but a vocation, not a means to status but an end in itself'
+- id: goal-return-to-poland-and-repay-educational-debt-through-teaching
+  name: Return to Poland and repay educational debt through teaching
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She was 'planning to return to Poland — the patriotic duty was still
+    alive in her, the conviction that she owed her education to her country and must
+    repay it by teaching there'
+- id: goal-be-recognized-and-seen-accurately-for-her-true-abilities
+  name: Be recognized and seen accurately for her true abilities
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She 'had spent her life managing the gap between her abilities and
+    the world's willingness to recognise them, the experience of being seen accurately
+    by another person was transformative'
+  associations:
+  - entity_ref: Maximize accessibility of scientific methods and knowledge
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-reject-conventional-femininity-and-social-rituals
+  name: Reject conventional femininity and social rituals
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'She ''wore a dark blue dress she could use afterward in the laboratory''
+    and ''had refused a traditional wedding gown on the grounds that it would be impractical,
+    but the refusal was also a statement: she was not going to perform the rituals
+    of conventional femininity when she did not believe in them'''
+- id: goal-create-collaborative-scientific-partnership-with-shared-visi
+  name: Create collaborative scientific partnership with shared vision
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.73
+    arousal: 0.55
+    dominance: 0.61
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Pierre argued 'that they could accomplish more together than apart,
+    that their shared devotion to science made marriage not a distraction but a force
+    multiplier' and Marie agreed this was 'a beautiful thing'
+  dependencies:
+  - ref: Achieve intellectual partnership based on complementary strengths
+    edge_type: decomposes-into
+  - ref: Pursue science as a vocation, not a profession
+    edge_type: requires
+- id: goal-advance-understanding-of-atomic-physics-through-radioactivit
+  name: Advance understanding of atomic physics through radioactivity research
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.65
+    arousal: 0.57
+    dominance: 0.63
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie chose uranium rays as her doctoral research topic, became
+    'utterly, completely absorbed in a problem that demanded everything she had,'
+    and produced a thesis the examining committee declared 'the greatest contribution
+    to science ever made by a doctoral thesis.'
+  dependencies:
+  - ref: Secure scientific recognition and validation of contributions
+    edge_type: enables
+  - ref: Achieve independent scientific validation without male intermediation
+    edge_type: contributes-to
+- id: goal-identify-new-chemical-elements-through-systematic-measuremen
+  name: Identify new chemical elements through systematic measurement and analysis
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Marie began 'systematic measurements of the rays' intensity' and
+    determined that 'the intensity of the rays was proportional to the amount of uranium
+    present,' leading to discovery of polonium and radium.
+  dependencies:
+  - ref: Advance understanding of atomic physics through radioactivity research
+    edge_type: contributes-to
+- id: goal-secure-scientific-research-opportunities-without-direct-comp
+  name: Secure scientific research opportunities without direct competition with established
+    male researchers
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marie 'chose a battlefield where the odds were less stacked against
+    her' by selecting uranium rays as her research topic—'an unexplored territory
+    where a woman with limited resources could make a genuine contribution without
+    competing directly with established (male) researchers for access to expensive
+    equipment.'
+  dependencies:
+  - ref: Identify new chemical elements through systematic measurement and analysis
+    edge_type: enables
+- id: goal-balance-motherhood-and-scientific-work-without-forced-choice
+  name: Balance motherhood and scientific work without forced choice
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Marie returned to the laboratory within weeks of Irène's birth because
+    of 'priorities so deeply set that they operated below the level of conscious choice.'
+    With Eugène Curie's help, she 'did not have to choose between her daughter and
+    her work, a choice the world expected her to make and that she refused to frame
+    in those terms. The refusal was principled.'
+  dependencies:
+  - ref: Achieve complete absorption in intellectually demanding scientific work
+    edge_type: enables
+- id: goal-achieve-complete-absorption-in-intellectually-demanding-scie
+  name: Achieve complete absorption in intellectually demanding scientific work
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie described working in the leaking shed as 'the happiest period
+    of her life' despite brutal conditions. She was 'utterly, completely absorbed
+    in a problem that demanded everything she had. The absorption was joy.'
+  dependencies:
+  - ref: Identify new chemical elements through systematic measurement and analysis
+    edge_type: contributes-to
+- id: goal-demonstrate-radioactivity-as-fundamental-atomic-property-thr
+  name: Demonstrate radioactivity as fundamental atomic property through rigorous
+    doctoral thesis
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'Marie''s ''doctoral thesis, presented in June 1903, was the culmination:
+    a systematic, exhaustive demonstration that radioactivity was an atomic property,
+    that two new elements existed, and that the phenomenon demanded a fundamental
+    revision of physics.'''
+  dependencies:
+  - ref: Advance understanding of atomic physics through radioactivity research
+    edge_type: contributes-to
+- id: goal-let-work-speak-for-itself-without-seeking-external-validatio
+  name: Let work speak for itself without seeking external validation or triumph
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: When the examining committee declared her thesis 'the greatest contribution
+    to science ever made by a doctoral thesis,' Marie 'noted their verdict with satisfaction
+    but without triumph. The work spoke for itself. That was the point.'
+  associations:
+  - entity_ref: Demonstrate radioactivity as fundamental atomic property through rigorous
+      doctoral thesis
+    edge_type: associated-with
+    confidence: null
+- id: goal-secure-scientific-recognition-and-validation-of-contribution
+  name: Secure scientific recognition and validation of contributions
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: fierce, earned pride that the work had been acknowledged at the
+    highest level, that the gold medal from Warsaw and the licences from the Sorbonne
+    and now the Nobel Prize formed a chain of evidence so long that even the most
+    determined sceptic could not dismiss it
+  dependencies:
+  - ref: Isolate pure radium metal
+    edge_type: requires
+  - ref: Nobel Prize in Chemistry (1911)
+    edge_type: enables
+  - ref: Challenge systemic gender bias in science
+    edge_type: contributes-to
+- id: goal-challenge-systemic-gender-bias-in-science
+  name: Challenge systemic gender bias in science
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: a cold, contained fury that her name had almost been erased, that
+    the default assumption of the most prestigious scientific body in the world was
+    that a woman's contribution was secondary, derivative, assistive. The fury was
+    not directed at Pierre, who had fought for her, but at the system that made the
+    fight necessary.
+- id: goal-achieve-independent-scientific-validation-without-male-inter
+  name: Achieve independent scientific validation without male intermediation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: a quiet shame — the awareness that she had needed Pierre's intervention,
+    that her work alone had not been enough to compel recognition, that even her greatest
+    achievement required a man to validate it before the world would see it
+  dependencies:
+  - ref: Critique structural misogyny in scientific and social institutions
+    edge_type: decomposes-into
+- id: goal-establish-herself-as-a-scientist-independent-of-pierre-s-leg
+  name: Establish herself as a scientist independent of Pierre's legacy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She spoke about radioactivity 'with a precision that was itself
+    a kind of violence — a refusal to give the audience the emotional display they
+    had come for, a demonstration that her value to the university was her knowledge,
+    not her suffering.'
+- id: goal-avoid-public-emotional-performance-and-maintain-privacy
+  name: Avoid public emotional performance and maintain privacy
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: At her first lecture, 'Marie entered the room, opened her notes,
+    and began speaking... She did not mention his name. She did not acknowledge the
+    crowd.' She 'wanted to be left alone to work.'
+  dependencies:
+  - ref: Achieve recognition and belonging in the French scientific community
+    edge_type: blocks
+  - ref: Sustain a scientific identity despite social contradictions and marginalization
+    edge_type: contributes-to
+  - ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: enables
+  - ref: Build intellectual community and trusted relationships
+    edge_type: requires
+- id: goal-accept-professorship-at-the-sorbonne
+  name: Accept professorship at the Sorbonne
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: She was offered 'Pierre's chair at the Sorbonne — the first woman
+    ever appointed to a professorship there. She accepted.'
+  dependencies:
+  - ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Sorbonne
+    edge_type: at
+    confidence: null
+  - entity_ref: Maintain professional distance and wariness toward institutional bodies
+    edge_type: associated-with
+    confidence: null
+- id: goal-provide-superior-intellectual-and-material-education-to-her-
+  name: Provide superior intellectual and material education to her children
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'provided for them materially and intellectually — she organised
+    a teaching cooperative with other scientists' families, designed an education
+    far superior to what any school offered.'
+  associations:
+  - entity_ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: associated-with
+    confidence: null
+- id: goal-understand-the-nature-of-loss-and-the-universe-through-ratio
+  name: Understand the nature of loss and the universe through rational inquiry
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: In her diary, she 'described the shape of his head after the accident.
+    She described his hands. She wrote as if the precision of her observations could
+    substitute for the ability to feel.' She questioned 'Was the universe random or
+    punishing?'
+  dependencies:
+  - ref: Process grief and loss through emotional discipline and composure
+    edge_type: contributes-to
+- id: goal-isolate-pure-radium-metal
+  name: Isolate pure radium metal
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.46
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'After Pierre''s death, Marie set herself a task that was part science
+    and part memorial: the isolation of pure radium metal... She succeeded in 1910,
+    producing a sample of pure radium metal and determining its atomic weight with
+    extraordinary precision.'
+  dependencies:
+  - ref: Atomic Weight
+    edge_type: requires
+  - ref: Radioactive Properties
+    edge_type: requires
+- id: goal-achieve-undeniable-scientific-proof
+  name: Achieve undeniable scientific proof
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.65
+    dominance: -0.5
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: It was not enough to be right. She needed to be undeniably right,
+    so right that no alternative interpretation was possible. The standard of proof
+    she demanded of herself was higher than what any reasonable scientific community
+    would have required, and the excess was driven not by epistemological principle
+    but by the experience of having her contributions questioned, minimised, and nearly
+    erased.
+  dependencies:
+  - ref: Isolate pure radium metal
+    edge_type: requires
+- id: goal-defend-scientific-integrity-against-personal-scandal
+  name: Defend scientific integrity against personal scandal
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Marie refused, writing back: ''The prize has been awarded for discovery
+    of Radium and Polonium. I believe that there is no connection between my scientific
+    work and the facts of private life.'' The letter was a masterpiece of controlled
+    fury — every sentence a rebuttal, every clause a boundary. She went to Stockholm
+    and delivered her lecture. She collected her prize.'
+- id: goal-seek-emotional-and-intellectual-partnership-after-loss
+  name: Seek emotional and intellectual partnership after loss
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Marie 'allowed herself to hope that she might have a companion again,
+    someone who understood her work and valued her company for itself rather than
+    as an appendage to Pierre's legacy.' She sought 'the combination of intellectual
+    partnership and emotional intimacy that Marie had lost when Pierre died.'
+  associations:
+  - entity_ref: Establish herself as a scientist independent of Pierre's legacy
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Protect reputation by eliminating romantic vulnerability
+    edge_type: opposes
+    confidence: null
+- id: goal-be-judged-by-scientific-merit-rather-than-private-life
+  name: Be judged by scientific merit rather than private life
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She 'expected that scientists — people who valued evidence over
+    gossip, rigour over rumour — would judge her by her work rather than her private
+    life.' This expectation reflects her implicit goal rooted in scientific values.
+- id: goal-protect-reputation-by-eliminating-romantic-vulnerability
+  name: Protect reputation by eliminating romantic vulnerability
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: After the Langevin affair, 'she never again formed a romantic relationship.
+    The withdrawal was not healing; it was amputation. She cut away the possibility
+    of intimacy to prevent it from being used against her.'
+  dependencies:
+  - ref: Maintain professional distance and wariness toward institutional bodies
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Critique structural misogyny in scientific and social institutions
+    edge_type: evidence-for
+    confidence: null
+- id: goal-understand-scientific-institutions-as-pure-meritocracies
+  name: Understand scientific institutions as pure meritocracies
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Marie 'expected that scientists...would judge her by her work rather
+    than her private life' and 'idealised' the scientific community as 'a meritocracy
+    of pure reason.' The discovery that it was not was 'permanent' and caused her
+    to 'never again trust institutional recognition to reflect genuine merit.'
+  dependencies:
+  - ref: Be judged by scientific merit rather than private life
+    edge_type: decomposes-into
+- id: goal-critique-structural-misogyny-in-scientific-and-social-instit
+  name: Critique structural misogyny in scientific and social institutions
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Marie 'saw the mechanism clearly — she wrote to a friend that "the
+    slanderers are those who are afraid of a woman who thinks."' This demonstrates
+    her capacity to identify and articulate systemic misogyny even if unable to prevent
+    its effects.
+  dependencies:
+  - ref: Challenge systemic gender bias in science
+    edge_type: contributes-to
+  - ref: Be judged by scientific merit rather than private life
+    edge_type: contributes-to
+- id: goal-maintain-professional-distance-and-wariness-toward-instituti
+  name: Maintain professional distance and wariness toward institutional bodies
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Following disillusionment with institutional bias, 'her subsequent
+    interactions with academies, committees, and prize bodies carried a wariness that
+    those institutions interpreted as arrogance.'
+  associations:
+  - entity_ref: Avoid public emotional performance and maintain privacy
+    edge_type: associated-with
+    confidence: null
+- id: goal-establish-a-purpose-built-laboratory-for-radioactivity-resea
+  name: Establish a purpose-built laboratory for radioactivity research
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Before Pierre's death, they had dreamed together of a proper laboratory
+    — a purpose-built facility where radioactivity could be studied with adequate
+    space, equipment, and funding. After his death, Marie took up the campaign with
+    a tenacity that combined grief with practical genius.
+- id: goal-create-architectural-expression-of-scientific-values-in-phys
+  name: Create architectural expression of scientific values in physical space
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'She wanted abundant natural light. She wanted gardens. She wanted
+    a building that expressed in its architecture the values she held: precision,
+    openness, beauty in service of function.'
+- id: goal-maintain-rigorous-scientific-standards-and-excellence-in-res
+  name: Maintain rigorous scientific standards and excellence in research
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'She ran it with exacting standards that some found inspiring and
+    others found tyrannical. She expected her researchers to work as she worked: long
+    hours, meticulous records, absolute dedication. She checked their experimental
+    techniques personally.'
+  dependencies:
+  - ref: Sustain scientific work in adverse conditions (garret, shed, radiation exposure)
+    edge_type: requires
+  associations:
+  - entity_ref: Develop promising doctoral students and nurture scientific talent
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: grief
+    edge_type: opposes
+    confidence: null
+- id: goal-monitor-and-document-radioactive-safety-hazards
+  name: Monitor and document radioactive safety hazards
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She kept a notebook in which she recorded the radioactive contamination
+    levels in the laboratory — a practice that was scientifically necessary and emotionally
+    revealing, because the notebook showed that she knew the dangers of radium even
+    as she continued to handle it with her bare hands.
+- id: goal-develop-promising-doctoral-students-and-nurture-scientific-t
+  name: Develop promising doctoral students and nurture scientific talent
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was generous with her time when a student showed promise and
+    merciless when one showed sloppiness. She was kinder than her predecessors and
+    more genuinely interested in her students' development.
+  dependencies:
+  - ref: Nurture Irène's scientific development as validation of her life choices
+    edge_type: decomposes-into
+- id: goal-maintain-student-loyalty-and-institutional-dependence
+  name: Maintain student loyalty and institutional dependence
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She demanded loyalty that went beyond the professional, expected
+    gratitude for opportunities she had provided, and took personal offence when students
+    published independently or accepted positions at other institutions. When a student
+    left, she felt betrayed. When a student stayed, she felt validated.
+  dependencies:
+  - ref: Establish a purpose-built laboratory for radioactivity research
+    edge_type: contributes-to
+- id: goal-save-wounded-soldiers-through-mobile-radiological-technology
+  name: Save wounded soldiers through mobile radiological technology
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.54
+    arousal: 0.65
+    dominance: 0.62
+  content_domain: mastery-and-competence
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie 'identified a problem, designed a solution, and implemented
+    it personally' — wounded soldiers dying because surgeons couldn't locate embedded
+    bullets/shrapnel. Her solution was mobile X-ray units ('petites Curies') she built,
+    equipped, and drove herself. She learned to drive, radiology, anatomy, trained
+    Irène as technician, and drove into active combat zones.
+- id: goal-advance-scientific-progress-through-personal-sacrifice-and-d
+  name: Advance scientific progress through personal sacrifice and dedication
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Marie ''processed'' personal risks ''through the same filter she
+    applied to all personal costs: they were irrelevant to the mission.'' She operated
+    within ''positivist ideology that had sustained her since the Floating University:
+    progress required sacrifice, and the sacrifice of the individual body was the
+    smallest unit of cost that could be paid.'''
+  dependencies:
+  - ref: Save wounded soldiers through mobile radiological technology
+    edge_type: enables
+  - ref: Advance scientific progress through personal sacrifice and dedication
+    edge_type: decomposes-into
+- id: goal-develop-genuine-intellectual-partnership-with-ir-ne
+  name: Develop genuine intellectual partnership with Irène
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Marie ''began to treat Irène as Pierre''s intellectual heir: someone
+    who could continue the work, who understood radium not as a career but as a calling.''
+    Working together in radiological cars, the relationship ''shifted from vertical
+    to horizontal'' and ''became the most significant emotional connection of Marie''s
+    later life.'''
+  associations:
+  - entity_ref: Save wounded soldiers through mobile radiological technology
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-build-and-deploy-practical-solutions-quickly-circumventing-b
+  name: Build and deploy practical solutions quickly, circumventing bureaucracy
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Marie''s ''response was characteristic: she identified a problem,
+    designed a solution, and implemented it personally, bypassing institutional channels
+    that would have taken months to produce results.'' The ''speed and pragmatism
+    of this response were extraordinary.'''
+  dependencies:
+  - ref: Save wounded soldiers through mobile radiological technology
+    edge_type: enables
+- id: goal-master-new-technical-skills-to-serve-mission-needs
+  name: Master new technical skills to serve mission needs
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: In rapid succession, 'She learned to drive. She learned radiology.
+    She learned anatomy.' Each skill was acquired specifically to implement the mobile
+    X-ray unit solution.
+  dependencies:
+  - ref: Save wounded soldiers through mobile radiological technology
+    edge_type: enables
+- id: goal-secure-direct-access-to-front-lines-and-combat-zones
+  name: Secure direct access to front lines and combat zones
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Marie 'bullied military officials into giving her access to the
+    front' and 'drove into active combat zones,' demonstrating sustained effort to
+    overcome institutional barriers.
+  dependencies:
+  - ref: Save wounded soldiers through mobile radiological technology
+    edge_type: enables
+- id: goal-advance-scientific-knowledge-through-rigorous-laboratory-wor
+  name: Advance scientific knowledge through rigorous laboratory work
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie devoted her life to laboratory work, isolating radium with
+    intense focus, treating intellectual development as a project with the same attention
+    she brought to scientific achievement.
+  dependencies:
+  - ref: Migrate to France to pursue advanced scientific education
+    edge_type: enables
+- id: goal-secure-validation-that-sacrificing-domestic-life-was-a-worth
+  name: Secure validation that sacrificing domestic life was a worthwhile choice
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: When Irène showed aptitude for science, Marie felt satisfaction
+    that combined maternal love with 'the validation of her own choices.' If Irène
+    chose science freely, then Marie's sacrifice had not been deprivation but a gift.
+    The passage notes 'the reasoning was circular, and Marie could not see the circle.'
+  dependencies:
+  - ref: Nurture Irène's scientific development as validation of her life choices
+    edge_type: requires
+- id: goal-avoid-acknowledging-that-non-scientific-paths-can-be-equally
+  name: Avoid acknowledging that non-scientific paths can be equally valid
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Marie could not read Ève's inner life accurately because doing so
+    'would have required acknowledging that there were valid ways of being in the
+    world that did not centre on scientific achievement.' She needed Ève to be talented-but-lesser
+    for her own self-narrative to hold.
+  dependencies:
+  - ref: Minimize or devalue Ève's artistic talents relative to scientific achievement
+    edge_type: requires
+- id: goal-nurture-ir-ne-s-scientific-development-as-validation-of-her-
+  name: Nurture Irène's scientific development as validation of her life choices
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: With Irène, Marie was generous because the currency was scientific
+    knowledge. She taught her personally, designed experiments, and treated her intellectual
+    development as a project. The satisfaction combined maternal love with validation
+    of Marie's own choices.
+- id: goal-minimize-or-devalue-ve-s-artistic-talents-relative-to-scient
+  name: Minimize or devalue Ève's artistic talents relative to scientific achievement
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'When Ève practised piano, Marie compared it unfavourably to laboratory
+    work. This comparison ''leaked through in a hundred small ways: in the extra attention
+    Irène received, in the way Marie described Irène''s achievements to colleagues
+    while mentioning Ève''s only when asked.'''
+- id: goal-advance-scientific-research-through-adequate-radium-supply
+  name: Advance scientific research through adequate radium supply
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie Curie wanted to pursue research but lacked adequate radium
+    supply for her laboratory; she endured the American tour specifically to secure
+    the radium needed for scientific work.
+  dependencies:
+  - ref: Endure public scrutiny as transactional necessity for research funding
+    edge_type: requires
+- id: goal-redirect-public-discourse-from-biography-toward-actual-scien
+  name: Redirect public discourse from biography toward actual scientific content
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: During the American tour, 'She tried to redirect the conversation
+    toward science at every opportunity and was consistently steered back toward biography.'
+    Americans wanted 'the narrative arc of an inspirational story' rather than 'the
+    actual texture of scientific work.'
+  dependencies:
+  - ref: Conduct impeccable scientific work through measurement and evidence
+    edge_type: contributes-to
+- id: goal-endure-public-scrutiny-as-transactional-necessity-for-resear
+  name: Endure public scrutiny as transactional necessity for research funding
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'Marie ''endured it with the grim determination of a person undergoing
+    a medical procedure — necessary, painful, and finite.'' She understood ''the transaction:
+    the Americans were buying the right to celebrate her, and the price was her discomfort.
+    She paid it because she needed the radium.'''
+- id: goal-accept-limitations-with-stoic-pragmatism-rather-than-complai
+  name: Accept limitations with stoic pragmatism rather than complaint
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Marie ''accepted this with the same stoicism she had brought to
+    the garret, the governess years, and Pierre''s death: the world was what it was,
+    and complaining about it was a waste of energy that could be spent in the laboratory.''
+    She chose action over complaint.'
+  dependencies:
+  - ref: Endure public scrutiny as transactional necessity for research funding
+    edge_type: enables
+- id: goal-manage-and-adapt-to-public-fame-and-media-intrusion
+  name: Manage and adapt to public fame and media intrusion
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She developed stock phrases for reporters — 'I am a scientist, not
+    a public figure' — delivered with decreasing emotion. Her arousal at intrusion
+    dropped, behavior became more efficient, recovery time shortened. This represented
+    genuine adaptation though not complete, as periodic resurfaces of the Langevin
+    affair could still produce spikes of distress.
+- id: goal-separate-personal-criticism-from-scientific-critique
+  name: Separate personal criticism from scientific critique
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'She criticised the work, not the person. The distinction mattered
+    to her: ''these measurements are not reliable'' rather than ''you are sloppy.''
+    She expected the same treatment from others and was bewildered and wounded when
+    critics attacked her character rather than her data, suggesting she could not
+    understand why anyone would conflate the two.'
+- id: goal-build-intellectual-community-and-trusted-relationships
+  name: Build intellectual community and trusted relationships
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The laboratory had rituals where at four o'clock every afternoon
+    Marie took tea with senior researchers in her planted garden, discussing science,
+    politics, music, and literature. She was warmer and could be funny and playful
+    with people she trusted. Those who stayed long enough learned to navigate her
+    emotional architecture and found 'a person of extraordinary loyalty, generosity,
+    and intellectual passion.'
+  dependencies:
+  - ref: Advance scientific research through adequate radium supply
+    edge_type: contributes-to
+- id: goal-heal-from-emotional-wounds-of-public-scandal
+  name: Heal from emotional wounds of public scandal
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Each new article about the Langevin affair could still produce a
+    spike of distress that broke through habituated calm, 'reminding her that the
+    wound had scarred but had not healed.' This indicates ongoing struggle with past
+    personal scandal despite surface-level adaptation.
+- id: goal-avoid-acknowledging-that-radium-the-work-is-harming-her-heal
+  name: Avoid acknowledging that radium/the work is harming her health
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.95'
+  evidence_basis: 'The passage explicitly describes her ''motivated refusal to connect
+    the evidence to its obvious source.'' She ''attributed the fatigue to overwork,
+    the cataracts to age, the blood abnormalities to unknown causes.'' The passage
+    explains: ''If radium was killing her, then the narrative of her life... acquired
+    an ironic coda that transformed heroism into something closer to tragedy. She
+    could not accept this reframing... The acknowledgment would have been unbearable,
+    so she did not make it.'''
+  dependencies:
+  - ref: Preserve the narrative of noble sacrifice for scientific knowledge
+    edge_type: enables
+- id: goal-preserve-the-narrative-of-noble-sacrifice-for-scientific-kno
+  name: Preserve the narrative of noble sacrifice for scientific knowledge
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She had 'sacrificed her health, her relationships, her privacy,
+    and her emotional wellbeing for the study of radioactivity.' The narrative of
+    'noble sacrifice in the service of knowledge' was central to her self-conception.
+    If radium was killing her, 'the story of noble sacrifice...acquired an ironic
+    coda that transformed heroism into something closer to tragedy.'
+  dependencies:
+  - ref: Avoid acknowledging that non-scientific paths can be equally valid
+    edge_type: requires
+- id: goal-ensure-scientific-measurements-and-discoveries-outlast-her-l
+  name: Ensure scientific measurements and discoveries outlast her lifetime
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''If she could just keep measuring, the measurements would outlast
+    the measurer. This belief was correct. The measurements did outlast her.'''
+- id: goal-assert-independence-and-reject-external-judgment-about-her-c
+  name: Assert independence and reject external judgment about her capabilities
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'When offered help or concern, she interpreted it as ''an implicit
+    suggestion that she was no longer capable — a suggestion that triggered the same
+    response as the Nobel Committee''s attempt to erase her credit: a reflexive assertion
+    of competence.'' She allowed André Debierne to protect her ''in a way that she
+    allowed because it did not require her to admit she needed protection.'''
+  dependencies:
+  - ref: Sustain scientific work in adverse conditions (garret, shed, radiation exposure)
+    edge_type: enables
+- id: goal-train-the-next-generation-in-precise-scientific-practice
+  name: Train the next generation in precise scientific practice
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marie demanded 'that her students repeat experiments until the data
+    were unambiguous.' Irène's discovery of artificial radioactivity was 'detectable
+    precisely because Irène had been trained to measure with the precision Marie demanded.'
+  dependencies:
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to
+  - ref: Build a foundation for future scientists to pursue science ethically
+    edge_type: contributes-to
+- id: goal-vindicate-rigorous-methodology-against-scientific-criticism
+  name: Vindicate rigorous methodology against scientific criticism
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: The passage states 'The vindication was not only scientific but
+    personal. Marie had been criticised for years... Critics had called her methods
+    slow, old-fashioned, excessively cautious. Irène's discovery validated every one
+    of these critiques' targets.'
+  dependencies:
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to
+  - ref: Train the next generation in precise scientific practice
+    edge_type: enables
+- id: goal-transform-radioactivity-from-pure-discovery-into-applied-too
+  name: Transform radioactivity from pure discovery into applied tool
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Upon confirming artificial radioactivity, Marie ''recognised what
+    it meant instantly: radioactivity was not merely a property to be studied but
+    a tool that could be manufactured, controlled, and applied. The implications for
+    medicine, for industry, for the understanding of atomic structure were enormous.'''
+  dependencies:
+  - ref: artificial radioactivity
+    edge_type: decomposes-into
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to
+- id: goal-conduct-impeccable-scientific-work-through-measurement-and-e
+  name: Conduct impeccable scientific work through measurement and evidence
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'Marie Curie''s theory of self was constructed around a single axiom:
+    she was what she could prove...through measurement, replication, and evidence.
+    The axiom was both her greatest strength and her most impeccable scientific work.'
+  dependencies:
+  - ref: Advance scientific research through adequate radium supply
+    edge_type: contributes-to
+  - ref: Never be emotionally vulnerable or trust people over data
+    edge_type: enables
+- id: goal-establish-self-worth-and-identity-through-demonstrable-proof
+  name: Establish self-worth and identity through demonstrable proof rather than feeling
+    or belief
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: she was what she could prove. Not what she felt, not what she believed,
+    not what others said about her — what she could demonstrate through measurement,
+    replication, and evidence.
+  associations:
+  - entity_ref: Conduct impeccable scientific work through measurement and evidence
+    edge_type: influences
+    confidence: null
+- id: goal-never-be-emotionally-vulnerable-or-trust-people-over-data
+  name: Never be emotionally vulnerable or trust people over data
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Marie transferred her trust from people to data with the thoroughness
+    of a person who had been burned and was determined never to be burned again. The
+    transfer was adaptive in the laboratory and maladaptive everywhere else.
+  associations:
+  - entity_ref: Evaluate trustworthiness through demonstrated competence and commitment
+      in action
+    edge_type: contradicts
+    confidence: null
+- id: goal-achieve-progress-and-meaning-through-endurance-and-pain
+  name: Achieve progress and meaning through endurance and pain
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: 'She told an interviewer late in life: ''I was taught that the way
+    of progress is neither swift nor easy.'' If the way of progress is supposed to
+    be painful, then pain is not a warning signal but a confirmation that you are
+    on the right path. This belief allowed Marie to endure conditions that would have
+    stopped most people.'
+  associations:
+  - entity_ref: Distinguish productive pain from destructive pain in her work and
+      life
+    edge_type: contradicts
+    confidence: null
+- id: goal-maintain-partnership-with-pierre-through-mutual-sacrifice-an
+  name: Maintain partnership with Pierre through mutual sacrifice and shared scientific
+    commitment
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Pierre earned her trust by offering to give up his career for hers
+    — an action so extraordinary that it could not be faked.
+  dependencies:
+  - ref: Process grief and loss through emotional discipline and composure
+    edge_type: contributes-to
+- id: goal-distinguish-productive-pain-from-destructive-pain-in-her-wor
+  name: Distinguish productive pain from destructive pain in her work and life
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She could not distinguish between pain that was productive and pain
+    that was destructive because she had no framework for evaluating pain except as
+    a measure of commitment.
+- id: goal-sustain-scientific-work-in-adverse-conditions-garret-shed-ra
+  name: Sustain scientific work in adverse conditions (garret, shed, radiation exposure)
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: This belief allowed Marie to endure conditions that would have stopped
+    most people — the garret, the shed, the radiation
+  dependencies:
+  - ref: Sustain scientific work in adverse conditions (garret, shed, radiation exposure)
+    edge_type: requires
+  - ref: Achieve progress and meaning through endurance and pain
+    edge_type: enables
+- id: goal-evaluate-trustworthiness-through-demonstrated-competence-and
+  name: Evaluate trustworthiness through demonstrated competence and commitment in
+    action
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She trusted Irène because Irène's scientific work demonstrated competence.
+    She trusted Bronya because Bronya had kept her side of the governess bargain.
+- id: goal-maintain-polish-identity-and-cultural-connection
+  name: Maintain Polish identity and cultural connection
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She named her first discovery after Poland, taught her daughters
+    Polish, followed Polish politics with the attention of a person in exile, funded
+    Polish institutions, and returned to Warsaw whenever she could.
+- id: goal-achieve-scientific-excellence-and-indispensability-through-r
+  name: Achieve scientific excellence and indispensability through rigorous work
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Her response to being called foreign was to become more French than
+    the French — more rigorous, more productive, more indispensable. She succeeded
+    by leaving Poland and contributed significantly to scientific research.
+  associations:
+  - entity_ref: Overcome outsider status and gain acceptance in France
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-overcome-outsider-status-and-gain-acceptance-in-france
+  name: Overcome outsider status and gain acceptance in France
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: In France, she was always 'the Polish woman.' Her response to being
+    called foreign was to become more French than the French — more rigorous, more
+    productive, more indispensable — a strategy that worked professionally and failed
+    emotionally, because no amount of achievement could change the fact that her first
+    language was not theirs.
+- id: goal-support-polish-scientific-advancement-and-education
+  name: Support Polish scientific advancement and education
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She established a Radium Institute in Warsaw in 1932, trained Polish
+    researchers, and advocated for Polish scientific education with the same tenacity
+    she brought to her own research.
+- id: goal-resolve-the-existential-tension-between-polish-and-french-id
+  name: Resolve the existential tension between Polish and French identity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She existed between two countries, belonging fully to neither, and
+    the double consciousness this produced was one of the defining features of her
+    inner life. The bind was inescapable, and she lived inside it without resolution.
+- id: goal-compensate-for-leaving-poland-through-resource-contribution
+  name: Compensate for leaving Poland through resource contribution
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She compensated by pouring resources into Poland and advocated for
+    Polish scientific education. The compensation was genuine but insufficient — it
+    could not erase the fundamental asymmetry of her position.
+  dependencies:
+  - ref: Support Polish scientific advancement and education
+    edge_type: decomposes-into
+- id: goal-access-higher-education-and-scientific-opportunity
+  name: Access higher education and scientific opportunity
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She had left because she had no choice — the University of Warsaw
+    would not admit her. She succeeded by leaving Poland for France where scientific
+    opportunity was available.
+  dependencies:
+  - ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: contributes-to
+  - ref: Master paternal scientific legacy and inherited intellectual authority
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Maintain Polish identity and cultural connection
+    edge_type: opposes
+    confidence: null
+- id: goal-achieve-intellectual-partnership-based-on-complementary-stre
+  name: Achieve intellectual partnership based on complementary strengths
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The partnership worked because each supplied what the other lacked,
+    and the supply was not grudging or hierarchical but freely given, in a spirit
+    of genuine intellectual democracy. They thought together in a process that left
+    traces in their shared notebooks with permeable boundaries between their minds
+    in the laboratory.
+  associations:
+  - entity_ref: intellectual democracy
+    edge_type: embodies
+    confidence: null
+- id: goal-isolate-and-understand-radium-through-systematic-experimenta
+  name: Isolate and understand radium through systematic experimental work
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marie brought systematic thoroughness that enabled her to perform
+    the same operation hundreds of times, and her willingness to perform repetitive
+    measurements was what ultimately isolated radium.
+  dependencies:
+  - ref: Radium
+    edge_type: contributes-to
+- id: goal-preserve-and-elevate-pierre-s-scientific-legacy-and-memory
+  name: Preserve and elevate Pierre's scientific legacy and memory
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: By the 1920s, she had constructed a memorial version of their partnership
+    in which Pierre's contributions were generous and primary. She was performing
+    erasure, diminishing her own contributions to elevate Pierre's memory. She wanted
+    Pierre to be remembered as the greater scientist because she believed he was the
+    better person.
+  dependencies:
+  - ref: Achieve recognition and belonging in the French scientific community
+    edge_type: blocks
+  associations:
+  - entity_ref: erasure
+    edge_type: contradicts
+    confidence: null
+- id: goal-replace-pierre-s-complementary-intellectual-and-emotional-co
+  name: Replace Pierre's complementary intellectual and emotional contributions
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: What she could not do was replace them, because the qualities she
+    missed were not transferable — they were Pierre's, and no one else's, and their
+    absence was permanent. Without Pierre's theoretical intuition, she became more
+    cautious; without his social management, she became more isolated and defensive;
+    without his emotional warmth, she became colder.
+  associations:
+  - entity_ref: grief
+    edge_type: motivated-by
+    confidence: null
+- id: goal-maximize-accessibility-of-scientific-methods-and-knowledge
+  name: Maximize accessibility of scientific methods and knowledge
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She 'published all of her methods in full detail, withheld no proprietary
+    knowledge, and actively trained researchers from other laboratories in the techniques
+    she had developed.'
+  dependencies:
+  - ref: Advance scientific research through adequate radium supply
+    edge_type: contributes-to
+  associations:
+  - entity_ref: scientific knowledge as property of humanity
+    edge_type: exemplifies
+    confidence: null
+- id: goal-live-according-to-ascetic-moral-standards
+  name: Live according to ascetic moral standards
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The 'asceticism that had been necessity in her garret years became
+    ideology in her later ones — a belief that personal comfort was evidence of insufficient
+    commitment.' She 'lived modestly, dressed plainly, and spent almost nothing on
+    herself.'
+- id: goal-model-absolute-scientific-commitment-for-others
+  name: Model absolute scientific commitment for others
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'applied this standard to her students as well, expecting them
+    to work for the science rather than the salary.' She wanted 'to be the standard,
+    not because she expected others to meet it but because the standard itself was
+    a form of purity she could not relinquish.'
+  dependencies:
+  - ref: Resist commercialization and militarization of scientific discoveries
+    edge_type: requires
+- id: goal-contribute-to-humanity-s-collective-scientific-progress
+  name: Contribute to humanity's collective scientific progress
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The core belief that 'science was a collective enterprise, that
+    each researcher built on the work of predecessors' motivated the decision that
+    'scientific knowledge was the property of humanity, not of individuals.'
+- id: goal-prioritize-scientific-pursuit-over-personal-safety-and-healt
+  name: Prioritize scientific pursuit over personal safety and health
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''a woman who understood the science but refused to apply it to
+    herself.'' She handled radium without protection while writing in her notebooks
+    and kept radioactive material beside her bed despite knowing the dangers.'
+  dependencies:
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to
+- id: goal-sustain-a-scientific-identity-despite-social-contradictions-
+  name: Sustain a scientific identity despite social contradictions and marginalization
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''Polish and French, woman and scientist, famous and invisible,
+    loved and alone'' — she ''had spent her entire life holding contradictions.''
+    This suggests a sustained effort to maintain scientific identity despite being
+    marginalized as a woman and foreigner.'
+- id: goal-appreciate-and-find-beauty-in-natural-phenomena-despite-thei
+  name: Appreciate and find beauty in natural phenomena despite their danger
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''She kept a vial of radium salts by her bed. She said she liked
+    to watch it glow in the dark — the pale blue-green luminescence.'' She ''described
+    the experience as beautiful'' and ''could hold both in her mind simultaneously''
+    — the beauty and the damage.'
+- id: goal-document-radioactivity-research-through-meticulous-record-ke
+  name: Document radioactivity research through meticulous record-keeping
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: The laboratory notebooks represent 'the records of decades of painstaking
+    measurement' containing 'every entry, every data point, every margin note,' indicating
+    sustained commitment to detailed documentation.
+  dependencies:
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to
+- id: goal-transcend-the-apparent-incompatibility-of-being-a-woman-and-
+  name: Transcend the apparent incompatibility of being a woman and a scientist
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The passage identifies 'woman and scientist' as one of the fundamental
+    contradictions she 'had spent her entire life holding,' suggesting this was a
+    persistent identity goal.
+- id: goal-preserve-the-purity-and-integrity-of-science
+  name: Preserve the purity and integrity of science
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.22
+    arousal: 0.57
+    dominance: 0.27
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Marie Curie was ''preoccupied with a question she could not resolve'':
+    whether science would remain pure or be captured by power. She believed in ''the
+    disinterested pursuit of truth'' and wrote in her final letter: ''I believe that
+    science is a beautiful thing and that it is good for a scientist to devote herself
+    to it without reserve.'''
+- id: goal-maintain-belief-in-science-s-nobility-despite-evidence-of-it
+  name: Maintain belief in science's nobility despite evidence of its corruption
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'could not accept this conclusion, but she could not dismiss
+    the evidence for it either, and the resulting tension was one she carried without
+    resolution.' Her final letter was 'affirmation, not conclusion. It was the axiom
+    she had lived by, restated as a prayer, offered to the future.'
+  dependencies:
+  - ref: Preserve the purity and integrity of science
+    edge_type: contributes-to
+- id: goal-resist-commercialization-and-militarization-of-scientific-di
+  name: Resist commercialization and militarization of scientific discoveries
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She 'watched radium become an industry — a commercial enterprise
+    driven by profit rather than knowledge' and 'watched the military begin to take
+    interest in atomic energy,' with concerns about 'weapons that would eventually
+    prove her fears justified.'
+  dependencies:
+  - ref: Maximize accessibility of scientific methods and knowledge
+    edge_type: contributes-to
+- id: goal-build-a-foundation-for-future-scientists-to-pursue-science-e
+  name: Build a foundation for future scientists to pursue science ethically
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'trained students who went on to change the world' and offered
+    her final affirmation 'to the future in the hope that someone might prove it true,'
+    suggesting she sought to build a legacy of ethical scientific practice.
+  dependencies:
+  - ref: Preserve the purity and integrity of science
+    edge_type: contributes-to
+  - ref: Advance scientific knowledge through rigorous laboratory work
+    edge_type: contributes-to

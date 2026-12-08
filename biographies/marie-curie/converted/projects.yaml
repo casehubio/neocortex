@@ -1,0 +1,298 @@
+type: project
+entries:
+- id: project-research-on-magnetic-properties-of-steel
+  name: Research on magnetic properties of steel
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1894'
+  description: Investigation of magnetic properties of steel
+  properties:
+    researcher: Marie Curie
+    status: ongoing
+    lifecycle.conceived: 1894-04 (Marie required laboratory space for this research)
+- id: project-isolation-of-pure-radium-metal
+  name: Isolation of Pure Radium Metal
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1906~
+  properties:
+    objective: obtain pure radium metal and determine atomic weight
+    principal_investigator: Marie Curie
+    motivation: scientific proof and memorial to Pierre
+    status: completed
+    lifecycle.conceived: 1906~ (after Pierre's death)
+    lifecycle.completed: 1910 (pure radium metal produced with atomic weight determination)
+  associations:
+  - entity_ref: Isolate pure radium metal
+    edge_type: decomposes-into
+    confidence: null
+- id: project-nobel-prize-in-chemistry-1911
+  name: Nobel Prize in Chemistry (1911)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: '1911'
+  properties:
+    award_name: Nobel Prize
+    discipline: Chemistry
+    year: '1911'
+    recipient: Marie Curie
+    citation: discovery of the elements radium and polonium, by the isolation of radium
+      and the study of the nature and compounds of this remarkable element
+    distinction: first person to win Nobel Prizes in two different sciences
+    lifecycle.nonstandard.awarded: 1911 (announcement amid scandal, received in Stockholm)
+  associations:
+  - entity_ref: Stockholm
+    edge_type: at
+    confidence: null
+  - entity_ref: Stockholm
+    edge_type: at
+    confidence: null
+- id: project-radium-isolation
+  name: radium isolation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: '1898'
+  description: scientific project to isolate and study radium
+  properties:
+    researcher: Marie Curie
+    significance: major scientific achievement
+    lifecycle.conceived: 1898 (Marie Curie's major research endeavor)
+    lifecycle.completed: 1911~ (isolation of pure radium)
+- id: project-marie-curie-biography
+  name: Marie Curie biography
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1920~
+  description: definitive biography of Marie Curie
+  properties:
+    author: Ève Curie
+    significance: comprehensive life account including hidden aspects
+    motivation: act of love and understanding
+    lifecycle.conceived: 1920~ (Ève Curie's biographical project)
+    lifecycle.published: 1937 (Ève Curie's definitive biography of Marie Curie)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: depicts-in
+    confidence: null
+- id: project-marie-s-work-in-radioactivity
+  name: Marie's work in radioactivity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: '1891'
+  valid_until: '1934'
+  description: research into the properties and applications of radioactive elements
+  properties:
+    status: ongoing throughout life
+    significance: foundational work in modern physics
+    longevity: measurements outlasted the measurer
+    lifecycle.conceived: 1891~ (beginning of Marie's systematic study of radioactivity)
+    lifecycle.published: 1898 (discovery of radium and polonium announced)
+    lifecycle.completed: 1934 (Marie's death; legacy continues through scientific
+      measurements)
+  associations:
+  - entity_ref: the laboratory (Marie's)
+    edge_type: at
+    confidence: null
+- id: project-governess-bargain
+  name: Governess Bargain
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 1885~
+  valid_until: 1894~
+  description: mutual aid agreement between sisters for education and support
+  properties:
+    participants: Marie Curie and Bronya Curie
+    structure: sequential support—one sister works as governess to fund other's education,
+      then roles reverse
+    lifecycle.conceived: 1885~ (Poland, response to poverty and limited educational
+      access)
+    lifecycle.completed: 1894~ (both sisters educated and independently established)
+- id: project-radium-institute-in-warsaw
+  name: Radium Institute in Warsaw
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1932'
+  description: scientific research institution established to advance Polish scientific
+    education
+  properties:
+    location: Warsaw, Poland
+    status: established
+    lifecycle.founded: 1932 (Warsaw, Poland, founded by Marie Curie to support Polish
+      scientific research)
+    lifecycle.original.founded: established
+  associations:
+  - entity_ref: Warsaw
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Support Polish scientific advancement and education
+    edge_type: contributes-to
+    confidence: null
+- id: project-shared-notebooks
+  name: shared notebooks
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1895~
+  description: collaborative scientific records documenting the Curies' joint research
+    process
+  properties:
+    status: historical artifact
+    artifact_type: laboratory notebooks
+    lifecycle.conceived: 1895~ (during Pierre and Marie Curie's partnership)
+    lifecycle.original.conceived: created
+  associations:
+  - entity_ref: the laboratory (Marie's)
+    edge_type: at
+    confidence: null
+- id: project-radium-extraction-process
+  name: radium extraction process
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: '1898'
+  description: method for extracting and isolating radium
+  properties:
+    status: developed and published
+    patentability: deliberately unpatented
+    lifecycle.conceived: 1898 (research into radium extraction began)
+    lifecycle.completed: 1902~ (extraction process successfully developed)
+    lifecycle.published: 1903~ (full methods published without patent protection)
+- id: project-marie-curie-s-laboratory-notebooks
+  name: Marie Curie's laboratory notebooks
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: 1890~
+  description: research records documenting decades of scientific measurements and
+    experiments with radioactive elements
+  properties:
+    creator: Marie Curie
+    contamination: radium
+    storage_location: Bibliothèque nationale de France
+    storage_condition: lead-lined boxes
+    lifecycle.conceived: 1890~ (Marie Curie's laboratory research)
+    lifecycle.nonstandard.archived: 1934~ (Bibliothèque nationale de France)
+  associations:
+  - entity_ref: Bibliothèque nationale de France
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Radium
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: radioactive decay
+    edge_type: depicts-in
+    confidence: null
+- id: project-vial-of-radium-salts
+  name: vial of radium salts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 1900~
+  description: small container of radioactive radium salts kept by Marie Curie
+  properties:
+    owner: Marie Curie
+    purpose: aesthetic observation, personal study
+    location: Marie Curie's bedroom
+    characteristic: glows pale blue-green in darkness
+    lifecycle.nonstandard.acquired: 1900~ (by Marie Curie for her bedroom)
+- id: project-atomic-weapons
+  name: atomic weapons
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: 0.5
+  valid_from: 1940~
+  properties:
+    type: military technology
+    status: conceived, not yet developed
+    timeline: decade after passage date
+    lifecycle.conceived: 1920~ (Theoretical possibility from atomic physics breakthroughs)
+    lifecycle.started: 1939~ (World War II era weapons research)
+  associations:
+  - entity_ref: military interest in atomic energy
+    edge_type: created-by
+    confidence: null
+- id: project-luminous-watch-dials
+  name: luminous watch dials
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1900~
+  properties:
+    type: commercial product
+    material: radium
+    status: manufactured, marketed
+    lifecycle.conceived: 1900~ (Following radium discovery)
+    lifecycle.first-exhibited: 1905~ (Commercial product debut)
+  associations:
+  - entity_ref: radium industry
+    edge_type: created-by
+    confidence: null
+- id: project-radium-based-cancer-treatments
+  name: radium-based cancer treatments
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: -0.1
+  valid_from: 1900~
+  properties:
+    type: medical application
+    material: radium
+    status: developed, commercialized
+    lifecycle.conceived: 1900~ (Following radium discovery)
+    lifecycle.started: 1905~ (Early medical applications of radium)
+  associations:
+  - entity_ref: radium industry
+    edge_type: created-by
+    confidence: null
+- id: project-curie-s-scientific-work-and-legacy
+  name: Curie's scientific work and legacy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1890'
+  properties:
+    type: scientific research program
+    scope: radioactivity, atomic physics, training of scientists
+    status: ongoing legacy
+    lifecycle.started: 1890 (Beginning of Curie's scientific career)
+    lifecycle.completed: 1934 (End of Curie's life)
+    lifecycle.published: 1890~1934 (Continuous publication throughout career)

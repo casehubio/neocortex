@@ -1,0 +1,481 @@
+type: personality-profile
+entries:
+- id: personality-marie-curie
+  entity_ref: Marie Curie
+  frameworks:
+    ocean:
+      openness: 0.92
+      conscientiousness: 0.95
+      extraversion: 0.28
+      agreeableness: 0.42
+      neuroticism: 0.68
+      evidence: 'Openness: Marie pursued novel scientific domains (radioactivity research),
+        challenged conventional thinking about women in science, and explored theoretical
+        frameworks beyond established knowledge. Conscientiousness: Meticulous attention
+        to experimental precision (''determined its atomic weight with extraordinary
+        precision'' [3]), rigorous scientific standards (''Maintain rigorous scientific
+        standards and excellence in research''), personal checking of researchers''
+        techniques, designing laboratory spaces with exacting detail [24]. Extraversion:
+        Withdrawn personality, isolated work style (''lives-at laboratory''), reserved
+        from social rituals (''Reject conventional femininity and social rituals''),
+        minimal social engagement beyond professional collaboration. Agreeableness:
+        Competitive drive for sole recognition (''Establish definitive recognition
+        as sole discoverer''), skepticism of institutional fairness after Academy
+        rejection [8], confrontational response to erasure rather than harmonious
+        accommodation, though demonstrated loyalty to Pierre and intellectual peers.
+        Neuroticism: Severe emotional reactivity to Pierre''s death with years-long
+        grief and questioning [1], physical collapse during Langevin scandal [7],
+        rumination on responsibility (''wondering if she should have insisted he take
+        a cab'' [2]), anxiety about recognition and erasure, though maintained outward
+        composure.'
+      confidence: 0.88
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Introverted Intuition (dominant): Strategic vision for scientific
+        advancement, integrated radioactivity research into unified framework, synthesized
+        complex phenomena (Becquerel rays, polonium, radium) into coherent discovery
+        narrative. Envisioned the Radium Institute as physical manifestation of scientific
+        values before construction (''Create architectural expression of scientific
+        values in physical space'' [24]). Saw patterns others missed in radioactivity
+        research. Extraverted Thinking (auxiliary): Systematic execution of radioactivity
+        isolation, meticulous experimental protocol, objective decision-making (declining
+        patent for greater scientific good), organizational leadership of Institute
+        with exacting standards [37]. Introverted Feeling (tertiary): Deep personal
+        values guiding choices (patriotic duty, scientific integrity, intellectual
+        equality). Extraverted Sensing (inferior): Noted discomfort with physical
+        world—social rituals rejected, domestic life minimized, even health risks
+        from radium ignored in service of scientific vision. Reserved in public engagement,
+        focused internally rather than on immediate sensory/social environment.'
+      confidence: 0.91
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.36
+      evidence: 'Dominant introverted intuition: Synthesized complex radioactivity
+        phenomena into singular vision, envisioned Radium Institute as integrated
+        expression of scientific values, strategic long-term planning (pursuit of
+        ''definitive recognition'' and ''undeniable scientific proof''), pattern recognition
+        in experimental data, future-oriented (transforming Pierre''s death into institutional
+        legacy).'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary extraverted thinking: Systematic laboratory management
+        with exacting standards [37], objective decision-making (declining radium
+        patent for humanity), external organization of Institute operations, efficiency-focused
+        protocols, impersonal evaluation of researchers'' techniques, logical argumentation
+        for scientific claims.'
+    - function: fi
+      weight: 0.17
+      evidence: 'Tertiary introverted feeling: Deep personal values (patriotic duty,
+        intellectual equality as non-negotiable [13]), authentic self-expression (refusing
+        to adopt conventional femininity), principled refusal to withdraw from public
+        recognition despite scandal [34], integrity defense (''Defend scientific integrity
+        against personal scandal''), deeply held commitment to recognition as sole
+        discoverer.'
+    - function: se
+      weight: 0.09
+      evidence: 'Inferior extraverted sensing: Limited engagement with present-moment
+        social/sensory reality, withdrew from domestic relationships with children
+        after Pierre''s death [33], disengaged from physical health despite radium
+        exposure [30], minimal investment in social rituals or external appearance
+        (blue laboratory dress to wedding [21]), focused internally rather than on
+        immediate external environment.'
+    - function: ti
+      weight: 0.08
+      evidence: 'Supporting analytical function: Precision in mathematical calculations
+        (atomic weight determination), internal logical consistency verification,
+        analytical rigor in experimental design, though subordinate to intuitive pattern
+        recognition.'
+    - function: ne
+      weight: 0.05
+      evidence: Minimal external possibility exploration; focused vision rather than
+        divergent ideation. Pierre contributed theoretical intuition [19], suggesting
+        Marie relied on external possibility-generation from collaborators.
+    - function: fe
+      weight: 0.02
+      evidence: Minimal group harmony orientation; prioritized scientific integrity
+        over social cohesion, confrontational response to exclusion rather than accommodating
+        institutional values, though demonstrated deep loyalty to Pierre as intellectual
+        peer.
+    - function: si
+      weight: 0.01
+      evidence: Minimal reliance on established patterns or past precedent; pioneered
+        novel scientific approaches, rejected conventional feminine roles, designed
+        laboratory de novo rather than following tradition.
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type-5 (Investigator): Driven to understand and master radioactivity
+        phenomenon through exhaustive investigation, isolated work style, competence-focused
+        motivation (''motivated by the desire to understand and be competent''), accumulation
+        of specialized knowledge (radioactivity research), secretive early phase of
+        work before publication. Wing-4 integration: Individualistic emphasis on being
+        recognized as ''unique and authentic'' discoverer, strong emotional reaction
+        to erasure and misrecognition [35], dramatic response to being overlooked
+        (membership rejection, Langevin scandal), self-narrative construction (''heroic
+        sacrifice rather than choice'' [narrative pursued]), distinctive personal
+        identity separate from conventions. Type-5 unhealthy pattern evident: withdrawal
+        and isolation intensified after Pierre''s death [33], obsessive focus on solo
+        achievement and recognition, emotional detachment from children despite material
+        provision [33], defensive reaction to institutional rejection.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: dominance
+      evidence: 'Primary (Conscientiousness/Analytical): Emphasis on accuracy and
+        quality (''Maintain rigorous scientific standards and excellence in research''),
+        systematic laboratory protocols, personal verification of experimental techniques
+        [37], precise determination of atomic weights [3], meticulous attention to
+        detail in Radium Institute design [24], anxiety about standards and accuracy,
+        perfectionism in research output. Secondary (Dominance): Results-driven pursuit
+        of radioactivity isolation, competitive drive for sole recognition, refusal
+        to yield on principle (declining patent for scientific good, refusing to withdraw
+        from public recognition despite scandal [34]), direct challenge to institutional
+        barriers, assertive leadership of Institute with demanding standards [37].
+        Low influence/steadiness: minimal collaborator engagement beyond intellectual
+        peers (rejected conventional social rituals), limited interpersonal warmth
+        in leadership style, independent rather than team-oriented.'
+      confidence: 0.79
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: specialist
+      evidence: 'Primary (Monitor Evaluator): Strategic oversight of Radium Institute
+        operations, discerning judgment of researchers'' techniques [37], sober assessment
+        of institutional barriers and scientific claims, accurate evaluation of experimental
+        results, decision-maker balancing multiple scientific considerations. Secondary
+        (Specialist): Dedicated, single-minded pursuit of radioactivity research (''single-minded''
+        in specialized domain), deep expertise in experimental isolation techniques,
+        rare knowledge of radium extraction protocols, self-starting advancement of
+        field. Absent roles: Limited plant (creative ideation attributed to Pierre
+        [19]), minimal resource-investigator (withdrawn from external opportunities
+        and contacts), limited teamworker (confrontational rather than cohesion-building,
+        though loyal to intellectual peers), limited completer-finisher (focus on
+        discovery rather than implementation/delivery), absent coordinator (leadership
+        through expertise rather than delegation/clarification).'
+      confidence: 0.75
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'High assertiveness, low cooperativeness: Pursued solo recognition
+        as ''definitive discoverer'' even at cost of partnership acknowledgment [established
+        recognition], confrontational response to institutional barriers (French Academy
+        rejection [8], challenged dismissal rather than accommodating), refused to
+        withdraw from public recognition despite scandal [34], asserted scientific
+        integrity against personal humiliation (''Defend scientific integrity against
+        personal scandal''), competitive drive for distinct achievement (''Establish
+        definitive recognition as sole discoverer''). Limited competing during Pierre
+        partnership (collaborative mode), suggesting contextual shift toward competing
+        after his death and institutional exclusion. No evidence of accommodating,
+        avoiding, or compromising as primary mode.'
+      confidence: 0.8
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Analytic-Autonomizing: Motivated by establishing order through scientific
+        knowledge (''motivated by establishing order and making sense of things''),
+        methodical experimental protocols, autonomy in research design (''Pursue science
+        as a vocation, not a profession'' rather than institutional constraints),
+        self-reliant work style (personally checked researchers'' techniques [37],
+        conducted isolation work independently), desire to understand natural phenomena
+        deeply. Secondary red (Assertive-Directing): Results-driven radioactivity
+        research, action-oriented pursuit of isolation (''Isolate pure radium metal''),
+        achievement of concrete scientific outcomes. Limited blue (altruistic): Declined
+        patent for humanity''s benefit [39] shows values-transcendence, but primary
+        motivation was advancing knowledge and establishing order rather than directly
+        helping others.'
+      confidence: 0.82
+      source: extracted
+    ampd:
+      callousness: 32
+      manipulativeness: 28
+      grandiosity: 58
+      deceitfulness: 24
+      attention_seeking: 72
+      hostility: 48
+      suspiciousness: 62
+      intimacy_avoidance: 76
+      emotional_lability: 71
+      anxiousness: 69
+      risk_taking: 44
+      impulsivity: 31
+      withdrawal: 68
+      evidence: 'Callousness (32, low): Maintained loyalty to Pierre and intellectual
+        peers, demonstrated care in teaching Irène [17], declined patent for humanity''s
+        benefit [39], though emotionally withdrawn from children after Pierre''s death
+        [33]. Manipulativeness (28, low): No evidence of deceptive social manipulation;
+        straightforward in scientific argumentation and institutional dealings. Grandiosity
+        (58, elevated): Pursuit of sole recognition and ''definitive discoverer''
+        status, belief in personal scientific superiority, dismissal of institutional
+        constraints, though grounded in genuine achievement. Deceitfulness (24, low):
+        Maintained integrity even under scandal pressure, transparent about scientific
+        methods and results. Attention-seeking (72, high): Intense pursuit of recognition
+        (''Be recognized and seen accurately for her true abilities''), preoccupation
+        with being ''erased'' and misrecognized, refusal to withdraw from public sphere
+        despite scandal [34], aggressive maintenance of scientific priority. Hostility
+        (48, moderate): Confrontational response to institutional barriers (Academy
+        rejection [8]), competitive rather than harmonious approach, though not primarily
+        aggressive—more assertively defensive. Suspiciousness (62, elevated): Distrust
+        of institutional fairness after Academy rejection and Langevin scandal [31],
+        vigilance regarding misrecognition and credit-stealing (''Overcome dismissal
+        and erasure''), skepticism of others'' acknowledgment of her work. Intimacy-avoidance
+        (76, high): Emotional withdrawal from children despite material provision
+        [33], maintained diary addressing deceased Pierre rather than engaging living
+        relationships [22], isolated work style, rejection of conventional social/domestic
+        roles. Emotional-lability (71, high): Severe grief reaction to Pierre''s death
+        with years-long processing [1], physical collapse during scandal [7], questioning
+        and rumination about responsibility [2], emotional reactivity beneath composed
+        exterior. Anxiousness (69, elevated): Persistent worry about recognition and
+        erasure [35], anxiety about scientific standards, rumination on what-if scenarios,
+        vulnerability to public humiliation. Risk-taking (44, moderate-low): Prioritized
+        health risks from radium exposure [30] in service of scientific goal (calculated
+        risk for valued outcome), but otherwise cautious and methodical. Impulsivity
+        (31, low): Meticulous planning, systematic execution, resistant to impulsive
+        social engagement, controlled public presentation. Withdrawal (68, elevated):
+        Social isolation, emotional detachment, withdrawn from public life after scandal
+        [7], preference for laboratory over social contexts (''lives-at laboratory'').'
+      confidence: 0.73
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.74
+      avoidance: 0.78
+      evidence: 'Fearful-avoidant (disorganized): High anxiety regarding recognition
+        and interpersonal acknowledgment (''Be recognized and seen accurately'' [core
+        need]), coupled with high avoidance of emotional intimacy and domestic relationships.
+        Anxiety dimensions: Preoccupation with being ''erased'' and misrecognized
+        [35], pursuing validation of sacrifices [secure validation], rumination after
+        Pierre''s death regarding responsibility [2], vulnerability to public humiliation
+        during scandal. Avoidance dimensions: Emotional withdrawal from children despite
+        material care [33], maintained diary addressing deceased Pierre rather than
+        engaging with living relationships [22], rejected domestic/social rituals
+        (''Reject conventional femininity''), isolated work style as preferred state
+        (''lives-at laboratory''), disengagement from physical intimacy recovery post-scandal.
+        Relationship pattern: Pierre relationship showed secure-leaning moments (intellectual
+        equality, mutual recognition [5,6]) but his death reinforced fearful-avoidant
+        pattern—deepened avoidance through withdrawal and intensified anxiety through
+        obsessive recognition-seeking. Early loss pattern evident: Mother and sister
+        deaths in childhood [18] shifted trust from people to ''tangible phenomena''
+        (radium, scientific instruments), establishing anxious-avoidant foundation.
+        Langevin affair: Brief attempt at intimate connection followed by catastrophic
+        exposure and amplified avoidance thereafter [7].'
+      confidence: 0.81
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        scientific_discovery: internal
+        institutional_recognition: external
+        relationship_outcomes: internal
+        health_and_safety: internal
+        public_perception: mixed
+      evidence: 'General internal: Marie attributed scientific success to her own
+        investigation and competence (''Isolate pure radium metal'' [achieved through
+        personal effort], ''Maintain rigorous scientific standards''). Scientific
+        discovery domain (internal): Controlled experimental protocols, methodical
+        investigation driving results, determined atomic weights through personal
+        precision [3], designed isolation techniques. Institutional recognition domain
+        (external): Experienced Academy rejection as institutional bias [8], recognized
+        scientific community as ''political institution capable of exclusion'' [31],
+        acknowledged barriers (''The French Academy of Sciences blocks Marie Curie''),
+        though resisted external control by refusing to withdraw from public recognition
+        [34]—internal locus regarding her response choices, external regarding institutional
+        outcomes. Relationship outcomes domain (internal): Resisted Pierre''s courtship
+        based on personal conviction about patriotic duty [32], chose marriage on
+        own terms (laboratory dress, no religious ceremony [21]), pursued Langevin
+        relationship despite knowing consequences—attributed outcomes to her choices.
+        Health/safety domain (internal): Deliberately prioritized scientific work
+        over health (''prioritized her scientific pursuit and the beauty of natural
+        phenomena over her own personal safety'' [30]), chose to keep radium vial
+        by bed [29]—internal attribution despite external danger. Public perception
+        domain (mixed): Pursued recognition as achievable through scientific proof
+        (''Achieve undeniable scientific proof'' [internal]), yet experienced vulnerability
+        to scandal weaponization and press portrayal as ''foreign outsider'' [12]
+        (external). Post-scandal withdrawal [7] suggests shifted toward external locus
+        regarding public controllability.'
+      confidence: 0.79
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: scientist
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Marie Curie's entire life was driven by systematic scientific investigation.
+      She isolated pure radium metal in 1910 with extraordinary precision, determined
+      its atomic weight accurately, and maintained rigorous scientific standards and
+      excellence in research. She pursued radioactivity through methodical experimentation,
+      monitored radioactive contamination, and established the Radium Institute as
+      a space for systematic investigation. Her approach to science was empirical
+      and evidence-driven, exemplified by her pursuit of 'achieve undeniable scientific
+      proof' and her commitment to 'maintain rigorous scientific standards.'
+    confidence: 0.95
+  - rank: 2
+    family: pioneer
+    sub_archetype: pioneer
+    adjectives:
+    - trailblazing
+    - determined
+    - courageous
+    - independent
+    - visionary
+    evidence: Marie Curie opened paths in radioactivity research that none had gone
+      before. She was the first woman to win a Nobel Prize, the first person to win
+      Nobel Prizes in two different scientific fields. She pursued science as a vocation
+      when women were excluded from professional scientific institutions. She overcame
+      dismissal and erasure of her contributions, fought for recognition as sole discoverer
+      of radium, and refused to patent her discoveries—all evidence of independent,
+      trailblazing determination. She created the Radium Institute with meticulous
+      vision for how scientific values should be expressed architecturally.
+    confidence: 0.92
+  - rank: 3
+    family: mentor
+    sub_archetype: mentor
+    adjectives:
+    - patient
+    - developmental
+    - guiding
+    - experienced
+    - nurturing
+    - insightful
+    evidence: Marie Curie developed promising doctoral students and nurtured scientific
+      talent at the Radium Institute. She personally taught Irène physics and mathematics,
+      designed experiments for her, and took her to the laboratory, treating her intellectual
+      development with intentional guidance. She transmitted scientific knowledge
+      to the next generation with both rigor and care. The biographical data shows
+      she was invested in developing others' potential, though this was complicated
+      by her need to maintain 'student loyalty and institutional dependence,' revealing
+      the complex psychology beneath her mentorship.
+    confidence: 0.85
+  - rank: 4
+    family: liberator
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - principled
+    - bold
+    evidence: Marie Curie fought against systemic exclusion and gender-based erasure
+      in science. She rejected conventional femininity and social rituals, insisted
+      on intellectual equality with Pierre, and pursued recognition for her true abilities
+      against institutional dismissal. Despite the French Academy of Sciences rejecting
+      her membership explicitly on gender grounds, she refused to decline her second
+      Nobel Prize despite the scandal, asserting her scientific integrity and right
+      to be recognized. Her refusal to patent radium extraction demonstrated commitment
+      to freeing scientific knowledge for humanity.
+    confidence: 0.8
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (inferred from biographical sources) (Biographical analysis by Ève Curie
+      and other historians emphasizes strategic vision, independent judgment, and
+      systematic execution—consistent with INTJ architecture. No formal published
+      MBTI assessment located in academic literature.)
+    - Type 5 (inferred from biographical sources) (Marie Curie's intensive pursuit
+      of specialized knowledge, withdrawn work style, and emotional detachment align
+      with published Enneagram Type-5 descriptions. Her integration with Type-4 (uniqueness,
+      identity distinctiveness) is evident in emphasis on sole recognition. No formal
+      published Enneagram assessment located.)
+    - High Conscientiousness, Low Extraversion (biographical consensus) (Scholarly
+      biographies (Quinn, Goldsmith) emphasize Marie's meticulous attention to experimental
+      standards and withdrawn personality. High Openness to experience (scientific
+      innovation) is clear from her pioneering work. Neuroticism assessment varies
+      by source; some emphasize emotional stability despite setbacks, while others
+      note depression and anxiety post-Pierre's death.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 30
+      withdrawal: 35
+      hostility: 15
+    evidence: Pierre's sudden death (1894) exposed emotional architecture beneath
+      Marie's composure, initiating years-long grief process. She questioned responsibility
+      obsessively, withdrew emotionally from children Irène (age 8) and Ève (age 2)
+      while providing material care, and kept a diary addressing Pierre directly seeking
+      contact. During the Langevin scandal (1911), Marie experienced severe physical/psychological
+      collapse with hospitalization for kidney infection attributed to stress. She
+      felt deep suspicion of the scientific community after the French Academy rejected
+      her membership explicitly on gender grounds, and showed hostility toward press
+      weaponization of her nationality as 'foreign outsider.' Her typically composed
+      rationality fractured under these compounded losses.
+  - mode: flow
+    facet_deltas:
+      impulsivity: -20
+      withdrawal: -25
+      anxiousness: -20
+    evidence: Marie's isolation of pure radium metal in 1910 demonstrated peak scientific
+      functioning with extraordinary precision and meticulous attention to experimental
+      detail. Her construction of the Radium Institute reflected absorbed engagement
+      with architectural expression of scientific values, designing space with obsessive
+      precision to reflect her values. She described watching radium's pale blue-green
+      luminescence as beautiful despite its toxicity, showing aesthetic absorption
+      in natural phenomena. During periods of intensive research collaboration with
+      Pierre, they 'thought together seamlessly,' indicating flow state where her
+      baseline social withdrawal and anxiousness were suspended in shared intellectual
+      engagement. Her mentorship of doctoral students at the Institute showed decreased
+      withdrawal when intellectually absorbed.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -30
+      withdrawal: -20
+      manipulativeness: 10
+    evidence: Pierre's courtship over months with letters blending love and research
+      proposal created a partnership Marie experienced as her closest—companion, intimate
+      friend, and scientific collaborator. She described profound recognition when
+      Pierre treated her as intellectual equal, discussing ideas with her as peer
+      rather than condescension. Their marriage on 26 July 1895 in dark blue laboratory
+      dress reflected her commitment to intellectual partnership with equal standing.
+      However, evidence shows Marie later pursued maintaining 'student loyalty and
+      institutional dependence' at the Radium Institute and 'establish the laboratory
+      as an irreplaceable emotional anchor,' indicating manipulative maintenance of
+      collaborative relationships through controlled emotional access to scientific
+      knowledge. Her teaching of Irène physics and mathematics personally, designing
+      experiments and taking her to laboratory, used intellectual partnership as currency
+      she controlled.
+  - mode: social_hierarchical
+    facet_deltas:
+      hostility: 20
+      suspiciousness: 25
+      attention-seeking: 15
+    evidence: Marie experienced the French Academy of Sciences blocking her membership
+      application in 1911, with explicit gendered rejection arguments. She discovered
+      the scientific community as 'political institution capable of exclusion, bias,
+      and self-protection' rather than meritocratic ideal. This institutional power
+      dynamic created driving need to 'establish definitive recognition as sole discoverer'
+      and 'overcome dismissal and erasure of her contributions,' showing increased
+      attention-seeking and hostility toward hierarchical structures that excluded
+      her. During the Langevin scandal, she experienced 'social weaponization of her
+      nationality' by press framing her as foreign outsider corrupting French science,
+      increasing suspiciousness toward institutional authorities. Despite Swedish
+      Academy's suggestion she decline her second Nobel Prize due to scandal, Marie
+      refused on principle—a defiant assertion against hierarchical authority attempting
+      to manage her public standing.

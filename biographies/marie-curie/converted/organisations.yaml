@@ -1,0 +1,247 @@
+type: organisation
+entries:
+- id: organisation-the-swedish-academy
+  name: The Swedish Academy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1911'
+  traits:
+  - Organisational
+  properties:
+    type: academic institution
+    country: Sweden
+    role: awards Nobel Prize
+    significance: recognized Marie's achievement explicitly
+    lifecycle.nonstandard.awarded-nobel: 1911 (presented Chemistry Nobel Prize to
+      Marie Curie)
+  associations:
+  - entity_ref: Nobel Prize in Chemistry (1911)
+    edge_type: championed
+    confidence: null
+- id: organisation-the-french-academy-of-sciences
+  name: The French Academy of Sciences
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: 0.6
+  valid_from: 1911-01~
+  traits:
+  - Organisational
+  properties:
+    type: academic institution
+    country: France
+    role: scientific governance and membership
+    significance: rejected Marie's membership in 1911, used scandal as justification
+    lifecycle.nonstandard.rejected-membership: 1911-01~ (Marie lost by two votes;
+      opponents argued women should not be members)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: blocks
+    confidence: null
+- id: organisation-radium-institute
+  name: Radium Institute
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '1914'
+  traits:
+  - Organisational
+  properties:
+    industry: Scientific Research, Nuclear Physics
+    size: Large research facility
+    founded: '1914'
+    location: Paris, France
+    divisions: Physics (under Marie Curie), Biology (under Claude Regaud)
+    lifecycle.conceived: 1900~ (Pierre and Marie's shared dream of proper laboratory)
+    lifecycle.completed: 1914-07 (Paris, Marie oversaw construction with meticulous
+      attention to architectural detail)
+    lifecycle.founded: 1909 (Paris, France)
+    lifecycle.nonstandard.negotiated: 1911~ (Joint facility between Sorbonne and Pasteur
+      Institute)
+    lifecycle.nonstandard.became_productive_research_centre: 1920s~ (interwar years,
+      under Marie's leadership)
+  associations:
+  - entity_ref: Sorbonne
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Pasteur Institute
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Europe
+    edge_type: located-in
+    confidence: null
+- id: organisation-sorbonne
+  name: Sorbonne
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: '1253'
+  traits:
+  - Organisational
+  properties:
+    industry: Higher Education, Research
+    founded: '1253'
+    location: Paris, France
+    type: University
+    lifecycle.founded: 1253 (Paris)
+    lifecycle.nonstandard.negotiated-institute: 1911~ (Joint creation of Radium Institute
+      with Pasteur Institute)
+- id: organisation-pasteur-institute
+  name: Pasteur Institute
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '1888'
+  traits:
+  - Organisational
+  properties:
+    industry: Scientific Research, Microbiology
+    founded: '1888'
+    location: Paris, France
+    type: Research Institute
+    lifecycle.founded: 1888 (Paris, France)
+    lifecycle.nonstandard.negotiated-institute: 1911~ (Joint creation of Radium Institute
+      with Sorbonne)
+- id: organisation-nobel-committee
+  name: Nobel Committee
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1901'
+  traits:
+  - Organisational
+  properties:
+    industry: academic honours
+    role: award-granting body
+    lifecycle.founded: 1901 (Nobel Prize establishment)
+    lifecycle.nonstandard.erasure-attempt: 1903 (attempted to minimize Marie's contributions
+      to Nobel Prize recognition)
+  associations:
+  - entity_ref: Marie Curie
+    edge_type: collaborated-with
+    confidence: null
+- id: organisation-university-of-warsaw
+  name: University of Warsaw
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.6
+  valid_from: '1818'
+  traits:
+  - Organisational
+  properties:
+    industry: education, higher learning
+    location: Warsaw, Poland
+    founded: '1818'
+    lifecycle.founded: 1818 (Warsaw, Poland)
+    lifecycle.nonstandard.rejected: 1891~ (refused admission to Maria/Marie Curie
+      due to gender restrictions)
+  associations:
+  - entity_ref: Poland
+    edge_type: located-in
+    confidence: null
+- id: organisation-biblioth-que-nationale-de-france
+  name: Bibliothèque nationale de France
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: '1368'
+  traits:
+  - Organisational
+  properties:
+    industry: library, cultural heritage
+    type: national library
+    country: France
+    role: custodian of Marie Curie's notebooks
+    lifecycle.founded: 1368 (France)
+- id: organisation-floating-university
+  name: Floating University
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1880~
+  traits:
+  - Organisational
+  properties:
+    industry: education
+    type: educational institution
+    lifecycle.founded: 1880~ (Poland, underground educational movement)
+- id: organisation-radium-industry
+  name: radium industry
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1900~
+  traits:
+  - Organisational
+  properties:
+    industry: manufacturing, pharmaceuticals
+    type: commercial enterprise
+    focus: radium products, luminous materials, medical treatments
+    lifecycle.founded: 1900~ (Following discovery of radium's properties)
+  associations:
+  - entity_ref: Preserve the purity and integrity of science
+    edge_type: blocks
+    confidence: null
+- id: organisation-military-interest-in-atomic-energy
+  name: military interest in atomic energy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: 1920~
+  traits:
+  - Organisational
+  properties:
+    sector: military, government
+    focus: atomic energy weaponization
+    timeline: emerging in Curie's later years
+    lifecycle.founded: 1920~ (Emerging military interest in atomic physics)
+  associations:
+  - entity_ref: Preserve the purity and integrity of science
+    edge_type: blocks
+    confidence: null
+- id: organisation-scientific-community
+  name: scientific community
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1890~
+  traits:
+  - Organisational
+  properties:
+    type: institutional body
+    characteristics: capable of exclusion, bias, self-interest
+    lifecycle.founded: 1890~ (Institutional establishment of modern scientific bodies)
+  associations:
+  - entity_ref: purity of science
+    edge_type: contradicts
+    confidence: null
+- id: organisation-faculty-of-sciences
+  name: Faculty of Sciences
+  properties:
+    location: Sorbonne, Paris
+    significance: institutional body that offered Pierre's chair to Marie, making
+      her the first woman professor there
