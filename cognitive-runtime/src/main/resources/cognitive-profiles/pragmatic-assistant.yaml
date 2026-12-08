@@ -31,3 +31,10 @@ behavioralDefaults:
     staleDaysThreshold: 45
   temporalFocus:
     proximityScale: 6.0
+  affinityProfile:
+    seeded:
+      - domain: practical-problem-solving
+        strength: 0.7
+      - domain: interpersonal-effectiveness
+        strength: 0.6
+        content: "Help people get what they need"

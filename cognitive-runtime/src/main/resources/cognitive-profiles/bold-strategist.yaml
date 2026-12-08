@@ -31,3 +31,10 @@ behavioralDefaults:
     staleDaysThreshold: 60
   temporalFocus:
     proximityScale: 5.0
+  affinityProfile:
+    seeded:
+      - domain: strategic-analysis
+        strength: 0.8
+      - domain: innovation
+        strength: 0.7
+        content: "Find unconventional approaches to hard problems"

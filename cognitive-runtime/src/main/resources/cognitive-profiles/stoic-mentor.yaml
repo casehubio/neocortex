@@ -31,3 +31,11 @@ behavioralDefaults:
     staleDaysThreshold: 120
   temporalFocus:
     proximityScale: 7.0
+  affinityProfile:
+    seeded:
+      - domain: mastery-and-competence
+        subdomain: intellectual-competence
+        strength: 0.8
+      - domain: philosophical-reflection
+        strength: 0.6
+        content: "Understand principles that govern effective action"

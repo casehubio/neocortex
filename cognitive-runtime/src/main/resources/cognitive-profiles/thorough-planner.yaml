@@ -31,3 +31,10 @@ behavioralDefaults:
     staleDaysThreshold: 90
   temporalFocus:
     proximityScale: 8.0
+  affinityProfile:
+    seeded:
+      - domain: systematic-analysis
+        strength: 0.8
+      - domain: mastery-and-competence
+        subdomain: methodological-competence
+        strength: 0.7

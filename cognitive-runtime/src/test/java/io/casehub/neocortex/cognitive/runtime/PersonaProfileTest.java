@@ -23,7 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PersonaProfileTest {
 
@@ -150,5 +152,46 @@ class PersonaProfileTest {
         var bold = loadProfile("bold-strategist");
         assertTrue(bold.curiosity().proximityScale() > stoic.curiosity().proximityScale(),
             "Bold strategist should have higher curiosity proximity than stoic mentor");
+    }
+
+    @Test
+    void boldStrategistHasAffinities() throws IOException {
+        var profile = loadProfile("bold-strategist");
+        var ap      = profile.affinityProfile();
+        assertNotNull(ap);
+        assertEquals(2, ap.seeded().size());
+        assertEquals("strategic-analysis", ap.seeded().get(0).domain());
+        assertEquals(0.8, ap.seeded().get(0).strength());
+        assertEquals("innovation", ap.seeded().get(1).domain());
+        assertEquals(0.7, ap.seeded().get(1).strength());
+        assertNotNull(ap.seeded().get(1).content());
+    }
+
+    @Test
+    void stoicMentorHasAffinities() throws IOException {
+        var profile = loadProfile("stoic-mentor");
+        var ap      = profile.affinityProfile();
+        assertNotNull(ap);
+        assertEquals(2, ap.seeded().size());
+        assertEquals("mastery-and-competence", ap.seeded().get(0).domain());
+        assertEquals("intellectual-competence", ap.seeded().get(0).subdomain());
+    }
+
+    @Test
+    void thoroughPlannerHasAffinities() throws IOException {
+        var profile = loadProfile("thorough-planner");
+        var ap      = profile.affinityProfile();
+        assertNotNull(ap);
+        assertEquals(2, ap.seeded().size());
+        assertEquals("systematic-analysis", ap.seeded().get(0).domain());
+    }
+
+    @Test
+    void pragmaticAssistantHasAffinities() throws IOException {
+        var profile = loadProfile("pragmatic-assistant");
+        var ap      = profile.affinityProfile();
+        assertNotNull(ap);
+        assertEquals(2, ap.seeded().size());
+        assertEquals("practical-problem-solving", ap.seeded().get(0).domain());
     }
 }

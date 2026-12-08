@@ -125,4 +125,42 @@ class CognitiveGraphGeneratorTest {
                 .map(n -> n.properties().get("caps-node-id")).sorted().toList();
         assertThat(boldAttractors).isNotEqualTo(cautAttractors);
     }
+
+    @Test
+    void generateCreatesAffinityGoalsWhenProfilePresent() {
+        var mindMap = new InMemoryMindMapStore();
+        var memory  = new InMemoryMemoryStore(principal);
+        var caps    = new InMemoryCapsEngine();
+        var axes    = new DispositionAxes("bold", "collaborative", "autonomous", "flexible", "compromising");
+        var affinityProfile = new io.casehub.neocortex.cognitive.index.AffinityProfile(List.of(
+                new io.casehub.neocortex.cognitive.index.SeededAffinity("strategic-analysis", null, 0.8, null),
+                new io.casehub.neocortex.cognitive.index.SeededAffinity("innovation", null, 0.7, "Find unconventional approaches")),
+                                                                                       null);
+        var derived = CognitiveDerivationEngine.derive(
+                DescriptorView.of("agent-1", axes, null, List.of()));
+        var bd = derived.behavioralDefaults();
+        var defaults = derived.withBehavioralDefaults(new io.casehub.neocortex.cognitive.index.BehavioralDefaults(
+                bd.curiosity(), bd.temporalFocus(), bd.socialCognition(),
+                bd.cbrStrategy(), bd.habitDefaults(), affinityProfile));
+        var request = new GenerationRequest("agent-1", TENANT, defaults, axes,
+                                            mindMap, memory, caps, null, GenerationConfig.defaults());
+        var generator = new CognitiveGraphGenerator();
+        var result    = generator.generate(request);
+        assertThat(result.affinityGoalsCreated()).isEqualTo(2);
+    }
+
+    @Test
+    void generateSkipsAffinityGoalsWhenNoSeededAffinities() {
+        var mindMap = new InMemoryMindMapStore();
+        var memory  = new InMemoryMemoryStore(principal);
+        var caps    = new InMemoryCapsEngine();
+        var axes    = new DispositionAxes("bold", "collaborative", "autonomous", "flexible", "compromising");
+        var defaults = CognitiveDerivationEngine.derive(
+                DescriptorView.of("agent-1", axes, null, List.of()));
+        var request = new GenerationRequest("agent-1", TENANT, defaults, axes,
+                                            mindMap, memory, caps, null, GenerationConfig.defaults());
+        var generator = new CognitiveGraphGenerator();
+        var result    = generator.generate(request);
+        assertThat(result.affinityGoalsCreated()).isEqualTo(0);
+    }
 }

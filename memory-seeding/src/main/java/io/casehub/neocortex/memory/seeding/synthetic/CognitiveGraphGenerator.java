@@ -1,11 +1,10 @@
 package io.casehub.neocortex.memory.seeding.synthetic;
 
+import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.mood.MoodBaseline;
-
-import io.casehub.neocortex.cognitive.index.DispositionAxes;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,22 +17,22 @@ public final class CognitiveGraphGenerator {
     public GenerationResult generate(GenerationRequest request) {
         if (alreadySeeded(request)) {
             return new GenerationResult(request.agentId(), request.tenantId(),
-                    0, 0, 0, 0, 0, 0, List.of(), false);
+                                        0, 0, 0, 0, 0, 0, List.of(), false);
         }
 
         var baseline = request.defaults().moodBaseline() != null
-                ? request.defaults().moodBaseline()
-                : NEUTRAL_BASELINE;
+                       ? request.defaults().moodBaseline()
+                       : NEUTRAL_BASELINE;
 
         var state = request.capsEngine().initializeAgent(
                 request.tenantId(), request.agentId(), request.disposition());
         var situations = SituationDeriver.derive(request.capsEngine().topology());
 
         var units = SeedContentPlanner.plan(situations, request.capsEngine(), state,
-                baseline, request.config());
+                                            baseline, request.config());
 
         SeedTextGenerator textGen = new TemplateTextGenerator();
-        var texted = textGen.generate(units);
+        var               texted  = textGen.generate(units);
 
         var driveIntensities = deriveDriveIntensities(request.disposition());
 
@@ -42,6 +41,14 @@ public final class CognitiveGraphGenerator {
                 request.mindMapStore(), request.memoryStore(), baseline, request.config(),
                 driveIntensities);
 
+        int affinityGoals   = 0;
+        var affinityProfile = request.defaults().affinityProfile();
+        if (affinityProfile != null && !affinityProfile.seeded().isEmpty()) {
+            affinityGoals = SyntheticGraphWriter.writeAffinityGoals(
+                    request.agentId(), request.tenantId(),
+                    affinityProfile, request.mindMapStore());
+        }
+
         return new GenerationResult(
                 request.agentId(), request.tenantId(),
                 writeResult.memoriesCreated(),
@@ -49,7 +56,7 @@ public final class CognitiveGraphGenerator {
                 writeResult.behaviouralNodesCreated(),
                 writeResult.affectPointsCreated(),
                 writeResult.driveSeedsCreated(),
-                0,
+                affinityGoals,
                 situations.stream().map(ArchetypalSituation::inputNodeId).toList(),
                 false
         );
