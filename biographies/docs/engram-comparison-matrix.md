@@ -35,14 +35,14 @@ Living table — updated as new subjects are authored, extracted, or re-extracte
 | Hermione Granger | 9,018 | 4.0 MB | 337 | 188 | 457 | 15/15 RICH |
 | Marcus Aurelius | 9,713 | 7.7 MB | 806 | 253 | 639 | 15/15 RICH |
 | Napoleon Bonaparte | 10,249 | 5.3 MB | 425 | 269 | 563 | 15/15 RICH |
-| Confucius | — | — | — | — | — | — |
-| Wu Zetian | — | — | — | — | — | — |
-| Ban Zhao | — | — | — | — | — | — |
-| Genghis Khan | — | — | — | — | — | — |
-| Marie Curie | — | — | — | — | — | — |
-| Margaret Thatcher | — | — | — | — | — | — |
-| Frederick Douglass | — | — | — | — | — | — |
-| Jean-Luc Picard | — | — | — | — | — | — |
+| Confucius | 10,473 | 4.4 MB | 389 | 240 | 489 | 15/15 RICH |
+| Wu Zetian | 10,029 | 4.2 MB | 369 | 220 | 455 | 15/15 RICH |
+| Ban Zhao | 11,867 | 4.0 MB | 323 | 168 | 439 | 15/15 RICH |
+| Genghis Khan | 11,519 | 4.0 MB | 326 | 169 | 461 | 15/15 RICH |
+| Marie Curie | 12,159 | 5.1 MB | 434 | 243 | 591 | 15/15 RICH |
+| Margaret Thatcher | 11,078 | 5.3 MB | 435 | 276 | 543 | 15/15 RICH |
+| Frederick Douglass | 13,952 | 4.8 MB | 399 | 229 | 387 | 15/15 RICH |
+| Jean-Luc Picard | 11,379 | 4.8 MB | 412 | 233 | 548 | 15/15 RICH |
 
 ---
 
