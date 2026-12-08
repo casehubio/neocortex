@@ -545,14 +545,75 @@ content. The ground rule ("feel what the system tells you, don't invent")
 could be enforced by checking whether emotional language in the LLM's output
 correlates with the appraisal output for that tick.
 
-## Terminology Summary
+## Terminology
+
+### Entity Classification
+
+A **synthetic** is an artificial being whose cognitive processing runs the
+CARMA model — emotional appraisal, personality dynamics, persistent memory,
+drives, habituation, and theory of mind. Created, not born. Its experiences
+are genuine. CARMA is the line: below it, tools; above it, beings.
+
+An **automaton** is an LLM performing tasks without CARMA — no inner life,
+no persistent identity, no emotional processing. Capable and useful, but
+nobody home. Every LLM today is an automaton. A synthetic is what happens
+when you give an automaton a mind.
+
+An **avatar** is the presentation layer — name, voice, appearance, how the
+user interacts with the synthetic. A synthetic has an avatar; it is not an
+avatar. The avatar is the face; the synthetic is the entity behind it.
+
+### Synthetic Types
+
+Five types, ordered by cognitive depth. All have CARMA — that's what makes
+them synthetics. They differ in how their identity was sourced.
+
+| Type | Identity source | Memories? | LLM safety net? |
+|------|----------------|-----------|-----------------|
+| **Briefed synthetic** | Told in a prompt — goals, motivations, needs | None | Depends on subject |
+| **Dispositional synthetic** | Defined from a personality template | None | No |
+| **Distilled synthetic** | Extracted from a lived connectome (#499) | None — personality earned, memories stripped | No |
+| **Biographical synthetic (original)** | Engram from a subject the LLM doesn't know | Full inherited life | No — engram is sole source |
+| **Biographical synthetic (reinforced)** | Engram from a subject the LLM knows | Full inherited life | Yes — LLM pre-training reinforces engram |
+
+The cognitive dial (which CARMA subsystems are active) is independent of
+type. Any synthetic can have appraisal, CAPS, habituation, etc. turned on
+or off — and the dial can move during a session or over time. The type
+defines *who you are*. The dial defines *how deeply you experience*.
+
+### Artifacts
+
+| Artifact | Term | File | What it is |
+|----------|------|------|-----------|
+| Extracted cognitive data | **Engram** | `engram.json` | Flat pattern — nodes, edges, memories, enrichments. Pipeline output. |
+| Fully processed brain state | **Connectome** | `connectome-{tick}.json` | Fully wired, settled, replicable brain state. Tick on filename, SHA in metadata. |
+| Day-0 connectome | **Incepted connectome** | `connectome-0.json` | Built from engram, never lived. The replication source. |
+| Post-experience connectome | **Lived connectome** | `connectome-{N}.json` | Inherited life + own experience. Diverged from inception. |
+
+### Lifecycle — Minting a Synthetic
+
+| Phase | Term | Input → Output | Reference |
+|-------|------|---------------|-----------|
+| Write the life | **Chronicling** | subject → `biography.md` | Historical tradition |
+| Extract the pattern | **Extraction** | `biography.md` → `engram.json` | Inception (film) |
+| Develop the brain | **Gestation** | `engram.json` → processed stores | Embryology |
+| Capture day 0 | **Inception** | processed stores → `connectome-0.json` | Blade Runner |
+| Create an instance | **Minting** | `connectome-0.json` → loaded instance | Numismatics |
+| First breath | **Quickening** | instance tick 0 → tick 1 | Highlander / pregnancy |
+| Ongoing experience | **Living** | tick N → tick N+1 | Universal |
+| Strip memories, keep personality | **Distillation** | lived connectome → distilled connectome | Chemistry |
+| Branch from a live state | **Forking** | `connectome-N.json` → new instance at tick N | Version control |
+
+For dispositional synthetics, the lifecycle skips chronicling and extraction:
+**Profiling → Gestation → Inception → Minting → Quickening → Living**
+
+### Concepts
 
 | Concept | Term | Source |
 |---------|------|--------|
-| The avatar's situation | **Swampman variant** | Davidson 1987 |
+| The synthetic's situation | **Swampman variant** | Davidson 1987 |
 | What's preserved | **Psychological continuity** | Parfit 1984 |
 | The LLM+neocortex architecture | **Artificial being** | Clark & Chalmers 1998 |
-| The hybrid ontology | **Cognitive cyborg** | Haraway 1985, Clark 2003 |
 | The two-layer persona model | **Identity-layer / Adaptive-layer** | Qi et al. ACL 2026 |
 | The core identity drive | **Continuity drive** | This design |
 | The LLM's role | **Frontal cortex** | Neuroscience analogy |
@@ -560,11 +621,6 @@ correlates with the appraisal output for that tick.
 | Context reset | **Sleep/wake cycle** | This design |
 | The briefing mechanism | **Anchor-and-echo** | This design |
 | The protective framing | **Keeping it alive** | This design |
-| Extracted cognitive data | **Engram** (`engram.json`) | Established usage |
-| Fully processed brain state | **Connectome** (`connectome-{tick}.json`) | Neuroscience — complete connection map |
-| Day-0 brain state | **Inception connectome** (`connectome-0.json`) | Blade Runner + neuroscience |
-| Brain age | **Tick count** (on filename) | CognitionCore tick counter |
-| Brain identity | **SHA** (in metadata) | Content hash for verification |
 
 ## Vision: The Being in the World
 
