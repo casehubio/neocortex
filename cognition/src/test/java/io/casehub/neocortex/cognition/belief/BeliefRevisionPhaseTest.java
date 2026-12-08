@@ -381,6 +381,28 @@ class BeliefRevisionPhaseTest {
     }
 
     @Test
+    void contradictionDecay_noRevisionCount_usesOriginalFormula() {
+        var beliefId = addBeliefReturningId("Alice is kind", "agent1", 0.8);
+        addEvidence("Alice was cruel", "agent1");
+        response.set("""
+                {"contradictions": [{
+                    "beliefNodeId": "any",
+                    "beliefText": "Alice is kind",
+                    "contradictingEvidence": "Alice was cruel",
+                    "reasoning": "Contradicts kindness",
+                    "contradictionStrength": 1.0,
+                    "revisedBelief": "Alice can be cruel"
+                }]}
+                """);
+        phase.run(TENANT, List.of());
+
+        var node = store.getNode(beliefId, TENANT);
+        // No revision-count → revisionCount=0 → divisor=1 → original formula
+        // effectiveDecay = 0.15 * 1.0 / 1.0 = 0.15, newConfidence = 0.8 - 0.15 = 0.65
+        assertThat(node.confidence().value()).isCloseTo(0.65, within(0.02));
+    }
+
+    @Test
     void contradictionDecay_reducedByRevisionCount() {
         var beliefId = addBeliefReturningId("Alice is untrustworthy", "agent1", 0.8);
         store.updateNode(beliefId, NodeUpdate.empty().withPropertiesToSet(Map.of("revision-count", "5")), TENANT);

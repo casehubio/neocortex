@@ -253,15 +253,14 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
             if (newConfidence < config.beliefSupersessionThreshold()) {
                 var subjectKey = beliefNode.property("subject").orElse(beliefNode.name());
                 int inheritedCount = revisionCount + 1;
-                var props = new HashMap<>(Map.of("subject", subjectKey,
-                        "revision-count", String.valueOf(inheritedCount)));
                 var newNodeId = mindMapStore.addNode(
                         NodeInput.of(c.revisedBelief, beliefNode.subgraphId())
                                  .withConfidence(Confidence.inferred(
                                          config.revisedBeliefInitialConfidence(), clock.instant()))
                                  .withProvenance(REVISION_PROVENANCE)
                                  .withTraits(Set.of(BELIEF_TRAIT))
-                                 .withProperties(Map.copyOf(props))
+                                 .withProperties(Map.of("subject", subjectKey,
+                                         "revision-count", String.valueOf(inheritedCount)))
                                  .withPrincipalId(PrincipalId.agent(agentId)),
                         tenantId);
                 mindMapStore.supersede(beliefNode.id(), newNodeId, c.reasoning, tenantId);
@@ -373,7 +372,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
 
     private static int readRevisionCount(MindMapNode node) {
         return node.property("revision-count")
-                .map(Integer::parseInt)
+                .map(s -> { try { return Integer.parseInt(s); } catch (NumberFormatException e) { return 0; } })
                 .orElse(0);
     }
 
