@@ -194,8 +194,7 @@ private volatile @org.jspecify.annotations.Nullable CacheEvictionScheduler      
 private volatile @org.jspecify.annotations.Nullable Consumer<String>                                                                           tenantRegistrar;
 private volatile io.casehub.neocortex.cognition.interaction.@org.jspecify.annotations.Nullable InteractionDynamics                   interactionDynamics;
 private volatile io.casehub.neocortex.cognition.habit.HabitConfig                                                                    habitConfig = io.casehub.neocortex.cognition.habit.HabitConfig.defaults();
-private          io.casehub.neocortex.cognition.goal.CognitiveGoalConfig                                                             cognitiveGoalConfig = io.casehub.neocortex.cognition.goal.CognitiveGoalConfig.defaults();
-
+    private volatile io.casehub.neocortex.cognition.goal.CognitiveGoalConfig cognitiveGoalConfig = io.casehub.neocortex.cognition.goal.CognitiveGoalConfig.defaults();
 
     public void setHabitConfig(io.casehub.neocortex.cognition.habit.HabitConfig config) {
         this.habitConfig = config;
@@ -491,12 +490,12 @@ private          io.casehub.neocortex.cognition.goal.CognitiveGoalConfig        
         }
 
         if (config.narrativeEnabled() && narrative != null) {
-            safeCall(() -> narrative.tick(agentId, tenantId));
+            safeRun(() -> narrative.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.NarrativeUpdated(
                     tenantId, agentId, tickEventRef, clock.instant()));
         }
         if (config.strategyEnabled() && strategy != null) {
-            safeCall(() -> strategy.tick(agentId, tenantId));
+            safeRun(() -> strategy.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.StrategyUpdated(
                     tenantId, agentId, tickEventRef, clock.instant()));
         }
@@ -595,7 +594,7 @@ private          io.casehub.neocortex.cognition.goal.CognitiveGoalConfig        
                 var goalsRevised = new java.util.ArrayList<>(changes.abandonedGoalNames());
                 changes.priorityAdjustments().forEach(a -> goalsRevised.add(a.goalName() + " → " + a.newPriority()));
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.GoalDecided(
-                        tenantId, agentId, tickEventRef, clock.instant(), goalsFormed, goalsRevised));
+                        tenantId, agentId, tickEventRef, clock.instant(), goalsFormed, List.copyOf(goalsRevised)));
             }
         }
         runCustomParticipants(CognitionPhase.TERMINAL, context);

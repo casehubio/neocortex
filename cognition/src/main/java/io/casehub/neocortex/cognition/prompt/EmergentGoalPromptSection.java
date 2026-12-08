@@ -25,7 +25,7 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
     }
 
     public EmergentGoalPromptSection(GoalProposalOrchestrator driveGoals,
-                                     CognitiveGoalOrchestrator cognitiveGoals,
+                                     @Nullable CognitiveGoalOrchestrator cognitiveGoals,
                                      CognitiveGoalConfig config) {
         this.driveGoals     = driveGoals;
         this.cognitiveGoals = cognitiveGoals;
