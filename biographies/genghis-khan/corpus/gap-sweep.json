@@ -1,0 +1,1017 @@
+{
+  "stats": {
+    "passages_scanned": 21,
+    "new_entities_found": 144,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "blood clot omen",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "gripping a blood clot the size of a knucklebone in his right fist",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "bride-theft",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Bride-theft was an accepted practice among the steppe peoples, a form of marriage that carried no stigma for the captor",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "blood-brotherhood (anda)",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his blood-brotherhood (anda) with Toghrul",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "ger",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "moving the ger across hundreds of miles of grassland",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "steppe existence",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "it was the air he breathed, the first principle of steppe existence",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "narrative as power",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "reveals an early instinct for narrative as power",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Merkit husband",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "His mother, Hoelun, had been kidnapped from her Merkit husband",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Yes\u00fcgei's confederation",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "The Tayichi'ud clan, which had been part of Yes\u00fcgei's loose confederation",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "the steppe",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "took him across the steppe to the camp of the Onggirat",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "tribal system",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the tribal system itself was the enemy",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "abandonment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "What followed was the defining trauma of Tem\u00fcjin's life",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "wild onions",
+      "type": "activity",
+      "confidence": 0.6,
+      "passage_text": "She dug wild onions, gathered crab apples, fished in the Onon River, and hunted marmots",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "crab apples",
+      "type": "activity",
+      "confidence": 0.6,
+      "passage_text": "gathered crab apples",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "marmot hunting",
+      "type": "activity",
+      "confidence": 0.65,
+      "passage_text": "hunted marmots with a sharpened stick",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "clan standard",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "Hoelun rode after them, carrying the clan standard",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "the steppe",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "the steppe offered no such lesson",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "fraternal solidarity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "fraternal solidarity was their only asset",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "internal division",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the cost of internal division",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "absolute violence",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "the willingness to use absolute violence to establish an order",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "power struggle",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "He killed Begter to end a power struggle",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "threat magnification",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The pattern of threat magnification \u2014 reading every act of defiance as a potential betrayal",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "camp",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "Begter, as the eldest male in the camp",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "cangue",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "wearing a wooden cangue \u2014 a heavy yoke locked around the neck that prevented escape and marked the wearer as a prisoner and slave",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "captivity among the Tayichi'ud",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "the young man who would become Genghis Khan spent a period of captivity wearing a wooden cangue",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "escape from captivity",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Tem\u00fcjin's escape from captivity became one of the foundational stories of his legend",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "patience as a survival strategy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The captivity also taught Tem\u00fcjin about patience as a survival strategy",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "trust model",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "Tem\u00fcjin's trust model operated on a strict economy of demonstrated loyalty",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "the steppe",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "the steppe visible but unreachable",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Hoelun's camp",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "After his escape, Tem\u00fcjin returned to Hoelun's camp",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "anda",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Toghrul, the khan of the Keraites and his father's old anda",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "blood-brother",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a blood-brother from childhood whose charisma and military skill were equal to Tem\u00fcjin's own",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "vassal ally",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "pledged to support Tem\u00fcjin as a vassal ally",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "legitimate succession",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the doubt persisted, and it shaped the succession in ways that Tem\u00fcjin could not fully control",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "B\u00f6rte's abduction and recovery",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "B\u00f6rte's abduction and recovery transformed Tem\u00fcjin's understanding of what he needed to build",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "rescue of B\u00f6rte",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The rescue of B\u00f6rte was the first time Tem\u00fcjin commanded a combined military operation",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "tribal affiliations",
+      "type": "concept",
+      "confidence": 0.65,
+      "passage_text": "soldiers who owed loyalty to him personally, not to tribal affiliations that could shift with the season",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "dowry",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "B\u00f6rte brought a sable-fur cloak as her dowry",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "sable-fur cloak",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "B\u00f6rte brought a sable-fur cloak as her dowry, and this single garment became the currency that purchased Tem\u00fcjin's first major alliance",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "anda oath",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "They had sworn the anda oath as boys \u2014 mixing blood, exchanging gifts, pledging eternal brotherhood",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Brotherhood/blood brotherhood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "pledging eternal brotherhood",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Battle of Dalan Balzhut",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "He and Tem\u00fcjin fought the Battle of Dalan Balzhut around 1187",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "steppe",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "an act of cruelty that horrified the steppe and drove followers away from his camp toward Tem\u00fcjin's",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Mongol custom",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a request that, by Mongol custom, preserved the dignity of his soul",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "camp",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "They shared a camp after the Merkit rescue",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "theory of mind failure",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The theory of mind failure here was mutual",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "decimal system",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The key innovation was the decimal system. Tem\u00fcjin reorganised his followers into units of ten, hundred, thousand, and ten thousand (t\u00fcmen), cutting across tribal lines.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "meritocratic military state",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "he built something the steppe had never seen: a meritocratic military state in which advancement depended on demonstrated ability and loyalty, not on lineage or tribal affiliation.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "tribal system",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He looked at the tribal system that governed the steppe \u2014 a system in which birth determined status, tribal membership determined loyalty, and hereditary privilege determined command \u2014 and he dismantled it.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "tribal hierarchy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "they understood that the system offered them something the tribal hierarchy never had: the possibility of advancement through their own effort.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "meritocratic revolution",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The meritocratic revolution was also a theory of human nature.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "steppe",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "He looked at the tribal system that governed the steppe",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "t\u00fcmen",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "into units of ten, hundred, thousand, and ten thousand (t\u00fcmen)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "felt-walled tents",
+      "type": "place",
+      "confidence": 0.7,
+      "passage_text": "universal ruler of all the peoples of the felt-walled tents",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Yasa (law code)",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "It drove the creation of the Yasa, the great law code that codified the rules of Mongol governance",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "religious tolerance",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "It mandated religious tolerance across the empire",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "yam (postal relay system)",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "It established a postal relay system (the yam) that connected the empire's farthest reaches",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Tem\u00fcjin's father",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "as his father's death had unraveled his childhood",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "tribal system",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Tem\u00fcjin's experience of the tribal system had taught him",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "steppe",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "the lessons the steppe had beaten into him",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "sedentary civilisations",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "in the sense that sedentary civilisations understood these terms",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Mongol trade envoys",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "he had killed Mongol trade envoys \u2014 merchants and diplomats travelling under Tem\u00fcjin's personal protection",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "psychological warfare",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The Art of Terror: Psychological Warfare and Strategic Mercy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "terror as military technology",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "understood fear as a military technology more precisely than any commander before or since",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "strategic mercy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The strategic mercy was as deliberate as the terror",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "settled civilisations",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "he wanted what the settled civilisations had: metalwork, siege engines, writing, medicine",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "pastoral economy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Tem\u00fcjin had seen the steppe's poverty, the limitation of a pastoral economy",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Mongol administration",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "put to work in the Mongol administration",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "reconnaissance-in-force campaign",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Jebe and Subutai on a reconnaissance-in-force that became one of the most extraordinary military campaigns in history",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "the steppe",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "Tem\u00fcjin had seen the steppe's poverty",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Mongol Empire",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "He had built an empire on the principle of merit over birth",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "tribal hierarchies",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He had dismantled tribal hierarchies because they rewarded hereditary privilege over demonstrated competence",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "hereditary succession",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the same structural reason \u2014 hereditary succession \u2014 that he had spent his life fighting",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "succession crisis",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "the succession crisis confirmed it",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "council to discuss succession",
+      "type": "event",
+      "confidence": 0.85,
+      "passage_text": "At a council to discuss succession, Chagatai reportedly called Jochi 'the Merkit bastard'",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "western territories",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "Jochi had been given the western territories \u2014 the most distant lands, the lands farthest from the centre of Mongol power",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "centre of Mongol power",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "the lands farthest from the centre of Mongol power",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "merit over birth principle",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He had built an empire on the principle of merit over birth",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "The Steppe",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The grasslands, the mountains, the rivers \u2014 these were not backdrop but curriculum",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Wolf",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The wolf did not judge the marmot. It ate it.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Marmot",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The wolf did not judge the marmot. It ate it. The marmot did not resent the wolf.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Nature (as Teacher)",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Tem\u00fcjin's relationship with the steppe was not merely geographical but epistemological",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Amoral Worldview",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "This worldview \u2014 amoral, observational, and profoundly empirical \u2014 informed every aspect of Tem\u00fcjin's governance",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Psychological Habituation (Military Training Method)",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "He habituated his warriors to violence through graduated exposure: small raids before large campaigns, skirmishes before battles",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Claustrophobia",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Tem\u00fcjin's claustrophobia \u2014 documented in the sources as a mild but persistent discomfort with enclosed spaces",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Tao",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "to discuss the nature of immortality and the Tao",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "immortality",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "to discuss the nature of immortality and the Tao",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "religious tolerance",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Tem\u00fcjin's religious tolerance was not the passive indifference of a secularist",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "divine communication",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "as divine communication",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "meritocratic revolution",
+      "type": "movement",
+      "confidence": 0.85,
+      "passage_text": "The circularity was the same one that powered the meritocratic revolution",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "religious leaders",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "He exempted religious leaders \u2014 Christian priests, Muslim imams, Buddhist monks, Taoist hermits \u2014 from taxation and military service",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Mongol authority",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "Resistance to Mongol authority, however, was not private",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "nerge",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The nerge \u2014 the great hunt \u2014 was the organizing metaphor. In a nerge, thousands of riders would spread out across dozens of miles, forming a vast circle that gradually contracted, driving all game toward the centre.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the great hunt",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The nerge \u2014 the great hunt \u2014 was the organizing metaphor.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "spatial-temporal intelligence",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "His ability to hold multiple fronts in his mind simultaneously... suggests a spatial-temporal intelligence of unusual scope.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "military training",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "Tem\u00fcjin used the nerge both as military training and as a template for campaign planning",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "cognitive architecture",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The campaigns against the Jin Dynasty demonstrated this cognitive architecture in full operation.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "childhood experience of powerlessness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The need was rooted in the childhood experience of powerlessness \u2014 the captivity, the abandonment, the murder of his father",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "initiative",
+      "type": "goal",
+      "confidence": 0.75,
+      "passage_text": "it was an almost compulsive need to maintain the initiative, to be the agent rather than the object of events.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "trade routes",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "he devastated the countryside, destroyed the agricultural base that supplied the city, intercepted the trade routes that brought it goods",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Muqali",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Tem\u00fcjin's relationship with his four great generals \u2014 Subutai, Jebe, Muqali, and Jelme",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "steppe nomads",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "a small forest tribe with no prestige among the steppe nomads",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "principal-agent problem",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The system was designed to solve the principal-agent problem that destroyed every other steppe confederacy",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "steppe confederacy",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "every other steppe confederacy",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Tem\u00fcjin's loyalty test",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Tem\u00fcjin's loyalty test was not whether a man had always been loyal but whether he was honest about his disloyalty",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "system of mutual accountability",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The contradiction was managed through a system of mutual accountability",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "cavalry campaigns",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "His reconnaissance of Europe in 1221\u20131223 and his invasion of Hungary in 1241 (after Tem\u00fcjin's death) were the most brilliant cavalry campaigns ever conducted",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Khwarezmian campaign",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The Khwarezmian campaign was the largest military operation Tem\u00fcjin ever undertook",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "rage",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "it was driven by an emotion he rarely displayed in its raw form: rage",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "system of guarantees",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "they attacked the system of guarantees on which his authority rested",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "international trade and diplomacy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the entire structure of international trade and diplomacy that Tem\u00fcjin had built was hollow",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "yam postal system",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The coordination was accomplished through the yam postal system and a network of scouts",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Samarkand",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Samarkand surrendered after a brief siege and was largely spared",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Urgench",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Urgench resisted and was demolished, district by district, in weeks of brutal urban combat",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "catastrophising combined with rumination",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "This is the hallmark of what the cognitive literature calls catastrophising combined with rumination",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "history of betrayal",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the entire history of betrayal that the act evoked",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "the steppe",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "who raised five children alone on the steppe when every clan had turned its back",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "wild onions and marmots",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "who fed her family wild onions and marmots when the herds were gone",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "internal division",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "taught him the lesson about internal division that would inform the Yasa",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "resilience",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "His relationship with Hoelun also shaped his understanding of resilience",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "survival under destruction",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "survival under destruction as the supreme test of character",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "moral authority",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Hoelun's moral authority was absolute within the family",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "the household",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "the household was Hoelun's domain, and that her authority within it was as legitimate as his authority on the battlefield",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Tem\u00fcjin",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "In his later years, Tem\u00fcjin became increasingly preoccupied with death.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Tem\u00fcjin's father",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "the way his father's confederation had dissolved",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Tem\u00fcjin's sons",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "his ability to hold the competing ambitions of his sons, his generals, and his conquered peoples",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Tem\u00fcjin's generals",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "his ability to hold the competing ambitions of his sons, his generals, and his conquered peoples",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Tem\u00fcjin's advisors",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "His advisors urged him to rest.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "fear of irrelevance",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The fear of death was compounded by the fear of irrelevance",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "loss of control",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the same anxiety about loss of control that drove his obsessive preparation",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Khwarezmian campaign",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "who had declined to send troops for the Khwarezmian campaign",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "hunting expedition in 1226 or early 1227",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "He fell from his horse during a hunting expedition in 1226 or early 1227",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "final campaign against the Tangut",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "He died in August 1227, during the final campaign against the Tangut.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Tem\u00fcjin's empire",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "The empire's centripetal force was his personal authority",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "steppe empire",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "every steppe empire before his had dissolved",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "immortality",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "is there a medicine for immortality?",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "yam postal system",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The yam postal system connected East and West in a network of communication that had no precedent and would have no successor until the telegraph.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Pax Mongolica",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The Pax Mongolica enabled trade, cultural exchange, and the transmission of technologies \u2014 gunpowder, printing, the compass \u2014 that would reshape the world.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "telegraph",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "would have no successor until the telegraph",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "gunpowder",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the transmission of technologies \u2014 gunpowder, printing, the compass \u2014 that would reshape the world",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "printing",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the transmission of technologies \u2014 gunpowder, printing, the compass \u2014 that would reshape the world",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "compass",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the transmission of technologies \u2014 gunpowder, printing, the compass \u2014 that would reshape the world",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "\u00d6gedei's death",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "After \u00d6gedei's death in 1241, the succession became contested.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "tribal hereditary privilege",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the man who had dismantled tribal hereditary privilege saw his own empire destroyed by the hereditary privilege of his grandsons",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "religious tolerance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the principle of religious tolerance that would eventually, centuries later, become a foundation of modern governance",
+      "source_passage": "p-021"
+    }
+  ]
+}

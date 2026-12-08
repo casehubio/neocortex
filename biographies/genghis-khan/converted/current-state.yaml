@@ -1,0 +1,717 @@
+type: current-state
+entries:
+- id: mood-0249
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during pre-abduction (early life with Tatar family): Stability
+    within birth family structure; embedded in known kinship hierarchy; limited autonomy
+    but clear social position.'
+  timestamp: pre-abduction (early life with Tatar family)
+- id: mood-0250
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during abduction & marriage to Yesügei (formative trauma,
+    stabilization): Initial rupture and loss of autonomy; gradual assertion of household
+    authority; pregnancy and maternal role restabilize identity; learning to thrive
+    within constraint.'
+  timestamp: abduction & marriage to Yesügei (formative trauma, stabilization)
+- id: mood-0251
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during widowhood & abandonment by Tayichi''ud (crisis & resistance,
+    c.1166-1180): Extreme material precarity; protective fury toward children; defiant
+    self-sufficiency through foraging and resource management; moral clarity amid
+    chaos; authority reasserted through judgment (cursing Begter''s killers).'
+  timestamp: widowhood & abandonment by Tayichi'ud (crisis & resistance, c.1166-1180)
+- id: mood-0252
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Temüjin''s rise & Hoelun''s elder authority (1190s-1206):
+    Vindication of her judgment through Temüjin''s success; unquestioned moral authority
+    within household; ability to impose ethical decisions (adoption of Tatar orphans)
+    despite resistance; recognition as source of his legitimacy.'
+  timestamp: Temüjin's rise & Hoelun's elder authority (1190s-1206)
+- id: mood-0253
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.9
+  recent_context: 'Mood during Empire consolidation & Yasa codification (1206+): Her
+    principles crystallized into law; gender equality in legal authority recognized;
+    maternal wisdom elevated to institutional framework; legacy secured; reduced arousal
+    reflects mastery and vindication.'
+  timestamp: Empire consolidation & Yasa codification (1206+)
+- id: mood-0254
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during early-anda-period: Blood brotherhood oath with Temüjin;
+    shared military campaigns; sense of equal partnership and mutual loyalty in steppe
+    life'
+  timestamp: early-anda-period
+- id: mood-0255
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during post-separation-crisis: Bewilderment and rage following
+    Temüjin''s night departure; sense of profound betrayal; compulsive seeking of
+    recognition through escalating violence'
+  timestamp: post-separation-crisis
+- id: mood-0256
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during military-escalation-phase: Victories and boiling of
+    captives; temporary sense of power but hollow—violence serving no unifying vision,
+    followers beginning to defect'
+  timestamp: military-escalation-phase
+- id: mood-0257
+  mood:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.1
+  recent_context: 'Mood during final-captivity: Captured by own followers; brought
+    to Temüjin bound; confronted with impossible choice between subordination and
+    death; resignation'
+  timestamp: final-captivity
+- id: mood-0258
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during 1178-1182 (betrothal and early marriage): Young bride
+    integrated into Temüjin''s household during period of relative stability; betrothal
+    promised security within tribal framework; low dominance reflects constrained
+    agency as a woman in brideprice transaction.'
+  timestamp: 1178-1182 (betrothal and early marriage)
+- id: mood-0259
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during 1182 (abduction and captivity): Kidnapped by Merkits
+    in retribution raid; total loss of agency; pregnancy trauma; extreme arousal from
+    terror and violation; complete absence of control over circumstances.'
+  timestamp: 1182 (abduction and captivity)
+- id: mood-0260
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1182-1184 (recovery and aftermath): Rescued but marked
+    by paternity ambiguity of Jochi; moderate pleasure from recovery tempered by social
+    stigma; sustained arousal from managing legitimacy questions; emerging influence
+    as counselor to Temüjin.'
+  timestamp: 1182-1184 (recovery and aftermath)
+- id: mood-0261
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1184-1206 (consolidation and counsel): Established
+    as mother of heirs and strategic advisor; Temüjin consulted her on camp movements
+    and alliance decisions; balanced pleasure from influence against ongoing social
+    vulnerability regarding Jochi''s paternity; moderate dominance through counsel
+    rather than formal authority.'
+  timestamp: 1184-1206 (consolidation and counsel)
+- id: mood-0262
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during 1206+ (Mongol Empire establishment): Elevated status
+    as wife of Temüjin/Chinggis Khan; mother of heirs to the throne; institutional
+    recognition of her role; reduced acute arousal as systems solidified; dominance
+    through position and maternal authority rather than direct governance.'
+  timestamp: 1206+ (Mongol Empire establishment)
+- id: mood-0263
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during post-Yesügei (c.1165-1167): The Tayichi''ud''s abandonment
+    of Temüjin''s family generates high arousal (threat response) but low dominance;
+    the clan holds structural power and offers no recourse. The deliberate withdrawal
+    of protection is registered as calculated rejection rather than open aggression,
+    deepening its psychological wound.'
+  timestamp: post-Yesügei (c.1165-1167)
+- id: mood-0264
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.0
+  recent_context: 'Mood during captivity (c.1177-1178): During the cangue imprisonment,
+    the Tayichi''ud''s control is absolute; Temüjin experiences maximum arousal (survival
+    threat) with zero dominance. Yet within this constraint, he discovers enforced
+    patience as an internal resource, beginning a subtle recalibration. Sorqan Shira''s
+    mercy introduces a counter-narrative of individual conscience within organisational
+    structure.'
+  timestamp: captivity (c.1177-1178)
+- id: mood-0265
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during post-escape (c.1178-1190s): Following escape, Temüjin''s
+    dominance gradually increases as he builds coalitions and power. The Tayichi''ud
+    persist as a low-level arousal threat—unfinished business. His mood toward them
+    combines resentment with strategic calculation; they represent both a wound and
+    a template for how power structures must be dismantled.'
+  timestamp: post-escape (c.1178-1190s)
+- id: mood-0266
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.9
+  recent_context: 'Mood during empire consolidation (c.1200s onwards): The Tayichi''ud
+    fade from immediate relevance but their legacy persists in Temüjin''s systematic
+    approach to rival clans. His high dominance allows emotional distance, yet the
+    arousal level suggests the wound remains unresolved; the empire''s relentless
+    expansion may be partly driven by the need to ensure no group can ever hold the
+    structural power the Tayichi''ud once wielded.'
+  timestamp: empire consolidation (c.1200s onwards)
+- id: mood-0267
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during pre-death (leadership phase): Active leader securing
+    alliances, arranging advantageous betrothals, maintaining status among Mongol
+    tribes; operating from position of relative security and strategic agency.'
+  timestamp: pre-death (leadership phase)
+- id: mood-0268
+  mood:
+    pleasure: -0.5
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during death event: Poisoned at a feast—sudden betrayal during
+    an act of trust; immediate loss of control and agency.'
+  timestamp: death event
+- id: mood-0269
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1164-1180 (Yesügei''s abduction of Hoelun; Merkit context):
+    The Merkits as wronged party; wounded honour; simmering resentment preceding active
+    retaliation'
+  timestamp: 1164-1180 (Yesügei's abduction of Hoelun; Merkit context)
+- id: mood-0270
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1180-1184 (Börte''s kidnapping; Temüjin''s response):
+    Crisis and violation; mobilisation of allies; rising determination to restore
+    status through force'
+  timestamp: 1180-1184 (Börte's kidnapping; Temüjin's response)
+- id: mood-0271
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1184-1186 (Merkit rescue and aftermath): Military victory;
+    restoration of possession; but contaminated by Jochi''s uncertain parentage—triumph
+    shadowed by doubt'
+  timestamp: 1184-1186 (Merkit rescue and aftermath)
+- id: mood-0272
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1200+ (Jochi''s maturation; Chagatai''s humiliation
+    of him): The Merkit legacy persists as accusation and stigma; old wound reactivated
+    through dynastic politics'
+  timestamp: 1200+ (Jochi's maturation; Chagatai's humiliation of him)
+- id: mood-0273
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during pre-Yasa (before 1206): Temüjin experiences profound
+    vulnerability and lawlessness; Hoelun''s moral teaching creates internal tension
+    around justice and survival. High arousal from constant threat, low dominance
+    due to lack of institutional power, low pleasure from precariousness.'
+  timestamp: pre-Yasa (before 1206)
+- id: mood-0274
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during Yasa formulation (1206 onwards): Creation of institutional
+    framework brings increased sense of control and purpose. Dominance rises through
+    formalisation of authority; pleasure increases from coherence between personal
+    experience and systemic solution. Arousal remains elevated due to the ambition
+    of the project.'
+  timestamp: Yasa formulation (1206 onwards)
+- id: mood-0275
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during Yasa as legacy (institutional stabilisation): The constitution
+    becomes independent, fulfilling its purpose. Dominance is highest as the system
+    functions beyond personal authority. Pleasure rises from stability achieved. Arousal
+    decreases as the system becomes normalised rather than innovative.'
+  timestamp: Yasa as legacy (institutional stabilisation)
+- id: mood-0276
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during early-childhood-abandonment: Foundling status, Tatar
+    origins, vulnerability to conquest. High uncertainty and threat, minimal control
+    or agency.'
+  timestamp: early-childhood-abandonment
+- id: mood-0277
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during adoption-by-hoelun: Secure maternal care, belonging
+    to household, but still marginal status as adopted outsider. Stability emerging
+    but precarious position.'
+  timestamp: adoption-by-hoelun
+- id: mood-0278
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during appointment-as-chief-judge: Elevated to central administrative
+    authority. High status, meaningful work, but also high responsibility and scrutiny.
+    Vindication of outsider status.'
+  timestamp: appointment-as-chief-judge
+- id: mood-0279
+  mood:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.9
+  recent_context: 'Mood during legal-codification-era: Active shaping of empire''s
+    institutions. Secure authority, meaningful legacy-making, peak influence. Transformation
+    of trauma into systemic power.'
+  timestamp: legal-codification-era
+- id: mood-0280
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during early-career (c.1190-1210): Rising from tribal marginality,
+    testing predatory intelligence in subordinate role; driven by hunger to prove
+    capability but constrained by low social standing'
+  timestamp: early-career (c.1190-1210)
+- id: mood-0281
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during mid-career (c.1210-1230): Executing the 5,000-mile
+    reconnaissance; operationally autonomous; mastering vast logistical challenges;
+    pleasure in trust and scope, arousal from extreme scale'
+  timestamp: mid-career (c.1210-1230)
+- id: mood-0282
+  mood:
+    pleasure: 0.7
+    arousal: 0.85
+    dominance: 0.85
+  recent_context: 'Mood during peak-command (c.1230-1250): Supreme strategic autonomy;
+    executing campaigns of unprecedented reach; full realization of vision to extend
+    military capability beyond imagined limits; mastery and vindication'
+  timestamp: peak-command (c.1230-1250)
+- id: mood-0283
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during pre-1162 (Yesügei era): Tatar tribe exists as a recognized
+    steppe confederation with territorial claims; Yesügei''s conflict with them suggests
+    active inter-tribal competition and military tension.'
+  timestamp: pre-1162 (Yesügei era)
+- id: mood-0284
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1162-1180 (post-assassination aftermath): Tatar organization
+    fractured following the murder of Yesügei and consequent Mongol retaliation; tribe
+    scattered, children orphaned, collective identity in existential crisis.'
+  timestamp: 1162-1180 (post-assassination aftermath)
+- id: mood-0285
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1180-1206 (Temüjin''s consolidation): Tatar orphans
+    integrated into Temüjin''s household; ambivalent status as former enemies now
+    dependents; some (like Shigi Qutuqu) gain trust and administrative roles, creating
+    cautious optimism amid structural subordination.'
+  timestamp: 1180-1206 (Temüjin's consolidation)
+- id: mood-0286
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1206+ (post-unification): Tatar identity incorporated
+    into Mongol Empire framework; representation through adopted members in positions
+    of authority; collective trauma transmuted into functional organizational roles.'
+  timestamp: 1206+ (post-unification)
+- id: mood-0287
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during childhood-on-steppe: High vigilance and adaptation
+    demands; low comfort but presence of open possibility; subjection to environmental
+    forces beyond control'
+  timestamp: childhood-on-steppe
+- id: mood-0288
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during steppe-maturation: Growing mastery of steppe survival;
+    psychological habituation reducing fear response; emerging sense of agency through
+    movement and tactical knowledge'
+  timestamp: steppe-maturation
+- id: mood-0289
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during pre-rescue (at abduction): Acute crisis: wife abducted,
+    status threatened, vulnerability exposed. High distress and urgency, low agency.'
+  timestamp: pre-rescue (at abduction)
+- id: mood-0290
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.5
+  recent_context: 'Mood during during-rescue (mobilization phase): Mobilizing allies
+    (Toghrul Khan, Jamukha), planning operation. Elevated arousal from active problem-solving,
+    partial restoration of agency through coordination.'
+  timestamp: during-rescue (mobilization phase)
+- id: mood-0291
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during post-rescue: Börte recovered but pregnant with unclear
+    paternity; operation successful but alliance dependence now explicit. Mixed relief
+    with underlying anxiety about control and legitimacy.'
+  timestamp: post-rescue
+- id: mood-0292
+  mood:
+    pleasure: 0.7
+    arousal: 0.85
+    dominance: 0.9
+  recent_context: 'Mood during military-expansion-phase: Active pursuit of extended
+    military capability; high engagement with strategic objectives; dominant position
+    in directing subordinates and resources toward unprecedented geographic reach'
+  timestamp: military-expansion-phase
+- id: mood-0293
+  mood:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.85
+  recent_context: 'Mood during diplomatic-enforcement-phase: Using extended capability
+    as deterrent framework; satisfaction derives from preventive power rather than
+    active conflict; maintained dominance through demonstrated capacity'
+  timestamp: diplomatic-enforcement-phase
+- id: mood-0294
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during confederation-building-phase: Active pursuit of unification
+    with internal blockers creating tension; strategies of integration generating
+    cautious optimism; high engagement in complex political-military manoeuvres'
+  timestamp: confederation-building-phase
+- id: mood-0295
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during During captivity intervention (c. 1182-1184): High-stakes
+    decision to hide Temüjin; acute awareness of mortal risk to self and family; driven
+    by conviction rather than control over circumstances'
+  timestamp: During captivity intervention (c. 1182-1184)
+- id: mood-0296
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Post-rescue collaboration (c. 1184-1206): Vindication
+    of loyalty choice; established relationship with rising power; earned trust and
+    gratitude; reduced existential threat but ongoing uncertainty of frontier life'
+  timestamp: Post-rescue collaboration (c. 1184-1206)
+- id: mood-0297
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during pre-recruitment (Tayichi''ud affiliation): Active combat
+    role with established tribal affiliation; moment of agency in battle (shooting
+    Temüjin''s horse) suggests tactical engagement but constrained by tribal identity.'
+  timestamp: pre-recruitment (Tayichi'ud affiliation)
+- id: mood-0298
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during confession-to-recruitment (aftermath of battle): High-risk
+    vulnerability in confessing past enmity; relief and elevation upon acceptance;
+    transition from defensive position to strategic opportunity.'
+  timestamp: confession-to-recruitment (aftermath of battle)
+- id: mood-0299
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during command phase (5,000-mile campaign): Autonomous command
+    over extended reconnaissance; trust-based authority; opportunity to demonstrate
+    capability at unprecedented scale.'
+  timestamp: command phase (5,000-mile campaign)
+- id: mood-0300
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during During imperial consolidation (1206-1227): Active pursuit
+    of lasting systems; high arousal from conquest and institution-building; dominance
+    assertion through establishing frameworks designed for permanence.'
+  timestamp: During imperial consolidation (1206-1227)
+- id: mood-0301
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during Reflected legacy awareness (implicit across reign):
+    Moderate pleasure from witnessing systems take root; sustained dominance through
+    architectural foresight; lower arousal as mechanisms become self-sustaining, freeing
+    attention for further expansion.'
+  timestamp: Reflected legacy awareness (implicit across reign)
+- id: mood-0302
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during early-leadership-formation: Early phase of gathering
+    followers; high stakes, uncertain loyalty, constant need to prove worth'
+  timestamp: early-leadership-formation
+- id: mood-0303
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during consolidation-of-power: Followers secured through demonstrated
+    authority; pleasure from control, but ongoing vigilance required'
+  timestamp: consolidation-of-power
+- id: mood-0304
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.85
+  recent_context: 'Mood during established-authority: Following is now entrenched;
+    reduced anxiety, higher satisfaction, but risk of complacency'
+  timestamp: established-authority
+- id: mood-0305
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1206-1215 (consolidation phase): Establishing Yasa
+    and implementing meritocratic systems; high agency and control, but constant vigilance
+    against fracture'
+  timestamp: 1206-1215 (consolidation phase)
+- id: mood-0306
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 1215-1227 (territorial expansion and stabilization):
+    Infrastructure building and religious tolerance policies in place; dominance now
+    secured, but maintaining order requires sustained effort'
+  timestamp: 1215-1227 (territorial expansion and stabilization)
+- id: mood-0307
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Temüjin''s early adversity (1160-1180): Survival under
+    threat, learning resilience through necessity—high alertness and reactive urgency,
+    minimal sense of control or satisfaction.'
+  timestamp: Temüjin's early adversity (1160-1180)
+- id: mood-0308
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during Consolidation phase (1180-1206): Building coalition
+    and testing principles—growing sense of agency and moral clarity, sustained tension
+    of unification efforts.'
+  timestamp: Consolidation phase (1180-1206)
+- id: mood-0309
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Empire establishment (1206-1227): Yasa codified, leadership
+    structure solidified—satisfaction from creating lasting order, dominance secured
+    through institutionalization of values, persistent high engagement.'
+  timestamp: Empire establishment (1206-1227)
+- id: mood-0310
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during Hoelun''s protective caregiving (throughout): Nurturing
+    resilience in others through steadfast presence—modest pleasure from purpose,
+    controlled arousal, limited external control but deep inner agency.'
+  timestamp: Hoelun's protective caregiving (throughout)
+- id: mood-0311
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Sorghaghtani Beki''s strategic stewardship (1206-1252):
+    Guiding successors through loss and complexity—balanced mood reflecting both the
+    satisfaction of constructive influence and the sustained challenge of maintaining
+    institutional coherence.'
+  timestamp: Sorghaghtani Beki's strategic stewardship (1206-1252)
+- id: mood-0312
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during amoral-worldview-operative: When acting from amoral
+    principles: high agency, reduced emotional conflict, clarity of purpose. Pleasure
+    comes from efficacy rather than moral satisfaction.'
+  timestamp: amoral-worldview-operative
+- id: mood-0313
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during early-consolidation-phase: Active elimination of rivals;
+    high stakes, constant vigilance; satisfaction from decisive action tempered by
+    ongoing threat assessment'
+  timestamp: early-consolidation-phase
+- id: mood-0314
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during systematization-phase: Designing legal and structural
+    systems; moving from reactive to proactive control; increased confidence and reduced
+    anxiety as systems solidify'
+  timestamp: systematization-phase
+- id: mood-0315
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.95
+  recent_context: 'Mood during established-authority-phase: Authority internalized
+    and legitimized; threats preempted by structure; shift from vigilance to enforcement
+    of established order'
+  timestamp: established-authority-phase
+- id: mood-0316
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during Throughout initiative: High arousal from transformative
+    ambition; pleasure derived from imagined rationalization of social order; dominance
+    reflects confidence in ability to reshape human institutions through structural
+    design.'
+  timestamp: Throughout initiative
+- id: mood-0317
+  mood:
+    pleasure: 0.4
+    arousal: 0.95
+    dominance: 0.95
+  recent_context: 'Mood during during-campaigns-against-tangut-and-jin: High arousal
+    from active military conquest; dominance maximized through direct exercise of
+    power; pleasure mediated by the instrumental nature of violence—satisfaction from
+    efficacy rather than sadism'
+  timestamp: during-campaigns-against-tangut-and-jin
+- id: mood-0318
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.9
+  recent_context: 'Mood during post-conquest-consolidation: Pleasure derived from
+    the stability of absolute control; arousal decreases once dominance is established
+    and terror has become normalized; dominance sustained through the institutional
+    perpetuation of fear'
+  timestamp: post-conquest-consolidation
+- id: mood-0319
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during pre-conquest: Diplomatic violation perceived; humiliation
+    and urgency to restore honor through force'
+  timestamp: pre-conquest
+- id: mood-0320
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during during-military-expansion: Military capability extended;
+    sense of control, inevitability, and righteous punishment'
+  timestamp: during-military-expansion
+- id: mood-0321
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.95
+  recent_context: 'Mood during post-conquest: Deterrent established through overwhelming
+    dominance; violation now unthinkable but vigilance required'
+  timestamp: post-conquest
+- id: mood-0322
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during early-unification-phase: Temüjin pursues unification
+    through military campaign and alliance-building; high stakes, constant threat,
+    but mounting control over previously fragmented tribes.'
+  timestamp: early-unification-phase
+- id: mood-0323
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during consolidation-phase: Ögedei inherits and must legitimize
+    continued expansion; arousal decreases as systems stabilize, but dominance remains
+    high as centralized institutions take root.'
+  timestamp: consolidation-phase
+- id: mood-0324
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during institutional-maintenance: Post-founder period: unification
+    is achieved but fragmentation threatens from within—succession struggles, regional
+    assertions of hereditary privilege; pleasure diminishes as the original vision
+    becomes routine bureaucracy.'
+  timestamp: institutional-maintenance
+- id: mood-0325
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.65
+  recent_context: 'Mood during Battle of Dalan Balzhut (c. 1180s CE): Intense military
+    confrontation on the steppe between former allies; high stakes for tribal supremacy;
+    emotional intensity of betrayal competing with strategic calculation.'
+  timestamp: Battle of Dalan Balzhut (c. 1180s CE)

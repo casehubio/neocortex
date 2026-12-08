@@ -1,0 +1,47 @@
+type: project
+entries:
+- id: project-secret-history-of-the-mongols
+  name: Secret History of the Mongols
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 1230~
+  properties:
+    genre: historical chronicle
+    subject: biography of Temüjin and Mongol history
+    language: Mongolian
+    composition_date: 13th century
+    lifecycle.conceived: 1220~ (Mongolia, after Temüjin's consolidation of power)
+    lifecycle.published: 1230~ (Mongolia)
+  associations:
+  - entity_ref: Begter
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: depicted-in
+    confidence: null
+- id: project-mongol-legal-system
+  name: Mongol legal system
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.8
+  valid_from: 1206~
+  properties:
+    type: institutional creation
+    creator: Temüjin
+    chief_administrator: Shigi Qutuqu
+    innovation: written records, precedent-based judgment
+    purpose: enable justice independent of lawgiver
+    lifecycle.conceived: 1180~ (recognition of need for systematic justice after family's
+      abandonment)
+    lifecycle.started: 1206~ (implementation with Shigi Qutuqu's appointment as chief
+      judge)
+  associations:
+  - entity_ref: Create binding legal structures to prevent abandonment and ensure
+      loyalty beyond personal bonds
+    edge_type: contributes-to
+    confidence: null

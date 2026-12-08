@@ -1,0 +1,134 @@
+{
+  "subject": "unknown",
+  "total_memories": 326,
+  "total_nodes": 169,
+  "total_edges": 461,
+  "dimensions": [
+    {
+      "dimension": "affect",
+      "grade": "RICH",
+      "evidence_count": 103,
+      "total_applicable": 105,
+      "coverage_pct": 0.9809523809523809,
+      "detail": "103/105 experience memories have non-trivial PAD"
+    },
+    {
+      "dimension": "occ_emotions",
+      "grade": "RICH",
+      "evidence_count": 19,
+      "total_applicable": 105,
+      "coverage_pct": 0.9809523809523809,
+      "detail": "19 distinct OCC types across 103/105 memories"
+    },
+    {
+      "dimension": "sec_appraisal",
+      "grade": "RICH",
+      "evidence_count": 103,
+      "total_applicable": 105,
+      "coverage_pct": 0.9809523809523809,
+      "detail": "103/105 experience memories have SEC appraisal"
+    },
+    {
+      "dimension": "action_tendencies",
+      "grade": "RICH",
+      "evidence_count": 103,
+      "total_applicable": 105,
+      "coverage_pct": 0.9809523809523809,
+      "detail": "103/105 memories with non-trivial tendencies, 9 distinct types"
+    },
+    {
+      "dimension": "drive_impact",
+      "grade": "RICH",
+      "evidence_count": 97,
+      "total_applicable": 105,
+      "coverage_pct": 0.9238095238095239,
+      "detail": "97/105 experience memories have \u22653-axis drive impact"
+    },
+    {
+      "dimension": "caps_inputs",
+      "grade": "RICH",
+      "evidence_count": 97,
+      "total_applicable": 105,
+      "coverage_pct": 0.9238095238095239,
+      "detail": "97/105 memories with \u22653 active CAPS inputs, 92 distinct fields"
+    },
+    {
+      "dimension": "goal_system",
+      "grade": "RICH",
+      "evidence_count": 101,
+      "total_applicable": 105,
+      "coverage_pct": 0.8476190476190476,
+      "detail": "101 goal nodes, 89/105 memories with goal impacts, 5 distinct statuses"
+    },
+    {
+      "dimension": "relationships",
+      "grade": "RICH",
+      "evidence_count": 28,
+      "total_applicable": 18,
+      "coverage_pct": 0.0,
+      "detail": "28 person nodes, 18 relationship memories, 21 entities with BDI, 67 relationship edges"
+    },
+    {
+      "dimension": "cognitive_distortions",
+      "grade": "RICH",
+      "evidence_count": 16,
+      "total_applicable": 105,
+      "coverage_pct": 0.8380952380952381,
+      "detail": "16 distinct distortion types across 88/105 memories"
+    },
+    {
+      "dimension": "moral_reasoning",
+      "grade": "RICH",
+      "evidence_count": 86,
+      "total_applicable": 105,
+      "coverage_pct": 0.819047619047619,
+      "detail": "86 structured + 28 keyword hits, 7 moral foundations"
+    },
+    {
+      "dimension": "defense_mechanisms",
+      "grade": "RICH",
+      "evidence_count": 82,
+      "total_applicable": 105,
+      "coverage_pct": 0.780952380952381,
+      "detail": "82 structured (10 types) + 0 keyword hits"
+    },
+    {
+      "dimension": "theory_of_mind",
+      "grade": "RICH",
+      "evidence_count": 82,
+      "total_applicable": 105,
+      "coverage_pct": 0.0,
+      "detail": "82 structured (119 targets), 21 entity enrichments, 52 BDI entries, 0 keyword hits"
+    },
+    {
+      "dimension": "cultural_context",
+      "grade": "RICH",
+      "evidence_count": 87,
+      "total_applicable": 105,
+      "coverage_pct": 0.8285714285714286,
+      "detail": "87 structured (92 stances), 24 keyword hits, 21 concept/org nodes"
+    },
+    {
+      "dimension": "sub_thoughts",
+      "grade": "RICH",
+      "evidence_count": 103,
+      "total_applicable": 105,
+      "coverage_pct": 0.9809523809523809,
+      "detail": "103/105 memories with \u22653 sub-thought types, 7 distinct types"
+    },
+    {
+      "dimension": "habituation",
+      "grade": "RICH",
+      "evidence_count": 5,
+      "total_applicable": 105,
+      "coverage_pct": 0.9238095238095239,
+      "detail": "97/105 with habituation data: 54 novel, 37 familiar, 5 habituated"
+    }
+  ],
+  "summary": {
+    "rich": 15,
+    "adequate": 0,
+    "thin": 0,
+    "total": 15
+  }
+}

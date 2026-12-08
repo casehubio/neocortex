@@ -1,0 +1,135 @@
+type: organisation
+entries:
+- id: organisation-merkit
+  name: Merkit
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 1000~
+  traits:
+  - Organisational
+  properties:
+    type: tribal group
+    nationality: Mongol steppe peoples
+    status: historical entity
+    lifecycle.nonstandard.mentioned: 1180~ (in context of rescue raid)
+  associations:
+  - entity_ref: Merkit rescue
+    edge_type: participated
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Jochi
+    edge_type: resulted-in
+    confidence: null
+- id: organisation-tayichi-ud
+  name: Tayichi'ud
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1100~
+  valid_until: 1200~
+  traits:
+  - Organisational
+  properties:
+    type: tribal confederation
+    role: former allies of Temüjin's father
+    action: abandoned Hoelun's family after Yesügei's death
+    lifecycle.founded: 1000~ (steppe tribe)
+    lifecycle.dissolved: 1200~ (incorporated into Temüjin's confederation)
+    lifecycle.nonstandard.abandoned: 1155~ (abandoned Hoelun and her family after
+      Yesügei's death)
+    lifecycle.nonstandard.defeated: 1200~ (battle with Temüjin's forces)
+  associations:
+  - entity_ref: Temüjin
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Build a unified tribal confederation
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: concurrent-with
+    confidence: null
+- id: organisation-tatar
+  name: Tatar
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.6
+  valid_from: 1100~
+  traits:
+  - Organisational
+  properties:
+    type: tribal group
+    role: source of Shigi Qutuqu (foundling from defeated Tatar)
+    relationship_to_temujin: defeated enemies
+    lifecycle.nonstandard.defeated: 1170~ (in military campaign by Temüjin; orphaned
+      child (Shigi Qutuqu) discovered in abandoned camp)
+  associations:
+  - entity_ref: Temüjin
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: caused-by
+    confidence: null
+- id: organisation-borjigin
+  name: Borjigin
+  properties:
+    type: Mongol clan
+    leader: Yesügei
+    status: Minor, not particularly powerful
+    significance: Temüjin's ancestral clan; Yesügei held position through personal
+      charisma and alliances rather than institutional power
+  associations:
+  - entity_ref: Yesügei Baghatur
+    edge_type: embodies
+    confidence: null
+- id: organisation-tangut
+  name: Tangut
+  properties:
+    type: rival state/kingdom
+    era: 13th century
+    significance: One of Temüjin's military campaign targets beyond the steppe
+- id: organisation-khwarezmian-empire
+  name: Khwarezmian Empire
+  properties:
+    type: rival empire
+    era: early 13th century
+    significance: Major military campaign target (1219-1223); Shah Muhammad II killed
+      Mongol envoys, triggering disproportionate response
+  associations:
+  - entity_ref: Muhammad II
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: caused-by
+    confidence: null
+- id: organisation-keraites
+  name: Keraites
+  properties:
+    description: Mongol tribal confederation, allies of Temüjin under Toghrul Khan
+  associations:
+  - entity_ref: Temüjin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: located-in
+    confidence: null

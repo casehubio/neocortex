@@ -1,0 +1,3992 @@
+{
+  "habituation": [
+    {
+      "stimulus": "b\u00f6rte",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "At age nine, Tem\u00fcjin was betrothed to B\u00f6rte, daughter of Dei Sechen of the Onggi"
+        },
+        {
+          "period": "1187",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1219",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Tem\u00fcjin experienced a cold, sustained fury upon learning of the murdered envoys\u2014"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1162 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "hoelun",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Following Yes\u00fcgei's death, the Tayichi'ud clan under Targutai Kiriltugh and othe"
+        },
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin experienced the clan's abandonment as a physical collapse of his world\u2014t"
+        },
+        {
+          "period": "1162-1175",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin hunted with his brothers on the steppe, developing the patience, control"
+        },
+        {
+          "period": "1162-1177",
+          "novelty": "habituated",
+          "score": 0.1,
+          "text_preview": "Tem\u00fcjin's mother Hoelun managed the household with fierce competence despite her"
+        },
+        {
+          "period": "pre-1162",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Yes\u00fcgei was poisoned by Tatars during a feast on his journey home from arranging"
+        },
+        {
+          "period": "c. 1170",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "At approximately fifteen years old, Tem\u00fcjin returned to his mother's camp after "
+        },
+        {
+          "period": "c. 1170",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "1190s-1200s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Tem\u00fcjin complied with Hoelun's decision to adopt Tatar orphans but privately res"
+        },
+        {
+          "period": "1190s-1200s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin integrated defeated enemies' children, including Shigi Qutuqu, into his "
+        },
+        {
+          "period": "1170s-1180s",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1162 \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    },
+    {
+      "stimulus": "tayichi'ud",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Following Yes\u00fcgei's death, the Tayichi'ud clan under Targutai Kiriltugh and othe"
+        },
+        {
+          "period": "c. 1169-1170",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "During captivity in the cangue, Tem\u00fcjin learned enforced patience as a survival "
+        },
+        {
+          "period": "c. 1169-1170",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Sorqan Shira, a Tayichi'ud herder, risked his life and family's safety to hide T"
+        },
+        {
+          "period": "c. 1169-1170",
+          "novelty": "novel",
+          "score": 0.98,
+          "text_preview": "Tem\u00fcjin was captured by the Tayichi'ud under Targutai Kiriltugh and held in a wo"
+        },
+        {
+          "period": "c. 1170",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "career establishment",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        },
+        {
+          "period": "adult military campaigns",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "late life",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin wrestled with the knowledge that his magnificent empire was temporary an"
+        },
+        {
+          "period": "1170s-1180s",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "early 13th century",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1162 \u2192 early 13th century"
+    },
+    {
+      "stimulus": "tem\u00fcjin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162-1170",
+          "novelty": 0.15,
+          "score": 0.85,
+          "text_preview": "Hoelun sustained her family through survival gathering\u2014digging wild onions, gath"
+        },
+        {
+          "period": "1229-1241",
+          "novelty": "familiar",
+          "score": 0.1,
+          "text_preview": "\u00d6gedei proved to be the competent, diplomatic administrator Tem\u00fcjin had chosen a"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1162-1170 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "borjigin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin was born on the Mongolian steppe near the Onon River around 1162, grippi"
+        },
+        {
+          "period": "1162-1177",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "c. 1169-1170",
+          "novelty": "novel",
+          "score": 0.98,
+          "text_preview": "Tem\u00fcjin was captured by the Tayichi'ud under Targutai Kiriltugh and held in a wo"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1162 \u2192 c. 1169-1170"
+    },
+    {
+      "stimulus": "tatar",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin was born on the Mongolian steppe near the Onon River around 1162, grippi"
+        },
+        {
+          "period": "1190s-1200s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Tem\u00fcjin complied with Hoelun's decision to adopt Tatar orphans but privately res"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1162 \u2192 adulthood"
+    },
+    {
+      "stimulus": "yes\u00fcgei baghatur",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin was born on the Mongolian steppe near the Onon River around 1162, grippi"
+        },
+        {
+          "period": "1162-1177",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "pre-1162",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1162 \u2192 pre-1162"
+    },
+    {
+      "stimulus": "toghrul",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162-1177",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "adult military campaigns",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "1190s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "1190s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "period": "early 13th century",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1162-1177 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "keraites",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1162-1177",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "1190s",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        },
+        {
+          "period": "1190s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "1190s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1162-1177 \u2192 1190s"
+    },
+    {
+      "stimulus": "merkit",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "pre-1162",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "At a succession council, Chagatai publicly humiliated Jochi by calling him 'the "
+        },
+        {
+          "period": "1227",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "pre-1162 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "jamukha",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1182-1187",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "After the Merkit rescue, Tem\u00fcjin and Jamukha shared a camp, riding together and "
+        },
+        {
+          "period": "1187",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Jamukha boiled seventy captured warriors alive in cauldrons after his military v"
+        },
+        {
+          "period": "1187",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1187",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1202",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Jamukha was eventually captured by his own followers, who brought him bound to T"
+        },
+        {
+          "period": "1202",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "early 13th century",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1182-1187 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "mongol",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1206-1227",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Tem\u00fcjin implemented religious tolerance across the Mongol Empire, protecting Chr"
+        },
+        {
+          "period": "early 13th century",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "adult military campaigns",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin developed an integrated military philosophy where the nerge (great hunt)"
+        },
+        {
+          "period": "1190s-1220s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin integrated skilled artisans\u2014engineers, doctors, scribes, translators\u2014fro"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1206-1227 \u2192 1190s-1220s"
+    },
+    {
+      "stimulus": "muhammad ii",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1219",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Tem\u00fcjin experienced a cold, sustained fury upon learning of the murdered envoys\u2014"
+        },
+        {
+          "period": "1219-1223",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "1219-1223",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1219-1223",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1219 \u2192 1219-1223"
+    },
+    {
+      "stimulus": "khwarezmian empire",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1219-1223",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "1219-1223",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        }
+      ],
+      "direction": "habituating",
+      "span": "1219-1223 \u2192 1219-1223"
+    },
+    {
+      "stimulus": "mongol trade envoys",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1219",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1219-1223",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1219 \u2192 1219-1223"
+    },
+    {
+      "stimulus": "tolui",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1220-1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin's awareness of his own mortality intensified as he recognized that his e"
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin chose \u00d6gedei as his successor\u2014not the most militarily capable, ambitious"
+        },
+        {
+          "period": "early 13th century",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "During the Khwarezmian campaign, Tem\u00fcjin systematically destroyed cities in sequ"
+        },
+        {
+          "period": "1190s",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1220-1227 \u2192 1190s"
+    },
+    {
+      "stimulus": "jochi",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1220-1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin's awareness of his own mortality intensified as he recognized that his e"
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "At a succession council, Chagatai publicly humiliated Jochi by calling him 'the "
+        },
+        {
+          "period": "1227",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin chose \u00d6gedei as his successor\u2014not the most militarily capable, ambitious"
+        },
+        {
+          "period": "early adulthood",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1220-1227 \u2192 early adulthood"
+    },
+    {
+      "stimulus": "chagatai",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1220-1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin's awareness of his own mortality intensified as he recognized that his e"
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "At a succession council, Chagatai publicly humiliated Jochi by calling him 'the "
+        },
+        {
+          "period": "1227",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "1227",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Tem\u00fcjin chose \u00d6gedei as his successor\u2014not the most militarily capable, ambitious"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1220-1227 \u2192 1227"
+    },
+    {
+      "stimulus": "tangut",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1226-1227",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Despite his advisors urging rest after his fall, Tem\u00fcjin refused to stop campaig"
+        },
+        {
+          "period": "late life",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Tem\u00fcjin launched final campaigns of expansion and conquest\u2014the punishment of the"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1226-1227 \u2192 late life"
+    },
+    {
+      "stimulus": "taoist",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1226-1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin consulted the Taoist sage Qiu Chuji about the possibility of immortality"
+        },
+        {
+          "period": "",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Tem\u00fcjin established religious tolerance as active governance policy, exempting r"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1226-1227 \u2192 "
+    },
+    {
+      "stimulus": "qiu chuji",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1226-1227",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin consulted the Taoist sage Qiu Chuji about the possibility of immortality"
+        },
+        {
+          "period": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Tem\u00fcjin engaged in extended philosophical conversations with Taoist sage Qiu Chu"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1226-1227 \u2192 mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)"
+    },
+    {
+      "stimulus": "shigi qutuqu",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hoelun adopted orphans from conquered peoples, including Shigi Qutuqu, raising t"
+        },
+        {
+          "period": "1190s-1200s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "1200s",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Tem\u00fcjin instructed Shigi Qutuqu to establish a written legal register on blue-co"
+        },
+        {
+          "period": "1190s-1200s",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Tem\u00fcjin integrated defeated enemies' children, including Shigi Qutuqu, into his "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "adulthood \u2192 1190s-1200s"
+    },
+    {
+      "stimulus": "begter",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "childhood/early adulthood",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "adult military campaigns",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "childhood/early adulthood \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    },
+    {
+      "stimulus": "khasar",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        }
+      ],
+      "direction": "habituating",
+      "span": "post-Yes\u00fcgei's death (c. 1180s) \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 11,
+      "triggers": [
+        "inability to control death",
+        "rage at father's murder and his own captivity",
+        "powerlessness in the face of clan betrayal",
+        "anger and betrayal at Jamukha's (perceived) assertion of superiority",
+        "Humiliation by military defeat and loss of Jamukha as equal",
+        "rage at Toghrul",
+        "frustration at Tem\u00fcjin's rising power and the loss of the anda relationship",
+        "inability to retaliate immediately against Tatars",
+        "The specific wound of betrayal and loss of authority",
+        "original wound is structural and rooted in history of betrayal",
+        "rage at Tem\u00fcjin's disobedience"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.67,
+      "span": "1162 \u2192 early 13th century",
+      "instances": [
+        {
+          "period": "1162",
+          "strength": 0.7,
+          "trigger": "powerlessness in the face of clan betrayal",
+          "protected_from": "overwhelming shame and helplessness by focusing on external threat rather than internal inadequacy",
+          "text_preview": "Following Yes\u00fcgei's death, the Tayichi'ud clan under Targutai Kiriltugh and othe"
+        },
+        {
+          "period": "1162",
+          "strength": 0.8,
+          "trigger": "inability to retaliate immediately against Tatars",
+          "protected_from": "rage at powerlessness",
+          "text_preview": "Yes\u00fcgei was poisoned by Tatars during a feast on his journey home from arranging"
+        },
+        {
+          "period": "1187",
+          "strength": 0.75,
+          "trigger": "frustration at Tem\u00fcjin's rising power and the loss of the anda relationship",
+          "protected_from": "recognition that his own strategic choices (the initial stealthy departure) contributed to the rift",
+          "text_preview": "Jamukha boiled seventy captured warriors alive in cauldrons after his military v"
+        },
+        {
+          "period": "1187",
+          "strength": 0.6,
+          "trigger": "anger and betrayal at Jamukha's (perceived) assertion of superiority",
+          "protected_from": "direct confrontation with Jamukha that would force explicit acknowledgement of the bond's fracture",
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1187",
+          "strength": 0.6,
+          "trigger": "Humiliation by military defeat and loss of Jamukha as equal",
+          "protected_from": "Confronting personal limitations in charisma and direct leadership appeal; the pain of losing an irreplaceable bond",
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1220-1227",
+          "strength": 0.5,
+          "trigger": "inability to control death",
+          "protected_from": "helplessness by redirecting focus to succession planning and institutional design",
+          "text_preview": "Tem\u00fcjin's awareness of his own mortality intensified as he recognized that his e"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.7,
+          "trigger": "rage at Tem\u00fcjin's disobedience",
+          "protected_from": "despair about the family's future; she channels existential fear into strategic argument rather than collapsing into helplessness",
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.7,
+          "trigger": "original wound is structural and rooted in history of betrayal",
+          "protected_from": "recognition that the wound may be unhealable; anger is displaced onto the Shah and the campaign",
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.65,
+          "trigger": "rage at father's murder and his own captivity",
+          "protected_from": "direct confrontation with original perpetrators (now beyond reach); redirected toward all opponents",
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "1190s",
+          "strength": 0.75,
+          "trigger": "rage at Toghrul",
+          "protected_from": "potentially paralyzing hurt; redirects aggression toward Keraite confederation as tangible enemy",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.6,
+          "trigger": "The specific wound of betrayal and loss of authority",
+          "protected_from": "Acknowledgment of the original trauma; anger displaced onto the entire Khwarezmian civilization and escalated beyond rational deterrence into systematic annihilation",
+          "text_preview": "The killing and mutilation of Mongol envoys triggered intense rage in Tem\u00fcjin \u2014 "
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 41,
+      "triggers": [
+        "childhood experience of powerlessness and loss of control (father's murder, captivity, abandonment)",
+        "Trauma of abandonment",
+        "emotional impact of empire's dissolution and death of institutional coherence",
+        "violence training process",
+        "observation of father's precarious political position and lack of institutional safeguards",
+        "fear of structural fragility",
+        "dread about death",
+        "need to justify overwhelming retaliation",
+        "emotional impact of learning about fragility of alliances",
+        "emotional devastation of betrayal",
+        "fratricide by her sons",
+        "need to justify departing from conventional conquest practices (enslavement)",
+        "Terror of death",
+        "The existential threat to Tem\u00fcjin's authority system",
+        "need to integrate escape experience",
+        "acute shame and humiliation during parading",
+        "need to channel anger into purposeful action",
+        "rage at betrayal and threat to authority",
+        "Confrontation with mortality and legacy fragility",
+        "acute emotional pain of loss",
+        "need to process the abandonment",
+        "discovery of Chagatai's true motive",
+        "Rage at the envoy murders",
+        "need to process the existential threat to his authority system",
+        "emotional pain of abandonment by authority figure",
+        "emotional wound from Tayichi'ud abandonment",
+        "underlying anxiety about loss of control",
+        "need to maintain control in potentially chaotic situations",
+        "scaling destruction to strategic logic",
+        "confrontation with mortality and institutional fragility",
+        "emotional devastation of losing a father figure and betrayal by his chosen successor",
+        "emotional need for permanence and protection against future abandonment",
+        "Childhood trauma of father's death and family dissolution",
+        "Physical restraint and psychological pressure",
+        "Need to reconcile absolute authority with religious pluralism; potential criticism for brutal depopulation despite tolerance",
+        "overwhelming distress",
+        "Need to manage the psychological risk of delegating vast authority to distant subordinates",
+        "emotional rage at Begter as rival",
+        "emotional pain of losing his most valued relationship",
+        "need to justify destruction of cities",
+        "emotional sting of curse and rebuke"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "1162 \u2192 early adulthood",
+      "instances": [
+        {
+          "period": "1162",
+          "strength": 0.6,
+          "trigger": "need to process the abandonment",
+          "protected_from": "raw emotional devastation by extracting a 'rule' (oaths are contingent on power)",
+          "text_preview": "Following Yes\u00fcgei's death, the Tayichi'ud clan under Targutai Kiriltugh and othe"
+        },
+        {
+          "period": "1162-1177",
+          "strength": 0.7,
+          "trigger": "observation of father's precarious political position and lack of institutional safeguards",
+          "protected_from": "anxiety about family vulnerability and loss of protection; emotional impact of mother's abduction reframed as a logical principle",
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.7,
+          "trigger": "Physical restraint and psychological pressure",
+          "protected_from": "Overwhelming fear and despair by converting the experience into a strategic lesson",
+          "text_preview": "During captivity in the cangue, Tem\u00fcjin learned enforced patience as a survival "
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.65,
+          "trigger": "acute shame and humiliation during parading",
+          "protected_from": "overwhelming affect; reframing captivity as a 'lesson' in survival strategy",
+          "text_preview": "Tem\u00fcjin was captured by the Tayichi'ud under Targutai Kiriltugh and held in a wo"
+        },
+        {
+          "period": "c. 1170",
+          "strength": 0.5,
+          "trigger": "need to integrate escape experience",
+          "protected_from": "overwhelming emotionality of trauma and re-entry",
+          "text_preview": "At approximately fifteen years old, Tem\u00fcjin returned to his mother's camp after "
+        },
+        {
+          "period": "1187",
+          "strength": 0.5,
+          "trigger": "emotional pain of losing his most valued relationship",
+          "protected_from": "full awareness of the loss by framing the separation as a tactical necessity",
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1202",
+          "strength": 0.7,
+          "trigger": "rage at betrayal and threat to authority",
+          "protected_from": "emotional overwhelm; fear of losing control",
+          "text_preview": "Jamukha was eventually captured by his own followers, who brought him bound to T"
+        },
+        {
+          "period": "1206",
+          "strength": 0.7,
+          "trigger": "Childhood trauma of father's death and family dissolution",
+          "protected_from": "Overwhelming anxiety about loss of authority and status; awareness of mortality and contingency",
+          "text_preview": "Upon his coronation, Tem\u00fcjin experienced deep satisfaction from achieving a deca"
+        },
+        {
+          "period": "1219",
+          "strength": 0.7,
+          "trigger": "Rage at the envoy murders",
+          "protected_from": "Overwhelming emotional reactivity; reframed as a rational strategic problem requiring systematic solution",
+          "text_preview": "Tem\u00fcjin experienced a cold, sustained fury upon learning of the murdered envoys\u2014"
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.8,
+          "trigger": "need to justify overwhelming retaliation",
+          "protected_from": "recognition that response may exceed proportionality norms",
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        },
+        {
+          "period": "1220-1227",
+          "strength": 0.7,
+          "trigger": "confrontation with mortality and institutional fragility",
+          "protected_from": "raw existential dread; emotional overwhelm from recognition of mortality",
+          "text_preview": "Tem\u00fcjin's awareness of his own mortality intensified as he recognized that his e"
+        },
+        {
+          "period": "1226-1227",
+          "strength": 0.7,
+          "trigger": "dread about death",
+          "protected_from": "emotional acceptance of mortality; treating it as 'data to be incorporated into planning' rather than a personal terror",
+          "text_preview": "Tem\u00fcjin became intensely preoccupied with death in his later years, recognizing "
+        },
+        {
+          "period": "1227",
+          "strength": 0.7,
+          "trigger": "discovery of Chagatai's true motive",
+          "protected_from": "overwhelming emotional pain of filial betrayal and succession instability",
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "1241",
+          "strength": 0.7,
+          "trigger": "emotional impact of empire's dissolution and death of institutional coherence",
+          "protected_from": "despair at the fragility of human achievement; fear that all ambition is ultimately futile",
+          "text_preview": "After \u00d6gedei's death in 1241, the Mongol empire fractured into competing khanate"
+        },
+        {
+          "period": "Jin Dynasty campaigns",
+          "strength": 0.7,
+          "trigger": "childhood experience of powerlessness and loss of control (father's murder, captivity, abandonment)",
+          "protected_from": "direct experience of helplessness by converting it into abstract strategic principles about control, agency, and initiative",
+          "text_preview": "Against the Jin Dynasty, Tem\u00fcjin refused direct assault on fortified Zhongdu and"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.8,
+          "trigger": "scaling destruction to strategic logic",
+          "protected_from": "emotional connection to victims; empathic response",
+          "text_preview": "During the Khwarezmian campaign, Tem\u00fcjin systematically destroyed cities in sequ"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "strength": 0.7,
+          "trigger": "emotional sting of curse and rebuke",
+          "protected_from": "raw shame by converting the curse into a governable principle (the Yasa); transforming maternal judgment into abstract law",
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.6,
+          "trigger": "fratricide by her sons",
+          "protected_from": "overwhelming maternal guilt and helplessness; the anxiety that her parenting has failed",
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.55,
+          "trigger": "overwhelming distress",
+          "protected_from": "emotional paralysis; reframes crisis as a problem of strategy and control",
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.75,
+          "trigger": "emotional devastation of losing a father figure and betrayal by his chosen successor",
+          "protected_from": "direct experience of grief and abandonment by analyzing the betrayal as a systemic problem rather than a personal loss",
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        },
+        {
+          "period": "1190s-1200s",
+          "strength": 0.65,
+          "trigger": "emotional need for permanence and protection against future abandonment",
+          "protected_from": "vulnerability; transforms emotional trauma into systems design",
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.75,
+          "trigger": "need to process the existential threat to his authority system",
+          "protected_from": "raw emotional pain; Tem\u00fcjin frames the problem in strategic and systemic terms",
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.65,
+          "trigger": "need to maintain control in potentially chaotic situations",
+          "protected_from": "emotional overwhelm; the gap between aspiration and capacity (later exhaustion)",
+          "text_preview": "Tem\u00fcjin demonstrated exceptional spatial-temporal intelligence by coordinating m"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.75,
+          "trigger": "underlying anxiety about loss of control",
+          "protected_from": "emotional awareness of deep fear rooted in childhood",
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "",
+          "strength": 0.8,
+          "trigger": "Need to reconcile absolute authority with religious pluralism; potential criticism for brutal depopulation despite tolerance",
+          "protected_from": "Awareness of the contradiction between gentle religious tolerance and genocidal responses to resistance; the horror of his own violence",
+          "text_preview": "Tem\u00fcjin established religious tolerance as active governance policy, exempting r"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.7,
+          "trigger": "emotional devastation of betrayal",
+          "protected_from": "raw emotional pain; reframes as strategic political problem",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "1200s",
+          "strength": 0.7,
+          "trigger": "emotional wound from Tayichi'ud abandonment",
+          "protected_from": "direct confrontation with the pain of parental abandonment",
+          "text_preview": "Tem\u00fcjin instructed Shigi Qutuqu to establish a written legal register on blue-co"
+        },
+        {
+          "period": "1190s-1220s",
+          "strength": 0.75,
+          "trigger": "need to justify departing from conventional conquest practices (enslavement)",
+          "protected_from": "emotional conflict about shifting from terror to integration; converts moral/ethical considerations into economic calculations",
+          "text_preview": "Tem\u00fcjin integrated skilled artisans\u2014engineers, doctors, scribes, translators\u2014fro"
+        },
+        {
+          "period": "late life",
+          "strength": 0.6,
+          "trigger": "Terror of death",
+          "protected_from": "Raw fear; reframes as strategic military necessity rather than existential panic",
+          "text_preview": "Tem\u00fcjin launched final campaigns of expansion and conquest\u2014the punishment of the"
+        },
+        {
+          "period": "",
+          "strength": 0.75,
+          "trigger": "need to justify destruction of cities",
+          "protected_from": "emotional awareness of mass suffering inflicted",
+          "text_preview": "Tem\u00fcjin ordered the destruction of cities including Merv, Nishapur, and Urgench,"
+        },
+        {
+          "period": "career establishment",
+          "strength": 0.75,
+          "trigger": "Need to manage the psychological risk of delegating vast authority to distant subordinates",
+          "protected_from": "Anxiety about loss of control",
+          "text_preview": "Tem\u00fcjin responded to Jebe's confession by declaring that honesty about disloyalt"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.8,
+          "trigger": "need to channel anger into purposeful action",
+          "protected_from": "experience of helplessness or uncertainty in the face of betrayal",
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.75,
+          "trigger": "violence training process",
+          "protected_from": "visceral discomfort with causing psychological stress; reframes as scientific adaptation principle",
+          "text_preview": "Tem\u00fcjin systematically habituated his warriors to violence through graduated exp"
+        },
+        {
+          "period": "late life",
+          "strength": 0.75,
+          "trigger": "Confrontation with mortality and legacy fragility",
+          "protected_from": "Acute emotional anguish about personal insignificance and death",
+          "text_preview": "Tem\u00fcjin wrestled with the knowledge that his magnificent empire was temporary an"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.8,
+          "trigger": "emotional pain of abandonment by authority figure",
+          "protected_from": "attachment loss; vulnerability as dependent ally",
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "period": "1170s-1180s",
+          "strength": 0.7,
+          "trigger": "Trauma of abandonment",
+          "protected_from": "Overwhelming grief and fear",
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.75,
+          "trigger": "fear of structural fragility",
+          "protected_from": "emotional terror of contingency and loss of control",
+          "text_preview": "Tem\u00fcjin's father's death unraveled his childhood, instilling a fear of structura"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.6,
+          "trigger": "acute emotional pain of loss",
+          "protected_from": "overwhelming affect; reframes as systemic revenge cycle rather than personal failure",
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.7,
+          "trigger": "The existential threat to Tem\u00fcjin's authority system",
+          "protected_from": "Direct experience of the wound; reframed as a problem of strategic coordination and deterrence that can be solved through rational military planning",
+          "text_preview": "The killing and mutilation of Mongol envoys triggered intense rage in Tem\u00fcjin \u2014 "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.8,
+          "trigger": "emotional rage at Begter as rival",
+          "protected_from": "raw anger and loss of control; converted into abstract principle about structure and order",
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.7,
+          "trigger": "emotional impact of learning about fragility of alliances",
+          "protected_from": "fear of abandonment by Toghrul or Jamukha",
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ]
+    },
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 48,
+      "triggers": [
+        "underlying anxiety about loss of control in uncontrollable situations",
+        "Humiliation and loss from B\u00f6rte's abduction; powerlessness in initial circumstances",
+        "rage at murder of envoys and violation of authority",
+        "betrayal by Toghrul and threat from Keraite confederation",
+        "Childhood abandonment and powerlessness",
+        "fear of empire fragmentation and succession failure",
+        "material poverty and loss of status",
+        "powerlessness and trauma of family abandonment",
+        "terror of abandonment and powerlessness",
+        "Personal betrayal and violation of honor (murdered envoys)",
+        "Raw, uncontrollable rage at the killing of envoys and violation of guarantees",
+        "physical restraint and enforced passivity in the cangue",
+        "rage and humiliation from Toghrul's betrayal and the near-fatal ambush",
+        "childhood trauma of paternal death and structural collapse",
+        "Enforced immobility and captivity",
+        "childhood trauma of abandonment and loss of continuity",
+        "visceral hatred of the tribal system and those who betrayed him",
+        "Tem\u00fcjin's own history of betrayal by family and allies",
+        "chronic anxiety about loss of control rooted in childhood powerlessness",
+        "shame and powerlessness from captivity and paternity doubt",
+        "Personal fear and moral conflict over tribal loyalty vs. human duty",
+        "anxiety about mortality and loss of control",
+        "anger at betrayal and systemic vulnerability",
+        "powerlessness resulting from abduction and captivity",
+        "rage at Muhammad's violation of Tem\u00fcjin's protected envoys",
+        "her own experience of abandonment and clan rejection after her husband's death",
+        "Existential dread about empire's collapse",
+        "Underlying anxiety about fragility of his rule and legacy (noted in passage: 'fear never left him')",
+        "childhood experiences of captivity, abandonment, and murder of father; persistent anxiety about powerlessness",
+        "powerlessness and fear of starvation",
+        "Childhood abandonment by the Tayichi'ud and subsequent betrayals",
+        "Humiliation of captivity and vulnerability upon return",
+        "rage at betrayal and need to punish disloyalty",
+        "sudden loss of father and family protection",
+        "repeated betrayals and trust violations",
+        "emotional anguish at executing Jamukha",
+        "constrained autonomy, low-grade irritation with maternal authority",
+        "Fear of structural collapse",
+        "betrayal by Muhammad II (massacre of Mongol envoys)",
+        "Risk of emotional abandonment and familial betrayal (personal history with Tayichi'ud)",
+        "violence and destructive impulse",
+        "childhood powerlessness and abandonment",
+        "chronic poverty, helplessness",
+        "Existential fear of mortality and empire's impermanence",
+        "childhood abandonment by the Tayichi'ud after Yes\u00fcgei's death",
+        "rage at the killing of envoys and mutilation of diplomat",
+        "helplessness and shame at abduction",
+        "rage at the Shah's killing of envoys and mutilation of diplomat"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.72,
+      "span": "1162-1170 \u2192 post-Yes\u00fcgei's death (c. 1180s)",
+      "instances": [
+        {
+          "period": "1162-1170",
+          "strength": 0.7,
+          "trigger": "chronic poverty, helplessness",
+          "protected_from": "despair about unchangeable material conditions; she channels rage/despair into practical labor and skill-building",
+          "text_preview": "Hoelun sustained her family through survival gathering\u2014digging wild onions, gath"
+        },
+        {
+          "period": "1162",
+          "strength": 0.85,
+          "trigger": "terror of abandonment and powerlessness",
+          "protected_from": "overwhelming shame and helplessness by channeling rage into ambition for absolute power",
+          "text_preview": "Tem\u00fcjin experienced the clan's abandonment as a physical collapse of his world\u2014t"
+        },
+        {
+          "period": "1162-1175",
+          "strength": 0.7,
+          "trigger": "powerlessness and trauma of family abandonment",
+          "protected_from": "rage, despair, and sense of permanent worthlessness",
+          "text_preview": "Tem\u00fcjin hunted with his brothers on the steppe, developing the patience, control"
+        },
+        {
+          "period": "1162-1177",
+          "strength": 0.75,
+          "trigger": "powerlessness resulting from abduction and captivity",
+          "protected_from": "despair, rage, awareness of permanent loss of choice",
+          "text_preview": "Tem\u00fcjin's mother Hoelun managed the household with fierce competence despite her"
+        },
+        {
+          "period": "1162",
+          "strength": 0.7,
+          "trigger": "sudden loss of father and family protection",
+          "protected_from": "overwhelming despair and helplessness",
+          "text_preview": "Yes\u00fcgei was poisoned by Tatars during a feast on his journey home from arranging"
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.6,
+          "trigger": "Enforced immobility and captivity",
+          "protected_from": "Rage and helplessness by transforming them into learned discipline",
+          "text_preview": "During captivity in the cangue, Tem\u00fcjin learned enforced patience as a survival "
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.7,
+          "trigger": "Personal fear and moral conflict over tribal loyalty vs. human duty",
+          "protected_from": "Paralysis and guilt; transforms conflict into heroic action",
+          "text_preview": "Sorqan Shira, a Tayichi'ud herder, risked his life and family's safety to hide T"
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.7,
+          "trigger": "physical restraint and enforced passivity in the cangue",
+          "protected_from": "rage at helplessness and desire to strike back (which would be fatal)",
+          "text_preview": "Tem\u00fcjin was captured by the Tayichi'ud under Targutai Kiriltugh and held in a wo"
+        },
+        {
+          "period": "c. 1170",
+          "strength": 0.6,
+          "trigger": "material poverty and loss of status",
+          "protected_from": "shame and despair at material depletion",
+          "text_preview": "At approximately fifteen years old, Tem\u00fcjin returned to his mother's camp after "
+        },
+        {
+          "period": "c. 1170",
+          "strength": 0.5,
+          "trigger": "Humiliation of captivity and vulnerability upon return",
+          "protected_from": "Shame and loss of agency",
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "1202",
+          "strength": 0.7,
+          "trigger": "emotional anguish at executing Jamukha",
+          "protected_from": "overwhelming grief and self-recrimination by transforming the act into a consolidation of power and historical necessity",
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "1190s-1206",
+          "strength": 0.65,
+          "trigger": "visceral hatred of the tribal system and those who betrayed him",
+          "protected_from": "destructive vengeance; channels destructive impulses into constructive system-building",
+          "text_preview": "Tem\u00fcjin elevated Bo'orchu, who had helped him recover stolen horses in youth, to"
+        },
+        {
+          "period": "1206-1227",
+          "strength": 0.6,
+          "trigger": "fear of empire fragmentation and succession failure",
+          "protected_from": "anxiety about mortality and loss of control, channeled into lawmaking and institutional design",
+          "text_preview": "Tem\u00fcjin implemented religious tolerance across the Mongol Empire, protecting Chr"
+        },
+        {
+          "period": "1206-1227",
+          "strength": 0.6,
+          "trigger": "Underlying anxiety about fragility of his rule and legacy (noted in passage: 'fear never left him')",
+          "protected_from": "Raw existential fear about mortality and succession; awareness that all systems eventually collapse",
+          "text_preview": "Tem\u00fcjin worshipped Tengri with genuine devotion, interpreting natural signs as d"
+        },
+        {
+          "period": "1206",
+          "strength": 0.75,
+          "trigger": "Fear of structural collapse",
+          "protected_from": "Despair about the impossibility of permanent security; sense of helplessness inherited from childhood",
+          "text_preview": "Upon his coronation, Tem\u00fcjin experienced deep satisfaction from achieving a deca"
+        },
+        {
+          "period": "1219",
+          "strength": 0.75,
+          "trigger": "Personal betrayal and violation of honor (murdered envoys)",
+          "protected_from": "Raw grief, humiliation, or sense of powerlessness; channeled into strategic military planning",
+          "text_preview": "Tem\u00fcjin experienced a cold, sustained fury upon learning of the murdered envoys\u2014"
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.75,
+          "trigger": "rage at betrayal and need to punish disloyalty",
+          "protected_from": "vulnerability to emotional destabilization; conscious acknowledgment of the costs of revenge",
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.8,
+          "trigger": "betrayal by Muhammad II (massacre of Mongol envoys)",
+          "protected_from": "rage and desire for revenge by channeling it into systematic military campaign",
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219",
+          "strength": 0.85,
+          "trigger": "rage at Muhammad's violation of Tem\u00fcjin's protected envoys",
+          "protected_from": "impotence in the face of betrayal; the humiliation that the murder inflicts on Tem\u00fcjin's status",
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.75,
+          "trigger": "rage at murder of envoys and violation of authority",
+          "protected_from": "powerlessness and humiliation",
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        },
+        {
+          "period": "1226-1227",
+          "strength": 0.65,
+          "trigger": "anxiety about mortality and loss of control",
+          "protected_from": "despair; channeled into intensified campaign activity, refusal to rest, orchestration of secret burial protocols",
+          "text_preview": "Tem\u00fcjin became intensely preoccupied with death in his later years, recognizing "
+        },
+        {
+          "period": "Jin Dynasty campaigns",
+          "strength": 0.65,
+          "trigger": "underlying anxiety about loss of control in uncontrollable situations",
+          "protected_from": "overt expression of anxiety by channeling it into obsessive preparation, intelligence gathering, and contingency planning",
+          "text_preview": "Against the Jin Dynasty, Tem\u00fcjin refused direct assault on fortified Zhongdu and"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.6,
+          "trigger": "shame and powerlessness from captivity and paternity doubt",
+          "protected_from": "rage at the Merkits and despair about her son's future",
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "her own experience of abandonment and clan rejection after her husband's death",
+          "protected_from": "rage at the injustice of her treatment; helplessness in the face of steppe indifference",
+          "text_preview": "Hoelun adopted orphans from conquered peoples, including Shigi Qutuqu, raising t"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "strength": 0.75,
+          "trigger": "constrained autonomy, low-grade irritation with maternal authority",
+          "protected_from": "resentment and rebellion by channelling the energy into empire-building and the creation of unified law; the Yasa becomes the outlet for the tension between obedience and autonomy",
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.7,
+          "trigger": "powerlessness and fear of starvation",
+          "protected_from": "despair and surrender",
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.8,
+          "trigger": "rage and humiliation from Toghrul's betrayal and the near-fatal ambush",
+          "protected_from": "overwhelming sense of betrayal and vulnerability by converting the emotional wound into a strategic insight and system-building mission",
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        },
+        {
+          "period": "1200s",
+          "strength": 0.7,
+          "trigger": "Childhood abandonment by the Tayichi'ud and subsequent betrayals",
+          "protected_from": "Unresolved trauma of abandonment; converts personal rage at tribal structures into systematic architectural redesign that channels aggression into creative institutional building",
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        },
+        {
+          "period": "1190s-1200s",
+          "strength": 0.75,
+          "trigger": "childhood abandonment by the Tayichi'ud after Yes\u00fcgei's death",
+          "protected_from": "rage and helplessness at the fragility of loyalty; awareness that personal bonds cannot be relied upon",
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.6,
+          "trigger": "Humiliation and loss from B\u00f6rte's abduction; powerlessness in initial circumstances",
+          "protected_from": "Overwhelming shame and sense of emasculation",
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.85,
+          "trigger": "rage at the Shah's killing of envoys and mutilation of diplomat",
+          "protected_from": "overwhelming destructive impulse; rage is channelled into methodical planning and strategic discipline",
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.75,
+          "trigger": "childhood experiences of captivity, abandonment, and murder of father; persistent anxiety about powerlessness",
+          "protected_from": "overwhelming sense of vulnerability and loss of agency; direct experience of victimization",
+          "text_preview": "Tem\u00fcjin demonstrated exceptional spatial-temporal intelligence by coordinating m"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.75,
+          "trigger": "chronic anxiety about loss of control rooted in childhood powerlessness",
+          "protected_from": "overwhelming sense of vulnerability and dependence on others' actions",
+          "text_preview": "Tem\u00fcjin developed an integrated military philosophy where the nerge (great hunt)"
+        },
+        {
+          "period": "adult military campaigns",
+          "strength": 0.8,
+          "trigger": "childhood powerlessness and abandonment",
+          "protected_from": "awareness of vulnerability and dependence on others",
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "1190s",
+          "strength": 0.85,
+          "trigger": "betrayal by Toghrul and threat from Keraite confederation",
+          "protected_from": "overwhelming shame at rejection and loss of status",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "1200s",
+          "strength": 0.8,
+          "trigger": "childhood trauma of abandonment and loss of continuity",
+          "protected_from": "rage at helplessness, despair about institutional fragility",
+          "text_preview": "Tem\u00fcjin instructed Shigi Qutuqu to establish a written legal register on blue-co"
+        },
+        {
+          "period": "1190s-1200s",
+          "strength": 0.6,
+          "trigger": "Risk of emotional abandonment and familial betrayal (personal history with Tayichi'ud)",
+          "protected_from": "Raw pain of rejection by transforming it into administrative systems that prevent recurrence",
+          "text_preview": "Tem\u00fcjin integrated defeated enemies' children, including Shigi Qutuqu, into his "
+        },
+        {
+          "period": "late life",
+          "strength": 0.85,
+          "trigger": "Existential fear of mortality and empire's impermanence",
+          "protected_from": "Consciousness of powerlessness against death; awareness that his creation is temporary",
+          "text_preview": "Tem\u00fcjin launched final campaigns of expansion and conquest\u2014the punishment of the"
+        },
+        {
+          "period": "career establishment",
+          "strength": 0.7,
+          "trigger": "Tem\u00fcjin's own history of betrayal by family and allies",
+          "protected_from": "Despair about whether trust is possible in a treacherous world",
+          "text_preview": "Tem\u00fcjin responded to Jebe's confession by declaring that honesty about disloyalt"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.85,
+          "trigger": "rage at the killing of envoys and mutilation of diplomat",
+          "protected_from": "overwhelming affect, potential loss of control, descent into destructive impulsivity",
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        },
+        {
+          "period": "late life",
+          "strength": 0.4,
+          "trigger": "Existential dread about empire's collapse",
+          "protected_from": "Despair; potential channeling into continued administrative efforts or spiritual reflection (inferred)",
+          "text_preview": "Tem\u00fcjin wrestled with the knowledge that his magnificent empire was temporary an"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.75,
+          "trigger": "anger at betrayal and systemic vulnerability",
+          "protected_from": "despair about tribal instability; personal shame at betrayal",
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "period": "1170s-1180s",
+          "strength": 0.9,
+          "trigger": "Childhood abandonment and powerlessness",
+          "protected_from": "Rage at betrayal and terror of recurrence",
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.85,
+          "trigger": "childhood trauma of paternal death and structural collapse",
+          "protected_from": "overwhelming sense of helplessness and vulnerability",
+          "text_preview": "Tem\u00fcjin's father's death unraveled his childhood, instilling a fear of structura"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.75,
+          "trigger": "repeated betrayals and trust violations",
+          "protected_from": "despair at inability to maintain alliances; awareness of vulnerability",
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.8,
+          "trigger": "helplessness and shame at abduction",
+          "protected_from": "ongoing awareness of powerlessness; channels emotional pain into military ambition and alliance-building",
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.8,
+          "trigger": "Raw, uncontrollable rage at the killing of envoys and violation of guarantees",
+          "protected_from": "Awareness of powerlessness to prevent the violation retroactively; channeled into strategic planning and controlled military response",
+          "text_preview": "The killing and mutilation of Mongol envoys triggered intense rage in Tem\u00fcjin \u2014 "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.75,
+          "trigger": "violence and destructive impulse",
+          "protected_from": "ongoing chaotic aggression; channeled into systematic construction of order-maintaining systems",
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        }
+      ]
+    },
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 29,
+      "triggers": [
+        "inherited trauma of abandonment by Tayichi'ud and subsequent betrayals by tribal leaders",
+        "need to justify swift, categorical execution",
+        "fratricide and violation of family bonds",
+        "paternity doubt and its permanence",
+        "conflict between personal preference (choosing a militarily powerful son) and strategic wisdom (choosing a stable one)",
+        "the need to destroy the entire Khwarezmian Empire in response to the murder of a few envoys",
+        "conflict between principled tolerance and strategic co-optation of loyalty",
+        "the sacrifice of B\u00f6rte's only dowry",
+        "public resistance to Mongol authority",
+        "violent abduction and forced separation from family",
+        "Need to explain the defeat and justify continued pursuit of power",
+        "fear of mortality and empire dissolution",
+        "need to explain why descendants abandoned unified rule",
+        "need to justify a potential harsh response to Chagatai",
+        "conflict with Begter over resources and hierarchy",
+        "vulnerability from dependence on allies",
+        "need to justify escalating vengeance",
+        "Destruction of cities that resisted Mongol rule",
+        "clan's betrayal",
+        "shame at being corrected by mother despite military power",
+        "need to inflict psychological conditioning on warriors without moral justification",
+        "betrayal by trusted mentor Toghrul",
+        "Cultural resistance to elevating forest-people outsider",
+        "Need to reconcile personal conviction with pragmatic tolerance; need to justify inclusive governance to exclusivist rivals",
+        "need to justify mass destruction",
+        "observation of conquered cities' technical capabilities and steppe poverty",
+        "necessity to accept deprivation",
+        "need to justify executing a sworn brother",
+        "Tem\u00fcjin's drive to consolidate power and eliminate tribal rivals"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.68,
+      "span": "1162-1170 \u2192 early adulthood",
+      "instances": [
+        {
+          "period": "1162-1170",
+          "strength": 0.6,
+          "trigger": "necessity to accept deprivation",
+          "protected_from": "resentment and victimhood; she frames survival labor as meaningful mastery rather than imposed suffering",
+          "text_preview": "Hoelun sustained her family through survival gathering\u2014digging wild onions, gath"
+        },
+        {
+          "period": "1162",
+          "strength": 0.75,
+          "trigger": "clan's betrayal",
+          "protected_from": "need to maintain some identity as worthy of kinship by reframing abandonment as proof that loyalty is strategic, not emotional",
+          "text_preview": "Tem\u00fcjin experienced the clan's abandonment as a physical collapse of his world\u2014t"
+        },
+        {
+          "period": "pre-1162",
+          "strength": 0.75,
+          "trigger": "violent abduction and forced separation from family",
+          "protected_from": "rage and despair at her powerlessness; the intolerable truth that she is now property",
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "1187",
+          "strength": 0.5,
+          "trigger": "Need to explain the defeat and justify continued pursuit of power",
+          "protected_from": "Despair over the loss; acknowledgment that Jamukha may be truly superior",
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1202",
+          "strength": 0.75,
+          "trigger": "need to justify swift, categorical execution",
+          "protected_from": "guilt or doubt about the severity of the response",
+          "text_preview": "Jamukha was eventually captured by his own followers, who brought him bound to T"
+        },
+        {
+          "period": "1202",
+          "strength": 0.75,
+          "trigger": "need to justify executing a sworn brother",
+          "protected_from": "guilt by framing the act as politically unavoidable and spiritually respectful",
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "1190s-1206",
+          "strength": 0.7,
+          "trigger": "inherited trauma of abandonment by Tayichi'ud and subsequent betrayals by tribal leaders",
+          "protected_from": "rage and grief; reframes personal wounds as systemic critique",
+          "text_preview": "Tem\u00fcjin elevated Bo'orchu, who had helped him recover stolen horses in youth, to"
+        },
+        {
+          "period": "1206-1227",
+          "strength": 0.65,
+          "trigger": "conflict between principled tolerance and strategic co-optation of loyalty",
+          "protected_from": "awareness that the tolerance system serves both moral and purely instrumental ends",
+          "text_preview": "Tem\u00fcjin implemented religious tolerance across the Mongol Empire, protecting Chr"
+        },
+        {
+          "period": "1190s-1206",
+          "strength": 0.4,
+          "trigger": "Cultural resistance to elevating forest-people outsider",
+          "protected_from": "Potential legitimacy challenge; criticism from steppe aristocracy",
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        },
+        {
+          "period": "1206-1227",
+          "strength": 0.65,
+          "trigger": "Need to reconcile personal conviction with pragmatic tolerance; need to justify inclusive governance to exclusivist rivals",
+          "protected_from": "Cognitive dissonance between absolute faith and relative tolerance; potential criticism that tolerance indicates weakness",
+          "text_preview": "Tem\u00fcjin worshipped Tengri with genuine devotion, interpreting natural signs as d"
+        },
+        {
+          "period": "1219",
+          "strength": 0.8,
+          "trigger": "the need to destroy the entire Khwarezmian Empire in response to the murder of a few envoys",
+          "protected_from": "recognition that the response is disproportionate; the cruelty inherent in punishing millions for the crime of one ruler",
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1226-1227",
+          "strength": 0.75,
+          "trigger": "fear of mortality and empire dissolution",
+          "protected_from": "despair at the fundamental fragility of his life's work and the inevitability of death",
+          "text_preview": "Tem\u00fcjin became intensely preoccupied with death in his later years, recognizing "
+        },
+        {
+          "period": "1227",
+          "strength": 0.65,
+          "trigger": "need to justify a potential harsh response to Chagatai",
+          "protected_from": "guilt over punishing a son; reframing harsh action as political necessity",
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "1227",
+          "strength": 0.4,
+          "trigger": "conflict between personal preference (choosing a militarily powerful son) and strategic wisdom (choosing a stable one)",
+          "protected_from": "doubt about legacy; uncertainty whether this choice will be seen as weakness",
+          "text_preview": "Tem\u00fcjin chose \u00d6gedei as his successor\u2014not the most militarily capable, ambitious"
+        },
+        {
+          "period": "1241",
+          "strength": 0.6,
+          "trigger": "need to explain why descendants abandoned unified rule",
+          "protected_from": "recognition that the system Tem\u00fcjin built was inherently unstable and perhaps flawed",
+          "text_preview": "After \u00d6gedei's death in 1241, the Mongol empire fractured into competing khanate"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.5,
+          "trigger": "paternity doubt and its permanence",
+          "protected_from": "despair by emphasizing her role as mother and clan matriarch",
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.85,
+          "trigger": "need to justify mass destruction",
+          "protected_from": "recognition of civilian suffering; moral ambiguity of conquest",
+          "text_preview": "During the Khwarezmian campaign, Tem\u00fcjin systematically destroyed cities in sequ"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "strength": 0.6,
+          "trigger": "shame at being corrected by mother despite military power",
+          "protected_from": "awareness that his military judgment may be morally incomplete; fear that he is not wise enough to rule alone",
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "1200s",
+          "strength": 0.65,
+          "trigger": "Tem\u00fcjin's drive to consolidate power and eliminate tribal rivals",
+          "protected_from": "Awareness that meritocratic restructuring simultaneously serves his autocratic consolidation; recognition that many killed or displaced warriors were innocent of personal betrayal",
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        },
+        {
+          "period": "",
+          "strength": 0.85,
+          "trigger": "Destruction of cities that resisted Mongol rule",
+          "protected_from": "Guilt or moral uncertainty about mass slaughter; reframes as justified response to resistance rather than religious persecution",
+          "text_preview": "Tem\u00fcjin established religious tolerance as active governance policy, exempting r"
+        },
+        {
+          "period": "1190s-1220s",
+          "strength": 0.65,
+          "trigger": "observation of conquered cities' technical capabilities and steppe poverty",
+          "protected_from": "guilt or discomfort about conquest and population control; reframing destruction as economic necessity and artisan preservation as humanistic rather than exploitative",
+          "text_preview": "Tem\u00fcjin integrated skilled artisans\u2014engineers, doctors, scribes, translators\u2014fro"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.8,
+          "trigger": "conflict with Begter over resources and hierarchy",
+          "protected_from": "guilt over fratricide; violation of kinship norms",
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "period": "",
+          "strength": 0.85,
+          "trigger": "public resistance to Mongol authority",
+          "protected_from": "recognition of mass killing as potentially illegitimate or morally problematic",
+          "text_preview": "Tem\u00fcjin ordered the destruction of cities including Merv, Nishapur, and Urgench,"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.6,
+          "trigger": "the sacrifice of B\u00f6rte's only dowry",
+          "protected_from": "guilt about using his wife's asset for personal gain; awareness that he is placing her in economic vulnerability",
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "adulthood (30+)",
+          "strength": 0.6,
+          "trigger": "need to inflict psychological conditioning on warriors without moral justification",
+          "protected_from": "guilt or doubt about instrumentalizing human subjects",
+          "text_preview": "Tem\u00fcjin systematically habituated his warriors to violence through graduated exp"
+        },
+        {
+          "period": "1190s",
+          "strength": 0.7,
+          "trigger": "betrayal by trusted mentor Toghrul",
+          "protected_from": "rage, humiliation, loss of status through honor-code-driven retaliation",
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.8,
+          "trigger": "need to justify escalating vengeance",
+          "protected_from": "recognition that systematic escalation may exceed proportional response",
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.85,
+          "trigger": "fratricide and violation of family bonds",
+          "protected_from": "guilt, shame, and moral condemnation; reframed as necessary structural action rather than personal murder",
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.6,
+          "trigger": "vulnerability from dependence on allies",
+          "protected_from": "anxiety about lack of autonomous control",
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 17,
+      "triggers": [
+        "Tem\u00fcjin's own outsider status (risen from obscurity, not pure noble blood)",
+        "Identification with Hoelun's strength during crisis",
+        "Jebe's confession of past enmity",
+        "survival necessity to align with her captor",
+        "Recognition of Muqali's complementary strengths (administrative patience)",
+        "need to cement loyalty in subordinates Jebe and Subutai",
+        "pursuit across empire as enforcement of Mongol law",
+        "loss of father and inherited role",
+        "exposure to multiple successful traitors (Toghrul, Jamukha)",
+        "survival alone on steppe",
+        "the murdered envoys as extensions of Tem\u00fcjin himself (they carry his seal, his word)",
+        "loss of Yes\u00fcgei as protector",
+        "powerlessness as child",
+        "Return to mother and need to establish masculine role",
+        "need to understand betrayal and prevent future vulnerability",
+        "recognition of orphans as versions of herself and her children in extremity",
+        "need to consolidate leadership after Yes\u00fcgei's death"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.64,
+      "span": "1162 \u2192 early 13th century",
+      "instances": [
+        {
+          "period": "1162",
+          "strength": 0.7,
+          "trigger": "survival alone on steppe",
+          "protected_from": "total loss of identity by identifying with the steppe itself\u2014becoming as harsh, unforgiving, and powerful as the hostile environment",
+          "text_preview": "Tem\u00fcjin experienced the clan's abandonment as a physical collapse of his world\u2014t"
+        },
+        {
+          "period": "1162-1175",
+          "strength": 0.6,
+          "trigger": "loss of father and inherited role",
+          "protected_from": "loss of identity; identification with father's martial skill patterns allows continuity",
+          "text_preview": "Tem\u00fcjin hunted with his brothers on the steppe, developing the patience, control"
+        },
+        {
+          "period": "pre-1162",
+          "strength": 0.6,
+          "trigger": "survival necessity to align with her captor",
+          "protected_from": "continued alienation and rejection; she may gradually internalize Yes\u00fcgei's values to reduce cognitive dissonance",
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "c. 1170",
+          "strength": 0.6,
+          "trigger": "Return to mother and need to establish masculine role",
+          "protected_from": "Adolescent dependence; aligns self with father's strength (inferred)",
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "1190s-1206",
+          "strength": 0.5,
+          "trigger": "Tem\u00fcjin's own outsider status (risen from obscurity, not pure noble blood)",
+          "protected_from": "Internal doubt about right to override tradition; identification with Subutai's marginal origin enables empathic bond",
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.7,
+          "trigger": "need to cement loyalty in subordinates Jebe and Subutai",
+          "protected_from": "doubt about command authority; identification with their success legitimizes his leadership",
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "1219-1223",
+          "strength": 0.7,
+          "trigger": "pursuit across empire as enforcement of Mongol law",
+          "protected_from": "uncertainty about legitimacy of response by identifying with higher power and justice",
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219",
+          "strength": 0.7,
+          "trigger": "the murdered envoys as extensions of Tem\u00fcjin himself (they carry his seal, his word)",
+          "protected_from": "the vulnerability of sending men into danger; Tem\u00fcjin identifies with the victims to justify his rage",
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "recognition of orphans as versions of herself and her children in extremity",
+          "protected_from": "despair about the cruelty of steppe survival logic",
+          "text_preview": "Hoelun adopted orphans from conquered peoples, including Shigi Qutuqu, raising t"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.65,
+          "trigger": "loss of Yes\u00fcgei as protector",
+          "protected_from": "abandonment anxiety; identifies with father's strength to replace it",
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "career establishment",
+          "strength": 0.6,
+          "trigger": "Jebe's confession of past enmity",
+          "protected_from": "continued othering; aligns Jebe with Tem\u00fcjin's group identity",
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        },
+        {
+          "period": "1200s",
+          "strength": 0.55,
+          "trigger": "Recognition of Muqali's complementary strengths (administrative patience)",
+          "protected_from": "Tem\u00fcjin's own limitations; by identifying and elevating those with capacities he lacks, he expands his effective self and reduces conscious awareness of his deficits",
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        },
+        {
+          "period": "1190s",
+          "strength": 0.6,
+          "trigger": "need to understand betrayal and prevent future vulnerability",
+          "protected_from": "sense of powerlessness; identifies with Toghrul's perspective (how he was manipulated) to regain sense of control",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "strength": 0.7,
+          "trigger": "need to consolidate leadership after Yes\u00fcgei's death",
+          "protected_from": "vulnerability and loss of paternal protection",
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "period": "1170s-1180s",
+          "strength": 0.65,
+          "trigger": "Identification with Hoelun's strength during crisis",
+          "protected_from": "Sense of complete helplessness",
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.7,
+          "trigger": "powerlessness as child",
+          "protected_from": "continued identification with victim role",
+          "text_preview": "Tem\u00fcjin's father's death unraveled his childhood, instilling a fear of structura"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.7,
+          "trigger": "exposure to multiple successful traitors (Toghrul, Jamukha)",
+          "protected_from": "recognition of own vulnerability to manipulation",
+          "text_preview": "Tem\u00fcjin's response to the envoy killings demonstrates a formative pattern rooted"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 13,
+      "triggers": [
+        "need to function despite trauma",
+        "contradictions between his own origins (born of kidnapping) and his prohibition on kidnapping; between mandated tolerance and willingness to depopulate cities",
+        "tension between absolute worldly authority and admitted spiritual ignorance",
+        "need to maintain discipline and strategic focus over two years",
+        "conflict between personal affection and political necessity",
+        "need to function in new household while traumatized",
+        "need to function as Tem\u00fcjin's wife while carrying the trauma of violation",
+        "trauma of bride-theft and ongoing marital captivity",
+        "conflict between his core value (loyalty/anda) and his practical need (preserve followers)",
+        "distinction between private belief and public resistance",
+        "treating cities as military targets vs. inhabited populations",
+        "Coexistence of sincere spiritual humility and supreme worldly confidence",
+        "need to function and plan escape despite acute distress"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.72,
+      "span": "1162 \u2192 early 13th century",
+      "instances": [
+        {
+          "period": "1162",
+          "strength": 0.65,
+          "trigger": "need to function despite trauma",
+          "protected_from": "ongoing dysregulation by isolating the terror into a sealed cognitive chamber and operating from a survival-logic layer",
+          "text_preview": "Tem\u00fcjin experienced the clan's abandonment as a physical collapse of his world\u2014t"
+        },
+        {
+          "period": "1162-1177",
+          "strength": 0.7,
+          "trigger": "trauma of bride-theft and ongoing marital captivity",
+          "protected_from": "integration of violated autonomy with current functional role",
+          "text_preview": "Tem\u00fcjin's mother Hoelun managed the household with fierce competence despite her"
+        },
+        {
+          "period": "pre-1162",
+          "strength": 0.7,
+          "trigger": "need to function in new household while traumatized",
+          "protected_from": "overwhelming grief and loss; allows her to perform wifely duties while dissociated from emotional reality",
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "c. 1169-1170",
+          "strength": 0.6,
+          "trigger": "need to function and plan escape despite acute distress",
+          "protected_from": "total psychological collapse; separating emotional pain from survival calculations",
+          "text_preview": "Tem\u00fcjin was captured by the Tayichi'ud under Targutai Kiriltugh and held in a wo"
+        },
+        {
+          "period": "1187",
+          "strength": 0.7,
+          "trigger": "conflict between his core value (loyalty/anda) and his practical need (preserve followers)",
+          "protected_from": "guilt by separating emotional bond (anda remains sacred) from political action (separation is necessary)",
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1202",
+          "strength": 0.6,
+          "trigger": "conflict between personal affection and political necessity",
+          "protected_from": "paralysis by separating emotional cost from strategic logic",
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "1206-1227",
+          "strength": 0.8,
+          "trigger": "contradictions between his own origins (born of kidnapping) and his prohibition on kidnapping; between mandated tolerance and willingness to depopulate cities",
+          "protected_from": "discomfort with moral incoherence across different domains",
+          "text_preview": "Tem\u00fcjin implemented religious tolerance across the Mongol Empire, protecting Chr"
+        },
+        {
+          "period": "early adulthood",
+          "strength": 0.7,
+          "trigger": "need to function as Tem\u00fcjin's wife while carrying the trauma of violation",
+          "protected_from": "overwhelming distress that would paralyze her",
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.75,
+          "trigger": "treating cities as military targets vs. inhabited populations",
+          "protected_from": "dissonance between strategic necessity and human cost",
+          "text_preview": "During the Khwarezmian campaign, Tem\u00fcjin systematically destroyed cities in sequ"
+        },
+        {
+          "period": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)",
+          "strength": 0.7,
+          "trigger": "tension between absolute worldly authority and admitted spiritual ignorance",
+          "protected_from": "cognitive dissonance between invulnerability and humility",
+          "text_preview": "Tem\u00fcjin engaged in extended philosophical conversations with Taoist sage Qiu Chu"
+        },
+        {
+          "period": "",
+          "strength": 0.9,
+          "trigger": "Coexistence of sincere spiritual humility and supreme worldly confidence",
+          "protected_from": "Cognitive dissonance between deference to Tengri and absolute dominance over human affairs",
+          "text_preview": "Tem\u00fcjin established religious tolerance as active governance policy, exempting r"
+        },
+        {
+          "period": "",
+          "strength": 0.8,
+          "trigger": "distinction between private belief and public resistance",
+          "protected_from": "cognitive dissonance between tolerance for internal diversity and intolerance for external defiance",
+          "text_preview": "Tem\u00fcjin ordered the destruction of cities including Merv, Nishapur, and Urgench,"
+        },
+        {
+          "period": "early 13th century",
+          "strength": 0.75,
+          "trigger": "need to maintain discipline and strategic focus over two years",
+          "protected_from": "emotional flooding or loss of executive function",
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "captivity is shameful and status-diminishing in tribal hierarchy",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "c. 1170",
+          "confidence": 0.8,
+          "cognitive_kind": "assumption",
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "event": "reinforced",
+          "period": "c. 1170",
+          "resistance": 0.7,
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        }
+      ],
+      "span": "c. 1170 \u2192 c. 1170"
+    },
+    {
+      "belief": "political power requires the elimination of rivals, even those once beloved",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1202",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "event": "reinforced",
+          "period": "1202",
+          "resistance": 0.9,
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        }
+      ],
+      "span": "1202 \u2192 1202"
+    },
+    {
+      "belief": "every person contains a mixture of capacity and cowardice, and the right structure can draw out capacity while suppressi",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1190s-1206",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Tem\u00fcjin elevated Bo'orchu, who had helped him recover stolen horses in youth, to"
+        },
+        {
+          "event": "extraction",
+          "period": "1200s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        }
+      ],
+      "span": "1190s-1206 \u2192 1200s"
+    },
+    {
+      "belief": "merit can overcome cultural hierarchy",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1190s-1206",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        },
+        {
+          "event": "reinforced",
+          "period": "1190s-1206",
+          "resistance": 0.9,
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        }
+      ],
+      "span": "1190s-1206 \u2192 1190s-1206"
+    },
+    {
+      "belief": "the structure i have built is fragile and can unravel suddenly, as it did after my father's death",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1206",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Upon his coronation, Tem\u00fcjin experienced deep satisfaction from achieving a deca"
+        },
+        {
+          "event": "reinforced",
+          "period": "1206",
+          "resistance": 0.9,
+          "text_preview": "Upon his coronation, Tem\u00fcjin experienced deep satisfaction from achieving a deca"
+        }
+      ],
+      "span": "1206 \u2192 1206"
+    },
+    {
+      "belief": "no refuge can protect those who betray me",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1219-1223",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "event": "reinforced",
+          "period": "1219-1223",
+          "resistance": 0.9,
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        }
+      ],
+      "span": "1219-1223 \u2192 1219-1223"
+    },
+    {
+      "belief": "fraternal solidarity is the only asset we possess for survival",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "event": "reinforced",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "resistance": 0.9,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        }
+      ],
+      "span": "post-Yes\u00fcgei's death (c. 1180s) \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    },
+    {
+      "belief": "enemies can become loyal followers through honesty and demonstrated courage",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "career establishment",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        },
+        {
+          "event": "reinforced",
+          "period": "career establishment",
+          "resistance": 0.7,
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        }
+      ],
+      "span": "career establishment \u2192 career establishment"
+    },
+    {
+      "belief": "if a man can kill mongol envoys and suffer no consequences, then mongol guarantees are worthless",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "early 13th century",
+          "confidence": 0.95,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "event": "extraction",
+          "period": "early 13th century",
+          "confidence": 0.9,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        }
+      ],
+      "span": "early 13th century \u2192 early 13th century"
+    },
+    {
+      "belief": "i cannot rely on others' loyalty; i must build independent military power",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1190s",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "event": "reinforced",
+          "period": "1190s",
+          "resistance": 0.95,
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        }
+      ],
+      "span": "1190s \u2192 1190s"
+    },
+    {
+      "belief": "incentivized workers produce superior results to coerced workers",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1190s-1220s",
+          "confidence": 0.9,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin integrated skilled artisans\u2014engineers, doctors, scribes, translators\u2014fro"
+        },
+        {
+          "event": "reinforced",
+          "period": "1190s-1220s",
+          "resistance": 0.85,
+          "text_preview": "Tem\u00fcjin integrated skilled artisans\u2014engineers, doctors, scribes, translators\u2014fro"
+        }
+      ],
+      "span": "1190s-1220s \u2192 1190s-1220s"
+    },
+    {
+      "belief": "hierarchy within family is determined by willingness to use lethal force",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "event": "reinforced",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "resistance": 0.9,
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        }
+      ],
+      "span": "post-Yes\u00fcgei's death (c. 1180s) \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    },
+    {
+      "belief": "the tribal system's structural instability, not individual malice, causes betrayal",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1190s",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "event": "reinforced",
+          "period": "1190s",
+          "resistance": 0.85,
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        }
+      ],
+      "span": "1190s \u2192 1190s"
+    },
+    {
+      "belief": "violence without structure is wasteful; violence must serve the goal of establishing order",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "confidence": 0.85,
+          "cognitive_kind": "assumption",
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        },
+        {
+          "event": "reinforced",
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "resistance": 0.9,
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        }
+      ],
+      "span": "post-Yes\u00fcgei's death (c. 1180s) \u2192 post-Yes\u00fcgei's death (c. 1180s)"
+    },
+    {
+      "belief": "alliance-based armies are fragile because they depend on voluntary participation",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "early adulthood",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        },
+        {
+          "event": "reinforced",
+          "period": "early adulthood",
+          "resistance": 0.75,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ],
+      "span": "early adulthood \u2192 early adulthood"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "Yes\u00fcgei",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "pre-1162 \u2192 1162",
+      "points": [
+        {
+          "period": "pre-1162",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "1162-1177",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "1162",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei captured and named his son after a Tatar warrior enemy,"
+        },
+        {
+          "period": "1162",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Yes\u00fcgei was poisoned by Tatars during a feast on his journey home from arranging"
+        }
+      ]
+    },
+    {
+      "other_agent": "B\u00f6rte",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1162 \u2192 adulthood",
+      "points": [
+        {
+          "period": "1162",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "unknown",
+          "domain": "experience",
+          "text_preview": "At age nine, Tem\u00fcjin was betrothed to B\u00f6rte, daughter of Dei Sechen of the Onggi"
+        },
+        {
+          "period": "early adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin lived with Dei Sechen's family during his betrothal to B\u00f6rte, coming to "
+        },
+        {
+          "period": "early adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "early adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        },
+        {
+          "period": "early adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin resolved after B\u00f6rte's recovery that he would never again depend on the "
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin consulted B\u00f6rte on matters of strategy and listened to her counsel, foll"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "B\u00f6rte told Tem\u00fcjin to leave Jamukha's camp, and he listened to her strategic cou"
+        }
+      ]
+    },
+    {
+      "other_agent": "Hoelun",
+      "trajectory_type": "relationship",
+      "interactions": 8,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "1162-1175 \u2192 adulthood",
+      "points": [
+        {
+          "period": "1162-1175",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin hunted with his brothers on the steppe, developing the patience, control"
+        },
+        {
+          "period": "c. 1170",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "1206-1227",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin prohibited the kidnapping of women in the Yasa, motivated in part by his"
+        },
+        {
+          "period": "early manhood, pre-unification era (estimated 1170s-1180s CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin and Hoelun's relationship fractured when she condemned his killing of Be"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "early adulthood onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin learned from Hoelun's example of surviving kidnapping, widowhood, and ab"
+        },
+        {
+          "period": "early adulthood onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin generalised from Hoelun's trustworthiness as a woman to the broader prin"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Hoelun adopted Tatar orphans over Tem\u00fcjin's objection, bringing enemies' childre"
+        }
+      ]
+    },
+    {
+      "other_agent": "Tayichi'ud",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1162 \u2192 1170s-1180s",
+      "points": [
+        {
+          "period": "1162",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Following Yes\u00fcgei's death, the relationship between Tem\u00fcjin's family and the Tay"
+        },
+        {
+          "period": "1160s-1170s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "formative-experience",
+          "text_preview": "Tem\u00fcjin was abandoned by the Tayichi'ud in youth, and this trauma became the vis"
+        },
+        {
+          "period": "1170s-1180s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        }
+      ]
+    },
+    {
+      "other_agent": "Begter",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "post-Yes\u00fcgei's death (c. 1180s) \u2192 post-Yes\u00fcgei's death (c. 1180s)",
+      "points": [
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin's killing of Begter was fundamentally about refusing subordination and a"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin demonstrated exceptional ability to read Begter's true intentions accura"
+        }
+      ]
+    },
+    {
+      "other_agent": "Tem\u00fcjin",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "c. 1169-1170 \u2192 adulthood",
+      "points": [
+        {
+          "period": "c. 1169-1170",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Sorqan Shira, a Tayichi'ud herder, risked his life and family's safety to hide T"
+        },
+        {
+          "period": "1187",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Jamukha boiled seventy captured warriors alive in cauldrons after his military v"
+        },
+        {
+          "period": "1229-1241",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "\u00d6gedei proved to be the competent, diplomatic administrator Tem\u00fcjin had chosen a"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "early adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "B\u00f6rte accepted Tem\u00fcjin's gift of her cloak to Toghrul without recorded complaint"
+        },
+        {
+          "period": "early adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hoelun adopted orphans from conquered peoples, including Shigi Qutuqu, raising t"
+        }
+      ]
+    },
+    {
+      "other_agent": "Chagatai",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1227 \u2192 adulthood",
+      "points": [
+        {
+          "period": "1227",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The uncertain paternity of Jochi created lasting doubt about his legitimacy; Cha"
+        }
+      ]
+    },
+    {
+      "other_agent": "Jochi",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "1227 \u2192 adulthood",
+      "points": [
+        {
+          "period": "1227",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The relationship between Tem\u00fcjin and Jochi deteriorated into suspicion and possi"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Despite the doubt about Jochi's paternity, Tem\u00fcjin publicly acknowledged him as "
+        }
+      ]
+    },
+    {
+      "other_agent": "Jamukha",
+      "trajectory_type": "relationship",
+      "interactions": 11,
+      "overall_quality": "MIXED",
+      "trust_direction": "growing",
+      "span": "1182-1187 \u2192 childhood",
+      "points": [
+        {
+          "period": "1182-1187",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "After the Merkit rescue, Tem\u00fcjin and Jamukha shared a camp, riding together and "
+        },
+        {
+          "period": "1187",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1187",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin separated from Jamukha quietly and stealthily during the night rather th"
+        },
+        {
+          "period": "1187",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1187",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin learned that gratuitous cruelty repels the uncommitted and that violence"
+        },
+        {
+          "period": "1187-1202",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "A mutual theory of mind failure occurred between Tem\u00fcjin and Jamukha: Tem\u00fcjin as"
+        },
+        {
+          "period": "1202",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "After capturing Jamukha, Tem\u00fcjin offered reconciliation: be my anda again, ride "
+        },
+        {
+          "period": "1202",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "1202+",
+          "quality": "POSITIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin loved Jamukha in the steppe sense of a bond forged through shared risk, "
+        },
+        {
+          "period": "1202+",
+          "quality": "POSITIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin's private sorrow after executing Jamukha was profound and unperformed: h"
+        },
+        {
+          "period": "childhood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin and Jamukha swore the anda oath as boys, mixing blood and exchanging gif"
+        }
+      ]
+    },
+    {
+      "other_agent": "Subutai",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1190s-1206 \u2192 career development",
+      "points": [
+        {
+          "period": "1190s-1206",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        },
+        {
+          "period": "early-to-mid career",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin recognised predatory intelligence in the young Subutai from the Uriankha"
+        },
+        {
+          "period": "career development",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin's relationship with Subutai was marked by extraordinary trust\u2014granting h"
+        }
+      ]
+    },
+    {
+      "other_agent": "Toghrul",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1190s \u2192 1190s",
+      "points": [
+        {
+          "period": "1190s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Toghrul, Tem\u00fcjin's powerful patron and father figure, betrayed him by allowing h"
+        },
+        {
+          "period": "1190s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "1190s onwards",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin learned from Toghrul's betrayal that familial anxiety corrupts judgment "
+        },
+        {
+          "period": "1190s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        }
+      ]
+    },
+    {
+      "other_agent": "Muhammad II",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1219 \u2192 1219-1223",
+      "points": [
+        {
+          "period": "1219",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1219-1223",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219-1223",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        }
+      ]
+    },
+    {
+      "other_agent": "Shigi Qutuqu",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1190s-1200s \u2192 1190s",
+      "points": [
+        {
+          "period": "1190s-1200s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "1200s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin instructed Shigi Qutuqu to establish a written legal register on blue-co"
+        },
+        {
+          "period": "1190s-1200s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin integrated defeated enemies' children, including Shigi Qutuqu, into his "
+        },
+        {
+          "period": "1190s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hoelun raised Shigi Qutuqu as her own son after he was found as a Tatar foundlin"
+        }
+      ]
+    },
+    {
+      "other_agent": "Qiu Chuji",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan) \u2192 mid-13th century (Mongol Empire period)",
+      "points": [
+        {
+          "period": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin engaged in extended philosophical conversations with Taoist sage Qiu Chu"
+        },
+        {
+          "period": "mid-13th century (Mongol Empire period)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Tem\u00fcjin's faith in Tengri was experiential and prayer-based, interpreting natura"
+        }
+      ]
+    },
+    {
+      "other_agent": "Jebe",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "career establishment \u2192 career establishment",
+      "points": [
+        {
+          "period": "career establishment",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        },
+        {
+          "period": "career establishment",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin responded to Jebe's confession by declaring that honesty about disloyalt"
+        },
+        {
+          "period": "career establishment",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Tem\u00fcjin's relationship with Jebe transformed from enemy to trusted officer when "
+        }
+      ]
+    },
+    {
+      "other_agent": "Shah Muhammad II",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "early 13th century \u2192 early 13th century",
+      "points": [
+        {
+          "period": "early 13th century",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The killing and mutilation of Mongol envoys triggered intense rage in Tem\u00fcjin \u2014 "
+        },
+        {
+          "period": "early 13th century",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        },
+        {
+          "period": "early 13th century",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "early 13th century",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The killing of Mongol envoys and mutilation of a diplomat by Shah Muhammad II co"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Hoelun",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1162 \u2192 childhood/early adulthood",
+      "points": [
+        {
+          "period": "1162",
+          "attribution": "Tem\u00fcjin may infer that his mother feels despair but is determined to survive; she is the only ally left",
+          "accuracy": "likely",
+          "confidence": 0.7,
+          "text_preview": "Following Yes\u00fcgei's death, the Tayichi'ud clan under Targutai Kiriltugh and othe"
+        },
+        {
+          "period": "1162-1175",
+          "attribution": "She needs me to survive; my skill is the difference between family survival and family death",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin hunted with his brothers on the steppe, developing the patience, control"
+        },
+        {
+          "period": "c. 1170",
+          "attribution": "She will welcome her son back with protective care and support his recovery of status",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin escaped from the wooden cangue and captivity, returning to his mother Ho"
+        },
+        {
+          "period": "childhood/early adulthood",
+          "attribution": "She believes that my killing of Begter is an act of internal division that weakens the whole; she believes her moral authority to judge this act is absolute and legitimate; she believes that unity and collective survival override individual advancement.",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        }
+      ]
+    },
+    {
+      "target": "Yes\u00fcgei",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1162-1177 \u2192 early adulthood",
+      "points": [
+        {
+          "period": "1162-1177",
+          "attribution": "Yes\u00fcgei understands that his power is fragile and depends on Toghrul's continued goodwill; he must manage this relationship carefully or risk loss of status",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "pre-1162",
+          "attribution": "He sees me as a desirable prize to be taken, not as a person with prior commitments or feelings. He believes his strength entitles him to possess me.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin's mother Hoelun was kidnapped from her Merkit husband by Yes\u00fcgei during "
+        },
+        {
+          "period": "1162",
+          "attribution": "He believed the negotiations were successful and his safe passage was assured",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Yes\u00fcgei was poisoned by Tatars during a feast on his journey home from arranging"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "attribution": "He would have protected us had he lived; his death was not voluntary abandonment",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "In the desperate years after Yes\u00fcgei's death, Tem\u00fcjin and his family faced starv"
+        },
+        {
+          "period": "1170s-1180s",
+          "attribution": "He believed his status would protect us after his death, but he was wrong \u2014 status dies with the man.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "Father acted without regard for consequences his theft would have on future generations; he created this curse",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        }
+      ]
+    },
+    {
+      "target": "Toghrul",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 8,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1162-1177 \u2192 early adulthood",
+      "points": [
+        {
+          "period": "1162-1177",
+          "attribution": "Toghrul tolerates the alliance with Yes\u00fcgei because it serves his interests, not because of binding obligation; he could withdraw at any time",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin's father Yes\u00fcgei held his position through personal charisma and a netwo"
+        },
+        {
+          "period": "1190s",
+          "attribution": "Toghrul is aging, uncertain, and susceptible to his son's persuasion; he will choose biological continuity over decades of demonstrated loyalty from his protege",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "Will honor the blood-brother relationship and mobilize forces in response to my call",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "adult military campaigns",
+          "attribution": "He predicts that Toghrul will eventually panic or fragment under the pressure of prolonged indirect attack",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "1190s",
+          "attribution": "Toghrul was deceived by Senggum into believing I am a threat to his power and succession",
+          "accuracy": "likely accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "recognizes both the material value of the cloak and its political significance as a reminder of ancestral bonds; will honor his pledge because the gift is too prestigious to refuse and because honor demands reciprocity",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "1190s",
+          "attribution": "Toghrul acted from systemic pressure (rival tribal interests, structural incentives to betray), not from personal malice or choice",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin's approach to managing Toghrul's betrayal\u2014responding with strategic abso"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "He participated voluntarily out of alliance obligation and personal interest, but could withdraw support if interests diverge",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ]
+    },
+    {
+      "target": "Tem\u00fcjin",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 7,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "c. 1169-1170 \u2192 career establishment",
+      "points": [
+        {
+          "period": "c. 1169-1170",
+          "attribution": "Tem\u00fcjin is a person of worth who deserves freedom; his suffering is undeserved; he will remember this kindness",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Sorqan Shira, a Tayichi'ud herder, risked his life and family's safety to hide T"
+        },
+        {
+          "period": "1187",
+          "attribution": "The text suggests Tem\u00fcjin correctly models that followers will flee *toward* his camp due to Jamukha's cruelty",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Jamukha boiled seventy captured warriors alive in cauldrons after his military v"
+        },
+        {
+          "period": "1229-1241",
+          "attribution": "Tem\u00fcjin foreknew that \u00d6gedei would prove competent and that institutional systems he designed would sustain the empire through the succession transition",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "\u00d6gedei proved to be the competent, diplomatic administrator Tem\u00fcjin had chosen a"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "He will wonder if Jochi is truly his son and will harbor doubt and resentment toward me and the child",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "He will resent the resource cost and the constraint on his authority, but he will ultimately understand and internalize the moral lesson\u2014that women's judgment is trustworthy and that survival requires moral clarity, not just pragmatism.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hoelun adopted orphans from conquered peoples, including Shigi Qutuqu, raising t"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "attribution": "He killed Begter not in self-defense or accident, but to assert dominance and eliminate a rival; he was willing to destroy family unity to establish his own authority",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "career establishment",
+          "attribution": "Tem\u00fcjin would recognize Jebe's courage and skill as assets worth integrating despite prior enmity",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        }
+      ]
+    },
+    {
+      "target": "Jamukha",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 9,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1187 \u2192 early adulthood",
+      "points": [
+        {
+          "period": "1187",
+          "attribution": "Jamukha believes that absolute terror will consolidate his followers' loyalty and prevent defection",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Jamukha boiled seventy captured warriors alive in cauldrons after his military v"
+        },
+        {
+          "period": "1187",
+          "attribution": "Jamukha intends to assert superiority and hierarchy over Tem\u00fcjin through the cryptic camp remark",
+          "accuracy": "unknown",
+          "confidence": 0.3,
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1187",
+          "attribution": "Jamukha will accept practical accommodation and continue as a stable rival or subordinate if I withdraw my forces peacefully",
+          "accuracy": "inaccurate",
+          "confidence": 0.7,
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1187",
+          "attribution": "Jamukha views the quiet departure as cowardice or betrayal rather than strategic repositioning",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "1202",
+          "attribution": "He is a rival whose capture is significant; Tem\u00fcjin views him as a threat but distinct from the followers",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Jamukha was eventually captured by his own followers, who brought him bound to T"
+        },
+        {
+          "period": "1202",
+          "attribution": "Jamukha desired to die with spiritual integrity preserved, fearing that bloodshed would damage his soul in the afterlife, and trusted Tem\u00fcjin to honor this wish",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "1202",
+          "attribution": "Jamukha accepted his defeat and death as inevitable, and sought the best possible outcome given his loss",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin executed Jamukha by wrapping him in felt and breaking his back, honoring"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "Will answer the summons and contribute military strength to the campaign",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin called upon Toghrul and his blood-brother Jamukha to raise a military fo"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "He participated voluntarily out of alliance obligation and personal interest, but could withdraw support if interests diverge",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "The rescue of B\u00f6rte taught Tem\u00fcjin both the power of coordinated military force "
+        }
+      ]
+    },
+    {
+      "target": "B\u00f6rte",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "1187 \u2192 early adulthood",
+      "points": [
+        {
+          "period": "1187",
+          "attribution": "B\u00f6rte interprets Jamukha's remark as a signal of superiority assertion, possibly influenced by her own ambition for Tem\u00fcjin",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Jamukha made a cryptic comment about camp arrangement (horse-herders versus shee"
+        },
+        {
+          "period": "1187",
+          "attribution": "B\u00f6rte's reading of Jamukha's comment as a threat signal is accurate and her counsel to separate is wise",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "The separation from Jamukha triggered a cascade of conflict. Jamukha, betrayed a"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "understands the sacrifice required and accepts it willingly as part of building a shared future; she is a rational partner in this transaction, not merely a victim of it",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin presented B\u00f6rte's sable-fur cloak\u2014her only dowry and his most valuable p"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "She is suffering; she needs rescue; she may blame me for not protecting her",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        }
+      ]
+    },
+    {
+      "target": "followers",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "1202 \u2192 1190s-1206",
+      "points": [
+        {
+          "period": "1202",
+          "attribution": "They chose disloyalty and are inherently dangerous because they betrayed their lord",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Jamukha was eventually captured by his own followers, who brought him bound to T"
+        },
+        {
+          "period": "1190s-1206",
+          "attribution": "They experience the new system as offering direct relationship with Tem\u00fcjin and clearer military duty, replacing ambiguous kinship obligations",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin implemented the decimal system, reorganising followers into cross-tribal"
+        }
+      ]
+    },
+    {
+      "target": "Subutai",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1190s-1206 \u2192 early-to-mid career",
+      "points": [
+        {
+          "period": "1190s-1206",
+          "attribution": "Subutai possesses exceptional cavalry skill and strategic intelligence; deserves recognition and authority",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Tem\u00fcjin promoted Subutai, from the Uriankhai forest people traditionally looked "
+        },
+        {
+          "period": "1219-1223",
+          "attribution": "He is strategically brilliant and loyal, capable of maintaining discipline and logistics across unprecedented distances",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "early-to-mid career",
+          "attribution": "Subutai has predatory intelligence matching Tem\u00fcjin's own, and ambition that will drive him to perform under delegated authority.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin recognised predatory intelligence in the young Subutai from the Uriankha"
+        },
+        {
+          "period": "early-to-mid career",
+          "attribution": "Subutai will interpret delegation to distant campaigns as recognition and trust, motivating loyalty to the principal's interests.",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin recognised predatory intelligence in the young Subutai from the Uriankha"
+        }
+      ]
+    },
+    {
+      "target": "Jebe",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1219-1223 \u2192 career establishment",
+      "points": [
+        {
+          "period": "1219-1223",
+          "attribution": "He is capable of executing complex military operations independently and can be trusted to command loyalty from troops despite distance from central authority",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin orchestrated a 5,000-mile reconnaissance-in-force campaign under Jebe an"
+        },
+        {
+          "period": "career establishment",
+          "attribution": "Jebe understood that Tem\u00fcjin values honesty and military skill, and calculated that confession would position him favorably",
+          "accuracy": "unknown",
+          "confidence": 0.65,
+          "text_preview": "Jebe, a former Tayichi'ud enemy who had shot Tem\u00fcjin's horse in battle, presente"
+        },
+        {
+          "period": "career establishment",
+          "attribution": "Jebe understands that confessing his wound is dangerous but chooses honesty anyway, demonstrating that his character has changed and he is now willing to put his life in Tem\u00fcjin's hands",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin responded to Jebe's confession by declaring that honesty about disloyalt"
+        }
+      ]
+    },
+    {
+      "target": "Muhammad II",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1219-1223 \u2192 1219-1223",
+      "points": [
+        {
+          "period": "1219-1223",
+          "attribution": "The Shah believes he can escape Tem\u00fcjin by fleeing across vast distances and hiding in remote locations within his own empire.",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219-1223",
+          "attribution": "The Shah is desperate, terrified, and experiencing the psychological collapse of believing no refuge exists.",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin pursued Muhammad II across the Khwarezmian Empire as the Shah fled from "
+        },
+        {
+          "period": "1219",
+          "attribution": "Muhammad deliberately murdered the envoys to test or mock Tem\u00fcjin's authority, believing that Tem\u00fcjin could not reach him or would not dare retaliate.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Tem\u00fcjin's murder of Mongol trade envoys by Muhammad II\u2014men travelling under Tem\u00fc"
+        },
+        {
+          "period": "1219-1223",
+          "attribution": "He believes he can challenge Mongol authority with impunity and that the murder of envoys carries acceptable risk",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin's response to the murder of his envoys by Muhammad II was designed to es"
+        }
+      ]
+    },
+    {
+      "target": "Qiu Chuji",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1226-1227 \u2192 ",
+      "points": [
+        {
+          "period": "1226-1227",
+          "attribution": "Qiu Chuji will provide a practical answer about immortality elixirs because Tem\u00fcjin has asked a direct question and expects direct information",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin became intensely preoccupied with death in his later years, recognizing "
+        },
+        {
+          "period": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)",
+          "attribution": "Possesses genuine spiritual wisdom and insight into the nature of immortality and the Tao that is worth traveling thousands of miles to access",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin engaged in extended philosophical conversations with Taoist sage Qiu Chu"
+        },
+        {
+          "period": "mid-13th century (during Tem\u00fcjin's later reign or as Genghis Khan)",
+          "attribution": "Engages in authentic dialogue rather than flattery or performance, treating Tem\u00fcjin as a sincere spiritual seeker",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin engaged in extended philosophical conversations with Taoist sage Qiu Chu"
+        },
+        {
+          "period": "",
+          "attribution": "Qiu Chuji possesses genuine spiritual wisdom about immortality and the Tao that is worth traveling to access and genuinely engage with",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin established religious tolerance as active governance policy, exempting r"
+        }
+      ]
+    },
+    {
+      "target": "Jochi",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "1227 \u2192 early adulthood",
+      "points": [
+        {
+          "period": "1227",
+          "attribution": "He is suffering from public humiliation and questioning of his legitimacy as a tool of Chagatai's ambition",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Chagatai's public cruelty toward Jochi\u2014calling him 'the Merkit bastard'\u2014revealed"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "He will grow up knowing that his legitimacy is questioned and that his birthright is shadowed by doubt",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        }
+      ]
+    },
+    {
+      "target": "\u00d6gedei",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1227 \u2192 1241",
+      "points": [
+        {
+          "period": "1227",
+          "attribution": "He is capable of managing the competing ambitions of his brothers without escalating them into conflict; he has the diplomatic temperament to preserve unity",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin chose \u00d6gedei as his successor\u2014not the most militarily capable, ambitious"
+        },
+        {
+          "period": "1229-1241",
+          "attribution": "\u00d6gedei understood the responsibility of succession and was motivated to honor his father's legacy through effective administration",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "\u00d6gedei proved to be the competent, diplomatic administrator Tem\u00fcjin had chosen a"
+        },
+        {
+          "period": "1241",
+          "attribution": "His death created a power vacuum that descendants could exploit; he may not have established a clear succession plan or successor authority strong enough to hold the empire",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "After \u00d6gedei's death in 1241, the Mongol empire fractured into competing khanate"
+        }
+      ]
+    },
+    {
+      "target": "Merkits",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "early adulthood \u2192 early adulthood",
+      "points": [
+        {
+          "period": "early adulthood",
+          "attribution": "They acted with contempt and cruelty, seeking to humiliate Tem\u00fcjin by violating his wife",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "B\u00f6rte was recovered from the Merkits pregnant with Jochi, a child whose paternit"
+        },
+        {
+          "period": "early adulthood",
+          "attribution": "They see themselves as justified in taking B\u00f6rte as retribution for Yes\u00fcgei's theft of Hoelun; they are exercising clan honor codes",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "The Merkits kidnapped B\u00f6rte from Tem\u00fcjin's camp as retribution for Yes\u00fcgei's ear"
+        }
+      ]
+    },
+    {
+      "target": "Begter",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "childhood/early adulthood \u2192 post-Yes\u00fcgei's death (c. 1180s)",
+      "points": [
+        {
+          "period": "childhood/early adulthood",
+          "attribution": "Tem\u00fcjin does not explicitly attribute mental states to Begter in this passage, though the act of killing him implies a judgment that Begter was a threat to family survival.",
+          "accuracy": "unknown",
+          "confidence": 0.3,
+          "text_preview": "Hoelun cursed Tem\u00fcjin for killing Begter and taught him a lesson about internal "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "attribution": "He was asserting his claim to leadership as the eldest male; he posed a genuine threat to Tem\u00fcjin's status",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hoelun erupted in rage at Tem\u00fcjin and Khasar for killing Begter, calling them wo"
+        },
+        {
+          "period": "adult military campaigns",
+          "attribution": "He assumes Begter cannot adapt to being forced onto unfavorable terrain and will eventually collapse under indirect pressure",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "attribution": "Begter recognizes his lower claim to resources and accepts death without resistance as inevitable consequence of losing the dominance struggle",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin killed his half-brother Begter in a dispute over food and hierarchy, sta"
+        },
+        {
+          "period": "post-Yes\u00fcgei's death (c. 1180s)",
+          "attribution": "Begter viewed Tem\u00fcjin as a competitor and potential threat; Begter understood the stakes of succession but could not be convinced to yield peacefully",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "The murder of Begter was a formative moment establishing Tem\u00fcjin's defining patt"
+        }
+      ]
+    },
+    {
+      "target": "Senggum",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1190s \u2192 1190s",
+      "points": [
+        {
+          "period": "1190s",
+          "attribution": "Senggum fears Tem\u00fcjin's growing power will eclipse his inheritance; he is insecure about his own merit and ability to command respect",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Rather than massacre or scatter the defeated Keraites, Tem\u00fcjin strategically abs"
+        },
+        {
+          "period": "1190s",
+          "attribution": "Senggum deliberately manipulated Toghrul because he sees me as a rival to his own authority and legacy",
+          "accuracy": "likely accurate",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin experienced a severe betrayal by Toghrul, his most powerful patron and f"
+        }
+      ]
+    },
+    {
+      "target": "Muqali",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1200s \u2192 1200s",
+      "points": [
+        {
+          "period": "1200s",
+          "attribution": "Muqali possesses sustained administrative patience, the capacity to manage complex tasks over long periods without losing focus or emotional regulation, and the resilience to administer an occupied territory",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        },
+        {
+          "period": "1200s",
+          "attribution": "Muqali understands that his advancement depends on continued loyal performance and will internalize the meritocratic principle as a personal incentive",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Tem\u00fcjin appointed Muqali to govern northern China, having observed his capacity "
+        }
+      ]
+    },
+    {
+      "target": "Shigi Qutuqu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1190s-1200s \u2192 1190s-1200s",
+      "points": [
+        {
+          "period": "1190s-1200s",
+          "attribution": "He is meticulous, honest, dispassionate, and capable of administering justice without corruption or personal bias",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin appointed Shigi Qutuqu, a Tatar foundling raised by Hoelun, as the empir"
+        },
+        {
+          "period": "1200s",
+          "attribution": "He is meticulous, honest, dispassionate, and capable of executing this vision without corrupting it; he values the law above personal interest",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin instructed Shigi Qutuqu to establish a written legal register on blue-co"
+        },
+        {
+          "period": "1190s-1200s",
+          "attribution": "Capable of honest, impartial judgment; motivated by duty rather than personal gain; worthy of trust with absolute authority over legal records",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Tem\u00fcjin integrated defeated enemies' children, including Shigi Qutuqu, into his "
+        }
+      ]
+    },
+    {
+      "target": "Shah Muhammad II",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "early 13th century \u2192 early 13th century",
+      "points": [
+        {
+          "period": "early 13th century",
+          "attribution": "The Shah believed he could kill Mongol envoys with impunity, underestimating Tem\u00fcjin's response",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin channelled his rage into methodical planning and military strategy, desi"
+        },
+        {
+          "period": "early 13th century",
+          "attribution": "The Shah believes he can kill Mongol envoys with impunity because he thinks Tem\u00fcjin is weak or distant, or because he despises Tem\u00fcjin's authority as illegitimate.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        },
+        {
+          "period": "early 13th century",
+          "attribution": "The Shah is paranoid, refusing to concentrate forces under single commanders, and therefore his empire is structurally vulnerable to a coordinated multi-axis assault.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin spent two years gathering intelligence on the Khwarezmian Empire's geogr"
+        },
+        {
+          "period": "early 13th century",
+          "attribution": "The Shah deliberately and calculatingly attacked Mongol envoys and mutilated a diplomat to insult and challenge Tem\u00fcjin's authority",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "The killing and mutilation of Mongol envoys triggered intense rage in Tem\u00fcjin \u2014 "
+        }
+      ]
+    },
+    {
+      "target": "Tayichi'ud",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "adult military campaigns \u2192 1170s-1180s",
+      "points": [
+        {
+          "period": "adult military campaigns",
+          "attribution": "He believes they will attempt to meet him in direct battle, where they can be defeated by his superior coordination",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Tem\u00fcjin employed identical strategic patterns\u2014patient, indirect methods\u2014against "
+        },
+        {
+          "period": "1170s-1180s",
+          "attribution": "They saw my family as weak and no longer worth supporting; they prioritized their own security over kinship obligation.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Tem\u00fcjin's experience of abandonment by the Tayichi'ud after Yes\u00fcgei's death \u2014 wh"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 24,
+    "defense_patterns": 6,
+    "belief_evolutions": 15,
+    "relationship_trajectories": 16,
+    "tom_developments": 20,
+    "total": 81
+  }
+}

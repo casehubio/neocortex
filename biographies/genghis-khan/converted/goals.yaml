@@ -1,0 +1,1439 @@
+type: goal
+entries:
+- id: goal-build-and-maintain-a-loyal-following
+  name: Build and maintain a loyal following
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.45
+    arousal: 0.48
+    dominance: 0.7
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Learned from father's example that 'power on the steppe was relational,
+    not positional — a man was strong because other men chose to follow him, and they
+    would stop choosing the moment he appeared weak.' This understanding 'would become
+    the foundation of his entire political philosophy.'
+- id: goal-transcend-instability-through-earned-authority
+  name: Transcend instability through earned authority
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: As a child, he experienced that 'the camp could move, the alliances
+    could shift, the world could change while you slept.' He internalized that power
+    must be earned through personal loyalty rather than inherited position, implying
+    a drive to establish stable authority independent of circumstance.
+  dependencies:
+  - ref: Build and maintain a loyal following
+    edge_type: requires
+- id: goal-secure-family-survival-through-sustenance-gathering
+  name: Secure family survival through sustenance gathering
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: stability
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Hoelun kept her children alive through sheer determination. She
+    dug wild onions, gathered crab apples, fished in the Onon River, and hunted marmots
+    with a sharpened stick.
+  dependencies:
+  - ref: Restore family honor and prevent future abandonment
+    edge_type: enables
+- id: goal-develop-hunting-and-survival-mastery-on-the-steppe
+  name: Develop hunting and survival mastery on the steppe
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Temüjin hunted with his brothers, learning the patience of the
+    steppe hunter: the long wait, the controlled breathing, the explosive burst of
+    violence when the moment arrived. He was developing, in the most literal sense,
+    the predator''s relationship to time.'
+  dependencies:
+  - ref: Achieve military dominance through predator-like timing and discipline
+    edge_type: contributes-to
+- id: goal-restore-family-honor-and-prevent-future-abandonment
+  name: Restore family honor and prevent future abandonment
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The abandonment taught him three things that never left him...
+    Only loyalty maintained under pressure is real. Second: the steppe punishes weakness
+    instantly and without appeal. A dead chieftain''s family has no value unless it
+    can fight.'
+- id: goal-build-a-loyalty-based-political-system-to-replace-tribal-con
+  name: Build a loyalty-based political system to replace tribal confederation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'Temüjin would spend his life building a replacement [to the broken
+    tribal system]. First: loyalty given under good conditions means nothing. Only
+    loyalty maintained under pressure is real.'
+  dependencies:
+  - ref: Build and maintain a loyal following
+    edge_type: contributes-to
+- id: goal-achieve-military-dominance-through-predator-like-timing-and-
+  name: Achieve military dominance through predator-like timing and discipline
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The pattern would define his military career. He was developing
+    the predator's relationship to time — long stretches of stillness punctuated by
+    moments of lethal action.
+- id: goal-prove-capability-and-establish-legitimate-leadership-authori
+  name: Prove capability and establish legitimate leadership authority
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: A dead chieftain's family has no value unless it can fight. The
+    steppe punishes weakness instantly and without appeal.
+  dependencies:
+  - ref: Build a loyalty-based political system to replace tribal confederation
+    edge_type: enables
+  - ref: Build a unified tribal confederation
+    edge_type: contributes-to
+  - ref: Recruit and elevate competent administrators based on merit and tested loyalty
+      rather than bloodline
+    edge_type: contributes-to
+- id: goal-establish-uncontested-authority-within-family-group
+  name: Establish uncontested authority within family/group
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.53
+    arousal: 0.53
+    dominance: 0.87
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Temüjin killed Begter because 'Begter, as the eldest male in the
+    camp, was asserting dominance over Temüjin — positioning himself as the head of
+    the family'. 'Temüjin would not accept subordination.' This reveals his core drive
+    to prevent challenges to his authority.
+  associations:
+  - entity_ref: Create legal and structural systems to prevent internal conflict
+    edge_type: preceded-by
+    confidence: null
+- id: goal-create-legal-and-structural-systems-to-prevent-internal-conf
+  name: Create legal and structural systems to prevent internal conflict
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'The pattern described: ''He killed Begter to end a power struggle.
+    He would later create laws that made power struggles unnecessary.'' This shows
+    a strategic evolution from violence to institutional design.'
+  dependencies:
+  - ref: Establish uncontested authority within family/group
+    edge_type: contributes-to
+  - ref: Maintain family/fraternal solidarity as survival asset
+    edge_type: contributes-to
+- id: goal-maintain-family-fraternal-solidarity-as-survival-asset
+  name: Maintain family/fraternal solidarity as survival asset
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Hoelun''s strategic argument: ''in a world where they had nothing,
+    fraternal solidarity was their only asset, and Temüjin had just demonstrated his
+    willingness to destroy it.'' Temüjin ''absorbed Hoelun''s lesson about the cost
+    of internal division'', suggesting he valued this goal but his actions contradicted
+    it.'
+- id: goal-understand-and-accurately-read-other-people-s-intentions
+  name: Understand and accurately read other people's intentions
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: '''He had read Begter accurately — the half-brother was asserting
+    dominance, not merely stealing food'' and ''The precision required accurate reading
+    of other people, and Temüjin was remarkably good at it, better than any of his
+    contemporaries.'''
+  dependencies:
+  - ref: Match response calibration precisely to perceived threat level
+    edge_type: enables
+- id: goal-match-response-calibration-precisely-to-perceived-threat-lev
+  name: Match response calibration precisely to perceived threat level
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''his response was calibrated to the threat he perceived: not punishment
+    but elimination'' and ''a precise matching of response to perceived intention,
+    ruthless when the intention was hostile, generous when it was loyal.'''
+  associations:
+  - entity_ref: Maintain family/fraternal solidarity as survival asset
+    edge_type: opposes
+    confidence: null
+- id: goal-eliminate-threats-to-survival-and-power-decisively
+  name: Eliminate threats to survival and power decisively
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: '''He and Khasar stalked Begter through the grass like hunters stalking
+    a marmot, and shot him with arrows from two sides.'' The killing was deliberate
+    and absolute to remove the threat of Begter''s dominance assertion.'
+  dependencies:
+  - ref: Achieve military dominance through predator-like timing and discipline
+    edge_type: requires
+  - ref: Establish uncontested authority within family/group
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Maintain family/fraternal solidarity as survival asset
+    edge_type: opposes
+    confidence: null
+- id: goal-escape-captivity-and-regain-freedom
+  name: Escape captivity and regain freedom
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Temüjin was held captive by the Tayichi'ud in a wooden cangue. He
+    escaped with help from Sorqan Shira, who hid him in a cart of wool. The passage
+    states 'Temüjin's escape from captivity became one of the foundational stories
+    of his legend.'
+  dependencies:
+  - ref: Survive and endure physical and psychological hardship
+    edge_type: contributes-to
+  - ref: Restore honor and legacy of the Borjigin line
+    edge_type: enables
+- id: goal-survive-and-endure-physical-and-psychological-hardship
+  name: Survive and endure physical and psychological hardship
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: stability
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The passage describes how captivity taught Temüjin 'patience as
+    a survival strategy' and that he 'had to endure — to wait for the moment when
+    the guard's attention lapsed.' This endurance was 'beaten into his nervous system'
+    and became foundational to his character.
+  dependencies:
+  - ref: Develop mastery over emotional impulse and timing
+    edge_type: contributes-to
+- id: goal-develop-mastery-over-emotional-impulse-and-timing
+  name: Develop mastery over emotional impulse and timing
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The passage explains that Temüjin learned 'that the impulse to act
+    immediately was itself a threat' and developed 'a predator's relationship to timing
+    — the ability to hold still when every instinct screamed for movement.' The lesson
+    was 'beaten into his nervous system' through enforced stillness during captivity.
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: enables
+- id: goal-build-a-trust-based-leadership-model-based-on-demonstrated-l
+  name: Build a trust-based leadership model based on demonstrated loyalty
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The passage states: ''Temüjin''s trust model operated on a strict
+    economy of demonstrated loyalty: one act of genuine help, performed under risk,
+    earned permanent favour. The reverse was equally strict: one act of betrayal,
+    regardless of prior loyalty, earned permanent destruction.'' This is exemplified
+    by his later reward of Sorqan Shira ''lavishly, granting him privileges and exemptions.'''
+  dependencies:
+  - ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: decomposes-into
+  - ref: Build an empire based on merit over hereditary privilege
+    edge_type: contributes-to
+- id: goal-restore-honor-and-legacy-of-the-borjigin-line
+  name: Restore honor and legacy of the Borjigin line
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Temüjin was paraded as a trophy meant to demonstrate 'that the Borjigin
+    line was broken, that the memory of Yesügei offered no protection.' His escape
+    and subsequent rebuilding implicitly represent an effort to restore his family's
+    standing and honor.
+  dependencies:
+  - ref: Build a trust-based leadership model based on demonstrated loyalty
+    edge_type: contributes-to
+- id: goal-build-a-permanent-personal-military-force
+  name: Build a permanent personal military force
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: After Börte's kidnapping, Temüjin 'resolved that he would never
+    again depend on the goodwill of others for the protection of what was his.' He
+    recognized the need for 'soldiers who owed loyalty to him personally, not to tribal
+    affiliations that could shift with the season.'
+  dependencies:
+  - ref: Achieve legitimate succession and family stability
+    edge_type: contributes-to
+- id: goal-secure-and-protect-family-from-external-threats
+  name: Secure and protect family from external threats
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The kidnapping of Börte created 'a wound that never healed' and
+    manifested as 'cold, sustained burn of an injury that demanded not retaliation
+    but annihilation.' This traumatic event transformed his understanding of what
+    he needed to build—protection of family became a core driving force.
+  dependencies:
+  - ref: Rescue Börte from Merkit captors
+    edge_type: decomposes-into
+- id: goal-achieve-legitimate-succession-and-family-stability
+  name: Achieve legitimate succession and family stability
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The doubt surrounding Jochi's paternity created 'one of the structural
+    fractures of the empire.' Despite Temüjin acknowledging and defending Jochi publicly,
+    'the doubt persisted, and it shaped the succession in ways that Temüjin could
+    not fully control.'
+- id: goal-establish-enduring-partnership-with-b-rte
+  name: Establish enduring partnership with Börte
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The passage describes Temüjin's marriage as 'both a political alliance
+    and a genuine attachment.' He 'knew her as a person, not merely as a political
+    asset.' Her willingness to invest her dowry in his future 'established the foundation
+    of a partnership that would endure for decades.'
+  dependencies:
+  - ref: Secure and protect family from external threats
+    edge_type: enables
+  - ref: Achieve legitimate succession and family stability
+    edge_type: contributes-to
+- id: goal-secure-strategic-alliance-with-toghrul-khan
+  name: Secure strategic alliance with Toghrul Khan
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Temüjin presented Börte's sable-fur cloak 'to Toghrul, the khan
+    of the Keraites and his father's old anda, as a gift and a reminder of the bond
+    between their families. Toghrul accepted...and pledged to support Temüjin as a
+    vassal ally.'
+  dependencies:
+  - ref: Rescue Börte from Merkit captors
+    edge_type: contributes-to
+- id: goal-rescue-b-rte-from-merkit-captors
+  name: Rescue Börte from Merkit captors
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.05
+    arousal: 0.71
+    dominance: 0.11
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: After the Merkits kidnapped Börte, 'He called on Toghrul and his
+    anda Jamukha...and together they raised a force that attacked the Merkit camps.
+    Börte was recovered.'
+  dependencies:
+  - ref: Overcome dependence on others' goodwill
+    edge_type: contributes-to
+  - ref: Achieve retribution against the Merkits
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Build a permanent personal military force
+    edge_type: inspires
+    confidence: null
+- id: goal-overcome-dependence-on-others-goodwill
+  name: Overcome dependence on others' goodwill
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''If they had refused, Börte would have been lost forever. Temüjin
+    resolved that he would never again depend on the goodwill of others for the protection
+    of what was his.'''
+  dependencies:
+  - ref: Build a permanent personal military force
+    edge_type: contributes-to
+- id: goal-achieve-retribution-against-the-merkits
+  name: Achieve retribution against the Merkits
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The passage describes Temüjin's response to the abduction as 'controlled
+    fury' that represented 'the cold, sustained burn of an injury that demanded not
+    retaliation but annihilation.' 'The Merkit camps were destroyed' in the rescue
+    operation.
+- id: goal-maintain-intimate-bond-with-jamukha-as-an-equal
+  name: Maintain intimate bond with Jamukha as an equal
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Temüjin 'felt something rare in his experience — the pleasure of
+    an equal, a companion who neither served nor commanded but simply matched.' They
+    shared camps, rode together, and slept under the same blanket.
+- id: goal-avoid-direct-confrontation-in-interpersonal-conflict
+  name: Avoid direct confrontation in interpersonal conflict
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: When conflict with Jamukha arose, 'He separated his camp from Jamukha's
+    during the night, taking with him the followers who had attached themselves to
+    his rising reputation. The departure was quiet, almost stealthy — not a confrontation
+    but an avoidance, the same pattern of withdrawing from conflict that characterised
+    his responses to interpersonal threat throughout his life.'
+- id: goal-exercise-strategic-control-through-measured-violence
+  name: Exercise strategic control through measured violence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Temüjin 'understood instinctively that gratuitous cruelty repelled
+    the uncommitted — that violence had to serve a visible purpose, or it became merely
+    terrifying.' He executed Jamukha's betraying followers and granted Jamukha's request
+    for bloodless execution to preserve dignity.
+- id: goal-secure-loyalty-through-reliability-and-demonstrated-competen
+  name: Secure loyalty through reliability and demonstrated competence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Temüjin 'earned loyalty through reliability rather than charm' and
+    demonstrated superior strategic judgment in contrast to Jamukha, whose 'military
+    victory was undermined by a strategic error that Temüjin would never have made.'
+- id: goal-offer-reconciliation-to-former-rivals-within-unified-system
+  name: Offer reconciliation to former rivals within unified system
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'After defeating Jamukha''s allies, Temüjin ''offered Jamukha reconciliation:
+    be my anda again, ride beside me, and I will forget everything.'' This demonstrates
+    belief in a system where former rivals could coexist, though Jamukha rejected
+    it.'
+- id: goal-preserve-social-bonds-and-honor-through-proper-ritual
+  name: Preserve social bonds and honor through proper ritual
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Temüjin executed Jamukha's betraying followers to prevent precedent
+    of betrayal, and granted Jamukha's request for bloodless execution 'by Mongol
+    custom' to 'preserve the dignity of his soul,' reflecting deep commitment to honoring
+    bonds and proper conduct.
+- id: goal-understand-and-accommodate-the-psychology-of-rivals
+  name: Understand and accommodate the psychology of rivals
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Temüjin 'assumed Jamukha would accept practical accommodation' and
+    failed to recognize that Jamukha's pride made reconciliation 'structurally impossible.'
+    This reflects an underlying aspiration to understand others' motivations.
+- id: goal-implement-the-decimal-organizational-system
+  name: Implement the decimal organizational system
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: The key innovation was the decimal system. Temüjin reorganised his
+    followers into units of ten, hundred, thousand, and ten thousand (tümen), cutting
+    across tribal lines.
+  dependencies:
+  - ref: Eliminate structures that suppress talent through hereditary privilege
+    edge_type: contributes-to
+  - ref: Build a trust-based leadership model based on demonstrated loyalty
+    edge_type: enables
+- id: goal-draw-out-human-capacity-through-proper-structure
+  name: Draw out human capacity through proper structure
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Temüjin believed — and the evidence suggests the belief was genuine,
+    not merely strategic — that every person contained a mixture of capacity and cowardice,
+    and that the right structure could draw out the capacity while suppressing the
+    cowardice.
+  dependencies:
+  - ref: Build an empire based on merit over hereditary privilege
+    edge_type: contributes-to
+- id: goal-assess-and-understand-individual-capacity-through-observatio
+  name: Assess and understand individual capacity through observation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He watched his followers the way he had watched prey as a hunter
+    — noting who moved first, who held still, who flinched, who adapted. The watching
+    was constant and meticulous, and the conclusions he drew from it were remarkably
+    accurate.
+  dependencies:
+  - ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: enables
+- id: goal-eliminate-structures-that-suppress-talent-through-hereditary
+  name: Eliminate structures that suppress talent through hereditary privilege
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: If the right structure could draw out capacity, the wrong structure
+    — the tribal system — was actively suppressing it. The tribes were not merely
+    obsolete; they were engines of waste, squandering talent through birth-privilege.
+  dependencies:
+  - ref: Build an empire based on merit over hereditary privilege
+    edge_type: enables
+  associations:
+  - entity_ref: Eliminate structures that suppress talent through hereditary privilege
+    edge_type: exemplifies
+    confidence: null
+- id: goal-achieve-universal-rule-and-legitimacy
+  name: Achieve universal rule and legitimacy
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Temüjin was proclaimed Genghis Khan at the khuriltai after decades
+    of effort; the ceremony 'transformed Temüjin from a successful warlord into a
+    legitimate sovereign.' The passage notes 'the deep, low-arousal satisfaction of
+    a goal achieved after decades of effort.'
+  dependencies:
+  - ref: Establish institutional governance systems independent of personal authority
+    edge_type: requires
+  - ref: Establish order and stability across the steppe
+    edge_type: requires
+- id: goal-establish-order-and-stability-across-the-steppe
+  name: Establish order and stability across the steppe
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.42
+    arousal: 0.5
+    dominance: 0.73
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The Yasa codified 'the rules of Mongol governance' operating on
+    a principle of 'order over chaos.' The passage states this reflected 'lessons
+    the steppe had beaten into him,' indicating a thematic commitment to replacing
+    chaos with systematic order.
+- id: goal-implement-merit-based-advancement-over-hereditary-privilege
+  name: Implement merit-based advancement over hereditary privilege
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The Yasa operated on the principle 'merit over birth' and 'required
+    all subjects to serve in the army regardless of birth or tribal affiliation.'
+    The title of Khan itself was 'conferred by assembled leaders' rather than inherited,
+    embodying this value.
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: contributes-to
+- id: goal-promote-religious-tolerance-across-the-empire
+  name: Promote religious tolerance across the empire
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The Yasa 'mandated religious tolerance across the empire.' Christians,
+    Muslims, Buddhists, and Taoists 'all received protection and exemption from taxation.'
+    The passage notes this was 'partly strategic' but 'also genuinely principled,'
+    reflecting Temüjin's insight that 'exclusive loyalty claims...were the source
+    of the steppe's violence.'
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: contributes-to
+- id: goal-prevent-exploitation-of-women-through-kidnapping
+  name: Prevent exploitation of women through kidnapping
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The Yasa 'prohibited the kidnapping of women (an irony, given Hoelun's
+    history, that Temüjin was fully aware of and that may have been part of the motivation).'
+    This suggests personal experience with the harm of kidnapping motivated the prohibition.
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: contributes-to
+- id: goal-mitigate-fragmentation-after-succession
+  name: Mitigate fragmentation after succession
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Fear that 'the death of one man could unravel everything, as his
+    father's death had unraveled his childhood' haunted Temüjin and 'drove the creation
+    of the Yasa.' This fear 'never left him,' suggesting this goal was foundational
+    and enduring.
+- id: goal-build-a-unified-tribal-confederation
+  name: Build a unified tribal confederation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.27
+    arousal: 0.5
+    dominance: 0.38
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Temüjin systematically absorbed defeated tribes (Keraites) into
+    his military units rather than destroying them, converting rivals' assets into
+    his own strength. His sustained military campaigns and strategic marriages demonstrate
+    commitment to confederation-building.
+  dependencies:
+  - ref: Secure loyalty through reliability and demonstrated competence
+    edge_type: requires
+  - ref: Exercise strategic control through measured violence
+    edge_type: requires
+- id: goal-understand-and-exploit-structural-weaknesses-in-tribal-syste
+  name: Understand and exploit structural weaknesses in tribal systems
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The passage states Temüjin 'could read Senggum's insecurity, his
+    petitence, his inability to command respect on his own merit. But the tribal system
+    gave Senggum power anyway...The system was the problem.' This reveals his analytical
+    focus on systemic vulnerabilities.
+  dependencies:
+  - ref: Build a loyalty-based political system to replace tribal confederation
+    edge_type: decomposes-into
+  - ref: Implement merit-based advancement over hereditary privilege
+    edge_type: contributes-to
+- id: goal-maintain-emotional-discipline-and-strategic-focus-despite-be
+  name: Maintain emotional discipline and strategic focus despite betrayal
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'In response to Toghrul''s betrayal, ''He did not rage. He did not
+    monologue about the injustice. What he did was more characteristic and more frightening:
+    he absorbed the Keraites.'' This demonstrates a commitment to channeling emotional
+    pain into strategic action.'
+  dependencies:
+  - ref: Recruit and elevate competent administrators based on merit and tested loyalty
+      rather than bloodline
+    edge_type: enables
+- id: goal-build-a-unified-empire-through-integration-of-skilled-popula
+  name: Build a unified empire through integration of skilled populations
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Skilled artisans — engineers, doctors, scribes, translators — were
+    identified, spared, and put to work in the Mongol administration. He wanted what
+    the settled civilisations had: metalwork, siege engines, writing, medicine. He
+    took these capabilities by taking the people who possessed them, integrating them
+    into his empire as valued subjects.'
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: contributes-to
+  - ref: Incentivize loyalty over coercion in subject populations
+    edge_type: decomposes-into
+- id: goal-transition-from-pastoral-to-advanced-technological-economy
+  name: Transition from pastoral to advanced technological economy
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Temüjin had seen the steppe''s poverty, the limitation of a pastoral
+    economy, and he wanted what the settled civilisations had: metalwork, siege engines,
+    writing, medicine.'
+  dependencies:
+  - ref: Build a unified empire through integration of skilled populations
+    edge_type: enables
+- id: goal-maximize-military-efficiency-through-rational-resource-alloc
+  name: Maximize military efficiency through rational resource allocation
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'The calculus was coldly rational: the destruction of one city saved
+    the need to besiege ten. Temüjin understood this explicitly and explained it to
+    his generals in precisely these terms.'
+- id: goal-incentivize-loyalty-over-coercion-in-subject-populations
+  name: Incentivize loyalty over coercion in subject populations
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'The distinction mattered: a slave works under compulsion; a valued
+    subject works under incentive. Temüjin preferred incentive because he understood
+    that it produced better results.'
+- id: goal-establish-permanent-deterrent-against-violation-of-diplomati
+  name: Establish permanent deterrent against violation of diplomatic sanctity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.13
+    arousal: 0.62
+    dominance: 0.72
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The violation was not merely political; it was personal. The response
+    was not proportionate. It was designed to be disproportionate — to establish,
+    permanently and irrevocably, that the murder of Mongol envoys carried a cost so
+    extreme that no ruler would ever contemplate it again.
+  dependencies:
+  - ref: Extend military capability to unprecedented distances
+    edge_type: requires
+  associations:
+  - entity_ref: Khwarezmian Empire
+    edge_type: at
+    confidence: null
+- id: goal-pursue-and-demonstrate-unreachability-of-betrayers
+  name: Pursue and demonstrate unreachability of betrayers
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The pursuit of Muhammad across his own empire — the Shah fleeing
+    from city to city, each one falling behind him, until he died on a small island
+    in the Caspian Sea — was a physical enactment of Temüjin''s psychological architecture:
+    betrayal triggered pursuit, pursuit was absolute, and the pursued had no refuge.'
+  dependencies:
+  - ref: Establish permanent deterrent against violation of diplomatic sanctity
+    edge_type: contributes-to
+  - ref: Maintain emotional discipline and strategic focus despite betrayal
+    edge_type: requires
+- id: goal-extend-military-capability-to-unprecedented-distances
+  name: Extend military capability to unprecedented distances
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.56
+    dominance: 0.8
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He sent Jebe and Subutai on a reconnaissance-in-force that became
+    one of the most extraordinary military campaigns in history — a 5,000-mile loop
+    through Persia, the Caucasus, and the Russian steppe that gathered intelligence,
+    destroyed armies, and demonstrated that the Mongol military machine could operate
+    at distances previously considered impossible.
+  associations:
+  - entity_ref: Persia
+    edge_type: at
+    confidence: null
+  - entity_ref: Caucasus
+    edge_type: at
+    confidence: null
+  - entity_ref: Caspian Sea
+    edge_type: at
+    confidence: null
+- id: goal-avoid-sadistic-indulgence-in-killing-use-it-as-precision-ins
+  name: Avoid sadistic indulgence in killing—use it as precision instrument
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He did not enjoy the killing — there is no evidence in the sources
+    of sadistic pleasure in destruction — but he did not flinch from it either. The
+    killing was a tool, and he used it with the same precision he applied to every
+    other instrument of power.
+  dependencies:
+  - ref: Maximize military efficiency through rational resource allocation
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Maintain emotional discipline and strategic focus despite betrayal
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Tangut
+    edge_type: at
+    confidence: null
+  - entity_ref: Defeat the Jin Dynasty through indirect attrition
+    edge_type: at
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: influenced-by
+    confidence: null
+- id: goal-build-an-empire-based-on-merit-over-hereditary-privilege
+  name: Build an empire based on merit over hereditary privilege
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He had built an empire on the principle of merit over birth. He
+    had dismantled tribal hierarchies because they rewarded hereditary privilege over
+    demonstrated competence.
+  associations:
+  - entity_ref: Ensure the empire survives and remains unified after his death
+    edge_type: contradicts
+    confidence: null
+- id: goal-ensure-the-empire-survives-and-remains-unified-after-his-dea
+  name: Ensure the empire survives and remains unified after his death
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: the spectacle of his sons destroying the unity he had spent his
+    life building...The choice was a concession — an acknowledgment that his own approach
+    to leadership...could not be transmitted genetically, and that the next generation
+    required a different kind of leader.
+- id: goal-select-a-successor-capable-of-managing-competing-egos-and-ma
+  name: Select a successor capable of managing competing egos and maintaining cohesion
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He chose Ögedei as his successor...Ögedei was the most moderate,
+    the most diplomatic, the most capable of managing the competing egos of his brothers
+    without provoking war. Temüjin chose the son who could hold the empire together.
+  dependencies:
+  - ref: Ensure the empire survives and remains unified after his death
+    edge_type: contributes-to
+  - ref: Ensure the empire survives and remains unified after his death
+    edge_type: contributes-to
+- id: goal-maintain-jochi-s-honor-and-position-despite-paternity-questi
+  name: Maintain Jochi's honor and position despite paternity questions
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'He read Jochi''s pain accurately too: the eldest son, loyal and
+    militarily competent, humiliated before the assembled court by a question he could
+    never answer. The precision made the situation worse — Temüjin could see exactly
+    what was happening and could not stop it.'
+  dependencies:
+  - ref: Ensure the empire survives and remains unified after his death
+    edge_type: contributes-to
+  - ref: Select a successor capable of managing competing egos and maintaining cohesion
+    edge_type: requires
+- id: goal-create-binding-legal-structures-to-prevent-abandonment-and-e
+  name: Create binding legal structures to prevent abandonment and ensure loyalty
+    beyond personal bonds
+  confidence_origin: INFERRED
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The Yasa was 'an attempt to prevent the abandonment from ever happening
+    again — to create a structure so binding that personal loyalty, with all its fragility,
+    became unnecessary.' This stemmed from Temüjin's experience of the Tayichi'ud
+    abandoning Hoelun because 'there was no law requiring them to stay, no written
+    obligation that survived Yesügei's death.'
+- id: goal-recruit-and-elevate-competent-administrators-based-on-merit-
+  name: Recruit and elevate competent administrators based on merit and tested loyalty
+    rather than bloodline
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Temüjin's adoption of Shigi Qutuqu, a Tatar foundling, as chief
+    judge exemplifies 'his willingness to integrate the children of defeated enemies
+    into his own family, to treat competence and loyalty as more fundamental than
+    bloodline.' He valued 'the opinions of people who had been tested — who had survived
+    captivity, endured hunger, commanded men in battle.'
+  dependencies:
+  - ref: Build a unified tribal confederation
+    edge_type: contributes-to
+  - ref: Create binding legal structures to prevent abandonment and ensure loyalty
+      beyond personal bonds
+    edge_type: enables
+- id: goal-establish-empirically-grounded-knowledge-systems-based-on-li
+  name: Establish empirically-grounded knowledge systems based on lived experience
+    and proven results
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Temüjin 'believed that wisdom came from experience rather than study
+    — that a man learned by doing, by failing, by surviving the consequences of his
+    failures.' He valued 'the opinions of people who had been tested' and 'looked
+    at results, not credentials' when evaluating administrators.
+- id: goal-master-empirical-observation-and-pragmatic-decision-making
+  name: Master empirical observation and pragmatic decision-making
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The passage states his worldview was 'amoral, observational, and
+    profoundly empirical' and that 'He did not ask whether a practice was just. He
+    asked whether it worked.' This reflects a core commitment to pragmatic understanding
+    over moral categorisation.
+  dependencies:
+  - ref: Evaluate and judge individuals solely on competence and loyalty, not belief
+    edge_type: enables
+  - ref: Govern through consistent application of narrow but absolute moral categories
+    edge_type: enables
+- id: goal-build-psychological-resilience-through-systematic-habituatio
+  name: Build psychological resilience through systematic habituation to hardship
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Temüjin ''applied this principle to psychological endurance. He
+    habituated his warriors to violence through graduated exposure: small raids before
+    large campaigns, skirmishes before battles.'' This was ''deliberate and systematic,''
+    producing ''the most psychologically resilient fighting force in the medieval
+    world.'''
+  dependencies:
+  - ref: Build psychological resilience through systematic habituation to hardship
+    edge_type: contributes-to
+- id: goal-evaluate-and-judge-individuals-solely-on-competence-and-loya
+  name: Evaluate and judge individuals solely on competence and loyalty, not belief
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''He did not judge a man by his beliefs. He judged him by his actions.''
+    Within his moral framework, he was ''absolutely consistent'' in assessing ''loyal
+    or disloyal, competent or incompetent, ordered or chaotic.'''
+  dependencies:
+  - ref: Build loyalty through shared purpose and mutual respect rather than coercion
+    edge_type: contributes-to
+- id: goal-learn-survival-and-strategic-principles-from-natural-process
+  name: Learn survival and strategic principles from natural processes
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The passage states the steppe 'were not backdrop but curriculum,
+    and the lessons they taught shaped his understanding of everything from military
+    strategy to human nature.' It taught patience, timing, and the amoral logic of
+    nature—all integrated into his governance.
+- id: goal-govern-through-consistent-application-of-narrow-but-absolute
+  name: Govern through consistent application of narrow but absolute moral categories
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: His 'moral categories were narrower than those of the civilisations
+    he conquered, and within those narrow categories — loyal or disloyal, competent
+    or incompetent, ordered or chaotic — he was absolutely consistent.' This consistency
+    informed 'every aspect of Temüjin's governance.'
+- id: goal-understand-the-nature-of-immortality-and-the-tao
+  name: Understand the nature of immortality and the Tao
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He engaged in extended conversations with Taoist sage Qiu Chuji,
+    who travelled thousands of miles at Temüjin's invitation to discuss the nature
+    of immortality and the Tao. The conversations were not performative — Temüjin
+    asked genuine questions, listened to the answers, and followed up with observations
+    that showed he had been thinking about what he heard.
+- id: goal-interpret-divine-communication-through-natural-phenomena
+  name: Interpret divine communication through natural phenomena
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: He prayed before battles, credited Tengri with his victories, and
+    interpreted natural phenomena — thunderstorms, eclipses, the behaviour of animals
+    — as divine communication.
+  dependencies:
+  - ref: Respect the private domain of individual religious belief
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Understand the nature of immortality and the Tao
+    edge_type: associated-with
+    confidence: null
+- id: goal-maintain-absolute-authority-and-suppress-resistance-to-mongo
+  name: Maintain absolute authority and suppress resistance to Mongol rule
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Resistance to Mongol authority was 'not private. It was a public
+    act that threatened the structure Temüjin had built, and threatening that structure
+    was the one thing he could not tolerate.' The destruction of cities like Merv,
+    Nishapur, and Urgench was justified because inhabitants 'resisted, and resistance,
+    in Temüjin's moral universe, was the supreme crime.'
+  associations:
+  - entity_ref: Respect the private domain of individual religious belief
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-respect-the-private-domain-of-individual-religious-belief
+  name: Respect the private domain of individual religious belief
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'In Temüjin''s moral system, ''Religion was a matter of belief,
+    and belief was private — a man''s relationship with the divine was his own business,
+    and no authority had the right to interfere with it.'' This reflected his own
+    approach: ''He worshipped what he could not explain, with a humility that coexisted
+    uneasily with his absolute authority in every other domain.'''
+  dependencies:
+  - ref: Respect the private domain of individual religious belief
+    edge_type: enables
+- id: goal-maintain-control-and-initiative-in-all-engagements
+  name: Maintain control and initiative in all engagements
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He was most comfortable when he was choosing the terms of engagement
+    — when the terrain, the timing, and the method were his to determine. The need
+    manifested as a permanent, low-grade anxiety about situations he could not control
+  dependencies:
+  - ref: Maintain control and initiative in all engagements
+    edge_type: decomposes-into
+- id: goal-defeat-the-jin-dynasty-through-indirect-attrition
+  name: Defeat the Jin Dynasty through indirect attrition
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: He devastated the countryside, destroyed the agricultural base that
+    supplied the city, intercepted the trade routes that brought it goods, and waited.
+    The city fell not to assault but to starvation and internal collapse
+  dependencies:
+  - ref: Gather comprehensive intelligence on Khwarezmian military and political structures
+    edge_type: requires
+- id: goal-develop-and-refine-unified-military-strategy-through-the-ner
+  name: Develop and refine unified military strategy through the nerge metaphor
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Temüjin used the nerge both as military training and as a template
+    for campaign planning, and the connection was not analogical but structural: the
+    hunt and the battle were the same activity at different scales'
+  dependencies:
+  - ref: Develop and refine unified military strategy through the nerge metaphor
+    edge_type: requires
+- id: goal-build-a-system-of-centralized-authority-over-geographically-
+  name: Build a system of centralized authority over geographically dispersed forces
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Temüjin''s system of mutual accountability solved ''the principal-agent
+    problem that destroyed every other steppe confederacy: how to maintain centralised
+    authority over forces operating at distances that made direct supervision impossible'''
+- id: goal-delegate-operational-autonomy-to-trusted-generals
+  name: Delegate operational autonomy to trusted generals
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Temüjin gave 'his generals operational autonomy — they could fight
+    as they chose, negotiate as they chose, administer as they chose' and demonstrated
+    this by sending Subutai 'thousands of miles beyond supervision with tens of thousands
+    of warriors'
+  dependencies:
+  - ref: Build a system of centralized authority over geographically dispersed forces
+    edge_type: contributes-to
+- id: goal-build-loyalty-through-shared-purpose-and-mutual-respect-rath
+  name: Build loyalty through shared purpose and mutual respect rather than coercion
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Temüjin's solution to the principal-agent problem was 'to build
+    loyalty so deep that the agents' interests aligned with the principal's — not
+    through coercion but through shared purpose and mutual respect'
+  dependencies:
+  - ref: Maintain absolute authority and suppress resistance to Mongol rule
+    edge_type: enables
+- id: goal-maintain-the-credibility-and-enforceability-of-mongol-guaran
+  name: Maintain the credibility and enforceability of Mongol guarantees and safe
+    passage
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: If a man could kill Mongol envoys and suffer no consequences, then
+    Mongol guarantees were worthless, and if Mongol guarantees were worthless, then
+    the entire structure of international trade and diplomacy that Temüjin had built
+    was hollow.
+  dependencies:
+  - ref: Establish and protect a system of international trade and diplomacy
+    edge_type: contributes-to
+- id: goal-establish-and-protect-a-system-of-international-trade-and-di
+  name: Establish and protect a system of international trade and diplomacy
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: the entire structure of international trade and diplomacy that Temüjin
+    had built
+- id: goal-execute-the-khwarezmian-campaign-with-methodical-precision-a
+  name: Execute the Khwarezmian campaign with methodical precision and coordination
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: His preparation for the campaign was methodical and unhurried...
+    He spent two years gathering intelligence... He divided his own forces into four
+    armies, each assigned a different axis of advance, each coordinated to arrive
+    at key objectives at specified times.
+  dependencies:
+  - ref: Maintain empire cohesion after death
+    edge_type: contributes-to
+- id: goal-gather-comprehensive-intelligence-on-khwarezmian-military-an
+  name: Gather comprehensive intelligence on Khwarezmian military and political structures
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He spent two years gathering intelligence about the Khwarezmian
+    Empire — its geography, its armies, its internal politics, its vulnerabilities.
+  dependencies:
+  - ref: Identify and exploit military vulnerabilities in opponent forces
+    edge_type: enables
+- id: goal-identify-and-exploit-military-vulnerabilities-in-opponent-fo
+  name: Identify and exploit military vulnerabilities in opponent forces
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'He identified the key weakness: Muhammad''s armies were dispersed
+    across a vast frontier... Temüjin designed a campaign that exploited this weakness
+    with surgical precision.'
+  dependencies:
+  - ref: Execute the Khwarezmian campaign with methodical precision and coordination
+    edge_type: enables
+- id: goal-punish-and-deter-future-violations-of-mongol-authority-throu
+  name: Punish and deter future violations of Mongol authority through exemplary destruction
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: Nishapur... was razed so thoroughly that the skulls of the dead
+    were stacked in pyramids — the visual image deliberately constructed as a message
+    to any city that might consider future resistance.
+  dependencies:
+  - ref: Maintain the credibility and enforceability of Mongol guarantees and safe
+      passage
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Process and overcome accumulated historical betrayals and broken trust
+    edge_type: contradicts
+    confidence: null
+- id: goal-process-and-overcome-accumulated-historical-betrayals-and-br
+  name: Process and overcome accumulated historical betrayals and broken trust
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.5'
+  evidence_basis: the entire history of betrayal that the act evoked — the Tayichi'ud
+    abandonment, Toghrul's treachery, Jamukha's refusal, every moment when Temüjin
+    had extended trust and had it thrown back in his face.
+  dependencies:
+  - ref: Maintain control and initiative in all engagements
+    edge_type: contributes-to
+- id: goal-channel-raw-emotion-into-strategic-military-planning-and-dis
+  name: Channel raw emotion into strategic military planning and discipline
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: His preparation for the campaign was methodical and unhurried, the
+    anger channelled into planning with a discipline that his opponents consistently
+    underestimated.
+  dependencies:
+  - ref: Execute the Khwarezmian campaign with methodical precision and coordination
+    edge_type: enables
+- id: goal-survive-and-sustain-family-on-the-steppe
+  name: Survive and sustain family on the steppe
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: stability
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Hoelun 'raised five children alone on the steppe when every clan
+    had turned its back; who fed her family wild onions and marmots when the herds
+    were gone'
+- id: goal-maintain-moral-authority-over-household-decisions
+  name: Maintain moral authority over household decisions
+  confidence_origin: STATED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Hoelun's 'moral authority was absolute within the family' and she
+    adopted Tatar orphans 'over [Temüjin's] objection'
+  associations:
+  - entity_ref: Maintain personal autonomy despite household responsibilities
+    edge_type: contradicts
+    confidence: null
+- id: goal-teach-resilience-and-moral-judgment-through-example
+  name: Teach resilience and moral judgment through example
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.41
+    arousal: 0.56
+    dominance: 0.59
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Hoelun 'cursed Temüjin for killing Begter and taught him the lesson
+    about internal division that would inform the Yasa'; her resilience shaped Temüjin's
+    understanding that 'survival under destruction' was the supreme test of character
+  dependencies:
+  - ref: Demonstrate that women's judgment is trustworthy
+    edge_type: enables
+- id: goal-extend-compassion-to-conquered-peoples-through-adoption
+  name: Extend compassion to conquered peoples through adoption
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Hoelun 'adopted orphans from conquered peoples — including Shigi
+    Qutuqu — and raised them alongside her own children with no distinction' and later
+    'adopted Tatar orphans over [Temüjin's] objection'
+  associations:
+  - entity_ref: Survive and sustain family on the steppe
+    edge_type: contradicts
+    confidence: null
+- id: goal-demonstrate-that-women-s-judgment-is-trustworthy
+  name: Demonstrate that women's judgment is trustworthy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Hoelun's actions 'demonstrated, under the most extreme conditions
+    the steppe could produce, that a woman's judgment could be trusted,' which shaped
+    Temüjin's trust in women including consultation with Börte and placing Sorghaghtani
+    Beki in charge of his grandsons' education
+  associations:
+  - entity_ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: influences
+    confidence: null
+- id: goal-preserve-household-autonomy-and-decision-making-authority
+  name: Preserve household autonomy and decision-making authority
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Hoelun's 'authority within [the household] was as legitimate as
+    [Temüjin's] authority on the battlefield,' and she maintained this domain separate
+    from his military authority
+  associations:
+  - entity_ref: Maintain moral authority over household decisions
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Maintain personal autonomy despite household responsibilities
+    edge_type: opposes
+    confidence: null
+- id: goal-identify-and-promote-resilient-leaders-based-on-character-un
+  name: Identify and promote resilient leaders based on character under adversity
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Temüjin 'looked not at [a man's] victories but at his defeats —
+    at how the man had responded when everything went wrong,' a criterion that 'was
+    Hoelun's legacy, and it ran through every appointment, every promotion, every
+    act of trust and distrust in Temüjin's career'
+  dependencies:
+  - ref: Establish order and stability across the steppe
+    edge_type: enables
+  - ref: Build an empire based on merit over hereditary privilege
+    edge_type: contributes-to
+  - ref: Delegate operational autonomy to trusted generals
+    edge_type: requires
+  - ref: Teach resilience and moral judgment through example
+    edge_type: requires
+- id: goal-maintain-personal-autonomy-despite-household-responsibilitie
+  name: Maintain personal autonomy despite household responsibilities
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Temüjin 'could not refuse his mother' despite finding her moral
+    authority 'sometimes constraining'; the acceptance of her household authority
+    'cost him something he valued — autonomy — and the cost registered as a low-grade
+    irritation'
+- id: goal-maintain-empire-cohesion-after-death
+  name: Maintain empire cohesion after death
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'He had built something unprecedented, and he knew that it depended
+    on him... the knowledge haunted him. He had seen this pattern repeat across his
+    entire life: the structure that depended on one man died with that man.'
+- id: goal-prevent-loss-of-personal-authority-and-control
+  name: Prevent loss of personal authority and control
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: the specifically Temüjin-shaped terror that everything he had built
+    would dissolve after his death... the same anxiety about loss of control that
+    drove his obsessive preparation. If he stopped campaigning, he was admitting mortality.
+    If he admitted mortality, the empire would begin to fracture.
+  associations:
+  - entity_ref: Continue campaigning despite physical decline
+    edge_type: motivated-by
+    confidence: null
+- id: goal-extend-health-and-vitality-through-practices
+  name: Extend health and vitality through practices
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: external
+  clarity: '0.7'
+  evidence_basis: Qiu Chuji's answer — that there was no elixir of immortality, only
+    practices that might extend health and vitality — disappointed but did not surprise
+    him.
+  dependencies:
+  - ref: Prevent loss of personal authority and control
+    edge_type: enables
+- id: goal-establish-institutional-governance-systems-independent-of-pe
+  name: Establish institutional governance systems independent of personal authority
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The Yasa was his best attempt, but he knew it was insufficient.
+    Law required enforcement, and enforcement required a man with the will and the
+    capacity to enforce, and no such man was guaranteed by any system.
+  dependencies:
+  - ref: Mitigate fragmentation after succession
+    edge_type: contributes-to
+  - ref: Ensure the empire survives and remains unified after his death
+    edge_type: contributes-to
+  - ref: Maintain empire cohesion after death
+    edge_type: contributes-to
+  - ref: Create enduring cultural and technological legacy
+    edge_type: enables
+- id: goal-continue-campaigning-despite-physical-decline
+  name: Continue campaigning despite physical decline
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'The fall was significant not because the injury was necessarily
+    fatal but because it was a sign: the body that had endured captivity, starvation,
+    wounds, and decades of campaigning was finally failing. His advisors urged him
+    to rest. He refused, pushing forward with the campaign.'
+- id: goal-create-enduring-cultural-and-technological-legacy
+  name: Create enduring cultural and technological legacy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.62
+    arousal: 0.56
+    dominance: 0.8
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The 'Pax Mongolica enabled trade, cultural exchange, and transmission
+    of technologies — gunpowder, printing, the compass — that would reshape the world'
+    and 'traces of it would endure for centuries — in the genetic heritage of millions,
+    in the trade routes that became the Silk Road'
+- id: goal-defy-temporal-limitation-through-expansion-and-scale
+  name: Defy temporal limitation through expansion and scale
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: His 'final campaigns — the punishment of the Tangut, the drive westward,
+    the relentless expansion even as his body failed — were not rational in any cost-benefit
+    sense. They were acts of rage against mortality, the builder's refusal to accept
+    that his building had an expiration date'
+  dependencies:
+  - ref: Create enduring cultural and technological legacy
+    edge_type: contributes-to
+- id: goal-secure-succession-and-prevent-empire-fragmentation
+  name: Secure succession and prevent empire fragmentation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'Temüjin ''had foreknowledge'' of structural weakness and ''was
+    wrestling with resignation, unable to accept what he could clearly see: that the
+    thing he had built was magnificent and temporary'' — the empire fractured after
+    Ögedei''s death due to ''hereditary privilege of his grandsons'''
+  dependencies:
+  - ref: Build a unified empire through integration of skilled populations
+    edge_type: contributes-to
+  - ref: Maintain empire cohesion after death
+    edge_type: contributes-to

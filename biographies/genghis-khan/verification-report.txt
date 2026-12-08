@@ -1,0 +1,51 @@
+Import Readiness: WARN
+  Findings: 23 (critical=0, fixable=0, warning=22, info=1)
+
+  [INFO] volume_anomaly: 101 goal nodes (warn threshold: 60) (x101)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Build a meritocratic military state' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Establish absolute military dominance through calculated terror' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Build a unified empire transcending tribal fragmentation' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x17)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x12)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x17)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x12)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x16)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x16)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicted-in' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affected-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resulted-in' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'succeeded-by' (x1)
+    Source: extraction -> Fix: extraction
+
+  Checks passed: dangling_edges, enrichment_coverage, field_alignment_goal, memory_domain_validity, sub_thought_types, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

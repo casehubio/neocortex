@@ -1,0 +1,177 @@
+type: belief
+entries:
+- id: concept-mongol-custom
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1000~
+  description: Mongol custom
+  associations:
+  - entity_ref: Preserve social bonds and honor through proper ritual
+    edge_type: contributes-to
+    confidence: null
+- id: concept-theory-of-mind-failure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 1180~
+  description: theory of mind failure
+  associations:
+  - entity_ref: Understand and accommodate the psychology of rivals
+    edge_type: contradicts
+    confidence: null
+- id: concept-blood-brotherhood
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1000~
+  description: blood brotherhood
+- id: concept-yasa
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.9
+  valid_from: 1206~
+  description: Yasa
+  associations:
+  - entity_ref: Establish institutional governance systems independent of personal
+      authority
+    edge_type: enables
+    confidence: null
+  - entity_ref: Establish order and stability across the steppe
+    edge_type: enables
+    confidence: null
+  - entity_ref: Create binding legal structures to prevent abandonment and ensure
+      loyalty beyond personal bonds
+    edge_type: enables
+    confidence: null
+  - entity_ref: Teach resilience and moral judgment through example
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Establish institutional governance systems independent of personal
+      authority
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: inspired-by
+    confidence: null
+- id: concept-empiricism-of-the-steppe
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.7
+  valid_from: 1162~
+  description: empiricism of the steppe
+- id: concept-amoral-worldview
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 1170~
+  description: Amoral Worldview
+  associations:
+  - entity_ref: Learn survival and strategic principles from natural processes
+    edge_type: embodies
+    confidence: null
+- id: concept-wolf
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.9
+  valid_from: 1162~
+  description: Wolf
+  associations:
+  - entity_ref: Marmot
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Amoral Worldview
+    edge_type: exemplifies
+    confidence: null
+- id: concept-marmot
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 1162~
+  description: Marmot
+  associations:
+  - entity_ref: Amoral Worldview
+    edge_type: exemplifies
+    confidence: null
+- id: concept-claustrophobia
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 1170~
+  description: Claustrophobia
+  associations:
+  - entity_ref: Maintain personal autonomy despite household responsibilities
+    edge_type: motivated-by
+    confidence: null
+- id: concept-nature-as-teacher
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 1162~
+  description: Nature as Teacher
+  associations:
+  - entity_ref: The Steppe
+    edge_type: exemplifies
+    confidence: null
+- id: concept-system-of-mutual-accountability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1200~
+  description: system of mutual accountability
+  associations:
+  - entity_ref: Build a system of centralized authority over geographically dispersed
+      forces
+    edge_type: enables
+    confidence: null
+  - entity_ref: principal-agent problem
+    edge_type: blocks
+    confidence: null
+- id: concept-principal-agent-problem
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1000~
+  description: principal-agent problem
+- id: concept-tem-jin-s-loyalty-test
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 1200~
+  description: Temüjin's loyalty test
+  associations:
+  - entity_ref: Evaluate and judge individuals solely on competence and loyalty, not
+      belief
+    edge_type: embodies
+    confidence: null
+- id: concept-tengri
+  description: Tengri

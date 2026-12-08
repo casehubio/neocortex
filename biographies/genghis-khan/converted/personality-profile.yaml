@@ -1,0 +1,692 @@
+type: personality-profile
+entries:
+- id: personality-tem-jin
+  entity_ref: Temüjin
+  frameworks:
+    ocean:
+      openness: 0.72
+      conscientiousness: 0.88
+      extraversion: 0.76
+      agreeableness: 0.28
+      neuroticism: 0.62
+      evidence: 'Openness: Temüjin systematically restructured tribal confederation
+        into a meritocratic decimal system (memory 32), demonstrating intellectual
+        flexibility and willingness to discard traditional structures. He recruited
+        across tribal boundaries and promoted commoners like Jelme and Bo''orchu (memories
+        33-34), showing openness to unconventional authority sources. Conscientiousness:
+        Obsessive pattern of mastering domains—survival, hunting, military operations,
+        legal systems. ''Develop practical competence in steppe survival,'' ''Master
+        coordinated military operations,'' ''Create legal and structural systems to
+        prevent internal conflict'' reflect systematic, goal-oriented execution. The
+        5,000-mile reconnaissance campaign (memory 36) and methodical city-by-city
+        conquest show sustained discipline. Extraversion: Built and maintained a loyal
+        following through direct relationship investment (anda oath with Jamukha,
+        memory 15-17). Actively recruited and elevated subordinates. Participated
+        in collaborative military actions (memory 28). However, also shown as reflective
+        and strategically patient (memory 25: ''learned enforced patience as a survival
+        strategy''). Score reflects high but modulated extraversion. Agreeableness:
+        Profoundly low. Executed Jamukha—his blood-brother and most valued person—because
+        Jamukha threatened his authority (memory 10). Killed Begter over resource
+        competition (memory 23). Executed Toghrul''s followers for betrayal (memory
+        31). Destroyed cities with hundreds of thousands killed in response to resistance
+        (memories 5-6). Systematically eliminated rivals. No evidence of compromise
+        or harmony-seeking; prioritised outcomes over relationships. ''Refuse subordination
+        to others,'' ''Eliminate threats to survival and power decisively,'' ''Establish
+        uncontested authority.'' Neuroticism: Elevated. ''Cold, sustained fury'' and
+        ''raw emotion rarely displayed'' upon learning of murdered envoys (memories
+        13, 19). ''Deep satisfaction...settled pride...persistent sorrow'' (memory
+        22) suggests emotional reactivity. Early abandonment trauma deeply shaped
+        decades-long behaviour (memories 1, 11). Börte''s abduction triggered intense
+        rage (memory 4). However, demonstrated extraordinary emotional regulation
+        under captivity (memory 25). Score reflects high emotional responsivity paired
+        with strategic emotional mastery.'
+      confidence: 0.84
+      source: extracted
+    mbti:
+      type: entj
+      evidence: 'ENTJ (Commander): Te-Ni pattern evident throughout. Temüjin operates
+        with extraverted thinking (Te)—external logical organization, systematic restructuring,
+        objective decision-making divorced from sentiment. He reorganised followers
+        into decimal system units ''bound by military duty and personal loyalty rather
+        than kinship'' (memory 32), eliminating emotional basis for loyalty in favour
+        of rational military structure. Promoted on competence alone (Jelme, Bo''orchu)
+        over kinship. Executed close relationships when they threatened system integrity.
+        Introverted Intuition (Ni): Strategic vision of a unified steppe empire replacing
+        fragmented tribalism. Pursues ''Understand and reshape the tribal system''s
+        structural failures'' and ''Build a loyalty-based political system to replace
+        tribal confederation.'' Synthesised decades of observation into a singular
+        strategic vision realised at the khuriltai (memory 35). Demonstrated predictive
+        acuity in reading threats (Senggum''s manipulation of Toghrul, memory 12).
+        Te-dominant: Decisions made on objective criteria—military value, loyalty
+        demonstrated through action, threat elimination. Prioritised systemic outcomes
+        (unified empire) over interpersonal harmony. The anda oath with Jamukha (memory
+        15) was genuine but eventually subordinated to systemic requirements; Jamukha
+        was eliminated because he represented competing organisational vision, not
+        because of personal grievance alone. Ni-auxiliary: Long-term pattern recognition.
+        Yesügei''s poisoning, the Tayichi''ud abandonment, Toghrul''s betrayal—these
+        were integrated into a coherent theory of systemic failure requiring systematic
+        replacement. Inferior Fi: Emotional relationships were secondary to strategic
+        objectives. The sorrow after executing Jamukha (memory 10) was ''private''
+        and ''unperformed''—authentic but compartmentalised. His attachment to Börte
+        was real but instrumentalised into ''Establish enduring partnership with Börte''
+        and strategic alliance-building. Alternative consideration: INTJ is plausible
+        (Ni-Te with auxiliary Te rather than dominant Te). However, evidence of active
+        external relationship-building, direct confrontation-seeking (not avoidant),
+        and overt military leadership suggests Te-dominant extraversion.'
+      confidence: 0.79
+      source: extracted
+    jungian_stack:
+    - function: te
+      weight: 0.36
+      evidence: 'Dominant extraverted thinking. Systematic reorganisation of tribal
+        structures into decimal military units (memory 32). Objective decision-making:
+        promoted Jelme and Bo''orchu on demonstrated competence, not kinship. Eliminated
+        Jamukha, Toghrul, Begter when they threatened systemic order. Applied logical
+        efficiency to military operations (5,000-mile reconnaissance campaign, memory
+        36). Decisions consistently follow external logic of power consolidation rather
+        than internal values or harmony-maintenance.'
+    - function: ni
+      weight: 0.22
+      evidence: 'Auxiliary introverted intuition. Synthesised fragmented tribal observations
+        into coherent vision of unified empire. ''Understand and reshape the tribal
+        system''s structural failures'' reflects Ni pattern-integration. Demonstrated
+        strategic foresight: predicted threat from Senggum''s manipulation (memory
+        12), recognised predatory intelligence in Subutai (memory 39), pursued Muhammad
+        II across empire understanding he would eventually corner him (memory 37).
+        Integrated decades of abandonment, captivity, and betrayal into unified theory
+        requiring systemic restructuring.'
+    - function: se
+      weight: 0.17
+      evidence: 'Tertiary extraverted sensation. ''Develop hunting and survival mastery
+        on the steppe,'' ''marmot hunting'' (participants edge). Demonstrated practical,
+        present-moment tactical competence: escaped from cangue through attention
+        to immediate circumstance (memory 25). Coordinated military operations requiring
+        real-time sensory awareness. However, Se appears subordinated to Ni-pattern
+        integration; not pursuing sensation for its own sake but instrumentally for
+        survival and strategic advantage.'
+    - function: fi
+      weight: 0.09
+      evidence: 'Inferior introverted feeling. Personal values exist but are rarely
+        externally expressed and often subordinated to Te-system requirements. Genuine
+        attachment to Börte and Jamukha evidenced, but compartmentalised (''private
+        sorrow,'' memory 10). Moral framework present but idiosyncratic: betrayal
+        of trust (murder of envoys) triggered rare ''raw emotion'' (memory 13), suggesting
+        values around loyalty and protection of those under his care. However, Fi
+        remains poorly differentiated; emotional authenticity is genuine but infrequently
+        accessed. Remaining functions (Fe ~0.08, Ti ~0.05, Si ~0.03) distributed across
+        external harmony (Fe), internal logical precision (Ti), and established patterns
+        (Si).'
+    enneagram:
+      type: type-8
+      wing: 8w7
+      evidence: 'Type 8 (Challenger): Self-confident, decisive, confrontational; motivated
+        by desire to control and protect. Core pattern: ''Refuse subordination to
+        others,'' ''Establish uncontested authority within family/group,'' ''Eliminate
+        threats to survival and power decisively.'' Temüjin systematically moved to
+        consolidate absolute power, eliminating any competing authority (Jamukha,
+        Toghrul, Begter, Senggum). Type 8 fear of powerlessness directly reflects
+        formative abandonment and captivity (memories 1, 3, 11, 25). The abandonment
+        by Tayichi''ud created foundational conviction that vulnerability invites
+        exploitation; therefore, power must be absolute and uncontestable. Type 8
+        protective instinct evident in rescue of Börte (memory 28) and broader desire
+        to build stable system preventing future abandonment: ''Secure family survival
+        through sustenance gathering,'' ''Transcend instability through earned authority,''
+        ''Achieve legitimate succession and family stability.'' Eight''s direct aggression:
+        executed rivals without negotiation (Jamukha, Begter, Toghrul''s followers).
+        Destroyed cities in response to resistance (memories 5-6). Cold, sustained
+        fury when protective sphere violated (murdered envoys, memory 19). Wing distinction
+        (8w7 vs 8w9): Evidence supports 8w7 (8 with 7 wing—more energetic, expansive,
+        action-oriented). Temüjin pursued active expansion across vast territories
+        rather than consolidating existing power (8w9 pattern). Sought new experiences
+        and challenges (reconnaissance campaigns, memory 36). Maintained relational
+        investment in selected followers (anda oath, elevation of Jelme and Bo''orchu,
+        memories 15, 33-34), showing 7-wing sociability rather than 9-wing withdrawal.'
+      confidence: 0.86
+      source: extracted
+    disc:
+      primary: dominance
+      secondary: influence
+      evidence: 'Primary (Dominance): Results-driven, direct, decisive; prioritises
+        outcomes over relationships. Temüjin ruthlessly pursued consolidation of power
+        and military dominance. ''Establish dominance and control through superior
+        force,'' ''Eliminate threats to survival and power decisively,'' ''Refuse
+        subordination to others.'' Direct communication style: executed followers
+        who betrayed (memory 31), killed rivals immediately (Jamukha, Begter, memory
+        17, 23), destroyed cities that resisted without protracted negotiation (memories
+        5-6). Decisions made on objective military/political calculus, not relational
+        harmony. Fast-paced, action-oriented: pursued Muhammad II across empire (memory
+        37), orchestrated massive campaigns (memory 36). D-quadrant intensity. Secondary
+        (Influence): Build and maintain a loyal following, ''Identify and recruit
+        capable allies through reading people.'' Temüjin invested significantly in
+        relationship-building with selected high-value contacts: Sorqan Shira (memory
+        26), Jamukha (memories 15-17), Toghrul Khan (pursued strategic alliance, pursues
+        edge), Jelme, Bo''orchu (memories 33-34). Used persuasion and demonstrated
+        loyalty-reciprocity to attract followers. However, Influence secondary rather
+        than primary: relationships were instrumental to dominance objectives rather
+        than ends in themselves. The anda oath with Jamukha was genuine but eventually
+        terminated when Jamukha threatened dominance (memory 10). I-secondary manifested
+        as strategic charisma and alliance-building rather than pure people-orientation.'
+      confidence: 0.81
+      source: extracted
+    belbin:
+      primary: shaper
+      secondary: monitor-evaluator
+      evidence: 'Primary (Shaper): Challenges the team to improve; driven, dynamic,
+        thrives under pressure. Temüjin embodied restless, aggressive improvement
+        orientation. Identified systemic failures in tribal confederation and forcefully
+        restructured them (decimal system, memory 32). Refused to accept status quo
+        of fragmented steppe; pursued ''Understand and reshape the tribal system''s
+        structural failures,'' ''Build a loyalty-based political system to replace
+        tribal confederation.'' Thrived under pressure: escaped cangue under duress
+        (memory 25), conquered empire while under military threat, pursued enemies
+        across continents (memory 37). Dynamic energy and confrontational drive: executed
+        Jamukha despite personal attachment (memory 10), challenged Toghrul despite
+        owing alliance, reorganised entire military structure. High-pressure environments
+        activated rather than inhibited his capability. Secondary (Monitor-Evaluator):
+        Sober, strategic, discerning; sees all options and judges accurately. Temüjin
+        demonstrated sophisticated pattern recognition: ''Understand and accurately
+        read other people''s intentions,'' ''Match response calibration precisely
+        to perceived threat level'' (pursues edges). Recognized Senggum''s manipulation
+        of Toghrul (memory 12), identified Subutai''s predatory intelligence (memory
+        39), correctly assessed Muhammad II''s violation of trust (memory 21). Strategic
+        vision: synthesised observations into unified empire concept. Avoided impulsive
+        decisions despite emotional reactivity; tempered fury with strategic calculation.
+        The anda oath was not emotional naiveté but calculated alliance (Jamukha was
+        necessary ally at that stage). Judgement was accurate and dispassionate: ''Sorqan
+        Shira demonstrated extraordinary loyalty''—he rewarded this. Elevated capable
+        commoners—evidence of discerning merit-assessment. Alternative consideration:
+        Plant (creative, unorthodox problem-solver) is plausible given the decimal
+        system innovation. However, Shaper better captures the relentless driving
+        force, confrontational challenge-orientation, and aggressive improvement-seeking
+        that characterise Temüjin''s pattern.'
+      confidence: 0.8
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'High assertiveness, low cooperativeness. Temüjin''s default conflict
+        mode was to pursue his own position to the exclusion of others'' concerns.
+        ''Refuse subordination to others,'' ''Eliminate threats to survival and power
+        decisively'' reflect competing orientation. When Toghrul rejected him (betrayal,
+        memory 12), Temüjin did not seek compromise or collaborative resolution; he
+        eliminated Toghrul. When Jamukha competed for leadership, Temüjin executed
+        him despite prior blood-brotherhood (memory 17). When Merkits kidnapped Börte,
+        Temüjin''s response was military conquest (memory 4, 28), not negotiation.
+        When Shah Muhammad II killed his envoys, Temüjin pursued him across empire
+        and destroyed his cities (memories 5-6, 37). Murdered Begter over resource
+        scarcity without attempting accommodation (memory 23). No evidence of avoiding
+        conflict, compromising, or accommodating. Competing style was consistent across
+        relationships and domains: familial (Begter, Jochi), political (Toghrul, Jamukha),
+        military (Shah, Merkits). One exception potentially: initial alliance-building
+        with Jamukha (memory 16: ''shared a camp, riding together...For a rare period,
+        Temüjin experienced...'') suggests brief shift toward collaborating. However,
+        this was temporary and instrumentally motivated; Jamukha eventually competed
+        for supremacy, and Temüjin reverted to competing (and ultimately elimination).
+        Competing is primary, stable pattern.'
+      confidence: 0.88
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Red (Assertive-Directing): Motivated by achieving results and accomplishing
+        tasks; action-oriented and decisive. Temüjin''s motivational signature. ''Establish
+        dominance and control through superior force,'' ''Achieve military dominance
+        through predator-like timing and discipline,'' ''Prove capability and establish
+        legitimate leadership authority'' reflect red achievement-orientation. Pursued
+        concrete results: unified empire, stable succession, military conquest. Action-oriented:
+        escaped cangue, pursued enemies across continents, orchestrated massive campaigns,
+        implemented systemic restructuring. Decisive: executed rivals immediately
+        upon threat assessment (Jamukha, Begter, Toghrul''s followers). Task-focused:
+        ''Secure family survival through sustenance gathering,'' ''Develop hunting
+        and survival mastery,'' ''Master coordinated military operations,'' ''Build
+        a permanent personal military force''—these are concrete, results-driven objectives.
+        Alternative consideration: Green (Analytic-Autonomizing) is plausible given
+        systematic legal and structural system-building (''Create legal and structural
+        systems to prevent internal conflict,'' ''Understand and reshape the tribal
+        system''s structural failures''). However, Green motivation is about establishing
+        order and making sense for its own sake; Temüjin''s order-making was instrumentally
+        directed toward achieving and maintaining power (red motivation). The decimal
+        system, legal codes, and administrative structures were tools for achieving
+        results (unified empire under his control), not ends in themselves. Red primary
+        with possible green secondary (systematic implementation of vision) is most
+        accurate.'
+      confidence: 0.79
+      source: extracted
+    ampd:
+      callousness: 72
+      manipulativeness: 68
+      grandiosity: 76
+      deceitfulness: 55
+      attention_seeking: 42
+      hostility: 81
+      suspiciousness: 79
+      intimacy_avoidance: 48
+      emotional_lability: 64
+      anxiousness: 58
+      risk_taking: 72
+      impulsivity: 51
+      withdrawal: 32
+      evidence: 'Callousness (72): Executed Jamukha despite genuine attachment (memory
+        10), killed Begter without remorse (memory 8: Hoelun condemned him as ''wolves,
+        jackals''), destroyed cities with hundreds of thousands killed (memories 5-6).
+        Murdered trade envoys. Showed capacity for instrumental harm without apparent
+        guilt. However, not complete absence of empathic capacity: demonstrated loyalty
+        reciprocity (Sorqan Shira, Jelme, Bo''orchu), experienced ''private sorrow''
+        after Jamukha''s execution. Score reflects selective callousness tied to power
+        consolidation rather than pervasive emotional detachment. Manipulativeness
+        (68): Strategically built alliances through anda oath with Jamukha (memory
+        15), leveraged Toghrul''s paternal attachment, promised rewards to followers,
+        managed Börte''s uncertain paternity strategically (memory 29-30). Used narrative
+        as political tool (''Master narrative as a tool of political power''). However,
+        not primarily deceptive; relationships built on demonstrated competence and
+        actual loyalty-reciprocity rather than pure manipulation. The anda oath with
+        Jamukha appears to have been genuinely felt (memory 15: ''genuine and profoundly
+        felt''). Score reflects strategic relationship management more than pure deceit.
+        Grandiosity (76): Proclaimed himself Genghis Khan, reorganised entire steppe
+        under his authority, pursued empire across continents, pursued ''Establish
+        dominance and control through superior force,'' ''Prove capability and establish
+        legitimate leadership authority.'' Demonstrated exceptional confidence in
+        own capability. Memory 22: ''deep satisfaction from achieving a decades-long
+        goal, settled pride in building from nothing.'' However, grandiosity was partially
+        grounded in actual achievement; not pure fantasy. Deceitfulness (55): Mixed
+        evidence. Temüjin did not primarily operate through deception; he was direct,
+        confrontational, and transparent about intentions (''Refuse subordination,''
+        ''Eliminate threats''). The uncertain paternity of Jochi (memory 29) was not
+        deceptively managed in historical record—it was acknowledged. Toghrul''s betrayal
+        (memory 12) was responded to with direct military action, not counter-deception.
+        However, strategic alliance-building involved some opacity and narrative control.
+        Score reflects moderate deceptiveness: direct about core intentions but strategically
+        managed information. Attention-seeking (42): Moderate. Temüjin sought legitimacy
+        and recognition (khuriltai proclamation, memory 35), but appeared satisfied
+        with actual power rather than requiring constant external validation. No evidence
+        of histrionic performance or need for spotlight. Hostility (81): Extremely
+        high. ''Cold, sustained fury'' upon learning of murdered envoys (memory 19).
+        Killed Begter in violent conflict (memory 23). Executed Jamukha by wrapping
+        in felt and breaking back (memory 17). Destroyed cities systematically (memories
+        5-6). ''Raw emotion rarely displayed'' rage triggered by threat to protective
+        sphere (memory 13). Elevated baseline antagonism reflected in ''predator-like
+        timing and discipline'' and consistent pattern of eliminating rivals. Suspiciousness
+        (79): Extremely high. Formative abandonment and captivity (memories 1, 3,
+        11) created foundational distrust. ''Understand and accurately read other
+        people''s intentions,'' ''Match response calibration precisely to perceived
+        threat level'' reflect hypervigilance. Toghrul''s betrayal (memory 12) confirmed
+        suspicions. Paranoid about succession stability: ''Achieve legitimate succession
+        and family stability'' suggests concern about being poisoned or betrayed as
+        his father was (memory 14). Pre-emptive elimination of potential threats (Begter,
+        Jamukha, rivals) reflects high suspicion. Intimacy-avoidance (48): Moderate.
+        Temüjin formed intense attachments: genuine anda oath with Jamukha (memory
+        15), ''Establish enduring partnership with Börte'' (pursued edge), demonstrated
+        loyalty reciprocity with followers. However, relationships were instrumentalised
+        and ultimately subordinated to power objectives. Jamukha was executed despite
+        being ''most valued person'' (memory 10). Börte''s uncertain paternity created
+        lasting distance (memory 29). Score reflects selective intimacy with strategic
+        boundaries rather than pervasive avoidance. Emotional-lability (64): Elevated.
+        ''Raw emotion rarely displayed'' but when triggered, showed intense fury and
+        sorrow. ''Deep satisfaction...settled pride...persistent sorrow'' (memory
+        22) reflects emotional reactivity. Hoelun''s rage at him for killing Begter
+        (memory 8) suggests childhood emotional instability. Early abandonment and
+        trauma created emotional sensitivity despite strategic regulation. Score reflects
+        high emotional responsivity beneath controlled exterior. Anxiousness (58):
+        Moderate-to-elevated. Formative trauma (abandonment, captivity, Börte''s abduction)
+        created foundational anxiety about vulnerability and loss. ''Escape captivity
+        and regain freedom,'' ''Secure family survival,'' ''Transcend instability
+        through earned authority'' reflect anxiety about vulnerability. However, demonstrated
+        extraordinary stress tolerance: ''learned enforced patience as a survival
+        strategy'' (memory 25) under captivity suggests ability to regulate anxiety
+        through discipline. Persistent low-level hypervigilance rather than acute
+        anxiety. Risk-taking (72): High. Pursued enemies across vast continents (memory
+        37), consolidated power against overwhelming opposition, executed allies when
+        threatening him (Jamukha), challenged established powers (Toghrul, Tayichi''ud).
+        Escaped cangue during captivity (memory 25). Reorganised entire tribal system
+        despite risk of internal rebellion. However, risk-taking was strategic and
+        calculated, not impulsive. Impulsivity (51): Moderate. Temüjin appeared capable
+        of impulse control despite high emotional reactivity. Killed Begter apparently
+        in response to immediate threat/insult (memory 23), but broader pattern shows
+        strategic planning and patience. ''Develop mastery over emotional impulse
+        and timing'' (pursues edge) suggests intentional regulation. Escape from cangue
+        was planned, not reactive (memory 25). Score reflects moments of reactive
+        violence within overall pattern of strategic restraint. Withdrawal (32): Low.
+        Temüjin actively engaged with others: built alliances, recruited followers,
+        led massive military campaigns, participated in councils. Extraverted and
+        socially involved despite selective intimacy avoidance. No evidence of social
+        withdrawal or hermitic tendencies.'
+      confidence: 0.73
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.74
+      avoidance: 0.68
+      evidence: 'Fearful-avoidant (disorganised): Temüjin showed simultaneous anxiety
+        about abandonment and avoidant defensive distancing. Anxiety component: Foundational
+        trauma of abandonment by Tayichi''ud (memories 1, 11) created deep fear of
+        being left behind and betrayed. ''Secure family survival through sustenance
+        gathering,'' ''Transcend instability through earned authority,'' ''Escape
+        captivity and regain freedom''—these reflect anxiety about vulnerability and
+        loss. Börte''s abduction triggered intense distress (memory 4). The uncertain
+        paternity of Jochi created ongoing anxiety about family stability and legitimacy
+        (memory 29). Yesügei''s poisoned death and Toghrul''s betrayal (memories 14,
+        12) confirmed belief that attachments are fragile and betrayal is possible.
+        High anxious attachment: sought reassurance through loyalty relationships
+        (anda oath with Jamukha, memory 15), invested in follower loyalty-building,
+        pursued ''Build and maintain a loyal following,'' ''Build a trust-based leadership
+        model based on demonstrated loyalty.'' The anda oath with Jamukha was ''genuine
+        and profoundly felt'' (memory 15), suggesting authentic attachment-seeking.
+        Avoidant component: Despite attachment-seeking, Temüjin maintained emotional
+        distance and prioritised power over intimacy. Executed Jamukha despite genuine
+        attachment because he threatened dominance (memory 10: ''private sorrow''
+        but unavoidable elimination). Börte''s paternity uncertainty created lasting
+        distance (memory 29-30). Elevated intimacy-avoidance score (48) reflects reluctance
+        to fully depend on others. ''Overcome dependence on others'' goodwill'' (pursues
+        edge) explicitly captures avoidant strategy. Relationships were strategically
+        managed and instrumentalised. Disorganised/fearful-avoidant pattern: simultaneous
+        need for attachment and fear of its consequences. Temüjin desperately needed
+        loyalty and trust but also could not fully permit dependence. This created
+        the tragic pattern with Jamukha: genuine brotherhood (memory 16: ''rare period...shared
+        a camp...slept under the same blanket...genuine'') was eventually intolerable
+        because it created dependency vulnerability. Jamukha''s separate ambitions
+        threatened the fortress of uncontestable control Temüjin had built to protect
+        himself from abandonment. Anxiety (0.74): Very high. Formative abandonment
+        experiences created foundational anxiety. Manifested as hypervigilance (''Understand
+        and accurately read other people''s intentions,'' ''Match response calibration
+        precisely to perceived threat level''), fear of disloyalty, intense emotional
+        reactions to betrayal (murdered envoys—memory 13, 19). Pre-emptive aggression
+        (eliminating threats) reflects anxiety-driven defensive strategy. Avoidance
+        (0.68): High. Temüjin defended against anxiety through distance-maintaining
+        strategies: instrumentalising relationships, prioritising power over intimacy,
+        executing those who became too threatening (Jamukha), avoiding full dependence.
+        ''Overcome dependence on others'' goodwill'' reflects explicit avoidant goal.
+        Despite seeking loyalty, he could not permit genuine mutual vulnerability.'
+      confidence: 0.81
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        survival: internal
+        military_success: internal
+        tribal_politics: internal
+        family_stability: mixed
+        childhood_circumstances: external
+      evidence: 'General (Internal): Temüjin demonstrated strong internal locus of
+        control. ''Develop practical competence in steppe survival,'' ''Develop hunting
+        and survival mastery,'' ''Master coordinated military operations,'' ''Develop
+        mastery over emotional impulse and timing''—these reflect belief that outcomes
+        are controllable through personal effort and skill development. Proclaimed
+        himself Genghis Khan through direct action (memory 35), conquered empire through
+        military strategy, eliminated rivals through personal decision-making. ''Prove
+        capability and establish legitimate leadership authority'' reflects internal
+        agency model: legitimacy earned through demonstrated capability, not granted
+        by external forces. Survival (Internal): Escaped Tayichi''ud captivity through
+        personal action (memory 25: ''enforced patience as a survival strategy,''
+        enabled by Sorqan Shira but ultimately Temüjin''s execution). Recovered from
+        family devastation after father''s death through personal effort (memories
+        24-25). Survived and ''endured physical and psychological hardship'' (pursues
+        edge) through internal resilience. Military Success (Internal): Orchestrated
+        conquests through personal strategy (5,000-mile reconnaissance, memory 36;
+        pursuit of Muhammad II, memory 37). Attributed military victories to superior
+        discipline and strategic execution (''predator-like timing and discipline'').
+        Did not credit fortune or divine will in historical record; emphasised systematic
+        preparation and execution. Tribal Politics (Internal): ''Understand and reshape
+        the tribal system''s structural failures'' reflects belief that tribal collapse
+        resulted from addressable structural problems, not inevitable external forces.
+        ''Build a loyalty-based political system to replace tribal confederation''
+        reflects confidence in personal ability to design and implement systemic change.
+        Eliminated competitors and consolidated power through direct action, not waiting
+        for external circumstances. Family Stability (Mixed): Temüjin invested heavily
+        in controlling family succession and preventing future abandonment (''Achieve
+        legitimate succession and family stability''). However, faced uncontrollable
+        circumstances: Jochi''s paternity uncertainty (memory 29), Chagatai''s public
+        cruelty toward Jochi (memory 20, 38), Senggum''s manipulation of Toghrul (memory
+        12—this threatened Temüjin''s carefully constructed alliance). These suggest
+        some recognition that family/political outcomes are not fully controllable.
+        The Jochi paternity issue particularly reflects external locus: Börte''s abduction
+        was not Temüjin''s choice, and the resulting paternity ambiguity created lasting
+        instability he could not fully resolve. Childhood Circumstances (External):
+        Temüjin explicitly attributed his early suffering to external forces beyond
+        his control: Yesügei''s poisoning by Tatars (memory 14), abandonment by Tayichi''ud
+        (memories 1, 2, 3), Merkits'' kidnapping of Börte (memory 4). However, his
+        response pattern was to convert these external traumas into internal control:
+        ''build a world in which no one could be abandoned'' through comprehensive
+        power consolidation. This reflects a shift from childhood external locus (things
+        happen to me) to adult internal locus (I will control all circumstances to
+        prevent recurrence). Integrative pattern: Temüjin demonstrated strong general
+        internal locus with acknowledgment of uncontrollable childhood trauma. Adult
+        strategy appears to be: maximise personal control over all domains to compensate
+        for early helplessness. The obsessive quality of his control-seeking (executing
+        Jamukha despite attachment, restructuring entire tribal system, destroying
+        cities) reflects deep internal conviction that survival and stability require
+        absolute personal command.'
+      confidence: 0.8
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    evidence: Temüjin systematically transformed the steppe's tribal confederation
+      into a unified hierarchical system. He implemented the decimal system reorganizing
+      followers into cross-tribal units bound by military duty and personal loyalty
+      rather than kinship. He was proclaimed Genghis Khan at a khuriltai, establishing
+      legitimate sovereign authority. His pursuits explicitly target 'establish dominance
+      and control through superior force,' 'create legal and structural systems to
+      prevent internal conflict,' and 'build a loyalty-based political system to replace
+      tribal confederation.' His actions—from executing Jamukha to orchestrating the
+      Khwarezmian campaign—demonstrate systematic order-creation through decisive
+      power.
+    confidence: 0.95
+  - rank: 2
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    evidence: Temüjin's entire life embodies martial mastery and cause-driven conquest.
+      He 'achieve military dominance through predator-like timing and discipline,'
+      demonstrates 'mastery over emotional impulse and timing' during captivity, and
+      'master coordinated military operations.' He rescued Börte through coordinated
+      military action with Toghrul and Jamukha, pursued Muhammad II across the Khwarezmian
+      Empire, and orchestrated systematic city destructions (Merv, Nishapur, Urgench,
+      Bukhara). His appointment of meritocratic generals (Jelme, Bo'orchu, Subutai)
+      based on demonstrated capability reflects disciplined strategic vision rather
+      than arbitrary cruelty. His famous restraint—sleeping in the cangue, controlling
+      rage—demonstrates warrior discipline.
+    confidence: 0.93
+  - rank: 3
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    evidence: 'Temüjin''s rebellion against the tribal system was explicitly systemic
+      and emancipatory. He pursued ''understand and reshape the tribal system''s structural
+      failures'' and ''refuse subordination to others.'' His core trauma—abandonment
+      by the Tayichi''ud despite sworn loyalty—drove him to ''build a loyalty-based
+      political system to replace tribal confederation.'' He deliberately broke kinship-based
+      hierarchy by promoting capable outsiders (Jelme, Bo''orchu), emancipating merit
+      from birth. His execution of followers who betrayed Jamukha revealed his principle:
+      men who would betray their own leader had no place in his system. His rage at
+      the murder of envoys under his protection—a violation of the trust-based order
+      he had built—demonstrates his principled commitment to systemic integrity.'
+    confidence: 0.88
+  - rank: 4
+    family: magician
+    sub_archetype: engineer
+    adjectives:
+    - systematic
+    - building
+    - precise
+    - methodical
+    - architectural
+    evidence: 'Temüjin designed and built the systematic infrastructure of Mongol
+      dominance. He implemented the decimal system as an architectural reorganization
+      of loyalty itself, replacing tribal confederacy with cross-cutting military
+      units. He ''develop practical competence in steppe survival'' and ''build a
+      permanent personal military force'' through methodical institution-building.
+      His reconnaissance campaigns (Jebe and Subutai''s 5,000-mile expedition) demonstrate
+      systematic intelligence gathering. He created ''legal and structural systems
+      to prevent internal conflict,'' establishing codes and hierarchies that would
+      outlast him. His approach was precision-oriented: matching ''response calibration
+      precisely to perceived threat level'' and reading ''other people''s intentions''
+      to place them in optimal positions (Subutai''s gradual elevation, Bo''orchu''s
+      advancement).'
+    confidence: 0.82
+  - rank: 5
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - courageous
+    - persistent
+    - empathic
+    - just
+    evidence: 'Temüjin''s core motivation emerges from witnessing systemic injustice:
+      the abandonment by the Tayichi''ud despite sworn loyalty. He became an advocate
+      against the arbitrary cruelty of tribal system, seeking ''restore family honor
+      and prevent future abandonment.'' His empathy for injustice is evident in his
+      horror at Jamukha''s gratuitous cruelty (boiling seventy warriors alive), which
+      ''horrified the steppe and drove'' distance between them. He championed meritocratic
+      advancement, elevating the blacksmith''s son Jelme and the warrior Bo''orchu
+      despite their low birth—an act of principled justice. His rage at the murder
+      of envoys under his protection reflects empathic identification with their vulnerability
+      and his commitment to protect those dependent on his word. His execution of
+      followers who betrayed Jamukha, combined with his honoring of Jamukha''s death
+      request, demonstrates his adherence to justice principles even amid ruthlessness.'
+    confidence: 0.75
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: flexible
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: competing
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (occasionally ENTJ cited) (Temüjin/Genghis Khan has been typed as INTJ
+      (Ni-Te architect) in various Typology communities and casual pop-psychology
+      analyses. ENTJ is less commonly published but argued by some. The distinction
+      hinges on whether his leadership was primarily visionary-and-executed (INTJ)
+      or externally-commanding-and-strategically-driven (ENTJ). Published sources
+      often cite his long-term strategic vision (Ni) and cold logic (Te), supporting
+      both types. This assessment identifies ENTJ based on evidence of Te-dominant
+      external organising (decimal system, military campaigns, objective decision-making)
+      with Ni-auxiliary strategic foresight, suggesting external orientation dominates
+      over interior processing.)
+    - 'type-8 (some sources: 8w7, some 8w9) (Temüjin is consistently typed as Type
+      8 across Enneagram communities. The 8w7 vs 8w9 distinction varies: 8w7 emphasises
+      aggressive expansion and relational investment (plausible); 8w9 emphasises consolidation
+      and withdrawal into power (also plausible). This assessment identifies 8w7 based
+      on his active expansionism, relational investment in chosen followers, and 7-wing
+      sociability and risk-taking rather than 9-wing peacefulness.)'
+    - D (Dominance) or D/I combination (Temüjin is typically identified as D in DISC
+      frameworks, with occasional notation of secondary I (Influence). This aligns
+      with published assessments emphasising his results-orientation, decisiveness,
+      and direct communication. This assessment confirms D-primary with I-secondary.)
+    disagreements: []
+  inconsistencies:
+  - High OCEAN extraversion (0.76) conflicts with MBTI entj mapping to socialOrient=independent
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      suspiciousness: 25
+      hostility: 20
+      risk-taking: -15
+      anxiousness: 18
+      emotional-lability: 22
+    evidence: Following Yesügei's death and the Tayichi'ud abandonment, Temüjin experienced
+      formative trauma that shaped his entire defensive posture. The camp's physical
+      collapse created lasting hypervigilance—he became intensely suspicious of tribal
+      loyalties and hostile toward perceived betrayal (memory [0], [1], [11]). His
+      later response to envoy murders shows raw, uncontrolled rage—a rare emotional
+      volatility (memory [13], [19]). However, during captivity in the wooden cangue,
+      he deliberately suppressed risk-taking impulses, learning enforced patience
+      as survival strategy (memory [25]).
+  - mode: flow
+    facet_deltas:
+      impulsivity: -20
+      risk-taking: -18
+      emotional-lability: -15
+      anxiousness: -12
+    evidence: Temüjin's mastery states centered on deliberate military planning and
+      tactical precision. His capture experience taught him to develop 'mastery over
+      emotional impulse and timing' (goal statement). During coordinated military
+      operations like the Merkit rescue and later campaigns, he demonstrated extreme
+      discipline—carefully calibrated responses rather than impulsive aggression.
+      His systematic city-by-city Khwarezmian strategy shows absorption in methodical,
+      sustained focus rather than reactive emotionality (memory [6]). This represents
+      suppression of impulsivity and emotional volatility during peak competence.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -25
+      callousness: -18
+      manipulativeness: -15
+    evidence: 'Temüjin''s collaborative relationships show genuine emotional opening
+      rare in his personality. With Sorqan Shira, he reciprocated extraordinary loyalty
+      with lifetime protection—an atypical display of genuine reciprocal care (memory
+      [26], [27]). The anda oath with Jamukha involved genuine blood brotherhood with
+      real emotional intimacy—sleeping under shared blankets and riding together (memory
+      [15], [16]). His recruitment strategy explicitly centered on reading people
+      accurately and building trust-based loyalty rather than coercion (goal: ''Build
+      a trust-based leadership model based on demonstrated loyalty''). These episodes
+      show marked reduction in intimacy-avoidance and callousness when genuine collaboration
+      formed.'
+  - mode: social_competitive
+    facet_deltas:
+      hostility: 28
+      grandiosity: 22
+      manipulativeness: 18
+      callousness: 25
+      attention-seeking: 15
+    evidence: Competitive contexts activated Temüjin's most ruthless traits. The murder
+      of Begter (his half-brother in a resource competition for leadership) established
+      his defining pattern of 'absolute violence to establish uncontestable order'
+      (memory [23]). Against Jamukha, his rival for tribal supremacy, Temüjin deployed
+      sophisticated manipulation, eventually executing him while claiming honor (memory
+      [17]). His destruction of the Merkits as retaliation for Börte's abduction combined
+      callous annihilation with demonstrative public displays of power (memory [4],
+      [28]). Against Shah Muhammad II, his systematic city-destruction campaigns (Merv,
+      Nishapur, Urgench) escalated to extreme grandiose assertion of uncontestable
+      dominance, killing hundreds of thousands as a performance of absolute authority
+      (memory [5], [6], [37]).
+  - mode: social_hierarchical
+    facet_deltas:
+      hostility: 32
+      suspiciousness: 28
+      grandiosity: 25
+      callousness: 22
+      impulsivity: 18
+    evidence: 'Temüjin''s response to hierarchical power dynamics shows explosive
+      volatility. The betrayal by Toghrul Khan—his most powerful patron and father
+      figure—triggered profound rage and violent recalibration of the entire power
+      structure (memory [12]). His demand for retaliation against Muhammad II for
+      murdering envoys under his protection was rooted in hierarchical violation:
+      the Shah had attacked someone traveling under Temüjin''s extended authority,
+      challenging his sovereign right (memory [21], [13]). Most revealing: when Chagatai
+      publicly humiliated Jochi at a succession council with ''the Merkit bastard''
+      taunt, Temüjin experienced this not as personal insult but as hierarchical challenge
+      to his family''s legitimacy and his authority to establish succession (memory
+      [20]). His promotion of non-elite men like Jelme and Bo''orchu to command positions
+      deliberately inverted tribal hierarchy, demonstrating both grandiose certainty
+      in his own judgment and hostile rejection of aristocratic hierarchy (memory
+      [33], [34]).'

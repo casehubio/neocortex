@@ -1,0 +1,12 @@
+{
+  "nodes_mapped": 167,
+  "edges_mapped": 436,
+  "edges_specific": 91,
+  "edges_association": 345,
+  "edges_unattributable": 25,
+  "memories_mapped": 326,
+  "warnings": [
+    "Unknown subgraph_type: activity/project for node yam postal system",
+    "Unknown subgraph_type: concept/historical period for node Pax Mongolica"
+  ]
+}

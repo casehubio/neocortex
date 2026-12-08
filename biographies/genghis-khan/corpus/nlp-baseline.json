@@ -1,0 +1,8311 @@
+{
+  "stats": {
+    "total_entities": 129,
+    "total_temporal": 39,
+    "total_noun_chunks": 1913,
+    "by_type": {
+      "place": 37,
+      "person": 34,
+      "group": 14,
+      "organisation": 23,
+      "unknown": 20,
+      "work-of-art": 1
+    },
+    "by_tier": {
+      "central": 20,
+      "supporting": 45,
+      "peripheral": 64
+    },
+    "coreference_resolutions": 164,
+    "passage_sentiments": {
+      "neutral": 6,
+      "positive": 1,
+      "negative": 10,
+      "mixed": 4
+    }
+  },
+  "entities": {
+    "tem\u00fcjin": {
+      "canonical": "Tem\u00fcjin",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 82,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-021"
+      ],
+      "aliases": [
+        "Tem\u00fcjin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 806,
+          "end_char": 813
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3610,
+          "end_char": 3617
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4119,
+          "end_char": 4126
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5835,
+          "end_char": 5842
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7081,
+          "end_char": 7088
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7967,
+          "end_char": 7974
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9060,
+          "end_char": 9067
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9529,
+          "end_char": 9536
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10140,
+          "end_char": 10147
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11530,
+          "end_char": 11537
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13553,
+          "end_char": 13560
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13965,
+          "end_char": 13972
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14247,
+          "end_char": 14254
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14394,
+          "end_char": 14401
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14767,
+          "end_char": 14774
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15709,
+          "end_char": 15716
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16049,
+          "end_char": 16056
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16188,
+          "end_char": 16195
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16547,
+          "end_char": 16554
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16624,
+          "end_char": 16631
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17571,
+          "end_char": 17578
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17888,
+          "end_char": 17895
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19518,
+          "end_char": 19525
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19620,
+          "end_char": 19627
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19928,
+          "end_char": 19935
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20040,
+          "end_char": 20047
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20735,
+          "end_char": 20742
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 21451,
+          "end_char": 21458
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 22801,
+          "end_char": 22808
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23167,
+          "end_char": 23174
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 24752,
+          "end_char": 24759
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 25118,
+          "end_char": 25125
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 25672,
+          "end_char": 25679
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27885,
+          "end_char": 27892
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 28128,
+          "end_char": 28135
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 28622,
+          "end_char": 28629
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29930,
+          "end_char": 29937
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29985,
+          "end_char": 29992
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30225,
+          "end_char": 30232
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30456,
+          "end_char": 30463
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30676,
+          "end_char": 30683
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30769,
+          "end_char": 30776
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30978,
+          "end_char": 30985
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32576,
+          "end_char": 32583
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32913,
+          "end_char": 32920
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35276,
+          "end_char": 35283
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35728,
+          "end_char": 35735
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36742,
+          "end_char": 36749
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36940,
+          "end_char": 36947
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39000,
+          "end_char": 39007
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40745,
+          "end_char": 40752
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41025,
+          "end_char": 41032
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42725,
+          "end_char": 42732
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43725,
+          "end_char": 43732
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 44697,
+          "end_char": 44704
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 46853,
+          "end_char": 46860
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 47279,
+          "end_char": 47286
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 47799,
+          "end_char": 47806
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49233,
+          "end_char": 49240
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49790,
+          "end_char": 49797
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50513,
+          "end_char": 50520
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52859,
+          "end_char": 52866
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54055,
+          "end_char": 54062
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54661,
+          "end_char": 54668
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55034,
+          "end_char": 55041
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55134,
+          "end_char": 55141
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55209,
+          "end_char": 55216
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56093,
+          "end_char": 56100
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56359,
+          "end_char": 56366
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56500,
+          "end_char": 56507
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56661,
+          "end_char": 56668
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57607,
+          "end_char": 57614
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57830,
+          "end_char": 57837
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58159,
+          "end_char": 58166
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59592,
+          "end_char": 59599
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 61072,
+          "end_char": 61079
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61226,
+          "end_char": 61233
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 63457,
+          "end_char": 63464
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 68231,
+          "end_char": 68238
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 68932,
+          "end_char": 68939
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 69909,
+          "end_char": 69916
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 120
+    },
+    "jamukha": {
+      "canonical": "Jamukha",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 49,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-012",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Jamukha"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15620,
+          "end_char": 15627
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 17155,
+          "end_char": 17162
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18328,
+          "end_char": 18335
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18459,
+          "end_char": 18466
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18695,
+          "end_char": 18702
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19033,
+          "end_char": 19040
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19248,
+          "end_char": 19255
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19334,
+          "end_char": 19341
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19367,
+          "end_char": 19374
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19552,
+          "end_char": 19559
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19949,
+          "end_char": 19956
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20318,
+          "end_char": 20325
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20406,
+          "end_char": 20413
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20617,
+          "end_char": 20624
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20688,
+          "end_char": 20695
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20766,
+          "end_char": 20773
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 21546,
+          "end_char": 21553
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 21680,
+          "end_char": 21687
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 40407,
+          "end_char": 40414
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 61035,
+          "end_char": 61042
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62096,
+          "end_char": 62103
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 59
+    },
+    "tayichi'ud": {
+      "canonical": "Tayichi'ud",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 37,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-008",
+        "p-010",
+        "p-013",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-021"
+      ],
+      "aliases": [
+        "Tayichi'ud"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4139,
+          "end_char": 4149
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4691,
+          "end_char": 4701
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10082,
+          "end_char": 10092
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10526,
+          "end_char": 10536
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10988,
+          "end_char": 10998
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11262,
+          "end_char": 11272
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 13151,
+          "end_char": 13161
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 25203,
+          "end_char": 25213
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30033,
+          "end_char": 30043
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30061,
+          "end_char": 30071
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42365,
+          "end_char": 42375
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52707,
+          "end_char": 52717
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56331,
+          "end_char": 56341
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56448,
+          "end_char": 56458
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 60990,
+          "end_char": 61000
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 69780,
+          "end_char": 69790
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 55
+    },
+    "hoelun": {
+      "canonical": "Hoelun",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 26,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-009",
+        "p-013",
+        "p-014",
+        "p-019"
+      ],
+      "aliases": [
+        "Hoelun"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1218,
+          "end_char": 1224
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1589,
+          "end_char": 1595
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3446,
+          "end_char": 3452
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4033,
+          "end_char": 4039
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4399,
+          "end_char": 4405
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4591,
+          "end_char": 4597
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4811,
+          "end_char": 4817
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5889,
+          "end_char": 5895
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7554,
+          "end_char": 7560
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8166,
+          "end_char": 8172
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 13024,
+          "end_char": 13030
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14749,
+          "end_char": 14755
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14879,
+          "end_char": 14885
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27409,
+          "end_char": 27415
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41066,
+          "end_char": 41072
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42390,
+          "end_char": 42396
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 45126,
+          "end_char": 45132
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61204,
+          "end_char": 61210
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61996,
+          "end_char": 62002
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62343,
+          "end_char": 62349
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62584,
+          "end_char": 62590
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62608,
+          "end_char": 62614
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62705,
+          "end_char": 62711
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 63350,
+          "end_char": 63356
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 63569,
+          "end_char": 63575
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 64119,
+          "end_char": 64125
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 44
+    },
+    "mongol": {
+      "canonical": "Mongol",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 17,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-016",
+        "p-018",
+        "p-021"
+      ],
+      "aliases": [
+        "Mongol"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 465,
+          "end_char": 471
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20547,
+          "end_char": 20553
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27133,
+          "end_char": 27139
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 34433,
+          "end_char": 34439
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35213,
+          "end_char": 35219
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35640,
+          "end_char": 35646
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36254,
+          "end_char": 36260
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39280,
+          "end_char": 39286
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50980,
+          "end_char": 50986
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52331,
+          "end_char": 52337
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57558,
+          "end_char": 57564
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57745,
+          "end_char": 57751
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57969,
+          "end_char": 57975
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58016,
+          "end_char": 58022
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58057,
+          "end_char": 58063
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59864,
+          "end_char": 59870
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 68265,
+          "end_char": 68271
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 33
+    },
+    "yes\u00fcgei": {
+      "canonical": "Yes\u00fcgei",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 16,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-010",
+        "p-013"
+      ],
+      "aliases": [
+        "Yes\u00fcgei"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1272,
+          "end_char": 1279
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1614,
+          "end_char": 1621
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2488,
+          "end_char": 2495
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3382,
+          "end_char": 3389
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3597,
+          "end_char": 3604
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3904,
+          "end_char": 3911
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4179,
+          "end_char": 4186
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4464,
+          "end_char": 4471
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6696,
+          "end_char": 6703
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6864,
+          "end_char": 6871
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10578,
+          "end_char": 10585
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10730,
+          "end_char": 10737
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14730,
+          "end_char": 14737
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14861,
+          "end_char": 14868
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29911,
+          "end_char": 29918
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42482,
+          "end_char": 42489
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 30
+    },
+    "toghrul": {
+      "canonical": "Toghrul",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 15,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-010",
+        "p-012",
+        "p-016",
+        "p-018"
+      ],
+      "aliases": [
+        "Toghrul"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2616,
+          "end_char": 2623
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14016,
+          "end_char": 14023
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15599,
+          "end_char": 15606
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 17141,
+          "end_char": 17148
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29866,
+          "end_char": 29873
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30416,
+          "end_char": 30423
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30542,
+          "end_char": 30549
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30636,
+          "end_char": 30643
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30839,
+          "end_char": 30846
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 31150,
+          "end_char": 31157
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 31214,
+          "end_char": 31221
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32533,
+          "end_char": 32540
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 40431,
+          "end_char": 40438
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52727,
+          "end_char": 52734
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 61014,
+          "end_char": 61021
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 27
+    },
+    "b\u00f6rte": {
+      "canonical": "B\u00f6rte",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 15,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-011",
+        "p-012",
+        "p-019"
+      ],
+      "aliases": [
+        "B\u00f6rte"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3557,
+          "end_char": 3562
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13575,
+          "end_char": 13580
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13724,
+          "end_char": 13729
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14348,
+          "end_char": 14353
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14796,
+          "end_char": 14801
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15085,
+          "end_char": 15090
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15986,
+          "end_char": 15991
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16581,
+          "end_char": 16586
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16896,
+          "end_char": 16901
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 17214,
+          "end_char": 17219
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18424,
+          "end_char": 18429
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18507,
+          "end_char": 18512
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35868,
+          "end_char": 35873
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36985,
+          "end_char": 36990
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62027,
+          "end_char": 62032
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 27
+    },
+    "jochi": {
+      "canonical": "Jochi",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 14,
+      "passages": [
+        "p-006",
+        "p-012"
+      ],
+      "aliases": [
+        "Jochi"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15854,
+          "end_char": 15859
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16122,
+          "end_char": 16127
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16228,
+          "end_char": 16233
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16374,
+          "end_char": 16379
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36993,
+          "end_char": 36998
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37367,
+          "end_char": 37372
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37522,
+          "end_char": 37527
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37862,
+          "end_char": 37867
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37956,
+          "end_char": 37961
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 38472,
+          "end_char": 38477
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 38963,
+          "end_char": 38968
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39084,
+          "end_char": 39089
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39171,
+          "end_char": 39176
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 39480,
+          "end_char": 39485
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 18
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 13,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-013",
+        "p-020"
+      ],
+      "aliases": [
+        "One",
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1678,
+          "end_char": 1681
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4424,
+          "end_char": 4427
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11606,
+          "end_char": 11609
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11710,
+          "end_char": 11713
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23108,
+          "end_char": 23111
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26941,
+          "end_char": 26944
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 28834,
+          "end_char": 28837
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 29356,
+          "end_char": 29359
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33811,
+          "end_char": 33814
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36049,
+          "end_char": 36052
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41018,
+          "end_char": 41021
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42516,
+          "end_char": 42519
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 66171,
+          "end_char": 66174
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 29
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-008",
+        "p-011",
+        "p-018"
+      ],
+      "aliases": [
+        "First",
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 711,
+          "end_char": 716
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1345,
+          "end_char": 1350
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2221,
+          "end_char": 2226
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2295,
+          "end_char": 2300
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5379,
+          "end_char": 5384
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8248,
+          "end_char": 8253
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13975,
+          "end_char": 13980
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16910,
+          "end_char": 16915
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 24353,
+          "end_char": 24358
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33363,
+          "end_char": 33368
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59147,
+          "end_char": 59152
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 60332,
+          "end_char": 60337
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 26
+    },
+    "begter": {
+      "canonical": "Begter",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 12,
+      "passages": [
+        "p-004",
+        "p-016",
+        "p-019"
+      ],
+      "aliases": [
+        "Begter"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6745,
+          "end_char": 6751
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6810,
+          "end_char": 6816
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6891,
+          "end_char": 6897
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7012,
+          "end_char": 7018
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7234,
+          "end_char": 7240
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8233,
+          "end_char": 8239
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8511,
+          "end_char": 8517
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8726,
+          "end_char": 8732
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9098,
+          "end_char": 9104
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52687,
+          "end_char": 52693
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61630,
+          "end_char": 61636
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 18
+    },
+    "jebe": {
+      "canonical": "Jebe",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 12,
+      "passages": [
+        "p-011",
+        "p-017"
+      ],
+      "aliases": [
+        "Jebe"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 35991,
+          "end_char": 35995
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54118,
+          "end_char": 54122
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56268,
+          "end_char": 56272
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56474,
+          "end_char": 56478
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56861,
+          "end_char": 56865
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 16
+    },
+    "tolui": {
+      "canonical": "Tolui",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 11,
+      "passages": [
+        "p-010",
+        "p-012",
+        "p-018"
+      ],
+      "aliases": [
+        "Tolui"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 31593,
+          "end_char": 31598
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37022,
+          "end_char": 37027
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 38368,
+          "end_char": 38373
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59615,
+          "end_char": 59620
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 17
+    },
+    "dei sechen's": {
+      "canonical": "Dei Sechen's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 9,
+      "passages": [
+        "p-003",
+        "p-006"
+      ],
+      "aliases": [
+        "Dei Sechen's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3623,
+          "end_char": 3635
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13655,
+          "end_char": 13667
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 13
+    },
+    "keraites": {
+      "canonical": "Keraites",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-010"
+      ],
+      "aliases": [
+        "Keraites"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2641,
+          "end_char": 2649
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14041,
+          "end_char": 14049
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30513,
+          "end_char": 30521
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 31381,
+          "end_char": 31389
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 14
+    },
+    "sorqan shira": {
+      "canonical": "Sorqan Shira",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 8,
+      "passages": [
+        "p-005",
+        "p-014"
+      ],
+      "aliases": [
+        "Sorqan Shira"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10972,
+          "end_char": 10984
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11107,
+          "end_char": 11119
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11288,
+          "end_char": 11300
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 45108,
+          "end_char": 45120
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 12
+    },
+    "merkit": {
+      "canonical": "Merkit",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-007",
+        "p-012"
+      ],
+      "aliases": [
+        "Merkit"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1254,
+          "end_char": 1260
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15185,
+          "end_char": 15191
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15776,
+          "end_char": 15782
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15940,
+          "end_char": 15946
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 17084,
+          "end_char": 17090
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18010,
+          "end_char": 18016
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37533,
+          "end_char": 37539
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "shigi qutuqu": {
+      "canonical": "Shigi Qutuqu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-013",
+        "p-019"
+      ],
+      "aliases": [
+        "Shigi Qutuqu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 40770,
+          "end_char": 40782
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40936,
+          "end_char": 40948
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41302,
+          "end_char": 41314
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41524,
+          "end_char": 41536
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61770,
+          "end_char": 61782
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 11
+    },
+    "khan": {
+      "canonical": "khan",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 7,
+      "passages": [
+        "p-013",
+        "p-017"
+      ],
+      "aliases": [
+        "khan"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 41981,
+          "end_char": 41985
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 56620,
+          "end_char": 56624
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 11
+    },
+    "chagatai": {
+      "canonical": "Chagatai",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-012"
+      ],
+      "aliases": [
+        "Chagatai"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 16178,
+          "end_char": 16186
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37000,
+          "end_char": 37008
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37495,
+          "end_char": 37503
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37787,
+          "end_char": 37795
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 38416,
+          "end_char": 38424
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "yasa": {
+      "canonical": "Yasa",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 6,
+      "passages": [
+        "p-009",
+        "p-013",
+        "p-019",
+        "p-020"
+      ],
+      "aliases": [
+        "Yasa"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 27081,
+          "end_char": 27085
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27208,
+          "end_char": 27212
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27876,
+          "end_char": 27880
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 42503,
+          "end_char": 42507
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61709,
+          "end_char": 61713
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 66295,
+          "end_char": 66299
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 14
+    },
+    "second": {
+      "canonical": "Second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-010",
+        "p-011"
+      ],
+      "aliases": [
+        "Second",
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5485,
+          "end_char": 5491
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6874,
+          "end_char": 6880
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16198,
+          "end_char": 16204
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29960,
+          "end_char": 29966
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33560,
+          "end_char": 33566
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "muhammad": {
+      "canonical": "Muhammad",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-011",
+        "p-018"
+      ],
+      "aliases": [
+        "Muhammad"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 35441,
+          "end_char": 35449
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 36563,
+          "end_char": 36571
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58530,
+          "end_char": 58538
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "subutai": {
+      "canonical": "Subutai",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 5,
+      "passages": [
+        "p-011",
+        "p-017"
+      ],
+      "aliases": [
+        "Subutai"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36000,
+          "end_char": 36007
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54109,
+          "end_char": 54116
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54513,
+          "end_char": 54520
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54951,
+          "end_char": 54958
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55246,
+          "end_char": 55253
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "qiu chuji": {
+      "canonical": "Qiu Chuji",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-015",
+        "p-020"
+      ],
+      "aliases": [
+        "Qiu Chuji"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47752,
+          "end_char": 47761
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 65192,
+          "end_char": 65201
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 65246,
+          "end_char": 65255
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-012"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7321,
+          "end_char": 7324
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16290,
+          "end_char": 16293
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19896,
+          "end_char": 19899
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37570,
+          "end_char": 37573
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "genghis khan": {
+      "canonical": "Genghis Khan",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-005",
+        "p-009"
+      ],
+      "aliases": [
+        "Genghis Khan"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10246,
+          "end_char": 10258
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25928,
+          "end_char": 25940
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "senggum": {
+      "canonical": "Senggum",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Senggum"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 30651,
+          "end_char": 30658
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32315,
+          "end_char": 32322
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32381,
+          "end_char": 32388
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 32793,
+          "end_char": 32800
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "keraite": {
+      "canonical": "Keraite",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-010",
+        "p-019"
+      ],
+      "aliases": [
+        "Keraite"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 31047,
+          "end_char": 31054
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 31495,
+          "end_char": 31502
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 31758,
+          "end_char": 31765
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62127,
+          "end_char": 62134
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "sorghaghtani beki": {
+      "canonical": "Sorghaghtani Beki",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-010",
+        "p-019"
+      ],
+      "aliases": [
+        "Sorghaghtani Beki"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 31607,
+          "end_char": 31624
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 62144,
+          "end_char": 62161
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "tangut": {
+      "canonical": "Tangut",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-011",
+        "p-020",
+        "p-021"
+      ],
+      "aliases": [
+        "Tangut"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 32974,
+          "end_char": 32980
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 66899,
+          "end_char": 66905
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 67493,
+          "end_char": 67499
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 69959,
+          "end_char": 69965
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "khwarezmian": {
+      "canonical": "Khwarezmian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 4,
+      "passages": [
+        "p-011",
+        "p-018",
+        "p-020"
+      ],
+      "aliases": [
+        "Khwarezmian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 35755,
+          "end_char": 35766
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 57375,
+          "end_char": 57386
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 60120,
+          "end_char": 60131
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 66947,
+          "end_char": 66958
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "shah": {
+      "canonical": "Shah",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-011",
+        "p-018"
+      ],
+      "aliases": [
+        "Shah"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36600,
+          "end_char": 36604
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58606,
+          "end_char": 58610
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59709,
+          "end_char": 59713
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 60921,
+          "end_char": 60925
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "the onon river": {
+      "canonical": "the Onon River",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-009"
+      ],
+      "aliases": [
+        "the Onon River"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 252,
+          "end_char": 266
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 6002,
+          "end_char": 6016
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25889,
+          "end_char": 25903
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "borjigin": {
+      "canonical": "Borjigin",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-005"
+      ],
+      "aliases": [
+        "Borjigin"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 412,
+          "end_char": 420
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2456,
+          "end_char": 2464
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10685,
+          "end_char": 10693
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "tatar": {
+      "canonical": "Tatar",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-013",
+        "p-019"
+      ],
+      "aliases": [
+        "Tatar"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 530,
+          "end_char": 535
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40955,
+          "end_char": 40960
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 63688,
+          "end_char": 63693
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "tengri": {
+      "canonical": "Tengri",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "Tengri"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 881,
+          "end_char": 887
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 28258,
+          "end_char": 28264
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 48076,
+          "end_char": 48082
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "khasar": {
+      "canonical": "Khasar",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-004"
+      ],
+      "aliases": [
+        "Khasar"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1643,
+          "end_char": 1649
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6948,
+          "end_char": 6954
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7219,
+          "end_char": 7225
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "five": {
+      "canonical": "five",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-019"
+      ],
+      "aliases": [
+        "five"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4045,
+          "end_char": 4049
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 22705,
+          "end_char": 22709
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 61459,
+          "end_char": 61463
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "the secret history": {
+      "canonical": "the Secret History",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 3,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-013"
+      ],
+      "aliases": [
+        "the Secret History"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7385,
+          "end_char": 7403
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17510,
+          "end_char": 17528
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41553,
+          "end_char": 41571
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "bo'orchu": {
+      "canonical": "Bo'orchu",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Bo'orchu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 23142,
+          "end_char": 23150
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 24517,
+          "end_char": 24525
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 24561,
+          "end_char": 24569
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "the khwarezmian empire": {
+      "canonical": "the Khwarezmian Empire",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-011",
+        "p-018"
+      ],
+      "aliases": [
+        "the Khwarezmian Empire"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 33021,
+          "end_char": 33043
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 35035,
+          "end_char": 35057
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58402,
+          "end_char": 58424
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "four": {
+      "canonical": "four",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-012",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "four"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 36972,
+          "end_char": 36976
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54087,
+          "end_char": 54091
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 58793,
+          "end_char": 58797
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "taoist": {
+      "canonical": "Taoist",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 3,
+      "passages": [
+        "p-015",
+        "p-020"
+      ],
+      "aliases": [
+        "Taoist"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47555,
+          "end_char": 47561
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 47740,
+          "end_char": 47746
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 65180,
+          "end_char": 65186
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "thousands of miles": {
+      "canonical": "thousands of miles",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 3,
+      "passages": [
+        "p-015",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "thousands of miles"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47777,
+          "end_char": 47795
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 51318,
+          "end_char": 51336
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 55268,
+          "end_char": 55286
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "merv": {
+      "canonical": "Merv",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-015",
+        "p-018"
+      ],
+      "aliases": [
+        "Merv"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 49112,
+          "end_char": 49116
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59507,
+          "end_char": 59511
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59671,
+          "end_char": 59675
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "the eternal blue sky": {
+      "canonical": "the Eternal Blue Sky",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-009"
+      ],
+      "aliases": [
+        "the Eternal Blue Sky"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 889,
+          "end_char": 909
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 28172,
+          "end_char": 28192
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "mongolia": {
+      "canonical": "Mongolia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-020"
+      ],
+      "aliases": [
+        "Mongolia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2686,
+          "end_char": 2694
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 67669,
+          "end_char": 67677
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "tatars": {
+      "canonical": "Tatars",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Tatars"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3802,
+          "end_char": 3808
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3880,
+          "end_char": 3886
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "targutai kiriltugh": {
+      "canonical": "Targutai Kiriltugh",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-005"
+      ],
+      "aliases": [
+        "Targutai Kiriltugh"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4269,
+          "end_char": 4287
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10100,
+          "end_char": 10118
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "half": {
+      "canonical": "half",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "half"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6732,
+          "end_char": 6736
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9122,
+          "end_char": 9126
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "merkits": {
+      "canonical": "Merkits",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Merkits"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14895,
+          "end_char": 14902
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14916,
+          "end_char": 14923
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "jelme": {
+      "canonical": "Jelme",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-017"
+      ],
+      "aliases": [
+        "Jelme"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 23074,
+          "end_char": 23079
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54136,
+          "end_char": 54141
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "blacksmith": {
+      "canonical": "blacksmith",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "blacksmith"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 23083,
+          "end_char": 23093
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23682,
+          "end_char": 23692
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 4
+    },
+    "thousands": {
+      "canonical": "thousands",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-016"
+      ],
+      "aliases": [
+        "thousands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 23229,
+          "end_char": 23238
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50728,
+          "end_char": 50737
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "uriankhai": {
+      "canonical": "Uriankhai",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-017"
+      ],
+      "aliases": [
+        "Uriankhai"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 23267,
+          "end_char": 23276
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54563,
+          "end_char": 54572
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "china": {
+      "canonical": "China",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-011"
+      ],
+      "aliases": [
+        "China"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 24654,
+          "end_char": 24659
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33010,
+          "end_char": 33015
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "christians": {
+      "canonical": "Christians",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "Christians"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 28431,
+          "end_char": 28441
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49029,
+          "end_char": 49039
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "muslims": {
+      "canonical": "Muslims",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "Muslims"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 28443,
+          "end_char": 28450
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49041,
+          "end_char": 49048
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "buddhists": {
+      "canonical": "Buddhists",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "Buddhists"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 28452,
+          "end_char": 28461
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49054,
+          "end_char": 49063
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "hundreds of thousands": {
+      "canonical": "hundreds of thousands",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "hundreds of thousands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 29236,
+          "end_char": 29257
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 49155,
+          "end_char": 49176
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "the jin dynasty": {
+      "canonical": "the Jin Dynasty",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-011",
+        "p-016"
+      ],
+      "aliases": [
+        "the Jin Dynasty"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 32982,
+          "end_char": 32997
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 52141,
+          "end_char": 52156
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "\u00f6gedei": {
+      "canonical": "\u00d6gedei",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-012",
+        "p-021"
+      ],
+      "aliases": [
+        "\u00d6gedei"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 38263,
+          "end_char": 38269
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 68721,
+          "end_char": 68727
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "nishapur": {
+      "canonical": "Nishapur",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-015",
+        "p-018"
+      ],
+      "aliases": [
+        "Nishapur"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 49118,
+          "end_char": 49126
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 59846,
+          "end_char": 59854
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "millions": {
+      "canonical": "millions",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-016",
+        "p-021"
+      ],
+      "aliases": [
+        "millions"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 52277,
+          "end_char": 52285
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 70427,
+          "end_char": 70435
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "mongolian": {
+      "canonical": "Mongolian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Mongolian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 230,
+          "end_char": 239
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "yes\u00fcgei baghatur": {
+      "canonical": "Yes\u00fcgei Baghatur",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Yes\u00fcgei Baghatur"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 369,
+          "end_char": 385
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tem\u00fcjin \u00fcge": {
+      "canonical": "Tem\u00fcjin \u00dcge",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Tem\u00fcjin \u00dcge"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 550,
+          "end_char": 561
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "khachiun": {
+      "canonical": "Khachiun",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Khachiun"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1651,
+          "end_char": 1659
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tem\u00fcge": {
+      "canonical": "Tem\u00fcge",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Tem\u00fcge"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1665,
+          "end_char": 1671
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tem\u00fcl\u00fcn": {
+      "canonical": "Tem\u00fcl\u00fcn",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Tem\u00fcl\u00fcn"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1692,
+          "end_char": 1699
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "hundreds of miles": {
+      "canonical": "hundreds of miles",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "hundreds of miles"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1871,
+          "end_char": 1888
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "onggirat": {
+      "canonical": "Onggirat",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Onggirat"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3436,
+          "end_char": 3444
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dei sechen": {
+      "canonical": "Dei Sechen",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Dei Sechen"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3520,
+          "end_char": 3530
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "orbei": {
+      "canonical": "Orbei",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Orbei"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4708,
+          "end_char": 4713
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5345,
+          "end_char": 5350
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "third": {
+      "canonical": "Third",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5612,
+          "end_char": 5617
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "central asia": {
+      "canonical": "Central Asia",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Central Asia"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5674,
+          "end_char": 5686
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "belg\u00fctei": {
+      "canonical": "Belg\u00fctei",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Belg\u00fctei"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6838,
+          "end_char": 6846
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dalan balzhut": {
+      "canonical": "Dalan Balzhut",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Dalan Balzhut"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 19217,
+          "end_char": 19230
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jamukha assumed tem\u00fcjin": {
+      "canonical": "Jamukha assumed Tem\u00fcjin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Jamukha assumed Tem\u00fcjin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 21726,
+          "end_char": 21749
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jamukha, toghrul": {
+      "canonical": "Jamukha, Toghrul",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Jamukha, Toghrul"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 21999,
+          "end_char": 22015
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ten thousand": {
+      "canonical": "ten thousand",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "ten thousand"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 22612,
+          "end_char": 22624
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ten": {
+      "canonical": "ten",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "ten"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 22673,
+          "end_char": 22676
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "muqali": {
+      "canonical": "Muqali",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Muqali"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 24684,
+          "end_char": 24690
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "khuriltai": {
+      "canonical": "khuriltai",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "khuriltai"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 25861,
+          "end_char": 25870
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "taoists": {
+      "canonical": "Taoists",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Taoists"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 28467,
+          "end_char": 28474
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the mongol empire": {
+      "canonical": "the Mongol Empire",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "the Mongol Empire"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 28534,
+          "end_char": 28551
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the ong khan": {
+      "canonical": "the Ong Khan",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "the Ong Khan"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 29876,
+          "end_char": 29888
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "keraite christian": {
+      "canonical": "Keraite Christian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Keraite Christian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 31628,
+          "end_char": 31645
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "senggum power": {
+      "canonical": "Senggum power",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Senggum power"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 32496,
+          "end_char": 32509
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the khwarezmian shah": {
+      "canonical": "The Khwarezmian Shah",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "The Khwarezmian Shah"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 35133,
+          "end_char": 35153
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "muhammad ii": {
+      "canonical": "Muhammad II",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Muhammad II"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 35155,
+          "end_char": 35166
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "5,000-mile": {
+      "canonical": "5,000-mile",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "5,000-mile"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36113,
+          "end_char": 36123
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "persia": {
+      "canonical": "Persia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Persia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36137,
+          "end_char": 36143
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "caucasus": {
+      "canonical": "Caucasus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Caucasus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36149,
+          "end_char": 36157
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "russian": {
+      "canonical": "Russian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Russian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36167,
+          "end_char": 36174
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the caspian sea": {
+      "canonical": "the Caspian Sea",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Caspian Sea"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 36696,
+          "end_char": 36711
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jamukha, b\u00f6rte": {
+      "canonical": "Jamukha, B\u00f6rte",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Jamukha, B\u00f6rte"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 45092,
+          "end_char": 45106
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "christian": {
+      "canonical": "Christian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Christian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47506,
+          "end_char": 47515
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "muslim": {
+      "canonical": "Muslim",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Muslim"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47525,
+          "end_char": 47531
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "buddhist": {
+      "canonical": "Buddhist",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Buddhist"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 47539,
+          "end_char": 47547
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "urgench": {
+      "canonical": "Urgench",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Urgench"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 49132,
+          "end_char": 49139
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dozens of miles": {
+      "canonical": "dozens of miles",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "dozens of miles"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 50772,
+          "end_char": 50787
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jin": {
+      "canonical": "Jin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Jin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 52221,
+          "end_char": 52224
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "zhongdu": {
+      "canonical": "Zhongdu",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Zhongdu"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 52236,
+          "end_char": 52243
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "beijing": {
+      "canonical": "Beijing",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Beijing"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 52252,
+          "end_char": 52259
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "europe": {
+      "canonical": "Europe",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Europe"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 55071,
+          "end_char": 55077
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "1221\u20131223": {
+      "canonical": "1221\u20131223",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "1221\u20131223"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 55081,
+          "end_char": 55090
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "hungary": {
+      "canonical": "Hungary",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Hungary"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 55111,
+          "end_char": 55118
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tens of thousands": {
+      "canonical": "tens of thousands",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "tens of thousands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 55311,
+          "end_char": 55328
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "shah muhammad ii": {
+      "canonical": "Shah Muhammad II",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Shah Muhammad II"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 57530,
+          "end_char": 57546
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bukhara": {
+      "canonical": "Bukhara",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Bukhara"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 59244,
+          "end_char": 59251
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jalal ad-din": {
+      "canonical": "Jalal ad-Din",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Jalal ad-Din"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 59720,
+          "end_char": 59732
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "western": {
+      "canonical": "Western",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Western"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 64019,
+          "end_char": 64026
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "qiu chuji's": {
+      "canonical": "Qiu Chuji's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "Qiu Chuji's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 65523,
+          "end_char": 65534
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "baghdad": {
+      "canonical": "Baghdad",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Baghdad"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68309,
+          "end_char": 68316
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "kiev": {
+      "canonical": "Kiev",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Kiev"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68318,
+          "end_char": 68322
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "egypt": {
+      "canonical": "Egypt",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Egypt"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68343,
+          "end_char": 68348
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "east": {
+      "canonical": "East",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "East"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68382,
+          "end_char": 68386
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "west": {
+      "canonical": "West",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "West"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68391,
+          "end_char": 68395
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mongolica": {
+      "canonical": "Mongolica",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Mongolica"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68505,
+          "end_char": 68514
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the golden horde": {
+      "canonical": "the Golden Horde",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "the Golden Horde"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68825,
+          "end_char": 68841
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the chagatai khanate": {
+      "canonical": "the Chagatai Khanate",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "the Chagatai Khanate"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68843,
+          "end_char": 68863
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ilkhanate": {
+      "canonical": "Ilkhanate",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Ilkhanate"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68869,
+          "end_char": 68878
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the yuan dynasty": {
+      "canonical": "the Yuan Dynasty",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "the Yuan Dynasty"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 68884,
+          "end_char": 68900
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "asia": {
+      "canonical": "Asia",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Asia"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 70348,
+          "end_char": 70352
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the silk road": {
+      "canonical": "the Silk Road",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "the Silk Road"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 70469,
+          "end_char": 70482
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "1162",
+      "passage_id": "p-002",
+      "start_char": 284,
+      "end_char": 288,
+      "label": "DATE"
+    },
+    {
+      "text": "approximately nine years old",
+      "passage_id": "p-003",
+      "start_char": 3352,
+      "end_char": 3380,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-003",
+      "start_char": 3940,
+      "end_char": 3945,
+      "label": "DATE"
+    },
+    {
+      "text": "within days",
+      "passage_id": "p-003",
+      "start_char": 4012,
+      "end_char": 4023,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-003",
+      "start_char": 5292,
+      "end_char": 5299,
+      "label": "DATE"
+    },
+    {
+      "text": "the desperate years",
+      "passage_id": "p-004",
+      "start_char": 6670,
+      "end_char": 6689,
+      "label": "DATE"
+    },
+    {
+      "text": "Decades later",
+      "passage_id": "p-005",
+      "start_char": 11221,
+      "end_char": 11234,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-005",
+      "start_char": 12662,
+      "end_char": 12667,
+      "label": "DATE"
+    },
+    {
+      "text": "fifteen years old",
+      "passage_id": "p-005",
+      "start_char": 13092,
+      "end_char": 13109,
+      "label": "DATE"
+    },
+    {
+      "text": "the years",
+      "passage_id": "p-006",
+      "start_char": 13775,
+      "end_char": 13784,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-006",
+      "start_char": 14686,
+      "end_char": 14693,
+      "label": "DATE"
+    },
+    {
+      "text": "the night",
+      "passage_id": "p-007",
+      "start_char": 18712,
+      "end_char": 18721,
+      "label": "TIME"
+    },
+    {
+      "text": "around 1187",
+      "passage_id": "p-007",
+      "start_char": 19231,
+      "end_char": 19242,
+      "label": "DATE"
+    },
+    {
+      "text": "years later",
+      "passage_id": "p-007",
+      "start_char": 19909,
+      "end_char": 19920,
+      "label": "DATE"
+    },
+    {
+      "text": "ten, hundred, thousand",
+      "passage_id": "p-008",
+      "start_char": 22584,
+      "end_char": 22606,
+      "label": "DATE"
+    },
+    {
+      "text": "1206",
+      "passage_id": "p-009",
+      "start_char": 25831,
+      "end_char": 25835,
+      "label": "DATE"
+    },
+    {
+      "text": "approximately forty-four years old",
+      "passage_id": "p-009",
+      "start_char": 26014,
+      "end_char": 26048,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-009",
+      "start_char": 26615,
+      "end_char": 26622,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-010",
+      "start_char": 32191,
+      "end_char": 32198,
+      "label": "DATE"
+    },
+    {
+      "text": "between 1219 and 1223",
+      "passage_id": "p-011",
+      "start_char": 35058,
+      "end_char": 35079,
+      "label": "DATE"
+    },
+    {
+      "text": "1227",
+      "passage_id": "p-012",
+      "start_char": 38977,
+      "end_char": 38981,
+      "label": "DATE"
+    },
+    {
+      "text": "the same year",
+      "passage_id": "p-012",
+      "start_char": 38983,
+      "end_char": 38996,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries",
+      "passage_id": "p-012",
+      "start_char": 39038,
+      "end_char": 39047,
+      "label": "DATE"
+    },
+    {
+      "text": "winter",
+      "passage_id": "p-014",
+      "start_char": 44155,
+      "end_char": 44161,
+      "label": "DATE"
+    },
+    {
+      "text": "year",
+      "passage_id": "p-014",
+      "start_char": 44277,
+      "end_char": 44281,
+      "label": "DATE"
+    },
+    {
+      "text": "an hour",
+      "passage_id": "p-014",
+      "start_char": 44314,
+      "end_char": 44321,
+      "label": "TIME"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-016",
+      "start_char": 51465,
+      "end_char": 51469,
+      "label": "DATE"
+    },
+    {
+      "text": "his later years",
+      "passage_id": "p-016",
+      "start_char": 53794,
+      "end_char": 53809,
+      "label": "DATE"
+    },
+    {
+      "text": "1241",
+      "passage_id": "p-017",
+      "start_char": 55122,
+      "end_char": 55126,
+      "label": "DATE"
+    },
+    {
+      "text": "two years",
+      "passage_id": "p-018",
+      "start_char": 58363,
+      "end_char": 58372,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-018",
+      "start_char": 59477,
+      "end_char": 59482,
+      "label": "DATE"
+    },
+    {
+      "text": "his later years",
+      "passage_id": "p-020",
+      "start_char": 64532,
+      "end_char": 64547,
+      "label": "DATE"
+    },
+    {
+      "text": "1226",
+      "passage_id": "p-020",
+      "start_char": 66556,
+      "end_char": 66560,
+      "label": "DATE"
+    },
+    {
+      "text": "early 1227",
+      "passage_id": "p-020",
+      "start_char": 66564,
+      "end_char": 66574,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-020",
+      "start_char": 66765,
+      "end_char": 66772,
+      "label": "DATE"
+    },
+    {
+      "text": "August 1227",
+      "passage_id": "p-020",
+      "start_char": 67442,
+      "end_char": 67453,
+      "label": "DATE"
+    },
+    {
+      "text": "1241",
+      "passage_id": "p-021",
+      "start_char": 68739,
+      "end_char": 68743,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries",
+      "passage_id": "p-021",
+      "start_char": 70388,
+      "end_char": 70397,
+      "label": "DATE"
+    },
+    {
+      "text": "centuries later",
+      "passage_id": "p-021",
+      "start_char": 70607,
+      "end_char": 70622,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "tem\u00fcjin": {
+      "text": "Tem\u00fcjin",
+      "mentions": 104,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 99,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 70,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 53,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "the steppe": {
+      "text": "the steppe",
+      "mentions": 30,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "they": {
+      "text": "they",
+      "mentions": 29,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-017",
+        "p-018",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 20,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "jamukha": {
+      "text": "Jamukha",
+      "mentions": 20,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-014"
+      ]
+    },
+    "what": {
+      "text": "what",
+      "mentions": 19,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "loyalty": {
+      "text": "loyalty",
+      "mentions": 18,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-013",
+        "p-014",
+        "p-017"
+      ]
+    },
+    "a man": {
+      "text": "a man",
+      "mentions": 18,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-017",
+        "p-018",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "this": {
+      "text": "This",
+      "mentions": 17,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "hoelun": {
+      "text": "Hoelun",
+      "mentions": 15,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-006",
+        "p-013",
+        "p-014",
+        "p-019"
+      ]
+    },
+    "b\u00f6rte": {
+      "text": "B\u00f6rte",
+      "mentions": 15,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-014",
+        "p-019"
+      ]
+    },
+    "which": {
+      "text": "which",
+      "mentions": 15,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "she": {
+      "text": "She",
+      "mentions": 14,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-019"
+      ]
+    },
+    "the sources": {
+      "text": "the sources",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "betrayal": {
+      "text": "betrayal",
+      "mentions": 11,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-018"
+      ]
+    },
+    "toghrul": {
+      "text": "Toghrul",
+      "mentions": 11,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-008",
+        "p-010",
+        "p-016"
+      ]
+    },
+    "begter": {
+      "text": "Begter",
+      "mentions": 11,
+      "passages": [
+        "p-004",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 11,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-013",
+        "p-016",
+        "p-017",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "the empire": {
+      "text": "the empire",
+      "mentions": 11,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "himself": {
+      "text": "himself",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-011",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "yes\u00fcgei": {
+      "text": "Yes\u00fcgei",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006"
+      ]
+    },
+    "the man": {
+      "text": "the man",
+      "mentions": 10,
+      "passages": [
+        "p-005",
+        "p-009",
+        "p-010",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "everything": {
+      "text": "everything",
+      "mentions": 9,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-014",
+        "p-017",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "his life": {
+      "text": "his life",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-012",
+        "p-016",
+        "p-020"
+      ]
+    },
+    "the tayichi'ud": {
+      "text": "The Tayichi'ud",
+      "mentions": 8,
+      "passages": [
+        "p-005",
+        "p-008",
+        "p-010",
+        "p-013",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "jochi": {
+      "text": "Jochi",
+      "mentions": 8,
+      "passages": [
+        "p-006",
+        "p-012"
+      ]
+    },
+    "his son": {
+      "text": "his son",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-010",
+        "p-012"
+      ]
+    },
+    "nothing": {
+      "text": "nothing",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-009",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "the killing": {
+      "text": "the killing",
+      "mentions": 7,
+      "passages": [
+        "p-004",
+        "p-011",
+        "p-018"
+      ]
+    },
+    "thousands": {
+      "text": "thousands",
+      "mentions": 7,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the destruction": {
+      "text": "the destruction",
+      "mentions": 7,
+      "passages": [
+        "p-010",
+        "p-011",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "the world": {
+      "text": "the world",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-011",
+        "p-021"
+      ]
+    },
+    "the camp": {
+      "text": "the camp",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-019"
+      ]
+    },
+    "the tribal system": {
+      "text": "the tribal system",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-009",
+        "p-010"
+      ]
+    },
+    "subutai": {
+      "text": "Subutai",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-011",
+        "p-017"
+      ]
+    },
+    "the system": {
+      "text": "the system",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-010",
+        "p-015",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "the yasa": {
+      "text": "the Yasa",
+      "mentions": 6,
+      "passages": [
+        "p-009",
+        "p-013",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "\u00f6gedei": {
+      "text": "\u00d6gedei",
+      "mentions": 6,
+      "passages": [
+        "p-012",
+        "p-021"
+      ]
+    },
+    "the moment": {
+      "text": "the moment",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005"
+      ]
+    },
+    "an enemy": {
+      "text": "an enemy",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-014",
+        "p-017"
+      ]
+    },
+    "power": {
+      "text": "power",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-010",
+        "p-011"
+      ]
+    },
+    "miles": {
+      "text": "miles",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "kinship": {
+      "text": "kinship",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-008",
+        "p-009"
+      ]
+    },
+    "the structure": {
+      "text": "the structure",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-009",
+        "p-012",
+        "p-015",
+        "p-020"
+      ]
+    },
+    "decades": {
+      "text": "decades",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-020"
+      ]
+    },
+    "weakness": {
+      "text": "weakness",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-009",
+        "p-014"
+      ]
+    },
+    "the lesson": {
+      "text": "the lesson",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-010",
+        "p-019"
+      ]
+    }
+  },
+  "coreference_resolutions": [
+    {
+      "pronoun": "He",
+      "resolved_to": "Yes\u00fcgei Baghatur",
+      "token_index": 58,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tem\u00fcjin \u00dcge",
+      "token_index": 70,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tem\u00fcjin \u00dcge",
+      "token_index": 72,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tem\u00fcjin \u00dcge",
+      "token_index": 90,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tem\u00fcjin \u00dcge",
+      "token_index": 98,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Tem\u00fcge",
+      "token_index": 289,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dei Sechen",
+      "token_index": 42,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 72,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 79,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 93,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 105,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tatars",
+      "token_index": 116,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tatars",
+      "token_index": 128,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tatars",
+      "token_index": 131,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tatars",
+      "token_index": 136,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Targutai Kiriltugh",
+      "token_index": 204,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Targutai Kiriltugh",
+      "token_index": 207,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Targutai Kiriltugh",
+      "token_index": 237,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Begter",
+      "token_index": 30,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Begter",
+      "token_index": 83,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Begter",
+      "token_index": 104,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Begter",
+      "token_index": 120,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Begter",
+      "token_index": 142,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Begter",
+      "token_index": 322,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Begter",
+      "token_index": 360,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Begter",
+      "token_index": 369,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Begter",
+      "token_index": 490,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Begter",
+      "token_index": 497,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Begter",
+      "token_index": 505,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Begter",
+      "token_index": 512,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 171,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 189,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 193,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 213,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 219,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 226,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 230,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 236,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 562,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 565,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 568,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 573,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 596,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 601,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 24,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 31,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 35,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 41,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 48,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 50,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dei Sechen's",
+      "token_index": 70,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Merkits",
+      "token_index": 267,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Merkits",
+      "token_index": 289,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Merkits",
+      "token_index": 301,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Jamukha",
+      "token_index": 432,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jamukha",
+      "token_index": 439,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jamukha",
+      "token_index": 707,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 723,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jamukha",
+      "token_index": 202,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jamukha",
+      "token_index": 208,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jamukha",
+      "token_index": 219,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 222,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 224,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jamukha",
+      "token_index": 235,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 243,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 271,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 277,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 287,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 314,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 370,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 458,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jamukha",
+      "token_index": 464,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 493,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 539,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 574,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 588,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 608,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 780,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha assumed Tem\u00fcjin",
+      "token_index": 804,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jelme",
+      "token_index": 220,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Muqali",
+      "token_index": 517,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Muqali",
+      "token_index": 522,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 602,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 608,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 613,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 620,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 625,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Genghis Khan",
+      "token_index": 39,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Genghis Khan",
+      "token_index": 66,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 58,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 86,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Keraites",
+      "token_index": 133,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Keraites",
+      "token_index": 137,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Keraites",
+      "token_index": 162,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Keraites",
+      "token_index": 168,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Muhammad II",
+      "token_index": 417,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Muhammad II",
+      "token_index": 448,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Muhammad II",
+      "token_index": 451,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Muhammad II",
+      "token_index": 454,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Muhammad",
+      "token_index": 662,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Muhammad",
+      "token_index": 678,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Muhammad",
+      "token_index": 681,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tolui",
+      "token_index": 24,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tolui",
+      "token_index": 31,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tolui",
+      "token_index": 44,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tolui",
+      "token_index": 60,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Chagatai",
+      "token_index": 188,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "\u00d6gedei",
+      "token_index": 251,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tolui",
+      "token_index": 271,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tolui",
+      "token_index": 282,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tolui",
+      "token_index": 313,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jamukha",
+      "token_index": 663,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 672,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jamukha",
+      "token_index": 677,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jamukha",
+      "token_index": 681,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jamukha",
+      "token_index": 694,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 697,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 16,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 26,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 61,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 63,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 84,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 278,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 288,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 309,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Sorqan Shira",
+      "token_index": 319,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Qiu Chuji",
+      "token_index": 124,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Qiu Chuji",
+      "token_index": 130,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Zhongdu",
+      "token_index": 330,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 396,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 399,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 417,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 422,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jebe",
+      "token_index": 22,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jebe",
+      "token_index": 32,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jebe",
+      "token_index": 394,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 419,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Jebe",
+      "token_index": 429,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "khan",
+      "token_index": 464,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "khan",
+      "token_index": 467,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "khan",
+      "token_index": 478,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "khan",
+      "token_index": 492,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "khan",
+      "token_index": 501,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jebe",
+      "token_index": 513,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jebe",
+      "token_index": 545,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jebe",
+      "token_index": 549,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Shah Muhammad II",
+      "token_index": 46,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Shah Muhammad II",
+      "token_index": 53,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Muhammad",
+      "token_index": 236,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Muhammad",
+      "token_index": 238,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jamukha",
+      "token_index": 651,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Begter",
+      "token_index": 83,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 110,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Shigi Qutuqu",
+      "token_index": 148,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jamukha",
+      "token_index": 168,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorghaghtani Beki",
+      "token_index": 179,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Sorghaghtani Beki",
+      "token_index": 195,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Qiu Chuji",
+      "token_index": 134,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Qiu Chuji",
+      "token_index": 163,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Qiu Chuji's",
+      "token_index": 212,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Qiu Chuji's",
+      "token_index": 214,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Qiu Chuji's",
+      "token_index": 220,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tem\u00fcjin",
+      "token_index": 24,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-021"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tayichi'ud",
+      "token_index": 356,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-021"
+    }
+  ],
+  "passage_sentiments": {
+    "p-001": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-002": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-003": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 3
+    },
+    "p-004": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-005": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-006": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-007": {
+      "polarity": "mixed",
+      "positive_count": 3,
+      "negative_count": 2
+    },
+    "p-008": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-009": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-010": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-011": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-012": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-013": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-014": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-015": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-016": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-017": {
+      "polarity": "mixed",
+      "positive_count": 1,
+      "negative_count": 1
+    },
+    "p-018": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-019": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-020": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-021": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Tem\u00fcjin",
+      "nlp_type": "place",
+      "mentions": 82,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jamukha",
+      "nlp_type": "person",
+      "mentions": 49,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tayichi'ud",
+      "nlp_type": "person",
+      "mentions": 37,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hoelun",
+      "nlp_type": "place",
+      "mentions": 26,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mongol",
+      "nlp_type": "group",
+      "mentions": 17,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Yes\u00fcgei",
+      "nlp_type": "group",
+      "mentions": 16,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Toghrul",
+      "nlp_type": "organisation",
+      "mentions": 15,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "B\u00f6rte",
+      "nlp_type": "organisation",
+      "mentions": 15,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jochi",
+      "nlp_type": "organisation",
+      "mentions": 14,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 13,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Begter",
+      "nlp_type": "person",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jebe",
+      "nlp_type": "person",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tolui",
+      "nlp_type": "person",
+      "mentions": 11,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dei Sechen's",
+      "nlp_type": "person",
+      "mentions": 9,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Keraites",
+      "nlp_type": "place",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sorqan Shira",
+      "nlp_type": "person",
+      "mentions": 8,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Merkit",
+      "nlp_type": "organisation",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shigi Qutuqu",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "khan",
+      "nlp_type": "place",
+      "mentions": 7,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chagatai",
+      "nlp_type": "place",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Yasa",
+      "nlp_type": "organisation",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Second",
+      "nlp_type": "unknown",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muhammad",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Subutai",
+      "nlp_type": "place",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Qiu Chuji",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Genghis Khan",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Senggum",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Keraite",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sorghaghtani Beki",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tangut",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Khwarezmian",
+      "nlp_type": "group",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shah",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Onon River",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Borjigin",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tatar",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tengri",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Khasar",
+      "nlp_type": "person",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "five",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Secret History",
+      "nlp_type": "work-of-art",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bo'orchu",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Khwarezmian Empire",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "four",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Taoist",
+      "nlp_type": "group",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thousands of miles",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Merv",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Eternal Blue Sky",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mongolia",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tatars",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Targutai Kiriltugh",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "half",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Merkits",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jelme",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "blacksmith",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thousands",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Uriankhai",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "China",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Christians",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muslims",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Buddhists",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "hundreds of thousands",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Jin Dynasty",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "\u00d6gedei",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nishapur",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "millions",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mongolian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Yes\u00fcgei Baghatur",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tem\u00fcjin \u00dcge",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Khachiun",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tem\u00fcge",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tem\u00fcl\u00fcn",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "hundreds of miles",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Onggirat",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dei Sechen",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Orbei",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Third",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Central Asia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Belg\u00fctei",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dalan Balzhut",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jamukha assumed Tem\u00fcjin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jamukha, Toghrul",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "ten thousand",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "ten",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muqali",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "khuriltai",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Taoists",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Mongol Empire",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Ong Khan",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Keraite Christian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Senggum power",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Khwarezmian Shah",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muhammad II",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "5,000-mile",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Persia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Caucasus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Russian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Caspian Sea",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jamukha, B\u00f6rte",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Christian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muslim",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Buddhist",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Urgench",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "dozens of miles",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Zhongdu",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Beijing",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Europe",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "1221\u20131223",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hungary",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "tens of thousands",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shah Muhammad II",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bukhara",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jalal ad-Din",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Western",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Qiu Chuji's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Baghdad",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Kiev",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Egypt",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "East",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "West",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mongolica",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Golden Horde",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Chagatai Khanate",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ilkhanate",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Yuan Dynasty",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Asia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Silk Road",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

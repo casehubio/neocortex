@@ -1,0 +1,115 @@
+{
+  "total_orphans": 3,
+  "passages_checked": 11,
+  "gap_entities_found": 22,
+  "edges_added": 36,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-004",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain family/fraternal solidarity as survival asset"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 7,
+      "gap_entities": [
+        "Escape captivity and regain freedom",
+        "Restore honor and legacy of the Borjigin line"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 9,
+      "gap_entities": [
+        "Build a permanent personal military force",
+        "Achieve legitimate succession and family stability",
+        "Establish enduring partnership with B\u00f6rte",
+        "Achieve retribution against the Merkits"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 21,
+      "gap_entities": [
+        "Preserve social bonds and honor through proper ritual"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 9,
+      "gap_entities": [
+        "Achieve universal rule and legitimacy",
+        "Prevent exploitation of women through kidnapping"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 6,
+      "gap_entities": [
+        "Prove capability and establish legitimate leadership authority",
+        "Maintain emotional discipline and strategic focus despite betrayal"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 9,
+      "gap_entities": [
+        "Transition from pastoral to advanced technological economy",
+        "Pursue and demonstrate unreachability of betrayers"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 5,
+      "gap_entities": [
+        "Maintain Jochi's honor and position despite paternity questions"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 5,
+      "gap_entities": [
+        "Understand the nature of immortality and the Tao",
+        "Interpret divine communication through natural phenomena"
+      ],
+      "edges_added": 2,
+      "standalone": [
+        {
+          "name": "Understand the nature of immortality and the Tao",
+          "reason": "While this represents the topic of Tem\u00fcjin's conversations with Qiu Chuji, the passage does not establish clear causal or enabling relationships between this concept and the other abstracted principles about governance and religious tolerance. It remains a philosophical subject matter rather than a mechanism that influences the broader governance philosophy."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "total_entities": 8,
+      "gap_entities": [
+        "Demonstrate that women's judgment is trustworthy",
+        "Preserve household autonomy and decision-making authority"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 8,
+      "gap_entities": [
+        "Execute the Khwarezmian campaign with methodical precision and coordination",
+        "Extend health and vitality through practices",
+        "Secure succession and prevent empire fragmentation"
+      ],
+      "edges_added": 3
+    }
+  ]
+}

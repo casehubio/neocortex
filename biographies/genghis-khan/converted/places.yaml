@@ -1,0 +1,82 @@
+type: place
+entries:
+- id: place-steppe
+  name: steppe
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1000~
+  properties:
+    region: Central Asia
+    terrain: grasslands, pastoral region
+    significance: homeland of Mongol peoples
+- id: place-the-steppe
+  name: The Steppe
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 1162~
+  properties:
+    geography: grasslands, mountains, rivers
+    description: open grassland, nomadic homeland
+    climate: harsh, with cold, wind, periodic drought, storms
+- id: place-uriankhai
+  name: Uriankhai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 1000~
+  properties:
+    type: tribe, forest region
+    status: small, without prestige among steppe nomads
+    location: steppe region
+- id: place-europe
+  name: Europe
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: 1000~
+  properties:
+    type: continent
+    status: target of Mongol reconnaissance
+- id: place-hungary
+  name: Hungary
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.9
+    dominance: 0.5
+  valid_from: 1000~
+  properties:
+    type: region, kingdom
+    status: invaded by Mongols
+- id: place-onon-river
+  name: Onon River
+  properties:
+    region: Mongolian steppe
+    significance: Birthplace of Temüjin, located in central Mongolia
+- id: place-persia
+  name: Persia
+  properties:
+    region: geographic area
+    significance: Part of reconnaissance-in-force campaign route under Jebe and Subutai
+- id: place-caucasus
+  name: Caucasus
+  properties:
+    region: mountain range and geographic area
+    significance: Part of 5,000-mile reconnaissance-in-force campaign route under
+      Jebe and Subutai
+- id: place-caspian-sea
+  name: Caspian Sea
+  properties:
+    region: water body
+    significance: Location where Khwarezmian Shah Muhammad II died on a small island
+      while fleeing Mongol pursuit

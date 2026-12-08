@@ -1,0 +1,772 @@
+{
+  "total_dangling": 80,
+  "passages_checked": 17,
+  "matched": 44,
+  "created": 28,
+  "dropped": 25,
+  "dropped_edges": 33,
+  "match_failed": 1,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Yes\u00fcgei Baghatur",
+        "Toghrul",
+        "Khasar",
+        "Tem\u00fcge",
+        "Borjigin",
+        "the Onon River",
+        "Tem\u00fcl\u00fcn",
+        "Merkit husband"
+      ],
+      "resolutions": [
+        {
+          "name": "Yes\u00fcgei Baghatur",
+          "action": "matched",
+          "match_to": "Yes\u00fcgei"
+        },
+        {
+          "name": "Toghrul",
+          "action": "created",
+          "created_as": "Toghrul Khan",
+          "type": "person"
+        },
+        {
+          "name": "Khasar",
+          "action": "created",
+          "created_as": "Khasar",
+          "type": "person"
+        },
+        {
+          "name": "Tem\u00fcge",
+          "action": "created",
+          "created_as": "Tem\u00fcge",
+          "type": "person"
+        },
+        {
+          "name": "Borjigin",
+          "action": "created",
+          "created_as": "Borjigin",
+          "type": "organisation"
+        },
+        {
+          "name": "the Onon River",
+          "action": "created",
+          "created_as": "Onon River",
+          "type": "place"
+        },
+        {
+          "name": "Tem\u00fcl\u00fcn",
+          "action": "created",
+          "created_as": "Tem\u00fcl\u00fcn",
+          "type": "person"
+        },
+        {
+          "name": "Merkit husband",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This refers to Hoelun's unnamed first husband from the Merkit tribe, whose identity is not specified in the passage. He serves as a narrative detail about bride-theft custom rather than as a named entity requiring graph representation. The relevant entities are Hoelun and the Merkit tribe itself, both of which are already in the graph."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "the Onon River",
+        "Targutai Kiriltugh",
+        "marmot hunting",
+        "Dei Sechen",
+        "Tatars",
+        "Yes\u00fcgei's confederation",
+        "Orbei",
+        "wild onions",
+        "crab apples",
+        "abandonment",
+        "tribal system"
+      ],
+      "resolutions": [
+        {
+          "name": "the Onon River",
+          "action": "matched",
+          "match_to": "Onon River"
+        },
+        {
+          "name": "Targutai Kiriltugh",
+          "action": "created",
+          "created_as": "Targutai Kiriltugh",
+          "type": "person"
+        },
+        {
+          "name": "marmot hunting",
+          "action": "matched",
+          "match_to": "Marmot"
+        },
+        {
+          "name": "Dei Sechen",
+          "action": "created",
+          "created_as": "Dei Sechen",
+          "type": "person"
+        },
+        {
+          "name": "Tatars",
+          "action": "matched",
+          "match_to": "Tatar"
+        },
+        {
+          "name": "Yes\u00fcgei's confederation",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a descriptive reference to Yes\u00fcgei's loose tribal alliance, not a distinct entity. The concept of confederation-building is captured in existing nodes like 'Build a unified tribal confederation.' The specific historical confederation led by Yes\u00fcgei is not a named organizational entity worthy of its own node."
+        },
+        {
+          "name": "Orbei",
+          "action": "created",
+          "created_as": "Orbei",
+          "type": "person"
+        },
+        {
+          "name": "wild onions",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific subsistence food item gathered during hardship. This is a transient resource, not a graph entity. The concept of survival through foraging is captured in 'Secure family survival through sustenance gathering.'"
+        },
+        {
+          "name": "crab apples",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific subsistence food item gathered during hardship. This is a transient resource, not a graph entity. The concept is covered by 'Secure family survival through sustenance gathering.'"
+        },
+        {
+          "name": "abandonment",
+          "action": "matched",
+          "match_to": "Restore family honor and prevent future abandonment"
+        },
+        {
+          "name": "tribal system",
+          "action": "matched",
+          "match_to": "Understand and exploit structural weaknesses in tribal systems"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Begter",
+        "Belg\u00fctei",
+        "the Secret History"
+      ],
+      "resolutions": [
+        {
+          "name": "Begter",
+          "action": "created",
+          "created_as": "Begter",
+          "type": "person"
+        },
+        {
+          "name": "Belg\u00fctei",
+          "action": "created",
+          "created_as": "Belg\u00fctei",
+          "type": "person"
+        },
+        {
+          "name": "the Secret History",
+          "action": "matched",
+          "match_to": "Secret History of the Mongols"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Borjigin",
+        "Genghis Khan",
+        "Targutai Kiriltugh"
+      ],
+      "resolutions": [
+        {
+          "name": "Borjigin",
+          "action": "matched",
+          "match_to": "Borjigin"
+        },
+        {
+          "name": "Genghis Khan",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "This is a title/epithet that Tem\u00fcjin will eventually earn, not a distinct entity. The passage uses it as a narrative device ('the young man who would become Genghis Khan') referring to Tem\u00fcjin before he held that title. The node 'Tem\u00fcjin' already represents this person at all life stages."
+        },
+        {
+          "name": "Targutai Kiriltugh",
+          "action": "matched",
+          "match_to": "Targutai Kiriltugh"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Jochi",
+        "Master coordinated military operations",
+        "Toghrul Khan",
+        "Dei Sechen's family"
+      ],
+      "resolutions": [
+        {
+          "name": "Jochi",
+          "action": "created",
+          "created_as": "Jochi",
+          "type": "person"
+        },
+        {
+          "name": "Master coordinated military operations",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "This is a capability or skill development (transient state/learning outcome), not a distinct entity. It describes Tem\u00fcjin's growing competence, which is already captured in existing nodes like 'Develop and refine unified military strategy through the nerge metaphor' and 'Build a permanent personal military force'."
+        },
+        {
+          "name": "Toghrul Khan",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "Dei Sechen's family",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a household/familial unit referenced contextually, not a distinct named entity suitable for the graph. Dei Sechen is not among the existing nodes, and 'his family' is a transient social grouping rather than a persistent entity. The relationship is captured through the connection between Tem\u00fcjin and B\u00f6rte."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Identify and promote talent regardless of birth"
+      ],
+      "resolutions": [
+        {
+          "name": "Identify and promote talent regardless of birth",
+          "action": "matched",
+          "match_to": "Identify and promote resilient leaders based on character under adversity"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Genghis Khan"
+      ],
+      "resolutions": [
+        {
+          "name": "Genghis Khan",
+          "action": "matched",
+          "match_to": "Tem\u00fcjin"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Toghrul",
+        "Tolui",
+        "Sorghaghtani Beki",
+        "Senggum"
+      ],
+      "resolutions": [
+        {
+          "name": "Toghrul",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "Tolui",
+          "action": "created",
+          "created_as": "Tolui",
+          "type": "person"
+        },
+        {
+          "name": "Sorghaghtani Beki",
+          "action": "created",
+          "created_as": "Sorghaghtani Beki",
+          "type": "person"
+        },
+        {
+          "name": "Senggum",
+          "action": "created",
+          "created_as": "Senggum",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Muhammad II",
+        "Mongol",
+        "Tangut",
+        "the Jin Dynasty",
+        "the Khwarezmian Empire",
+        "Persia",
+        "Caucasus",
+        "the Caspian Sea"
+      ],
+      "resolutions": [
+        {
+          "name": "Muhammad II",
+          "action": "created",
+          "created_as": "Muhammad II",
+          "type": "person"
+        },
+        {
+          "name": "Mongol",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a demonym/ethnic identifier used as descriptor throughout the passage (e.g., 'Mongol trade envoys', 'Mongol administration'). It refers to the collective people/empire under Tem\u00fcjin rather than a distinct entity node. The empire itself and its structures are already represented through concept nodes."
+        },
+        {
+          "name": "Tangut",
+          "action": "created",
+          "created_as": "Tangut",
+          "type": "organisation"
+        },
+        {
+          "name": "the Jin Dynasty",
+          "action": "matched",
+          "match_to": "Defeat the Jin Dynasty through indirect attrition"
+        },
+        {
+          "name": "the Khwarezmian Empire",
+          "action": "created",
+          "created_as": "Khwarezmian Empire",
+          "type": "organisation"
+        },
+        {
+          "name": "Persia",
+          "action": "created",
+          "created_as": "Persia",
+          "type": "place"
+        },
+        {
+          "name": "Caucasus",
+          "action": "created",
+          "created_as": "Caucasus",
+          "type": "place"
+        },
+        {
+          "name": "the Caspian Sea",
+          "action": "created",
+          "created_as": "Caspian Sea",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Toghrul",
+        "\u00d6gedei",
+        "Jochi",
+        "Tolui",
+        "Chagatai"
+      ],
+      "resolutions": [
+        {
+          "name": "Toghrul",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "\u00d6gedei",
+          "action": "match_failed",
+          "reason": "target \"\u00d6gedei\" not in node set"
+        },
+        {
+          "name": "Jochi",
+          "action": "matched",
+          "match_to": "Jochi"
+        },
+        {
+          "name": "Tolui",
+          "action": "matched",
+          "match_to": "Tolui"
+        },
+        {
+          "name": "Chagatai",
+          "action": "created",
+          "created_as": "Chagatai",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Qiu Chuji"
+      ],
+      "resolutions": [
+        {
+          "name": "Qiu Chuji",
+          "action": "created",
+          "created_as": "Qiu Chuji",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Toghrul",
+        "Begter",
+        "Mongol",
+        "the Jin Dynasty"
+      ],
+      "resolutions": [
+        {
+          "name": "Toghrul",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "Begter",
+          "action": "matched",
+          "match_to": "Begter"
+        },
+        {
+          "name": "Mongol",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "In this context, 'Mongol' refers to the ethnic/cultural identity and military force as a whole, not a discrete entity. The passage uses it as an adjective and collective descriptor (e.g., 'Mongol cavalry', 'Mongol military operations'). This is a category or civilization-level concept, not a graph node representing a specific actor, place, or project."
+        },
+        {
+          "name": "the Jin Dynasty",
+          "action": "matched",
+          "match_to": "Defeat the Jin Dynasty through indirect attrition"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Toghrul",
+        "Shah Muhammad II"
+      ],
+      "resolutions": [
+        {
+          "name": "Toghrul",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "Shah Muhammad II",
+          "action": "matched",
+          "match_to": "Muhammad II"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Begter",
+        "Sorghaghtani Beki"
+      ],
+      "resolutions": [
+        {
+          "name": "Begter",
+          "action": "matched",
+          "match_to": "Begter"
+        },
+        {
+          "name": "Sorghaghtani Beki",
+          "action": "matched",
+          "match_to": "Sorghaghtani Beki"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "Qiu Chuji",
+        "Tangut",
+        "Mongolia",
+        "Tem\u00fcjin's empire",
+        "Tem\u00fcjin's sons",
+        "Tem\u00fcjin's generals",
+        "Tem\u00fcjin's advisors"
+      ],
+      "resolutions": [
+        {
+          "name": "Qiu Chuji",
+          "action": "matched",
+          "match_to": "Qiu Chuji"
+        },
+        {
+          "name": "Tangut",
+          "action": "matched",
+          "match_to": "Tangut"
+        },
+        {
+          "name": "Mongolia",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Mongolia is a geographical location/region, not a distinct entity node. The steppe/The Steppe already serves as the geographical context for the graph. 'Mongolia' in this passage refers to the same general region and does not add distinct entity information beyond existing location nodes."
+        },
+        {
+          "name": "Tem\u00fcjin's empire",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a possessive reference to Tem\u00fcjin's creation/achievement rather than a distinct entity. The empire itself is represented through goal/project nodes like 'Achieve universal rule and legitimacy', 'Build a unified empire through integration of skilled populations', and 'Ensure the empire survives and remains unified after his death'. The concept is already captured in the graph's project-level nodes."
+        },
+        {
+          "name": "Tem\u00fcjin's sons",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a generic collective reference. Specific sons (Jochi, Chagatai, Tolui) already exist as individual nodes in the graph. This generic plural reference does not warrant a separate entity; relationships should reference individual sons by name."
+        },
+        {
+          "name": "Tem\u00fcjin's generals",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a generic collective reference. Specific generals (Subutai, Muqali, Jebe) already exist as individual nodes in the graph. This generic plural reference does not warrant a separate entity; relationships should reference individual generals by name."
+        },
+        {
+          "name": "Tem\u00fcjin's advisors",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a generic collective reference describing a transient role rather than distinct entities. Specific advisors and confidants (Sorqan Shira, Shigi Qutuqu, etc.) are already represented as individual nodes. This generic plural reference is not a graph entity."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "\u00d6gedei",
+        "Establish religious tolerance as governance principle",
+        "tribal hereditary privilege",
+        "religious tolerance",
+        "yam postal system",
+        "Pax Mongolica",
+        "gunpowder",
+        "printing",
+        "compass",
+        "\u00d6gedei's death"
+      ],
+      "resolutions": [
+        {
+          "name": "\u00d6gedei",
+          "action": "created",
+          "created_as": "\u00d6gedei",
+          "type": "person"
+        },
+        {
+          "name": "Establish religious tolerance as governance principle",
+          "action": "matched",
+          "match_to": "Promote religious tolerance across the empire"
+        },
+        {
+          "name": "tribal hereditary privilege",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient historical condition and abstract concept, not a distinct entity. The concrete node 'Eliminate structures that suppress talent through hereditary privilege' already captures the relevant goal. The passage discusses it as a systemic problem Tem\u00fcjin fought against, not as an entity requiring separate representation."
+        },
+        {
+          "name": "religious tolerance",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract concept/value. The concrete governance action is already captured by 'Promote religious tolerance across the empire' and 'Respect the private domain of individual religious belief'. No separate entity node needed."
+        },
+        {
+          "name": "yam postal system",
+          "action": "created",
+          "created_as": "yam postal system",
+          "type": "activity/project"
+        },
+        {
+          "name": "Pax Mongolica",
+          "action": "created",
+          "created_as": "Pax Mongolica",
+          "type": "concept/historical period"
+        },
+        {
+          "name": "gunpowder",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific technology/material, not an entity or agent in the graph. Mentioned only as an example of technologies transmitted during the Pax Mongolica. The relevant node is the transmission activity itself, not the individual technologies."
+        },
+        {
+          "name": "printing",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific technology, not an entity or agent in the graph. Mentioned only as an example of technologies transmitted during the Pax Mongolica. Not a distinct entity requiring node representation."
+        },
+        {
+          "name": "compass",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific technology, not an entity or agent in the graph. Mentioned only as an example of technologies transmitted during the Pax Mongolica. Not a distinct entity requiring node representation."
+        },
+        {
+          "name": "\u00d6gedei's death",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Transient event/historical fact (death in 1241), not a persistent entity or agent in the graph. The consequence (succession contest, empire fragmentation) are what matter conceptually, not the death event itself."
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "toghrul",
+        "jochi",
+        "keraites",
+        "senggum",
+        "begter",
+        "buddhists",
+        "christians",
+        "muslims",
+        "yes\u00fcgei baghatur",
+        "chagatai",
+        "tolui",
+        "tem\u00fcjin's father",
+        "mongol trade envoys",
+        "muhammad ii",
+        "khwarezmian empire",
+        "shah muhammad ii",
+        "tem\u00fcjin \u00fcge",
+        "\u00f6gedei",
+        "dei sechen",
+        "targutai kiriltugh",
+        "khasar",
+        "tengri",
+        "taoist",
+        "borjigin"
+      ],
+      "resolutions": [
+        {
+          "name": "toghrul",
+          "action": "matched",
+          "match_to": "Toghrul Khan"
+        },
+        {
+          "name": "jochi",
+          "action": "matched",
+          "match_to": "Jochi"
+        },
+        {
+          "name": "keraites",
+          "action": "created",
+          "created_as": "Keraites",
+          "type": "organisation"
+        },
+        {
+          "name": "senggum",
+          "action": "matched",
+          "match_to": "Senggum"
+        },
+        {
+          "name": "begter",
+          "action": "matched",
+          "match_to": "Begter"
+        },
+        {
+          "name": "buddhists",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "Refers to a religious group/belief system, not a discrete entity in the graph. Religious tolerance is captured by 'Promote religious tolerance across the empire'."
+        },
+        {
+          "name": "christians",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "Refers to a religious group/belief system, not a discrete entity in the graph. Religious tolerance is captured by 'Promote religious tolerance across the empire'."
+        },
+        {
+          "name": "muslims",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Refers to a religious group/belief system, not a discrete entity in the graph. Religious tolerance is captured by 'Promote religious tolerance across the empire'."
+        },
+        {
+          "name": "yes\u00fcgei baghatur",
+          "action": "matched",
+          "match_to": "Yes\u00fcgei"
+        },
+        {
+          "name": "chagatai",
+          "action": "matched",
+          "match_to": "Chagatai"
+        },
+        {
+          "name": "tolui",
+          "action": "matched",
+          "match_to": "Tolui"
+        },
+        {
+          "name": "tem\u00fcjin's father",
+          "action": "matched",
+          "match_to": "Yes\u00fcgei"
+        },
+        {
+          "name": "mongol trade envoys",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "Generic descriptor for a transient group/agents rather than a discrete entity. Trade and diplomacy are captured by 'Establish and protect a system of international trade and diplomacy'."
+        },
+        {
+          "name": "muhammad ii",
+          "action": "matched",
+          "match_to": "Muhammad II"
+        },
+        {
+          "name": "khwarezmian empire",
+          "action": "matched",
+          "match_to": "Khwarezmian Empire"
+        },
+        {
+          "name": "shah muhammad ii",
+          "action": "matched",
+          "match_to": "Muhammad II"
+        },
+        {
+          "name": "tem\u00fcjin \u00fcge",
+          "action": "matched",
+          "match_to": "Tem\u00fcjin"
+        },
+        {
+          "name": "\u00f6gedei",
+          "action": "matched",
+          "match_to": "\u00d6gedei"
+        },
+        {
+          "name": "dei sechen",
+          "action": "matched",
+          "match_to": "Dei Sechen"
+        },
+        {
+          "name": "targutai kiriltugh",
+          "action": "matched",
+          "match_to": "Targutai Kiriltugh"
+        },
+        {
+          "name": "khasar",
+          "action": "matched",
+          "match_to": "Khasar"
+        },
+        {
+          "name": "tengri",
+          "action": "created",
+          "created_as": "Tengri",
+          "type": "concept"
+        },
+        {
+          "name": "taoist",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Refers to a religious philosophical tradition/belief system, not a discrete entity. Religious tolerance is captured by 'Promote religious tolerance across the empire'. Specific figures like Qiu Chuji already exist in the graph."
+        },
+        {
+          "name": "borjigin",
+          "action": "matched",
+          "match_to": "Borjigin"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

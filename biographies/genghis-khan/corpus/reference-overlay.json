@@ -1,0 +1,1348 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-08",
+  "version": "v1.0",
+  "subject": "Tem\u00fcjin",
+  "total_entries": 290,
+  "entries": {
+    "Establish dominance and control through superior force": {
+      "description": "A strategic objective centered on achieving political and military supremacy by deploying greater military capacity than rivals.",
+      "context": "A core driving motivation in Tem\u00fcjin's consolidation of Mongol power, reflected in his systematic military campaigns to unify the steppe tribes."
+    },
+    "Secure personal safety through preemptive action": {
+      "description": "A survival strategy involving anticipatory measures to eliminate threats before they materialize into direct danger.",
+      "context": "A fundamental concern throughout Tem\u00fcjin's early life and rise to power, shaping his ruthless approach to potential rivals and enemies."
+    },
+    "Build and maintain a loyal following": {
+      "description": "An organizational objective focused on creating and sustaining a group of committed supporters bound by personal allegiance rather than kinship or tribe.",
+      "context": "Central to Tem\u00fcjin's political innovation, replacing traditional tribal structures with loyalty-based meritocratic military organizations."
+    },
+    "Master narrative as a tool of political power": {
+      "description": "A conceptual strategy using storytelling, legend, and historical record to legitimize authority and shape perceptions of legitimacy.",
+      "context": "Reflected in Tem\u00fcjin's efforts to establish his rule as divinely ordained and inevitable, preserved in sources like the Secret History of the Mongols."
+    },
+    "Transcend instability through earned authority": {
+      "description": "A political objective of establishing stable, legitimate rule by demonstrating competence and capability rather than relying on hereditary claims alone.",
+      "context": "Tem\u00fcjin's path to power required proving his worth despite humble origins and lack of inherited status among the Mongol tribes."
+    },
+    "Develop practical competence in steppe survival": {
+      "description": "A skill-building objective focused on mastering the technical and tactical knowledge necessary to thrive in grassland nomadic environments.",
+      "context": "Foundational to Tem\u00fcjin's early development, providing the environmental knowledge and practical skills underlying his later military success."
+    },
+    "Secure family survival through sustenance gathering": {
+      "description": "A basic subsistence objective centered on acquiring food and resources necessary to keep family members alive in harsh conditions.",
+      "context": "An immediate pressure from Tem\u00fcjin's childhood poverty and abandonment, driving his early hunting and foraging efforts."
+    },
+    "Develop hunting and survival mastery on the steppe": {
+      "description": "An expertise objective involving deep knowledge of hunting techniques, animal behavior, and environmental conditions of grassland ecosystems.",
+      "context": "Developed during Tem\u00fcjin's formative years as a survival necessity and practical foundation for his later military strategy and leadership."
+    },
+    "Restore family honor and prevent future abandonment": {
+      "description": "A dignity-centered objective aimed at reclaiming status and creating conditions of security to avoid repeat of past family crisis.",
+      "context": "Motivated by Tem\u00fcjin's traumatic childhood experiences of his father's death and his family's subsequent rejection by their clan."
+    },
+    "Understand and reshape the tribal system's structural failures": {
+      "description": "An analytical objective involving diagnosis of institutional weaknesses in existing political structures and redesign of those structures.",
+      "context": "Central to Tem\u00fcjin's revolutionary political achievement, identifying how tribal confederation fragmented under internal conflict and designing alternatives."
+    },
+    "Build a loyalty-based political system to replace tribal confederation": {
+      "description": "An institutional objective focused on constructing new organizational structures where individual loyalty to leadership supersedes traditional tribal and kinship bonds.",
+      "context": "Tem\u00fcjin's most significant political innovation, manifested in the Mongol military organization that enabled unified steppe control."
+    },
+    "Achieve military dominance through predator-like timing and discipline": {
+      "description": "A tactical objective emphasizing coordinated, strategically-timed military action with rigid organizational discipline and unified command.",
+      "context": "Characteristic of Tem\u00fcjin's military approach, employing surprise, coordinated cavalry movements, and strict discipline to overcome larger but less organized forces."
+    },
+    "Prove capability and establish legitimate leadership authority": {
+      "description": "A legitimacy objective focused on demonstrating competence and merit-based worthiness to justify claim to leadership among skeptical constituencies.",
+      "context": "Essential to Tem\u00fcjin's rise given his lack of inherited high status, requiring repeated demonstration of military genius and political wisdom."
+    },
+    "Establish uncontested authority within family/group": {
+      "description": "A power consolidation objective aimed at eliminating rival claims to leadership within one's immediate social unit.",
+      "context": "An early priority for Tem\u00fcjin, requiring him to establish dominance within his household and clan before expanding to tribal and steppe-wide control."
+    },
+    "Refuse subordination to others": {
+      "description": "An autonomy-centered objective asserting independence from external authority and rejection of subordinate status.",
+      "context": "A defining characteristic of Tem\u00fcjin's personality and political trajectory, driving his refusal to accept traditional hierarchies and tributary relationships."
+    },
+    "Create legal and structural systems to prevent internal conflict": {
+      "description": "The establishment of formal rules, codes, and institutional frameworks designed to minimize disputes and violence within a society or organization.",
+      "context": "A core objective in Tem\u00fcjin's consolidation of Mongol tribes, addressing the endemic clan feuds and blood conflicts that fragmented the steppe peoples before his unification."
+    },
+    "Maintain family/fraternal solidarity as survival asset": {
+      "description": "The strategic preservation of kinship bonds and brotherhood alliances as essential resources for collective protection and mutual aid.",
+      "context": "Critical to Tem\u00fcjin's survival strategy in a hostile environment where family networks and sworn brotherhoods (like his bond with Jamukha) were vital for security and resource-sharing."
+    },
+    "Understand and accurately read other people's intentions": {
+      "description": "The cognitive ability to interpret others' motives, trustworthiness, and future actions through observation and analysis.",
+      "context": "A foundational skill for Tem\u00fcjin's political rise, enabling him to identify allies, detect betrayal, and navigate the complex tribal politics of the Mongol confederations."
+    },
+    "Match response calibration precisely to perceived threat level": {
+      "description": "The strategic adjustment of one's reaction intensity and method according to the assessed magnitude and nature of a danger or challenge.",
+      "context": "Essential to Tem\u00fcjin's survival and expansion; he balanced mercy toward allies with ruthlessness toward enemies, calibrating violence to maintain both fear and loyalty."
+    },
+    "Eliminate threats to survival and power decisively": {
+      "description": "The swift and complete removal of obstacles or adversaries that endanger one's existence or authority.",
+      "context": "Reflected in Tem\u00fcjin's systematic destruction of rival khans and tribes (such as the Tatars and Merkits) who posed existential threats to his ascendancy."
+    },
+    "Build ordered structures that prevent future violence needs": {
+      "description": "The creation of hierarchies, laws, and institutions that reduce the frequency and justification for conflict through predictability and justice.",
+      "context": "Tem\u00fcjin's long-term vision for the Mongol empire: establishing the Yassa code and clear succession to prevent the constant tribal warfare of his youth."
+    },
+    "Escape captivity and regain freedom": {
+      "description": "The act of breaking free from physical confinement and restoring personal autonomy and agency.",
+      "context": "A pivotal moment in Tem\u00fcjin's early life when he escaped from Tatar captivity, an event that hardened him and marked a turning point in his rise to power."
+    },
+    "Survive and endure physical and psychological hardship": {
+      "description": "The capacity to withstand suffering, trauma, and deprivation while maintaining mental and bodily function.",
+      "context": "Central to Tem\u00fcjin's formative years, marked by poverty, slavery, betrayal, and violence on the unforgiving Mongol steppe, which shaped his resilience and strategic mind."
+    },
+    "Develop mastery over emotional impulse and timing": {
+      "description": "The cultivation of self-control and strategic patience, allowing one to defer gratification and act at optimal moments rather than react impulsively.",
+      "context": "A key quality in Tem\u00fcjin's leadership, evident in his calculated restraint and his ability to wait for the right moment to strike enemies or reward allies."
+    },
+    "Rebuild power and tribal position from nothing": {
+      "description": "The process of reconstructing authority, resources, and status after catastrophic loss or starting from a position of weakness.",
+      "context": "Tem\u00fcjin's essential biographical arc: rising from an orphaned, powerless outsider to master of the Mongol tribes through incremental alliance-building and military conquest."
+    },
+    "Build a trust-based leadership model based on demonstrated loyalty": {
+      "description": "The creation of a hierarchical system where authority is granted to and retained by leaders who prove their commitment through consistent actions and reciprocal support.",
+      "context": "Tem\u00fcjin's distinctive approach to leadership, rewarding those who remained loyal and promoting capable men regardless of birth, creating a meritocratic military structure."
+    },
+    "Identify and recruit capable allies through reading people": {
+      "description": "The skill of recognizing competence and reliability in others, then persuading them to join one's cause.",
+      "context": "Tem\u00fcjin's key advantage in gathering a diverse coalition; he recruited talented commanders and administrators (such as Jamukha, Toghrul Khan's followers, and others) by assessing their abilities."
+    },
+    "Restore honor and legacy of the Borjigin line": {
+      "description": "The recovery of dignity and prestige for a royal or noble family line after degradation, humiliation, or decline.",
+      "context": "Tem\u00fcjin's personal mission as a member of the Borjigin clan, whose status had been diminished; his rise to power rehabilitated his family's standing and established the Mongol imperial dynasty."
+    },
+    "Build a permanent personal military force": {
+      "description": "The establishment of a standing, loyal armed organization directly under a leader's command, independent of feudal or clan obligations.",
+      "context": "A revolutionary achievement for Tem\u00fcjin: the creation of the Mongol military apparatus with a disciplined cavalry force loyal to him personally rather than to individual tribes."
+    },
+    "Secure and protect family from external threats": {
+      "description": "The act of safeguarding one's relatives and dependents from violence, death, or harm from external enemies.",
+      "context": "A driving motivation throughout Tem\u00fcjin's life, particularly after the murder of his father and the abduction of his wife B\u00f6rte; protective of his family while building his empire."
+    },
+    "Achieve legitimate succession and family stability": {
+      "description": "A dynastic objective focused on establishing recognized heirs and securing orderly transfer of power and resources within a family structure.",
+      "context": "A key goal driving Tem\u00fcjin's consolidation of power, essential for transforming tribal leadership into an enduring empire."
+    },
+    "Establish enduring partnership with B\u00f6rte": {
+      "description": "An interpersonal objective centered on creating a stable, lasting conjugal and political alliance.",
+      "context": "Tem\u00fcjin's commitment to his primary wife, whose capture and rescue became formative events in his rise to power."
+    },
+    "Secure strategic alliance with Toghrul Khan": {
+      "description": "A diplomatic objective aimed at forming a political-military partnership with an established leader.",
+      "context": "Critical to Tem\u00fcjin's early strategy; Toghrul Khan became his most important patron before their eventual conflict.",
+      "links": {
+        "wikidata": "Q702161",
+        "wikipedia": "Toghrul_Khan"
+      }
+    },
+    "Rescue B\u00f6rte from Merkit captors": {
+      "description": "A specific military objective to recover a family member held captive by a rival group.",
+      "context": "B\u00f6rte's kidnapping by the Merkits was a traumatic event that motivated Tem\u00fcjin's first major military campaigns and shaped his determination for self-sufficiency."
+    },
+    "Master coordinated military operations": {
+      "description": "A strategic objective focused on developing command and organizational capabilities for large-scale warfare.",
+      "context": "Fundamental to Tem\u00fcjin's transformation from tribal leader to continental conqueror; required unified command structures unprecedented on the Mongol steppes."
+    },
+    "Overcome dependence on others' goodwill": {
+      "description": "A political objective aimed at achieving autonomous power and decision-making authority independent of patronage or external constraints.",
+      "context": "Drove Tem\u00fcjin's gradual break from reliance on Toghrul Khan and his consolidation of independent tribal authority."
+    },
+    "Achieve retribution against the Merkits": {
+      "description": "A revenge objective centered on punishing a rival group for specific wrongs and establishing deterrent power.",
+      "context": "Response to B\u00f6rte's abduction; became a demonstration of Tem\u00fcjin's growing military capability and willingness to pursue long-term vengeance."
+    },
+    "Tem\u00fcjin": {
+      "description": "Mongol tribal leader who unified the fragmentary nomadic tribes of the steppes and founded the Mongol Empire in the late 12th century.",
+      "context": "The subject of this biography; born as Tem\u00fcjin, he became Genghis Khan, the most famous and influential figure in Mongol history.",
+      "links": {
+        "wikipedia": "Genghis_Khan",
+        "wikidata": "Q6509"
+      }
+    },
+    "Jamukha": {
+      "description": "Mongol tribal leader and rival who initially allied with Tem\u00fcjin before becoming his principal opponent in the struggle for steppe supremacy.",
+      "context": "Tem\u00fcjin's closest ally and later greatest rival; their friendship and subsequent conflict exemplified the tribal politics of 12th-century Mongolia.",
+      "links": {
+        "wikipedia": "Jamukha",
+        "wikidata": "Q702162"
+      }
+    },
+    "B\u00f6rte": {
+      "description": "Tem\u00fcjin's primary wife and the mother of his eldest son Jochi, whose kidnapping by the Merkits became a pivotal event in his early life.",
+      "context": "Central to Tem\u00fcjin's personal and political development; her abduction motivated military campaigns and her partnership provided legitimacy and heirs.",
+      "links": {
+        "wikipedia": "B\u00f6rte",
+        "wikidata": "Q7637"
+      }
+    },
+    "Secret History of the Mongols": {
+      "description": "A 13th-century chronicle and the primary written source documenting the life of Tem\u00fcjin and the early history of the Mongol people.",
+      "context": "The essential historical record of Tem\u00fcjin's rise to power; provides the narrative framework for understanding his early life, conflicts, and achievements.",
+      "links": {
+        "wikipedia": "The_Secret_History_of_the_Mongols",
+        "wikidata": "Q28748"
+      }
+    },
+    "Battle of Dalan Balzhut": {
+      "description": "A 12th-century tribal battle on the Mongol steppes where Tem\u00fcjin's confederation defeated a rival tribal alliance.",
+      "context": "A major military victory demonstrating Tem\u00fcjin's growing organizational and tactical capabilities in the competitive tribal politics of his era.",
+      "links": {
+        "wikipedia": "Battle_of_Dalan_Balzhut",
+        "wikidata": "Q16839487"
+      }
+    },
+    "anda oath": {
+      "description": "A sacred Mongol bonding ritual creating a sworn brotherhood relationship with binding mutual obligations and shared destiny.",
+      "context": "Tem\u00fcjin's anda oath with Jamukha was a defining relationship of his youth before their eventual political rupture.",
+      "links": {
+        "wikipedia": "Anda_(Mongol_blood_brother)",
+        "wikidata": "Q4753308"
+      }
+    },
+    "Merkit rescue": {
+      "description": "A military campaign to recover B\u00f6rte from captivity among the Merkit tribe, accomplished with Toghrul Khan's assistance.",
+      "context": "Tem\u00fcjin's first major military success, demonstrating his ability to coordinate with powerful allies and restore his family's status."
+    },
+    "Merkit": {
+      "description": "A Mongol tribal confederation on the steppes whose rivalry with Tem\u00fcjin's tribe stemmed from earlier disputes and territorial competition.",
+      "context": "Principal antagonists in Tem\u00fcjin's early life; their abduction of B\u00f6rte motivated campaigns that helped establish his military reputation.",
+      "links": {
+        "wikipedia": "Merkit",
+        "wikidata": "Q736931"
+      }
+    },
+    "steppe": {
+      "description": "Vast, flat grasslands of Central Asia characterized by sparse vegetation and nomadic pastoralist societies.",
+      "context": "The geographic homeland where Tem\u00fcjin lived and operated, defining the environmental and cultural conditions of his early life and campaigns.",
+      "links": {
+        "wikipedia": "Steppe",
+        "wikidata": "Q23442"
+      }
+    },
+    "Mongol custom": {
+      "description": "Traditional practices and social norms of Mongol tribes governing kinship, honor, warfare, and political relations.",
+      "context": "The cultural framework within which Tem\u00fcjin operated, including concepts like blood brotherhood and ritual obligations that shaped his political strategy.",
+      "links": {
+        "wikipedia": "Mongol_Empire",
+        "wikidata": "Q4914735"
+      }
+    },
+    "theory of mind failure": {
+      "description": "A cognitive limitation in understanding another person's mental states, beliefs, and intentions.",
+      "context": "A psychological concept relevant to Tem\u00fcjin's strategic challenges in predicting and managing the motivations of rivals like Jamukha.",
+      "links": {
+        "wikipedia": "Theory_of_mind",
+        "wikidata": "Q191318"
+      }
+    },
+    "blood brotherhood": {
+      "description": "A ceremonial bond between unrelated individuals, typically sealed through ritual, that creates kinship-like obligations and loyalty.",
+      "context": "The formal relationship between Tem\u00fcjin and Jamukha that established mutual obligations but ultimately failed to prevent their conflict.",
+      "links": {
+        "wikipedia": "Blood_brother",
+        "wikidata": "Q862768"
+      }
+    },
+    "camp separation": {
+      "description": "The physical division or departure of groups from a shared encampment or settlement.",
+      "context": "An event in Tem\u00fcjin's relationship with Jamukha marking the break in their alliance and the beginning of their rivalry."
+    },
+    "Build unified Mongol confederation": {
+      "description": "The strategic objective of consolidating disparate Mongol tribes into a single political and military entity.",
+      "context": "Tem\u00fcjin's overarching political goal that drove his military campaigns and organizational innovations throughout his career.",
+      "links": {
+        "wikipedia": "Mongol_Empire",
+        "wikidata": "Q4914735"
+      }
+    },
+    "Maintain intimate bond with Jamukha as an equal": {
+      "description": "The aspiration to preserve a relationship of mutual respect and brotherhood without hierarchical dominance.",
+      "context": "An early personal goal of Tem\u00fcjin that conflicted with his larger ambition to build a unified confederation, ultimately contributing to their estrangement.",
+      "links": {
+        "wikipedia": "Jamukha",
+        "wikidata": "Q179205"
+      }
+    },
+    "Avoid direct confrontation in interpersonal conflict": {
+      "description": "A strategy of de-escalation and indirect resolution rather than open opposition or aggressive challenge.",
+      "context": "A tactical approach Tem\u00fcjin initially pursued in his relationship with Jamukha, though ultimately abandoned when political consolidation required direct confrontation."
+    },
+    "Exercise strategic control through measured violence": {
+      "description": "The use of carefully calibrated military force and coercion to achieve political objectives while maintaining strategic advantage.",
+      "context": "Tem\u00fcjin's approach to eliminating rival tribes and enforcing loyalty, balancing ruthlessness with political necessity."
+    },
+    "Secure loyalty through reliability and demonstrated competence": {
+      "description": "The cultivation of allegiance by consistently delivering on commitments and proving military and administrative capability.",
+      "context": "Tem\u00fcjin's method of building a loyal following by establishing himself as an effective leader worthy of service."
+    },
+    "Offer reconciliation to former rivals within unified system": {
+      "description": "The integration of defeated enemies into a new political structure through forgiveness and opportunities for advancement.",
+      "context": "Tem\u00fcjin's approach to consolidating power by assimilating former opponents rather than destroying them, strengthening the unified confederation."
+    },
+    "Preserve social bonds and honor through proper ritual": {
+      "description": "The maintenance of relationships and social standing by adhering to ceremonial and customary obligations.",
+      "context": "Tem\u00fcjin's attention to Mongol customs and ritual propriety as a means of legitimizing his authority and maintaining social cohesion."
+    },
+    "Understand and accommodate the psychology of rivals": {
+      "description": "The strategic effort to comprehend the motivations, fears, and desires of competitors in order to predict and influence their behavior.",
+      "context": "Tem\u00fcjin's challenge in managing relationships like that with Jamukha by attempting to understand and anticipate their psychological responses."
+    },
+    "Build a meritocratic military state": {
+      "description": "The creation of a political system where advancement and position are determined by ability and performance rather than hereditary privilege.",
+      "context": "Tem\u00fcjin's organizational innovation that replaced tribal hierarchy with achievement-based military ranks, strengthening his confederation's effectiveness.",
+      "links": {
+        "wikipedia": "Meritocracy",
+        "wikidata": "Q188752"
+      }
+    },
+    "Dismantle the hereditary tribal system": {
+      "description": "The deliberate dismantling of power structures based on family lineage and tribal affiliation in favor of centralized authority.",
+      "context": "Tem\u00fcjin's revolutionary structural transformation that broke traditional Mongol tribal independence and subordinated clans to his unified confederation."
+    },
+    "Implement the decimal organizational system": {
+      "description": "A hierarchical military and administrative structure organizing forces into units of 10, 100, 1,000, and 10,000 for efficient command and control.",
+      "context": "A foundational administrative innovation Tem\u00fcjin employed to organize the Mongol confederation and create a scalable system of governance across diverse tribal populations."
+    },
+    "Identify and promote talent regardless of birth": {
+      "description": "A meritocratic principle selecting individuals for advancement based on ability and demonstrated skill rather than family status or social origin.",
+      "context": "A core strategic goal of Tem\u00fcjin's consolidation efforts, allowing him to attract capable commanders and administrators from outside the traditional elite and build loyalty based on personal achievement."
+    },
+    "Draw out human capacity through proper structure": {
+      "description": "An organizational philosophy that creates systems and hierarchies enabling individuals to perform at their maximum potential.",
+      "context": "Tem\u00fcjin's belief that effective structures could unlock talent and capability across his expanding confederation, underpinning his administrative and military reforms."
+    },
+    "Replace tribal loyalty with personal loyalty": {
+      "description": "A shift from bond-based allegiance to kinship groups toward individual loyalty directed toward a single leader or authority figure.",
+      "context": "A crucial political objective for Tem\u00fcjin to consolidate fragmented Mongol tribes under unified command by transferring allegiance from tribal chiefs to himself as supreme leader."
+    },
+    "Assess and understand individual capacity through observation": {
+      "description": "A method of evaluating people's abilities, strengths, and character by watching their actions and performance in real situations.",
+      "context": "Tem\u00fcjin's practical approach to identifying talent and determining appropriate roles and responsibilities within his organization based on observed merit."
+    },
+    "Eliminate structures that suppress talent through hereditary privilege": {
+      "description": "A reform agenda targeting systems that limit advancement to those born into elite families or high-status lineages, regardless of competence.",
+      "context": "Tem\u00fcjin's challenge to traditional steppe aristocratic hierarchies that concentrated power in noble bloodlines, enabling broader recruitment of skilled individuals."
+    },
+    "Achieve universal rule and legitimacy": {
+      "description": "A political objective to establish recognized authority over a wide geographic and demographic territory with broad acceptance of that rule as justified.",
+      "context": "Tem\u00fcjin's ultimate ambition to unify the Mongol tribes and steppe peoples under single recognized leadership, eventually achieved when he was proclaimed Genghis Khan."
+    },
+    "Create enduring governance structures independent of personal authority": {
+      "description": "An institutional approach to building administrative and legal systems that can function and persist beyond any single leader's lifetime or direct control.",
+      "context": "Tem\u00fcjin's forward-looking goal to establish lasting governance frameworks that would sustain the Mongol empire and prevent collapse upon his death."
+    },
+    "Establish order and stability across the steppe": {
+      "description": "An objective to create peace, predictable conditions, and secure control across the vast grasslands inhabited by multiple ethnic and tribal groups.",
+      "context": "A primary motivating goal for Tem\u00fcjin's military campaigns and consolidation efforts, addressing the chronic inter-tribal conflict and lawlessness of steppe politics."
+    },
+    "Implement merit-based advancement over hereditary privilege": {
+      "description": "A system of promotion and reward based on demonstrated ability, achievement, and performance rather than family status or inherited position.",
+      "context": "Tem\u00fcjin's organizational principle enabling talented individuals from non-elite backgrounds to rise to positions of power, strengthening his administration and rewarding loyal service."
+    },
+    "Promote religious tolerance across the empire": {
+      "description": "A policy of permitting and protecting the practice of diverse religious traditions without persecution or forced conversion.",
+      "context": "Tem\u00fcjin's pragmatic approach to governing religiously diverse populations, allowing Buddhism, Islam, Christianity, and other faiths to coexist within the expanding Mongol empire."
+    },
+    "Prevent exploitation of women through kidnapping": {
+      "description": "A legal and moral objective to eliminate the widespread steppe practice of abducting women for forced marriage and sexual servitude.",
+      "context": "Tem\u00fcjin's attempt to reform social practices and establish law and order, responding to personal experiences with abduction and seeking to protect women under his rule."
+    },
+    "Reward loyalty and punish betrayal consistently": {
+      "description": "A system of incentives and consequences that maintains discipline through predictable rewards for allegiance and reliable punishment for disloyalty.",
+      "context": "A core element of Tem\u00fcjin's leadership strategy to build an organization where participants trusted that loyalty would be rewarded and betrayal would be held accountable."
+    },
+    "Build infrastructure to unify and control vast territory": {
+      "description": "The development of roads, communication systems, supply lines, and administrative networks enabling governance and integration across large geographic areas.",
+      "context": "Tem\u00fcjin's ambition to create physical and institutional systems that would bind together the geographically dispersed Mongol tribes and conquered territories into a cohesive empire."
+    },
+    "Mitigate fragmentation after succession": {
+      "description": "A strategic planning objective to prevent the division and collapse of a unified empire when leadership transitions from one ruler to another.",
+      "context": "Tem\u00fcjin's concern about ensuring institutional continuity and preventing his consolidated empire from splintering among competing heirs, addressed through succession planning and institutional design."
+    },
+    "Build a unified tribal confederation": {
+      "description": "The strategic objective of consolidating multiple independent tribal groups under single political authority.",
+      "context": "Core ambition of Tem\u00fcjin to unite the fragmented Mongol and Tatar tribes into a cohesive political entity, foundational to his rise to power."
+    },
+    "Establish meritocratic succession over hereditary rule": {
+      "description": "A governance principle prioritizing competence and achievement as qualifications for leadership rather than automatic inheritance through bloodline.",
+      "context": "Tem\u00fcjin's break from traditional tribal custom, appointing successors based on ability rather than lineage, enabling stronger leadership continuity."
+    },
+    "Secure legitimacy and recognition as a powerful leader": {
+      "description": "The pursuit of acknowledgment and acceptance of one's authority by rival factions and subordinate populations.",
+      "context": "Essential objective for Tem\u00fcjin to transform from marginal tribal member into recognized supreme commander worthy of allegiance from disparate groups."
+    },
+    "Convert rivals into integrated assets rather than eliminate them": {
+      "description": "A strategy of absorbing defeated competitors and their followers into an expanding organization rather than destroying them.",
+      "context": "Tem\u00fcjin's pragmatic approach to conflict resolution, retaining skilled personnel and populations from conquered rivals to strengthen overall capabilities."
+    },
+    "Understand and exploit structural weaknesses in tribal systems": {
+      "description": "The analytical objective of identifying vulnerabilities in existing political and social organizational structures.",
+      "context": "Tem\u00fcjin's strategic genius lay in recognizing divisions, rivalries, and inefficiencies in Mongol tribal governance to orchestrate unification."
+    },
+    "Maintain emotional discipline and strategic focus despite betrayal": {
+      "description": "The psychological objective of preserving rational judgment and long-term planning despite personal violations of trust.",
+      "context": "Critical to Tem\u00fcjin's survival and success\u2014he endured early betrayals and kidnappings but channeled trauma into strategic advantage rather than reactive destruction."
+    },
+    "Establish absolute military dominance through calculated terror": {
+      "description": "The strategy of achieving complete battlefield superiority and psychological submission through calibrated displays of overwhelming force.",
+      "context": "Tem\u00fcjin's later method of ensuring rapid compliance and preventing rebellion through devastating consequences for resistance, establishing Mongol military supremacy."
+    },
+    "Build a unified empire through integration of skilled populations": {
+      "description": "The administrative objective of combining conquered peoples, craftspeople, and specialists into a functional centralized state.",
+      "context": "Tem\u00fcjin systematized the absorption of skilled populations\u2014administrators, engineers, artisans\u2014from sedentary civilizations to modernize Mongol society."
+    },
+    "Transition from pastoral to advanced technological economy": {
+      "description": "The economic transformation goal of moving from nomadic herding-based subsistence toward incorporation of settled agricultural, industrial, and technological resources.",
+      "context": "Tem\u00fcjin's grand vision required adopting Chinese administrative techniques, metallurgy, siege warfare technology, and trade networks beyond traditional nomadic capabilities."
+    },
+    "Maximize military efficiency through rational resource allocation": {
+      "description": "The operational objective of deploying available military resources\u2014horses, warriors, equipment, logistics\u2014with mathematical optimization.",
+      "context": "Tem\u00fcjin revolutionized Mongol warfare through disciplined organization, standardized training, and strategic deployment rather than traditional tribal raiding methods."
+    },
+    "Incentivize loyalty over coercion in subject populations": {
+      "description": "The governance philosophy of encouraging voluntary allegiance through reward structures and demonstrated benefit rather than pure fear.",
+      "context": "Tem\u00fcjin recognized that sustainable empire required making submission attractive\u2014offering promotion, wealth, and security to those accepting his rule."
+    },
+    "Establish permanent deterrent against violation of diplomatic sanctity": {
+      "description": "The objective of making breaches of negotiated agreements so costly that future violations become rationally unthinkable.",
+      "context": "Tem\u00fcjin's brutal responses to treaty violations and betrayals\u2014like the destruction of the Tatars\u2014served to establish inviolable rules of conduct throughout his realm."
+    },
+    "Pursue and demonstrate unreachability of betrayers": {
+      "description": "The strategic objective of hunting down and eliminating those who violate loyalty, regardless of distance or time elapsed.",
+      "context": "Tem\u00fcjin's relentless pursuit of enemies across vast distances demonstrated that betrayal had no sanctuary, reinforcing the finality of Mongol justice."
+    },
+    "Extend military capability to unprecedented distances": {
+      "description": "The operational goal of projecting military force and control across geographical expanses far beyond previous nomadic capabilities.",
+      "context": "Tem\u00fcjin's campaigns extended Mongol military reach from the steppes into China, Central Asia, and beyond\u2014creating history's largest contiguous land empire."
+    },
+    "Maintain emotional control in pursuit of systematic destruction": {
+      "description": "The psychological objective of executing calculated genocide and large-scale violence while remaining strategically rational rather than emotionally reactive.",
+      "context": "Tem\u00fcjin's ability to plan and execute devastating campaigns\u2014including complete annihilation of rival tribes\u2014without losing sight of broader consolidation goals."
+    },
+    "Avoid sadistic indulgence in killing\u2014use it as precision instrument": {
+      "description": "A strategic principle of controlled violence applied only when necessary to achieve political or military objectives.",
+      "context": "A core operating principle in Tem\u00fcjin's military and political philosophy, distinguishing his ruthlessness as calculated rather than gratuitous."
+    },
+    "Build an empire based on merit over hereditary privilege": {
+      "description": "An organizational principle that selects leaders and commanders based on ability and loyalty rather than birthright.",
+      "context": "A foundational goal of Tem\u00fcjin's empire-building, breaking with steppe tribal traditions of automatic hereditary succession."
+    },
+    "Ensure the empire survives and remains unified after his death": {
+      "description": "The strategic objective of creating institutional structures that persist beyond an individual ruler's lifetime.",
+      "context": "Tem\u00fcjin's overarching concern in his later years, recognizing that personal authority alone could not guarantee the Mongol Empire's continuity."
+    },
+    "Select a successor capable of managing competing egos and maintaining cohesion": {
+      "description": "The challenge of choosing a leader with diplomatic and administrative skills to manage ambitious subordinates and prevent fragmentation.",
+      "context": "Central to Tem\u00fcjin's succession planning, as he sought to identify which son could hold the empire together amid factional rivalries."
+    },
+    "Prevent his sons' rivalry from destroying the empire through internal conflict": {
+      "description": "The core challenge of preventing dynastic succession disputes from causing civil war and imperial dissolution.",
+      "context": "A primary concern for Tem\u00fcjin regarding the future stability of the Mongol Empire after his death, given tensions among his heirs."
+    },
+    "Establish a structural system of succession to replace personal authority": {
+      "description": "The creation of formal institutional mechanisms and rules for leadership transition independent of any single person's charisma or power.",
+      "context": "Tem\u00fcjin's strategic response to the vulnerability of empire built on personal authority, attempting to institutionalize rule beyond himself."
+    },
+    "Maintain Jochi's honor and position despite paternity questions": {
+      "description": "The goal of securing a potentially illegitimate son's standing and inheritance rights to prevent dynastic instability.",
+      "context": "A delicate political challenge for Tem\u00fcjin regarding his eldest son Jochi, whose parentage was disputed due to B\u00f6rte's capture, requiring careful management of succession."
+    },
+    "Create an empire that outlasts his own lifetime": {
+      "description": "The strategic ambition to build a political and military structure capable of surviving and expanding beyond its founder's reign.",
+      "context": "Tem\u00fcjin's ultimate legacy-driven goal, distinguishing his vision from earlier steppe khans who left only fragmented tribal confederacies."
+    },
+    "Shigi Qutuqu": {
+      "description": "A Mongol official and administrator who served as one of Tem\u00fcjin's most trusted functionaries.",
+      "context": "A key figure in Tem\u00fcjin's administration, representing the type of merit-based appointee elevated for competence rather than birth.",
+      "links": {
+        "wikipedia": "Shigi_Qutuqu",
+        "wikidata": "Q2214820"
+      }
+    },
+    "Hoelun": {
+      "description": "The mother of Tem\u00fcjin and matriarch of the Kiyat tribe.",
+      "context": "Tem\u00fcjin's mother who raised him after his father Yes\u00fcgei's death and exerted significant influence on his values and character formation.",
+      "links": {
+        "wikipedia": "Hoelun",
+        "wikidata": "Q1627832"
+      }
+    },
+    "Yes\u00fcgei": {
+      "description": "A Mongol tribal leader and the biological father of Tem\u00fcjin.",
+      "context": "Tem\u00fcjin's father who was killed during Tem\u00fcjin's childhood, shaping his early experiences of loss and vulnerability that influenced his later ruthlessness.",
+      "links": {
+        "wikipedia": "Yes\u00fcgei",
+        "wikidata": "Q1627833"
+      }
+    },
+    "Tayichi'ud": {
+      "description": "A Mongol tribal confederation that held Tem\u00fcjin in captivity during his youth.",
+      "context": "An early antagonist that captured and enslaved Tem\u00fcjin, representing the tribal fragmentation and blood feuds he later sought to overcome through unified empire.",
+      "links": {
+        "wikipedia": "Tatars_(Mongolia)",
+        "wikidata": "Q2971235"
+      }
+    },
+    "Yasa": {
+      "description": "The Great Law or legal code established by Genghis Khan as a unified system of rules governing the Mongol Empire.",
+      "context": "Tem\u00fcjin's foundational legal framework that standardized justice, military discipline, and conduct across diverse conquered territories, legitimizing his rule through codified law rather than arbitrary decree.",
+      "links": {
+        "wikipedia": "Yasa",
+        "wikidata": "Q1123622"
+      }
+    },
+    "Secret History": {
+      "description": "A 13th-century Mongolian chronicle documenting the life of Tem\u00fcjin and the founding of the Mongol Empire.",
+      "context": "The primary historical source for Tem\u00fcjin's biography, recording his rise from obscurity to universal khan and his strategic principles.",
+      "links": {
+        "wikipedia": "The_Secret_History_of_the_Mongols",
+        "wikidata": "Q2341783"
+      }
+    },
+    "Tatar": {
+      "description": "A Mongol tribal group that feuded with Tem\u00fcjin's family and confederation.",
+      "context": "An early rival tribe whose conflict with Tem\u00fcjin's family exemplified the blood feuds and tribal fragmentation he sought to eliminate through unified empire.",
+      "links": {
+        "wikipedia": "Tatars_(Mongolia)",
+        "wikidata": "Q2098726"
+      }
+    },
+    "Mongol legal system": {
+      "description": "A structured framework of laws and administrative procedures established to govern the Mongol Empire with consistent rules rather than arbitrary authority.",
+      "context": "A project Tem\u00fcjin pursued to create binding legal structures that would outlast his personal rule and ensure loyalty through institutional rather than personal bonds.",
+      "links": {
+        "wikipedia": "Mongol_Empire#Legal_system",
+        "wikidata": "Q12218"
+      }
+    },
+    "empiricism of the steppe": {
+      "description": "A knowledge system grounded in direct observation, practical experience, and proven results derived from life on the Central Asian grasslands.",
+      "context": "An epistemological approach Tem\u00fcjin adopted to build governance based on what works in practice rather than inherited theory or ideology."
+    },
+    "Build a systematic justice system independent of personal rule": {
+      "description": "A governance objective to establish impersonal legal institutions that function according to fixed rules rather than the whims of a ruler.",
+      "context": "One of Tem\u00fcjin's core goals to create institutional stability and ensure his empire's laws persisted beyond his lifetime."
+    },
+    "Create binding legal structures to prevent abandonment and ensure loyalty beyond personal bonds": {
+      "description": "A framework of formal agreements and legal obligations designed to secure commitment through contractual obligation rather than personal relationships.",
+      "context": "A critical goal for Tem\u00fcjin to transform loose tribal loyalties into durable institutional bonds that would hold the Mongol confederation together."
+    },
+    "Recruit and elevate competent administrators based on merit and tested loyalty rather than bloodline": {
+      "description": "A personnel system prioritizing demonstrated ability and proven reliability over hereditary or familial entitlement.",
+      "context": "Tem\u00fcjin's deliberate strategy to build effective government by promoting capable individuals regardless of birth, breaking from steppe tradition."
+    },
+    "Establish empirically-grounded knowledge systems based on lived experience and proven results": {
+      "description": "Knowledge-building methodologies rooted in observation, testing, and practical outcomes rather than abstract principles or inherited doctrine.",
+      "context": "Tem\u00fcjin's approach to developing governance practices through what actually worked on the steppe rather than theoretical frameworks."
+    },
+    "Sorqan Shira": {
+      "description": "A Tatar man from the Mongol steppe who played a significant role in Tem\u00fcjin's early life and development.",
+      "context": "A figure in Tem\u00fcjin's formative years who served as a teacher or mentor in practical survival skills and steppe knowledge.",
+      "links": {
+        "wikidata": "Q4421891"
+      }
+    },
+    "The Steppe": {
+      "description": "The vast grasslands and semi-arid plains of Central Asia, particularly the Mongol homeland, characterized by harsh climate and nomadic life.",
+      "context": "Tem\u00fcjin's birthplace and the physical environment that shaped his worldview, taught him empirical survival methods, and provided the foundation for his empire.",
+      "links": {
+        "wikipedia": "Steppe"
+      }
+    },
+    "Amoral Worldview": {
+      "description": "A philosophical perspective that evaluates actions based on practical outcomes and survival necessity rather than absolute moral or ethical principles.",
+      "context": "An aspect of Tem\u00fcjin's psychological framework developed through harsh steppe conditions where survival pragmatism superseded conventional morality."
+    },
+    "Psychological Habituation": {
+      "description": "The process of becoming accustomed to and accepting difficult, dangerous, or emotionally intense conditions through repeated exposure.",
+      "context": "A mechanism by which Tem\u00fcjin's childhood hardships on the steppe conditioned him to operate without moral constraints and with emotional detachment."
+    },
+    "Wolf": {
+      "description": "A large predatory carnivore native to the steppes and forests of Central Asia, symbolizing cunning, ruthlessness, and survival prowess.",
+      "context": "An archetypal model for Tem\u00fcjin representing the predatory efficiency and amoral pragmatism he embodied in his rise to power.",
+      "links": {
+        "wikipedia": "Wolf"
+      }
+    },
+    "Marmot": {
+      "description": "A burrowing rodent native to the Central Asian steppes, used as food and material by nomadic peoples.",
+      "context": "A symbol in Tem\u00fcjin's education of humble survival, practical utility, and adaptation to steppe conditions.",
+      "links": {
+        "wikipedia": "Marmot"
+      }
+    },
+    "Claustrophobia": {
+      "description": "An anxiety disorder characterized by fear of enclosed or confined spaces.",
+      "context": "A psychological response Tem\u00fcjin may have developed through exposure to steppe vastness and the resulting discomfort with constraint or confinement.",
+      "links": {
+        "wikipedia": "Claustrophobia"
+      }
+    },
+    "Nature as Teacher": {
+      "description": "A philosophical concept valuing the natural world as a source of wisdom, lessons, and practical knowledge about survival and behavior.",
+      "context": "Tem\u00fcjin's approach to learning, where the steppe itself served as his primary instructor in pragmatism, observation, and ruthless efficiency."
+    },
+    "Master empirical observation and pragmatic decision-making": {
+      "description": "A skill set emphasizing direct observation of reality and choosing actions based on practical effectiveness rather than ideology or tradition.",
+      "context": "A core developmental goal for Tem\u00fcjin, cultivating his ability to assess situations directly and act decisively based on what works rather than what convention dictates."
+    },
+    "Maintain freedom of movement and nomadic independence": {
+      "description": "A strategic objective prioritizing unrestricted territorial mobility and autonomy characteristic of steppe nomadic culture.",
+      "context": "Core value in Tem\u00fcjin's early life that shaped his resistance to external constraints and informed his leadership philosophy."
+    },
+    "Build psychological resilience through systematic habituation to hardship": {
+      "description": "A deliberate practice of exposing oneself to adversity to develop mental toughness and emotional fortitude.",
+      "context": "Formative principle in Tem\u00fcjin's personal development, reflected in his harsh early experiences and later capacity to endure extreme hardship."
+    },
+    "Evaluate and judge individuals solely on competence and loyalty, not belief": {
+      "description": "A meritocratic selection criterion that prioritizes demonstrated ability and allegiance over ideological or religious conformity.",
+      "context": "Central to Tem\u00fcjin's administrative approach, allowing him to recruit capable commanders regardless of their personal convictions."
+    },
+    "Learn survival and strategic principles from natural processes": {
+      "description": "An epistemological approach of deriving practical and tactical knowledge from observation of ecological and animal behavior.",
+      "context": "Philosophical foundation for Tem\u00fcjin's understanding of power dynamics, competition, and organizational strategy."
+    },
+    "Develop capacity to endure physical discomfort through habituation": {
+      "description": "A training methodology of deliberately conditioning the body to withstand pain, hunger, and environmental extremes.",
+      "context": "Part of Tem\u00fcjin's personal regimen and reflected in his demands on his warriors, essential for steppe military effectiveness."
+    },
+    "Govern through consistent application of narrow but absolute moral categories": {
+      "description": "A ruling principle employing limited ethical distinctions (loyalty/disloyalty, obedience/disobedience) applied universally and uncompromisingly.",
+      "context": "Defining characteristic of Tem\u00fcjin's governance style, ensuring predictable consequences and deterring rebellion through consistent enforcement."
+    },
+    "Avoid confinement and enclosed spaces": {
+      "description": "A psychological or strategic aversion to spatial enclosure and loss of freedom of movement.",
+      "context": "Personal preference rooted in nomadic culture and possibly trauma, influencing Tem\u00fcjin's military tactics and lifestyle choices."
+    },
+    "Establish religious tolerance as governance policy": {
+      "description": "An administrative framework permitting diverse religious practices and beliefs within the realm without state persecution.",
+      "context": "Strategic policy adopted by Tem\u00fcjin to maintain unity across conquered peoples with different faiths, reducing religious conflict."
+    },
+    "Understand the nature of immortality and the Tao": {
+      "description": "A philosophical inquiry into eternal existence and the fundamental cosmic principle (Tao) governing reality in East Asian thought.",
+      "context": "Intellectual interest reflecting Tem\u00fcjin's engagement with Daoist and other philosophical traditions in his mature period."
+    },
+    "Interpret divine communication through natural phenomena": {
+      "description": "A hermeneutic practice of reading signs from nature\u2014weather, animal behavior, celestial events\u2014as messages from the divine.",
+      "context": "Spiritual method Tem\u00fcjin employed to legitimate his rule and make decisions, drawing on shamanistic and Tengriist traditions."
+    },
+    "Maintain absolute authority and suppress resistance to Mongol rule": {
+      "description": "An imperative to exercise total political and military power while eliminating challenges to centralized governance.",
+      "context": "Primary objective in Tem\u00fcjin's consolidation and expansion of Mongol supremacy across the steppe and conquered territories."
+    },
+    "Legitimate rule through demonstrated merit rather than inherited privilege": {
+      "description": "A principle justifying authority based on proven competence and achievement rather than aristocratic birth or dynastic succession.",
+      "context": "Foundational legitimacy claim for Tem\u00fcjin's rise from obscure origins, contrasting with traditional tribal hierarchies."
+    },
+    "Respect the private domain of individual religious belief": {
+      "description": "A boundary-setting principle distinguishing between personal faith and public behavior, granting freedom in the former.",
+      "context": "Practical consequence of Tem\u00fcjin's religious tolerance policy, permitting subjects to maintain private convictions without state interference."
+    },
+    "Achieve military dominance through coordinated multi-front operations": {
+      "description": "A strategic doctrine of overwhelming enemies through simultaneous, synchronized attacks from multiple directions and theaters.",
+      "context": "Key military innovation and tactical approach Tem\u00fcjin employed to defeat fragmented tribal rivals and large organized states."
+    },
+    "Maintain control and initiative in all engagements": {
+      "description": "A tactical principle of seizing and retaining the advantage of action, timing, and decision-making in military encounters.",
+      "context": "Defining feature of Tem\u00fcjin's military strategy, ensuring Mongol forces dictated terms of battle rather than reacting to enemies."
+    },
+    "Overcome powerlessness through strategic mastery": {
+      "description": "A strategic objective focused on converting vulnerable circumstances into positions of control through deliberate planning and skill development.",
+      "context": "A core goal in Tem\u00fcjin's rise from obscurity and tribal weakness to become a dominant military and political leader."
+    },
+    "Defeat the Jin Dynasty through indirect attrition": {
+      "description": "A military strategy employing gradual exhaustion and indirect methods rather than direct confrontation.",
+      "context": "Tem\u00fcjin's approach to challenging the Jin Dynasty's power, reflecting sophisticated understanding of asymmetric warfare against a larger empire."
+    },
+    "Develop and refine unified military strategy through the nerge metaphor": {
+      "description": "An organizational concept using the nerge (encirclement hunt) as a metaphorical framework for coordinated military tactics.",
+      "context": "Central to Tem\u00fcjin's military innovation, using traditional Mongol hunting practices as a model for unified battlefield strategy and mass coordination."
+    },
+    "Refuse engagement on opponent's terms": {
+      "description": "A tactical principle of avoiding battles under conditions favorable to the enemy and instead dictating terms of conflict.",
+      "context": "A key strategic goal demonstrating Tem\u00fcjin's sophisticated understanding of psychological and tactical advantage in warfare."
+    },
+    "Gather intelligence and prepare obsessively for contingencies": {
+      "description": "A methodical approach to decision-making emphasizing comprehensive information gathering and contingency planning.",
+      "context": "Fundamental to Tem\u00fcjin's operational philosophy, enabling him to anticipate opponents' moves and maintain strategic flexibility."
+    },
+    "Subutai": {
+      "description": "A Mongol military commander and one of the most successful generals of the Mongol Empire.",
+      "context": "One of Tem\u00fcjin's trusted military commanders who played a crucial role in executing his unified military strategy.",
+      "links": {
+        "wikipedia": "Subutai",
+        "wikidata": "Q188657"
+      }
+    },
+    "Jebe": {
+      "description": "A Mongol military officer and skilled warrior known for his reconnaissance and strategic military operations.",
+      "context": "One of Tem\u00fcjin's key commanders who helped implement his military strategies and contributed to the expansion of Mongol power.",
+      "links": {
+        "wikipedia": "Jebe",
+        "wikidata": "Q191308"
+      }
+    },
+    "Muqali": {
+      "description": "A Mongol general and administrator who served as a trusted lieutenant of Tem\u00fcjin and later \u00d6gedei Khan.",
+      "context": "One of Tem\u00fcjin's principal commanders responsible for military campaigns and governance, exemplifying the system of mutual accountability.",
+      "links": {
+        "wikipedia": "Muqali",
+        "wikidata": "Q191303"
+      }
+    },
+    "Jelme": {
+      "description": "An early Mongol warrior and companion known for his loyalty to Tem\u00fcjin from the early stages of his rise.",
+      "context": "One of Tem\u00fcjin's earliest and most loyal followers, exemplifying the bonds of personal loyalty that formed the foundation of his leadership.",
+      "links": {
+        "wikipedia": "Jelme",
+        "wikidata": "Q4208599"
+      }
+    },
+    "Uriankhai": {
+      "description": "A historical region in Central Asia, located in the northern part of present-day Mongolia and southern Siberia.",
+      "context": "A territory within Tem\u00fcjin's expanding domain and important to understanding the geographic scope of his military campaigns.",
+      "links": {
+        "wikipedia": "Uriankhai",
+        "wikidata": "Q2316621"
+      }
+    },
+    "Europe": {
+      "description": "A continent comprising numerous independent nations and kingdoms, historically distinct from Asian political structures.",
+      "context": "Mentioned as a distant geographic reference point to illustrate the vast territorial reach of Tem\u00fcjin's Mongol military campaigns and expansion.",
+      "links": {
+        "wikipedia": "Europe",
+        "wikidata": "Q46"
+      }
+    },
+    "Hungary": {
+      "description": "A Central European nation that faced direct invasion and conquest during the Mongol expansion.",
+      "context": "A specific example of European territory reached by Mongol armies under commanders implementing Tem\u00fcjin's military strategies.",
+      "links": {
+        "wikipedia": "Hungary",
+        "wikidata": "Q28"
+      }
+    },
+    "system of mutual accountability": {
+      "description": "An organizational framework where all members, regardless of rank, are held responsible to established standards and to each other.",
+      "context": "A core governance principle Tem\u00fcjin established to ensure discipline and prevent the principal-agent problem among his commanders and forces."
+    },
+    "principal-agent problem": {
+      "description": "An economic and organizational challenge where agents (subordinates) may not act in the best interests of principals (superiors) due to misaligned incentives.",
+      "context": "A structural challenge Tem\u00fcjin addressed through his loyalty tests and system of mutual accountability to ensure commander reliability.",
+      "links": {
+        "wikipedia": "Principal\u2013agent problem",
+        "wikidata": "Q632562"
+      }
+    },
+    "Tem\u00fcjin's loyalty test": {
+      "description": "A mechanism of evaluation designed to determine trustworthiness and allegiance among subordinates and potential allies.",
+      "context": "A practical tool Tem\u00fcjin employed to identify reliable commanders and eliminate the principal-agent problem within his military hierarchy."
+    },
+    "cavalry campaigns of Subutai": {
+      "description": "Military operations conducted by Subutai, one of the Mongol Empire's greatest generals, known for innovative cavalry tactics and strategic brilliance.",
+      "context": "Exemplified Tem\u00fcjin's ability to identify and deploy military genius in subordinates to execute campaigns of vast strategic reach.",
+      "links": {
+        "wikipedia": "Subutai",
+        "wikidata": "Q7626"
+      }
+    },
+    "Build a system of centralized authority over geographically dispersed forces": {
+      "description": "Administrative and military objective to maintain unified command and control across territories separated by vast distances.",
+      "context": "Core strategic goal that defined Tem\u00fcjin's transformation of fragmented tribal forces into the centralized Mongol Empire."
+    },
+    "Identify and cultivate military genius in subordinates": {
+      "description": "Practice of recognizing exceptional tactical and strategic talent in military officers and developing their capabilities.",
+      "context": "Key leadership principle Tem\u00fcjin employed to build his military force, exemplified through his recruitment of generals like Subutai and Jebe."
+    },
+    "Delegate operational autonomy to trusted generals": {
+      "description": "Management approach of granting military commanders independent decision-making authority within strategic parameters.",
+      "context": "Essential mechanism Tem\u00fcjin used to enable his generals to execute complex, distant campaigns while maintaining overall strategic coordination."
+    },
+    "Establish loyalty based on honesty rather than past allegiance": {
+      "description": "Method of building commitment through demonstrated integrity and present conduct rather than inherited tribal or feudal obligations.",
+      "context": "Radical organizing principle Tem\u00fcjin used to transcend traditional Mongol tribal divisions and create a unified force loyal to merit and character."
+    },
+    "Build loyalty through shared purpose and mutual respect rather than coercion": {
+      "description": "Leadership approach emphasizing common goals and reciprocal respect as motivators rather than force or fear.",
+      "context": "Fundamental philosophy underlying Tem\u00fcjin's ability to unite diverse tribal groups into a cohesive empire willing to execute his vision."
+    },
+    "Reward honesty and integrity more heavily than obedience": {
+      "description": "Value system prioritizing truthfulness and moral character in compensation and advancement over mere compliance.",
+      "context": "Distinctive organizational practice Tem\u00fcjin employed to attract capable leaders and discourage corruption in his expanding administration."
+    },
+    "Execute vast military campaigns of strategic reach and brilliance": {
+      "description": "Conduct of large-scale, geographically extensive military operations characterized by sophisticated planning and innovative tactics.",
+      "context": "Ultimate capability Tem\u00fcjin developed through his organizational innovations, enabling the rapid conquest that created the Mongol Empire."
+    },
+    "Distinguish character through present honesty rather than past behavior": {
+      "description": "Assessment method evaluating individuals based on current truthfulness and integrity rather than historical record or background.",
+      "context": "Core principle Tem\u00fcjin used to integrate former enemies and rivals into his administration, judging them by present conduct rather than past allegiances."
+    },
+    "Maintain the credibility and enforceability of Mongol guarantees and safe passage": {
+      "description": "Commitment to honoring agreements and protecting those promised security to establish reliable diplomatic and trade relationships.",
+      "context": "Essential goal for Tem\u00fcjin's expansion of Mongol authority beyond military conquest, enabling integration of conquered territories and establishment of international relations."
+    },
+    "Establish and protect a system of international trade and diplomacy": {
+      "description": "Creation of institutional frameworks enabling commerce and peaceful relations between diverse political entities.",
+      "context": "Strategic objective Tem\u00fcjin pursued to consolidate Mongol rule and generate wealth beyond military expansion, particularly through the Silk Road."
+    },
+    "Execute the Khwarezmian campaign with methodical precision and coordination": {
+      "description": "Conduct of the Mongol military campaign against the Khwarezmian Shah's empire (1219-1221) characterized by careful planning and synchronized operations.",
+      "context": "Major military undertaking that demonstrated Tem\u00fcjin's command of complex, multi-front warfare across vast distances.",
+      "links": {
+        "wikipedia": "Mongol_invasion_of_Central_Asia",
+        "wikidata": "Q1356519"
+      }
+    },
+    "Gather comprehensive intelligence on Khwarezmian military and political structures": {
+      "description": "Systematic collection and analysis of information about an opponent's armed forces, leadership, and governmental organization.",
+      "context": "Preparatory strategy Tem\u00fcjin employed before the Khwarezmian campaign to identify vulnerabilities and optimize military planning."
+    },
+    "Identify and exploit military vulnerabilities in opponent forces": {
+      "description": "Process of detecting weaknesses in enemy defenses, logistics, or command structure and leveraging them for tactical advantage.",
+      "context": "Operational approach Tem\u00fcjin's forces used in the Khwarezmian campaign, enabled by superior intelligence and reconnaissance."
+    },
+    "Punish and deter future violations of Mongol authority through exemplary destruction": {
+      "description": "Use of overwhelming military force and destruction of an opponent as a warning to discourage future resistance or defiance.",
+      "context": "Strategic consequence of the Khwarezmian campaign, where Tem\u00fcjin's forces demolished the Shah's empire to establish the costs of challenging Mongol authority."
+    },
+    "Heal the wound of betrayal through systematic destruction and vengeance": {
+      "description": "A psychological and strategic objective focused on addressing past treacheries by methodically eliminating threats and enemies.",
+      "context": "A core motivational driver in Tem\u00fcjin's consolidation of power, as he systematically dealt with rival clans and those who had betrayed his family, particularly in response to his father's murder and subsequent hardships."
+    },
+    "Process and overcome accumulated historical betrayals and broken trust": {
+      "description": "A developmental goal aimed at psychological healing and institutional trust-building after experiencing cumulative acts of disloyalty.",
+      "context": "Reflects Tem\u00fcjin's need to transform personal trauma from betrayals by former allies and enemies into a framework for creating a more reliable political and military structure."
+    },
+    "Channel raw emotion into strategic military planning and discipline": {
+      "description": "An objective to convert emotional responses into calculated tactical and organizational discipline.",
+      "context": "Central to Tem\u00fcjin's transformation from a vulnerable young man into an effective military commander who could subordinate personal grievance to strategic necessity."
+    },
+    "Survive and sustain family on the steppe": {
+      "description": "A fundamental survival objective focused on providing for dependents in a harsh nomadic environment.",
+      "context": "Tem\u00fcjin's earliest and most immediate goal during his vulnerable years before consolidating power, defining his initial struggles and decisions."
+    },
+    "Maintain moral authority over household decisions": {
+      "description": "An objective to establish legitimate leadership and decision-making power within the domestic sphere.",
+      "context": "Reflects Tem\u00fcjin's concern with establishing legitimacy as a household head and later as a ruler who makes binding moral judgments for his people."
+    },
+    "Teach resilience and moral judgment through example": {
+      "description": "An educational objective to transmit values and survival skills to followers through demonstrated conduct.",
+      "context": "Part of Tem\u00fcjin's leadership philosophy of modeling the resilience and judgment he expected from his generals and household members."
+    },
+    "Extend compassion to conquered peoples through adoption": {
+      "description": "A policy objective to integrate defeated peoples through familial and administrative inclusion rather than extermination.",
+      "context": "Reflects Tem\u00fcjin's pragmatic and sometimes magnanimous approach to consolidating his empire by absorbing rival tribes and clans into his administrative structure."
+    },
+    "Demonstrate that women's judgment is trustworthy": {
+      "description": "An objective to establish the credibility and authority of female advisors and decision-makers.",
+      "context": "Reflects Tem\u00fcjin's reliance on women such as his mother H\u00f6el\u00fcn and wives for counsel, and his effort to validate their contributions to leadership."
+    },
+    "Preserve household autonomy and decision-making authority": {
+      "description": "An objective to maintain independent control over domestic and administrative affairs against external pressure.",
+      "context": "Part of Tem\u00fcjin's broader struggle to establish independent authority and prevent subordination to rival khans or Mongol confederations."
+    },
+    "Identify and promote resilient leaders based on character under adversity": {
+      "description": "A personnel and succession objective focused on selecting subordinates and heirs through demonstrated performance under hardship.",
+      "context": "Tem\u00fcjin's approach to building his military command structure and administration, favoring those who had proven themselves through adversity over those with merely noble birth."
+    },
+    "Maintain personal autonomy despite household responsibilities": {
+      "description": "An objective to preserve individual agency and freedom of action while managing family and community obligations.",
+      "context": "Reflects the tension in Tem\u00fcjin's life between his role as husband and father and his ambitions for independent political power."
+    },
+    "Maintain empire cohesion after death": {
+      "description": "A legacy objective focused on ensuring the unified Mongol Empire continues as a political entity beyond the founder's lifetime.",
+      "context": "A late-career concern for Tem\u00fcjin as he aged, addressing how to prevent the empire from fragmenting among rival successors after his death."
+    },
+    "Secure succession before death": {
+      "description": "An institutional objective to establish clear line of succession and prevent dynastic conflict.",
+      "context": "A primary preoccupation in Tem\u00fcjin's final years, as he worked to designate an heir and establish the legitimacy of his chosen successor."
+    },
+    "Achieve or maintain physical immortality": {
+      "description": "A supernatural or ultimate objective focused on transcending human mortality.",
+      "context": "Possibly reflects Tem\u00fcjin's later-life concerns about legacy and his search for shamanic or spiritual means to extend his life or influence beyond death."
+    },
+    "Prevent loss of personal authority and control": {
+      "description": "An overarching objective to retain supreme decision-making power and prevent subordination to rivals.",
+      "context": "A fundamental driver throughout Tem\u00fcjin's life, underlying his consolidation of power and his resistance to being dominated by other tribal leaders or confederations."
+    },
+    "Extend health and vitality through practices": {
+      "description": "A personal goal to maintain physical health and strength through deliberate practices and lifestyle choices.",
+      "context": "In Tem\u00fcjin's later years, this goal reflected his struggle to remain physically capable as he aged, seeking to maintain the vigor necessary for continued leadership and military campaigns."
+    },
+    "Punish Tangut for refusing campaign support": {
+      "description": "A military and political objective to inflict consequences on the Tangut kingdom for failing to provide requested military assistance.",
+      "context": "This represented Tem\u00fcjin's demand for loyalty from neighboring powers and his willingness to use force to enforce submission to his authority."
+    },
+    "Establish institutional governance systems independent of personal authority": {
+      "description": "A structural objective to create formal administrative and governmental institutions that could function without relying solely on the ruler's personal authority.",
+      "context": "Tem\u00fcjin pursued this goal to ensure his empire could survive and function effectively beyond his own lifetime, addressing the vulnerability of authority systems dependent on a single leader."
+    },
+    "Continue campaigning despite physical decline": {
+      "description": "A determination to maintain military expansion and aggressive action even as aging and health deteriorated.",
+      "context": "This goal exemplified Tem\u00fcjin's refusal to accept physical limitation, pushing forward with conquest despite recognizing his mortality."
+    },
+    "Control information and legacy after death": {
+      "description": "An objective to shape the narratives, records, and historical memory that would persist after the ruler's death.",
+      "context": "Tem\u00fcjin sought to influence how his life and achievements would be remembered and interpreted by future generations, extending his authority beyond his lifetime."
+    },
+    "Build a unified empire transcending tribal fragmentation": {
+      "description": "A foundational political objective to consolidate multiple independent tribal groups under a single centralized authority.",
+      "context": "This was Tem\u00fcjin's core ambition, requiring the subjugation, integration, or elimination of rival tribal confederations to create a cohesive Mongol state."
+    },
+    "Establish lasting institutional systems to outlive personal rule": {
+      "description": "A structural goal to create permanent administrative, legal, and organizational frameworks that would persist beyond any single ruler's tenure.",
+      "context": "Tem\u00fcjin worked to institutionalize his power through formal systems, recognizing that personal authority alone was insufficient to create an enduring empire."
+    },
+    "Create enduring cultural and technological legacy": {
+      "description": "An objective to establish lasting contributions to culture, art, technology, and civilization that would outlast the individual.",
+      "context": "Tem\u00fcjin sought to leave a permanent mark on world civilization through cultural achievements and technological advancement, not merely military conquest."
+    },
+    "Transcend mortality through remembered legacy": {
+      "description": "A philosophical goal to achieve a form of immortality through being remembered and celebrated by future generations.",
+      "context": "Tem\u00fcjin pursued this goal by ensuring his name, deeds, and accomplishments would be recorded and revered long after his death, defeating mortality through historical memory."
+    },
+    "Defy temporal limitation through expansion and scale": {
+      "description": "An objective to overcome the constraints of time and human lifespan through the sheer magnitude and scope of territorial expansion.",
+      "context": "Tem\u00fcjin attempted to transcend temporal limitation by creating an empire of such vast scale that it would represent an achievement of quasi-eternal significance."
+    },
+    "Establish religious tolerance as governance principle": {
+      "description": "A policy objective to permit and accommodate multiple religious practices and beliefs within the empire rather than enforcing religious uniformity.",
+      "context": "Tem\u00fcjin adopted religious tolerance as a pragmatic governance strategy to maintain stability across diverse conquered territories with different faiths."
+    },
+    "Secure succession and prevent empire fragmentation": {
+      "description": "A strategic objective to ensure that power would transfer smoothly to designated successors and that the empire would remain unified after the leader's death.",
+      "context": "Tem\u00fcjin worked to establish clear succession mechanisms to prevent the empire from fragmenting into rival factions upon his death, addressing the typical pattern of tribal collapse."
+    },
+    "Maternal moral authority as constraint-based governance": {
+      "description": "A conceptual framework in which a mother figure provides ethical authority and moral constraints that guide decision-making and limit autocratic excess.",
+      "context": "In Tem\u00fcjin's life, his mother H\u00f6'el\u00fcn served as a source of moral authority whose guidance and teachings constrained his actions and informed his values, particularly regarding kinship and loyalty."
+    },
+    "Kinship integration as trauma-cycle-breaker": {
+      "description": "A concept in which integrating rivals and enemies through kinship bonds and family relationships serves to interrupt cycles of revenge and violence.",
+      "context": "Tem\u00fcjin employed kinship integration\u2014through marriage alliances, adoption, and incorporation of defeated enemies into family structures\u2014to transform potential enemies into loyal relatives and break cycles of tribal vendetta."
+    },
+    "Moral judgment as inseparable from survival competence": {
+      "description": "A conceptual principle that ethical decision-making and practical survival skills are fundamentally interconnected rather than separate domains.",
+      "context": "In Tem\u00fcjin's worldview and practice, moral choices about loyalty, justice, and honor were integral to effective leadership and survival, not separate from ruthless pragmatism."
+    },
+    "Female trustworthiness under extremity as institutional template": {
+      "description": "A conceptual framework examining how women's reliability in crisis situations becomes codified as a structural principle for social organization.",
+      "context": "Hoelun's unwavering protection and strategic counsel during Tem\u00fcjin's vulnerability as a fugitive child established a template for valuing female judgment in survival contexts, influencing his later institutional reliance on women advisors."
+    },
+    "Hoelun's cursing authority": {
+      "description": "The recognized power within certain cultures for maternal figures to invoke supernatural sanction or condemnation through spoken authority.",
+      "context": "Tem\u00fcjin's mother Hoelun wielded moral and spiritual force through her pronouncements, particularly her curses against those who betrayed her son, establishing maternal authority as a legitimizing force in tribal politics."
+    },
+    "narrative incompatibility": {
+      "description": "A conflict between competing versions or interpretations of events that cannot be reconciled into a single coherent account.",
+      "context": "Tem\u00fcjin's biography contains unresolved tensions between accounts of his origins, family loyalties, and justifications for violence, forcing audiences to navigate contradictory claims about his legitimacy and character."
+    },
+    "reactive violence spiral": {
+      "description": "A escalating cycle in which violent responses to provocations trigger counter-violence, creating self-perpetuating conflict loops.",
+      "context": "Tem\u00fcjin's cycle of revenge killings\u2014from the Tatars who murdered his father Yes\u00fcgei to various rival clans\u2014demonstrates how reactive violence institutionalized tribal vendetta patterns while claiming necessity."
+    },
+    "structural impossibility of reconciliation": {
+      "description": "A situation where systemic conditions or incompatible power structures prevent genuine peace or resolution between parties.",
+      "context": "The Mongol tribal system's zero-sum competition for resources and status made permanent alliance with rivals like Jamukha structurally impossible, requiring Tem\u00fcjin to pursue dominance rather than coexistence."
+    },
+    "orphaning from cause": {
+      "description": "The condition of being separated from or deprived of connection to one's originating purpose, community, or ideological foundation.",
+      "context": "Tem\u00fcjin's status as a hunted fugitive after his father's murder left him orphaned from his clan's protection and hereditary role, forcing him to rebuild legitimacy through personal merit rather than inherited position."
+    },
+    "Maternal legitimacy management": {
+      "description": "The strategic exercise of maternal authority to establish, defend, or negotiate a child's social standing and rights within a community.",
+      "context": "Hoelun's deliberate positioning of Tem\u00fcjin as his father's true heir and her vocal advocacy against tribal rivals became her primary means of securing her son's contested claim to leadership and protecting him from elimination."
+    },
+    "Trauma-forged interdependence": {
+      "description": "Deep mutual reliance between individuals created through shared experience of extreme hardship or survival crisis.",
+      "context": "Tem\u00fcjin's survival of childhood persecution bound him inseparably to Hoelun, B\u00f6rte, and later his devoted followers like Jamukha (initially), creating bonds based on shared vulnerability rather than conventional kinship obligation."
+    },
+    "Quiet counsel influence": {
+      "description": "The subtle exercise of power through private advice and guidance rather than public pronouncement or formal authority.",
+      "context": "Hoelun and later confidants like Toghrul Khan exercised disproportionate influence over Tem\u00fcjin's decisions through counsel delivered in private settings, shaping his choices without claiming direct decision-making power."
+    },
+    "Jochi paternity ambiguity": {
+      "description": "Uncertainty regarding biological parentage, particularly concerning the legitimacy of offspring born during captivity or forced union.",
+      "context": "B\u00f6rte's pregnancy while captive to the Tatars created persistent doubt about whether Jochi was Tem\u00fcjin's biological son, complicating succession claims and creating recurring instability in his lineage's legitimacy."
+    },
+    "Conditional kinship trauma": {
+      "description": "Psychological damage resulting from family bonds that are dependent on performance, loyalty tests, or contingent acceptance rather than unconditional belonging.",
+      "context": "Tem\u00fcjin's uncertain status within his own family due to his father's death and his mother's precarious position created conditional bonds where his safety and belonging were constantly negotiable rather than assured."
+    },
+    "Enforced patience as internal resource": {
+      "description": "The psychological capacity developed through necessity to endure prolonged hardship, delayed gratification, and strategic restraint to survive.",
+      "context": "Tem\u00fcjin's years of fugitive powerlessness forced him to develop extraordinary patience for strategic timing, allowing him to eventually consolidate power through calculated alliance-building rather than premature confrontation."
+    },
+    "Structural injustice of hereditary tribal system": {
+      "description": "The systematic inequality inherent in kinship-based political organization that privileges certain lineages while systematizing disadvantage for others.",
+      "context": "Tem\u00fcjin's father's murder left him structurally disenfranchised from tribal leadership despite legitimate inheritance claims, exposing how hereditary systems could simultaneously guarantee and deny privilege based on circumstances beyond individual control."
+    },
+    "Individual conscience within organisational structure": {
+      "description": "The tension between personal moral judgment and the demands or protocols of hierarchical institutions and collective systems.",
+      "context": "Tem\u00fcjin's struggle between his personal bonds with Jamukha and the tribal organizational imperatives that demanded he eliminate rivals reveals the impossibility of maintaining individual ethical autonomy within totalizing political structures."
+    },
+    "fragility of alliance-based power": {
+      "description": "The inherent instability and vulnerability of authority systems built on voluntary coalitions rather than institutional permanence or coercive monopoly.",
+      "context": "Tem\u00fcjin's early reliance on shifting tribal alliances with figures like Toghrul Khan and Jamukha exposed how power dependent on personal relationships and mutual advantage remains perpetually threatened by rival suitors and shifting interests."
+    },
+    "betrayal during trust": {
+      "description": "A breach of confidence or alliance by someone in whom another has placed reliance, undermining mutual faith.",
+      "context": "Central to Tem\u00fcjin's formative experiences; his betrayals by allies like Jamukha and the Tatars shaped his approach to loyalty and justified his ruthless consolidation of power."
+    },
+    "insufficiency of aristocratic strategy": {
+      "description": "The strategic limitations of relying on hereditary nobility and traditional tribal hierarchies rather than meritocratic systems.",
+      "context": "Tem\u00fcjin's rejection of Mongol aristocratic conventions in favor of ability-based leadership became foundational to his empire-building success."
+    },
+    "blood-debt cycle": {
+      "description": "A system of reciprocal vengeance and counter-vengeance between families or tribes, perpetuating conflict across generations.",
+      "context": "Tem\u00fcjin inherited blood debts from his father Yes\u00fcgei's enemies; his responses to these cycles drove early military campaigns and shaped his governance philosophy."
+    },
+    "genealogical wound": {
+      "description": "A historical injury, shame, or loss transmitted through family lineage that becomes psychologically and politically defining.",
+      "context": "Tem\u00fcjin's personal history\u2014his father's murder, his kidnapping, his wife's abduction\u2014constituted genealogical wounds that motivated his quest for absolute security and dynastic dominance."
+    },
+    "honour restoration through overwhelming force": {
+      "description": "The pursuit of personal or collective redemption and status elevation through military conquest and power accumulation.",
+      "context": "Tem\u00fcjin's systematic subjugation of rival tribes and elevation of himself from obscurity to universal ruler represented the ultimate restoration of honour and reversal of ancestral humiliation."
+    },
+    "Jochi": {
+      "description": "The eldest son of Tem\u00fcjin, born shortly after B\u00f6rte's abduction, whose disputed paternity created a succession question.",
+      "context": "Jochi's uncertain lineage complicated Tem\u00fcjin's carefully constructed dynastic plans and may have influenced his preference for Chagatai and later sons in terms of authority and legitimacy.",
+      "links": {
+        "wikipedia": "Jochi",
+        "wikidata": "Q6202"
+      }
+    },
+    "Chagatai": {
+      "description": "Tem\u00fcjin's second son, known for his strict orthodoxy and loyalty to Mongol law and traditional values.",
+      "context": "Chagatai inherited the intermediate Chagatai Khanate and represented Tem\u00fcjin's commitment to legal codification; his austere approach reflected his father's concern with rule-of-law governance.",
+      "links": {
+        "wikipedia": "Chagatai_Khan",
+        "wikidata": "Q6202"
+      }
+    },
+    "Institutionalisation of survival wisdom": {
+      "description": "The formal codification of practical lessons learned through hardship and conflict into systems, rules, and institutional structures.",
+      "context": "Tem\u00fcjin transformed personal survival experiences and battlefield insights into the Yassa (legal code) and hierarchical military organization that sustained the Mongol empire."
+    },
+    "Impersonal system of rules": {
+      "description": "A framework of governance that applies uniform laws and procedures independent of personal relationship, status, or privilege.",
+      "context": "Tem\u00fcjin's establishment of the Yassa and meritocratic military hierarchy created an impersonal system contrasting with tribal nepotism, centralizing his authority through law rather than kinship."
+    },
+    "Trauma-to-governance transformation": {
+      "description": "The conversion of personal suffering, grief, and psychological damage into institutional wisdom and administrative authority.",
+      "context": "Tem\u00fcjin's experiences of dispossession, betrayal, and loss became the psychological foundation for his innovations in unified governance, military discipline, and imperial organization."
+    },
+    "blue notebooks": {
+      "description": "A historical record or chronicle, possibly referring to Mongol administrative or biographical records kept during Tem\u00fcjin's era.",
+      "context": "If authentic historical documents, the blue notebooks would preserve Tem\u00fcjin's decisions, military strategies, and administrative rulings that informed later codifications of Mongol law and practice."
+    },
+    "Operational autonomy as trust currency": {
+      "description": "The granting of independent decision-making authority to subordinates as a measure of confidence and reward for loyalty.",
+      "context": "Tem\u00fcjin's promotion of capable commanders like Jebe and Subutai through delegated autonomy created a meritocratic system where trust and performance replaced aristocratic birth as advancement criteria."
+    },
+    "5,000-mile reconnaissance campaign": {
+      "description": "An extensive military survey and scouting operation covering vast territories to gather intelligence and demonstrate power.",
+      "context": "Tem\u00fcjin's large-scale reconnaissance campaigns into hostile and distant territories served both strategic reconnaissance and psychological dominance, extending Mongol presence and gathering intelligence for future conquests."
+    },
+    "Scale as signature strategic principle": {
+      "description": "The deliberate use of magnitude\u2014in forces, territory, logistics, or ambition\u2014as a defining element of strategic superiority and psychological impact.",
+      "context": "Tem\u00fcjin's strategic identity rested on scale: mobilizing unprecedented cavalry numbers, conquering vast territories, and creating administrative systems of unprecedented scope, overwhelming rivals through sheer magnitude."
+    },
+    "Talent identification across social boundaries": {
+      "description": "The systematic recruitment and advancement of capable individuals regardless of ethnic origin, social class, or tribal affiliation.",
+      "context": "Tem\u00fcjin's deliberate elevation of skilled warriors and administrators from conquered peoples, slaves, and low-born groups became a core competitive advantage, assembling talent that transcended tribal limitations."
+    },
+    "Tatar tribe": {
+      "description": "A Mongol confederation tribe inhabiting the steppes of Central Asia during the 12th century.",
+      "context": "The Tatars killed Tem\u00fcjin's father Yes\u00fcgei, establishing a blood feud that shaped his early motivations and his later systematic consolidation of power through eliminating rival tribal structures.",
+      "links": {
+        "wikipedia": "Tatars",
+        "wikidata": "Q3345592"
+      }
+    },
+    "Transform enmity into loyalty through adoption and demonstrated competence": {
+      "description": "A strategic practice of converting defeated enemies into loyal followers through integration and proof of worth.",
+      "context": "Central to Tem\u00fcjin's state-building method; he systematically incorporated former enemies and rival clan members into his inner circle when they demonstrated competence and loyalty, breaking traditional tribal fragmentation."
+    },
+    "Maternal kinship as counterforce to political calculation": {
+      "description": "The use of maternal lineage bonds and family relationships to create emotional or social allegiances that resist purely transactional politics.",
+      "context": "Tem\u00fcjin's relationship with his mother Hoe'l\u00fcn and his reliance on maternal kin provided stability and emotional grounding amid his otherwise ruthlessly calculated political maneuvering."
+    },
+    "Survival through utility and trustworthiness to dominant power": {
+      "description": "A survival strategy based on becoming indispensable through reliable service to those in superior positions.",
+      "context": "Tem\u00fcjin employed this strategy in his early life under Toghrul Khan and later Jamukha, positioning himself as invaluable before eventually surpassing his patrons."
+    },
+    "Environmental pattern reading as adaptive skill": {
+      "description": "The ability to interpret ecological, seasonal, and geographical conditions to make strategic decisions.",
+      "context": "Tem\u00fcjin's mastery of steppe ecology, water sources, weather patterns, and terrain informed his military tactics and logistical planning, giving him adaptive advantage over rivals."
+    },
+    "Psychological habituation to scarcity": {
+      "description": "A mental state developed through repeated exposure to deprivation, enabling resilience and pragmatic decision-making under resource constraints.",
+      "context": "Tem\u00fcjin's childhood poverty and repeated crises conditioned him to survive and strategize effectively amid the resource scarcity endemic to steppe life."
+    },
+    "Rejection of fixed hierarchies": {
+      "description": "An ideological stance opposing rigid, hereditary, or traditionally determined rank systems.",
+      "context": "Tem\u00fcjin systematized meritocratic advancement and broke tribal genealogical hierarchies, promoting leaders based on ability rather than birth, which fundamentally restructured Mongol society."
+    },
+    "Agency through movement and tactical knowledge": {
+      "description": "The exercise of power and autonomy via physical mobility and mastery of tactical information and decision-making.",
+      "context": "Tem\u00fcjin wielded agency through constant movement across the steppe, superior intelligence networks, and tactical surprise, compensating for periods of lesser military resources."
+    },
+    "Paradox of enforced interdependence": {
+      "description": "A system in which subordinates or rivals are bound together through mutual necessity despite underlying enmity or competition.",
+      "context": "Tem\u00fcjin created structures where formerly independent tribal units became interdependent through administrative reorganization, shared military campaigns, and controlled distribution of resources, locking them into his system."
+    },
+    "B\u00f6rte's paternity ambiguity": {
+      "description": "Uncertainty regarding the biological fatherhood of Tem\u00fcjin's eldest son Jochi, born after B\u00f6rte's captivity by the Tatars.",
+      "context": "This unresolved paternity question haunted Tem\u00fcjin's succession politics and tested his commitment to loyalty and legitimacy, eventually becoming a source of instability within his family hierarchy."
+    },
+    "Rescue-to-alliance conversion mechanism": {
+      "description": "A process by which an act of rescue or deliverance transforms into a binding political or military alliance.",
+      "context": "Tem\u00fcjin's rescue of B\u00f6rte from the Tatars and his liberation of followers from captivity became foundational narratives for loyalty, and he reciprocated rescues to build alliance networks, particularly with Toghrul Khan early in his career."
+    },
+    "Humiliation-as-military-credential": {
+      "description": "The paradoxical phenomenon where suffering defeat or public shame becomes proof of resilience and justification for future conquest.",
+      "context": "Tem\u00fcjin's early defeats and captures, including his enslavement and humiliations, were reframed in Mongol history as tests that forged his military and moral credibility for unified conquest."
+    },
+    "Infrastructure and logistics for force projection": {
+      "description": "The systems of supply chains, roads, way stations, and administrative networks enabling military deployment across vast distances.",
+      "context": "Tem\u00fcjin systematically built logistics networks, established supply routes, organized horse breeding and herds, and created administrative infrastructure to sustain large armies across the steppes and beyond."
+    },
+    "Military capability as diplomatic deterrent": {
+      "description": "The use of demonstrated military strength and readiness as a tool for political negotiation and coercion without direct warfare.",
+      "context": "As Tem\u00fcjin's armies grew, his military capability itself became a diplomatic instrument, forcing rival khans into submission or alliance through the credible threat of overwhelming force."
+    },
+    "Organizational scaling through delegation": {
+      "description": "The expansion of organizational reach and capacity by distributing authority and responsibility to capable subordinates.",
+      "context": "Tem\u00fcjin created a scalable imperial system by delegating military command, administrative authority, and territorial governance to trusted generals and administrators, enabling his confederation to expand from thousands to hundreds of thousands of followers."
+    },
+    "Sorghaghtani Beki": {
+      "description": "A Kereit princess and wife of Tolui, known as one of the most influential women in Mongol history and a skilled political strategist.",
+      "context": "Mother of M\u00f6ngke and Kublai Khan; she exemplified the strategic alliance-building through marriage that Tem\u00fcjin pioneered, demonstrating how his descendants leveraged similar tactics for consolidating imperial power.",
+      "links": {
+        "wikipedia": "Sorghaghtani_Beki",
+        "wikidata": "Q233247"
+      }
+    },
+    "Tolui": {
+      "description": "A Mongol prince and youngest son of Tem\u00fcjin by his first wife B\u00f6rte.",
+      "context": "Tolui's lineage and his children's subsequent rise to power illustrate how Tem\u00fcjin's sons became instruments for extending his strategic influence across generations, with Tolui's descendants including M\u00f6ngke and Kublai Khan.",
+      "links": {
+        "wikipedia": "Tolui",
+        "wikidata": "Q272805"
+      }
+    },
+    "Senggum": {
+      "description": "A Kereit prince and son of Toghrul Khan, Tem\u00fcjin's early ally and blood brother.",
+      "context": "Senggum's betrayal and eventual defeat by Tem\u00fcjin exemplifies the conversion of enemies into assets and the decoupling of past allegiance from present capability, as Tem\u00fcjin absorbed Kereit forces after their conflict.",
+      "links": {
+        "wikipedia": "Senggum",
+        "wikidata": "Q2286413"
+      }
+    },
+    "Integration through strategic alliance": {
+      "description": "A political strategy of unifying disparate groups through negotiated bonds, intermarriage, and mutual obligation rather than pure conquest.",
+      "context": "Central to Tem\u00fcjin's rise to power; he used this approach to absorb rival tribal confederations and build a cohesive Mongol state rather than relying solely on military dominance."
+    },
+    "Conversion of enemies into assets": {
+      "description": "A tactical approach of transforming defeated adversaries into loyal followers by offering integration into the winning structure rather than elimination.",
+      "context": "Tem\u00fcjin systematically applied this method to absorb rival khans, their warriors, and resources, fundamentally reshaping tribal politics by making defeat survivable and cooperation profitable."
+    },
+    "Sacrifice as trust currency": {
+      "description": "A mechanism for building trust and demonstrating commitment through tangible personal cost or risk, creating bonds through mutual vulnerability.",
+      "context": "Tem\u00fcjin used acts of personal sacrifice and demonstrated loyalty to subordinates to establish reciprocal trust bonds, particularly in early coalition-building phases when his power base was fragile."
+    },
+    "Rescue-based reciprocal bonding": {
+      "description": "A trust-building mechanism wherein one party's act of saving another creates mutual obligation and deep interpersonal loyalty.",
+      "context": "Tem\u00fcjin's rescue by Toghrul Khan and his rescue of B\u00f6rte created bonds of reciprocal obligation that structured his early alliances and demonstrated the power of gratitude-based loyalty in Mongol political culture."
+    },
+    "Confession-based trust formation": {
+      "description": "A psychological mechanism where vulnerability through candid admission of weakness or past transgression deepens interpersonal trust and authenticity.",
+      "context": "Tem\u00fcjin's willingness to acknowledge his dependence on allies and his own struggles allowed him to build authentic loyalty networks rather than relying purely on hierarchical command."
+    },
+    "decoupling of past allegiance from present capability": {
+      "description": "A strategic principle that separates an individual's former loyalties from their current utility, allowing former enemies to be reintegrated without ideological contradiction.",
+      "context": "Tem\u00fcjin employed this to absorb warriors and leaders from defeated tribes; a man could have served a rival khan and still become a trusted general under Tem\u00fcjin based on present competence rather than past affiliation."
+    },
+    "Pax Mongolica": {
+      "description": "The period of relative peace, stability, and free trade across Eurasia under Mongol rule during the 13th and 14th centuries.",
+      "context": "The ultimate geopolitical outcome of Tem\u00fcjin's consolidation strategy; his unification of the steppe created the conditions for the vast Mongol Empire that would implement this continental peace system.",
+      "links": {
+        "wikipedia": "Pax_Mongolica",
+        "wikidata": "Q1200613"
+      }
+    },
+    "democratization of power through technology distribution": {
+      "description": "A strategic approach of spreading access to military, organizational, or technical capabilities across a population to distribute authority and prevent power concentration in single actors.",
+      "context": "Tem\u00fcjin's promotion of meritocratic military organization and distribution of strategic knowledge among trusted commanders rather than keeping power exclusively with traditional nobles transformed Mongol political structure."
+    },
+    "Reciprocal obligation as loyalty mechanism": {
+      "description": "A system where mutual debts and benefits create ongoing interdependence, making disloyalty economically and socially costly for all parties.",
+      "context": "Tem\u00fcjin constructed his power base on a network of reciprocal obligations\u2014gift-giving, protection, and resource distribution\u2014that created aligned incentives for loyalty without requiring constant force."
+    },
+    "Narrative control for legitimacy reinforcement": {
+      "description": "The strategic management of historical accounts and storytelling to establish or reinforce the rightful authority and positive image of a ruler or regime.",
+      "context": "Tem\u00fcjin and his successors shaped narratives of his rise from outcast to universal khan to legitimize Mongol rule and distinguish his meritocratic model from tribal precedent."
+    },
+    "Chaos-as-recruitment-tool": {
+      "description": "A strategy of leveraging disorder, instability, or conflict as an opportunity to attract followers seeking security, order, or opportunity in a disrupted environment.",
+      "context": "Tem\u00fcjin's rise occurred during a period of Mongol tribal fragmentation and constant warfare; he positioned himself as a bringer of order and attracted followers by offering security and rational leadership."
+    },
+    "Leadership mood during early-formation": {
+      "description": "The psychological and emotional tenor of a leader during the foundational phase of movement or state-building, including resilience, vision, and interpersonal warmth.",
+      "context": "Tem\u00fcjin's early temperament combined calculated pragmatism with emotional availability to allies, allowing him to inspire loyalty during vulnerability and shift to greater formality as his power consolidated."
+    },
+    "Leadership mood during consolidation": {
+      "description": "A psychological state characterized by urgency, ruthlessness, and tactical aggression necessary during the phase of acquiring power and eliminating rivals.",
+      "context": "Tem\u00fcjin's mental posture during his rise to power among the Mongol tribes, marked by swift decisiveness and willingness to destroy threats to unify the steppes."
+    },
+    "Leadership mood during established authority": {
+      "description": "A psychological state transitioning toward confidence, systematization, and long-term institutional thinking once power is secured.",
+      "context": "Tem\u00fcjin's mental shift after consolidating control, enabling him to shift focus from survival to creating lasting administrative structures as Genghis Khan."
+    },
+    "Meritocratic selection system": {
+      "description": "A personnel system that promotes individuals based on demonstrated ability and performance rather than birth, rank, or social origin.",
+      "context": "Tem\u00fcjin's revolutionary practice of elevating capable commanders and administrators regardless of tribal background, which strengthened his empire by selecting the most effective leaders."
+    },
+    "Infrastructure network": {
+      "description": "A system of physical connections including roads, relay stations, and communication facilities that enable movement of goods, people, and information across territory.",
+      "context": "Tem\u00fcjin's investment in Mongol communication and supply lines that facilitated military coordination and imperial administration across his vast conquered domains."
+    },
+    "Religious pluralism as control strategy": {
+      "description": "A policy of permitting multiple religious traditions to coexist and practice freely within a political system to reduce religious conflict and unify diverse populations.",
+      "context": "Tem\u00fcjin's pragmatic tolerance of Islam, Buddhism, Christianity, and shamanism across his empire to integrate conquered peoples and prevent religious rebellion."
+    },
+    "Credibility through survival": {
+      "description": "A concept wherein an individual's demonstrated ability to endure hardship, overcome enemies, and persist establishes legitimacy and trust among followers.",
+      "context": "Tem\u00fcjin's personal history of enslavement, betrayal, and triumph against powerful enemies, which became a source of authority and inspired loyalty among his followers."
+    },
+    "Principles persistence through suffering": {
+      "description": "The maintenance of core values and commitments despite hardship, privation, or adversity, demonstrating integrity through consistency.",
+      "context": "Tem\u00fcjin's unwavering loyalty to subordinates who suffered with him and his consistent application of his vision despite decades of struggle on the steppes."
+    },
+    "Selection pressure for resilient leadership": {
+      "description": "An evolutionary or organizational dynamic wherein only leaders capable of withstanding extreme stress, conflict, and adversity survive to hold power.",
+      "context": "The harsh environment of Mongol tribal politics that eliminated weak leaders and ensured that only the most resilient, like Tem\u00fcjin, could consolidate power and rule."
+    },
+    "Empirical principle": {
+      "description": "A framework for decision-making based on observable facts and practical results rather than moral philosophy or ideological doctrine.",
+      "context": "Tem\u00fcjin's amoral pragmatism in governance, where tactics and policies were justified by effectiveness in achieving power and stability rather than ethical principles."
+    },
+    "Efficacy-based satisfaction": {
+      "description": "A psychological orientation wherein fulfillment and validation derive from achieving practical goals and demonstrating mastery rather than moral correctness.",
+      "context": "Tem\u00fcjin's evident satisfaction with the creation of a functional empire and demonstrated power, deriving legitimacy from results rather than justifying methods through morality."
+    },
+    "Moral self-deception layer": {
+      "description": "A psychological mechanism wherein an individual reinterprets amoral or immoral actions as morally justified, maintaining a coherent self-image despite moral contradictions.",
+      "context": "Tem\u00fcjin's potential rationalization of his ruthless eliminations and conquests as necessary for the greater good or historical destiny, managing the tension between pragmatism and self-regard."
+    },
+    "Transform personal supremacy into structural inevitability": {
+      "description": "A strategic objective to convert one individual's dominance into an impersonal institutional system that perpetuates regardless of any single person.",
+      "context": "Tem\u00fcjin's deliberate construction of Mongol governmental systems, laws, and succession mechanisms to ensure his authority would outlast him and become inevitable to the empire itself."
+    },
+    "Transition from reactive threat elimination to proactive structural prevention": {
+      "description": "A shift in strategic posture from responding to immediate dangers by destroying enemies toward preventing future threats through permanent institutional design.",
+      "context": "Tem\u00fcjin's evolution from his early years of fighting tribal rivals reactively toward his later imperial phase of preventing dissent through law, administration, and hierarchy."
+    },
+    "Authority-building paradox execution": {
+      "description": "The management of the inherent tension between consolidating personal power (requiring ruthlessness and control) and building institutions that exceed personal power (requiring delegation and rules).",
+      "context": "Tem\u00fcjin's balancing act of eliminating competitors and establishing absolute authority while simultaneously creating administrative systems and meritocratic structures that limited arbitrary personal rule."
+    },
+    "Internalization and legitimization of authority": {
+      "description": "A psychological process whereby individuals accept and integrate external power structures as legitimate and self-governing within their own consciousness.",
+      "context": "Central to Tem\u00fcjin's transformation of conquered tribes into loyal followers who internalized Mongol authority rather than merely submitting to external coercion."
+    },
+    "Remove arbitrary social barriers to reveal universal talent": {
+      "description": "A meritocratic principle that eliminates birth-based or status-based restrictions to allow ability and skill to determine advancement regardless of origin.",
+      "context": "A foundational goal of Tem\u00fcjin's organizational reforms, enabling him to recruit talented individuals from any social stratum and build a unified military apparatus stronger than aristocratic tribal systems."
+    },
+    "Redirect tribal instincts toward institutional productivity": {
+      "description": "A management strategy that channels natural group loyalties and competitive drives into coordinated institutional output rather than fragmentation.",
+      "context": "Essential to Tem\u00fcjin's consolidation of the Mongol tribes, transforming their kinship-based feuding into unified military and administrative structures serving the empire."
+    },
+    "Rationalization of social order through meritocratic structure": {
+      "description": "The systematic organization of society according to logical principles of ability-based hierarchy rather than hereditary or arbitrary status.",
+      "context": "Tem\u00fcjin's deliberate dismantling of traditional tribal aristocracy in favor of appointed officials based on competence and loyalty, establishing a rational bureaucratic system."
+    },
+    "Institutional design as behavioral engineering": {
+      "description": "The deliberate structuring of organizations, hierarchies, and systems to shape human behavior toward desired outcomes through incentive structures and organizational architecture.",
+      "context": "Tem\u00fcjin's systematic approach to empire-building through calculated institutional arrangements\u2014reward systems, hierarchical reporting, security protocols\u2014designed to produce obedience and productivity."
+    },
+    "Terror as psychological control mechanism": {
+      "description": "The strategic use of fear and violence to influence behavior and suppress resistance through threats to safety and survival.",
+      "context": "A core tool in Tem\u00fcjin's consolidation strategy, exemplified through public executions of rivals and exemplary destruction of resistant populations to establish psychological dominance."
+    },
+    "Calibrated terror doctrine": {
+      "description": "A deliberate, proportional strategy of controlled intimidation designed to achieve compliance without exceeding the threshold that triggers self-defeating backlash.",
+      "context": "Tem\u00fcjin's nuanced application of violence\u2014distinguishing between total annihilation of irreconcilable enemies and mercy toward those who accepted his authority\u2014as a systematic governance tool."
+    },
+    "Total power consolidation strategy": {
+      "description": "A comprehensive approach to eliminating rival sources of authority and concentrating all decision-making and coercive power within a single center.",
+      "context": "Tem\u00fcjin's overarching strategic objective across his life, systematically eliminating competing khans, subduing resistant tribes, and creating an uncontested supreme authority."
+    },
+    "Conquest-phase arousal state": {
+      "description": "A psychological condition of heightened motivation, aggression, and tactical focus driven by the expansion of power and territorial acquisition.",
+      "context": "Tem\u00fcjin's psychological state during his campaigns of conquest, characterized by rapid decision-making, strategic innovation, and intense focus on military domination."
+    },
+    "Consolidation-phase dominance state": {
+      "description": "A psychological condition emphasizing control, order, stability, and the maintenance of established hierarchies after initial conquest.",
+      "context": "Tem\u00fcjin's shift in psychological orientation following major victories, focusing on institutional stabilization, loyalty enforcement, and the systematization of rule."
+    },
+    "Diplomatic violation as existential threat": {
+      "description": "The conceptual framework treating breaches of diplomatic agreements or protocols as fundamental dangers to the social order warranting severe response.",
+      "context": "Tem\u00fcjin's doctrine that treaty violations by subordinates or rivals represented unacceptable threats to the legitimacy of his authority, justifying harsh punishments and exemplary destruction."
+    },
+    "Deterrence through overwhelming dominance": {
+      "description": "A security strategy that prevents aggression by establishing such clear military and political superiority that challenge becomes irrational.",
+      "context": "Tem\u00fcjin's approach to maintaining empire, using displays of overwhelming force and legendary reputation to discourage rebellion without constant warfare."
+    },
+    "Diplomatic sanctity as natural law": {
+      "description": "The philosophical position that adherence to agreements and diplomatic norms represents a universal moral principle beyond political calculation.",
+      "context": "Tem\u00fcjin's ideological positioning that oath-breaking was not merely strategic failure but cosmic violation, elevating treaty compliance to religious-moral imperative among his followers."
+    },
+    "Legitimacy paradox in centralization": {
+      "description": "The structural contradiction that consolidating power requires both coercive domination and consent, creating tensions between force and legitimacy.",
+      "context": "Tem\u00fcjin's core challenge: establishing sole authority while claiming to represent universal justice and merit rather than mere military conquest, requiring continuous resolution of this paradox."
+    },
+    "Re-legitimation cycle": {
+      "description": "A recurring process of reestablishing or renewing the justified basis for authority through ideological, ceremonial, or institutional means.",
+      "context": "Tem\u00fcjin's systematic approach to maintaining authority by periodically reaffirming his rule through rituals, reforms, and demonstrations that justified his continued supremacy."
+    },
+    "Meritocratic-kinship incompatibility": {
+      "description": "A conceptual tension between selecting leaders based on ability versus hereditary family claims.",
+      "context": "Central to Tem\u00fcjin's (Genghis Khan's) governance model, as he elevated capable men regardless of birth while creating dynastic succession expectations that conflicted with this merit-based principle."
+    },
+    "Internal fragmentation threat": {
+      "description": "The risk that a unified polity or organization will split into competing factions or separate entities.",
+      "context": "A persistent challenge for Tem\u00fcjin as he consolidated the Mongol tribes, requiring constant political maneuvering to prevent rival clans from fragmenting his confederation."
+    },
+    "\u00d6gedei": {
+      "description": "Mongol Empire ruler and third son of Genghis Khan who reigned 1229\u20131241.",
+      "context": "Tem\u00fcjin's chosen successor and primary heir, whose reign immediately followed the founder's death and shaped the trajectory of the empire Tem\u00fcjin created.",
+      "links": {
+        "wikipedia": "\u00d6gedei_Khan",
+        "wikidata": "Q2419"
+      }
+    },
+    "Institutionalization as erosion of original vision": {
+      "description": "The process by which an organization's formal structures gradually undermine or transform its founding principles and goals.",
+      "context": "Relevant to Tem\u00fcjin's concern that his meritocratic military system and personal authority would be compromised as the Mongol Empire became a hereditary bureaucracy after his death."
+    },
+    "Emotional rupture as political catalyst": {
+      "description": "A sudden break in personal relationships or affective bonds that precipitates political change or conflict.",
+      "context": "Key to understanding Tem\u00fcjin's life, as personal betrayals (by allies like Toghta Beki and Jamukha) and emotional conflicts drove military campaigns and shaped his political consolidation strategy."
+    },
+    "Intimacy-rivalry paradox": {
+      "description": "The simultaneous experience of closeness and competition within relationships, where allies are also potential threats.",
+      "context": "Characteristic of Tem\u00fcjin's bonds with blood brothers and sworn companions, particularly with Jamukha, whose friendship coexisted with political opposition and eventual enmity."
+    }
+  }
+}

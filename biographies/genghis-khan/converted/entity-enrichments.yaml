@@ -1,0 +1,3656 @@
+type: entity-enrichment
+entries:
+- id: enrichment-tem-jin
+  entity_ref: Temüjin
+  drive_baselines:
+    curiosity:
+      baseline: 0.78
+      justification: Temüjin demonstrates sustained intellectual engagement with understanding
+        systems (tribal structures, human intentions, strategic patterns). He 'reads
+        people' systematically, gathers intelligence comprehensively, and reconstructs
+        the tribal system's failures analytically. However, curiosity is instrumentalized—driven
+        by survival and power rather than pure exploration. Not his primary motivational
+        axis.
+    competence:
+      baseline: 0.92
+      justification: 'Overwhelming evidence of mastery-seeking across domains: hunting/survival
+        mastery, military dominance through discipline, emotional regulation (''develop
+        mastery over emotional impulse''), leadership legitimacy through demonstrated
+        capability. Competence recognition is explicitly pursued. The drive permeates
+        nearly every goal—he constructs systems to prove and maintain capability.
+        This is a primary motivational engine.'
+    affiliation:
+      baseline: 0.65
+      justification: Temüjin pursues loyalty-based partnerships and trust-based leadership,
+        explicitly building relational bonds (anda oath with Jamukha, elevated allies
+        like Bo'orchu and Subutai). Yet affiliation is conditional on loyalty and
+        instrumentally leveraged for power. Deep relationships exist (Börte, trusted
+        generals) but are subordinate to autonomy and competence drives. Mid-range
+        baseline reflecting genuine but constrained relational motivation.
+    autonomy:
+      baseline: 0.95
+      justification: 'Autonomy is Temüjin''s dominant motivational axis. He explicitly
+        pursues: refusal of subordination, uncontested authority, escape from captivity,
+        freedom from control, and operational autonomy delegation. The formative abandonment
+        trauma and captivity experience crystallized autonomy as non-negotiable. Almost
+        every major goal is framed as resistance to external control or assertion
+        of personal agency.'
+  caps_patterns:
+  - pattern: abandonment/betrayal → trust_violation_and_powerlessness → RUTHLESS_ELIMINATION_OF_THREAT
+    frequency: 5
+    confidence: 0.94
+    input_activations:
+      abandonment: 0.95
+      betrayal: 0.85
+      psychological_threat: 0.88
+      powerlessness: 0.9
+      rejection: 0.7
+  - pattern: captivity/controlled_state → agency_denial → ESCAPE_AND_RECLAMATION_OF_AUTONOMY
+    frequency: 4
+    confidence: 0.91
+    input_activations:
+      controlled: 0.92
+      powerlessness: 0.88
+      physical_threat: 0.75
+      agency_granted: 0.3
+  - pattern: demonstrated_loyalty_and_honest_confession → trust_signal → ELEVATED_TRUST_AND_AUTONOMY_GRANT
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      acceptance: 0.8
+      modeling_observed: 0.75
+      reward: 0.7
+      agency_granted: 0.85
+      secure_attachment: 0.65
+  - pattern: threat_to_protected_persons/violation_of_protection_covenant → identity_violation
+      → SUSTAINED_RAGE_AND_DISPROPORTIONATE_RESPONSE
+    frequency: 3
+    confidence: 0.89
+    input_activations:
+      betrayal: 0.9
+      psychological_threat: 0.85
+      social_threat: 0.8
+      aversive_removal: 0.75
+      powerlessness: 0.6
+  - pattern: loss_of_family_member/uncontrolled_death → vulnerability_exposure → PREEMPTIVE_SYSTEM_DESIGN_AND_STRUCTURAL_CONTROL
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      abandonment: 0.8
+      unpredictable_danger: 0.85
+      powerlessness: 0.82
+      scarcity: 0.65
+      agency_granted: 0.4
+  - pattern: obstacle_to_dominance/competitor_assertion → autonomy_challenge → STRATEGIC_ELIMINATION_OR_SUBORDINATION
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      dominance: 0.85
+      controlled: 0.8
+      competition: 0.88
+      powerlessness: 0.6
+      social_threat: 0.75
+  - pattern: competence_mastery_demonstration_by_subordinate → capability_recognition
+      → DELEGATION_OF_OPERATIONAL_AUTONOMY_AND_TRUST_INVESTMENT
+    frequency: 3
+    confidence: 0.84
+    input_activations:
+      mastery: 0.82
+      competence_recognition: 0.88
+      acceptance: 0.7
+      reward: 0.75
+      agency_granted: 0.8
+  - pattern: sibling_rivalry/intra_family_conflict → honor_violation_and_maternal_disapproval
+      → INTERNALIZED_REGULATORY_CONTROL_AND_SYSTEM_DESIGN
+    frequency: 2
+    confidence: 0.75
+    input_activations:
+      rejection: 0.78
+      social_threat: 0.72
+      dominance: 0.65
+      punishment: 0.68
+      controlled: 0.55
+  - pattern: narratives_of_legitimacy_and_honor → identity_construction → MASTER_AND_DEPLOY_NARRATIVE_AS_POWER_TOOL
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.75
+      mastery: 0.72
+      social_threat: 0.6
+      modeling_observed: 0.68
+      reward: 0.65
+  - pattern: ally_offering_extraordinary_sacrifice → reciprocal_loyalty_trigger →
+      LIFETIME_TRUST_AND_PROTECTION_COMMITMENT
+    frequency: 2
+    confidence: 0.82
+    input_activations:
+      secure_attachment: 0.8
+      acceptance: 0.85
+      modeling_observed: 0.75
+      reward: 0.78
+      sharing: 0.72
+- id: enrichment-hoelun
+  entity_ref: Hoelun
+  drive_baselines:
+    curiosity:
+      baseline: 0.62
+      justification: Hoelun demonstrates moderate curiosity expressed through practical
+        problem-solving and adaptive learning on the steppe rather than abstract inquiry.
+        Her engagement with foraging (wild onions, crab apples, marmot hunting) and
+        household management shows resourceful exploration within survival constraints.
+        However, no evidence of intellectual curiosity beyond immediate pragmatic
+        needs.
+    competence:
+      baseline: 0.89
+      justification: 'Exceptionally high competence drive evidenced across multiple
+        domains: fierce household management despite abduction trauma, steppe survival
+        mastery, moral judgment authority, and strategic decision-making (adoption
+        of Shigi Qutuqu over Temüjin''s objection). She demonstrates ''fierce competence''
+        and maintains the ability to command respect from her son even as he builds
+        empires. This is her defining characteristic.'
+    affiliation:
+      baseline: 0.76
+      justification: Strong affiliation drive grounded in family loyalty and solidarity.
+        She pursues 'maintain family/fraternal solidarity as survival asset' and demonstrates
+        this through adoption of orphans (Shigi Qutuqu), extension of compassion to
+        conquered peoples, and fierce protection of household bonds. However, affiliation
+        is instrumentalized toward survival and family cohesion rather than purely
+        relational connection.
+    autonomy:
+      baseline: 0.81
+      justification: High autonomy drive evidenced through her assertion of 'moral
+        authority over household decisions,' her demonstration that 'women's judgment
+        is trustworthy,' and her refusal to be overridden even by her son the Khan.
+        The abduction trauma created a reactive autonomy assertion—she recovered agency
+        through competent household governance and moral authority.
+  caps_patterns:
+  - pattern: abduction/betrayal by marriage → trust_violation + agency_recovery →
+      AUTONOMY_ASSERTION through household moral authority
+    frequency: 5
+    confidence: 0.94
+    input_activations:
+      betrayal: 0.95
+      abandonment: 0.7
+      agency_granted: 0.75
+      controlled: 0.85
+      mastery: 0.88
+  - pattern: clan abandonment/family threat → survival_imperative + competence_activation
+      → RESOURCE_MOBILIZATION and fraternal solidarity enforcement
+    frequency: 4
+    confidence: 0.91
+    input_activations:
+      abandonment: 0.92
+      unpredictable_danger: 0.85
+      scarcity: 0.88
+      mastery: 0.82
+      sharing: 0.65
+  - pattern: sibling conflict (Begter killing) → moral_violation + authority_assertion
+      → RAGE + moral judgment enforcement
+    frequency: 3
+    confidence: 0.88
+    input_activations:
+      rejection: 0.8
+      social_threat: 0.75
+      exclusion: 0.6
+      psychological_threat: 0.78
+      punishment: 0.85
+  - pattern: enemy/outsider presence (Tatar orphans, Merkit context) → compassion_activation
+      + adoption_choice → FAMILY_EXTENSION despite resistance
+    frequency: 3
+    confidence: 0.85
+    input_activations:
+      acceptance: 0.72
+      sharing: 0.8
+      mastery: 0.75
+      reward: 0.65
+      agency_granted: 0.68
+  - pattern: son's achievement + household governance → modeling_observed + moral_influence
+      → LEGACY_TRANSMISSION through example
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      modeling_observed: 0.88
+      mastery: 0.85
+      competence_recognition: 0.8
+      acceptance: 0.75
+      agency_granted: 0.72
+  - pattern: decision authority challenge (Temüjin's objection to adoptions) → autonomy_threat
+      + moral_authority_assertion → COMMAND_COMPLIANCE from son
+    frequency: 3
+    confidence: 0.86
+    input_activations:
+      controlled: 0.7
+      dominance: 0.78
+      agency_granted: 0.82
+      powerlessness: 0.4
+      mastery: 0.84
+  behavioural_attractors:
+  - name: defiant-self-sufficiency-through-labor
+    description: When external support collapses (clan abandonment, widowhood), Hoelun
+      responds by intensifying practical competence—foraging, hunting, resource management—transforming
+      material necessity into identity and moral authority.
+    trigger: Abandonment, loss of male provider, precarity, disrespect to household
+      survival
+    response: Activate mastery behaviors; model resilience to children; become the
+      visible anchor of family continuity; assert judgment authority over household
+      decisions
+    strength: 0.9
+  - name: moral-enforcement-through-maternal-curse
+    description: When children violate ethical principles (especially kinship solidarity
+      or vendetta logic), Hoelun responds with public rage, ritual condemnation, and
+      withdrawal of approval—using maternal authority as the ultimate sanction.
+    trigger: Internal family division; gratuitous violence; betrayal of fraternal
+      bonds; disrespect for life
+    response: Erupt in public denunciation; invoke animal language (wolves, jackals)
+      to shame; withdraw maternal support; force confrontation with moral consequence
+    strength: 0.85
+  - name: compassion-through-integration
+    description: When confronted with foundlings or enemies' children, Hoelun habitually
+      moves toward adoption and kinship integration, treating adoption as a corrective
+      to the trauma cycles (her own abduction, tribal vendetta) that have shaped her
+      world.
+    trigger: Orphans; defeated/conquered peoples; children without kin; opportunity
+      to break vendetta cycles
+    response: Adopt into household as full kin; raise alongside biological children;
+      treat as inheritors of family moral authority; override resistance from other
+      family members if necessary
+    strength: 0.85
+  - name: assertion-of-trustworthy-judgment
+    description: Hoelun habitually challenges assumptions that women's judgment is
+      inferior, asserting her own decision-making authority in defiance of gender
+      hierarchy—especially when survival or ethics are at stake.
+    trigger: Being dismissed as 'merely' female; decisions affecting family survival/morality;
+      recognition of her competence being overlooked
+    response: Demonstrate practical wisdom through action; overrule male authority;
+      make unilateral decisions; demand recognition that her judgment is equal or
+      superior
+    strength: 0.8
+  - name: steppe-mastery-as-moral-teaching
+    description: Hoelun routinely pairs practical skills (foraging, hunting, tracking)
+      with ethical instruction, treating survival competence as inseparable from moral
+      judgment—teaching children that resilience is both physical and spiritual.
+    trigger: Need to teach children; moments of hardship; opportunities to model competence
+    response: Engage in foraging/hunting activities; narrate moral lessons through
+      lived example; demonstrate that survival requires both skill and ethical clarity
+    strength: 0.8
+- id: enrichment-jamukha
+  entity_ref: Jamukha
+  drive_baselines:
+    curiosity:
+      baseline: 0.55
+      justification: Jamukha demonstrates moderate curiosity—he makes observations
+        about social hierarchies (horse-herders vs. sheep-herders comment) and engages
+        in military strategy, but lacks the adaptive learning capacity shown by Temüjin.
+        His cryptic comments suggest intellectual engagement, but his inability to
+        read Temüjin's intentions or adjust his theory of mind indicates bounded exploratory
+        drive. Not driven by deep understanding-seeking; more by tactical observation.
+    competence:
+      baseline: 0.78
+      justification: 'Jamukha shows strong baseline competence: he is a skilled military
+        commander, wins battles (Dalan Balzhut), successfully recruits followers,
+        and demonstrates tactical acumen. The act of boiling seventy warriors suggests
+        operational mastery and willingness to enforce dominance. However, his competence
+        is not paired with strategic vision or adaptive learning—he executes well
+        but fails to anticipate or respond to Temüjin''s moves. High domain competence,
+        low meta-competence.'
+    affiliation:
+      baseline: 0.42
+      justification: Jamukha shows paradoxically low affiliation despite the anda
+        oath and collaborative history. Memory [42] shows ritual bonding, but memory
+        [46] indicates he responds to perceived abandonment with betrayal rather than
+        repair-seeking. Memory [47]'s gratuitous cruelty (boiling warriors) suggests
+        he does not deeply value subordinate relationships or reciprocal loyalty.
+        His followers betray him (memory [49]), indicating his affiliative bonds are
+        transactional and fragile. The 'bewildered' response to Temüjin's night departure
+        suggests he misread relational signals entirely.
+    autonomy:
+      baseline: 0.72
+      justification: 'Jamukha has high autonomy drive: he builds his own faction,
+        refuses subordination, and maintains rival leadership independent of Temüjin''s
+        growing system. Even when captured, he rejects Temüjin''s reconciliation offer
+        (memory [50]) and chooses death over reunion, suggesting deep autonomy motivation.
+        However, this autonomy is reactive (triggered by perceived abandonment) rather
+        than proactive vision-building. His autonomous choices lead to competitive
+        rather than creative outcomes.'
+  caps_patterns:
+  - pattern: abandonment/betrayal → trust_violation_sensemaking → COMPETITIVE_ESCALATION
+    frequency: 4
+    confidence: 0.92
+    input_activations:
+      abandonment: 0.95
+      betrayal: 0.85
+      psychological_threat: 0.8
+      social_threat: 0.75
+      agency_granted: 0.6
+      competition: 0.85
+  - pattern: military_mastery → dominance_opportunity → CRUELTY_DISPLAY
+    frequency: 3
+    confidence: 0.88
+    input_activations:
+      mastery: 0.8
+      dominance: 0.9
+      competence_recognition: 0.65
+      reward: 0.6
+      psychological_threat: 0.5
+  - pattern: relational_misalignment → theory_of_mind_failure → AUTONOMY_ASSERTION
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      social_threat: 0.85
+      powerlessness: 0.7
+      controlled: 0.6
+      agency_granted: 0.55
+      rejection: 0.75
+  - pattern: subordinate_vulnerability → power_consolidation → ELIMINATIONIST_ACTION
+    frequency: 2
+    confidence: 0.81
+    input_activations:
+      dominance: 0.8
+      competition: 0.85
+      psychological_threat: 0.7
+      mastery: 0.75
+      reward: 0.65
+  - pattern: reconciliation_offer → autonomy_threat_perception → REJECTION_UNTO_DEATH
+    frequency: 2
+    confidence: 0.86
+    input_activations:
+      controlled: 0.9
+      powerlessness: 0.75
+      acceptance: 0.3
+      agency_granted: 0.2
+      aversive_removal: 0.65
+  behavioural_attractors:
+  - name: escalating-reactivity
+    description: When experiencing betrayal or loss of status, Jamukha responds with
+      increasingly dramatic and violent actions, as if seeking to prove worth through
+      spectacle rather than strategy.
+    trigger: Perceived abandonment or subordination; loss of parity in relationship
+    response: Boiling warriors alive; theatrical cruelty; building war coalition against
+      former ally
+    strength: 0.85
+  - name: theory-of-mind-collapse
+    description: Jamukha consistently misinterprets Temüjin's strategic decisions
+      as personal rejections, interpreting silence and separation as confirmation
+      of betrayal rather than tactical necessity.
+    trigger: Ambiguous or unspoken actions by intimate ally
+    response: Assumes worst-case narrative; shifts from hurt to rage; seeks validation
+      through conflict
+    strength: 0.8
+  - name: isolation-through-defiance
+    description: Rather than bridge distance through communication, Jamukha doubles
+      down on opposition, treating reconciliation offers as humiliation and choosing
+      death over re-integration into another's hierarchy.
+    trigger: Offer of subordinate partnership; loss of original anda relationship
+    response: Refuses compromise; chooses execution rather than accept lesser role
+    strength: 0.75
+  - name: search-for-recognition
+    description: Jamukha's military and cruelty-based actions appear driven not by
+      territorial or resource goals but by hunger for acknowledgment and fear of erasure
+      from collective memory.
+    trigger: Sense that actions go unrecognized or undervalued
+    response: Escalates spectacle; commits increasingly shocking acts; seeks to be
+      remembered as significant threat
+    strength: 0.72
+- id: enrichment-b-rte
+  entity_ref: Börte
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Börte engaged in strategic observation and counsel-giving (memory
+        143-144), suggesting active monitoring of social/political dynamics. She interpreted
+        Jamukha's cryptic comment (memory 44), demonstrating pattern-recognition and
+        inferential thinking. However, limited evidence of abstract knowledge-seeking
+        or intellectual exploration beyond practical necessity.
+    competence:
+      baseline: 0.78
+      justification: Börte demonstrated strategic acumen through advising Temüjin
+        on critical decisions (memories 143-144). She navigated extraordinary social
+        circumstances—accepting her cloak's gift with composure (memory 33), managing
+        aftermath of abduction, bearing sons who became successors. Her influence
+        on Temüjin's strategic decisions indicates recognized expertise, though agency
+        was structurally constrained by historical position.
+    affiliation:
+      baseline: 0.65
+      justification: Strong primary attachment to Temüjin as spouse and collaborator
+        (memories 31, 143-144). Maternal bonds evident through four sons. However,
+        relationships appear instrumentally collaborative rather than emotionally
+        expansive—no evidence of close friendships beyond family alliance networks.
+        Limited recorded interactions outside kinship/political structures.
+    autonomy:
+      baseline: 0.58
+      justification: 'Börte operated within severe structural constraints: betrothed
+        as child (memory 8), kidnapped and unable to prevent it (memory 34), uncertain
+        paternity of her son created ongoing doubt she could not control (memory 36-37).
+        Yet she exercised notable agency through strategic counsel (143-144) and dignified
+        response to dispossession (33). Autonomy was conditional and hard-won rather
+        than foundational.'
+  caps_patterns:
+  - pattern: strategic_vulnerability → pragmatic_acceptance → COMPETENCE_ASSERTION
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      powerlessness: 0.8
+      controlled: 0.75
+      reward: 0.6
+      mastery: 0.7
+  - pattern: relational_crisis → intensified_counsel → AFFILIATION_DEEPENING
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      betrayal: 0.65
+      psychological_threat: 0.7
+      agency_granted: 0.6
+      acceptance: 0.7
+  - pattern: paternity_ambiguity → legitimate_maternity_assertion → COMPETENCE_MAINTENANCE
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      social_threat: 0.85
+      psychological_threat: 0.8
+      reward_removal: 0.75
+      mastery: 0.65
+  - pattern: alliance_network_activation → collaborative_participation → AFFILIATION_FUNCTION
+    frequency: 2
+    confidence: 0.71
+    input_activations:
+      acceptance: 0.7
+      dominance: 0.5
+      agency_granted: 0.6
+      reward: 0.65
+  - pattern: dynastic_succession → maternal_legitimacy → AUTONOMY_CONSOLIDATION
+    frequency: 2
+    confidence: 0.75
+    input_activations:
+      competence_recognition: 0.75
+      reward: 0.8
+      agency_granted: 0.65
+      acceptance: 0.75
+  behavioural_attractors:
+  - name: strategic-sacrifice
+    description: Willingness to relinquish personal possessions or accept personal
+      cost for Temüjin's political advancement or stability
+    trigger: Situation requiring Temüjin to gain political favor or strengthen alliance
+    response: Surrenders valued item (cloak to Toghrul) or accepts Temüjin's strategic
+      decisions without recorded resistance
+    strength: 0.8
+  - name: counsel-through-crisis
+    description: Activation of strategic advisory role during moments of instability
+      or interpersonal tension
+    trigger: Ambiguity or danger in Temüjin's alliances; cryptic social signals requiring
+      interpretation
+    response: Provides direct strategic advice (departure from Jamukha's camp); interprets
+      complex social dynamics
+    strength: 0.7
+  - name: resilience-through-reframing
+    description: Psychological integration of trauma by channeling violation into
+      maternal purpose and dynastic contribution
+    trigger: Acknowledgment of paternity ambiguity or social stigma surrounding Jochi
+    response: Bears four sons; ensures succession continuity; maintains focus on role
+      as mother despite legitimacy questions
+    strength: 0.8
+  - name: collaborative-partnership-building
+    description: Active engagement in relationship construction with Temüjin and others,
+      using quiet diplomacy rather than formal authority
+    trigger: Opportunities to strengthen Temüjin's position or manage interpersonal
+      dynamics
+    response: Collaborates with Jamukha and Toghrul during crisis; establishes herself
+      as trusted insider in political negotiations
+    strength: 0.7
+  - name: dignity-maintenance-amid-powerlessness
+    description: Preservation of composure and social grace in situations where explicit
+      agency is unavailable
+    trigger: Public situations involving loss or sacrifice; moments when paternity
+      or legitimacy questioned
+    response: Accepts circumstances without recorded complaint; maintains role with
+      gravitas
+    strength: 0.75
+- id: enrichment-tayichi-ud
+  entity_ref: Tayichi'ud
+  drive_baselines:
+    curiosity:
+      baseline: 0.3
+      justification: As a traditional tribal clan organization, Tayichi'ud operated
+        within established hereditary structures and customary practices. Limited
+        evidence of innovation-seeking or exploration beyond conventional tribal politics.
+        Focus was on maintaining status quo and responding to immediate threats rather
+        than systematic inquiry.
+    competence:
+      baseline: 0.65
+      justification: Tayichi'ud demonstrated military capability (captured and held
+        Temüjin), political organization (participated in confederations), and resource
+        management sufficient to maintain clan autonomy. However, competence was bounded
+        by tribal-era constraints and ultimately proved insufficient to prevent Temüjin's
+        rise and their eventual subordination.
+    affiliation:
+      baseline: 0.55
+      justification: Tayichi'ud maintained participation in Yesügei's confederation
+        and concurrent relationships with Toghrul and Jamukha, indicating willingness
+        to form alliances. However, the abandonment of Temüjin's family after Yesügei's
+        death and later antagonism suggests conditional, interest-based affiliation
+        rather than kinship solidarity.
+    autonomy:
+      baseline: 0.6
+      justification: Tayichi'ud maintained independent clan leadership (Targutai Kiriltugh)
+        and exercised power to capture/detain rivals (Temüjin), suggesting operational
+        autonomy. However, participation in confederations and eventual subordination
+        to Temüjin's unified state indicates limited structural autonomy within the
+        larger tribal ecosystem.
+  caps_patterns:
+  - pattern: Post-Yesügei power vacuum → perceived weakness in Temüjin's family →
+      abandonment/neglect of allies → assertion of local dominance
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      abandonment: 0.85
+      neglect: 0.8
+      dominance: 0.75
+      powerlessness: 0.6
+  - pattern: Captured rival threat (Temüjin) → physical containment/humiliation (wooden
+      cangue) → perceived control assertion → strategic miscalculation of consequences
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      physical_threat: 0.85
+      dominance: 0.8
+      mastery: 0.65
+      reward: 0.55
+  - pattern: Concurrent tribal rivalries (Toghrul, Jamukha presence) → alliance-shifting
+      for local advantage → blocking Temüjin's confederation-building → eventual isolation
+      as unified force emerges
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      competition: 0.75
+      social_threat: 0.7
+      exclusion: 0.65
+      dominance: 0.6
+  - pattern: Herder member (Sorqan Shira) relationship shift → individual conscience
+      override of clan loyalty → Temüjin's escape facilitation → clan unable to enforce
+      internal cohesion
+    frequency: 2
+    confidence: 0.76
+    input_activations:
+      acceptance: 0.7
+      secure_attachment: 0.65
+      controlled: 0.6
+      agency_granted: 0.55
+  behavioural_attractors:
+  - name: structural-elimination-of-rivals
+    description: 'The Tayichi''ud''s power derived from hereditary position and clan
+      insularity. Temüjin''s response was not negotiation but systematic dismantling
+      of the hereditary system itself. This pattern generalised to his approach with
+      all rival confederations: rather than coexist, eliminate the possibility of
+      their resurgence.'
+    trigger: Encounter with an entrenched clan or confederation that blocks ascent
+      through structural rather than personal mechanisms
+    response: Prolonged indirect pressure (economic marginalisation, diplomatic isolation,
+      strategic alliance-building around them), culminating in total incorporation
+      or annihilation. Notably, individuals who defect to him (like Jebe) are rewarded;
+      it is the institution that is destroyed, not necessarily its members.
+    strength: 0.85
+  - name: cultivation-of-personal-loyalty-over-kinship
+    description: The Tayichi'ud's betrayal was framed as kinship failure (they were
+      supposed to protect Yesügei's heir). Temüjin's counter-move was to build loyalty
+      structures that transcend blood relations—merit-based appointments, personal
+      oath-bonds (nöker), and shared hardship. Where the Tayichi'ud relied on inherited
+      status, he weaponised chosen loyalty.
+    trigger: Situations where blood relations or existing hierarchy would normally
+      determine allegiance
+    response: Deliberately promote outsiders, reward defectors from rival clans, formalise
+      personal loyalty bonds through ritual (kurultai, oath-taking). Create conditions
+      where individuals benefit more from personal loyalty to him than from clan identity.
+    strength: 0.88
+  - name: patience-as-strategic-weapon
+    description: 'The cangue captivity forced Temüjin to internalise waiting and observation.
+      This became a core strategic signature: he does not strike immediately or emotionally
+      but waits for optimal conditions. The Tayichi''ud unwittingly trained him in
+      this method.'
+    trigger: Situations of relative weakness or incomplete information; rivals who
+      assume quick retaliation
+    response: Maintain apparent non-aggression, observe rival movements, strengthen
+      internal position through careful alliance-building, then strike decisively
+      when dominance is assured. Multiple campaigns against rivals (including former
+      Tayichi'ud members) follow this pattern.
+    strength: 0.82
+  - name: denial-of-sanctuary-to-rivals
+    description: The Tayichi'ud's abandonment of Temüjin's family after Yesügei's
+      death left them exposed and stateless. Temüjin's empire ensured no rival confederation
+      could ever occupy a similar ambiguous middle position—either fully incorporated
+      or fully eliminated, with no refuge option.
+    trigger: Any group or individual attempting to maintain independence or neutrality
+      within his sphere of influence
+    response: Apply escalating pressure until submission is total; offer generous
+      terms to those who submit fully, but offer no sustainable alternative for those
+      who resist. Eliminate the possibility of a rival becoming a 'second power' that
+      could serve as a refuge.
+    strength: 0.79
+- id: enrichment-yes-gei
+  entity_ref: Yesügei
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Yesügei's initiative to arrange Temüjin's betrothal demonstrates
+        strategic curiosity about alliance-building and tribal politics. His willingness
+        to travel and negotiate with the Onggirat tribe suggests interest in understanding
+        other groups and their power structures. However, limited evidence of abstract
+        or intellectual curiosity; primarily instrumental and pragmatic.
+    competence:
+      baseline: 0.78
+      justification: Yesügei successfully accumulated power sufficient to be recognized
+        as a leader capable of arranging significant diplomatic marriages. The edge
+        'enables → Secure legitimacy and recognition as a powerful leader' and his
+        succession over Targutai Kiriltugh indicate demonstrated competence in tribal
+        politics and military standing. His ability to execute the Börte-betrothal
+        strategy suggests tactical skill.
+    affiliation:
+      baseline: 0.55
+      justification: Yesügei maintained conjugal and reproductive relationships (Hoelun,
+        multiple children), indicating some capacity for bonding. However, the broader
+        context of tribal conflict, his poisoning during feast negotiations, and the
+        subsequent abandonment of his family by the Tayichi'ud suggest limited genuine
+        social bonds or mutual loyalty beyond transactional alliances. Affiliation
+        appears instrumental rather than deeply committed.
+    autonomy:
+      baseline: 0.81
+      justification: Yesügei's agency in initiating the betrothal journey, his prior
+        succession over Targutai Kiriltugh, and his independent decision-making regarding
+        tribe movement and alliance suggest strong baseline autonomy drives. He exercised
+        choice in strategic matters and was not depicted as controlled or constrained
+        by superiors, though tribal obligations existed.
+  caps_patterns:
+  - pattern: strategic_opportunity → political_calculation → ALLIANCE_PURSUIT
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      achievement: 0.8
+      autonomy: 0.75
+      social: 0.6
+  - pattern: vulnerability_exposure → betrayal_risk → MORTALITY
+    frequency: 2
+    confidence: 0.9
+    input_activations:
+      threat: 0.85
+      betrayal: 0.9
+      social: 0.5
+  - pattern: legacy_discontinuity → succession_void → FAMILY_ABANDONMENT
+    frequency: 3
+    confidence: 0.88
+    input_activations:
+      consequence: 0.75
+      abandonment: 0.9
+      social: 0.7
+      autonomy: 0.6
+  - pattern: inter_tribal_conflict → dominance_assertion → RESOURCE_CAPTURE
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      resource: 0.75
+      social: 0.75
+      achievement: 0.7
+  behavioural_attractors:
+  - name: alliance-building-through-betrothal
+    description: Consistently pursues strategic marriages and betrothals to consolidate
+      power and legitimacy across tribal boundaries.
+    trigger: Need to establish or reinforce political relationships with neighbouring
+      tribes of equivalent or greater status.
+    response: Initiates betrothal arrangements (e.g., Temüjin to Börte of the Onggirat)
+      to create kinship bonds that signal power and ensure future support.
+    strength: 0.85
+  - name: vulnerability-to-betrayal-at-feasts
+    description: Engages in ceremonial trust-building (feasts) with rival groups,
+      creating exposure to assassination.
+    trigger: Situations requiring ritualized trust or celebration with potentially
+      hostile groups (Tatars).
+    response: Accepts invitations to feasts as tests of diplomatic normalcy, underestimating
+      the lethality of betrayal.
+    strength: 0.7
+- id: enrichment-merkit
+  entity_ref: Merkit
+  drive_baselines:
+    curiosity:
+      baseline: 0.3
+      justification: null
+    justification:
+      baseline: Merkit asserts tribal sovereignty and agency through direct action
+        (kidnapping, raiding) rather than submission to external authority. However,
+        they appear reactive to Yesügei's initial transgression, suggesting limited
+        proactive self-determination.
+      justification: null
+    competence:
+      baseline: 0.7
+      justification: null
+    affiliation:
+      baseline: 0.4
+      justification: null
+    autonomy:
+      baseline: 0.6
+      justification: null
+  caps_patterns:
+  - pattern: historical_grievance → collective_honor_activation → RETALIATORY_KIDNAPPING
+    frequency: 1
+    confidence: 0.95
+    input_activations:
+      betrayal: 0.95
+      rejection: 0.7
+      dominance: 0.85
+  - pattern: military_threat_perception → mobilization_response → DEFENSIVE_ORGANIZATION
+    frequency: 2
+    confidence: 0.88
+    input_activations:
+      physical_threat: 0.9
+      competition: 0.85
+      powerlessness: 0.6
+  - pattern: inter-tribal_conflict → escalatory_cycle → ORGANIZATIONAL_COLLAPSE
+    frequency: 1
+    confidence: 0.92
+    input_activations:
+      social_threat: 0.9
+      competition: 0.95
+      dominance: 0.75
+  - pattern: paternity_uncertainty_legacy → intergenerational_stigma → PERPETUAL_IDENTITY_TAINT
+    frequency: 2
+    confidence: 0.85
+    input_activations:
+      social_threat: 0.8
+      exclusion: 0.75
+      reward_removal: 0.65
+  behavioural_attractors:
+  - name: honour-debt-escalation
+    description: The Merkit dynamic demonstrates how perceived wrongs trigger proportional
+      counter-wrongs, each justified as restoration. Yesügei's abduction → Merkit
+      kidnapping → Temüjin's military campaign form a self-justifying sequence.
+    trigger: Being wronged by an external group; loss of possession (woman, status,
+      honour)
+    response: Mobilise allies; escalate to military action; restore status through
+      overwhelming force; extract complete retaliation
+    strength: 0.85
+  - name: alliance-mobilisation-for-grievance
+    description: When personally wronged, seek powerful external allies (Toghrul,
+      Jamukha) to amplify response. Transforms private injury into collective military
+      action.
+    trigger: Personal or family violation; insufficient internal force
+    response: Activate blood-brother relationships; call upon strategic allies; frame
+      personal wrong as shared cause
+    strength: 0.8
+  - name: lineage-contamination-anxiety
+    description: The Börte incident creates lasting doubt about paternity and legitimacy.
+      This becomes a vulnerability that rivals (Chagatai) exploit to delegitimise
+      Jochi.
+    trigger: Ambiguity about succession; rival seeking to diminish a son's status
+    response: Public humiliation emerges (Chagatai's taunt); Temüjin recognises the
+      cruelty; paternity doubt haunts the lineage indefinitely
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: reciprocal debt (unpaid)
+      to: active hostility
+      period: 1176-1178
+      trigger: Yesügei's theft of Hoelun from Merkit husband created obligation; Merkits
+        kidnapped Börte to settle account
+    - from: active hostility
+      to: military defeat and subjugation
+      period: 1178-1180
+      trigger: Temüjin's alliance with Toghrul and Jamukha raised overwhelming military
+        force; Merkits militarily destroyed
+    - from: subjugation
+      to: permanent enmity through lineage
+      period: 1180+
+      trigger: Jochi's disputed Merkit paternity becomes permanent stigma; Chagatai
+        invokes 'Merkit bastard' epithet, institutionalizing shame
+  - other_agent: Hoelun
+    transitions:
+    - from: loss/captivity
+      to: source of ongoing grievance
+      period: pre-1176
+      trigger: Yesügei's hunting-expedition abduction established Merkit as adversary
+        to Temüjin's lineage
+  - other_agent: Börte
+    transitions:
+    - from: not-yet-acquired
+      to: captive/victim
+      period: 1176-1178
+      trigger: Merkit retaliatory kidnapping from Temüjin's camp
+    - from: captive
+      to: recovered but permanently compromised
+      period: 1178-1180
+      trigger: Military rescue by Temüjin's allied forces; pregnancy and disputed
+        paternity
+  goal_coherence:
+    summary: Merkit is a tribal organization defined by cycles of reciprocal violence
+      and kidnapping. Their primary goals involve territorial control, honor maintenance
+      through retribution, and kinship obligation. However, the organization's goals
+      become increasingly untenable as they trigger escalating military responses
+      that threaten their existence.
+    conflicts:
+    - goals:
+      - maintain tribal honor through retribution
+      - preserve tribal survival
+      nature: The kidnapping of Börte as retribution for Yesügei's theft of Hoelun
+        initiates a catastrophic military response (Merkit rescue) that nearly destroys
+        the tribe. Honor imperatives directly undermine survival.
+    - goals:
+      - enforce patrilineal kinship claims
+      - maintain stable succession
+      nature: The Merkits' action results in Jochi's disputed paternity, which becomes
+        a permanent source of delegitimization and succession instability within Temüjin's
+        lineage, perpetuating conflict across generations.
+    synergies:
+    - goals:
+      - extract compensation through kidnapping
+      - demonstrate military capability
+      nature: The kidnapping of Börte serves both retributive and deterrent functions,
+        displaying Merkit power while evening the score for Hoelun's abduction.
+- id: enrichment-yasa
+  entity_ref: Yasa
+  drive_baselines:
+    curiosity:
+      baseline: 0.3
+      justification: As a concept/legal system, Yasa embodies codified principles
+        rather than exploratory drive. It represents crystallized wisdom about order
+        and governance rather than ongoing inquiry. Curiosity is minimal because the
+        system aims to establish fixed rules, not discover new truths.
+    competence:
+      baseline: 0.9
+      justification: Yasa is fundamentally about establishing competence-based governance
+        ('merit over birth'). The system's core function is to identify, recognize,
+        and reward demonstrated capability. This is embedded in its purpose and design
+        across all enabling outcomes.
+    affiliation:
+      baseline: 0.65
+      justification: Yasa addresses abandonment trauma and aims to create binding
+        loyalty structures ('prevent abandonment and ensure loyalty beyond personal
+        bonds'). This reflects deep affiliation motivation—the drive to create stable,
+        secure group membership. However, this is pursued through institutional means
+        rather than interpersonal connection, moderating the baseline.
+    autonomy:
+      baseline: 0.4
+      justification: Yasa is a constraint system designed to establish order and stability
+        through rule-based governance. While it removes arbitrary personal authority
+        (enabling autonomy in some contexts), it simultaneously creates binding legal
+        structures that limit individual choice. The net autonomy drive is paradoxical—the
+        system itself represents submission to law for collective stability.
+  caps_patterns:
+  - pattern: abandonment/betrayal → institutional_response → LEGAL_CODIFICATION
+    frequency: 5
+    confidence: 0.95
+    input_activations:
+      abandonment: 0.9
+      betrayal: 0.8
+      controlled: 0.7
+      powerlessness: 0.75
+      reward_removal: 0.6
+  - pattern: social_fragmentation → order_imperative → HIERARCHICAL_STRUCTURING
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      exclusion: 0.75
+      submission: 0.7
+      competition: 0.8
+      unpredictable_danger: 0.65
+      scarcity: 0.6
+  - pattern: arbitrary_authority → legitimacy_crisis → MERITOCRATIC_REPLACEMENT
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      controlled: 0.85
+      powerlessness: 0.7
+      dominance: 0.75
+      failure: 0.65
+      competence_recognition: 0.8
+  - pattern: injustice_witnessed → normative_enforcement → PROTECTIVE_PROHIBITION
+    frequency: 3
+    confidence: 0.85
+    input_activations:
+      psychological_threat: 0.75
+      rejection: 0.7
+      aversive_removal: 0.65
+      reward: 0.6
+      mastery: 0.65
+  - pattern: vulnerability_to_dissolution → permanence_seeking → INSTITUTIONAL_INDEPENDENCE
+    frequency: 4
+    confidence: 0.92
+    input_activations:
+      abandonment: 0.85
+      unpredictable_danger: 0.75
+      agency_granted: 0.5
+      reward: 0.6
+      scarcity: 0.65
+  behavioural_attractors:
+  - name: trauma-to-system
+    description: Temüjin's pattern of converting personal suffering into institutional
+      solutions. Each wound—abandonment, kidnapping of his wife, internal family conflict—becomes
+      a clause in a binding legal framework.
+    trigger: Experience of powerlessness, injustice, or relational failure
+    response: Formalise the situation into law; create a universal rule that prevents
+      recurrence; establish merit-based rather than kin-based solutions
+    strength: 0.9
+  - name: institutional-transcendence
+    description: Drive to create systems that persist beyond the creator's presence
+      or lifespan. Yasa is explicitly designed to function independent of Temüjin's
+      personal authority or charisma.
+    trigger: Recognition of personal mortality, vulnerability, or the insufficiency
+      of personal bonds
+    response: Invest in creating formal structures, written laws, merit-based hierarchies,
+      and institutional governance that outlast any individual
+    strength: 0.85
+  - name: defiance-through-order
+    description: Response to chaos and abandonment is radical systematisation. Where
+      the steppe was lawless and personal authority unstable, Yasa imposes comprehensive
+      order.
+    trigger: Confrontation with disorder, lawlessness, or the arbitrariness of kin-based
+      politics
+    response: Establish binding legal codes; eliminate exceptions based on status
+      or birth; enforce uniformity across all subjects
+    strength: 0.8
+  - name: protection-through-universalisation
+    description: Personal vulnerabilities (his mother's abduction, his own kidnapping
+      as a child) are transformed into universal laws that protect all, not just the
+      leader.
+    trigger: Memory of personal victimisation or awareness of similar vulnerabilities
+      in others
+    response: Create laws that prevent these harms universally; shift from personal
+      protection to systemic safeguarding
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: formative influence
+      to: embodied creation
+      period: 1189-1206
+      trigger: Temüjin's experience of abandonment by the Tayichi'ud and recognition
+        that no written law existed to protect the vulnerable; Hoelun's teaching about
+        division and consequences
+    - from: embodied creation
+      to: institutionalization
+      period: 1206-1227
+      trigger: Formal establishment at the kurultai; transformation from personal
+        principle to written legal code applicable across diverse tribes
+  - other_agent: Hoelun
+    transitions:
+    - from: source of moral teaching
+      to: distant influence
+      period: 1189-1206
+      trigger: Hoelun's lessons about consequences and internal division became encoded
+        into Yasa principles; direct personal teaching evolved into abstract institutional
+        principle
+  goal_coherence:
+    summary: Yasa is a conceptual system designed to establish order, stability, and
+      institutional governance independent of personal authority. It embodies a meta-goal
+      of creating binding legal structures that prevent abandonment and ensure loyalty
+      beyond personal relationships. The system prioritizes merit-based selection
+      over birth-based hierarchy and aims to create enduring governance structures
+      across the steppe.
+    conflicts:
+    - goals:
+      - Create enduring governance structures independent of personal authority
+      - Teach resilience and moral judgment through example
+      nature: Institutional systems require depersonalization, while teaching through
+        example requires personal presence and moral authority. The Yasa must balance
+        codification with the founder's exemplary role.
+    - goals:
+      - Establish order and stability across the steppe
+      - Create binding legal structures to prevent abandonment and ensure loyalty
+        beyond personal bonds
+      nature: 'Minor tension: stability maintenance requires flexibility and contextual
+        application, while binding legal structures impose rigidity. This is resolvable
+        through principled discretion but represents a fundamental design tension.'
+    synergies:
+    - goals:
+      - Create enduring governance structures independent of personal authority
+      - Establish institutional governance systems independent of personal authority
+      nature: These are complementary expressions of the same core objective—institutionalization
+        that survives the founder's death.
+    - goals:
+      - Establish order and stability across the steppe
+      - Create binding legal structures to prevent abandonment and ensure loyalty
+        beyond personal bonds
+      nature: Legal structures create stability; stability generates predictability
+        that enables loyalty beyond personal bonds. These reinforce each other.
+    - goals:
+      - Teach resilience and moral judgment through example
+      - Create binding legal structures to prevent abandonment and ensure loyalty
+        beyond personal bonds
+      nature: Teaching moral judgment establishes internal commitment to the system's
+        principles, making external legal binding more effective and legitimate.
+- id: enrichment-shigi-qutuqu
+  entity_ref: Shigi Qutuqu
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Shigi Qutuqu's appointment as chief judge and task to establish
+        a written legal register indicates strong intellectual engagement with systems,
+        documentation, and legal frameworks. The creation of blue-covered notebooks
+        for legal records suggests methodical interest in organizing and preserving
+        knowledge. However, baseline is not at maximum because primary evidence centers
+        on competent execution rather than exploratory or investigative initiative.
+    competence:
+      baseline: 0.85
+      justification: 'Elevated baseline reflects Temüjin''s explicit trust in appointing
+        him chief judge of the empire—a position requiring exceptional administrative
+        and judicial capability. The assignment to create and maintain the written
+        legal system demonstrates recognized mastery in organization and institutional
+        design. This is a core identity marker: competence recognition is foundational
+        to his role.'
+    affiliation:
+      baseline: 0.78
+      justification: Strong baseline grounded in adoption into Hoelun's family after
+        foundling status and integration into Temüjin's inner administrative circle.
+        Hoelun's maternal care and Temüjin's deliberate inclusion of defeated enemies'
+        children into family structures created secure bonding. However, baseline
+        is not maximal because evidence emphasizes duty and institutional role over
+        expressed emotional intimacy or social cohesion-seeking behavior.
+    autonomy:
+      baseline: 0.62
+      justification: 'Moderate baseline reflects complex positioning: Shigi Qutuqu
+        was granted significant agency in designing and administering the legal system
+        under Temüjin''s authority. However, his entire trajectory—from foundling
+        rescue to appointed judge—occurs within Temüjin''s paternalistic framework.
+        He exercises delegated autonomy but operates fundamentally within assigned
+        constraints. No evidence of autonomy-assertion or deviation from directives.'
+  caps_patterns:
+  - pattern: INTEGRATION_BY_AUTHORITY → trust_in_legitimacy → CONSCIENTIOUS_INSTITUTIONAL_WORK
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      secure_attachment: 0.85
+      acceptance: 0.82
+      dominance: 0.65
+      competence_recognition: 0.9
+      agency_granted: 0.75
+  - pattern: INSTITUTIONAL_MANDATE → methodical_problem_solving → SYSTEM_CREATION
+    frequency: 5
+    confidence: 0.91
+    input_activations:
+      competence_recognition: 0.88
+      mastery: 0.8
+      agency_granted: 0.78
+      reward: 0.72
+  - pattern: ORPHAN_STATUS → maternal_rescue → LOYALTY_TO_FAMILY
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      abandonment: 0.75
+      neglect: 0.7
+      secure_attachment: 0.88
+      acceptance: 0.85
+      aversive_removal: 0.8
+  - pattern: DELEGATION_OF_AUTHORITY → internalized_duty → UNSWERVING_EXECUTION
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      agency_granted: 0.8
+      competence_recognition: 0.87
+      controlled: 0.6
+      reward: 0.75
+  behavioural_attractors:
+  - name: transcendence-through-systemization
+    description: Converting personal powerlessness into institutional order. Foundling
+      transformed into lawgiver—the ultimate authority reversal.
+    trigger: Being entrusted with organizational or codifying tasks; situations where
+      chaos or ambiguity requires systematization.
+    response: Invest heavily in creating formal structures, documentation, transparent
+      rules. Find meaning in bringing order to disorder.
+    strength: 0.9
+  - name: earned-loyalty-reciprocity
+    description: Deep commitment to those who grant inclusion and opportunity, with
+      corresponding expectation of continued recognition.
+    trigger: Appointment to position of trust; assignment of meaningful authority;
+      being chosen by a leader.
+    response: Flawless execution of mandate, perfectionist codification, unwavering
+      institutional support. Prove worthiness continuously.
+    strength: 0.85
+  - name: outsider-objectivity
+    description: Leveraging marginal status as source of impartiality and detachment.
+      The foundling sees clearly because unclouded by kinship.
+    trigger: Need for fair judgment, neutral documentation, or unbiased administration
+      across diverse groups.
+    response: Apply principle of equitable treatment; resist favoritism; emphasize
+      rule-based rather than relational authority.
+    strength: 0.8
+  - name: integration-through-adoption
+    description: Understanding belonging as a gift bestowed by the powerful, creating
+      both gratitude and ongoing need for validation.
+    trigger: Interactions with other assimilated outsiders, orphans, or conquered
+      peoples being integrated into administration.
+    response: Advocate for structured paths to inclusion; create systems where outsider
+      status becomes advantage rather than liability.
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Hoelun
+    transitions:
+    - from: foundling/dependent
+      to: adopted family member
+      period: early life
+      trigger: rescue and adoption after Tatar origins
+    - from: adopted family member
+      to: stable familial integration
+      period: ongoing
+      trigger: consistent maternal care and integration with Hoelun's biological children
+  - other_agent: Temüjin
+    transitions:
+    - from: integrated adoptee/subordinate
+      to: trusted administrator/chief judge
+      period: empire consolidation phase
+      trigger: appointment as empire's chief judge and delegation of legal systematization
+    - from: trusted administrator
+      to: institutional architect
+      period: ongoing
+      trigger: tasking with establishing written legal register and maintaining judicial
+        system
+  - other_agent: Tatar (biological people)
+    transitions:
+    - from: member/belonging
+      to: orphaned/displaced
+      period: conquest period
+      trigger: Tatar defeat and destruction
+    - from: displaced foundling
+      to: incorporated into Mongol identity
+      period: adoption onwards
+      trigger: integration into Hoelun's family and Temüjin's administration
+  goal_coherence:
+    summary: 'Shigi Qutuqu''s goal system centers on administrative competence, legal
+      systematization, and familial belonging. Primary goals: establish and maintain
+      the Mongol legal system (bureaucratic/mastery), serve Temüjin loyally (affiliation/achievement),
+      and secure belonging within an adoptive family (affiliation). These goals are
+      largely synergistic, mutually reinforcing through his role as chief judge.'
+    conflicts:
+    - goals:
+      - maintain loyalty to Temüjin as subordinate
+      - establish independent legal authority
+      nature: Potential tension between deference to Temüjin's will and autonomous
+        exercise of judicial judgment; however, evidence suggests these were well-integrated
+        through delegation.
+    synergies:
+    - goals:
+      - establish written legal system
+      - serve Temüjin's consolidation of empire
+      nature: Shigi Qutuqu's legal systematization directly enables Temüjin's administrative
+        control and legitimacy.
+    - goals:
+      - secure family belonging
+      - prove administrative value
+      nature: Excelling in judicial role reinforces adoptive family status and integration;
+        adoption enabled access to power.
+    - goals:
+      - systematize law
+      - integrate diverse peoples
+      nature: Written legal code serves both bureaucratic mastery and social cohesion
+        across conquered populations.
+- id: enrichment-subutai
+  entity_ref: Subutai
+  drive_baselines:
+    curiosity:
+      baseline: 0.85
+      justification: Subutai's strategic reconnaissance campaigns and predatory intelligence
+        demonstrate exceptional drive to understand terrain, enemy capabilities, and
+        operational possibilities. His 5,000-mile reconnaissance-in-force campaigns
+        reflect systematic exploration and information-gathering as core motivations.
+    competence:
+      baseline: 0.9
+      justification: Biographical evidence shows relentless pursuit of mastery in
+        military strategy and cavalry operations. Recognition by Temüjin as possessing
+        'predatory intelligence,' combined with execution of vast campaigns of 'strategic
+        reach and brilliance,' indicates exceptional competence motivation and demonstrated
+        excellence.
+    affiliation:
+      baseline: 0.65
+      justification: While Subutai collaborated closely with Temüjin and operated
+        within the Mongol military hierarchy, his primary drives center on achievement
+        and autonomy rather than social bonding. His elevation from marginalized Uriankhai
+        status suggests selective relationship formation, not broad affiliation seeking.
+    autonomy:
+      baseline: 0.88
+      justification: Temüjin granted Subutai 'extraordinary trust' with 'operational
+        autonomy'—leading large-scale independent campaigns rather than direct oversight.
+        His ascent from socially marginalized Uriankhai demonstrates drive to escape
+        constraints and establish independent agency in strategic domains.
+  caps_patterns:
+  - pattern: recognition of undervalued potential → intensive mentorship → operational
+      autonomy assertion
+    frequency: 4
+    confidence: 0.92
+    input_activations:
+      rejection: 0.7
+      mastery: 0.85
+      competence_recognition: 0.88
+      agency_granted: 0.8
+      modeling_observed: 0.75
+  - pattern: strategic challenge presented → systematic reconnaissance and intelligence
+      gathering → campaign execution at unprecedented scale
+    frequency: 5
+    confidence: 0.94
+    input_activations:
+      mastery: 0.9
+      performance_judged: 0.85
+      competence_recognition: 0.88
+      agency_granted: 0.82
+      abundance: 0.7
+  - pattern: low social status as Uriankhai tribe member → leveraging military competence
+      as status equalizer → earning trust through demonstrated excellence
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      exclusion: 0.75
+      submission: 0.65
+      mastery: 0.85
+      competence_recognition: 0.8
+      agency_granted: 0.72
+  - pattern: trust granted by superior leader → maximizing operational scope and strategic
+      innovation → expanding military reach further
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      secure_attachment: 0.8
+      agency_granted: 0.88
+      mastery: 0.87
+      competence_recognition: 0.85
+      reward: 0.78
+  behavioural_attractors:
+  - name: transcendence-through-scale
+    description: Consistently pursues campaigns and strategic objectives of increasing
+      geographical and logistical magnitude, treating the expansion of military reach
+      itself as a primary goal
+    trigger: Presentation of strategic challenge or opportunity to extend capability
+      beyond current boundaries
+    response: Accepts command, designs operations that stretch logistical limits,
+      plans reconnaissance across unprecedented distances
+    strength: 0.9
+  - name: earned-autonomy-seeking
+    description: Demonstrates excellence in subordinate roles to gain operational
+      independence; values trust expressed through delegation over formal authority
+    trigger: Opportunity to prove capability; recognition from superior leader
+    response: Executes assigned tasks with exceptional precision and strategic insight,
+      earning progressively larger independent commands
+    strength: 0.85
+  - name: origin-transcendence
+    description: Actively demonstrates that tribal/social origin is irrelevant to
+      strategic capability; uses accomplishment to vindicate outsider status
+    trigger: Acknowledgment of humble origin or implicit doubt from steppe hierarchy
+    response: Executes campaign so strategically brilliant and logistically audacious
+      that origin becomes invisible against achievement
+    strength: 0.75
+  - name: collaborative-excellence
+    description: Seeks partnership with leaders who recognize talent regardless of
+      pedigree; thrives when given operational scope within alliance framework
+    trigger: Leader who demonstrates merit-based advancement and grants strategic
+      autonomy
+    response: Commits absolute loyalty and executes vision with predatory strategic
+      intelligence; becomes indispensable
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: subordination-with-latent-potential
+      to: trusted-commander
+      period: early-career
+      trigger: Recognition of predatory intelligence and military acumen by Temüjin;
+        promotion from Uriankhai outsider status
+    - from: trusted-commander
+      to: autonomous-operational-leader
+      period: mid-to-late-career
+      trigger: Demonstrated success in reconnaissance-in-force campaigns; granting
+        of operational autonomy by Temüjin
+    - from: autonomous-operational-leader
+      to: extraordinary-trust-relationship
+      period: peak-career
+      trigger: Sustained exceptional performance; Temüjin's willingness to delegate
+        massive campaigns and strategic initiatives to Subutai
+  goal_coherence:
+    summary: Subutai's goal system centers on executing vast military campaigns of
+      strategic reach and brilliance, with a subsidiary goal of extending military
+      capability to unprecedented distances. These goals are deeply synergistic—extending
+      capability is the means by which brilliant campaigns are executed. The overarching
+      framework is military excellence through innovation in range, coordination,
+      and strategic audacity.
+    conflicts: []
+    synergies:
+    - goals:
+      - Execute vast military campaigns of strategic reach and brilliance
+      - Extend military capability to unprecedented distances
+      nature: The extension of military capability (logistically, geographically,
+        tactically) directly enables the execution of vast campaigns; they are mutually
+        reinforcing rather than competing.
+- id: enrichment-tatar
+  entity_ref: Tatar
+  drive_baselines:
+    curiosity:
+      baseline: 0.45
+      justification: As a historical tribal organization, Tatar demonstrates moderate
+        intellectual engagement through the adoption and integration of foundlings
+        and orphans into the household structure, suggesting some openness to understanding
+        diverse backgrounds. However, the primary evidence centers on pragmatic social
+        integration rather than abstract knowledge-seeking.
+    competence:
+      baseline: 0.65
+      justification: Tatar's role in Mongol history reflects organizational competence
+        in survival and adaptation. The tribe's children and foundlings achieved significant
+        positions (Shigi Qutuqu as chief judge), indicating the organization maintained
+        or transmitted competence across generations. However, the tribe was ultimately
+        subordinated by Temüjin's empire, suggesting competence limitations in power
+        consolidation.
+    affiliation:
+      baseline: 0.7
+      justification: 'Strong evidence of affiliation drive: Hoelun''s adoption of
+        Tatar orphans despite resistance, the integration of Shigi Qutuqu (a foundling)
+        into the family structure, and the persistent kinship bonds across generations
+        all indicate high valuation of social bonding and group membership. The organization
+        maintained relational ties even across tribal boundaries.'
+    autonomy:
+      baseline: 0.35
+      justification: Tatar demonstrates low autonomy baseline as an organization.
+        The tribe was eventually absorbed into Temüjin's empire; Hoelun's adoption
+        decisions occurred within a larger household hierarchy; and the foundlings'
+        fates were determined by others' choices rather than self-determination. The
+        historical trajectory shows loss of independent agency.
+  caps_patterns:
+  - pattern: rejection/abandonment → acceptance_of_outsiders → AFFILIATION_RESPONSE
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      abandonment: 0.9
+      rejection: 0.7
+      acceptance: 0.85
+      modeling_observed: 0.8
+  - pattern: social_threat → hierarchical_integration → COMPETENCE_ASSERTION
+    frequency: 3
+    confidence: 0.75
+    input_activations:
+      social_threat: 0.75
+      exclusion: 0.6
+      acceptance: 0.7
+      mastery: 0.65
+  - pattern: controlled/subjugation → organizational_absorption → POWERLESSNESS
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      controlled: 0.85
+      powerlessness: 0.9
+      social_threat: 0.7
+      aversive_removal: 0.65
+  - pattern: resource_scarcity → kinship_expansion → AFFILIATION_DEEPENING
+    frequency: 2
+    confidence: 0.7
+    input_activations:
+      scarcity: 0.75
+      acceptance: 0.8
+      sharing: 0.75
+      secure_attachment: 0.6
+  behavioural_attractors:
+  - name: tribal-survival-through-subordination
+    description: The Tatar organizational pattern gravitates toward accepting subordinate
+      status in larger power structures as the condition for collective survival and
+      eventual institutional integration.
+    trigger: Existential threat to tribal continuity; overwhelming military/political
+      pressure from dominant actor
+    response: Accept incorporation into dominant structure, emphasize utility and
+      loyalty, place community members in trust-worthy roles to demonstrate reliability
+    strength: 0.9
+  - name: maternalist-intercession
+    description: Hoelun's protective orientation toward Tatar foundlings creates recurring
+      pattern of human compassion overriding strategic military calculation, mediated
+      through female kinship authority.
+    trigger: Presence of vulnerable enemy children; conflict between political logic
+      and moral obligation
+    response: Unilateral adoption and integration regardless of objection; normalization
+      of former enemies within household; establishment of non-negotiable ethical
+      boundaries
+    strength: 0.8
+  - name: competence-based-rehabilitation
+    description: Tatar individuals (particularly Shigi Qutuqu) leverage administrative
+      and judicial competence to transform from enemy status to trusted institutional
+      position, suggesting strategic deployment of talent as redemption mechanism.
+    trigger: Opportunity to serve in administrative/organizational capacity; need
+      to prove reliability and utility
+    response: Perform assigned role with exceptional competence; become indispensable
+      to functioning of host institution; convert technical mastery into political
+      legitimacy
+    strength: 0.85
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: autonomous rival tribe
+      to: conquered/enemy population
+      period: pre-1162 to ~1180s
+      trigger: yesügei baghatur's death by Tatar poisoning; ancestral conflict
+    - from: conquered enemy
+      to: assimilated/integrated resource
+      period: ~1180s onward
+      trigger: Temüjin's consolidation of power; adoption of Tatar foundlings and
+        appointment of Shigi Qutuqu
+  - other_agent: Hoelun
+    transitions:
+    - from: external relationship
+      to: maternal caregiver
+      period: early Mongol period
+      trigger: Hoelun's adoption of Tatar orphans; Shigi Qutuqu raised as her son
+  - other_agent: yesügei baghatur
+    transitions:
+    - from: inter-tribal relations
+      to: ancestral blood feud
+      period: pre-1162
+      trigger: yesügei's death caused by Tatar tribe; established generational conflict
+  goal_coherence:
+    summary: 'Tatar is a tribal/ethnic entity whose ''goals'' are primarily defined
+      through its relationship to key historical figures rather than autonomous objectives.
+      The entity''s significance derives from: (1) being the source/inspiration for
+      Temüjin''s empire-building through ancestral conflict (yesügei baghatur caused
+      Tatar identity), (2) providing founding personnel (Shigi Qutuqu as chief judge,
+      Hoelun''s adopted children) for the Mongol state, and (3) representing a conquered/assimilated
+      population whose members become integrated into Temüjin''s governance structure.'
+    conflicts:
+    - goals:
+      - Preserving Tatar tribal autonomy
+      - Integration into Temüjin's empire
+      nature: 'Historical subordination: Tatar tribe was defeated and absorbed; individual
+        Tatars either perished or were incorporated into Mongol governance'
+    - goals:
+      - Maintaining tribal identity
+      - Adoption of orphans into foreign households
+      nature: 'Demographic/cultural: Tatar orphans were raised by Hoelun (Temüjin''s
+        mother), creating hybrid identities and allegiances'
+    synergies:
+    - goals:
+      - Providing governance talent
+      - Integration into imperial structure
+      nature: Shigi Qutuqu's appointment as chief judge directly leverages Tatar origin
+        to legitimize and staff Temüjin's administration
+    - goals:
+      - Inspiration for Temüjin's consolidation
+      - Formation of Mongol empire
+      nature: Historical grievance against Tatars (yesügei's death) motivated Temüjin's
+        military campaigns and empire-building agenda
+- id: enrichment-the-steppe
+  entity_ref: The Steppe
+  drive_baselines:
+    curiosity:
+      baseline: 0.0
+      justification: The Steppe is a place entity, not a cognitive agent with motivational
+        drives. It does not pursue knowledge or exploration.
+    competence:
+      baseline: 0.0
+      justification: The Steppe is a geographic/environmental entity without agency
+        or capacity for skill development or mastery.
+    affiliation:
+      baseline: 0.0
+      justification: The Steppe is an inanimate place and cannot form relationships
+        or seek social connection.
+    autonomy:
+      baseline: 0.0
+      justification: The Steppe is a physical environment without self-determination
+        or choice-making capacity.
+  caps_patterns:
+  - pattern: environmental_adversity → psychological_habituation → RESILIENCE_FORMATION
+    frequency: 5
+    confidence: 0.95
+    input_activations:
+      physical_threat: 0.9
+      unpredictable_danger: 0.85
+      scarcity: 0.9
+      psychological_threat: 0.75
+  - pattern: indifferent_nature → agency_recognition → AUTONOMY_VALUATION
+    frequency: 4
+    confidence: 0.9
+    input_activations:
+      unpredictable_danger: 0.8
+      powerlessness: 0.7
+      agency_granted: 0.6
+      choice_available: 0.65
+  - pattern: nomadic_exposure → freedom_preference → TERRITORIAL_REJECTION
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      agency_granted: 0.85
+      choice_available: 0.8
+      controlled: 0.4
+  behavioural_attractors:
+  - name: environmental-pattern-reading
+    description: Automatic scanning for environmental signals (weather, animal behavior,
+      resource availability) as primary decision input; treats human intention as
+      secondary to ecological reality.
+    trigger: Ambiguous or high-stakes situations; decision points requiring resource
+      allocation
+    response: Analyze environmental patterns first; plan movement and timing around
+      natural cycles rather than fixed objectives
+    strength: 0.9
+  - name: mobility-as-power
+    description: Attraction to open space and freedom of movement; avoidance of fixed
+      enclosures or hierarchical constraints; uses movement itself as a tactical and
+      psychological advantage.
+    trigger: Threats to freedom of action; constraints on movement; rigid authority
+      structures
+    response: Seek open ground; reposition; use mobility to create advantage; resist
+      sedentary or subordinate roles
+    strength: 0.85
+  - name: deprivation-as-baseline
+    description: Psychological habituation to scarcity and hardship; treats minimal
+      conditions as normal; capable of extended performance under conditions that
+      would exhaust others.
+    trigger: Resource scarcity; environmental hardship; competitive pressure from
+      those unaccustomed to deprivation
+    response: Endure without complaint; treat suffering as expected condition; leverage
+      habituation as hidden advantage
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: survival-threat
+      to: formative-teacher
+      period: Childhood onwards
+      trigger: Repeated exposure to harsh conditions transforming adversity into epistemological
+        framework
+    - from: physical-environment
+      to: internalized-worldview
+      period: Adolescence-adulthood
+      trigger: Psychological habituation embedding steppe logic into decision-making
+        and strategic thinking
+  - other_agent: Hoelun
+    transitions:
+    - from: survival-dependency
+      to: shared-conditioning
+      period: Continuous
+      trigger: Co-habitation creating mutual adaptation and resilience patterns
+  goal_coherence:
+    summary: 'The Steppe as an entity embodies environmental conditioning and formative
+      influence rather than agentic goals. It functions as a teacher and shaper of
+      worldview through indifference and harsh conditions. No direct goal system exists,
+      but it instantiates patterns: environmental mastery, freedom of movement, psychological
+      resilience, and nomadic adaptation.'
+    conflicts: []
+    synergies:
+    - goals:
+      - Environmental Adaptation
+      - Freedom of Movement
+      nature: Steppe conditions necessitate both adaptive capacity and nomadic mobility;
+        constraints enable rather than conflict
+    - goals:
+      - Psychological Resilience
+      - Indifference Processing
+      nature: Learning from indifference (non-agency of nature) builds resilience
+        and acceptance of uncontrollable forces
+- id: enrichment-rescue-b-rte-from-merkit-captors
+  entity_ref: Rescue Börte from Merkit captors
+  drive_baselines:
+    curiosity:
+      baseline: 0.3
+      justification: This is a goal focused on concrete rescue and recovery, not exploration
+        or understanding. The objective is defined and actionable, requiring execution
+        rather than investigation.
+    competence:
+      baseline: 0.9
+      justification: This goal is fundamentally about demonstrating military coordination
+        capability, strategic alliance-building, and the ability to overcome significant
+        obstacles. It contributes directly to mastery of coordinated operations and
+        validates competence in leadership and tactical execution.
+    affiliation:
+      baseline: 0.8
+      justification: The goal centers on rescuing a family member (Börte), indicating
+        strong relational motivation. It also involves collaboration with Jamukha
+        and Toghrul Khan, requiring sustained cooperative relationships to achieve
+        the objective.
+    autonomy:
+      baseline: 0.75
+      justification: While the goal pursues family protection (relational), it simultaneously
+        contributes to 'Overcome dependence on others' goodwill,' indicating a drive
+        to reduce vulnerability and establish independent agency. The military operation
+        requires decisive action and control.
+  caps_patterns:
+  - pattern: relationship_threat → familial_loss_activation → PURSUIT_AND_ALLIANCE_FORMATION
+    frequency: 4
+    confidence: 0.92
+    input_activations:
+      abandonment: 0.85
+      rejection: 0.7
+      physical_threat: 0.9
+      social_threat: 0.6
+  - pattern: social_exclusion → strategic_collaboration_trigger → COMPETENCE_DEMONSTRATION
+    frequency: 3
+    confidence: 0.85
+    input_activations:
+      exclusion: 0.75
+      dominance: 0.8
+      modeling_observed: 0.6
+      mastery: 0.85
+  - pattern: dependence_condition → agency_assertion → SELF_SUFFICIENCY_BUILDING
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      controlled: 0.75
+      powerlessness: 0.7
+      agency_granted: 0.6
+      choice_available: 0.65
+  - pattern: alliance_opportunity → collaborative_coordination → RESOURCE_MOBILIZATION
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      acceptance: 0.8
+      sharing: 0.75
+      abundance: 0.7
+      mastery: 0.85
+  behavioural_attractors:
+  - name: crisis-driven-mobilization
+    description: Temüjin converts personal catastrophe into coordinated military action,
+      using external support strategically to restore agency.
+    trigger: Direct threat to family/status or violation of personal bonds
+    response: Rapidly assemble allies, plan coordinated operations, demonstrate leadership
+      capacity through successful execution
+    strength: 0.85
+  - name: alliance-pragmatism-with-resentment
+    description: Willingness to collaborate with powerful figures (Toghrul Khan, Jamukha)
+      for mutual advantage, but with underlying tension about autonomy and eventual
+      replacement of the patron.
+    trigger: Need for external power to achieve goal beyond individual capacity
+    response: Form tactical alliance, demonstrate competence and loyalty, position
+      for future independence
+    strength: 0.8
+  - name: family-honor-as-political-legitimacy
+    description: Personal family matters (wife's abduction) are reframed as political
+      events that justify military action and demonstrate leadership.
+    trigger: Threats to family members or family status
+    response: Escalate to military/diplomatic response, involve allies, use as opportunity
+      to consolidate power
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Toghrul Khan
+    transitions:
+    - from: potential ally
+      to: active collaborator
+      period: 1180s
+      trigger: Request for military aid in Börte rescue; shared interest in checking
+        Merkit and Tatar threats
+  - other_agent: Jamukha
+    transitions:
+    - from: peer/companion
+      to: collaborative ally
+      period: 1180s
+      trigger: Joint effort in Börte rescue; shared military objective against the
+        Merkits
+  - other_agent: Börte
+    transitions:
+    - from: wife/dependent
+      to: captive/separated
+      period: '1182'
+      trigger: Merkit raid in retaliation for Temüjin's earlier abduction of Börte
+        from them
+    - from: captive/separated
+      to: recovered/reunited
+      period: '1182'
+      trigger: Successful military rescue by Temüjin's allied forces
+  goal_coherence:
+    summary: 'Rescue Börte from Merkit captors is a primary goal driven by familial
+      obligation and personal honor. It serves as a catalyst for broader strategic
+      objectives: mastering military coordination, reducing dependence on others''
+      goodwill, and securing the family unit. The goal sits at the intersection of
+      personal/emotional motivation (rescuing a loved one) and instrumental/political
+      motivation (building alliances, demonstrating military capability).'
+    conflicts:
+    - goals:
+      - Rescue Börte from Merkit captors
+      - Overcome dependence on others' goodwill
+      nature: Achieving the rescue requires requesting aid from Toghrul Khan and Jamukha,
+        creating temporary dependence that contradicts the autonomy goal. However,
+        this dependence is instrumentalized to build capacity for future independence.
+    synergies:
+    - goals:
+      - Rescue Börte from Merkit captors
+      - Master coordinated military operations
+      nature: The rescue mission serves as a training ground for large-scale military
+        coordination with allied forces, building command and organizational capabilities.
+    - goals:
+      - Rescue Börte from Merkit captors
+      - Secure strategic alliance with Toghrul Khan
+      nature: Requesting Toghrul Khan's aid in the rescue deepens the alliance through
+        obligation reciprocity and demonstrated trustworthiness.
+    - goals:
+      - Rescue Börte from Merkit captors
+      - Secure and protect family from external threats
+      nature: The immediate rescue contributes directly to the broader family security
+        goal, while also establishing Temüjin's capacity to protect dependents from
+        external threats.
+- id: enrichment-extend-military-capability-to-unprecedented-distances
+  entity_ref: Extend military capability to unprecedented distances
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: The goal involves exploring and extending military reach into
+        new geographic territories (Persia, Caucasus, Caspian Sea), requiring reconnaissance,
+        intelligence gathering, and understanding of unfamiliar terrain and adversaries.
+        This reflects intellectual curiosity about distant lands and their conquest
+        potential.
+    competence:
+      baseline: 0.9
+      justification: The goal is fundamentally about demonstrating and extending military
+        competence to unprecedented scales. It reflects a drive to master warfare,
+        logistics, and strategic coordination across vast distances—a core competence
+        motivation.
+    affiliation:
+      baseline: 0.55
+      justification: While the goal itself is not primarily social, its pursuit requires
+        collaboration (Jebe, Subutai) and coordination with allies. However, the goal
+        is instrumentally rather than intrinsically affiliative—collaboration serves
+        conquest rather than connection.
+    autonomy:
+      baseline: 0.75
+      justification: The goal represents assertion of agency and freedom from constraint—establishing
+        capability that cannot be violated or controlled by external powers. It reflects
+        a drive to transcend geographic and political limitations on one's power.
+  caps_patterns:
+  - pattern: diplomatic_violation_threat → strategic_vulnerability_perception → MILITARY_EXPANSION_PURSUIT
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      psychological_threat: 0.8
+      social_threat: 0.7
+      agency_granted: 0.75
+      mastery: 0.85
+  - pattern: geographic_distance_encountered → competence_challenge_recognized → CAPABILITY_EXTENSION_DRIVE
+    frequency: 3
+    confidence: 0.78
+    input_activations:
+      competence_recognition: 0.8
+      mastery: 0.85
+      choice_available: 0.7
+      performance_judged: 0.65
+  - pattern: trusted_collaborator_available → collective_efficacy_enabled → COORDINATED_EXPANSION
+    frequency: 3
+    confidence: 0.72
+    input_activations:
+      secure_attachment: 0.6
+      acceptance: 0.65
+      modeling_observed: 0.7
+      agency_granted: 0.75
+  behavioural_attractors:
+  - name: geographic-expansion-of-force
+    description: Systematic pursuit of military presence across increasingly distant
+      territories (Persia, Caucasus, Caspian region) to extend effective sphere of
+      control and influence
+    trigger: Identification of geographic gaps in military reach or new territories
+      within strategic interest
+    response: Deploy specialized commanders and forces to establish capability across
+      vast distances; invest in logistics and infrastructure to collapse distance
+      as military constraint
+    strength: 0.9
+  - name: deterrence-through-demonstrated-capability
+    description: Using extended military reach as mechanism for enforcing diplomatic
+      agreements without active warfare—a preventive rather than reactive approach
+    trigger: Violations of diplomatic sanctity or threats to established agreements
+    response: Demonstrate military capability at scale across geographic distances;
+      make violation cost visibly prohibitive through presence and reach
+    strength: 0.85
+  - name: delegation-to-specialist-commanders
+    description: Partnering with trusted military specialists (Jebe, Subutai) to execute
+      complex, geographically distributed operations that require tactical expertise
+      beyond centralized command
+    trigger: Need to execute sophisticated military operations across multiple fronts
+      or vast distances
+    response: Identify and empower capable subordinates; provide strategic direction
+      while trusting execution to specialists
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Jebe
+    transitions:
+    - from: subordinate
+      to: trusted-military-collaborator
+      period: 1202-1220s
+      trigger: Demonstrated military competence and loyalty in extended campaigns;
+        successful reconnaissance and aggressive tactical operations
+  - other_agent: Subutai
+    transitions:
+    - from: subordinate
+      to: premier-strategic-collaborator
+      period: 1204-1230s
+      trigger: Exceptional military innovation and strategic planning capability;
+        successful execution of complex multi-theater campaigns demonstrating understanding
+        of Temüjin's vision for extended military reach
+  goal_coherence:
+    summary: Temüjin pursues extending military capability to unprecedented distances
+      as a strategic objective, motivated by the need to establish a permanent deterrent
+      against violation of diplomatic sanctity. This represents a core ambition within
+      a larger imperial consolidation strategy, implemented through collaboration
+      with military commanders Jebe and Subutai across multiple geographical theaters
+      (Persia, Caucasus, Caspian Sea region).
+    conflicts:
+    - goals:
+      - Extend military capability to unprecedented distances
+      - Establish permanent deterrent against violation of diplomatic sanctity
+      nature: 'Resource and temporal tension: extending military reach requires sustained
+        resource commitment and time, while deterrent effectiveness requires demonstration
+        of capability. Over-extension risks weakening core deterrent capacity; under-extension
+        fails to establish the deterrent.'
+    synergies:
+    - goals:
+      - Extend military capability to unprecedented distances
+      - Establish permanent deterrent against violation of diplomatic sanctity
+      nature: 'Direct instrumental synergy: military capability extension is the means
+        by which diplomatic sanctity deterrent is achieved. Success in one directly
+        enables success in the other.'
+- id: enrichment-build-a-unified-tribal-confederation
+  entity_ref: Build a unified tribal confederation
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: The goal involves understanding diverse tribal structures, customs,
+        and political dynamics to integrate them effectively. This requires systematic
+        exploration of different groups' needs and organizational patterns.
+    competence:
+      baseline: 0.9
+      justification: Building a unified confederation is fundamentally a competence-driven
+        goal requiring mastery of diplomacy, military strategy, organizational integration,
+        and political maneuvering. Success depends on demonstrating superior capability
+        in unifying fractious groups.
+    affiliation:
+      baseline: 0.7
+      justification: The goal centers on creating bonds and integration across tribes,
+        suggesting moderate-to-high affiliation drive. However, the emphasis on 'integrated
+        assets' over pure alliance suggests instrumentalism tempers pure affiliation
+        seeking.
+    autonomy:
+      baseline: 0.75
+      justification: Building a confederation implies establishing agency and control
+        over a broader domain. The goal reflects drive to shape outcomes and establish
+        authority rather than be subject to external forces or competing tribal powers.
+  caps_patterns:
+  - pattern: competition/dominance_threatened → strategic_integration_response → CONVERT_RIVALS_INTO_ASSETS
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      dominance: 0.85
+      competition: 0.8
+      mastery: 0.75
+      agency_granted: 0.7
+  - pattern: blocking_actors_present → assertive_autonomy_response → OVERCOME_RESISTANCE
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      controlled: 0.8
+      psychological_threat: 0.75
+      powerlessness: 0.7
+      dominance: 0.65
+  - pattern: allied_contributors_identified → competence_amplification → ACTIVATE_SUPPORTERS
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      acceptance: 0.8
+      competence_recognition: 0.75
+      mastery: 0.7
+      modeling_observed: 0.65
+  - pattern: fragmented_groups_encountered → organizational_integration_drive → STRUCTURAL_UNIFICATION
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      competence_recognition: 0.8
+      mastery: 0.75
+      agency_granted: 0.7
+      scarcity: 0.6
+  behavioural_attractors:
+  - name: integration-over-annihilation
+    description: Systematic preference for converting rivals into subordinate partners
+      rather than destroying them
+    trigger: Encounter with competing tribal leaders or power centres
+    response: Negotiate incorporation into emerging confederation structure; offer
+      positions of honour/responsibility to secure loyalty
+    strength: 0.85
+  - name: resistance-navigation
+    description: When facing direct blockers, respond with either strategic pressure
+      or lateral alliance-building to isolate opposition
+    trigger: Senggum, Tayichi'ud, or other power blocs resist confederation
+    response: Use intermediaries (Sorghaghtani Beki, Tolui); create conditions where
+      resistance becomes untenable; negotiate incorporation on new terms
+    strength: 0.75
+  - name: decentralised-distribution-of-leadership
+    description: Delegate confederation-building responsibility across trusted figures
+      (spouses, heirs, generals) rather than centralising
+    trigger: Need to expand confederation while maintaining control
+    response: Empower secondary figures (Tolui, Sorghaghtani Beki) to execute integration
+      tasks; create redundancy in leadership
+    strength: 0.7
+  relationship_stages:
+  - other_agent: Senggum
+    transitions:
+    - from: potential_ally
+      to: active_blocker
+      period: early-unification
+      trigger: resistance to confederation integration; perceived as threat to Senggum's
+        independent power base
+  - other_agent: Tayichi'ud
+    transitions:
+    - from: autonomous_tribe
+      to: hostile_blocker
+      period: confederation-expansion
+      trigger: refusal to integrate into unified structure; defense of tribal autonomy
+  - other_agent: Tolui
+    transitions:
+    - from: family_member
+      to: strategic_contributor
+      period: dynasty-building
+      trigger: recognition as capable asset in confederation consolidation
+  - other_agent: Sorghaghtani Beki
+    transitions:
+    - from: wife
+      to: strategic_partner
+      period: long-term-unification
+      trigger: demonstrated ability to advance confederation goals through dynastic
+        management and alliance-building
+  goal_coherence:
+    summary: Build a unified tribal confederation is Temüjin's central strategic objective,
+      pursued through integration of rivals as assets rather than elimination, supported
+      by key family members (Tolui, Sorghaghtani Beki) while facing resistance from
+      rival power centers (Senggum, Tayichi'ud). This represents a coherent long-term
+      vision for political consolidation.
+    conflicts:
+    - goals:
+      - Build a unified tribal confederation
+      - Eliminate rivals
+      nature: 'Strategic: Temüjin adopts integration over elimination, suggesting
+        conscious rejection of zero-sum conflict in favor of confederation-building.
+        Rivals like Senggum and Tayichi''ud present choice points: absorb or destroy.'
+    - goals:
+      - Build a unified tribal confederation
+      - Maintain tribal autonomy
+      nature: 'Implicit: Confederation-building necessarily requires compromising
+        individual tribal independence; some groups (Tayichi''ud) resist this subordination.'
+    synergies:
+    - goals:
+      - Build a unified tribal confederation
+      - Convert rivals into integrated assets
+      nature: 'Direct: Integration strategy is the primary mechanism for confederation;
+        each converted rival strengthens the unified structure and reduces future
+        conflict costs.'
+    - goals:
+      - Build a unified tribal confederation
+      - Secure dynasty through capable heirs
+      nature: 'Implicit: Tolui and Sorghaghtani Beki''s contributions suggest that
+        family-based succession planning reinforces confederation stability across
+        generations.'
+- id: enrichment-sorqan-shira
+  entity_ref: Sorqan Shira
+  drive_baselines:
+    curiosity:
+      baseline: 0.55
+      justification: As a herder, Sorqan Shira operated within established pastoral
+        routines, suggesting moderate curiosity. However, his willingness to engage
+        with Temüjin's situation and navigate the dangerous politics of the Tayichi'ud
+        implies some openness to novel circumstances and understanding of strategic
+        complexity.
+    competence:
+      baseline: 0.72
+      justification: 'Sorqan Shira demonstrated high competence through successful
+        execution of a high-stakes rescue: hiding Temüjin effectively, managing family
+        risk, and navigating detection. His herding background and practical problem-solving
+        in a dangerous situation indicate strong mastery orientation and capability.'
+    affiliation:
+      baseline: 0.78
+      justification: His extraordinary loyalty to Temüjin—risking his own life and
+        family's safety—exemplifies strong affiliation drive. This willingness to
+        sacrifice for another person's wellbeing suggests deep relational bonds and
+        commitment to social connection, even under extreme duress.
+    autonomy:
+      baseline: 0.65
+      justification: Sorqan Shira was a herder subject to Tayichi'ud authority, suggesting
+        baseline constraints on autonomy. However, his decision to actively defy captors
+        to help Temüjin escape demonstrates meaningful assertion of autonomous choice
+        despite external control, indicating moderate autonomy drive with situational
+        activation.
+  caps_patterns:
+  - pattern: Injustice observed (captivity) → relationship_activation + mastery_drive
+      → COSTLY_HELPING_BEHAVIOR
+    frequency: 2
+    confidence: 0.88
+    input_activations:
+      physical_threat: 0.85
+      powerlessness: 0.7
+      agency_granted: 0.65
+      mastery: 0.75
+      acceptance: 0.8
+  - pattern: Alliance opportunity (Temüjin's vulnerability) → competence_recognition
+      + affiliation_motive → LOYALTY_DEMONSTRATION
+    frequency: 3
+    confidence: 0.91
+    input_activations:
+      secure_attachment: 0.7
+      competence_recognition: 0.8
+      acceptance: 0.85
+      reward: 0.65
+  - pattern: Family safety threatened → autonomy_constraint + affiliation_conflict
+      → PROTECTIVE_COMMITMENT
+    frequency: 2
+    confidence: 0.84
+    input_activations:
+      physical_threat: 0.9
+      controlled: 0.75
+      powerlessness: 0.68
+      acceptance: 0.72
+      aversive_removal: 0.7
+  behavioural_attractors:
+  - name: risk-taking-for-loyalty
+    description: Pattern of accepting grave personal and familial jeopardy to demonstrate
+      commitment to those perceived as worthy
+    trigger: Witnessing vulnerability or captivity in someone deemed noble or deserving;
+      moment requiring irreversible commitment
+    response: Immediate action to intervene materially (hiding, sheltering, diverting)
+      despite knowing consequences could include death or family destruction
+    strength: 0.95
+  - name: alliance-through-debt
+    description: Tendency to invest in relationships by creating asymmetrical debt
+      structures where one party (self) bears disproportionate risk
+    trigger: Perception of potential future significance in another person; moment
+      where loyalty can be demonstrated through irreversible action
+    response: Creates binding obligation through risk-taking rather than negotiation;
+      establishes expectation of future reciprocation
+    strength: 0.85
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: stranger/captive
+      to: trusted ally
+      period: during captivity escape event
+      trigger: Sorqan's act of hiding Temüjin in cart, risking life and family safety
+    - from: trusted ally
+      to: exemplified figure
+      period: post-escape (retrospective)
+      trigger: Temüjin comes to exemplify Sorqan's loyalty as a formative model of
+        trustworthiness
+  goal_coherence:
+    summary: Sorqan Shira's primary goal is enabling Temüjin's escape from captivity,
+      which serves his own goal of maintaining safety and familial loyalty. His goals
+      center on preserving life (his family's and Temüjin's), honoring bonds of loyalty,
+      and maintaining his identity as a trustworthy ally despite grave personal risk.
+    conflicts:
+    - goals:
+      - Protect family safety
+      - Enable Temüjin's escape
+      nature: 'Direct tension: helping Temüjin risks his family''s safety if discovered.
+        He chooses to pursue escape-enabling despite this risk, suggesting loyalty
+        overrides self-preservation instincts at critical moments.'
+    synergies:
+    - goals:
+      - Enable Temüjin's escape
+      - Establish oneself as loyal and trustworthy
+      nature: Acts of extraordinary risk create lasting bonds and establish moral
+        reputation. Sorqan's sacrifice reinforces his identity as someone of principle.
+    - goals:
+      - Preserve family bonds
+      - Demonstrate loyalty to Temüjin
+      nature: His family supports his decision to help, suggesting alignment between
+        familial and interpersonal loyalty values.
+- id: enrichment-jebe
+  entity_ref: Jebe
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: Jebe's participation in a 5,000-mile reconnaissance-in-force
+        campaign demonstrates strong exploratory and information-gathering drive.
+        The campaign's scope suggests engagement with novel territories and strategic
+        intelligence gathering rather than passive compliance.
+    competence:
+      baseline: 0.85
+      justification: Jebe's elevation to commanding military operations of unprecedented
+        scale (5,000-mile campaigns), and Temüjin's trust in him as a senior officer
+        despite his enemy origins, indicates demonstrated mastery and tactical excellence.
+        The collaboration on 'extending military capability to unprecedented distances'
+        reflects high competence recognition.
+    affiliation:
+      baseline: 0.68
+      justification: The transformation from enemy combatant to trusted officer suggests
+        capacity for belonging and relationship repair. However, the initial context
+        (shooting Temüjin's horse in battle) and subsequent trust-building through
+        confession indicates affiliation emerged through tested loyalty rather than
+        natural social bonding.
+    autonomy:
+      baseline: 0.76
+      justification: Jebe's agency in confessing his past disloyalty rather than concealing
+        it, and Temüjin's response validating this honesty, indicates orientation
+        toward self-determination and authentic agency. His elevation to command suggests
+        autonomous decision-making authority within the military hierarchy.
+  caps_patterns:
+  - pattern: rejection/abandonment (enemy status) → confession_of_disloyalty → acceptance_through_honesty
+      → AUTONOMY_ASSERTION_AND_AFFILIATION_BUILDING
+    frequency: 1
+    confidence: 0.92
+    input_activations:
+      rejection: 0.85
+      betrayal: 0.78
+      agency_granted: 0.88
+      acceptance: 0.82
+  - pattern: competence_recognition (command role) → mastery_opportunity (large-scale
+      campaign) → achievement_seeking → SUSTAINED_COMPETENCE_DRIVE
+    frequency: 4
+    confidence: 0.89
+    input_activations:
+      competence_recognition: 0.9
+      mastery: 0.87
+      performance_judged: 0.75
+      agency_granted: 0.8
+  - pattern: social_threat (former enemy status) → authenticity_response (confession)
+      → dominance_negotiation (through honesty) → TRUST_ESTABLISHMENT
+    frequency: 2
+    confidence: 0.85
+    input_activations:
+      social_threat: 0.82
+      betrayal: 0.76
+      dominance: 0.65
+      acceptance: 0.8
+  - pattern: autonomy_activation (choice to confess) → psychological_honesty → relationship_transformation
+      → AFFILIATION_CONSOLIDATION
+    frequency: 2
+    confidence: 0.84
+    input_activations:
+      agency_granted: 0.85
+      psychological_threat: 0.7
+      acceptance: 0.83
+      reward: 0.77
+  behavioural_attractors:
+  - name: confession-as-strategic-disclosure
+    description: Jebe voluntarily presents his past disloyalty rather than concealing
+      it, using transparency as a mechanism to reset relational status.
+    trigger: Encounter with Temüjin after prior combat enmity
+    response: Direct acknowledgment of shooting Temüjin's horse; presentation as honest
+      rather than threatening
+    strength: 0.9
+  - name: escalation-through-demonstrated-competence
+    description: Once trust is established through vulnerability, Jebe accepts and
+      executes increasingly high-stakes independent commands.
+    trigger: Acceptance of Jebe's confession; evidence of Temüjin's willingness to
+      trust reformulated enemies
+    response: Participation in and leadership of a 5,000-mile reconnaissance campaign;
+      strategic extension of military capability
+    strength: 0.9
+  - name: tribal-identity-transcendence
+    description: Jebe's shift from Tayichi'ud allegiance to Temüjin's service suggests
+      capacity to disidentify from origin group when strategic opportunity presents.
+    trigger: Defeat of Tayichi'ud; personal agency in past enmity; recognition of
+      Temüjin's power and moral framework
+    response: Voluntary recruitment; acceptance of elite operational role; translation
+      of past adversarial knowledge into service
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: adversarial/enemy
+      to: confessant
+      period: uncertain (biographical transition point)
+      trigger: Jebe's presentation and confession regarding prior enmity and horse-shooting
+        incident
+    - from: confessant
+      to: trusted military officer
+      period: post-confession
+      trigger: Temüjin's acceptance of Jebe's honesty and subsequent deployment in
+        major reconnaissance campaign
+  - other_agent: Tayichi'ud
+    transitions:
+    - from: tribal member/ally
+      to: defector
+      period: pre-confederation
+      trigger: Transition to Temüjin's service; abandonment of Tayichi'ud allegiance
+  goal_coherence:
+    summary: Jebe's goal system centers on military service and extending Mongol military
+      capability to unprecedented distances. This represents a shift from tribal enemy
+      status to strategic military officer. The core coherence lies in channeling
+      martial skills and tactical knowledge toward expansionist military objectives
+      under Temüjin's command.
+    conflicts: []
+    synergies:
+    - goals:
+      - military service to Temüjin
+      - extend military capability to unprecedented distances
+      nature: 'Direct alignment: demonstrating military competence through extended
+        campaigns advances both personal standing and organizational capability expansion'
+- id: enrichment-create-enduring-cultural-and-technological-legacy
+  entity_ref: Create enduring cultural and technological legacy
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: The goal encompasses technological advancement (gunpowder, printing,
+        compass) which requires sustained intellectual exploration and investigation
+        of how systems work and can be improved.
+    competence:
+      baseline: 0.9
+      justification: Creating enduring legacy demands mastery demonstration across
+        multiple domains—institutional design, military technology, administrative
+        systems. The goal is fundamentally about establishing competence that persists
+        beyond individual lifetime.
+    affiliation:
+      baseline: 0.55
+      justification: While the goal involves spreading influence (Pax Mongolica),
+        legacy creation is ultimately a solitary achievement. Affiliation supports
+        institutional stability but isn't the core driver. Moderate baseline reflects
+        tension between personal achievement and systemic reach.
+    autonomy:
+      baseline: 0.85
+      justification: Creating durable systems and technological innovations requires
+        agency to reshape environments. The goal explicitly involves escaping constraints
+        of mortality through institutional permanence—a fundamental autonomy assertion.
+  caps_patterns:
+  - pattern: confrontation with mortality/finitude → recognition of temporal limitation
+      → CHANNEL_TOWARD_INSTITUTIONAL_PERMANENCE
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      powerlessness: 0.85
+      agency_granted: 0.75
+      mastery: 0.8
+  - pattern: observation of effective systems (administrative, military, technological)
+      → competence recognition → SYSTEMATIZE_AND_SCALE
+    frequency: 4
+    confidence: 0.82
+    input_activations:
+      modeling_observed: 0.8
+      competence_recognition: 0.85
+      mastery: 0.75
+  - pattern: access to technological innovations → perception of strategic advantage
+      → ADOPT_AND_PROPAGATE
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      abundance: 0.7
+      competition: 0.75
+      mastery: 0.8
+  - pattern: control over vast territorial/institutional domain → structural fragmentation
+      risk → DESIGN_DURABLE_INHERITANCE_SYSTEMS
+    frequency: 3
+    confidence: 0.76
+    input_activations:
+      agency_granted: 0.85
+      powerlessness: 0.6
+      competence_recognition: 0.8
+  behavioural_attractors:
+  - name: institutionalization-for-immortality
+    description: Temüjin systematically converts personal power into transferable
+      institutional structures (meritocratic hierarchies, legal codes, administrative
+      frameworks) to transcend biological mortality.
+    trigger: Recognition that personal rule is finite; need to preserve conquests
+      and vision beyond death.
+    response: Design systems with internal succession logic, written law, delegated
+      authority; distribute technologies widely to create interdependencies.
+    strength: 0.9
+  - name: technology-as-leverage-multiplier
+    description: Adopts or spreads transformative technologies (gunpowder, printing,
+      compass) not for immediate military advantage alone, but to reshape the cognitive
+      and logistical landscape in ways that reinforce Mongol dominance across generations.
+    trigger: Encounter with powerful tools; awareness of information or navigation
+      asymmetries.
+    response: Integrate technology into imperial systems; encourage spread to vassals
+      and trade partners; ensure Mongol mastery remains calibrated above others' capability.
+    strength: 0.8
+  - name: peace-as-branded-permanence
+    description: 'Constructs Pax Mongolica as a branded, marketable concept: not merely
+      military dominance but a promise of order, safety, and prosperity under Mongol
+      rule—making the empire the indispensable guarantor of a desirable state of being.'
+    trigger: Need to stabilize conquered territories; desire to shift from terror-based
+      compliance to voluntary participation.
+    response: Invest in infrastructure (roads, postal systems, trade routes); communicate
+      the peace as shared benefit; embed Mongol rule into the fabric of daily life.
+    strength: 0.85
+  relationship_stages:
+  - other_agent: Institutional systems (abstract)
+    transitions:
+    - from: vision
+      to: implementation
+      period: 1206-1368
+      trigger: Unification of Mongol tribes and establishment of administrative structures
+    - from: implementation
+      to: legacy
+      period: post-1368
+      trigger: Fall of Yuan Dynasty but persistence of institutional and cultural
+        influence across Eurasia
+  - other_agent: Technological diffusion networks
+    transitions:
+    - from: adoption
+      to: propagation
+      period: 13th century onwards
+      trigger: Mongol expansion creating interconnected trade routes and knowledge
+        exchange
+  goal_coherence:
+    summary: Temüjin pursues the creation of an enduring cultural and technological
+      legacy through the establishment of lasting institutional systems. This goal
+      is exemplified by the Pax Mongolica and enabled by technological diffusion (gunpowder,
+      printing, compass). The goal reflects a desire for transcendent impact—transforming
+      personal rule into durable civilizational contribution.
+    conflicts:
+    - goals:
+      - Create enduring cultural and technological legacy
+      - Establish lasting institutional systems to outlive personal rule
+      nature: Potential tension between personal imperial control and institutional
+        autonomy; systems designed to outlive the founder may develop independently
+        and drift from original intent.
+    synergies:
+    - goals:
+      - Create enduring cultural and technological legacy
+      - Establish lasting institutional systems to outlive personal rule
+      nature: 'Direct enablement: institutions are the primary mechanism by which
+        personal rule is transcended into lasting cultural impact.'
+    - goals:
+      - Create enduring cultural and technological legacy
+      - Pax Mongolica
+      nature: 'Exemplification: the Pax Mongolica (stability, trade, cultural exchange)
+        is a concrete manifestation of the legacy goal.'
+    - goals:
+      - Create enduring cultural and technological legacy
+      - Technology diffusion (gunpowder, printing, compass)
+      nature: 'Instrumental contribution: technological advancement and cross-cultural
+        transmission are concrete components of a lasting legacy.'
+- id: enrichment-build-and-maintain-a-loyal-following
+  entity_ref: Build and maintain a loyal following
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Building loyal followings requires understanding people's motivations,
+        desires, and psychological vulnerabilities. This necessitates observational
+        curiosity about human nature and strategic inquiry into what binds groups
+        together, though it's instrumental rather than purely exploratory.
+    competence:
+      baseline: 0.95
+      justification: 'This goal is fundamentally about demonstrating and exercising
+        mastery—mastery over people, systems, and narratives. The pursuit inherently
+        requires high competence drive: proving capability to lead, organize, and
+        deliver outcomes that justify followers'' loyalty. This is central to the
+        goal''s definition.'
+    affiliation:
+      baseline: 0.72
+      justification: Loyalty implies reciprocal bonds and belonging. While the goal
+        can be pursued through manipulation, sustainable loyal followings require
+        some genuine relational investment, shared identity, and mutual benefit perception.
+        The goal is about creating belonging structures, even if instrumentally motivated.
+    autonomy:
+      baseline: 0.78
+      justification: Building and maintaining loyal followings is itself an autonomy-asserting
+        goal—it's about establishing independent power bases, exercising agency over
+        others' choices, and transcending external control. The goal pursues freedom
+        through dominance and self-determination through authority.
+  caps_patterns:
+  - pattern: competence_recognition → proven_capability_activation → INTENSIFIED_LOYALTY_CULTIVATION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      mastery: 0.95
+      competence_recognition: 0.88
+      acceptance: 0.72
+      dominance: 0.85
+  - pattern: rejection_or_betrayal → trust_violation_perception → AUTHORITY_ASSERTION_AND_TIGHTENED_CONTROL
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      betrayal: 0.82
+      rejection: 0.68
+      exclusion: 0.65
+      psychological_threat: 0.75
+      powerlessness: 0.7
+  - pattern: instability_or_unpredictable_threat → uncertainty_activation → NARRATIVE_CONTROL_AND_LOYALTY_CONSOLIDATION
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      unpredictable_danger: 0.88
+      psychological_threat: 0.82
+      scarcity: 0.75
+      powerlessness: 0.68
+  - pattern: agency_granted_or_choice_available → autonomy_expansion → FOLLOWER_INVESTMENT_DEEPENING
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      agency_granted: 0.8
+      choice_available: 0.75
+      reward: 0.72
+      acceptance: 0.68
+  - pattern: resource_scarcity_or_competition → group_identity_formation → INGROUP_LOYALTY_STRENGTHENING
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      scarcity: 0.85
+      competition: 0.8
+      acceptance: 0.78
+      dominance: 0.72
+      social_threat: 0.68
+  - pattern: follower_defection_or_disloyalty → abandonment_perception → COERCIVE_CONTROL_ESCALATION
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      abandonment: 0.9
+      betrayal: 0.85
+      powerlessness: 0.78
+      punishment: 0.75
+      exclusion: 0.7
+  behavioural_attractors:
+  - name: reciprocal-obligation-creation
+    description: Systematically rewarding loyalty and punishing betrayal to establish
+      clear incentive structures
+    trigger: Follower commitment or defection
+    response: Immediate and visible reward or punishment to reinforce the loyalty
+      contract
+    strength: 0.9
+  - name: mythologisation-of-self
+    description: Embedding personal narrative into larger historical/spiritual frameworks
+      to transcend ordinary human status
+    trigger: Moments of doubt about legitimacy or when rivals emerge
+    response: Reframe events to align with prophetic destiny, divine mandate, or historical
+      inevitability
+    strength: 0.85
+  - name: crisis-as-loyalty-test
+    description: Using moments of instability or threat to identify and strengthen
+      committed followers while purging the unreliable
+    trigger: Internal dissent or external threat
+    response: Create situations that force explicit commitment declarations; eliminate
+      those who hesitate
+    strength: 0.8
+  - name: inner-circle-elevation
+    description: Creating a privileged inner group whose status is entirely dependent
+      on the leader, binding them through shared benefits
+    trigger: Need to consolidate power or manage ambitious subordinates
+    response: Grant authority, wealth, and prestige to select followers while keeping
+      them interdependent on leader's continued favour
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: emerging_follower
+      to: rival_leader
+      period: 1162–1206
+      trigger: Competition for the same goal (building loyal following) in overlapping
+        territories; both Temüjin and his rivals pursued loyalty-building, creating
+        zero-sum dynamics until Temüjin's consolidation.
+  - other_agent: Yesügei Baghatur
+    transitions:
+    - from: predecessor_model
+      to: legacy_reference
+      period: d. 1165–onward
+      trigger: Yesügei's death; Temüjin inherited the goal structure but had to rebuild
+        the following from a weakened position, learning from his father's approach
+        to loyalty-building.
+  - other_agent: Toghrul
+    transitions:
+    - from: alliance_partner
+      to: rival_then_abandoned
+      period: 1180s–1202
+      trigger: Initial mutual support for loyalty-building; later conflict when both
+        leaders sought primacy and Toghrul's loyalty base eroded, leading to Temüjin's
+        eventual betrayal and Toghrul's downfall.
+  goal_coherence:
+    summary: Build and maintain a loyal following is a central political goal shared
+      by three historical figures (Temüjin, Yesügei Baghatur, Toghrul) and serves
+      as a foundational requirement for higher-order goals around authority and political
+      narrative control. The goal is instrumentally essential for transcending instability
+      and establishing durable power through legitimacy rather than coercion alone.
+    conflicts:
+    - goals:
+      - Build and maintain a loyal following
+      - Transcend instability through earned authority
+      nature: 'Potential tension: loyalty-building may require populist appeals or
+        personal charisma that conflict with meritocratic authority structures; earned
+        authority demands demonstrated competence, while loyalty can be built on emotional
+        bonds or shared grievance independent of competence.'
+    - goals:
+      - Build and maintain a loyal following
+      - Master narrative as a tool of political power
+      nature: Minimal conflict; narrative mastery is a means to loyalty-building,
+        but over-reliance on narrative control may create brittle loyalty if reality
+        contradicts the narrative.
+    synergies:
+    - goals:
+      - Build and maintain a loyal following
+      - Master narrative as a tool of political power
+      nature: 'Strong synergy: controlling the narrative about the leader''s origins,
+        victories, and legitimacy directly facilitates follower loyalty by making
+        the leader''s rule feel inevitable, righteous, or providential.'
+    - goals:
+      - Build and maintain a loyal following
+      - Transcend instability through earned authority
+      nature: 'Strong synergy: a loyal following provides the stable base needed to
+        consolidate authority; earned authority (demonstrated through victories, justice,
+        or competence) attracts and retains loyal followers.'
+- id: enrichment-establish-order-and-stability-across-the-steppe
+  entity_ref: Establish order and stability across the steppe
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: The goal demonstrates moderate curiosity through exploration
+        of diverse governance mechanisms (merit-based systems, religious tolerance,
+        infrastructure models). However, curiosity is subordinate to the primary drive
+        for order, suggesting it's instrumental rather than intrinsic.
+    competence:
+      baseline: 0.95
+      justification: Establishing order across vast, heterogeneous territory requires
+        exceptional mastery drive. The goal reflects confidence in ability to implement
+        complex systems (Yasa legal code, merit advancement, infrastructure networks),
+        indicating very high competence orientation.
+    affiliation:
+      baseline: 0.55
+      justification: Religious tolerance promotion suggests moderate affiliation motivation,
+        valuing social cohesion. However, the goal prioritizes systemic control over
+        relational warmth, and merit-based advancement can create distance from hereditary
+        allies, indicating affiliation is secondary.
+    autonomy:
+      baseline: 0.8
+      justification: The goal fundamentally reflects autonomy assertion—consolidating
+        power, eliminating rival governance systems, and establishing unified control
+        across the steppe. Building infrastructure and legal frameworks are autonomy
+        manifestations (agency to reshape territories).
+  caps_patterns:
+  - pattern: fragmentation/decentralization detected → competence activation + autonomy
+      assertion → implement unified legal/administrative systems (Yasa, merit-based
+      advancement, infrastructure)
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      chaos_perception: 0.85
+      agency_granted: 0.75
+      mastery: 0.9
+      competence_recognition: 0.8
+  - pattern: religious/cultural diversity perceived as threat to order → acceptance/tolerance
+      strategy → promote religious tolerance to reduce resistance
+    frequency: 4
+    confidence: 0.78
+    input_activations:
+      psychological_threat: 0.65
+      social_threat: 0.6
+      acceptance: 0.7
+      reward: 0.75
+  - pattern: hereditary privilege systems resist meritocratic reform → autonomy +
+      competence drives → implement advancement by ability (overriding traditional
+      status)
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      controlled: 0.7
+      agency_granted: 0.8
+      mastery: 0.85
+      dominance: 0.75
+  - pattern: territorial vastness creates coordination challenges → competence + autonomy
+      → build infrastructure networks for unification and control
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      scarcity: 0.6
+      agency_granted: 0.85
+      mastery: 0.9
+      competence_recognition: 0.8
+  behavioural_attractors:
+  - name: systematization-through-law
+    description: Translate fragmented tribal customs into unified, universally applicable
+      legal code (Yasa); removes ambiguity and creates predictable consequences.
+    trigger: Encounter of competing claims, blood feuds, or unclear succession rights
+    response: Codify into Yasa; enforce uniformly across all classes and regions
+    strength: 0.95
+  - name: infrastructure-as-control
+    description: Build roads, relay stations, and communication networks ostensibly
+      for commerce and administration, but primarily to enable rapid military response
+      and information flow.
+    trigger: Geographic distances that limit central authority or slow intelligence
+    response: Invest in communication infrastructure and logistical systems
+    strength: 0.9
+  - name: co-opt-rather-than-erase
+    description: Permit local religious and cultural practices provided they do not
+      threaten central authority; absorb rival leaders into merit-based hierarchy
+      rather than eliminate them.
+    trigger: Potential rebellion or resentment from incorporated populations
+    response: Tolerate belief systems; reward loyalty and competence regardless of
+      origin
+    strength: 0.85
+  - name: eliminate-hereditary-privilege
+    description: Systematically dismantle tribal aristocracy and clan-based succession
+      to prevent competing power centers.
+    trigger: Evidence of nepotism, hereditary privilege, or family-based power consolidation
+    response: Promote based on demonstrated ability; remove or demote relatives of
+      the Khan who underperform
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: abstract political vision
+      to: active pursuit through institutionalization
+      period: 1206-1368 CE
+      trigger: Temüjin's consolidation of power and establishment of Mongol Empire
+  - other_agent: Yasa
+    transitions:
+    - from: emerging governance principle
+      to: formalized enabling mechanism
+      period: 1206-1229 CE
+      trigger: Codification of Yasa as the legal framework for the Mongol state
+  goal_coherence:
+    summary: 'Establish order and stability across the steppe is a meta-goal pursued
+      by Temüjin (Genghis Khan) that serves as an overarching organizational objective.
+      It is enabled by the Yasa (the legal code) and decomposed into three contributory
+      sub-goals: promoting religious tolerance, implementing merit-based advancement,
+      and building infrastructure. These represent distinct strategic pathways toward
+      the same end state of territorial control and social cohesion.'
+    conflicts:
+    - goals:
+      - Promote religious tolerance across the empire
+      - Establish order and stability across the steppe
+      nature: Potential tension between allowing diverse religious practices and enforcing
+        unified state authority; religious differences could fragment loyalty, though
+        tolerance may prevent rebellion.
+    - goals:
+      - Implement merit-based advancement over hereditary privilege
+      - Establish order and stability across the steppe
+      nature: Merit-based systems disrupt traditional tribal hierarchies, potentially
+        destabilizing established power structures in the short term while creating
+        long-term stability through reduced succession disputes.
+    synergies:
+    - goals:
+      - Build infrastructure to unify and control vast territory
+      - Establish order and stability across the steppe
+      nature: Infrastructure (roads, communication networks, administrative centers)
+        directly enables territorial control and reduces isolation-driven instability.
+    - goals:
+      - Implement merit-based advancement over hereditary privilege
+      - Promote religious tolerance across the empire
+      nature: Both reduce identity-based conflict; merit selection ignores tribal/clan
+        identity, and religious tolerance prevents sectarian conflict, together reducing
+        fragmentation.
+    - goals:
+      - Promote religious tolerance across the empire
+      - Establish order and stability across the steppe
+      nature: Religious tolerance prevents rebellion driven by persecution, reducing
+        internal conflict and strengthening stability without requiring religious
+        conformity.
+    - goals:
+      - Implement merit-based advancement over hereditary privilege
+      - Build infrastructure to unify and control vast territory
+      nature: Merit-based leaders are selected for competence in administration and
+        infrastructure projects; competent administrators build better infrastructure,
+        which enables stronger control.
+- id: enrichment-teach-resilience-and-moral-judgment-through-example
+  entity_ref: Teach resilience and moral judgment through example
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: The goal involves deep inquiry into moral judgment and character
+        assessment under adversity. It requires understanding complex human responses
+        to hardship and distinguishing genuine resilience from mere survival. This
+        is inherently exploratory work.
+    competence:
+      baseline: 0.78
+      justification: 'Teaching resilience and moral judgment demands high competence:
+        mastering ethical frameworks, understanding psychological resilience mechanisms,
+        and developing pedagogical skill. The associated goal of identifying/promoting
+        resilient leaders requires discerning judgment and expertise in character
+        assessment.'
+    affiliation:
+      baseline: 0.65
+      justification: Teaching is fundamentally relational—it requires connection with
+        learners and investment in their development. The goal is pursued by multiple
+        figures (Hoelun, Sorghaghtani Beki) suggesting shared values and collective
+        endeavor. However, it's tempered by the need for critical moral judgment,
+        which sometimes requires distance.
+    autonomy:
+      baseline: 0.68
+      justification: Teaching resilience involves modeling agency and self-determination
+        under constraint. The goal relates to Temüjin and others who valued autonomy,
+        and it emphasizes character-building through choice under adversity rather
+        than coercion. Yet teaching itself involves responsibility to others' development.
+  caps_patterns:
+  - pattern: Confrontation with adversity → reflection on character integrity → pedagogical
+      encoding of moral lesson
+    frequency: 4
+    confidence: 0.84
+    input_activations:
+      physical_threat: 0.7
+      psychological_threat: 0.75
+      unpredictable_danger: 0.6
+      mastery: 0.8
+      competence_recognition: 0.65
+      agency_granted: 0.6
+  - pattern: Observation of character under pressure → judgment of resilience authenticity
+      → role modeling demonstration
+    frequency: 4
+    confidence: 0.81
+    input_activations:
+      modeling_observed: 0.85
+      performance_judged: 0.72
+      competence_recognition: 0.7
+      acceptance: 0.65
+      mastery: 0.68
+  - pattern: Identification of moral compromise under duress → transmission of ethical
+      boundaries through lived example
+    frequency: 3
+    confidence: 0.76
+    input_activations:
+      psychological_threat: 0.8
+      reward: 0.5
+      punishment: 0.6
+      powerlessness: 0.55
+      controlled: 0.65
+      agency_granted: 0.7
+  - pattern: Recognition of systemic constraints → demonstration that character remains
+      choice-dependent → empowerment of learners
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      scarcity: 0.65
+      competition: 0.6
+      powerlessness: 0.7
+      choice_available: 0.8
+      agency_granted: 0.75
+      mastery: 0.72
+  behavioural_attractors:
+  - name: extraction-of-principle-from-suffering
+    description: Consistently transform personal adversity into generalizable wisdom
+      or institutional practice that teaches others.
+    trigger: Confrontation with hardship, betrayal, or loss; moments when continuing
+      requires moral choice.
+    response: Reflect on what virtue or principle was tested; communicate the lesson
+      explicitly through law, example, or mentorship; ensure the hard-won insight
+      shapes future decisions and succession.
+    strength: 0.9
+  - name: merit-based-selection-under-pressure
+    description: Identify and elevate individuals who demonstrate character integrity
+      when tested by adversity, regardless of birth or prior status.
+    trigger: Need to select leaders or fill positions of responsibility; observation
+      of someone maintaining principles under duress.
+    response: Promote based on demonstrated resilience and moral consistency; create
+      structures (like the Yasa) that institutionalize this criterion; communicate
+      the precedent to reinforce cultural values.
+    strength: 0.85
+  - name: embodied-teaching-over-abstract-instruction
+    description: Prefer to demonstrate resilience and moral judgment through visible
+      conduct rather than sermonizing; allow successors and observers to extract lessons
+      from witness to one's choices.
+    trigger: Situations where explicit instruction might seem hollow or disconnected
+      from reality; moments of personal trial or ethical decision.
+    response: Act with integrity visibly; permit followers to see the cost and reward
+      of principled conduct; create conditions where the next generation faces analogous
+      tests and must choose similarly.
+    strength: 0.85
+  - name: institutional-embedding-of-values
+    description: Convert personal ethical insights into durable codes, succession
+      protocols, or organizational practices that outlive the founder.
+    trigger: Achievement of power consolidation; recognition that personal example
+      alone will not persist; need to shape culture beyond one's lifetime.
+    response: Codify principles into law or formal expectation; establish selection
+      criteria that reward the virtues one has practiced; ensure mechanisms for teaching
+      the next cohort of leaders.
+    strength: 0.9
+  - name: resilience-through-radical-inclusion
+    description: Recognize that resilient leaders emerge across all social strata;
+      actively breach barriers of birth, tribe, or prior status to include capable
+      individuals tested by adversity.
+    trigger: Observation of overlooked talent; recognition that in-group loyalty alone
+      weakens resilience; need to broaden coalition base.
+    response: Recruit and promote from beyond traditional elite; validate their resilience
+      explicitly; model that character under adversity supersedes pedigree; reinforce
+      through Yasa and succession.
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin (Genghis Khan)
+    transitions:
+    - from: influenced-by (recipient of teaching/modeling)
+      to: exemplar (becomes the model for others)
+      period: 1162-1227
+      trigger: Temüjin's survival of multiple adversities (kidnapping, enslavement,
+        tribal betrayals, military defeats) and his responses demonstrate resilience
+        and moral judgment
+  - other_agent: Hoelun (Temüjin's mother)
+    transitions:
+    - from: observer of adversity
+      to: active teacher and exemplar
+      period: 1160s-1200s
+      trigger: Her own survival story (widow, raising children in harsh conditions)
+        becomes a teaching tool; she actively pursues the goal of transmitting moral
+        resilience
+  - other_agent: Sorghaghtani Beki (Tolui's widow)
+    transitions:
+    - from: successor inheritor of values
+      to: active pursuer and amplifier
+      period: 1240-1260s
+      trigger: She demonstrates exceptional political wisdom, religious tolerance,
+        and moral judgment in governing; becomes a model for the next generation of
+        leaders
+  goal_coherence:
+    summary: 'This is a meta-goal centered on moral and resilience education through
+      exemplary behavior and leadership. It serves as a means to multiple ends: influenced
+      by Temüjin''s experience, pursued by his mother Hoelun and daughter-in-law Sorghaghtani
+      Beki, embedded in the Yasa legal code, and instrumental to identifying/promoting
+      resilient leaders. The goal reflects a philosophical commitment to character
+      development through adversity.'
+    conflicts:
+    - goals:
+      - Teach resilience and moral judgment through example
+      - Identify and promote resilient leaders based on character under adversity
+      nature: 'Potential tension between the pedagogical (teaching through modeling)
+        and meritocratic (identifying already-resilient leaders) aspects—teaching
+        assumes development, identification assumes pre-existing qualities. Resolution
+        likely through iterative cycles: examples teach, teach identifies new exemplars.'
+    synergies:
+    - goals:
+      - Teach resilience and moral judgment through example
+      - Yasa (legal code creation)
+      nature: 'Strong synergy: Yasa codifies the moral principles learned through
+        example, institutionalizing them across the empire and extending their reach
+        beyond personal modeling.'
+    - goals:
+      - Teach resilience and moral judgment through example
+      - Identify and promote resilient leaders based on character under adversity
+      nature: 'Positive feedback loop: teaching resilience through example raises
+        standards for what constitutes character; identification becomes more rigorous;
+        promoted leaders then teach others through their own example.'
+- id: enrichment-amoral-worldview
+  entity_ref: Amoral Worldview
+  drive_baselines:
+    curiosity:
+      baseline: 0.75
+      justification: Amoral worldview embodies empirical observation of natural processes
+        and strategic principles. High curiosity about how systems actually function
+        (regardless of normative frameworks) is central to understanding survival
+        mechanisms in nature.
+    competence:
+      baseline: 0.85
+      justification: The concept prioritizes effectiveness and results-based evaluation.
+        Competence is measured by actual outcomes in competitive/resource-scarce environments,
+        not by adherence to moral frameworks.
+    affiliation:
+      baseline: 0.2
+      justification: Amoral worldview deemphasizes moral bonds and social cooperation
+        based on shared values. Relationships are transactional; affiliation is subordinate
+        to strategic survival goals.
+    autonomy:
+      baseline: 0.8
+      justification: The concept rejects external moral constraints and normative
+        judgment as valid limitations on decision-making. Autonomy is maximized when
+        agents act on empirical reality rather than internalized moral rules.
+  caps_patterns:
+  - pattern: Empirical observation of natural competition → pragmatic evaluation →
+      COMPETENCE_ASSERTION (judging by results, not morality)
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      achievement: 0.85
+      competition: 0.8
+      mastery: 0.75
+  - pattern: Encounter with moral judgment or constraint → perceived restriction →
+      AUTONOMY_ASSERTION (reject normative frames)
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      controlled: 0.7
+      psychological_threat: 0.65
+      agency_granted: 0.6
+  - pattern: Resource scarcity or competitive advantage opportunity → survival priority
+      activation → COMPETENCE_MAXIMIZATION (strategic ruthlessness)
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      scarcity: 0.8
+      competition: 0.75
+      mastery: 0.7
+  - pattern: Observation of natural/animal behavior patterns → empirical validation
+      → CURIOSITY_REINFORCEMENT (amoral principles confirmed)
+    frequency: 3
+    confidence: 0.9
+    input_activations:
+      modeling_observed: 0.85
+      mastery: 0.65
+      abundance: 0.5
+  behavioural_attractors:
+  - name: instrumental-ruthlessness
+    description: Willingness to employ any tactic—betrayal, violence, deception—if
+      it advances strategic objectives. No internal moral brake.
+    trigger: Obstacle to goal achievement; competitor threatens advantage; resources
+      are scarce
+    response: Execute most efficient solution regardless of harm to others or violation
+      of conventional ethics
+    strength: 0.9
+  - name: empirical-observation
+    description: Preference for drawing lessons from natural processes and animal
+      behaviour rather than moral philosophy or religious doctrine.
+    trigger: Need to understand how to act effectively; encounter with moral objection
+      to a strategy
+    response: Redirect to observation of wolves, marmots, predator-prey dynamics;
+      justify strategy as 'natural'
+    strength: 0.85
+  - name: rejection-of-moral-language
+    description: Dismissal of moral objections as weakness, sentimentality, or manipulation.
+      Reframe ethical concerns as obstacles to be overcome.
+    trigger: Someone invokes justice, compassion, honour, or divine will against a
+      proposed action
+    response: Acknowledge the objection as human sentiment, but proceed with amoral
+      calculation regardless
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Temüjin
+    transitions:
+    - from: absent
+      to: embodied
+      period: early-career
+      trigger: Adoption of empirical governance philosophy focused on effectiveness
+        over morality
+  goal_coherence:
+    summary: Amoral Worldview is not an agent with goals but a conceptual framework
+      that Temüjin embodies. As a concept, it represents a philosophy of pragmatic
+      amorality—evaluating actions, individuals, and practices by effectiveness and
+      utility rather than moral/ethical categories. It is instrumentally linked to
+      learning survival and strategic principles from natural processes.
+    conflicts: []
+    synergies:
+    - goals:
+      - Amoral Worldview
+      - Learn survival and strategic principles from natural processes
+      nature: The amoral framework enables observation of natural processes without
+        moral judgment, facilitating extraction of survival strategies from animal
+        behavior (wolves, marmots)
+- id: enrichment-establish-uncontested-authority-within-family-group
+  entity_ref: Establish uncontested authority within family/group
+  drive_baselines:
+    curiosity:
+      baseline: 0.4
+      justification: null
+    justification:
+      baseline: 'This goal is fundamentally autonomy-driven: establishing personal
+        agency and control, eliminating dependence on rivals'' decisions, preventing
+        external constraints on decision-making. Central to self-directed power.'
+      justification: null
+    competence:
+      baseline: 0.9
+      justification: null
+    affiliation:
+      baseline: 0.2
+      justification: null
+    autonomy:
+      baseline: 0.85
+      justification: null
+  caps_patterns:
+  - pattern: rival_emergence → power_threat_evaluation → DECISIVE_ELIMINATION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      physical_threat: 0.85
+      social_threat: 0.9
+      psychological_threat: 0.75
+      dominance: 0.95
+      powerlessness: 0.8
+  - pattern: structural_ambiguity → authority_vacuum → SYSTEM_CREATION
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      unpredictable_danger: 0.8
+      agency_granted: 0.85
+      choice_available: 0.75
+      mastery: 0.9
+  - pattern: internal_conflict_emergence → stability_threat → HIERARCHY_ENFORCEMENT
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      social_threat: 0.85
+      unpredictable_danger: 0.8
+      controlled: 0.6
+      submission: 0.9
+      reward: 0.7
+  - pattern: group_fragmentation_risk → consolidation_imperative → AUTHORITY_CENTRALIZATION
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      scarcity: 0.75
+      competition: 0.85
+      powerlessness: 0.7
+      agency_granted: 0.8
+      dominance: 0.9
+  behavioural_attractors:
+  - name: eliminate-then-systematize
+    description: Temüjin uses acute decisive violence to remove immediate threats,
+      then formalizes the power structure through law and precedent to prevent recurrence.
+      Violence becomes the tool; law becomes the insurance.
+    trigger: Rival or potential challenger emerges; structural vulnerability exposed
+    response: Direct elimination (execution, exile, absorption) followed by institutional
+      reform to close the gap that allowed the threat
+    strength: 0.95
+  - name: structural-inevitability
+    description: Rather than maintain authority through ongoing coercion alone, Temüjin
+      builds systems where compliance becomes rational self-interest. Authority becomes
+      structural rather than personal.
+    trigger: Achievement of local dominance; realization that force alone is unsustainable
+    response: Codify rules, establish succession principles, create bureaucratic roles,
+      distribute power through law rather than personality
+    strength: 0.85
+  - name: monopolize-legitimacy
+    description: Authority is reinforced by claiming sole right to violence, sole
+      right to interpret law, sole right to organize the collective. Others may hold
+      delegated power, but only Temüjin holds originating authority.
+    trigger: Any challenge to exclusive authority; ambiguity about who decides
+    response: Reassert originating authority through ritual, law, or selective enforcement;
+      clarify hierarchy; eliminate competing legitimacy sources
+    strength: 0.9
+  relationship_stages:
+  - other_agent: Family/group members (collective)
+    transitions:
+    - from: competitive/tribal
+      to: hierarchical-subordinate
+      period: ongoing
+      trigger: consolidation of power through elimination of rivals and establishment
+        of legal structures
+  goal_coherence:
+    summary: 'Temüjin pursues uncontested authority within family/group as a central
+      organizing goal. This goal is supported by three contributing strategies: eliminating
+      threats decisively, creating legal/structural systems for conflict prevention,
+      and building ordered structures to reduce future violence. The goal represents
+      a consolidation phase following earlier conflict-resolution efforts.'
+    conflicts:
+    - goals:
+      - Establish uncontested authority within family/group
+      - Create legal and structural systems to prevent internal conflict
+      nature: Potential tension between authoritarian control and rule-based governance;
+        authority may require discretionary power while systems demand predictability
+        and constraint
+    synergies:
+    - goals:
+      - Eliminate threats to survival and power decisively
+      - Establish uncontested authority within family/group
+      nature: Removal of rivals directly consolidates authority; threats to power
+        must be neutralized before authority can be uncontested
+    - goals:
+      - Build ordered structures that prevent future violence needs
+      - Establish uncontested authority within family/group
+      nature: Structural order reduces competing power centers and legitimizes central
+        authority as the arbiter of internal disputes
+    - goals:
+      - Create legal and structural systems to prevent internal conflict
+      - Establish uncontested authority within family/group
+      nature: Legal systems institutionalize authority and make it appear legitimate
+        and necessary rather than merely coercive
+- id: enrichment-build-a-meritocratic-military-state
+  entity_ref: Build a meritocratic military state
+  drive_baselines:
+    curiosity:
+      baseline: 0.72
+      justification: The goal demonstrates high engagement with understanding human
+        potential and social systems. The focus on 'identifying talent,' 'drawing
+        out human capacity,' and structural optimization reflects curiosity about
+        how people function within organized frameworks and what determines merit.
+    competence:
+      baseline: 0.85
+      justification: This is fundamentally a competence-driven goal. The entire objective
+        centers on establishing systems that recognize and develop capability ('identify
+        and promote talent regardless of birth,' 'draw out human capacity through
+        proper structure'). The emphasis on meritocratic selection is inherently competence-valuing.
+    affiliation:
+      baseline: 0.42
+      justification: While the goal involves organizing human collectives, affiliation
+        (relational bonding, belonging) is subordinated to structural efficiency.
+        The explicit replacement of 'tribal loyalty' (affiliation-based) with 'personal
+        loyalty' (hierarchical/transactional) suggests affiliation needs are present
+        but instrumentalized rather than primary.
+    autonomy:
+      baseline: 0.65
+      justification: 'The goal contains tension on autonomy: dismantling hereditary
+        constraints suggests autonomy expansion (enabling merit-based mobility), but
+        the creation of a ''military state'' with centralized ''proper structure''
+        implies hierarchical control. Net baseline reflects simultaneous commitment
+        to individual agency (merit-based advancement) and systemic authority.'
+  caps_patterns:
+  - pattern: recognition_of_talent → structural_optimization → COMPETENCE_ASSERTION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      achievement: 0.9
+      mastery: 0.8
+      competence_recognition: 0.85
+      agency_granted: 0.7
+  - pattern: observation_of_hereditary_constraint → legitimacy_violation → AUTONOMY_DRIVE
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      autonomy: 0.85
+      powerlessness: 0.75
+      controlled: 0.8
+      psychological_threat: 0.65
+  - pattern: inherited_status_inequality → fairness_violation → SYSTEM_REDESIGN
+    frequency: 4
+    confidence: 0.86
+    input_activations:
+      achievement: 0.8
+      failure: 0.7
+      competition: 0.75
+      resource: 0.72
+  - pattern: group_loyalty_structures → organizational_inefficiency → HIERARCHICAL_REORGANIZATION
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      social: 0.6
+      modeling_observed: 0.7
+      dominance: 0.65
+      competence_recognition: 0.8
+  behavioural_attractors:
+  - name: systemic-reengineering
+    description: Approach to problems via institutional redesign rather than incremental
+      adjustment; assumes structure shapes behaviour more reliably than persuasion
+      or incentive.
+    trigger: Confrontation with entrenched hierarchies, nepotism, inherited privilege,
+      or waste of human talent
+    response: Propose or enact structural reforms that bypass existing power holders;
+      create parallel meritocratic ladders; emphasize selection mechanisms over negotiation
+    strength: 0.9
+  - name: anti-hereditary-vigilance
+    description: Systematic opposition to family-based privilege and kinship networks
+      as organizing principles; active identification and elevation of non-connected
+      talent as corrective.
+    trigger: Evidence of talent being ignored due to low birth, or positions filled
+      by unqualified relatives
+    response: Prioritize outsider candidates; create transparent selection criteria;
+      weaken family control over resources, positions, or succession
+    strength: 0.85
+  - name: loyalty-redirection
+    description: Seeks to channel human tribal/loyalty instincts from family/clan
+      toward leader, institution, or cause; assumes personal bonds can be engineered.
+    trigger: Recognition that old kinship bonds conflict with meritocratic goals or
+      collective objectives
+    response: Establish direct personal relationship with high performers; reward
+      loyalty to mission/leader over clan; create new in-group identity (military,
+      ideological)
+    strength: 0.8
+  goal_coherence:
+    summary: 'Build a meritocratic military state represents a systematic transformation
+      goal aimed at replacing kinship-based social organization with performance-based
+      hierarchy. The goal integrates four interdependent subgoals: dismantling hereditary
+      tribal structures, identifying talent without birth bias, developing human capacity
+      through institutional design, and redirecting loyalty from tribal to personal
+      bonds. These components form a coherent reform agenda.'
+    conflicts:
+    - goals:
+      - Replace tribal loyalty with personal loyalty
+      - Dismantle the hereditary tribal system
+      nature: Potential conflict between personal loyalty (which could recreate patronage
+        networks) and true meritocracy (which requires impersonal evaluation). Personal
+        loyalty to leaders may undermine objective performance assessment.
+    - goals:
+      - Identify and promote talent regardless of birth
+      - Draw out human capacity through proper structure
+      nature: 'Timing tension: talent identification assumes pre-existing capacity,
+        while capacity-building suggests capacity is developed. May require sequencing
+        or simultaneous intervention.'
+    synergies:
+    - goals:
+      - Dismantle the hereditary tribal system
+      - Identify and promote talent regardless of birth
+      nature: 'Direct synergy: removing hereditary barriers enables birth-blind talent
+        identification. Dismantling is necessary precondition.'
+    - goals:
+      - Identify and promote talent regardless of birth
+      - Draw out human capacity through proper structure
+      nature: 'Complementary effects: talent identification benefits from improved
+        institutional structures that develop potential. Proper structure enables
+        recognition of capability.'
+    - goals:
+      - Draw out human capacity through proper structure
+      - Replace tribal loyalty with personal loyalty
+      nature: 'Institutional synergy: structured systems create personalized advancement
+        pathways, naturally redirecting loyalty from group identity to individual
+        patron-leader relationships.'
+- id: enrichment-establish-absolute-military-dominance-through-calculated-ter
+  entity_ref: Establish absolute military dominance through calculated terror
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Strategic military dominance requires understanding enemy capabilities,
+        terrain, logistics, and psychological vulnerabilities. Temüjin's systematic
+        approach to conquest suggests investigative intelligence-gathering, though
+        directed toward tactical application rather than pure exploration.
+    competence:
+      baseline: 0.95
+      justification: The goal explicitly centers on 'absolute military dominance'
+        and 'calculated' terror—indicating obsessive focus on mastery, efficiency,
+        and demonstrable superiority. This is the primary motivational driver of the
+        goal structure.
+    affiliation:
+      baseline: 0.25
+      justification: While military dominance requires coordination of forces, the
+        emphasis on 'absolute' control and 'calculated terror' suggests affiliation
+        is instrumentalized rather than intrinsically valued. Terror is a tool for
+        compliance, not relationship-building.
+    autonomy:
+      baseline: 0.9
+      justification: The goal structure reflects drive for control, agency, and self-determined
+        action across vast territories. 'Absolute dominance' implies maximal autonomy
+        for the agent and minimal autonomy for adversaries. High resistance to external
+        constraint.
+  caps_patterns:
+  - pattern: competence_recognition (military victory) → mastery_reinforcement → ESCALATION_OF_CONTROL
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      mastery: 0.95
+      performance_judged: 0.85
+      competence_recognition: 0.9
+      reward: 0.8
+  - pattern: threat_assessment (enemy resistance/unpredictability) → strategic_calculation
+      → TERROR_DEPLOYMENT
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      unpredictable_danger: 0.85
+      psychological_threat: 0.8
+      social_threat: 0.75
+      reward: 0.7
+  - pattern: powerlessness_in_subordinates → dominance_assertion → HIERARCHICAL_CONTROL
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      controlled: 0.9
+      agency_granted: 0.15
+      dominance: 0.95
+      submission: 0.85
+  - pattern: resource_scarcity → competitive_resource_allocation → RATIONAL_OPTIMIZATION
+    frequency: 3
+    confidence: 0.8
+    input_activations:
+      scarcity: 0.75
+      competition: 0.85
+      mastery: 0.8
+      reward: 0.65
+  - pattern: resistance_observed (enemy defiance) → threat_perception → FEAR_INDUCTION
+    frequency: 3
+    confidence: 0.83
+    input_activations:
+      psychological_threat: 0.85
+      social_threat: 0.8
+      aversive_removal: 0.7
+      punishment: 0.75
+  behavioural_attractors:
+  - name: escalating-exemplary-violence
+    description: When resistance emerges or dominance is challenged, response involves
+      public, disproportionate punishment designed to make the cost of defiance visibly
+      catastrophic to observers
+    trigger: Actual or anticipated threats to absolute authority; refusal to submit;
+      betrayal
+    response: Systematic destruction of resistors, their families, and sometimes entire
+      populations as deterrent examples
+    strength: 0.9
+  - name: rational-terror-optimization
+    description: Continuous calibration of terror intensity to maximize submission
+      while maintaining just enough stability to allow resource extraction and military
+      recruitment
+    trigger: Strategic planning phases; resource allocation decisions
+    response: Targeted campaigns of calculated brutality at specific locations and
+      against specific groups to demonstrate inevitability of Mongol dominance
+    strength: 0.85
+  - name: total-subjugation-seeking
+    description: Inability to tolerate independent power centers; compulsive expansion
+      until all rival sources of authority are eliminated or converted into tributary
+      status
+    trigger: Knowledge of remaining autonomous polities (Tangut, Jin Dynasty)
+    response: Sustained military campaigns targeting these entities with particular
+      intensity
+    strength: 0.9
+  relationship_stages:
+  - other_agent: Tangut
+    transitions:
+    - from: autonomous_rival
+      to: subjugation_target
+      period: 1205-1227
+      trigger: Strategic resource assessment and military capability evaluation; targeted
+        for terror campaign
+  - other_agent: the Jin Dynasty
+    transitions:
+    - from: major_adversary
+      to: subjugation_target
+      period: 1205-1227
+      trigger: Rising Mongol power and strategic opportunity; Jin Dynasty becomes
+        primary focus for calculated terror and domination
+  goal_coherence:
+    summary: Temüjin pursues absolute military dominance through calculated terror
+      as a primary strategic objective, decomposed into rational resource allocation
+      and applied against specific adversaries (Tangut and Jin Dynasty). This represents
+      a coherent instrumental goal hierarchy centered on conquest and control through
+      psychological and military coercion.
+    conflicts:
+    - goals:
+      - Establish absolute military dominance through calculated terror
+      - Maximize military efficiency through rational resource allocation
+      nature: Potential tension between terror (emotional/psychological impact on
+        populations) and pure efficiency (cost-benefit optimization). Terror may require
+        resource expenditure beyond minimal efficiency thresholds, but subject appears
+        to integrate them as complementary rather than conflicting.
+    synergies:
+    - goals:
+      - Establish absolute military dominance through calculated terror
+      - Maximize military efficiency through rational resource allocation
+      nature: 'Synergistic: calculated terror is instrumentally efficient—psychological
+        dominance reduces resistance, thereby minimizing actual combat costs and resource
+        waste.'
+- id: enrichment-establish-permanent-deterrent-against-violation-of-diplomati
+  entity_ref: Establish permanent deterrent against violation of diplomatic sanctity
+  drive_baselines:
+    curiosity:
+      baseline: 0.4
+      justification: Goal-driven entity focused on deterrence and power projection
+        rather than exploration or understanding. Curiosity is instrumental (how to
+        extend military reach) rather than intrinsic.
+    competence:
+      baseline: 0.9
+      justification: 'Central driver: establishing deterrent requires mastery of military
+        capability and diplomatic leverage. Both Temüjin and Muhammad II are known
+        for strategic competence; this goal reflects that drive.'
+    affiliation:
+      baseline: 0.3
+      justification: Goal is fundamentally about deterrence and power asymmetry, not
+        relationship-building. Diplomatic sanctity is about enforcing boundaries,
+        not creating bonds.
+    autonomy:
+      baseline: 0.85
+      justification: Directly concerned with preventing external control (violation
+        of diplomatic sanctity = loss of agency). Establishing deterrent is an assertion
+        of self-determination and boundary control.
+  caps_patterns:
+  - pattern: diplomatic_violation_attempted → threat_recognition → COMPETENCE_ASSERTION
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      social_threat: 0.85
+      psychological_threat: 0.75
+      mastery: 0.8
+      controlled: 0.7
+  - pattern: powerlessness_in_enforcement → autonomy_violation → MILITARY_CAPABILITY_EXPANSION
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      powerlessness: 0.9
+      agency_granted: 0.3
+      competence_recognition: 0.65
+      controlled: 0.85
+  - pattern: boundary_transgression_risk → threat_perception → DETERRENT_ESTABLISHMENT
+    frequency: 5
+    confidence: 0.9
+    input_activations:
+      social_threat: 0.8
+      psychological_threat: 0.8
+      mastery: 0.75
+      reward: 0.7
+  - pattern: opponent_capability_gap → competition_perception → ASYMMETRIC_POWER_PROJECTION
+    frequency: 3
+    confidence: 0.82
+    input_activations:
+      competition: 0.85
+      mastery: 0.8
+      performance_judged: 0.7
+      dominance: 0.75
+  behavioural_attractors:
+  - name: escalation-through-violation-response
+    description: Perceived diplomatic violation triggers disproportionate military
+      response aimed at complete elimination of threat capacity
+    trigger: Breach of diplomatic protocol or envoy safety
+    response: Mobilize overwhelming force, extend military reach, annihilate violator's
+      capacity to repeat offense
+    strength: 0.95
+  - name: deterrence-through-dominance
+    description: Belief that only absolute military superiority can prevent future
+      violations; smaller shows of force are inadequate
+    trigger: Contemplation of future security
+    response: Pursue unprecedented military expansion and reach; establish overwhelming
+      capacity
+    strength: 0.9
+  - name: honor-restoration
+    description: Violation of diplomatic sanctity is experienced as personal/collective
+      humiliation requiring dramatic corrective action
+    trigger: Any challenge to diplomatic authority or envoy treatment
+    response: Transform violation into justification for conquest; use military action
+      to restore status
+    strength: 0.85
+  relationship_stages:
+  - other_agent: Muhammad II
+    transitions:
+    - from: diplomatic partner
+      to: transgressor
+      period: unknown (triggering event)
+      trigger: Violation of diplomatic sanctity by Muhammad II
+    - from: transgressor
+      to: cautionary example
+      period: post-transgression
+      trigger: 'Temüjin''s strategic response: establishing deterrent system'
+  - other_agent: the Khwarezmian Empire
+    transitions:
+    - from: external polity
+      to: conflict arena
+      period: unknown
+      trigger: Diplomatic sanctity violation context
+  goal_coherence:
+    summary: Temüjin pursues the establishment of a permanent deterrent against diplomatic
+      sanctity violations, motivated by Muhammad II's actions. This goal requires
+      extending military capability to unprecedented distances and is contextually
+      situated within conflicts involving the Khwarezmian Empire. The goal reflects
+      a strategic objective to prevent future diplomatic breaches through overwhelming
+      military superiority.
+    conflicts:
+    - goals:
+      - Establish permanent deterrent against violation of diplomatic sanctity
+      - Extend military capability to unprecedented distances
+      nature: 'Resource and temporal tension: extending military capability requires
+        sustained commitment, infrastructure development, and resource allocation
+        that may compete with other governance priorities. However, this is a means-to-end
+        relationship rather than a true goal conflict.'
+    synergies:
+    - goals:
+      - Establish permanent deterrent against violation of diplomatic sanctity
+      - Extend military capability to unprecedented distances
+      nature: 'Direct instrumental synergy: military capability extension is the primary
+        mechanism through which the deterrent is established. These goals are mutually
+        reinforcing—achieving military dominance directly enables diplomatic deterrence.'
+- id: enrichment-build-a-unified-empire-transcending-tribal-fragmentation
+  entity_ref: Build a unified empire transcending tribal fragmentation
+  drive_baselines:
+    curiosity:
+      baseline: 0.65
+      justification: Empire-building requires understanding diverse tribal systems,
+        governance structures, and administrative mechanisms. The goal reflects investigation
+        of political organization and strategic knowledge, but is primarily instrumental
+        rather than exploratory for its own sake.
+    competence:
+      baseline: 0.95
+      justification: This goal is fundamentally driven by mastery and competence motivation.
+        Unifying fragmented tribes into a coherent empire demands exceptional organizational,
+        military, and administrative capability. The pursuit requires sustained demonstration
+        of superiority and control.
+    affiliation:
+      baseline: 0.35
+      justification: The goal prioritizes consolidation of power and control over
+        tribal networks rather than genuine relationship-building or social harmony.
+        While affiliation networks are instrumentally mobilized, the underlying drive
+        is hierarchical integration, not mutual belonging. The direct contradiction
+        with 'tribal hereditary privilege' (which implies existing kinship-based bonds)
+        suggests active suppression of affiliation-based alternatives.
+    autonomy:
+      baseline: 0.9
+      justification: 'Empire unification is fundamentally an autonomy assertion: establishing
+        unified rule means centralizing agency and eliminating competing loci of autonomous
+        decision-making. The goal directly contradicts decentralized tribal hereditary
+        systems. This reflects strong drive to maximize personal and systemic control.'
+  caps_patterns:
+  - pattern: fragmentation_threat → legitimacy_violation → COMPETENCE_ASSERTION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      unpredictable_danger: 0.85
+      powerlessness: 0.8
+      mastery: 0.9
+      controlled: 0.75
+      competence_recognition: 0.85
+  - pattern: tribal_autonomy_conflict → agency_threatened → AUTONOMY_CENTRALIZATION
+    frequency: 5
+    confidence: 0.88
+    input_activations:
+      agency_granted: 0.4
+      controlled: 0.85
+      powerlessness: 0.7
+      choice_available: 0.3
+      dominance: 0.9
+  - pattern: competing_power_centers → resource_scarcity → HIERARCHICAL_INTEGRATION
+    frequency: 4
+    confidence: 0.85
+    input_activations:
+      competition: 0.9
+      scarcity: 0.8
+      mastery: 0.75
+      performance_judged: 0.65
+      dominance: 0.85
+  - pattern: succession_instability → abandonment_risk → INSTITUTIONAL_CONSOLIDATION
+    frequency: 4
+    confidence: 0.8
+    input_activations:
+      abandonment: 0.7
+      unpredictable_danger: 0.75
+      mastery: 0.8
+      competence_recognition: 0.75
+      reward: 0.65
+  - pattern: normative_resistance → submission_refusal → COERCIVE_LEGITIMACY
+    frequency: 3
+    confidence: 0.78
+    input_activations:
+      social_threat: 0.7
+      rejection: 0.65
+      dominance: 0.9
+      punishment: 0.6
+      competence_recognition: 0.7
+  behavioural_attractors:
+  - name: centralization-through-merit-displacement
+    description: Systematically replace tribal chieftains with appointed officials
+      loyal to the center, breaking hereditary power chains.
+    trigger: Encounter of autonomous tribal authority that could fragment the emerging
+      whole.
+    response: Absorb the tribe into the unified structure via loyalty oath, military
+      integration, or administrative subordination.
+    strength: 0.9
+  - name: military-legitimation
+    description: Use external conquest and internal military hierarchy to justify
+      centralized authority as superior to tribal organization.
+    trigger: Need to justify breaking traditional privilege structures without appearing
+      to dissolve legitimate authority.
+    response: Launch campaigns that reward military prowess over birth rank; redistribute
+      spoils and titles through unified command.
+    strength: 0.85
+  - name: succession-institutionalization
+    description: Gradually shift legitimacy from personal charisma (founder's authority)
+      to institutional role (emperor as office, not individual).
+    trigger: Founder's mortality becomes visible; second-generation leadership must
+      inherit without personal conquest.
+    response: Formalize succession rules, establish diwan (council), create imperial
+      bureaucracy that outlives individuals.
+    strength: 0.8
+  - name: privilege-renegotiation
+    description: Offer new forms of prestige and power (rank, land, administration)
+      to hereditary elites who accept subordination to unified structure.
+    trigger: Tribal leaders resist loss of traditional privilege.
+    response: Co-opt elite families into imperial hierarchy; transform hereditary
+      privilege into appointed administrative privilege.
+    strength: 0.75
+  relationship_stages:
+  - other_agent: Ögedei
+    transitions:
+    - from: co-pursuer
+      to: successor
+      period: 1206-1227
+      trigger: Temüjin's establishment as Genghis Khan and designation of Ögedei as
+        heir to consolidate empire-building
+  - other_agent: Temüjin
+    transitions:
+    - from: tribal leader
+      to: unifier
+      period: 1180s-1206
+      trigger: Consolidation of Mongol tribes and elimination of fragmentation through
+        military and political integration
+  goal_coherence:
+    summary: The core goal is to build a unified empire transcending tribal fragmentation.
+      This is pursued by both Temüjin and Ögedei as a primary objective. The goal
+      integrates with succession planning (securing succession prevents fragmentation)
+      but directly contradicts traditional tribal hereditary privilege systems that
+      would perpetuate fragmentation.
+    conflicts:
+    - goals:
+      - Build a unified empire transcending tribal fragmentation
+      - tribal hereditary privilege
+      nature: 'Structural contradiction: unified empire governance requires meritocratic
+        or centralized systems, while tribal hereditary privilege reinforces independent
+        clan authority and fragmentation'
+    synergies:
+    - goals:
+      - Build a unified empire transcending tribal fragmentation
+      - Secure succession and prevent empire fragmentation
+      nature: Succession planning directly enables empire unification by ensuring
+        institutional continuity across leadership transitions
+- id: enrichment-battle-of-dalan-balzhut
+  entity_ref: Battle of Dalan Balzhut
+  drive_baselines:
+    curiosity:
+      baseline: 0.3
+      justification: Battle as activity/event shows minimal exploratory or knowledge-seeking
+        character. The event is defined by conflict resolution and power dynamics
+        rather than discovery or investigation.
+    competence:
+      baseline: 0.8
+      justification: 'High competence signal: battles fundamentally involve demonstration
+        of martial skill, strategic capability, and resource management. This event''s
+        occurrence itself represents a test and validation of combatant competence.'
+    affiliation:
+      baseline: 0.2
+      justification: Low affiliation baseline for a battle entity. While both Temüjin
+        and Jamukha participate, the battle represents the breakdown of affiliation
+        rather than its establishment. The related memory explicitly references separation
+        and betrayal.
+    autonomy:
+      baseline: 0.7
+      justification: 'High autonomy signal: battles are fundamentally about assertion
+        of will, control of resources and territory (the steppe), and self-determination
+        through force. Both participants are exercising agency, even if in conflict.'
+  caps_patterns:
+  - pattern: relationship_rupture (Temüjin-Jamukha separation) → power_vacuum_emergence
+      → COMPETENCE_TEST_ACTIVATION
+    frequency: 5
+    confidence: 0.92
+    input_activations:
+      betrayal: 0.85
+      abandonment: 0.7
+      agency_granted: 0.8
+      mastery: 0.75
+      performance_judged: 0.85
+      competition: 0.9
+  - pattern: alliance_dissolution → territorial_control_contest → AUTONOMY_ASSERTION_CONFLICT
+    frequency: 4
+    confidence: 0.88
+    input_activations:
+      betrayal: 0.8
+      controlled: 0.6
+      agency_granted: 0.75
+      competition: 0.85
+      dominance: 0.9
+      scarcity: 0.7
+  - pattern: steppe_resource_scarcity → competing_claims_on_territory → DOMINANCE_ASSERTION
+    frequency: 3
+    confidence: 0.79
+    input_activations:
+      scarcity: 0.75
+      competition: 0.88
+      dominance: 0.85
+      mastery: 0.65
+      performance_judged: 0.7
+  behavioural_attractors:
+  - name: alliance-to-conflict-escalation
+    description: Personal bonds transmute into organized military opposition when
+      trust ruptures or power imbalances emerge.
+    trigger: Separation/betrayal of intimate alliance partners; perceived abandonment
+      or challenge to authority.
+    response: Mobilization of forces; conversion of emotional grievance into battlefield
+      confrontation; zero-sum competition.
+    strength: 0.85
+  - name: steppe-as-proving-ground
+    description: Open terrain becomes the arena where tribal claims to leadership
+      are physically contested and resolved.
+    trigger: Competing claims to authority among steppe peoples; unresolved power
+      hierarchy.
+    response: Direct military engagement; use of mounted warriors and familiar terrain;
+      decisive combat as legitimacy mechanism.
+    strength: 0.8
+  relationship_stages:
+  - other_agent: Jamukha
+    transitions:
+    - from: allied
+      to: hostile
+      period: 1180s-1200s
+      trigger: separation and perceived betrayal leading to military confrontation
+        at Dalan Balzhut
+  - other_agent: Temüjin
+    transitions:
+    - from: formative rivalry
+      to: open conflict
+      period: 1180s-1200s
+      trigger: competing visions for steppe unification culminating in battle
+  goal_coherence:
+    summary: 'This is a historical military event (Battle of Dalan Balzhut), not an
+      individual agent with a coherent goal system. The battle itself represents a
+      clash between two competing goal systems: Temüjin''s unification ambitions versus
+      Jamukha''s resistance to subordination.'
+    conflicts: []
+    synergies: []

@@ -1,0 +1,1228 @@
+type: relationship
+entries:
+- id: person-tem-jin
+  name: Temüjin
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.8
+  valid_from: 1162~
+  valid_until: '1227'
+  traits:
+  - Personable
+  properties:
+    role: tribal leader, founder of Mongol Empire
+    nationality: Mongol
+    character_traits: reliable, strategic, instinctively understanding of power dynamics
+    lifecycle.born: 1162~ (Mongolia)
+    lifecycle.died: 1227 (Mongolia)
+    lifecycle.nonstandard.anda-sworn: 1170~ (childhood bond with Jamukha)
+    lifecycle.nonstandard.separated-from-jamukha: 1180~ (nighttime departure from
+      shared camp)
+    lifecycle.nonstandard.defeated-in-battle: 1187~ (Battle of Dalan Balzhut)
+    lifecycle.nonstandard.executed-jamukha: 1202~ (final reconciliation attempt refused)
+    lifecycle.nonstandard.appointed: 1206~ (appointed Shigi Qutuqu as chief judge)
+  associations:
+  - entity_ref: Achieve military dominance through predator-like timing and discipline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate threats to survival and power decisively
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and maintain a loyal following
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a loyalty-based political system to replace tribal confederation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend instability through earned authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop hunting and survival mastery on the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Khasar
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Temüge
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Temülün
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Borjigin
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Onon River
+    edge_type: at
+    confidence: null
+  - entity_ref: Secure family survival through sustenance gathering
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop hunting and survival mastery on the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore family honor and prevent future abandonment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and exploit structural weaknesses in tribal systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a loyalty-based political system to replace tribal confederation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve military dominance through predator-like timing and discipline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove capability and establish legitimate leadership authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Marmot
+    edge_type: participated
+    confidence: null
+  - entity_ref: The Steppe
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Restore family honor and prevent future abandonment
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Understand and exploit structural weaknesses in tribal systems
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Establish uncontested authority within family/group
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish uncontested authority within family/group
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate threats to survival and power decisively
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and accurately read other people's intentions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Match response calibration precisely to perceived threat level
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create legal and structural systems to prevent internal conflict
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Begter
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Escape captivity and regain freedom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive and endure physical and psychological hardship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop mastery over emotional impulse and timing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish order and stability across the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a trust-based leadership model based on demonstrated loyalty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore honor and legacy of the Borjigin line
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sorqan Shira
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Borjigin
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Establish enduring partnership with Börte
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure strategic alliance with Toghrul Khan
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rescue Börte from Merkit captors
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a permanent personal military force
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome dependence on others' goodwill
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve legitimate succession and family stability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jamukha
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: anda oath
+    edge_type: participated
+    confidence: null
+  - entity_ref: blood brotherhood
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Merkit rescue
+    edge_type: participated
+    confidence: null
+  - entity_ref: camp separation
+    edge_type: participated
+    confidence: null
+  - entity_ref: Battle of Dalan Balzhut
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain intimate bond with Jamukha as an equal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid direct confrontation in interpersonal conflict
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise strategic control through measured violence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure loyalty through reliability and demonstrated competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a unified tribal confederation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Offer reconciliation to former rivals within unified system
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and accommodate the psychology of rivals
+    edge_type: pursues
+    confidence: null
+  - entity_ref: theory of mind failure
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Mongol custom
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Secret History of the Mongols
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Achieve universal rule and legitimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish institutional governance systems independent of personal
+      authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish order and stability across the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Incentivize loyalty over coercion in subject populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mitigate fragmentation after succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote religious tolerance across the empire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent exploitation of women through kidnapping
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement merit-based advancement over hereditary privilege
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a unified empire through integration of skilled populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a unified tribal confederation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement merit-based advancement over hereditary privilege
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove capability and establish legitimate leadership authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recruit and elevate competent administrators based on merit and tested
+      loyalty rather than bloodline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and exploit structural weaknesses in tribal systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional discipline and strategic focus despite betrayal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid sadistic indulgence in killing—use it as precision instrument
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a unified empire through integration of skilled populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transition from pastoral to advanced technological economy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish permanent deterrent against violation of diplomatic sanctity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pursue and demonstrate unreachability of betrayers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend military capability to unprecedented distances
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional discipline and strategic focus despite betrayal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid sadistic indulgence in killing—use it as precision instrument
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Muhammad II
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Build an empire based on merit over hereditary privilege
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure the empire survives and remains unified after his death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Select a successor capable of managing competing egos and maintaining
+      cohesion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Select a successor capable of managing competing egos and maintaining
+      cohesion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish institutional governance systems independent of personal
+      authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain Jochi's honor and position despite paternity questions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure the empire survives and remains unified after his death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jochi
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Chagatai
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ögedei
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Tolui
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Jamukha
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Shigi Qutuqu
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Create binding legal structures to prevent abandonment and ensure
+      loyalty beyond personal bonds
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create binding legal structures to prevent abandonment and ensure
+      loyalty beyond personal bonds
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recruit and elevate competent administrators based on merit and tested
+      loyalty rather than bloodline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish empirically-grounded knowledge systems based on lived experience
+      and proven results
+    edge_type: pursues
+    confidence: null
+  - entity_ref: empiricism of the steppe
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: The Steppe
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Nature as Teacher
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Amoral Worldview
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Psychological Habituation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Claustrophobia
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Learn survival and strategic principles from natural processes
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master empirical observation and pragmatic decision-making
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate and judge individuals solely on competence and loyalty, not
+      belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build psychological resilience through systematic habituation to hardship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal autonomy despite household responsibilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal autonomy despite household responsibilities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Govern through consistent application of narrow but absolute moral
+      categories
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build psychological resilience through systematic habituation to hardship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Jamukha
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Sorqan Shira
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Respect the private domain of individual religious belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of immortality and the Tao
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Interpret divine communication through natural phenomena
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain absolute authority and suppress resistance to Mongol rule
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build loyalty through shared purpose and mutual respect rather than
+      coercion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Respect the private domain of individual religious belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and refine unified military strategy through the nerge metaphor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain control and initiative in all engagements
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and overcome accumulated historical betrayals and broken trust
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defeat the Jin Dynasty through indirect attrition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and refine unified military strategy through the nerge metaphor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gather comprehensive intelligence on Khwarezmian military and political
+      structures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defeat the Jin Dynasty through indirect attrition
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Tayichi'ud
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Begter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Subutai
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jebe
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Muqali
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jelme
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Delegate operational autonomy to trusted generals
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a system of centralized authority over geographically dispersed
+      forces
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate and judge individuals solely on competence and loyalty, not
+      belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build loyalty through shared purpose and mutual respect rather than
+      coercion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate and judge individuals solely on competence and loyalty, not
+      belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate and judge individuals solely on competence and loyalty, not
+      belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: system of mutual accountability
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Temüjin's loyalty test
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Maintain the credibility and enforceability of Mongol guarantees and
+      safe passage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish and protect a system of international trade and diplomacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Execute the Khwarezmian campaign with methodical precision and coordination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gather comprehensive intelligence on Khwarezmian military and political
+      structures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and exploit military vulnerabilities in opponent forces
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Punish and deter future violations of Mongol authority through exemplary
+      destruction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Punish and deter future violations of Mongol authority through exemplary
+      destruction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and overcome accumulated historical betrayals and broken trust
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Channel raw emotion into strategic military planning and discipline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jamukha
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Tayichi'ud
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Teach resilience and moral judgment through example
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Demonstrate that women's judgment is trustworthy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Identify and promote resilient leaders based on character under adversity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Sorghaghtani Beki
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maintain empire cohesion after death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prevent loss of personal authority and control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend health and vitality through practices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Qiu Chuji
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Execute the Khwarezmian campaign with methodical precision and coordination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Continue campaigning despite physical decline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure succession and prevent empire fragmentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create enduring cultural and technological legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tangut
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build a unified empire through integration of skilled populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish institutional governance systems independent of personal
+      authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create enduring cultural and technological legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create enduring cultural and technological legacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defy temporal limitation through expansion and scale
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure succession and prevent empire fragmentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote religious tolerance across the empire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Merkit
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Yasa
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Keraites
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Senggum
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Tengri
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Preserve social bonds and honor through proper ritual
+    edge_type: pursues
+    confidence: null
+- id: person-jamukha
+  name: Jamukha
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 1170~
+  valid_until: 1202~
+  traits:
+  - Personable
+  properties:
+    role: tribal leader, rival to Temüjin
+    nationality: Mongol
+    character_traits: eloquent, brave, strategically brilliant, charismatic, proud
+    lifecycle.born: 1170~ (Mongolia)
+    lifecycle.died: 1202~ (executed by Temüjin, back broken, wrapped in felt)
+    lifecycle.nonstandard.anda-sworn: 1170~ (childhood blood brotherhood with Temüjin)
+    lifecycle.nonstandard.separated-from-temüjin: 1180~ (Temüjin's nighttime departure
+      from shared camp)
+    lifecycle.nonstandard.won-battle: 1187~ (Battle of Dalan Balzhut)
+    lifecycle.nonstandard.captured: 1202~ (brought bound to Temüjin's camp by own
+      followers)
+  associations:
+  - entity_ref: Rescue Börte from Merkit captors
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: anda oath
+    edge_type: participated
+    confidence: null
+  - entity_ref: blood brotherhood
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Merkit rescue
+    edge_type: participated
+    confidence: null
+  - entity_ref: Battle of Dalan Balzhut
+    edge_type: participated
+    confidence: null
+  - entity_ref: Offer reconciliation to former rivals within unified system
+    edge_type: blocks
+    confidence: null
+  - entity_ref: theory of mind failure
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Mongol custom
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Secret History of the Mongols
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Muhammad II
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Tayichi'ud
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Preserve social bonds and honor through proper ritual
+    edge_type: pursues
+    confidence: null
+- id: person-b-rte
+  name: Börte
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: 1180~
+  traits:
+  - Personable
+  properties:
+    role: wife of Temüjin
+    nationality: Mongol
+    character_traits: ambitious, politically influential
+    lifecycle.nonstandard.rescued: 1180~ (Merkit rescue, shared camp with Temüjin
+      and Jamukha)
+    lifecycle.nonstandard.interpreted-remark: 1180~ (signaled ambition regarding Jamukha's
+      comment)
+    lifecycle.nonstandard.married: 1178~ (to Temüjin)
+- id: person-shigi-qutuqu
+  name: Shigi Qutuqu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1170~
+  traits:
+  - Personable
+  properties:
+    role: chief judge, administrator
+    occupation: judge
+    origin: Tatar foundling
+    character: meticulous, honest, dispassionate
+    raised_by: Hoelun
+    lifecycle.born: 1170~ (abandoned Tatar camp)
+    lifecycle.nonstandard.adopted: 1170~ (raised by Hoelun)
+    lifecycle.nonstandard.appointed: 1206~ (appointed chief judge by Temüjin)
+  associations:
+  - entity_ref: Mongol legal system
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Tatar
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: child-of
+    confidence: null
+- id: person-hoelun
+  name: Hoelun
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1155~
+  traits:
+  - Personable
+  properties:
+    role: mother figure, caregiver
+    relationship_to_temujin: mother
+    character: nurturing, adoptive parent
+    lifecycle.born: 1140~ (Mongolian steppe)
+    lifecycle.nonstandard.raised: 1170~ (raised Shigi Qutuqu as her own son)
+  associations:
+  - entity_ref: Develop hunting and survival mastery on the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Marmot
+    edge_type: participated
+    confidence: null
+  - entity_ref: Onon River
+    edge_type: at
+    confidence: null
+  - entity_ref: The Steppe
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maintain family/fraternal solidarity as survival asset
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shigi Qutuqu
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Survive and sustain family on the steppe
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach resilience and moral judgment through example
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend compassion to conquered peoples through adoption
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral authority over household decisions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that women's judgment is trustworthy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tatar
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Begter
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Yasa
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Merkit
+    edge_type: caused-by
+    confidence: null
+- id: person-yes-gei
+  name: Yesügei
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1130~
+  valid_until: 1155~
+  traits:
+  - Personable
+  properties:
+    role: father of Temüjin
+    relationship: deceased by time of passage events
+    significance: his death triggered abandonment by Tayichi'ud
+    lifecycle.died: 1155~ (death triggered abandonment of his family by Tayichi'ud)
+- id: person-sorqan-shira
+  name: Sorqan Shira
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1180~
+  traits:
+  - Personable
+  properties:
+    role: supporter, loyal follower of Temüjin
+    relationship_to_temüjin: loyal associate
+    lifecycle.nonstandard.met: 1180~ (alliance with Temüjin)
+  associations:
+  - entity_ref: Escape captivity and regain freedom
+    edge_type: enables
+    confidence: null
+- id: person-subutai
+  name: Subutai
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: 1180~
+  valid_until: '1248'
+  traits:
+  - Personable
+  properties:
+    role: supreme general, military commander
+    occupation: cavalry strategist
+    origin: Uriankhai tribe
+    nationality: Mongol
+    lifecycle.nonstandard.presented-at-camp: 1200~ (Temüjin's camp)
+    lifecycle.nonstandard.conducted-reconnaissance: 1221-1223 (Europe)
+    lifecycle.nonstandard.invaded: 1241 (Hungary)
+  associations:
+  - entity_ref: Extend military capability to unprecedented distances
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Uriankhai
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: cavalry campaigns of Subutai
+    edge_type: participated
+    confidence: null
+  - entity_ref: Develop and refine unified military strategy through the nerge metaphor
+    edge_type: pursues
+    confidence: null
+- id: person-jebe
+  name: Jebe
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1190~
+  traits:
+  - Personable
+  properties:
+    role: military commander, general
+    occupation: cavalry officer
+    origin: Tayichi'ud warrior
+    original_name: unknown
+    name_meaning: arrow
+    lifecycle.renamed: 1200~ (given name Jebe (arrow) by Temüjin)
+    lifecycle.nonstandard.shot-horse: 1200~ (battle against Temüjin's forces)
+    lifecycle.nonstandard.presented-confession: 1200~ (Temüjin's camp, admitted to
+      shooting Temüjin's horse)
+    lifecycle.nonstandard.promoted: 1200~ (given command by Temüjin)
+  associations:
+  - entity_ref: Extend military capability to unprecedented distances
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Tayichi'ud
+    edge_type: preceded-by
+    confidence: null
+- id: person-muqali
+  name: Muqali
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.6
+  valid_from: 1180~
+  traits:
+  - Personable
+  properties:
+    role: great general
+    occupation: military commander
+    nationality: Mongol
+    lifecycle.nonstandard.served: 1200~ (one of Temüjin's four great generals)
+- id: person-jelme
+  name: Jelme
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.6
+  valid_from: 1180~
+  traits:
+  - Personable
+  properties:
+    role: great general
+    occupation: military commander
+    nationality: Mongol
+    lifecycle.nonstandard.served: 1200~ (one of Temüjin's four great generals)
+- id: person-toghrul-khan
+  name: Toghrul Khan
+  properties:
+    role: Khan of the Keraites
+    relationship_to_temujin: blood-brother (anda) of Yesügei, Temüjin's father
+    significance: Most powerful tribe leader in central Mongolia; alliance with Yesügei
+      was precarious and loyalty-dependent
+  associations:
+  - entity_ref: Build and maintain a loyal following
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure strategic alliance with Toghrul Khan
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Rescue Börte from Merkit captors
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Prove capability and establish legitimate leadership authority
+    edge_type: enables
+    confidence: null
+  - entity_ref: Jamukha
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Senggum
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Keraites
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Börte Üjin
+    edge_type: collaborated-with
+    confidence: null
+- id: person-khasar
+  name: Khasar
+  properties:
+    relationship: Brother of Temüjin
+    mother: Hoelun
+    father: Yesügei
+    significance: One of Temüjin's four brothers from Yesügei's marriage to Hoelun
+  associations:
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: child-of
+    confidence: null
+- id: person-tem-ge
+  name: Temüge
+  properties:
+    relationship: Brother of Temüjin
+    mother: Hoelun
+    father: Yesügei
+    significance: One of Temüjin's four brothers from Yesügei's marriage to Hoelun
+  associations:
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: child-of
+    confidence: null
+- id: person-tem-l-n
+  name: Temülün
+  properties:
+    relationship: Sister of Temüjin
+    mother: Hoelun
+    father: Yesügei
+    significance: Only daughter among Yesügei and Hoelun's five children
+- id: person-targutai-kiriltugh
+  name: Targutai Kiriltugh
+  properties:
+    role: leader of the Tayichi'ud clan
+    action: refused to continue following Yesügei after his death; called on families
+      to abandon Hoelun's camp
+    significance: catalyst for Temüjin's defining trauma of abandonment
+  associations:
+  - entity_ref: Tayichi'ud
+    edge_type: participated
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Yesügei Baghatur
+    edge_type: succeeded-by
+    confidence: null
+- id: person-dei-sechen
+  name: Dei Sechen
+  properties:
+    tribe: Onggirat
+    relationship: father of Börte
+    action: offered his daughter as bride to Temüjin; hosted young Temüjin in betrothal
+      custom
+    significance: arranged Temüjin's betrothal and early fostering
+  associations:
+  - entity_ref: Börte Üjin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: collaborated-with
+    confidence: null
+- id: person-orbei
+  name: Orbei
+  properties:
+    clan: Tayichi'ud
+    age: elderly woman
+    action: 'spoke metaphorical curse to departing families: ''The deep water has
+      dried up. The shining stone is ground to dust.'''
+    significance: articulated the finality of Yesügei's death and justified abandonment
+      of his family
+  associations:
+  - entity_ref: Tayichi'ud
+    edge_type: participated
+    confidence: null
+- id: person-begter
+  name: Begter
+  properties:
+    relationship: half-brother of Temüjin
+    parentage: son of Yesügei's second wife
+    sibling: Belgütei
+    role: eldest male in camp after Yesügei's death
+    death: killed by Temüjin and Khasar
+    significance: first victim of Temüjin's pattern of using absolute violence to
+      establish order
+  associations:
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Belgütei
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hoelun
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Khasar
+    edge_type: sibling-of
+    confidence: null
+- id: person-belg-tei
+  name: Belgütei
+  properties:
+    relationship: half-brother of Temüjin
+    parentage: son of Yesügei's second wife
+    sibling: Begter
+    role: survived the killing of Begter
+  associations:
+  - entity_ref: Yesügei Baghatur
+    edge_type: child-of
+    confidence: null
+- id: person-jochi
+  name: Jochi
+  properties:
+    relationship: son of Temüjin and Börte
+    birth_context: born after Börte's abduction by the Merkits, paternity questioned
+    role: heir with disputed legitimacy
+    significance: his uncertain legitimacy became a structural fracture in succession
+      planning
+  associations:
+  - entity_ref: Achieve legitimate succession and family stability
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Chagatai
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Tolui
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Ögedei
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Merkit
+    edge_type: caused-by
+    confidence: null
+- id: person-tolui
+  name: Tolui
+  properties:
+    relationship: son of Temüjin
+    marriage: married Sorghaghtani Beki, a Keraite Christian woman
+    significance: connected to integration of Keraite population into Mongol empire
+      through marriage alliance
+  associations:
+  - entity_ref: Build a unified tribal confederation
+    edge_type: contributes-to
+    confidence: null
+- id: person-sorghaghtani-beki
+  name: Sorghaghtani Beki
+  properties:
+    origin: Keraite Christian woman
+    marriage: married Tolui, son of Temüjin
+    significance: became one of the most politically influential figures in the Mongol
+      empire's history
+    role_in_integration: exemplar of Temüjin's strategy of absorbing conquered populations
+      through intermarriage
+  associations:
+  - entity_ref: Build a unified tribal confederation
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Teach resilience and moral judgment through example
+    edge_type: pursues
+    confidence: null
+- id: person-senggum
+  name: Senggum
+  properties:
+    relationship: son of Toghrul Khan
+    character: mediocre, insecure, petulant, unable to command respect on own merit
+    role: engineered the break between Toghrul and Temüjin through persuasion that
+      Temüjin was a threat
+    motivation: feared Temüjin's growing power would eclipse his own inheritance
+    significance: exemplifies the structural weakness of hereditary succession in
+      tribal systems
+  associations:
+  - entity_ref: Build a unified tribal confederation
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: child-of
+    confidence: null
+- id: person-muhammad-ii
+  name: Muhammad II
+  properties:
+    role: Khwarezmian Shah
+    era: early 13th century
+    significance: Ruler who killed Mongol envoys, triggering the Khwarezmian campaign;
+      fled across his empire and died on island in Caspian Sea
+  associations:
+  - entity_ref: Establish permanent deterrent against violation of diplomatic sanctity
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Toghrul Khan
+    edge_type: concurrent-with
+    confidence: null
+- id: person-chagatai
+  name: Chagatai
+  properties:
+    relationship: son of Temüjin and Börte
+    birth_order: second son
+    characteristics: ambitious, militarily capable, motivated by rivalry with Jochi
+    notable_actions: publicly humiliated Jochi at succession council by questioning
+      his paternity
+  associations:
+  - entity_ref: Ögedei
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Tolui
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Merkit
+    edge_type: concurrent-with
+    confidence: null
+- id: person-qiu-chuji
+  name: Qiu Chuji
+  properties:
+    role: Taoist sage
+    description: Taoist hermit who travelled thousands of miles at Temüjin's invitation
+      to discuss philosophy
+    relationship_to_temujin: philosophical interlocutor on matters of immortality
+      and the Tao
+    historical_significance: engaged in extended genuine conversations with Temüjin
+      about spiritual matters
+  associations:
+  - entity_ref: Understand the nature of immortality and the Tao
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Extend health and vitality through practices
+    edge_type: pursues
+    confidence: null
+- id: person-gedei
+  name: Ögedei
+  properties:
+    role: Son of Temüjin, successor as Mongol Empire leader
+    description: Competent and diplomatic administrator chosen by Temüjin to maintain
+      the empire after his death
+  associations:
+  - entity_ref: Tolui
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Build a unified empire through integration of skilled populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Temüjin
+    edge_type: child-of
+    confidence: null
