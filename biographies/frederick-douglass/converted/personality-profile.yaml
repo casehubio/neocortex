@@ -1,0 +1,491 @@
+type: personality-profile
+entries:
+- id: personality-frederick-douglass
+  entity_ref: Frederick Douglass
+  frameworks:
+    ocean:
+      openness: 0.92
+      conscientiousness: 0.88
+      extraversion: 0.78
+      agreeableness: 0.65
+      neuroticism: 0.72
+      evidence: 'Openness (0.92): Douglass pursued intellectual independence relentlessly
+        — ''Achieve and maintain literacy'', inspired by *The Columbian Orator* and
+        *The Liberator*, intellectualized trauma into systematic analysis (''Understand
+        and intellectually process systemic trauma'', ''Expose slavery''s economic
+        irrationality through empirical observation''). He adapted to radically new
+        environments (New Bedford contradicted his entire worldview; he absorbed and
+        theorized it). Conscientiousness (0.88): ''Convert lived experience into articulate
+        language for persuasion'', disciplined public speaking development, systematic
+        reconstruction of identity (''Reclaim stolen identity and origin''), meticulous
+        attention to documentation and testimony. His pursuit of ''Establish the distinction
+        between external and internal freedom'' shows careful conceptual work. Extraversion
+        (0.78): ''Participated in anti-slavery meeting on Nantucket Island'', ''collaborated
+        with William Lloyd Garrison'' and Massachusetts Anti-Slavery Society, became
+        a public speaker whose vocation was ''to convert lived experience into articulate
+        language'', energized by external audiences and movement building. However,
+        also shows reflective introverted tendencies (intellectualization as coping
+        mechanism). Agreeableness (0.65): Cooperative within abolitionist structures
+        but ''contradicts slavery'' and shows low agreeableness regarding oppressive
+        systems — ''Resist enslaver authority through non-compliance'', ''physical
+        resistance against oppression''. Showed loyalty to Bill (''chose solidarity
+        with Douglass at personal risk'') but was not conflict-avoidant with authority.
+        Neuroticism (0.72): Deep trauma responses documented — ''total terror and
+        panic'' at grandmother''s disappearance, ''near-complete extinguishing of
+        his intellectual capacity, hope'' under Covey, genuine grief over Anna''s
+        death, anxiety about loss evident in family separations. However, also shows
+        emotional resilience and deliberate cultivation of courage (''Cultivate physical
+        courage as foundation for psychological wholeness'').'
+      confidence: 0.87
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Introverted Intuition (dominant, Ni): Douglass synthesized abstract
+        patterns from lived experience into singular moral insights — ''tyranny rested
+        on the tyrant''s ability to maintain belief in his own invincibility'', the
+        distinction between external and internal freedom, the recognition that ''the
+        act of resistance'' restores dignity. He read deeply into systems (slavery''s
+        ''economic logic'', the mechanics of dehumanization) and extracted future-oriented
+        strategic principles. Extraverted Thinking (auxiliary, Te): Systematic organization
+        of abolitionist movement, empirical argumentation (''Expose slavery''s economic
+        irrationality through empirical observation''), collaborated structurally
+        with Massachusetts Anti-Slavery Society, ''Build abolitionist movement based
+        on the principle that tyranny is not invincible''. He converted emotional
+        experience into logical, persuasive rhetoric. Introverted Feeling (tertiary,
+        Fi): Strong personal values-driven motivation (''Preserve hope and belief
+        in human dignity'', ''Establish the distinction between external and internal
+        freedom''), authentic commitment to self-determination. The fight with Covey
+        was an act of internal Fi-validation. Extraverted Sensing (inferior, Se):
+        Less developed; Douglass moved away from sensory immediacy toward abstraction.
+        However, the barn fight shows him reclaiming embodied presence (''his body
+        refused to submit''). Overall architecture: visionary strategist who builds
+        systematic movements from deep internal insight.'
+      confidence: 0.85
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.38
+      evidence: 'Dominant pattern-synthesis: internalized the threat of violence and
+        became ''his own internal governor'', saw through slavery''s false legitimacy
+        to its true mechanics, developed the singular insight that resistance breaks
+        the tyrant''s power. Extracted universal principles from particular suffering.'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary organizing function: built abolitionist movement infrastructure,
+        used empirical observation and logical argumentation, structured speeches
+        for persuasion, collaborated with Massachusetts Anti-Slavery Society as organized
+        agent.'
+    - function: fi
+      weight: 0.16
+      evidence: 'Tertiary values-anchor: ''Preserve hope and belief in human dignity''
+        as motivational core, the act of physical resistance as moral statement (''Establish
+        the distinction between external and internal freedom''), authentic commitment
+        to self-determination and personal agency.'
+    - function: se
+      weight: 0.09
+      evidence: 'Inferior least-developed function: Douglass characteristically moved
+        away from sensory experience toward abstraction and intellectualization. The
+        barn fight represents rare Se reclamation (''his body refused to submit'').
+        Otherwise subordinated to Ni-Te system.'
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type 5 core (Investigator, motivated by understanding and competence):
+        ''Understand and intellectually process systemic trauma'', ''Understand the
+        psychological mechanics of tyrannical power'', ''Exercise intellectual independence
+        and reason'' — the drive to comprehend systems and become competent is foundational.
+        ''Achieve and maintain literacy'' as existential project. Pursuit of knowledge
+        as tool for freedom. Wing 4 (Individualist): The ''4'' adds emphasis on authenticity,
+        identity reclamation (''Reclaim stolen identity and origin''), emotional intensity
+        (''Convert personal pain into political analysis and testimony''), and the
+        drive to understand his unique suffering. The relationship with Ottilie Assing
+        involved intellectual intimacy and ''philosophy at a level of sophistication'',
+        characteristic of 5w4. The 4-wing drives the connection between understanding
+        and personal authenticity rather than pure detachment. Triad: Head triad (fear-based,
+        thinking-centered) with heart integration.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: dominance
+      evidence: 'Primary Conscientiousness (Analytical, DISC-C): Meticulous attention
+        to accuracy and quality in argumentation (''Expose slavery''s economic irrationality
+        through empirical observation''), systematic construction of speeches and
+        testimony, careful documentation of lived experience, pursuit of intellectual
+        precision (''Understand and intellectually process systemic trauma''). The
+        intellectualization as coping mechanism shows quality-focus. Secondary Dominance:
+        ''Pursue actual freedom from enslavement'', ''Demonstrate that physical resistance
+        against oppression is possible'', ''Build abolitionist movement'', ''Promote
+        Black military service during the Civil War'' — results-driven, confrontational
+        with oppressive systems, assertive in public speech. However, Dominance is
+        secondary; primary is the systematic, analytical quality-focus rather than
+        raw results-orientation. Influence and Steadiness are present but subordinate
+        (collaborative with Garrison, but left that structure; reliable to causes,
+        but not conflict-avoidant).'
+      confidence: 0.8
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: plant
+      evidence: 'Primary Monitor-Evaluator: ''Sober, strategic, discerning; sees all
+        options and judges accurately.'' Douglass developed the capacity to ''recognized
+        that the systematic prevention of maternal attachment had trained him out
+        of grief'', saw through the machinery of slavery to its true structure, understood
+        ''tyranny rested on the tyrant''s ability to maintain belief in his own invincibility''.
+        He positioned himself strategically within the Garrisonian structure ''recognising
+        that it would eventually become intolerable''. The fight with Covey shows
+        him evaluating options and choosing the highest-impact action. Secondary Plant
+        (Creative, unorthodox problem-solver): The fight with Covey was unorthodox
+        resistance; ''Demonstrate that physical resistance against oppression is possible''
+        involved generating a novel proof-of-concept that tyranny was not invincible.
+        His reframing of internal vs. external freedom was creative ideation. However,
+        Monitor-Evaluator is primary; Plant is secondary expression.'
+      confidence: 0.79
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: High assertiveness, low cooperativeness with oppressive systems. Douglass
+        'contradicts slavery', pursued 'physical resistance against oppression', 'Resist
+        enslaver authority through non-compliance', fought Edward Covey for nearly
+        two hours in the barn. His public speaking asserted his position directly
+        ('delivered his first public anti-slavery speech on Nantucket Island', speaking
+        with authority). However, within abolitionist movement structures, he showed
+        capacity for collaboration (worked with Garrison, Massachusetts Anti-Slavery
+        Society). The competing style is PRIMARY toward systems of oppression and
+        injustice; competing lessens in peer collaborative contexts.
+      confidence: 0.82
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Red (Assertive-Directing, task and results-oriented): ''Pursue actual
+        freedom from enslavement'', ''Demonstrate that physical resistance against
+        oppression is possible'', ''Build abolitionist movement based on the principle
+        that tyranny is not invincible'', ''Promote Black military service and armed
+        resistance during the Civil War'' — action-oriented, results-focused, willing
+        to use direct confrontation. The fight with Covey was a direct assertive action.
+        However, strong secondary Blue (Altruistic-Nurturing) is present: ''Preserve
+        hope and belief in human dignity'', ''Preserve memory of maternal love and
+        connection'', the relationship with Anna Murray was foundational (''funded
+        Frederick''s escape''), relationships with Bill and Helen Pitts show nurturing
+        concern. The primary is Red (action toward freedom and systemic change), but
+        with integrated Blue values (service to human dignity).'
+      confidence: 0.81
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 20
+      grandiosity: 35
+      deceitfulness: 22
+      attention_seeking: 45
+      hostility: 58
+      suspiciousness: 62
+      intimacy_avoidance: 48
+      emotional_lability: 68
+      anxiousness: 71
+      risk_taking: 72
+      impulsivity: 42
+      withdrawal: 38
+      evidence: 'Callousness (25): Douglass showed genuine care for others (Anna Murray,
+        Bill, his grandmother). The separation from his mother trained him ''out of
+        grief'', but he deliberately resisted that training, honoring grief rather
+        than suppressing it. Low callousness. Manipulativeness (20): No evidence of
+        deceptive manipulation; his rhetorical strategy was direct testimony and logical
+        argument, not manipulation. Grandiosity (35): Some elevation in grandiosity
+        tied to his public role (spokesman, leader) and the conviction that he represented
+        universal principles (''tyranny is not invincible''). But this is realistic
+        confidence in his message, not inflated self-regard. Moderate. Deceitfulness
+        (22): Douglass valued authenticity and intellectual honesty; no evidence of
+        systematic deception. Low. Attention-seeking (45): Elevated. His vocation
+        in public speaking involved seeking and commanding attention, the relationship
+        with Ottilie Assing involved intellectual validation and recognition, later
+        remarriage to Helen Pitts was public and provocative. But not pathologically
+        so; appropriate to his role. Hostility (58): Elevated. Directed toward oppressive
+        systems and slavery (''contradicts slavery'', physical fight with Covey, ''Resist
+        enslaver authority''), but not toward individuals who showed solidarity. Appropriate
+        righteous anger. Suspiciousness (62): Elevated. ''Douglass''s father was almost
+        certainly Aaron Anthony... a source of shame and fury he denied.'' He ''recognised
+        that it would eventually become intolerable'' within Garrisonian structures.
+        The systematic dehumanization of slavery trained him to suspect exploitation.
+        Realistic hypervigilance. Intimacy-avoidance (48): Near-average. He formed
+        deep bonds (Anna Murray, Helen Pitts, intellectual intimacy with Ottilie Assing),
+        though the trauma of separation created complicated attachment. The separation
+        from family during his escape created distance, but not avoidance of intimacy
+        itself. Emotional-lability (68): Elevated. ''Devastated'' by Anna''s death
+        with ''genuine, deep grief complicated by guilt'', ''total terror and panic''
+        at grandmother''s disappearance, the year with Covey brought near-extinguishing
+        of hope. High emotional reactivity to trauma-related triggers. Anxiousness
+        (71): Elevated. The ''trained'' internal governor from Covey year created
+        persistent anxiety; fear of recapture led to flight to Britain; loss and separation
+        were chronic anxiety sources. Realistic anxiety response to genuine threat.
+        Risk-taking (72): Elevated. The barn fight with Covey was high-risk. Escape
+        to freedom involved serious risk. Public speaking on slavery was dangerous.
+        Advocacy for Black military service during Civil War. Persistent risk engagement.
+        Impulsivity (42): Near-average. Douglass was deliberate and strategizing,
+        not impulsive, though the barn fight shows moments of action without full
+        deliberation. Withdrawal (38): Slightly below average. Douglass engaged publicly
+        and sought intellectual community, though trauma and the intellectualization
+        coping mode created some emotional distance.'
+      confidence: 0.75
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.74
+      avoidance: 0.56
+      evidence: 'Fearful-avoidant (disorganized) attachment: Douglass experienced
+        severe early trauma that disrupted secure bonding. Separated from mother in
+        infancy (''Harriet Bailey was separated from Douglass in infancy as standard
+        plantation practice''), experienced ''total terror and panic'' when grandmother
+        disappeared at age six, lost his mother at approximately age seven ''with
+        the flatness of someone whose loss had already occurred incrementally''. The
+        systematic prevention of maternal attachment trained him ''out of grief''.
+        This created a pattern of simultaneous anxiety (fear of loss, terror at separation)
+        and avoidance (emotional flattening, intellectualization as defense). Anxiety
+        (0.74): High. The separations and losses created chronic anxiety about abandonment
+        and loss. His relationship with Anna Murray was secure, but her death left
+        ''genuine, deep grief complicated by guilt''. The separation from Anna during
+        his flight to Britain (''forced separation'') reactivated abandonment anxiety.
+        The devastation over Ottilie Assing''s response to his remarriage shows continued
+        attachment anxiety. Avoidance (0.56): Moderate-high. Douglass developed intellectualization
+        as his ''signature mode of coping, generalizing intimate violations into arguments
+        to discuss unbearable material''. He was trained to suppress grief and emotion.
+        The ''flatness'' of his response to his mother''s death shows avoidant numbing.
+        His intellectual intensity sometimes functioned as emotional distance. However,
+        he resisted complete avoidance — he honored Anna''s memory, he grieved, he
+        sought intellectual intimacy with Ottilie Assing and later Helen Pitts. The
+        avoidance is real but not pathologically severe; he maintained capacity for
+        connection despite defensive structures.'
+      confidence: 0.8
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        freedom: internal
+        literacy: internal
+        psychological_state: mixed
+        systemic_oppression: mixed
+        dignity: internal
+        relationships: mixed
+      evidence: 'General: Internal locus of control. Douglass pursued ''Exercise intellectual
+        independence and reason'', ''Maintain personal agency and self-determination'',
+        ''Restore internal sense of human dignity and self-worth''. His entire philosophy
+        was built on the premise that internal freedom could be achieved even under
+        external enslavement. Freedom (Internal): ''Pursue actual freedom from enslavement'',
+        ''Escape slavery and achieve freedom'', ''Escape the cycle of systematic dehumanization''
+        — he took direct action (fight with Covey, escape to freedom, advocacy for
+        action). He believed freedom was achievable through personal agency. Literacy
+        (Internal): ''Achieve and maintain literacy'' was pursued relentlessly as
+        personal project. He resourced this himself despite restrictions. Psychological
+        State (Mixed): Douglass understood that trauma was internalized (''internalised
+        the external threat of violence during his year with Edward Covey, becoming
+        his own internal governor''). He recognized he had agency to resist (''the
+        enslaved people were governed by their belief in the tyrant''s invincibility'').
+        However, he also recognized systemic constraints — the year with Covey ''near-completely
+        extinguished'' his capacity, showing external forces'' impact. His intentional
+        cultivation of hope and resistance shows internal control assertion against
+        external dehumanization. Systemic Oppression (Mixed): Douglass understood
+        oppression as structural (''slavery system'', ''tyranny'') with real external
+        constraints. However, his entire project was to show that the system''s power
+        rested on psychological/belief mechanisms that could be disrupted. ''Demonstrate
+        that physical resistance against oppression is possible'' shows belief in
+        internal agency even within systemic constraints. Dignity (Internal): ''Establish
+        the distinction between external and internal freedom'', ''Restore internal
+        sense of human dignity and self-worth'' — dignity as internal possession not
+        granted by external circumstances. High internal control. Relationships (Mixed):
+        The separations from family (''participated in separation from mother'', ''removal
+        from grandmother'', forced separation from Anna) were externally imposed.
+        His grief response was partly constrained by systemic training (''trained
+        out of grief''). But his choices in relationships (marriage to Anna, later
+        to Helen Pitts, intellectual partnership with Ottilie Assing) showed internal
+        agency in relational decisions.'
+      confidence: 0.83
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    evidence: Douglass dedicated his life to freeing others from oppressive slavery
+      systems. He built the abolitionist movement on the principle that tyranny is
+      not invincible, promoted Black military service during the Civil War, and converted
+      his lived experience of enslavement into systematic political analysis and testimony
+      against the entire institution of slavery.
+    confidence: 0.98
+  - rank: 2
+    family: sage
+    sub_archetype: translator
+    adjectives:
+    - clear
+    - synthesizing
+    - accessible
+    - articulate
+    - versatile
+    evidence: Douglass's signature achievement was converting lived experience into
+      articulate language for persuasion. He discovered public speaking as his vocation—a
+      tool to assert his humanity through language. He exposed slavery's economic
+      irrationality through empirical observation and made complex systemic trauma
+      intellectually comprehensible to diverse audiences, bridging the gap between
+      personal suffering and political understanding.
+    confidence: 0.96
+  - rank: 3
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - courageous
+    - disciplined
+    - mission-focused
+    - strategic
+    - tenacious
+    evidence: Douglass's physical fight with Edward Covey was transformative—he fought
+      for nearly two hours, physically resisting oppression when his body refused
+      to submit. This established his conviction that dignity requires willingness
+      to resist physically. He maintained this warrior spirit throughout his life,
+      strategically building movements, advocating for armed Black resistance, and
+      demonstrating that tyranny could be challenged through disciplined, determined
+      opposition.
+    confidence: 0.94
+  - rank: 4
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - passionate
+    - persistent
+    - courageous
+    - articulate
+    evidence: Douglass spoke passionately for those who could not speak for themselves—the
+      enslaved. He gave devastating authority to abolitionist causes through his testimony,
+      persistently confronted slavery's moral irrationality, and remained steadfastly
+      vocal about injustice even when it complicated his relationships and safety.
+      His entire career was built on advocating for the voiceless.
+    confidence: 0.93
+  - rank: 5
+    family: magician
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - rigorous
+    - methodical
+    - objective
+    evidence: Douglass approached slavery through systematic analysis and empirical
+      observation. He exposed slavery's economic irrationality through careful observation
+      of New Bedford's free laborers versus plantation workers. He understood the
+      psychological mechanics of tyrannical power through reflection on his own experience,
+      developing hypothesis-driven understanding of how enslavement operated both
+      externally and internally.
+    confidence: 0.91
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: principled
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - No published personality typings found in academic psychology literature or
+      typing communities (Frederick Douglass is studied extensively in history, literature,
+      and African American studies, but has not been formally assessed by modern personality
+      frameworks in peer-reviewed psychological research. The assessment above is
+      derived entirely from biographical evidence and primary text analysis.)
+    - Douglass himself performed extensive self-analysis in his autobiographies (Douglass's
+      own reflections in *Narrative of the Life of Frederick Douglass, an American
+      Slave* (1845) and later autobiographies provide rich introspective material,
+      including analysis of psychological trauma, intellectual development, moral
+      reasoning, and strategic thinking. His self-perception aligns closely with the
+      INTJ, type-5w4, and fearful-avoidant attachment patterns identified in this
+      assessment.)
+    disagreements: []
+  inconsistencies:
+  - High OCEAN extraversion (0.78) conflicts with MBTI intj mapping to socialOrient=independent
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 35
+      emotional-lability: 28
+      withdrawal: 40
+      hostility: 25
+    evidence: During his year with Edward Covey (1833-1834), Douglass experienced
+      systematic dehumanization through relentless fieldwork and arbitrary beatings.
+      Memory [2] documents near-complete extinguishing of intellectual capacity and
+      hope within six months. Memory [0] captures his childhood terror and panic upon
+      realizing his grandmother was gone. These episodes show marked increases in
+      anxiety, emotional dysregulation, withdrawal into psychological shutdown, and
+      emerging hostility—a stress response to systematic trauma and resource scarcity.
+  - mode: flow
+    facet_deltas:
+      impulsivity: -20
+      withdrawal: -25
+      anxiousness: -18
+      attention-seeking: 15
+    evidence: Memory [17] documents Douglass discovering public speaking as his vocation,
+      converting lived experience into articulate language. This represents peak functioning
+      and mastery engagement. Memory [26] shows his first anti-slavery speech on Nantucket
+      Island (11 August 1841), delivered with authority. Memory [6] captures his electrification
+      by reading *The Liberator*. During these flow states, he demonstrates reduced
+      anxiety and withdrawal, increased behavioral control (lower impulsivity), and
+      purposeful attention-seeking through rhetorical authority rather than desperate
+      assertion.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -15
+      hostility: -12
+      withdrawal: -20
+      manipulativeness: -10
+    evidence: Memory [31] shows Anna Murray funding Douglass's escape and marrying
+      him within days, establishing genuine partnership. Memory [14] documents Bill's
+      solidarity with Douglass during his fight with Covey, refusing to betray him
+      at personal risk. Memory [20] describes Helen Pitts as a genuine intellectual
+      partner capable of authentic engagement. Memory [29] shows intellectual intimacy
+      with Ottilie Assing. In collaborative contexts with trusted allies and intellectual
+      equals, Douglass demonstrates reduced interpersonal defensiveness, decreased
+      hostility, and openness to intimacy—reversing the protective withdrawal required
+      by his enslavement trauma.
+  - mode: social_competitive
+    facet_deltas:
+      hostility: 20
+      risk-taking: 25
+      impulsivity: 18
+      attention-seeking: 22
+    evidence: 'Memory [37] documents the fight with Edward Covey in the barn, where
+      Douglass physically resisted for nearly two hours. This represents competitive/adversarial
+      engagement generating acute hostility, elevated risk-taking (physical danger),
+      impulsive aggression, and assertion of presence against obliteration. Memory
+      [15] captures the psychological shift post-fight: moving from ''slave in fact''
+      to ''slave in form''—demonstrating that competitive resistance against oppression
+      unleashes his capacity for confrontation and self-assertion that remain suppressed
+      in hierarchical contexts.'
+  - mode: social_hierarchical
+    facet_deltas:
+      hostility: -18
+      risk-taking: -30
+      impulsivity: -25
+      withdrawal: 20
+      suspiciousness: 15
+    evidence: Memory [5] shows Thomas Auld, insecure and unable to tolerate Douglass's
+      resistance, sending him to Covey. Memory [13] documents deterioration in Douglass's
+      relationship with Auld as his literacy made him appear contemptuous of Auld's
+      authority. Memory [11] captures being reclaimed from Baltimore and losing urban
+      anonymity under reinstated authority. In hierarchical subordination contexts,
+      Douglass demonstrates constrained hostility, suppressed risk-taking and impulsivity,
+      increased withdrawal and suspiciousness—adaptive responses to tyrannical power
+      where overt resistance is lethal. Memory [12] records internalizing external
+      threat as self-governance.

@@ -1,0 +1,87 @@
+Import Readiness: FAIL
+  Findings: 41 (critical=2, fixable=1, warning=37, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'the White House' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'douglass' (x10)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 122 goal nodes (warn threshold: 60) (x122)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Garrison' → 'William Lloyd Garrison' (x2)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Frederick Douglass' not found in nodes (x70)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Douglass' not found in nodes (x117)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Anna Murray' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Anna Murray Douglass' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'slavery' not found in nodes (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Anna Douglass' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Achieve genuine equality for Black Americans' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Lloyd plantation' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Secure Black citizenship through political institutions' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Escape slavery and achieve freedom' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivates' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affair-with' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'blocked' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affected-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occurred-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'born-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'worked-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x1)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

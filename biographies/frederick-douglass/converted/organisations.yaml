@@ -1,0 +1,78 @@
+type: organisation
+entries:
+- id: organisation-massachusetts-anti-slavery-society
+  name: Massachusetts Anti-Slavery Society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.75
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 1835~
+  traits:
+  - Organisational
+  properties:
+    industry: activism, abolition
+    type: abolitionist organization
+    country: United States
+    state: Massachusetts
+    description: society dedicated to immediate abolition of slavery
+    lifecycle.founded: 1835~
+    lifecycle.nonstandard.recruited Douglass as agent: 1841 (following his Nantucket
+      Island speech)
+- id: organisation-abolitionist-movement
+  name: abolitionist movement
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1750~
+  traits:
+  - Organisational
+  properties:
+    goal: abolition of slavery
+    type: social movement
+    impact_area: America, international
+    lifecycle.nonstandard.impacted: 1845-05 (by publication and success of Douglass's
+      Narrative)
+- id: organisation-recorder-of-deeds-office
+  name: Recorder of Deeds office
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1881'
+  traits:
+  - Organisational
+  properties:
+    industry: government administration
+    function: clerk office where Helen worked
+    location: Washington, D.C.
+    lifecycle.nonstandard.douglass_appointed: 1881 (Douglass became Recorder of Deeds)
+- id: organisation-east-baltimore-mental-improvement-society
+  name: East Baltimore Mental Improvement Society
+  properties:
+    description: debating club for free Black men in Baltimore
+    significance: venue where Douglass met Anna Murray; reflected Douglass's intellectual
+      hunger and engagement with free Black intellectual community
+- id: organisation-54th-massachusetts-infantry
+  name: 54th Massachusetts Infantry
+  properties:
+    description: First Black regiment raised in the North during the Civil War
+    historical_significance: Participated in the assault on Fort Wagner in July 1863
+    notable_members: Lewis Douglass
+- id: organisation-the-supreme-court
+  name: the Supreme Court
+  properties:
+    description: Highest court in the United States judicial system
+    significance: Interpreted the Fourteenth Amendment in ways that undermined equal
+      protection guarantees
+  associations:
+  - entity_ref: Secure equal legal protection for Black Americans
+    edge_type: blocks
+    confidence: null
+- id: organisation-republican-party
+  name: Republican Party
+  properties:
+    description: American political party

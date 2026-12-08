@@ -1,0 +1,250 @@
+type: belief
+entries:
+- id: concept-erasure-of-origin
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.9
+  valid_from: '1818'
+  description: erasure of origin
+  associations:
+  - entity_ref: Reclaim stolen identity and origin
+    edge_type: blocks
+    confidence: null
+- id: concept-economic-logic-of-human-property
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -1.0
+    arousal: 0.7
+    dominance: -1.0
+  valid_from: '1818'
+  description: economic logic of human property
+  associations:
+  - entity_ref: separation from mother
+    edge_type: motivates
+    confidence: null
+- id: concept-slavery-system
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: -0.7
+    dominance: -0.9
+  valid_from: 1600~
+  description: Slavery system
+  associations:
+  - entity_ref: separation from mother
+    edge_type: causes
+    confidence: null
+  - entity_ref: removal from grandmother
+    edge_type: causes
+    confidence: null
+  - entity_ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Talbot County, Maryland
+    edge_type: at
+    confidence: null
+- id: concept-negro-breaker
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: -0.8
+    dominance: -0.85
+  valid_from: 1800~
+  description: Negro-breaker
+  associations:
+  - entity_ref: Slavery system
+    edge_type: embodies
+    confidence: null
+- id: concept-internalised-the-whip
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.95
+    arousal: -0.7
+    dominance: -0.9
+  valid_from: 1833~
+  description: Internalised the whip
+  associations:
+  - entity_ref: Slavery system
+    edge_type: caused-by
+    confidence: null
+- id: concept-death-of-his-soul
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: -0.9
+    dominance: -1.0
+  valid_from: 1833~
+  description: Death of his soul
+  associations:
+  - entity_ref: Slavery system
+    edge_type: caused-by
+    confidence: null
+- id: concept-physical-resistance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '1834'
+  description: physical resistance
+  associations:
+  - entity_ref: enslavement (internal vs external condition)
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: tyranny
+    edge_type: contradicts
+    confidence: null
+- id: concept-enslavement-internal-vs-external-condition
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.4
+  valid_from: '1834'
+  description: enslavement (internal vs external condition)
+- id: concept-tyranny
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: '1834'
+  description: tyranny
+- id: concept-abolitionism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '1834'
+  description: abolitionism
+- id: concept-garrisonian-abolitionism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1831'
+  description: Garrisonian abolitionism
+  associations:
+  - entity_ref: Escape systemic constraints and maintain intellectual independence
+    edge_type: opposes
+    confidence: null
+- id: concept-fugitive-slave-act
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1793'
+  description: Fugitive Slave Act
+  associations:
+  - entity_ref: Secure personal freedom from legal recapture
+    edge_type: causes
+    confidence: null
+- id: concept-credibility
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1844'
+  description: credibility
+- id: concept-intellectualisation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: 1844~
+  description: intellectualisation
+  associations:
+  - entity_ref: Slavery system
+    edge_type: enables
+    confidence: null
+- id: concept-interracial-intimacy
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 1850~
+  description: Interracial Intimacy
+- id: concept-compartmentalisation-defence-mechanism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1856~
+  description: Compartmentalisation (Defence Mechanism)
+- id: concept-monogamous-marriage
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: -0.2
+    dominance: 0.0
+  valid_from: 1800~
+  description: Monogamous Marriage
+  associations:
+  - entity_ref: Preserve family stability and marital commitment
+    edge_type: contributes-to
+    confidence: null
+- id: concept-interracial-marriage
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1884'
+  description: Interracial marriage
+- id: concept-white-supremacy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -1.0
+    arousal: 0.9
+    dominance: -0.9
+  valid_from: '1600'
+  description: White supremacy
+  associations:
+  - entity_ref: Douglass-Pitts marriage
+    edge_type: blocks
+    confidence: null
+- id: concept-black-community-critical-response
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1884'
+  description: Black community (critical response)
+  associations:
+  - entity_ref: Douglass-Pitts marriage
+    edge_type: blocks
+    confidence: null
+- id: concept-human-rights-universal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.7
+  valid_from: '1884'
+  description: Human rights (universal)
+  associations:
+  - entity_ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: enables
+    confidence: null
+- id: concept-reconstruction
+  description: Reconstruction
+  associations:
+  - entity_ref: Achieve Radical Transformation of American Racial System
+    edge_type: enables
+    confidence: null
+  - entity_ref: Secure political participation rights for Black Americans
+    edge_type: enables
+    confidence: null
+  - entity_ref: Advance economic opportunity for Black Americans
+    edge_type: enables
+    confidence: null

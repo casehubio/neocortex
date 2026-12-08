@@ -1,0 +1,281 @@
+type: place
+entries:
+- id: place-eastern-shore-of-maryland
+  name: Eastern Shore of Maryland
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.8
+  valid_from: '1818'
+  properties:
+    region: Eastern Shore
+    country: United States
+    state: Maryland
+    significance: birthplace of Frederick Douglass
+- id: place-talbot-county-maryland
+  name: Talbot County, Maryland
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.8
+  valid_from: '1818'
+  properties:
+    county: Talbot County
+    state: Maryland
+    country: United States
+    region: Eastern Shore of Maryland
+    significance: specific birthplace of Frederick Douglass
+  associations:
+  - entity_ref: Eastern Shore of Maryland
+    edge_type: located-in
+    confidence: null
+- id: place-lloyd-plantation-house
+  name: Lloyd plantation house
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.9
+    dominance: -0.95
+  valid_from: 1824~
+  properties:
+    type: plantation residence
+    location: Lloyd plantation, Maryland
+    significance: location where Douglass was first consciously registered slavery
+      through traumatic separation from grandmother
+- id: place-baltimore
+  name: Baltimore
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1826~
+  properties:
+    region: Maryland
+    character: urban, literate, anonymity-offering
+  associations:
+  - entity_ref: Achieve literacy and reading ability
+    edge_type: enables
+    confidence: null
+  - entity_ref: Sophia Auld
+    edge_type: at
+    confidence: null
+- id: place-covey-s-farm
+  name: Covey's farm
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1833~
+  valid_until: 1834~
+  properties:
+    owner: Edward Covey
+    location: United States, Southern
+    significance: site of Douglass's transformative resistance
+- id: place-the-barn
+  name: the barn
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 1.0
+    dominance: 0.5
+  valid_from: '1834'
+  properties:
+    location: on Covey's farm
+    significance: setting of the pivotal fight between Douglass and Covey
+- id: place-new-bedford
+  name: New Bedford
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 1787~
+  properties:
+    city: New Bedford
+    state: Massachusetts
+    country: United States
+    description: whaling town with large free Black community
+  associations:
+  - entity_ref: Massachusetts
+    edge_type: located-in
+    confidence: null
+- id: place-massachusetts
+  name: Massachusetts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1788'
+  properties:
+    state: Massachusetts
+    country: United States
+    region: New England
+- id: place-nantucket-island
+  name: Nantucket Island
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.9
+    dominance: 0.5
+  valid_from: '1659'
+  properties:
+    island: Nantucket
+    state: Massachusetts
+    country: United States
+- id: place-the-south
+  name: the South
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1607~
+  properties:
+    region: Southern United States
+    country: United States
+    description: plantation economy based on slavery
+  associations:
+  - entity_ref: Secure political participation rights for Black Americans
+    edge_type: blocks
+    confidence: null
+- id: place-america
+  name: America
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.7
+  valid_from: '1776'
+  properties:
+    country: United States of America
+    context: site of slavery and slave-catchers
+  associations:
+  - entity_ref: White supremacy
+    edge_type: embodies
+    confidence: null
+- id: place-britain
+  name: Britain
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1707'
+  properties:
+    country: United Kingdom
+    context: destination for Douglass's refuge from American slavery laws
+- id: place-rochester
+  name: Rochester
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1856'
+  properties:
+    country: United States
+    region: New York
+- id: place-paris
+  name: Paris
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1884'
+  properties:
+    country: France
+- id: place-new-york
+  name: New York
+  properties:
+    region: northern United States
+    significance: destination of Douglass's escape; site of arrival as a fugitive
+      slave; initial experience of freedom and vulnerability
+- id: place-new-england
+  name: New England
+  properties:
+    region: northeastern United States
+    significance: primary location of Douglass's abolitionist speaking circuit
+- id: place-midwest
+  name: Midwest
+  properties:
+    region: central United States
+    significance: secondary location of Douglass's abolitionist speaking circuit
+- id: place-lynn-massachusetts
+  name: Lynn, Massachusetts
+  properties:
+    location: Massachusetts
+    significance: home where Anna waited with their growing family during Douglass's
+      abolitionist speaking circuit
+- id: place-ireland
+  name: Ireland
+  properties:
+    region: British Isles
+    significance: Location where Douglass lectured and witnessed the Great Famine;
+      site of observation about Irish immigrants' participation in oppression of Black
+      Americans
+  associations:
+  - entity_ref: the Great Famine
+    edge_type: concurrent-with
+    confidence: null
+- id: place-england
+  name: England
+  properties:
+    region: Britain
+    significance: Location where Douglass lectured with great success; part of his
+      British tour
+  associations:
+  - entity_ref: Britain
+    edge_type: located-in
+    confidence: null
+- id: place-scotland
+  name: Scotland
+  properties:
+    region: Britain
+    significance: Location where Douglass lectured during his British tour
+  associations:
+  - entity_ref: Britain
+    edge_type: located-in
+    confidence: null
+- id: place-post-reconstruction-south
+  name: post-Reconstruction South
+  properties:
+    description: Southern region of United States following the Reconstruction era
+    characteristics: '[''systematic disenfranchisement'', ''economic exploitation'',
+      ''epidemic of lynching'']'
+    time_period: late 19th century
+- id: place-cedar-hill
+  name: Cedar Hill
+  properties:
+    description: Frederick Douglass's estate in the Anacostia neighbourhood of Washington,
+      D.C.
+    location: Anacostia, Washington, D.C.
+    significance: Grand house on a hill where Douglass lived in his final years
+  associations:
+  - entity_ref: Anacostia
+    edge_type: located-in
+    confidence: null
+- id: place-washington-d-c
+  name: Washington, D.C.
+  properties:
+    description: Capital city of the United States
+    significance: Location of Cedar Hill and site of Douglass's final residence
+- id: place-anacostia
+  name: Anacostia
+  properties:
+    description: Neighbourhood in Washington, D.C.
+    location: Washington, D.C.
+    significance: Location of Cedar Hill, Douglass's estate
+  associations:
+  - entity_ref: Washington, D.C.
+    edge_type: located-in
+    confidence: null
+- id: place-new-york-city
+  name: New York City
+  properties:
+    description: Major city in New York

@@ -1,0 +1,129 @@
+{
+  "total_orphans": 16,
+  "passages_checked": 12,
+  "gap_entities_found": 35,
+  "edges_added": 50,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-004",
+      "total_entities": 8,
+      "gap_entities": [
+        "Understand the psychology of oppression and human empathy"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain inner freedom and psychological autonomy despite enslavement",
+        "Secure conditional promise of freedom by age twenty-five"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 8,
+      "gap_entities": [
+        "Achieve actual freedom from enslavement",
+        "Achieve economic self-sufficiency",
+        "Develop intellectual capacity and engage in intellectual discourse",
+        "Resist and challenge systemic injustice",
+        "Build stable partnership with Anna Murray",
+        "Understand the nature and meaning of freedom"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 19,
+      "gap_entities": [
+        "Escape systemic constraints and maintain intellectual independence"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 9,
+      "gap_entities": [
+        "Sustain family stability and security amid public activism"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 7,
+      "gap_entities": [
+        "Silence internal voices of trauma and self-doubt"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 7,
+      "gap_entities": [
+        "Advance political abolitionism and constitutional reinterpretation",
+        "Preserve personal safety and avoid arrest",
+        "Process survivor's guilt and justify non-participation",
+        "Manage moral ambiguity and conflicting principles without compromising integrity"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 20,
+      "gap_entities": [
+        "Monogamous Marriage"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 7,
+      "gap_entities": [
+        "Force moral reckoning with slavery as the core issue of the war",
+        "Achieve personal dignity through willingness to fight",
+        "Support sons' military service as historical necessity",
+        "Defend against the existential contradiction of Black patriotism",
+        "Establish moral authority through testimony and embodied witness against slavery",
+        "Achieve Radical Transformation of American Racial System"
+      ],
+      "edges_added": 8
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 9,
+      "gap_entities": [
+        "Secure equal treatment and fair conditions for Black soldiers",
+        "Establish moral authority through testimony and embodied witness against slavery",
+        "Achieve structural transformation of American possibility and thought",
+        "Navigate tension between principle and pragmatism in pursuit of justice",
+        "Sustain coalition-based political movement for racial justice"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-021",
+      "total_entities": 9,
+      "gap_entities": [
+        "Maintain dignity and composure amid intellectual and social disparities",
+        "Prove Through Existence That Impossible Achievements Are Attainable"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-022",
+      "total_entities": 11,
+      "gap_entities": [
+        "Maintain intellectual partnership and philosophical discourse",
+        "Maintain public advocacy for Black rights despite systematic revocation",
+        "Articulate and expose the truth about slavery",
+        "Preserve moral authority and voice for future generations",
+        "Maintain physical resilience and presence"
+      ],
+      "edges_added": 6
+    }
+  ]
+}

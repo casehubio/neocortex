@@ -1,0 +1,962 @@
+type: current-state
+entries:
+- id: mood-0299
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.1
+  recent_context: 'Mood during 1818-1825: Early childhood under grandmother''s care;
+    warm maternal memory followed by mother''s death and removal from family. Low
+    dominance (complete powerlessness), moderate pleasure from maternal bond memory,
+    low arousal in rural isolation.'
+  timestamp: 1818-1825
+- id: mood-0300
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during 1825-1833: Plantation labor, systematic dehumanization
+    under Lloyd and Thomas Auld. Severe constraint of agency, increasing arousal from
+    awareness of injustice, crushing dominance through enforced obedience.'
+  timestamp: 1825-1833
+- id: mood-0301
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1833-1835: Year with Edward Covey; physical brutality,
+    near-complete psychological breakdown (''death of soul''). Extreme arousal from
+    trauma, minimal pleasure, slight rise in dominance only after physical resistance
+    moment.'
+  timestamp: 1833-1835
+- id: mood-0302
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1835-1838: Escape period; heightened uncertainty, planning,
+    risk-taking. Moderate pleasure from regained agency, sustained high arousal from
+    danger, elevated dominance from self-directed action.'
+  timestamp: 1835-1838
+- id: mood-0303
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1838-1845: New Bedford freedom, early antislavery work.
+    Pleasure from actual freedom and intellectual community, arousal from political
+    engagement, dominance from voice and recognition.'
+  timestamp: 1838-1845
+- id: mood-0304
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during 1845-1860: Public intellectual and abolitionist leader;
+    international tours, publications. High pleasure from meaningful work and intellectual
+    partnership, sustained arousal from political urgency, strong dominance from earned
+    authority.'
+  timestamp: 1845-1860
+- id: mood-0305
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1860-1895: Post-Civil War: federal office, continued
+    advocacy. Moderate pleasure from achievement and reduced persecution threat, lower
+    arousal from transformed political landscape, strong dominance from established
+    position.'
+  timestamp: 1860-1895
+- id: mood-0306
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1818-1824 (Infancy to separation): Systemic separation
+    from mother and grandmother; initial terror upon realizing grandmother''s disappearance;
+    powerlessness as fundamental condition of enslavement'
+  timestamp: 1818-1824 (Infancy to separation)
+- id: mood-0307
+  mood:
+    pleasure: 0.15
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during 1824-1838 (Childhood to adolescence under Thomas Auld):
+    Sustained physical and psychological control; intellectualization beginning to
+    emerge as coping mechanism; recognition of systemic dehumanization'
+  timestamp: 1824-1838 (Childhood to adolescence under Thomas Auld)
+- id: mood-0308
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1838-1845 (Escape and early freedom): Possibility of
+    selfhood; rising arousal from newfound agency; existential risk from fugitive
+    status; emerging moral authority'
+  timestamp: 1838-1845 (Escape and early freedom)
+- id: mood-0309
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during 1845-1860s (Public testimony and abolitionism): Channeling
+    trauma into intellectual and moral authority; high arousal from public vulnerability
+    and risk; dominance through testimony that contradicts slavery''s logic'
+  timestamp: 1845-1860s (Public testimony and abolitionism)
+- id: mood-0310
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1861-1865 (Civil War and expansion of freedom): Vindication
+    of moral convictions; shift from resistance to participation in transformation;
+    witnessing same separations inflicted on others; dominance through influence on
+    Union policy'
+  timestamp: 1861-1865 (Civil War and expansion of freedom)
+- id: mood-0311
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 1826-1833 (Auld as distant master): Auld maintains
+    control over Douglass during the Baltimore period with minimal direct conflict;
+    dominance unquestioned but not seriously tested.'
+  timestamp: 1826-1833 (Auld as distant master)
+- id: mood-0312
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1833-1836 (Reclamation and escalation): Auld''s anxiety
+    rises upon discovering Douglass''s intellectual development; reclaims him and
+    delegates his ''breaking'' to Covey; dominance increasingly defensive.'
+  timestamp: 1833-1836 (Reclamation and escalation)
+- id: mood-0313
+  mood:
+    pleasure: 0.15
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1836-1838 (Failed control): Auld''s authority erodes
+    as Douglass resists, escapes, and proves unkillable by Covey; Auld''s decisions
+    become reactive rather than commanding.'
+  timestamp: 1836-1838 (Failed control)
+- id: mood-0314
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.4
+  recent_context: 'Mood during 1838-1846 (Negotiated endgame): Auld accepts conditional
+    freedom offers and eventual purchase; shift from mastery to transaction suggests
+    fatigue and pragmatic acceptance of reduced control.'
+  timestamp: 1838-1846 (Negotiated endgame)
+- id: mood-0315
+  mood:
+    pleasure: 0.05
+    arousal: 0.95
+    dominance: 0.95
+  recent_context: 'Mood during Covey''s farm (1833-1834): Edward Covey operates at
+    the apex of tyrannical control. His days are structured around maximising physical
+    exhaustion and psychological terror. High arousal from constant surveillance and
+    strategic violence; maximum dominance through the institutionalised authority
+    to brutalize. Minimal pleasure—his satisfaction derives purely from the exercise
+    of power itself.'
+  timestamp: Covey's farm (1833-1834)
+- id: mood-0316
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.0
+  recent_context: 'Mood during 1818-1838 (enslavement in America): Total subjugation;
+    forced family separation; constant threat of violence. America as the site of
+    absolute powerlessness and systematic dehumanization.'
+  timestamp: 1818-1838 (enslavement in America)
+- id: mood-0317
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1838-1855 (early freedom & activism in America): Newfound
+    agency through narrative and speech; growing visibility as abolitionist; persistent
+    danger and social exclusion; cautious optimism mixed with awareness of entrenched
+    opposition.'
+  timestamp: 1838-1855 (early freedom & activism in America)
+- id: mood-0318
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1855-1865 (pre-Civil War advocacy in America): Intense
+    activism and moral urgency; growing recognition but continued marginalization;
+    frustration with gradualism and political compromise; fear regarding loved ones''
+    safety.'
+  timestamp: 1855-1865 (pre-Civil War advocacy in America)
+- id: mood-0319
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1865-1880 (Reconstruction & post-Reconstruction America):
+    Brief moments of political influence (government positions); escalating disillusionment
+    as Reconstruction collapses; growing awareness that formal emancipation did not
+    translate to genuine freedom; mounting weariness.'
+  timestamp: 1865-1880 (Reconstruction & post-Reconstruction America)
+- id: mood-0320
+  mood:
+    pleasure: 0.15
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1880-1895 (late life in America): Hard-won respectability
+    alongside deeper isolation; defiant stands (interracial marriage) met with vicious
+    backlash; clarity about America''s unchanging commitment to white supremacy; profound
+    weariness after fifty years of struggle.'
+  timestamp: 1880-1895 (late life in America)
+- id: mood-0321
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1850s-early 1860s (Pre-Douglass): Exiled revolutionary
+    intellectual in Paris; engaged in journalism and translation work; politically
+    displaced but intellectually active'
+  timestamp: 1850s-early 1860s (Pre-Douglass)
+- id: mood-0322
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1860s-1870s (Douglass relationship): Intellectually
+    stimulated by Douglass collaboration; experiencing intimate connection and creative
+    partnership; but structurally dependent on his choices'
+  timestamp: 1860s-1870s (Douglass relationship)
+- id: mood-0323
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during 1877-1884 (Decline and aftermath): Devastated by Douglass''s
+    marriage to Helen Pitts; sense of betrayal and abandonment; high emotional distress;
+    powerlessness'
+  timestamp: 1877-1884 (Decline and aftermath)
+- id: mood-0324
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1826-1829 (early Baltimore, pre-literacy): Separation
+    from biological family, but relief from rural isolation; Sophia Auld''s initial
+    kindness generates cautious hope; condition of enslavement still dominant but
+    urban environment less suffocating'
+  timestamp: 1826-1829 (early Baltimore, pre-literacy)
+- id: mood-0325
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1829-1833 (literacy awakening): Intense hunger for
+    knowledge; exhilaration at intellectual access; growing awareness of consciousness
+    itself; anxiety as literacy reveals the horror of enslavement; mounting tension
+    as enslavers perceive threat'
+  timestamp: 1829-1833 (literacy awakening)
+- id: mood-0326
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 1833-1836 (Eastern Shore exile): Despair and brutalization
+    under Thomas Auld and later Edward Covey; loss of Baltimore''s comparative freedoms;
+    physical and psychological trauma; simmering rage'
+  timestamp: 1833-1836 (Eastern Shore exile)
+- id: mood-0327
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1836-1838 (return to Baltimore): Cautious restoration
+    of agency through caulking work and wage-earning; reunion with literacy community
+    and Anna Murray; calculated pragmatism regarding Auld''s conditional freedom offer;
+    mounting anticipation of escape'
+  timestamp: 1836-1838 (return to Baltimore)
+- id: mood-0328
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1880s-early marriage: Early years of marriage with
+    intellectual partnership, but heightened arousal from public controversy and social
+    ostracism; pleasure from alignment with partner''s vision'
+  timestamp: 1880s-early marriage
+- id: mood-0329
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1890s-mature partnership: Sustained engagement in professional
+    work at Recorder of Deeds; moderate pleasure from intellectual collaboration,
+    but chronic low-level stress from social hostility; increased dominance through
+    professional agency'
+  timestamp: 1890s-mature partnership
+- id: mood-0330
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1861-1863 (Early Civil War): High arousal from both
+    opportunity (Black military service) and existential dread (sons in danger); moderate
+    dominance as Douglass leverages rhetoric but cannot control outcomes; sustained
+    pleasure from alignment of conviction with historical moment.'
+  timestamp: 1861-1863 (Early Civil War)
+- id: mood-0331
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1863-1865 (Middle-to-Late War): Increased dominance
+    as Black recruitment gains traction and his advocacy proves consequential; arousal
+    remains high but tempered by acceptance of sacrifice; pleasure rises as principles
+    materialize into action.'
+  timestamp: 1863-1865 (Middle-to-Late War)
+- id: mood-0332
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1865-1870 (Immediate Post-War): Pleasure diminishes
+    as Reconstruction betrayals emerge; dominance drops as white America reasserts
+    control; arousal remains moderate as Douglass processes the psychological lessons
+    of war and confronts systemic resistance to Black equality.'
+  timestamp: 1865-1870 (Immediate Post-War)
+- id: mood-0333
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1838-1845: Early marriage to Frederick Douglass; building
+    family and home in Massachusetts despite precarious circumstances of a fugitive
+    slave''s wife'
+  timestamp: 1838-1845
+- id: mood-0334
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 1845-1847: Separation from Frederick during his British
+    exile; managing household and children alone; anxiety about recapture and reunion'
+  timestamp: 1845-1847
+- id: mood-0335
+  mood:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during 1847-1882: Reunited with Frederick; raising three sons;
+    maintaining stable domestic life while Frederick achieved prominence; underlying
+    tension of secondary status'
+  timestamp: 1847-1882
+- id: mood-0336
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1882-1884: Frederick''s remarriage to Helen Pitts Douglass;
+    public scandal and hurt; loss of spousal role and primary partner status'
+  timestamp: 1882-1884
+- id: mood-0337
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1845-1846 (arrival and early experience): Relief at
+    escape from immediate threat, but heightened arousal from sustained performance
+    requirement and unresolved grief about those left behind. Moderate dominance—freed
+    from racial subjugation but constrained by audience expectations.'
+  timestamp: 1845-1846 (arrival and early experience)
+- id: mood-0338
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1846-1847 (after purchase of freedom): Increased dominance
+    through legal personhood acquired, but pleasure tempered by awareness of the purchased
+    nature of this freedom. Arousal lowered as physical threat diminishes, but cognitive
+    dissonance about the terms of his liberation.'
+  timestamp: 1846-1847 (after purchase of freedom)
+- id: mood-0339
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1847-1859 (extended British residence, pre-Harper''s
+    Ferry): Weariness dominates despite material comfort. Rising arousal as internal
+    conflict intensifies between safety and solidarity with the American struggle.
+    Dominance decreases—Britain''s safety increasingly feels like complicity with
+    distance from the fight.'
+  timestamp: 1847-1859 (extended British residence, pre-Harper's Ferry)
+- id: mood-0340
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during Aaron Anthony (active period: ~1800s-1826): Overseer
+    at Lloyd plantation; exercised authority through violence; maintained dual role
+    as probable biological father and enslaver. High dominance through violence; arousal
+    from power dynamics; pleasure constrained by moral vacuum of his position.'
+  timestamp: 'Aaron Anthony (active period: ~1800s-1826)'
+- id: mood-0341
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during In Douglass''s memory and rhetoric: Douglass''s retrospective
+    interpretation: Aaron Anthony as symbol of slavery''s corrupting brutality. Extreme
+    arousal (trauma/indignation); zero dominance (Douglass powerless as child witness);
+    minimal pleasure (moral revulsion).'
+  timestamp: In Douglass's memory and rhetoric
+- id: mood-0342
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1838-1860 (Early marriage, Rochester settlement): Relative
+    stability and domestic partnership; Anna provides security while Frederick''s
+    public prominence grows. Pleasure from companionship tempered by emerging intellectual
+    distance.'
+  timestamp: 1838-1860 (Early marriage, Rochester settlement)
+- id: mood-0343
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1860-1876 (Intellectual divergence, Assing influence):
+    Increasing strain as Frederick''s intellectual life expands through relationships
+    Anna cannot fully access. High arousal from unspoken tension; reduced pleasure
+    in marital intimacy; dominance low as Anna absorbs emotional distance without
+    resistance.'
+  timestamp: 1860-1876 (Intellectual divergence, Assing influence)
+- id: mood-0344
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1876-1882 (Final years of marriage): Resignation and
+    endurance. Anna has accepted the gulf; Frederick maintains the marriage through
+    duty rather than engagement. Mood characterized by quiet persistence rather than
+    active connection.'
+  timestamp: 1876-1882 (Final years of marriage)
+- id: mood-0345
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during pre-1826 (Douglass''s early childhood with Betsy):
+    Betsy Bailey provides secure, competent maternal care in her cabin on the plantation
+    edge. The child experiences safety, nurturance, and uncomplicated love despite
+    the enslaved context. Low arousal reflects relative stability; low dominance reflects
+    the constrained agency of an enslaved grandmother.'
+  timestamp: pre-1826 (Douglass's early childhood with Betsy)
+- id: mood-0346
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 1826 (The removal/separation): Betsy Bailey walks her
+    grandson to the Lloyd plantation house and leaves him there. For the child, this
+    is experienced as abandonment and terror. For Betsy, this likely reflects acute
+    anguish masked by duty—high arousal from the emotional weight of separation, minimal
+    dominance over the circumstances that force this act.'
+  timestamp: 1826 (The removal/separation)
+- id: mood-0347
+  mood:
+    pleasure: 0.6
+    arousal: 0.85
+    dominance: 0.75
+  recent_context: 'Mood during 1829-1835 (Early activism and founding The Liberator):
+    Moral clarity and purposefulness; high emotional intensity from crusading against
+    slavery; emerging sense of movement leadership and influence'
+  timestamp: 1829-1835 (Early activism and founding The Liberator)
+- id: mood-0348
+  mood:
+    pleasure: 0.65
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 1835-1845 (Consolidation of Garrisonian movement):
+    Confidence in movement building; energized by recruitment of voices like Douglass;
+    sustained moral righteousness; growing institutional power'
+  timestamp: 1835-1845 (Consolidation of Garrisonian movement)
+- id: mood-0349
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.75
+  recent_context: 'Mood during 1845-1860 (Expansion and schism tensions): Persistent
+    conviction but complicated by ideological rifts within abolitionism; defensive
+    posture against rival strategies; undiminished certainty but increasing friction'
+  timestamp: 1845-1860 (Expansion and schism tensions)
+- id: mood-0350
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 1847-1860 (Early Rochester years): Founding The North
+    Star, establishing household stability, building intellectual community; high
+    agency and productive engagement balanced with the vigilance required for a fugitive
+    slave in a border state.'
+  timestamp: 1847-1860 (Early Rochester years)
+- id: mood-0351
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1860-1877 (Mid-to-late Rochester residency): Consolidating
+    influence, hosting international visitors, navigating post-Civil War reconstruction;
+    more secure but with shifting political landscape and reduced novelty.'
+  timestamp: 1860-1877 (Mid-to-late Rochester residency)
+- id: mood-0352
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1877-1895 (Final Rochester years): Aging in place,
+    maintaining legacy, reflected in the massive cross-racial funeral attendance;
+    shift toward symbolic presence and historical reflection rather than urgent activism.'
+  timestamp: 1877-1895 (Final Rochester years)
+- id: mood-0353
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.1
+  recent_context: 'Mood during Pre-Reconstruction (pre-1865): Goal exists as urgent
+    moral imperative and impossible dream under slavery; high arousal from injustice
+    and moral urgency, minimal pleasure or dominance—the goal itself is a vision of
+    liberation rather than a present reality.'
+  timestamp: Pre-Reconstruction (pre-1865)
+- id: mood-0354
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Reconstruction Era (1865-1877): Goal becomes partially
+    actionable through political participation and legal protections; pleasure from
+    progress, sustained arousal from ongoing struggle, emerging sense of agency (dominance)
+    through voting rights and participation.'
+  timestamp: Reconstruction Era (1865-1877)
+- id: mood-0355
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.15
+  recent_context: 'Mood during Post-Reconstruction through early-to-mid 20th century
+    (1877-1950s): Severe regression and persistent oppression despite constitutional
+    amendments; low pleasure as gains are rolled back, sustained arousal from injustice,
+    minimal dominance as systemic barriers reassert themselves.'
+  timestamp: Post-Reconstruction through early-to-mid 20th century (1877-1950s)
+- id: mood-0356
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during Civil Rights Era and beyond (1950s-present): Goal remains
+    partially realized with ongoing activism and legal victories; moderate pleasure
+    from incremental progress, reduced but persistent arousal as deep systemic inequalities
+    remain visible, modest dominance as institutions are gradually reformed.'
+  timestamp: Civil Rights Era and beyond (1950s-present)
+- id: mood-0357
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during publication and immediate aftermath (1845-1846): The
+    Narrative achieves rapid success, selling thousands of copies and elevating Douglass''s
+    credibility and reach. High arousal reflects the intensity of abolitionist momentum
+    and public attention; high dominance reflects reclamation of narrative control
+    and intellectual authority; pleasure reflects validation and tangible impact on
+    the movement.'
+  timestamp: publication and immediate aftermath (1845-1846)
+- id: mood-0358
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1840-1850 (childhood, formative separations): Childhood
+    marked by father''s vulnerability to recapture, enforced separation to Britain,
+    and the ambient anxiety of a fugitive household. Periods of reunion mixed with
+    underlying dread.'
+  timestamp: 1840-1850 (childhood, formative separations)
+- id: mood-0359
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1850-1865 (adolescence through Civil War): Coming of
+    age during the heightening abolition movement and Civil War. Identity increasingly
+    anchored in purposeful action against slavery rather than reactive fear.'
+  timestamp: 1850-1865 (adolescence through Civil War)
+- id: mood-0360
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during 1840-1850: Early childhood marked by father''s increasing
+    prominence and danger; family stability disrupted by abolitionist activities and
+    flight to Britain; awareness of precarity and moral urgency'
+  timestamp: 1840-1850
+- id: mood-0361
+  mood:
+    pleasure: 0.45
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during 1850-1860: Adolescence spent navigating father''s return
+    and continued activism; wrestling with inherited mission while developing own
+    identity; witnessing siblings'' varied responses to family legacy'
+  timestamp: 1850-1860
+- id: mood-0362
+  mood:
+    pleasure: 0.5
+    arousal: 0.55
+    dominance: 0.55
+  recent_context: 'Mood during 1860-1870: Early adulthood during Civil War and Reconstruction;
+    some agency in choosing own path; tension between continuing father''s work and
+    establishing independent identity'
+  timestamp: 1860-1870
+- id: mood-0363
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1844-1850: Childhood marked by father''s increasing
+    public prominence and 1845 departure. Pride in paternal legacy mixed with anxiety
+    about abandonment and uncertainty about family stability. Limited agency as dependent
+    child.'
+  timestamp: 1844-1850
+- id: mood-0364
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.35
+  recent_context: 'Mood during 1850-1865: Adolescence during height of abolitionist
+    movement. Household energized by cause but emotionally strained by father''s sustained
+    absences and focus on public work. Ambivalence about own role and identity.'
+  timestamp: 1850-1865
+- id: mood-0365
+  mood:
+    pleasure: 0.5
+    arousal: 0.55
+    dominance: 0.45
+  recent_context: 'Mood during 1865-1875: Post-Civil War period. Some relief from
+    separations and uncertainty, but navigating identity as son of famous emancipator
+    in Reconstruction era. Growing autonomy but persistent comparison to siblings
+    and father.'
+  timestamp: 1865-1875
+- id: mood-0366
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1797-1811 (Harriet Bailey''s lifetime): Enslaved mother
+    at Lloyd plantation, separated from infant son by plantation practice, constrained
+    ability to protect or nurture, living under total domination with rare moments
+    of connection permitted with her child.'
+  timestamp: 1797-1811 (Harriet Bailey's lifetime)
+- id: mood-0367
+  mood:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.0
+  recent_context: 'Mood during 1811 (Death and its aftermath): Death removes presence
+    entirely; young Douglass receives news with emotional flatness—the institutional
+    environment has already begun training him to suppress grief.'
+  timestamp: 1811 (Death and its aftermath)
+- id: mood-0368
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1818-1824 (Douglass infancy at Lloyd): Separation from
+    mother Harriet Bailey at infancy; raised by grandmother Betsy Bailey in marginal
+    plantation space. Survival-focused, unstable attachments, awareness of powerlessness
+    in face of systematic family dissolution.'
+  timestamp: 1818-1824 (Douglass infancy at Lloyd)
+- id: mood-0369
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.15
+  recent_context: 'Mood during 1824-1826 (Early childhood at Lloyd): Childhood in
+    grandmother''s cabin; formation of earliest memories and awareness of enslavement;
+    observation of plantation hierarchy; growing consciousness of own status as owned
+    property without family protection.'
+  timestamp: 1824-1826 (Early childhood at Lloyd)
+- id: mood-0370
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1841-1845 (Douglass''s emergence as abolitionist speaker):
+    High energy, moral urgency, and hope from gaining platform; constrained dominance
+    due to operating within white-led organizational structures and facing constant
+    hostility'
+  timestamp: 1841-1845 (Douglass's emergence as abolitionist speaker)
+- id: mood-0371
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1845-1850 (Narrative publication and international
+    impact): Validation through circulation (11,000+ copies); sustained arousal from
+    relentless speaking circuit; growing but still limited influence over movement
+    strategy'
+  timestamp: 1845-1850 (Narrative publication and international impact)
+- id: mood-0372
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1850-1860 (Douglass as movement monument): Ambivalent
+    satisfaction: sought-after presence across abolitionist spaces, but tension between
+    demand for his testimony and desire for strategic agency; rising voice in movement
+    leadership'
+  timestamp: 1850-1860 (Douglass as movement monument)
+- id: mood-0373
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1880s-1890s (emergence of coordinated anti-lynching
+    work): High urgency and moral outrage in response to accelerating lynch violence;
+    low pleasure due to the horror of the subject matter; low dominance reflecting
+    the asymmetry of power between activists and institutional forces'
+  timestamp: 1880s-1890s (emergence of coordinated anti-lynching work)
+- id: mood-0374
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.4
+  recent_context: 'Mood during 1890s-1900s (Wells''s investigative phase, Douglass''s
+    late oratory): Sustained engagement with evidence-gathering and moral persuasion;
+    some increase in pleasure from efficacy of counter-narrative; still constrained
+    dominance due to legal and social opposition'
+  timestamp: 1890s-1900s (Wells's investigative phase, Douglass's late oratory)
+- id: mood-0375
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.45
+  recent_context: 'Mood during Early 1900s (The Lessons of the Hour, broader dissemination):
+    Moderate pleasure from documented impact on public discourse; sustained arousal
+    from ongoing violence; slight increase in dominance through accumulated institutional
+    visibility and international attention'
+  timestamp: Early 1900s (The Lessons of the Hour, broader dissemination)
+- id: mood-0376
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during slavery-system-operation: The system maintains constant
+    vigilance and coercion. High arousal reflects the perpetual threat apparatus required
+    to sustain the institution. Dominance is near-absolute for enslavers, near-zero
+    for enslaved. Pleasure is minimal for enslaved persons; any satisfaction derives
+    from momentary resistance or psychological survival.'
+  timestamp: slavery-system-operation
+- id: mood-0377
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 1840-1850: Early childhood marked by father''s public
+    prominence but physical absence during British exile and speaking tours; awareness
+    of danger that necessitated separation; pride mixed with confusion and longing'
+  timestamp: 1840-1850
+- id: mood-0378
+  mood:
+    pleasure: 0.45
+    arousal: 0.55
+    dominance: 0.5
+  recent_context: 'Mood during 1850-1860: Adolescence during father''s increased abolitionist
+    work; education and intellectual formation; responsibility as daughter of famous
+    activist; complex identity between private family and public legacy'
+  timestamp: 1850-1860
+- id: mood-0379
+  mood:
+    pleasure: 0.5
+    arousal: 0.45
+    dominance: 0.55
+  recent_context: 'Mood during 1860-1870: Post-Civil War period; maturation into adulthood;
+    potential for establishing own identity separate from father''s shadow; involvement
+    in family legacy and reform movements'
+  timestamp: 1860-1870
+- id: mood-0380
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.0
+  recent_context: 'Mood during separation-event: Traumatic severance of maternal bond;
+    infant/young child experiencing loss of primary attachment figure with no agency
+    or understanding. Extreme arousal from distress, complete absence of control or
+    autonomy.'
+  timestamp: separation-event
+- id: mood-0381
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during post-separation-childhood: Lingering grief and disorientation;
+    awareness of maternal absence without narrative closure. Occasional relief in
+    substitute caregiving relationships, but persistent hypervigilance about further
+    losses.'
+  timestamp: post-separation-childhood
+- id: mood-0382
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1841-1845 (Douglass era in Massachusetts): Massachusetts
+    as refuge for fugitive slaves: provides livelihood and community (antislavery
+    movement in New Bedford) but generates persistent threat anxiety. The state''s
+    official position against slavery contrasts with federal fugitive slave laws,
+    creating precarious safety. High arousal from constant surveillance risk; low
+    dominance as federal power overrides state protection.'
+  timestamp: 1841-1845 (Douglass era in Massachusetts)
+- id: mood-0383
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1850-1860 (Pre-Civil War advocacy): High moral urgency
+    and passionate advocacy, but structural powerlessness against entrenched slavery
+    and political compromise. Frustration at gradualism.'
+  timestamp: 1850-1860 (Pre-Civil War advocacy)
+- id: mood-0384
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1861-1865 (Civil War and Emancipation): Conflict and
+    momentum simultaneously—moral victories (Emancipation Proclamation) amid continued
+    institutional barriers. Heightened engagement but uncertain outcomes.'
+  timestamp: 1861-1865 (Civil War and Emancipation)
+- id: mood-0385
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1865-1877 (Reconstruction era): Brief institutional
+    gains (Black codes rejected, voting rights granted) followed by systematic reversal
+    under Johnson and Redemption. Arousal from active struggle, low dominance due
+    to institutional hostility.'
+  timestamp: 1865-1877 (Reconstruction era)
+- id: mood-0386
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during pre-literacy-and-enslavement: Enslaved state: awareness
+    of bondage but limited intellectual tools to conceptualize escape. High frustration,
+    low agency.'
+  timestamp: pre-literacy-and-enslavement
+- id: mood-0387
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during literacy-acquisition-phase: Discovering reading and
+    reason as instruments of liberation. Exhilaration mixed with danger—knowledge
+    is forbidden, heightening both joy and risk.'
+  timestamp: literacy-acquisition-phase
+- id: mood-0388
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during intellectual-independence-consolidation: Mental freedom
+    achieved through exercising reason. Confidence building toward physical escape.
+    Sense of internal autonomy despite external chains.'
+  timestamp: intellectual-independence-consolidation
+- id: mood-0389
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during escape-and-beyond: Physical freedom realized. High
+    sense of agency and self-determination. Purpose crystallized around protecting
+    and extending this freedom for others.'
+  timestamp: escape-and-beyond
+- id: mood-0390
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.0
+  recent_context: 'Mood during tyranny-as-experienced-concept: The subjective state
+    of being under tyranny: acute distress, constant threat activation, complete loss
+    of agency and control'
+  timestamp: tyranny-as-experienced-concept
+- id: mood-0391
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during tyranny-confronted-through-resistance: The moment of
+    physical/psychological resistance: terror mixed with agency recovery, heightened
+    activation, partial reclamation of power'
+  timestamp: tyranny-confronted-through-resistance
+- id: mood-0392
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1831-1840 (emergence and consolidation): Radical moral
+    clarity; uncompromising stance against slavery; energized by certainty of absolute
+    right; constrained by resistance from political establishment'
+  timestamp: 1831-1840 (emergence and consolidation)
+- id: mood-0393
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1840-1850 (integration of diverse voices): Internal
+    tensions as formerly enslaved speakers gain prominence; excitement of expanding
+    reach; anxiety about ideological control; occasional defensive rigidity'
+  timestamp: 1840-1850 (integration of diverse voices)
+- id: mood-0394
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1880s (Douglass-Pitts marriage era): Public controversy
+    and scandal surrounding the marriage; Douglass responds with wit and defiance;
+    personal commitment to autonomy meets intense social opposition'
+  timestamp: 1880s (Douglass-Pitts marriage era)
+- id: mood-0395
+  mood:
+    pleasure: 0.0
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during white-supremacy-as-structural-force: The system maintains
+    high structural dominance and generates arousal through enforcement of racial
+    hierarchy, while producing pleasure only for those positioned within its in-group'
+  timestamp: white-supremacy-as-structural-force
+- id: mood-0396
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during encountering-resistance-douglass: When confronted by
+    acts of transgression (interracial marriage), white supremacy experiences threat
+    to dominance; those resisting it experience high arousal but low pleasure due
+    to social consequences'
+  timestamp: encountering-resistance-douglass
+- id: mood-0397
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during pre-Douglass-discovery: The Columbian Orator exists
+    as a pedagogical text in circulation, fulfilling its intended didactic purpose
+    with modest reach and conventional usage.'
+  timestamp: pre-Douglass-discovery
+- id: mood-0398
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during post-Douglass-encounter: The text''s latent potential
+    is activated through Douglass''s transformation of it into an instrument of intellectual
+    and spiritual emancipation, dramatically amplifying its cultural significance.'
+  timestamp: post-Douglass-encounter

@@ -1,0 +1,1680 @@
+type: goal
+entries:
+- id: goal-reclaim-stolen-identity-and-origin
+  name: Reclaim stolen identity and origin
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass chooses 14 February as his birthday—'an act of self-creation
+    that carried both defiance and sorrow. The defiance was in claiming what had been
+    stolen.' He experiences 'persistent, low-grade grief about this throughout his
+    life' stemming from the systematic erasure of his birth date.
+- id: goal-understand-and-intellectually-process-systemic-trauma
+  name: Understand and intellectually process systemic trauma
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Regarding his probable enslavement by his biological father: ''The
+    analytical frame was genuine...by generalising his experience into an argument,
+    he could discuss the most intimate violation of his life without exposing the
+    raw hurt beneath it. The intellectualisation was effective and persistent; it
+    became his signature mode of coping.'''
+- id: goal-preserve-memory-of-maternal-love-and-connection
+  name: Preserve memory of maternal love and connection
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: 'Despite seeing his mother only briefly at night, he retained visceral
+    memory: ''He remembered the shape of her presence more than her face — the warmth
+    of her body, the feeling of safety that surrounded her arrival.'' This selective
+    memory-keeping reflects effort to preserve what the system sought to destroy.'
+- id: goal-escape-the-cycle-of-systematic-dehumanization
+  name: Escape the cycle of systematic dehumanization
+  confidence_origin: SPECULATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage documents how the system deliberately 'break[s] you
+    once, and after that, the breaking is just the weather.' Douglass's survival of
+    separations from mother and grandmother, and his later intellectual work, suggest
+    a drive to transcend this normalized trauma.
+- id: goal-resist-emotional-suppression-and-honor-grief
+  name: Resist emotional suppression and honor grief
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Upon his mother's death, he felt flatness and later recognized that
+    'the flatness itself was the wound. He had been trained out of grief by the systematic
+    prevention of attachment, and the success of that training horrified him more
+    than the grief would have.' This recognition signals resistance to emotional erasure.
+- id: goal-understand-the-structural-nature-of-slavery-s-violence
+  name: Understand the structural nature of slavery's violence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass formed 'his first theory about the structure of the world
+    he inhabited' — recognizing that violence was 'systematic' and 'not a failure
+    of the system but its operating principle.' This understanding became 'the foundation
+    of Douglass's later political analysis.'
+- id: goal-establish-an-unshakeable-moral-conviction-against-slavery-s-
+  name: Establish an unshakeable moral conviction against slavery's evil
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'The beating ''crystallised Douglass''s first moral conviction:
+    that what he had witnessed was evil.'' This conviction was ''pre-theoretical''
+    and possessed ''absolute'' certainty, existing prior to intellectual frameworks.'
+  dependencies:
+  - ref: Understand the structural nature of slavery's violence
+    edge_type: requires
+- id: goal-report-suffering-accurately-as-moral-argument
+  name: Report suffering accurately as moral argument
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Douglass defended graphic descriptions of violence as 'not rhetorical
+    devices' but 'memories,' asserting that 'his entire project — his speeches, his
+    writing, his political career — rested on the premise that his suffering was real
+    and that reporting it accurately was both necessary and sufficient as moral argument.'
+  dependencies:
+  - ref: Maintain authenticity and integrity in public testimony
+    edge_type: decomposes-into
+- id: goal-acquire-sophisticated-language-to-articulate-systemic-analys
+  name: Acquire sophisticated language to articulate systemic analysis
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The young Frederick 'did not articulate this analysis — it would
+    take years of reflection and the acquisition of language sophisticated enough
+    to frame it — but the raw data was stored.'
+  dependencies:
+  - ref: Acquire sophisticated language to articulate systemic analysis
+    edge_type: enables
+  - ref: Establish an unshakeable moral conviction against slavery's evil
+    edge_type: contributes-to
+- id: goal-maintain-authenticity-and-integrity-in-public-testimony
+  name: Maintain authenticity and integrity in public testimony
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'When accused of ''emotional excess'' and ''manipulating audiences
+    with graphic descriptions,'' Douglass ''responded with a fury that was partly
+    righteous and partly defensive: the descriptions were not rhetorical devices.
+    They were memories.'' The accusation struck ''at the core of his identity.'''
+- id: goal-achieve-literacy-and-reading-ability
+  name: Achieve literacy and reading ability
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: He wanted to read with a hunger that was physical — a drive that
+    consumed his attention and organised his behaviour around a single goal with an
+    intensity he had not previously experienced. He traded bread for lessons from
+    white children in the streets of Baltimore, carried a copy of Webster's spelling
+    book hidden in his clothing, and practised writing by copying the letters on the
+    prows of ships in the harbour.
+  dependencies:
+  - ref: Achieve actual freedom from enslavement
+    edge_type: enables
+  - ref: Participate as equal in intellectual and social spheres
+    edge_type: requires
+- id: goal-master-rhetorical-and-argumentative-skills
+  name: Master rhetorical and argumentative skills
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'One dialogue depicted a conversation between a master and a slave
+    in which the slave systematically demolished every argument for slavery... It
+    gave him something he had never possessed: a model of resistance through language.
+    If you could think clearly and speak well, you could dismantle the system that
+    held you, not by overpowering it but by exposing its irrationality.'
+  dependencies:
+  - ref: Establish an unshakeable moral conviction against slavery's evil
+    edge_type: enables
+- id: goal-preserve-capacity-for-trust-in-human-nature-despite-systemic
+  name: Preserve capacity for trust in human nature despite systemic corruption
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: By understanding the mechanism, he maintained the belief that her
+    cruelty was systemic rather than personal — a belief that preserved his capacity
+    for trust in human nature even as specific humans failed him.
+- id: goal-navigate-provisional-trust-amid-contradictory-evidence
+  name: Navigate provisional trust amid contradictory evidence
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He wanted to trust her. He was afraid to trust her. He compromised
+    by trusting her provisionally, maintaining an internal readiness for the kindness
+    to be revoked that would become one of his permanent psychological features.
+  dependencies:
+  - ref: Preserve capacity for trust in human nature despite systemic corruption
+    edge_type: contributes-to
+- id: goal-resist-enslaver-authority-through-non-compliance
+  name: Resist enslaver authority through non-compliance
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Douglass was openly contemptuous of Auld's authority; he dawdled
+    at tasks, allowed the horse to bolt, looked Auld in the eye with an expression
+    communicating inferiority; persistent resistance of a person who decided obedience
+    is not owed
+- id: goal-demonstrate-that-physical-resistance-against-oppression-is-p
+  name: Demonstrate that physical resistance against oppression is possible
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: His body simply would not submit. He grabbed Covey by the throat
+    and held him. The two men fought for nearly two hours... Douglass had demonstrated
+    that [resistance] was not [impossible].
+  dependencies:
+  - ref: Assert and prove humanity through public testimony and speech
+    edge_type: contributes-to
+- id: goal-promote-black-military-service-and-armed-resistance-during-t
+  name: Promote Black military service and armed resistance during the Civil War
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'His later advocacy for Black military service during the Civil
+    War drew directly on this conviction: a people unwilling to fight for their own
+    freedom could not expect others to grant it.'
+  dependencies:
+  - ref: Build abolitionist movement based on the principle that tyranny is not invincible
+    edge_type: contributes-to
+- id: goal-build-abolitionist-movement-based-on-the-principle-that-tyra
+  name: Build abolitionist movement based on the principle that tyranny is not invincible
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: This insight — that tyranny rested on the tyrant's ability to maintain
+    the belief in his own invincibility — became the structural spine of Douglass's
+    abolitionism. The system was not invincible. It merely needed to be shown that
+    it could be fought.
+- id: goal-achieve-actual-freedom-from-enslavement
+  name: Achieve actual freedom from enslavement
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: He was not free. He would not be free for another four years. But
+    he knew, from that moment forward, that his freedom was a question of circumstance
+    rather than nature, and that the circumstance could be changed.
+  dependencies:
+  - ref: Achieve intellectual independence and autonomy
+    edge_type: requires
+  - ref: Understand the nature and meaning of freedom
+    edge_type: enables
+  - ref: Build stable partnership with Anna Murray
+    edge_type: contributes-to
+- id: goal-understand-the-psychological-mechanics-of-tyrannical-power
+  name: Understand the psychological mechanics of tyrannical power
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'A theory of mind about enslavers: Covey''s power was psychological,
+    not physical. He was not stronger than Douglass. He was feared. When the fear
+    was broken, the power was broken.'
+  dependencies:
+  - ref: Establish an unshakeable moral conviction against slavery's evil
+    edge_type: enables
+  - ref: Preserve capacity for trust in human nature despite systemic corruption
+    edge_type: enables
+  - ref: Build abolitionist movement based on the principle that tyranny is not invincible
+    edge_type: enables
+- id: goal-cultivate-physical-courage-as-foundation-for-psychological-w
+  name: Cultivate physical courage as foundation for psychological wholeness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The association between physical courage and psychological wholeness
+    — the belief that the act of resistance, regardless of its practical outcome,
+    was itself therapeutic, restoring an internal architecture that oppression had
+    collapsed.
+  dependencies:
+  - ref: Assert and prove humanity through public testimony and speech
+    edge_type: contributes-to
+- id: goal-understand-human-psychology-and-collective-action-dynamics
+  name: Understand human psychology and collective action dynamics
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'The failure forced a revision that he found painful: shared interest
+    was not sufficient for collective action... For the rest of his life, he would
+    distinguish between people who shared his goals and people who would take risks
+    to achieve them.'
+  dependencies:
+  - ref: Build collective trust and solidarity among enslaved people
+    edge_type: enables
+  - ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: enables
+- id: goal-maintain-inner-freedom-and-psychological-autonomy-despite-en
+  name: Maintain inner freedom and psychological autonomy despite enslavement
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The capacity to maintain a surface compliance while nurturing an
+    inner agenda — to be, in his own phrase, a slave in form while remaining free
+    in mind — had become his primary survival tool.
+  dependencies:
+  - ref: Preserve capacity for trust in human nature despite systemic corruption
+    edge_type: requires
+  - ref: Escape via forged passes and northward travel by canoe
+    edge_type: enables
+- id: goal-escape-via-forged-passes-and-northward-travel-by-canoe
+  name: Escape via forged passes and northward travel by canoe
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: The plan involved forging protection passes — documents that free
+    Black people carried to prove their status — and travelling north by canoe along
+    the Chesapeake Bay. Five enslaved men were involved... Someone betrayed the plot.
+    On the morning of the planned escape, Thomas Auld arrived with armed men.
+  dependencies:
+  - ref: Escape via forged passes and northward travel by canoe
+    edge_type: contributes-to
+  - ref: Secure conditional promise of freedom by age twenty-five
+    edge_type: contributes-to
+- id: goal-build-collective-trust-and-solidarity-among-enslaved-people
+  name: Build collective trust and solidarity among enslaved people
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Five enslaved men were involved, and Douglass trusted each of them...
+    He assumed that the shared desire for freedom would override the terror of capture.
+  dependencies:
+  - ref: Escape via forged passes and northward travel by canoe
+    edge_type: requires
+- id: goal-secure-conditional-promise-of-freedom-by-age-twenty-five
+  name: Secure conditional promise of freedom by age twenty-five
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: 'Instead, he sent Douglass back to Baltimore, to Hugh Auld, with
+    the vague promise that if Douglass behaved well, he might be freed at twenty-five.
+    The promise was almost certainly insincere, but Douglass... accepted it with a
+    pragmatism that was itself a coping strategy: believe the promise long enough
+    to reach Baltimore, then plan again.'
+- id: goal-demonstrate-that-slavery-is-maintained-through-systematic-ig
+  name: Demonstrate that slavery is maintained through systematic ignorance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The multiplication itself was evidence for his theory that slavery
+    was maintained by ignorance. Each person who learned to read was a crack in the
+    system.
+  dependencies:
+  - ref: Demonstrate that slavery is maintained through systematic ignorance
+    edge_type: contributes-to
+- id: goal-achieve-economic-self-sufficiency
+  name: Achieve economic self-sufficiency
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'In Baltimore as a caulker, Douglass ''earned wages'' and his ''partial
+    economic autonomy was both gratifying and maddening: it demonstrated that he could
+    support himself.'' The work provided him ''a measure of economic agency that plantation
+    life had never offered.'''
+  dependencies:
+  - ref: Resist and challenge systemic injustice
+    edge_type: enables
+- id: goal-develop-intellectual-capacity-and-engage-in-intellectual-dis
+  name: Develop intellectual capacity and engage in intellectual discourse
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass joined the East Baltimore Mental Improvement Society 'with
+    characteristic intellectual hunger.' He later entered 'literary and political
+    circles' as his 'public world expanded,' demonstrating sustained commitment to
+    intellectual engagement.
+  dependencies:
+  - ref: Resist and challenge systemic injustice
+    edge_type: enables
+  - ref: Develop public speaking platform and anti-slavery advocacy career
+    edge_type: enables
+- id: goal-resist-and-challenge-systemic-injustice
+  name: Resist and challenge systemic injustice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His 'sense of injustice, always present, sharpened into something
+    precise and personal' as he realized wage confiscation felt 'like theft rather
+    than the natural order.' He later wrote autobiographies and gave speeches about
+    his experience, suggesting sustained commitment to exposing injustice.
+- id: goal-build-stable-partnership-with-anna-murray
+  name: Build stable partnership with Anna Murray
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Anna arranged the escape and 'arranged for their marriage on 15
+    September 1838.' Douglass 'began his life as a free man, married' after connecting
+    with Anna in New York.
+  dependencies:
+  - ref: Achieve actual freedom from enslavement
+    edge_type: enables
+- id: goal-understand-the-nature-and-meaning-of-freedom
+  name: Understand the nature and meaning of freedom
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Upon arrival in New York, he was 'profoundly uncertain about what
+    freedom actually meant when it had to be lived rather than merely desired.' The
+    passage emphasizes his recognition that 'the difference between a slave and a
+    free man was...nothing more than the willingness to perform freedom convincingly.'
+- id: goal-expose-slavery-s-economic-irrationality-through-empirical-ob
+  name: Expose slavery's economic irrationality through empirical observation
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Douglass observed in New Bedford that 'free labourers — Black and
+    white — were more productive, more prosperous, and more inventive than any plantation
+    workforce.' This empirical foundation 'gave Douglass's abolitionism a practical
+    dimension' and 'fortified his conviction that slavery was not merely immoral but
+    economically irrational.'
+- id: goal-convert-lived-experience-into-articulate-language-for-persua
+  name: Convert lived experience into articulate language for persuasion
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Douglass felt 'the familiar hunger for articulation — the need to
+    convert his experience into language that could reach other people.' He recognized
+    that the podium was his means to 'dismantle an unjust system through the sheer
+    force of articulated truth.'
+  dependencies:
+  - ref: Assert and prove humanity through public testimony and speech
+    edge_type: decomposes-into
+  - ref: Advance the abolitionist movement through authentic testimony
+    edge_type: contributes-to
+- id: goal-abolish-slavery-through-immediate-and-unconditional-action
+  name: Abolish slavery through immediate and unconditional action
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Douglass subscribed to Garrison's *The Liberator* and was 'electrified'
+    by its absolute moral stance that 'slavery was sin' and 'the only moral response
+    was immediate, unconditional abolition.' He accepted a role as agent of the Massachusetts
+    Anti-Slavery Society.
+  dependencies:
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: requires
+  associations:
+  - entity_ref: Expose slavery's economic irrationality through empirical observation
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-assert-and-prove-humanity-through-public-testimony-and-speec
+  name: Assert and prove humanity through public testimony and speech
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The podium was Douglass's 'weapon, his pulpit, and his proof of
+    humanity, all in one.' Every speech was 'simultaneously a political act, a personal
+    assertion' — a demonstration that enslaved people possessed the eloquence and
+    authority that slavery denied them.
+- id: goal-develop-public-speaking-platform-and-anti-slavery-advocacy-c
+  name: Develop public speaking platform and anti-slavery advocacy career
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'After speaking at Nantucket on 11 August 1841, ''Garrison, who
+    was present, immediately recognised what he had: a witness.'' Garrison ''recruited
+    Douglass as an agent of the Massachusetts Anti-Slavery Society,'' which ''gave
+    him a purpose, an income, and a platform.'''
+  dependencies:
+  - ref: Convert lived experience into articulate language for persuasion
+    edge_type: requires
+- id: goal-escape-systemic-constraints-and-maintain-intellectual-indepe
+  name: Escape systemic constraints and maintain intellectual independence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The passage notes that accepting the Garrisonian role 'placed him
+    inside a structure...whose assumptions about his role would eventually become
+    intolerable,' suggesting tension between seeking a platform and resisting constraint.
+    His independent empirical analysis and voice indicate desire for intellectual
+    autonomy.
+- id: goal-establish-intellectual-credibility-and-analytical-authority
+  name: Establish intellectual credibility and analytical authority
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: When Douglass began incorporating political analysis into his speeches
+    — arguments about the Constitution, economic structures, and Northern complicity
+    in slavery — he dared audiences to see him as a thinker rather than merely a sufferer.
+    He escalated by making speeches longer, more analytical, and more confrontational.
+  dependencies:
+  - ref: Be recognized as an intellectual equal within the abolitionist movement
+    edge_type: contributes-to
+  - ref: Advance the abolitionist movement through authentic testimony
+    edge_type: contributes-to
+- id: goal-refuse-subjugation-and-maintain-dignity-despite-oppressive-c
+  name: Refuse subjugation and maintain dignity despite oppressive constraints
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Douglass's refusal to submit to violence paralleled his earlier
+    fight with Covey — a consistent pattern of non-submission. He continued speaking
+    with a broken hand, treating silence as slavery and violence as an unacceptable
+    silencer. The passage notes 'his value to the movement was his body's experience,
+    not his mind's analysis' and he resisted this dehumanization.
+  associations:
+  - entity_ref: Sustain family stability and security amid public activism
+    edge_type: opposes
+    confidence: null
+- id: goal-develop-nuanced-understanding-of-white-abolitionist-ideology
+  name: Develop nuanced understanding of white abolitionist ideology and complicity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: His theory of mind about white abolitionists developed through these
+    years from initial gratitude to nuanced understanding. He learned that opposition
+    to slavery did not equal belief in Black equality and catalogued with forensic
+    precision how white abolitionists held contradictory beliefs simultaneously —
+    treating his excellence as an exception proving rather than refuting the rule
+    of Black inferiority.
+- id: goal-transcend-the-prescribed-role-of-grateful-fugitive-and-suffe
+  name: Transcend the prescribed role of grateful fugitive and sufferer
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Douglass recognized he was expected to narrate, not analyse; to
+    describe suffering, not theorize about systems. He ''began to chafe'' at the habituated
+    pattern and questioned: ''Was he liberating himself through speech, or was he
+    performing his enslavement for white consumption?'' He escalated by exceeding
+    the boundaries of his assigned role, risking the anxiety of his Garrisonian leadership.'
+  dependencies:
+  - ref: Convert lived experience into articulate language for persuasion
+    edge_type: requires
+- id: goal-contribute-substantive-political-analysis-to-abolitionist-di
+  name: Contribute substantive political analysis to abolitionist discourse
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'When Douglass began incorporating political analysis into speeches
+    — arguments about the Constitution, economic structures, and complicity of Northern
+    industry in Southern slavery — his white colleagues grew uncomfortable. John Collins
+    advised him: ''Give us the facts. We will take care of the philosophy,'' which
+    Douglass recognized as offensive dehumanization but could not challenge without
+    endangering his position.'
+  dependencies:
+  - ref: Develop nuanced understanding of white abolitionist ideology and complicity
+    edge_type: requires
+- id: goal-be-recognized-as-an-intellectual-equal-within-the-abolitioni
+  name: Be recognized as an intellectual equal within the abolitionist movement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass recognized that white abolitionists were uncomfortable
+    when his eloquence exceeded expectations for a former slave. His excellence was
+    treated as an exception confirming Black inferiority rather than refuting it.
+    The Garrisonian leadership watched with 'increasing anxiety' as their most effective
+    speaker exceeded assigned boundaries.
+- id: goal-sustain-family-stability-and-security-amid-public-activism
+  name: Sustain family stability and security amid public activism
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Anna waited at home in Lynn, Massachusetts, with their growing family,
+    bearing 'the anxiety of his absences and his injuries with a stoicism that masked
+    fear.' The tension between Douglass's commitment to speaking and his family's
+    need for his presence and safety is implicitly managed through their domestic
+    arrangement.
+- id: goal-continue-speaking-publicly-despite-physical-violence-and-dan
+  name: Continue speaking publicly despite physical violence and danger
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Douglass was attacked by mobs in Indiana and had his right hand
+    broken by a club-wielding assailant, yet continued speaking with his hand in a
+    sling. The passage states: ''speaking was freedom, silence was enslavement, and
+    therefore he would speak regardless of the consequences.'' He treated violence
+    as an unacceptable attempt to silence him.'
+  associations:
+  - entity_ref: Refuse subjugation and maintain dignity despite oppressive constraints
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Sustain family stability and security amid public activism
+    edge_type: opposes
+    confidence: null
+- id: goal-advance-the-abolitionist-movement-through-authentic-testimon
+  name: Advance the abolitionist movement through authentic testimony
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The book's 'impact on the abolitionist movement was immense — here
+    was testimony that could not be dismissed as second-hand, fictional, or exaggerated.'
+    Douglass chose to publish despite knowing it made him a target, reasoning 'that
+    the credibility the book would provide was worth the risk of recapture.'
+- id: goal-accept-calculated-personal-risk-for-greater-truth-and-justic
+  name: Accept calculated personal risk for greater truth and justice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass knew publishing 'made him a target' because 'Thomas Auld
+    still legally owned him, and the book provided a roadmap for anyone seeking to
+    recapture him. He published anyway.' The decision was described as 'an act of
+    courage calibrated against terror.'
+  dependencies:
+  - ref: Ensure truth is preserved as the foundation of his credibility
+    edge_type: requires
+- id: goal-ensure-truth-is-preserved-as-the-foundation-of-his-credibili
+  name: Ensure truth is preserved as the foundation of his credibility
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass was driven by 'the need to prove that his story was true
+    because truth was the only weapon he trusted.' The Narrative's power came from
+    its specificity — naming names, places, dates, slaveholders, and acts of violence.
+- id: goal-maintain-family-relationships-despite-systemic-threats
+  name: Maintain family relationships despite systemic threats
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: In August 1845, 'Douglass sailed for Britain... He was leaving Anna,
+    leaving his children — Lewis, Frederick Jr., Charles, and Rosetta — leaving the
+    life he had built in Massachusetts.' The departure was forced by recapture risk,
+    echoing 'the separations of his enslaved childhood.'
+- id: goal-secure-personal-freedom-from-legal-recapture
+  name: Secure personal freedom from legal recapture
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: The Fugitive Slave Act 'was still in force, Thomas Auld still legally
+    owned him.' With each book copy sold, 'the probability of recapture increased.'
+    Friends urged him to leave the country, and 'in August 1845, he sailed for Britain'
+    as a tactical retreat necessitated by this threat.
+  dependencies:
+  - ref: Understand the nature and meaning of freedom
+    edge_type: requires
+  - ref: Maintain family relationships despite systemic threats
+    edge_type: enables
+  - ref: Thomas Auld
+    edge_type: requires
+  - ref: Advance human rights through pragmatic political action
+    edge_type: enables
+- id: goal-extend-the-reach-and-translation-of-his-testimony-internatio
+  name: Extend the reach and translation of his testimony internationally
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The Narrative 'was translated into French and Dutch' and 'sold 11,000
+    copies in its first three years,' indicating widespread international dissemination
+    of his testimony.
+- id: goal-escape-racial-threat-and-experience-freedom-of-movement
+  name: Escape racial threat and experience freedom of movement
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: For the first time in his life, Douglass experienced what it meant
+    to move through the world without the constant background computation of racial
+    threat. He could sit in a first-class railway carriage without being ejected.
+    He could eat in a hotel dining room without being stared at. He could walk into
+    a bookshop and be treated as a customer rather than a curiosity.
+  associations:
+  - entity_ref: Britain
+    edge_type: at
+    confidence: null
+- id: goal-leverage-british-moral-sentiment-to-apply-political-pressure
+  name: Leverage British moral sentiment to apply political pressure on America
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: If British moral superiority could be converted into political pressure
+    on America, he would perform the role of grateful refugee with the same skill
+    he had brought to performing the role of eloquent former slave on the abolitionist
+    circuit. The performance was conscious, controlled, and effective.
+  dependencies:
+  - ref: Leverage British moral sentiment to apply political pressure on America
+    edge_type: requires
+- id: goal-build-solidarity-across-oppressed-groups-through-shared-expe
+  name: Build solidarity across oppressed groups through shared experience
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: In Ireland, he witnessed the Great Famine and was deeply affected.
+    The suffering of the Irish poor — the starvation, the dispossession, the contempt
+    of the landlord class — resonated with his own experience of systemic oppression,
+    and he drew explicit parallels in his speeches.
+  associations:
+  - entity_ref: Ireland
+    edge_type: at
+    confidence: null
+  - entity_ref: Resist and challenge systemic injustice
+    edge_type: pursues
+    confidence: null
+- id: goal-advance-human-rights-through-pragmatic-political-action
+  name: Advance human rights through pragmatic political action
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The decision reflected a pattern that would define his mature politics:
+    principle tempered by practicality, the willingness to accept imperfect means
+    in service of non-negotiable ends. He would take his freedom however he could
+    get it and fight the system from a position of safety rather than from a position
+    of vulnerability.'
+  dependencies:
+  - ref: Human rights (universal)
+    edge_type: requires
+- id: goal-understand-the-psychology-of-oppression-and-human-empathy
+  name: Understand the psychology of oppression and human empathy
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The observation was painful because it contradicted a theory of
+    mind he wanted to believe — that people who had suffered would naturally sympathise
+    with others who suffered... Suffering, he was forced to conclude, did not automatically
+    produce empathy. The conclusion darkened his view of human nature without destroying
+    his commitment to human rights.
+  dependencies:
+  - ref: Understand the psychological mechanics of tyrannical power
+    edge_type: contributes-to
+  - ref: Preserve capacity for trust in human nature despite systemic corruption
+    edge_type: enables
+  associations:
+  - entity_ref: Build solidarity across oppressed groups through shared experience
+    edge_type: contradicts
+    confidence: null
+- id: goal-maintain-emotional-authenticity-while-performing-strategic-p
+  name: Maintain emotional authenticity while performing strategic public roles
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The performance was conscious, controlled, and effective — and the
+    awareness that he was performing, that his freedom in Britain was contingent on
+    his willingness to be useful to British political agendas, produced a weariness
+    that he confided only in letters to close friends.
+  dependencies:
+  - ref: Leverage British moral sentiment to apply political pressure on America
+    edge_type: requires
+- id: goal-heal-from-trauma-of-slavery-through-freedom-of-movement-and-
+  name: Heal from trauma of slavery through freedom of movement and social acceptance
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: His body continued to prepare for attacks that did not come, and
+    the gap between his physiological responses and his actual circumstances was itself
+    a source of data about the depth of the damage slavery had inflicted. He was free
+    in Britain. His nervous system did not know it yet.
+  dependencies:
+  - ref: Escape racial threat and experience freedom of movement
+    edge_type: requires
+- id: goal-achieve-intellectual-independence-and-autonomy
+  name: Achieve intellectual independence and autonomy
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Douglass's entire life had been a struggle for autonomy — the right
+    to think his own thoughts, speak his own words, make his own decisions. For the
+    first time, Douglass controlled his own platform. The autonomy was not just professionally
+    important; it was existentially constitutive.
+  dependencies:
+  - ref: Silence internal voices of trauma and self-doubt
+    edge_type: enables
+- id: goal-control-editorial-voice-and-content-without-external-constra
+  name: Control editorial voice and content without external constraint
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: He chose the topics, wrote the editorials, hired the correspondents,
+    and answered the critics without anyone's permission. The paper was his voice
+    in print — not mediated, not supervised, not constrained by what a white sponsor
+    thought a Black speaker should say.
+  dependencies:
+  - ref: Achieve intellectual independence and autonomy
+    edge_type: enables
+  - ref: Control editorial voice and content without external constraint
+    edge_type: decomposes-into
+  - ref: Silence internal voices of trauma and self-doubt
+    edge_type: enables
+- id: goal-escape-institutional-and-intellectual-subordination
+  name: Escape institutional and intellectual subordination
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'He was not willing to exchange one form of intellectual subordination
+    for another. Garrison''s expectation that Douglass would remain a Garrisonian
+    was structurally identical to Hugh Auld''s expectation that Douglass would remain
+    a slave: it denied his right to independent judgment.'
+- id: goal-build-self-identity-independent-of-external-approval
+  name: Build self-identity independent of external approval
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Douglass was building an identity that did not depend on anyone
+    else's approval or institutional affiliation, and the building was itself the
+    point. Each issue of the paper was proof that he could think, write, and lead
+    independently — proof directed... at himself.
+  dependencies:
+  - ref: Develop public speaking platform and anti-slavery advocacy career
+    edge_type: enables
+  - ref: Control editorial voice and content without external constraint
+    edge_type: requires
+  - ref: Achieve actual freedom from enslavement
+    edge_type: enables
+  - ref: Silence internal voices of trauma and self-doubt
+    edge_type: enables
+- id: goal-advance-political-abolitionism-and-constitutional-reinterpre
+  name: Advance political abolitionism and constitutional reinterpretation
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Douglass came to believe that the Constitution could be read as
+    an anti-slavery document and that political engagement — voting, running for office,
+    working within the system — was not compromise but strategy.
+  associations:
+  - entity_ref: Escape institutional and intellectual subordination
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Navigate tension between principle and pragmatism in pursuit of justice
+    edge_type: associated-with
+    confidence: null
+- id: goal-silence-internal-voices-of-trauma-and-self-doubt
+  name: Silence internal voices of trauma and self-doubt
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Each issue of the paper was proof directed... against the internal
+    voice that still whispered, in the cadences of Edward Covey's violence and Thomas
+    Auld's contempt, that he was nothing.
+- id: goal-physically-distance-self-from-garrison-s-sphere-of-influence
+  name: Physically distance self from Garrison's sphere of influence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Instead, he moved to Rochester, New York — safely distant from Garrison's
+    Boston — and launched *The North Star* on 3 December 1847.
+  dependencies:
+  - ref: Escape institutional and intellectual subordination
+    edge_type: enables
+- id: goal-avoid-complicity-in-violence-despite-moral-necessity
+  name: Avoid complicity in violence despite moral necessity
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Douglass could not embrace Brown''s violent strategy despite admiring
+    his moral clarity: ''Douglass — who had seen enough violence to last several lifetimes
+    — could not embrace a strategy that guaranteed more of it.'' He refused to participate
+    in the Harper''s Ferry raid.'
+  dependencies:
+  - ref: Distinguish moral rightness from practical wisdom
+    edge_type: decomposes-into
+- id: goal-preserve-personal-safety-and-avoid-arrest
+  name: Preserve personal safety and avoid arrest
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.95'
+  evidence_basis: 'Following Brown''s arrest: ''Douglass, who had been aware of Brown''s
+    plans but had refused to participate, fled to Canada and then to Britain to avoid
+    arrest as a co-conspirator. The flight was prudent — he almost certainly would
+    have been convicted.'''
+  associations:
+  - entity_ref: Avoid complicity in violence despite moral necessity
+    edge_type: associated-with
+    confidence: null
+- id: goal-process-survivor-s-guilt-and-justify-non-participation
+  name: Process survivor's guilt and justify non-participation
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'Douglass experienced persistent guilt for surviving while Brown
+    died: ''The survivor''s guilt was real and persistent, surfacing in speeches and
+    letters for years afterward in the form of excessive praise for Brown''s courage
+    — praise that was sincere but also compensatory, an attempt to close the gap between
+    what Douglass believed and what Douglass did.'''
+  dependencies:
+  - ref: Manage moral ambiguity and conflicting principles without compromising integrity
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Navigate tension between principle and pragmatism in pursuit of justice
+    edge_type: associated-with
+    confidence: null
+- id: goal-distinguish-moral-rightness-from-practical-wisdom
+  name: Distinguish moral rightness from practical wisdom
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The core of Douglass''s internal conflict: he believed Brown was
+    ''right about the moral urgency of ending slavery'' but ''wrong about the method.''
+    He maintained this distinction even after Brown''s execution, praising him as
+    ''one of the most heroic men who ever lived'' while maintaining the raid was ''a
+    failure, an egregious failure.'''
+- id: goal-maintain-intellectual-partnership-and-philosophical-discours
+  name: Maintain intellectual partnership and philosophical discourse
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Douglass engaged in sophisticated philosophical discussions with
+    Assing about Hegel and Feuerbach at a level 'that few of his American associates
+    could match,' indicating sustained pursuit of intellectually intimate companionship
+    unavailable in his marriage to Anna.
+  dependencies:
+  - ref: Articulate and expose the truth about slavery
+    edge_type: enables
+- id: goal-preserve-family-stability-and-marital-commitment
+  name: Preserve family stability and marital commitment
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Douglass 'valued his family, valued his marriage, and was not willing
+    to destroy either' despite Assing's expectation that he would leave Anna. He remained
+    married to Anna until her death in 1882.
+  associations:
+  - entity_ref: Maintain intellectual partnership and philosophical discourse
+    edge_type: contradicts
+    confidence: null
+- id: goal-avoid-public-scandal-and-maintain-social-respectability
+  name: Avoid public scandal and maintain social respectability
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Douglass refused to publicly acknowledge his relationship with Assing
+    because 'a society that treated interracial intimacy as scandal' would not tolerate
+    such a union. He maintained compartmentalization to avoid 'confronting' incompatible
+    needs.
+  dependencies:
+  - ref: Maintain intellectual partnership and philosophical discourse
+    edge_type: blocks
+  - ref: Monogamous Marriage
+    edge_type: requires
+- id: goal-compartmentalize-public-and-private-identities
+  name: Compartmentalize public and private identities
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: Douglass 'kept his public and private selves rigorously separate,
+    maintaining a domestic life with Anna...and an intellectual life with Assing...without
+    allowing the two to interact or compete.' This was 'protective' against having
+    to integrate incompatible needs.
+  dependencies:
+  - ref: Avoid integration of conflicting relationship needs
+    edge_type: decomposes-into
+- id: goal-sustain-public-abolitionist-career-and-prominence
+  name: Sustain public abolitionist career and prominence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Anna 'endured his long absences with a steadiness that made his
+    public career possible,' and Douglass's 'intellectual evolution' and engagement
+    with constitutional arguments consumed his working life, indicating career advancement
+    was a sustained goal.
+- id: goal-avoid-integration-of-conflicting-relationship-needs
+  name: Avoid integration of conflicting relationship needs
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: 'The ''refusal was protective: integration would have required confronting
+    the fact that his needs exceeded what any single relationship could provide, and
+    that the system of marriage as he understood it...could not accommodate the full
+    range of his human connections.'''
+- id: goal-establish-black-citizenship-through-military-service
+  name: Establish Black citizenship through military service
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Douglass argued that ''A people who had fought for their own freedom
+    could not be denied citizenship.'' His recruitment efforts were framed as existential:
+    ''Black military service, Douglass argued, would transform the status of Black
+    people in America.'''
+  dependencies:
+  - ref: Establish Black citizenship through military service
+    edge_type: contributes-to
+  - ref: Abolish slavery through immediate and unconditional action
+    edge_type: contributes-to
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: contributes-to
+- id: goal-force-moral-reckoning-with-slavery-as-the-core-issue-of-the-
+  name: Force moral reckoning with slavery as the core issue of the war
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Douglass immediately saw what many refused to see: ''the war was
+    about slavery.'' He attacked Lincoln''s framing with his oratory: ''To fight against
+    slaveholders, without fighting against slavery, is but a half-hearted business,
+    and paralyzes the hands engaged in it.'''
+  dependencies:
+  - ref: Abolish slavery through immediate and unconditional action
+    edge_type: contributes-to
+  - ref: Establish Black citizenship through military service
+    edge_type: contributes-to
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: contributes-to
+- id: goal-achieve-personal-dignity-through-willingness-to-fight
+  name: Achieve personal dignity through willingness to fight
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The passage connects Douglass''s argument about Black military
+    service to ''the lesson of the Covey fight: dignity required the willingness to
+    fight.'' This reflects a core personal philosophy spanning his life.'
+  dependencies:
+  - ref: Establish Black citizenship through military service
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Edward Covey
+    edge_type: inspired-by
+    confidence: null
+- id: goal-support-sons-military-service-as-historical-necessity
+  name: Support sons' military service as historical necessity
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Douglass''s sons Lewis and Charles were among the first to enlist.
+    ''He managed the terror through the same intellectualisation that had served him
+    since childhood: he framed their service as historically necessary, as proof of
+    Black courage, as the price of citizenship.'''
+  dependencies:
+  - ref: Achieve personal dignity through willingness to fight
+    edge_type: contributes-to
+  - ref: Establish Black citizenship through military service
+    edge_type: contributes-to
+- id: goal-defend-against-the-existential-contradiction-of-black-patrio
+  name: Defend against the existential contradiction of Black patriotism
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Douglass faced 'the central paradox of Black American patriotism'
+    — asking people to die for a nation that denied them rights. He managed this psychological
+    tension through intellectualization, framing service as necessary while acknowledging
+    the deeper devastation of the contradiction.
+  dependencies:
+  - ref: Support sons' military service as historical necessity
+    edge_type: enables
+- id: goal-secure-equal-treatment-and-fair-conditions-for-black-soldier
+  name: Secure equal treatment and fair conditions for Black soldiers
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Douglass publicly criticised the administration's treatment of Black
+    soldiers — lower pay, fewer promotions, the threat of execution by the Confederacy
+    for any Black soldier captured in combat.
+  dependencies:
+  - ref: Secure political participation rights for Black Americans
+    edge_type: decomposes-into
+- id: goal-establish-moral-authority-through-testimony-and-embodied-wit
+  name: Establish moral authority through testimony and embodied witness against slavery
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Douglass wielded moral authority — the authority of testimony, of
+    suffering made articulate, of a life that embodied the case against slavery.
+  dependencies:
+  - ref: Force moral reckoning with slavery as the core issue of the war
+    edge_type: enables
+  - ref: Influence political action toward justice through moral pressure
+    edge_type: enables
+  associations:
+  - entity_ref: Slavery system
+    edge_type: contradicts
+    confidence: null
+- id: goal-influence-political-action-toward-justice-through-moral-pres
+  name: Influence political action toward justice through moral pressure
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The tension between them was productive — Lincoln moved further
+    than he would have without Douglass's pressure, and Douglass understood political
+    constraints better for having seen Lincoln navigate them.
+  dependencies:
+  - ref: Secure political participation rights for Black Americans
+    edge_type: contributes-to
+  - ref: Advance abolitionist and reform causes through public speaking and writing
+    edge_type: requires
+  - ref: Achieve structural transformation of American possibility and thought
+    edge_type: contributes-to
+- id: goal-achieve-structural-transformation-of-american-possibility-an
+  name: Achieve structural transformation of American possibility and thought
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: Douglass felt, in that moment, that something had genuinely changed
+    — not just politically but structurally, in the architecture of what was thinkable
+    in America.
+  dependencies:
+  - ref: Advance justice through political institutions rather than violent revolution
+    edge_type: decomposes-into
+- id: goal-establish-genuine-respect-based-relationship-with-political-
+  name: Establish genuine respect-based relationship with political power
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The willingness to disagree was, for Douglass, the strongest evidence
+    of respect. It meant Lincoln took him seriously enough to argue with him.
+  dependencies:
+  - ref: Influence political action toward justice through moral pressure
+    edge_type: enables
+- id: goal-navigate-tension-between-principle-and-pragmatism-in-pursuit
+  name: Navigate tension between principle and pragmatism in pursuit of justice
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: Douglass understood political constraints better for having seen
+    Lincoln navigate them — but it was also genuinely frustrating.
+  dependencies:
+  - ref: Distinguish moral rightness from practical wisdom
+    edge_type: requires
+  - ref: Influence political action toward justice through moral pressure
+    edge_type: contributes-to
+- id: goal-advance-justice-through-political-institutions-rather-than-v
+  name: Advance justice through political institutions rather than violent revolution
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: had he trusted too much? Had he confused Lincoln's pragmatism with
+    commitment? The mourning was tinged with self-reproach... Douglass carried them,
+    unresolved, through the decades of disappointment that followed.
+  dependencies:
+  - ref: Secure political participation rights for Black Americans
+    edge_type: decomposes-into
+- id: goal-sustain-coalition-based-political-movement-for-racial-justic
+  name: Sustain coalition-based political movement for racial justice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Lincoln's death might kill the political project Lincoln had been
+    building... that depended on Lincoln's unique ability to hold together a coalition
+    of radical Republicans, moderate Unionists, and reluctant border-state Democrats.
+    Andrew Johnson, Lincoln's successor, was a white supremacist who systematically
+    dismantled the machinery of Reconstruction.
+  dependencies:
+  - ref: Advance justice through political institutions rather than violent revolution
+    edge_type: enables
+- id: goal-fund-frederick-s-escape-to-freedom
+  name: Fund Frederick's escape to freedom
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: She had funded his escape, followed him north, married him within
+    days of his arrival in New York
+  dependencies:
+  - ref: Build and maintain domestic infrastructure supporting public career
+    edge_type: requires
+- id: goal-build-and-maintain-domestic-infrastructure-supporting-public
+  name: Build and maintain domestic infrastructure supporting public career
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She ran the household in Lynn, in Rochester, in Washington, D.C...
+    built the domestic infrastructure that made his public career possible... manage
+    a household, grow a garden, preserve food, sew clothing, and maintain the material
+    conditions of daily life
+  dependencies:
+  - ref: Achieve self-liberation and intellectual achievement
+    edge_type: enables
+- id: goal-raise-five-children-with-competence-and-stability
+  name: Raise five children with competence and stability
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She raised five children largely alone during Douglass's long speaking
+    tours
+  dependencies:
+  - ref: Build and maintain domestic infrastructure supporting public career
+    edge_type: decomposes-into
+- id: goal-manage-household-finances-during-scarcity
+  name: Manage household finances during scarcity
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She managed the finances when money was scarce
+  dependencies:
+  - ref: Build and maintain domestic infrastructure supporting public career
+    edge_type: decomposes-into
+- id: goal-maintain-dignity-and-composure-amid-intellectual-and-social-
+  name: Maintain dignity and composure amid intellectual and social disparities
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She endured his absences, his fame, his complicated relationships
+    with other women, and the growing intellectual gulf between them with a dignity
+    that some observers mistook for passivity... The humiliation, if she felt it,
+    was never expressed publicly
+  dependencies:
+  - ref: Sustain partnership through shared history and mutual dependence
+    edge_type: contributes-to
+  - ref: Preserve Intellectual and Moral Authority Within Political Establishment
+    edge_type: enables
+- id: goal-sustain-partnership-through-shared-history-and-mutual-depend
+  name: Sustain partnership through shared history and mutual dependence
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The love was real, grounded in shared history, mutual dependence,
+    and the irreplaceable bond of people who had risked everything together
+- id: goal-achieve-self-liberation-and-intellectual-achievement
+  name: Achieve self-liberation and intellectual achievement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: His public narrative was a story of individual genius, self-liberation,
+    and intellectual achievement
+- id: goal-advance-abolitionist-and-reform-causes-through-public-speaki
+  name: Advance abolitionist and reform causes through public speaking and writing
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Douglass's world expanded relentlessly — from plantation to podium,
+    from abolitionist circuit to international stage, from newspaper editor to presidential
+    advisor
+  dependencies:
+  - ref: Achieve self-liberation and intellectual achievement
+    edge_type: decomposes-into
+  - ref: End Racial Violence and Lynching
+    edge_type: decomposes-into
+- id: goal-seek-intellectual-companionship-and-literary-partnership
+  name: Seek intellectual companionship and literary partnership
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: The relationship with Ottilie Assing was partly a consequence of
+    the literacy gap — Assing offered what Anna could not
+- id: goal-achieve-full-self-awareness-regarding-domestic-relationships
+  name: Achieve full self-awareness regarding domestic relationships and obligations
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: His theory of mind was blunt when turned toward his own domestic
+    arrangements... The silence is itself a kind of testimony about the limits of
+    his self-awareness in the domain where it mattered most
+  dependencies:
+  - ref: Seek intellectual companionship and literary partnership
+    edge_type: requires
+- id: goal-participate-as-equal-in-intellectual-and-social-spheres
+  name: Participate as equal in intellectual and social spheres
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: When guests came to the Douglass home — senators, writers, foreign
+    dignitaries, and reformers — Anna served them silently and withdrew... The disparity
+    was not merely intellectual; it was social
+  associations:
+  - entity_ref: Maintain dignity and composure amid intellectual and social disparities
+    edge_type: blocked
+    confidence: null
+- id: goal-construct-and-maintain-genuinely-interracial-democracy
+  name: Construct and maintain genuinely interracial democracy
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Douglass 'had spent his life arguing that such a democracy was possible'
+    and 'watched its construction with an exhilaration tempered by the knowledge that
+    construction was easier than maintenance.'
+  dependencies:
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: requires
+- id: goal-demonstrate-black-people-s-capability-to-hold-positions-of-a
+  name: Demonstrate Black people's capability to hold positions of authority
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He 'accepted political appointments — U.S. Marshal for the District
+    of Columbia, Recorder of Deeds, Minister to Haiti — that his critics saw as patronage
+    and that he defended as evidence that Black people could hold positions of authority.'
+  dependencies:
+  - ref: Construct and maintain genuinely interracial democracy
+    edge_type: contributes-to
+- id: goal-maintain-principled-political-loyalty-to-the-republican-part
+  name: Maintain principled political loyalty to the Republican Party
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: '''He remained loyal to the party of Lincoln, the party that had
+    freed the slaves and passed the Reconstruction amendments, even as the party abandoned
+    its commitment to Black rights.'' His loyalty was ''partly principled (they were
+    still better than the Democrats, whose platform was openly white supremacist)
+    and partly personal.'''
+  associations:
+  - entity_ref: Maintain public advocacy for Black rights despite systematic revocation
+    edge_type: contradicts
+    confidence: null
+- id: goal-secure-personal-status-income-and-political-influence
+  name: Secure personal status, income, and political influence
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: external
+  clarity: '0.8'
+  evidence_basis: The appointments 'gave him status, income, and the illusion of influence.'
+    Critics argued he was 'trading his moral authority for political favour' and 'government
+    positions.'
+  dependencies:
+  - ref: Maintain principled political loyalty to the Republican Party
+    edge_type: contributes-to
+- id: goal-convert-despair-into-strategic-action-rather-than-paralysis
+  name: Convert despair into strategic action rather than paralysis
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''The adaptation was itself a defence mechanism — the conversion
+    of despair into strategy, the refusal to be paralysed by betrayal. He continued
+    speaking, continued writing, continued pushing for rights.'''
+  dependencies:
+  - ref: Maintain public advocacy for Black rights despite systematic revocation
+    edge_type: enables
+- id: goal-manage-moral-ambiguity-and-conflicting-principles-without-co
+  name: Manage moral ambiguity and conflicting principles without compromising integrity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: '''Douglass''s ability to hold both assessments without collapsing
+    into either was characteristic of his mature psychology — a tolerance for ambiguity
+    that had been forged in decades of navigating impossible situations.'' Yet the
+    strategy ''required him to suppress the analytical honesty that had always been
+    his greatest strength.'''
+  dependencies:
+  - ref: Maintain principled political loyalty to the Republican Party
+    edge_type: enables
+  - ref: Distinguish moral rightness from practical wisdom
+    edge_type: requires
+- id: goal-maintain-public-advocacy-for-black-rights-despite-systematic
+  name: Maintain public advocacy for Black rights despite systematic revocation
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '''He continued speaking, continued writing, continued pushing for
+    rights that were being systematically revoked.'''
+  dependencies:
+  - ref: Construct and maintain genuinely interracial democracy
+    edge_type: contributes-to
+- id: goal-advance-racial-equality-through-personal-example
+  name: Advance racial equality through personal example
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His marriage choice was consistent with his advocacy that 'if Black
+    people were fully human, they had the full range of human rights, including the
+    right to love across racial lines'
+  dependencies:
+  - ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: requires
+- id: goal-shield-loved-ones-from-social-hostility-and-consequences-of-
+  name: Shield loved ones from social hostility and consequences of his visibility
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'He watched Helen ''absorb the hostility with a protective tenderness
+    that revealed something about his emotional capacity: the fierce, quiet determination
+    to shield the people he loved from the consequences of his own visibility'''
+- id: goal-use-wit-and-humor-to-defuse-social-criticism
+  name: Use wit and humor to defuse social criticism
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Douglass responded to criticism with 'wit and defiance'; his remark
+    about his wives being the color of his parents was 'a defence mechanism — humour
+    deployed to defuse a situation'
+- id: goal-end-racial-violence-and-lynching
+  name: End Racial Violence and Lynching
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.31
+    arousal: 0.63
+    dominance: 0.48
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He continued to speak against lynching with a passion that belied
+    his age... His 1894 speech 'The Lessons of the Hour' was a devastating indictment
+    of American racial violence.
+  associations:
+  - entity_ref: post-Reconstruction South
+    edge_type: at
+    confidence: null
+- id: goal-sustain-moral-clarity-and-analytical-precision-in-racial-cri
+  name: Sustain Moral Clarity and Analytical Precision in Racial Critique
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The speech demonstrated that the fire was still there, that the
+    analytical precision and moral fury that had always been his defining combination
+    had not been extinguished.
+  dependencies:
+  - ref: Advance abolitionist and reform causes through public speaking and writing
+    edge_type: enables
+  - ref: Prove Through Existence That Impossible Achievements Are Attainable
+    edge_type: enables
+- id: goal-navigate-generational-leadership-tensions-with-diplomacy
+  name: Navigate Generational Leadership Tensions with Diplomacy
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The gap between his caution and their urgency produced a generational
+    tension that he managed with characteristic diplomacy but could not resolve.
+  dependencies:
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: blocks
+- id: goal-achieve-radical-transformation-of-american-racial-system
+  name: Achieve Radical Transformation of American Racial System
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'He was caught between two truths: that the system required radical
+    transformation and that radical transformation required the kind of confrontational
+    politics that his position within the establishment made difficult.'
+  dependencies:
+  - ref: End Racial Violence and Lynching
+    edge_type: decomposes-into
+  - ref: Secure political participation rights for Black Americans
+    edge_type: decomposes-into
+  - ref: Secure equal legal protection for Black Americans
+    edge_type: decomposes-into
+  - ref: Advance economic opportunity for Black Americans
+    edge_type: decomposes-into
+- id: goal-preserve-intellectual-and-moral-authority-within-political-e
+  name: Preserve Intellectual and Moral Authority Within Political Establishment
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: Consulted by every Republican president... The habituated pattern
+    of his public life — the speeches, the audiences, the applause — continued...
+    his position within the establishment made difficult [confrontational politics].
+  dependencies:
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: blocks
+- id: goal-prove-through-existence-that-impossible-achievements-are-att
+  name: Prove Through Existence That Impossible Achievements Are Attainable
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: In his later years, Douglass became the living monument of the abolitionist
+    movement — a figure whose very existence was proof that the impossible could be
+    achieved.
+  dependencies:
+  - ref: Advance abolitionist and reform causes through public speaking and writing
+    edge_type: enables
+- id: goal-secure-political-participation-rights-for-black-americans
+  name: Secure political participation rights for Black Americans
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The Fifteenth Amendment guaranteed the right to vote; the South
+    had found a hundred ways to prevent Black people from voting.
+  dependencies:
+  - ref: Construct and maintain genuinely interracial democracy
+    edge_type: contributes-to
+- id: goal-secure-equal-legal-protection-for-black-americans
+  name: Secure equal legal protection for Black Americans
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The Fourteenth Amendment guaranteed equal protection; the Supreme
+    Court had interpreted it into meaninglessness.
+- id: goal-advance-economic-opportunity-for-black-americans
+  name: Advance economic opportunity for Black Americans
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The promise of Reconstruction — genuine equality, political participation,
+    economic opportunity — had been betrayed with a thoroughness.
+  associations:
+  - entity_ref: Irish people
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-articulate-and-expose-the-truth-about-slavery
+  name: Articulate and expose the truth about slavery
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: had spoken the truth about what slavery meant... he had asked it
+    with a clarity and a moral force that made evasion impossible.
+  dependencies:
+  - ref: Abolish slavery through immediate and unconditional action
+    edge_type: contributes-to
+  - ref: Preserve moral authority and voice for future generations
+    edge_type: contributes-to
+- id: goal-preserve-moral-authority-and-voice-for-future-generations
+  name: Preserve moral authority and voice for future generations
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: whose authority derived not from office or institution but from
+    the simple, devastating fact that he had been there... the impossibility of evasion
+    was, perhaps, his most enduring gift.
+  dependencies:
+  - ref: Achieve Radical Transformation of American Racial System
+    edge_type: contributes-to
+- id: goal-maintain-physical-resilience-and-presence
+  name: Maintain physical resilience and presence
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He remained physically vigorous into his seventies, his hair now
+    white and magnificent, his bearing still commanding, his voice still capable of
+    filling a hall.
+  dependencies:
+  - ref: Maintain public advocacy for Black rights despite systematic revocation
+    edge_type: enables

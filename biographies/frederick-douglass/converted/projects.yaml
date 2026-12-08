@@ -1,0 +1,133 @@
+type: project
+entries:
+- id: project-the-columbian-orator
+  name: The Columbian Orator
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: 1829~
+  properties:
+    medium: book
+    significance: catalyst for Douglass's intellectual awakening
+    lifecycle.published: 1797 (original publication)
+    lifecycle.nonstandard.read_by_Douglass: 1829~ (in Baltimore, with trembling excitement)
+    lifecycle.nonstandard.forgotten_during_Covey_period: 1833~ (Douglass stopped reading
+      and thinking)
+    lifecycle.nonstandard.studied by Douglass: 1830s (during enslavement in Maryland)
+- id: project-the-liberator
+  name: The Liberator
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.85
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: '1831'
+  valid_until: '1865'
+  description: abolitionist newspaper featuring absolute moral opposition to slavery
+  properties:
+    type: newspaper
+    editor: William Lloyd Garrison
+    subject: abolitionism
+    lifecycle.founded: 1831 (by William Lloyd Garrison)
+    lifecycle.nonstandard.read by Douglass: 1838~ (in New Bedford)
+    lifecycle.nonstandard.ceased publication: 1865 (after abolition of slavery)
+  associations:
+  - entity_ref: Garrisonian abolitionism
+    edge_type: exemplifies
+    confidence: null
+- id: project-the-us-constitution
+  name: the US Constitution
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1787'
+  description: founding document of the United States
+  properties:
+    type: legal document
+    country: United States
+    Garrison's characterization: covenant with death and agreement with hell
+    lifecycle.nonstandard.drafted: 1787 (Constitutional Convention)
+    lifecycle.nonstandard.ratified: '1788'
+    lifecycle.nonstandard.criticized by Garrison: 1831~ (for protecting slavery)
+  associations:
+  - entity_ref: Slavery system
+    edge_type: enables
+    confidence: null
+- id: project-narrative-of-the-life-of-frederick-douglass-an-american-slav
+  name: Narrative of the Life of Frederick Douglass, an American Slave
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1845-05
+  description: autobiography naming slaveholders, places, dates, and acts of violence
+  properties:
+    format: book
+    impact: sold 11,000 copies in first three years, translated into French and Dutch
+    lifecycle.conceived: 1844~ (response to audience skepticism about Douglass's enslavement)
+    lifecycle.published: 1845-05
+  associations:
+  - entity_ref: credibility
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: abolitionist movement
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: America
+    edge_type: at
+    confidence: null
+  - entity_ref: Extend the reach and translation of his testimony internationally
+    edge_type: contributes-to
+    confidence: null
+- id: project-douglass-s-autobiography
+  name: Douglass's Autobiography
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1845~
+  description: Douglass's written life narrative
+  properties:
+    language_original: English
+    translated_to: German
+    lifecycle.published: 1845~ (English original)
+    lifecycle.nonstandard.translated: 1856~ (German translation by Ottilie Assing)
+- id: project-douglass-pitts-marriage
+  name: Douglass-Pitts marriage
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: 1884-01
+  description: interracial marriage between Frederick Douglass and Helen Pitts
+  properties:
+    status: completed and ongoing
+    significance: violated racial taboos, challenged social norms
+    outcome: happy despite constant social hostility
+    lifecycle.conceived: 1883 (relationship developed after Anna's death)
+    lifecycle.started: 1884-01 (marriage ceremony)
+    lifecycle.nonstandard.publicised: 1884 (marriage scandalised society, violating
+      racial taboos)
+  associations:
+  - entity_ref: Interracial marriage
+    edge_type: exemplifies
+    confidence: null
+- id: project-the-lessons-of-the-hour
+  name: The Lessons of the Hour
+  description: 1894 speech by Frederick Douglass condemning American racial violence
+    and lynching
+  properties:
+    date: '1894'
+    speaker: Frederick Douglass
+    themes: '[''anti-lynching advocacy'', ''systemic racial violence'', ''moral indictment'']'
+  associations:
+  - entity_ref: End Racial Violence and Lynching
+    edge_type: contributes-to
+    confidence: null

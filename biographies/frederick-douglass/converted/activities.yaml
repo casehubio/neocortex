@@ -1,0 +1,122 @@
+type: activity
+entries:
+- id: activity-14-february-birthday
+  name: 14 February birthday
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '1818-02-14'
+  activity_type: self-creation, commemoration
+  date: '1818-02-14'
+  associations:
+  - entity_ref: Reclaim stolen identity and origin
+    edge_type: embodies
+    confidence: null
+- id: activity-separation-from-mother
+  name: separation from mother
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.8
+    dominance: -0.95
+  valid_from: 1818~
+  valid_until: 1825~
+  activity_type: forced separation
+  date: 1818~
+- id: activity-removal-from-grandmother
+  name: removal from grandmother
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.95
+    dominance: -0.95
+  valid_from: 1824~
+  activity_type: forced separation, traumatic event
+  date: 1824~
+- id: activity-year-with-covey
+  name: Year with Covey
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: -0.8
+    dominance: -0.9
+  valid_from: '1833'
+  valid_until: '1834'
+  date: 1833-1834
+  place_ref: Eastern Shore of Maryland
+- id: activity-the-civil-war
+  name: The Civil War
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.3
+  valid_from: '1861'
+  valid_until: '1865'
+  activity_type: military conflict
+  date: 1861-1865
+  associations:
+  - entity_ref: Black military service
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: caused-by
+    confidence: null
+- id: activity-black-military-service
+  name: Black military service
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: '1861'
+  activity_type: military participation
+  date: 1861-1865~
+  associations:
+  - entity_ref: Promote Black military service and armed resistance during the Civil
+      War
+    edge_type: contributed-to
+    confidence: null
+- id: activity-anti-slavery-meeting-on-nantucket-island
+  name: anti-slavery meeting on Nantucket Island
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.95
+    dominance: 0.7
+  valid_from: '1841-08-11'
+  activity_type: public meeting, political gathering
+  date: '1841-08-11'
+  place_ref: Nantucket Island
+- id: activity-failed-revolutions-of-1848
+  name: Failed Revolutions of 1848
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: '1848'
+  valid_until: 1848~
+  activity_type: political revolution
+  date: '1848'
+- id: activity-abolitionist-circuit
+  name: abolitionist circuit
+  place_ref: Midwest
+- id: event-the-great-famine
+  name: the Great Famine
+- id: activity-harper-s-ferry-raid
+  name: Harper's Ferry raid
+  associations:
+  - entity_ref: John Brown
+    edge_type: created-by
+    confidence: null
+- id: event-compromise-of-1877
+  name: Compromise of 1877
+  associations:
+  - entity_ref: America
+    edge_type: occurred-in
+    confidence: null
+- id: event-emancipation-proclamation
+  name: Emancipation Proclamation

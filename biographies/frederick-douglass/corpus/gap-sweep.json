@@ -1,0 +1,1157 @@
+{
+  "stats": {
+    "passages_scanned": 22,
+    "new_entities_found": 164,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Eastern Shore of Maryland",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "born in February 1818 on the Eastern Shore of Maryland",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "14 February",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "choose 14 February as his birthday, an act of self-creation",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "erasure of origin",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the erasure of origin was part of the system's architecture",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Maryland plantations",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "a standard practice on Maryland plantations",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Lloyd plantation",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the overseer of the Lloyd plantation",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "the first experience of slavery he consciously registered",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "the system",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "how the system worked",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "plantation house",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "Betsy walked him to the Lloyd plantation house",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "economic logic of human property",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "interfere with the economic logic of human property",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "entrance to the hell of slavery",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "natural rights philosophy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "natural rights philosophy, constitutional interpretation, biblical exegesis",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "constitutional interpretation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "constitutional interpretation, biblical exegesis",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "biblical exegesis",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "biblical exegesis",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "the closet",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "watched from a closet, paralysed by terror",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "moral conviction",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "crystallised Douglass's first moral conviction: that what he had witnessed was evil",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "neighboring farmer",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "murder of an enslaved man by a neighbouring farmer for trespassing",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "overseer",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "the killing of Demby by overseer Gore",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Douglass's speeches",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "his speeches, his writing, his political career",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Douglass's writing",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "his speeches, his writing, his political career",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Douglass's political career",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "his speeches, his writing, his political career",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "plantation paths",
+      "type": "place",
+      "confidence": 0.6,
+      "passage_text": "the streets of Baltimore were wider than the plantation paths",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "plantation life",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "the model of human relations he had constructed from plantation life",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "the slaveholding system",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "from the perspective of the slaveholding system \u2014 catastrophically subversive",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "enslavement",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Hugh Auld had inadvertently revealed the mechanism of enslavement",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "literacy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "literacy was the key that the system could not survive",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the pathway from slavery to freedom",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "freedom",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "the pathway from slavery to freedom",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "ignorance",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "ignorance was not a natural condition of Black people but a deliberately maintained state",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "abolitionists",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "Northern abolitionists who preached equality but practised condescension",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "resistance through language",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "a model of resistance through language",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "physical violence",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "Physical violence was the slaveholder's weapon",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Eastern Shore",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Thomas Auld reclaimed Douglass from Baltimore and brought him to the Eastern Shore \u2014 a return that felt like a death sentence",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "plantation country",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "The Eastern Shore was plantation country: rural, brutal, and designed to crush exactly the kind of independent thinking that Baltimore had cultivated",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "negro-breaker",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a poor farmer known throughout the county as a 'negro-breaker' \u2014 a man who took difficult enslaved people and returned them docile",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "death of his soul",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He described this period as the death of his soul, and the description was not metaphorical",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "the system",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The transformation was a case study in what the system required: not merely physical submission but the destruction of the internal structures",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "internalised the whip",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the broken man did not need to be whipped because he had internalised the whip",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "the barn",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Covey attacked Douglass in the barn",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Covey's farm",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "the remaining months of his year on Covey's farm",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "negro-breaker",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "his reputation as a negro-breaker was fraudulent",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "physical resistance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the conviction that dignity required the willingness to resist physically",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Black military service",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "His later advocacy for Black military service during the Civil War",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "abolitionism",
+      "type": "movement",
+      "confidence": 0.9,
+      "passage_text": "became the structural spine of Douglass's abolitionism",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "enslavement (internal vs external condition)",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a slave in fact became a slave in form \u2014 the external condition of enslavement persisted, but the internal condition of enslavement was shattered",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "tyranny",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "tyranny rested on the tyrant's ability to maintain the belief in his own invincibility",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Sabbath schools",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "holding secret Sabbath schools in the woods and in the homes of free Black families",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "protection passes",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "forging protection passes \u2014 documents that free Black people carried to prove their status",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "first escape attempt",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "He also began planning his first escape",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "literacy",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "the liberating power of literacy",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "his theory that slavery was maintained by ignorance",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "free Black families",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "in the homes of free Black families",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "cotton or sugar fields",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "brutal labour in the cotton or sugar fields",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "betrayal",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The betrayal was shattering",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "shipyards (Baltimore)",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "In Baltimore, Douglass was hired out as a caulker in the shipyards",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "caulker",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Douglass was hired out as a caulker in the shipyards",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "economic agency",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "gave him a measure of economic agency that plantation life had never offered",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "sense of injustice",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His sense of injustice, always present, sharpened into something precise and personal",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "sailor's uniform",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "She arranged for clothing \u2014 a sailor's uniform \u2014 that would allow him to pass as a free Black seaman",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "escape",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "The escape was her project as much as his",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "autobiographies",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "in his autobiographies, in his speeches, in the public understanding of Frederick Douglass",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "safe house",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "David Ruggles, a Black abolitionist who ran a safe house for fugitives",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "performance of freedom",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "it demonstrated that the difference between a slave and a free man was, at the moment of crossing, nothing more than the willingness to perform freedom convincingly",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "abolitionist circuit",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Douglass spent four years travelling the abolitionist circuit",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "white abolitionists",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "white abolitionists' self-image as saviours",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the Constitution",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "arguments about the Constitution, about economic structures",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "describe the horrors of slavery",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Black equality",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "people who opposed slavery were, by definition, people who believed in Black equality",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Black intellectual inferiority",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "assumptions about Black intellectual inferiority",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "pro-slavery sentiment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "pro-slavery sentiment was strong",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Lynn, Massachusetts",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "waiting at home in Lynn, Massachusetts",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Narrative of the Life of Frederick Douglass, an American Slave",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "*Narrative of the Life of Frederick Douglass, an American Slave*, which appeared in May 1845",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "abolitionist movement",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "the book's impact on the abolitionist movement was immense",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "slavery/enslavement",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the assumption that literacy and enslavement were incompatible",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "credibility",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "it was also a practical threat to his credibility",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "recapture",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "the probability of recapture increased",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "intellectualisation",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The defence mechanism of intellectualisation \u2014 converting personal experience into political argument",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "abolitionist circuit",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the role of eloquent former slave on the abolitionist circuit",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "anti-slavery sentiment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "British anti-slavery sentiment",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "systemic oppression",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "systemic oppression",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the depth of the damage slavery had inflicted",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "landlord class",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "the contempt of the landlord class",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "human rights",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his commitment to human rights",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "fugitive status",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "no longer a fugitive",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Liberator",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Garrison's *Liberator* was the voice of the movement",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "abolitionist movement",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "the voice of the movement, and a competing paper edited by the movement's most famous speaker",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "moral suasion",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the only honest position was moral suasion \u2014 persuading individuals to reject slavery through appeal to conscience",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "political abolitionism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "influenced by the political abolitionist Gerrit Smith",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "intellectual subordination",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "He was not willing to exchange one form of intellectual subordination for another",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "intellectualisation",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The defence mechanism of intellectualisation was again at work",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "persuading individuals to reject slavery through appeal to conscience",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "slavery was war, that the enslaved were prisoners of war, and that the only moral response was armed insurrection",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "armed insurrection",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "the only moral response was armed insurrection",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "guerrilla stronghold",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "his plan to establish a guerrilla stronghold in the Appalachian Mountains",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "war of liberation",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "wage a war of liberation that would destroy the institution by force",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "abolitionism",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "the hedging and compromise that characterised most white abolitionism",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "self-defence",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Douglass believed in self-defence \u2014 the fight with Covey had established that",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Harper's Ferry raid",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "In October 1859, Brown attacked the federal armoury at Harper's Ferry, Virginia. The raid was a catastrophe",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "federal armoury at Harper's Ferry",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Brown attacked the federal armoury at Harper's Ferry, Virginia",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "moral absolutism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "section title: 'John Brown and the Limits of Moral Absolutism'",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "survivor's guilt",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The survivor's guilt was real and persistent, surfacing in speeches and letters",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "1848 revolutions",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the failed revolutions of 1848",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Douglass's autobiography",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Douglass's autobiography",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "interracial intimacy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a society that treated interracial intimacy as scandal",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Assing's estate",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "she took her own life in Paris in 1884, leaving her estate to Douglass",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "compartmentalisation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "compartmentalisation",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "monogamous marriage",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "faithful, monogamous, permanent",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "American Revolution",
+      "type": "event",
+      "confidence": 0.95,
+      "passage_text": "Black men had been fighting since the Revolution, in every war America had waged",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "54th Massachusetts Infantry",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "Lewis served in the 54th Massachusetts Infantry \u2014 the first Black regiment raised in the North",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "emancipation",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "He pushed relentlessly for two things: the emancipation of enslaved people and the enlistment of Black soldiers",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Black military service",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Black military service, Douglass argued, would transform the status of Black people in America",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "citizenship",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "A people who had fought for their own freedom could not be denied citizenship",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "border states",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "which feared losing the border states and which harboured deep doubts about whether Black men could fight effectively",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "assault on Fort Wagner",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "fought at the assault on Fort Wagner in July 1863, one of the bloodiest engagements of the war",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Men of Color, to Arms!",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "He published editorials in his paper under the heading \"Men of Color, to Arms!\"",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Covey fight",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "The argument connected directly to the lesson of the Covey fight: dignity required the willingness to fight",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Black soldiers",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Douglass had publicly criticised the administration's treatment of Black soldiers \u2014 lower pay, fewer promotions, the threat of execution by the Confederacy for any Black soldier captured in combat",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Confederacy",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "the threat of execution by the Confederacy for any Black soldier captured in combat",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "moral authority",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Douglass wielded moral authority \u2014 the authority of testimony, of suffering made articulate, of a life that embodied the case against slavery",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "political authority",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Lincoln wielded political authority \u2014 the authority of office, of armies, of a constitutional system",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "presidential reception",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "At Lincoln's second inauguration in March 1865, Douglass attended the reception at the White House",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "inaugural address",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "He asked Douglass what he thought of the inaugural address",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Black citizenship",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "the slow, imperfect, pragmatic movement toward Black citizenship",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "radical Republicans",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "a coalition of radical Republicans, moderate Unionists, and reluctant border-state Democrats",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "moderate Unionists",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "a coalition of radical Republicans, moderate Unionists, and reluctant border-state Democrats",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "border-state Democrats",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "a coalition of radical Republicans, moderate Unionists, and reluctant border-state Democrats",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "white supremacist",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Andrew Johnson, Lincoln's successor, was a white supremacist",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the constitutional system that had been built, in part, to accommodate the very evil Douglass had spent his life fighting",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Abolitionist Circuit",
+      "type": "organization",
+      "confidence": 0.85,
+      "passage_text": "from abolitionist circuit to international stage",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Literacy Gap",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the love could not bridge the literacy gap, and the gap widened with each year",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Domestic Labour",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "domestic labour, physical endurance, the unglamorous work of keeping people fed and housed and clothed",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Escape",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "She had funded his escape, followed him north",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Autobiographies",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "the acknowledgments he scattered through his autobiographies",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Plantation",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "from plantation to podium",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Stroke",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "Anna died on 4 August 1882, after a stroke",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Black men elected to Congress and state legislatures",
+      "type": "concept",
+      "confidence": 0.6,
+      "passage_text": "Black men were elected to Congress, to state legislatures, to local offices across the South.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "interracial democracy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The apparatus of a genuinely interracial democracy was being constructed",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "white supremacist violence",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "White supremacist violence escalated throughout the South.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Compromise of 1877",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "The Compromise of 1877, which resolved the disputed presidential election by giving the presidency to Rutherford B. Hayes in exchange for the withdrawal of federal troops from the South",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "federal troops",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "withdrawal of federal troops from the South",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "U.S. Marshal for the District of Columbia",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "U.S. Marshal for the District of Columbia",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Recorder of Deeds",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "Recorder of Deeds",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Minister to Haiti",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "Minister to Haiti",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Black community",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "Critics within the Black community accused him of selling out",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "party of Lincoln",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "He remained loyal to the party of Lincoln",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "abolitionist movement",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "the living monument of the abolitionist movement",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "lynching",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "the epidemic of lynching, the systematic disenfranchisement, and the economic exploitation",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "post-Reconstruction South",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the epidemic of lynching, the systematic disenfranchisement, and the economic exploitation that defined the post-Reconstruction South",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Reconstruction",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "post-Reconstruction South",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "white supremacy",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "unchanged in its fundamental commitment to white supremacy",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "establishment",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "his position within the establishment made difficult",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "moral clarity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a diminution of the moral clarity that had been his greatest asset",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "systemic disenfranchisement",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the systematic disenfranchisement",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "economic exploitation",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the economic exploitation that defined the post-Reconstruction South",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "younger Black leaders",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Younger Black leaders \u2014 Ida B. Wells, T. Thomas Fortune, and others",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "slavery",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Slavery was gone \u2014 that was settled, final, and his life's work.",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the promise of Reconstruction",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "But the promise of Reconstruction \u2014 genuine equality, political participation, economic opportunity \u2014 had been betrayed",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "genuine equality",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "genuine equality, political participation, economic opportunity",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "political participation",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "genuine equality, political participation, economic opportunity",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "economic opportunity",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "genuine equality, political participation, economic opportunity",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the gap between architecture and reality",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The gap between architecture and reality was the unfinished question of Douglass's life",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "interracial democracy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the interracial democracy Douglass had spent his life advocating",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the unfinished question",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The unfinished question \u2014 whether freedom would actually produce equality \u2014 passed to the generation that followed",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Cedar Hill estate",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "Douglass lived at Cedar Hill, his estate in the Anacostia neighbourhood",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the funeral",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "The funeral was held in Rochester",
+      "source_passage": "p-022"
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "total_dangling": 87,
+  "passages_checked": 17,
+  "matched": 42,
+  "created": 45,
+  "dropped": 9,
+  "dropped_edges": 174,
+  "match_failed": 8,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Maryland plantations"
+      ],
+      "resolutions": [
+        {
+          "name": "Maryland plantations",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a generic reference to a class of institutions rather than a specific entity. The passage uses it to describe a systemic practice ('a standard practice on Maryland plantations') rather than naming a particular place or organization. The specific plantations mentioned (Lloyd plantation, the plantation where Harriet Bailey was hired out) are already represented in the graph as 'Lloyd plantation house' and contextual references. The plural generic form 'Maryland plantations' is a transient contextual description of the slavery system's geographic scope, not a discrete graph entity."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Douglass",
+        "Hester",
+        "Ned Roberts",
+        "the closet",
+        "Gore",
+        "Demby"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "dropped",
+          "edges_removed": 166,
+          "reason": "This is a shortened reference to Frederick Douglass, who is already established in the graph. The passage uses 'Douglass' as a pronoun-like shorthand for the same person. Creating a separate node would create redundancy; the content should reference 'Frederick Douglass' directly or the existing nodes representing his experiences and goals."
+        },
+        {
+          "name": "Hester",
+          "action": "created",
+          "created_as": "Hester",
+          "type": "person"
+        },
+        {
+          "name": "Ned Roberts",
+          "action": "created",
+          "created_as": "Ned Roberts",
+          "type": "person"
+        },
+        {
+          "name": "the closet",
+          "action": "matched",
+          "match_to": "the barn"
+        },
+        {
+          "name": "Gore",
+          "action": "created",
+          "created_as": "Gore",
+          "type": "person"
+        },
+        {
+          "name": "Demby",
+          "action": "created",
+          "created_as": "Demby",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Douglass",
+        "Hugh Auld",
+        "Sophia Auld"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "matched",
+          "match_to": "Frederick Douglass Jr."
+        },
+        {
+          "name": "Hugh Auld",
+          "action": "created",
+          "created_as": "Hugh Auld",
+          "type": "person"
+        },
+        {
+          "name": "Sophia Auld",
+          "action": "created",
+          "created_as": "Sophia Auld",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Douglass",
+        "Hugh Auld",
+        "William Freeland",
+        "Maryland"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "This is a shortened reference to Frederick Douglass, who is already extensively represented in the graph through specific nodes about his actions, beliefs, and relationships. Using 'Douglass' as a standalone node would be redundant and less precise than the existing detailed nodes."
+        },
+        {
+          "name": "Hugh Auld",
+          "action": "matched",
+          "match_to": "Hugh Auld"
+        },
+        {
+          "name": "William Freeland",
+          "action": "created",
+          "created_as": "William Freeland",
+          "type": "person"
+        },
+        {
+          "name": "Maryland",
+          "action": "matched",
+          "match_to": "Eastern Shore of Maryland"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Douglass",
+        "Hugh Auld",
+        "Escape slavery and achieve legal freedom (goal, strategic, avoidance)",
+        "New York",
+        "David Ruggles",
+        "the East Baltimore Mental Improvement Society",
+        "Frederick Bailey"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "This is a shortened reference to Frederick Douglass, who is already represented in the graph through his various goals and activities. Using 'Douglass' alone as a node would be redundant and create confusion with the full name 'Frederick Douglass' that appears implicitly throughout the graph. The passage uses it colloquially; the entity is already captured."
+        },
+        {
+          "name": "Hugh Auld",
+          "action": "matched",
+          "match_to": "Hugh Auld"
+        },
+        {
+          "name": "Escape slavery and achieve legal freedom (goal, strategic, avoidance)",
+          "action": "matched",
+          "match_to": "Secure personal freedom from legal recapture"
+        },
+        {
+          "name": "New York",
+          "action": "created",
+          "created_as": "New York",
+          "type": "place"
+        },
+        {
+          "name": "David Ruggles",
+          "action": "created",
+          "created_as": "David Ruggles",
+          "type": "person"
+        },
+        {
+          "name": "the East Baltimore Mental Improvement Society",
+          "action": "created",
+          "created_as": "East Baltimore Mental Improvement Society",
+          "type": "organisation"
+        },
+        {
+          "name": "Frederick Bailey",
+          "action": "created",
+          "created_as": "Frederick Bailey",
+          "type": "concept"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Douglass",
+        "abolitionist circuit",
+        "John Collins",
+        "the Massachusetts Anti-Slavery Society",
+        "Garrisonian",
+        "Covey",
+        "New England",
+        "Midwest",
+        "Indiana",
+        "Lynn"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        },
+        {
+          "name": "abolitionist circuit",
+          "action": "created",
+          "created_as": "abolitionist circuit",
+          "type": "activity"
+        },
+        {
+          "name": "John Collins",
+          "action": "created",
+          "created_as": "John Collins",
+          "type": "person"
+        },
+        {
+          "name": "the Massachusetts Anti-Slavery Society",
+          "action": "matched",
+          "match_to": "Massachusetts Anti-Slavery Society"
+        },
+        {
+          "name": "Garrisonian",
+          "action": "matched",
+          "match_to": "Garrisonian abolitionism"
+        },
+        {
+          "name": "Covey",
+          "action": "matched",
+          "match_to": "Edward Covey"
+        },
+        {
+          "name": "New England",
+          "action": "created",
+          "created_as": "New England",
+          "type": "place"
+        },
+        {
+          "name": "Midwest",
+          "action": "created",
+          "created_as": "Midwest",
+          "type": "place"
+        },
+        {
+          "name": "Indiana",
+          "action": "created",
+          "created_as": "Indiana",
+          "type": "place"
+        },
+        {
+          "name": "Lynn",
+          "action": "created",
+          "created_as": "Lynn, Massachusetts",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Convert personal trauma into political evidence"
+      ],
+      "resolutions": [
+        {
+          "name": "Convert personal trauma into political evidence",
+          "action": "matched",
+          "match_to": "Convert lived experience into articulate language for persuasion"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Douglass",
+        "Ireland",
+        "systemic oppression",
+        "Irish",
+        "anti-slavery sentiment",
+        "human rights",
+        "England",
+        "Scotland",
+        "the Great Famine",
+        "Black Americans"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "matched",
+          "match_to": "Frederick Douglass Jr."
+        },
+        {
+          "name": "Ireland",
+          "action": "created",
+          "created_as": "Ireland",
+          "type": "place"
+        },
+        {
+          "name": "systemic oppression",
+          "action": "matched",
+          "match_to": "Resist and challenge systemic injustice"
+        },
+        {
+          "name": "Irish",
+          "action": "created",
+          "created_as": "Irish people",
+          "type": "group"
+        },
+        {
+          "name": "anti-slavery sentiment",
+          "action": "matched",
+          "match_to": "Leverage British moral sentiment to apply political pressure on America"
+        },
+        {
+          "name": "human rights",
+          "action": "matched",
+          "match_to": "Human rights (universal)"
+        },
+        {
+          "name": "England",
+          "action": "created",
+          "created_as": "England",
+          "type": "place"
+        },
+        {
+          "name": "Scotland",
+          "action": "created",
+          "created_as": "Scotland",
+          "type": "place"
+        },
+        {
+          "name": "the Great Famine",
+          "action": "created",
+          "created_as": "the Great Famine",
+          "type": "event"
+        },
+        {
+          "name": "Black Americans",
+          "action": "matched",
+          "match_to": "Advance economic opportunity for Black Americans"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "Douglass",
+        "Garrison",
+        "The North Star",
+        "Gerrit Smith"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "matched",
+          "match_to": "Frederick Douglass Jr."
+        },
+        {
+          "name": "Garrison",
+          "action": "matched",
+          "match_to": "William Lloyd Garrison"
+        },
+        {
+          "name": "The North Star",
+          "action": "created",
+          "created_as": "The North Star",
+          "type": "publication"
+        },
+        {
+          "name": "Gerrit Smith",
+          "action": "created",
+          "created_as": "Gerrit Smith",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Douglass",
+        "John Brown",
+        "Harper's Ferry raid",
+        "federal armoury at Harper's Ferry",
+        "armed insurrection",
+        "war of liberation",
+        "guerrilla stronghold",
+        "Springfield",
+        "Canada",
+        "Virginia",
+        "survivor's guilt"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "matched",
+          "match_to": "Frederick Douglass Jr."
+        },
+        {
+          "name": "John Brown",
+          "action": "created",
+          "created_as": "John Brown",
+          "type": "person"
+        },
+        {
+          "name": "Harper's Ferry raid",
+          "action": "created",
+          "created_as": "Harper's Ferry raid",
+          "type": "activity"
+        },
+        {
+          "name": "federal armoury at Harper's Ferry",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a specific location/facility, not a persistent entity in the graph. It is the target of the Harper's Ferry raid activity, which is already captured as a separate node. The armoury itself is a transient setting rather than an independent graph entity."
+        },
+        {
+          "name": "armed insurrection",
+          "action": "matched",
+          "match_to": "Abolish slavery through immediate and unconditional action"
+        },
+        {
+          "name": "war of liberation",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a conceptual description of John Brown's strategy, not a distinct entity. It is adequately captured within the Harper's Ferry raid node and Brown's ideological position. It represents a tactical concept rather than a persistent graph entity."
+        },
+        {
+          "name": "guerrilla stronghold",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a planned but unrealized tactical objective within John Brown's strategy. It is a transient strategic concept, not an actual place or entity that exists in the graph. The Appalachian Mountains location is implied but the 'stronghold' was never established."
+        },
+        {
+          "name": "Springfield",
+          "action": "created",
+          "created_as": "Springfield, Massachusetts",
+          "type": "place"
+        },
+        {
+          "name": "Canada",
+          "action": "created",
+          "created_as": "Canada",
+          "type": "place"
+        },
+        {
+          "name": "Virginia",
+          "action": "match_failed",
+          "reason": "target \"Virginia\" not in node set"
+        },
+        {
+          "name": "survivor's guilt",
+          "action": "matched",
+          "match_to": "Process survivor's guilt and justify non-participation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Douglass",
+        "End slavery in America",
+        "Lincoln",
+        "Covey",
+        "Aunt Hester's",
+        "54th Massachusetts Infantry"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "matched",
+          "match_to": "Frederick Douglass Jr."
+        },
+        {
+          "name": "End slavery in America",
+          "action": "matched",
+          "match_to": "Abolish slavery through immediate and unconditional action"
+        },
+        {
+          "name": "Lincoln",
+          "action": "created",
+          "created_as": "Abraham Lincoln",
+          "type": "person"
+        },
+        {
+          "name": "Covey",
+          "action": "matched",
+          "match_to": "Edward Covey"
+        },
+        {
+          "name": "Aunt Hester's",
+          "action": "matched",
+          "match_to": "Hester"
+        },
+        {
+          "name": "54th Massachusetts Infantry",
+          "action": "created",
+          "created_as": "54th Massachusetts Infantry",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "Douglass",
+        "John Brown",
+        "Abraham Lincoln",
+        "Andrew Johnson",
+        "the White House"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        },
+        {
+          "name": "John Brown",
+          "action": "matched",
+          "match_to": "John Brown"
+        },
+        {
+          "name": "Abraham Lincoln",
+          "action": "matched",
+          "match_to": "Abraham Lincoln"
+        },
+        {
+          "name": "Andrew Johnson",
+          "action": "created",
+          "created_as": "Andrew Johnson",
+          "type": "person"
+        },
+        {
+          "name": "the White House",
+          "action": "match_failed",
+          "reason": "target \"the White House\" not in node set"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Literacy Gap"
+      ],
+      "resolutions": [
+        {
+          "name": "Literacy Gap",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is an abstract relational condition describing the disparity between Anna's and Frederick's educational levels, not a discrete entity or action. It is a symptom of systemic constraints (slavery's denial of literacy to Anna) rather than an independent entity. The passage already captures this through existing nodes like 'Achieve literacy and reading ability' and the structural dynamics represented in nodes about their partnership and intellectual companionship. Creating a node for this would be reifying a transient relational state rather than identifying a stable entity or agent in the graph."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Douglass"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "Douglass",
+        "The Lessons of the Hour",
+        "Ida B. Wells",
+        "T. Thomas Fortune",
+        "lynching",
+        "post-Reconstruction South"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        },
+        {
+          "name": "The Lessons of the Hour",
+          "action": "created",
+          "created_as": "The Lessons of the Hour",
+          "type": "project"
+        },
+        {
+          "name": "Ida B. Wells",
+          "action": "created",
+          "created_as": "Ida B. Wells",
+          "type": "person"
+        },
+        {
+          "name": "T. Thomas Fortune",
+          "action": "created",
+          "created_as": "T. Thomas Fortune",
+          "type": "person"
+        },
+        {
+          "name": "lynching",
+          "action": "matched",
+          "match_to": "End Racial Violence and Lynching"
+        },
+        {
+          "name": "post-Reconstruction South",
+          "action": "created",
+          "created_as": "post-Reconstruction South",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-022",
+      "dangling_names": [
+        "Douglass",
+        "The North Star",
+        "Reconstruction",
+        "Cedar Hill",
+        "Washington",
+        "Anacostia",
+        "South",
+        "the Supreme Court"
+      ],
+      "resolutions": [
+        {
+          "name": "Douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        },
+        {
+          "name": "The North Star",
+          "action": "matched",
+          "match_to": "The North Star"
+        },
+        {
+          "name": "Reconstruction",
+          "action": "created",
+          "created_as": "Reconstruction",
+          "type": "concept"
+        },
+        {
+          "name": "Cedar Hill",
+          "action": "created",
+          "created_as": "Cedar Hill",
+          "type": "place"
+        },
+        {
+          "name": "Washington",
+          "action": "created",
+          "created_as": "Washington, D.C.",
+          "type": "place"
+        },
+        {
+          "name": "Anacostia",
+          "action": "created",
+          "created_as": "Anacostia",
+          "type": "place"
+        },
+        {
+          "name": "South",
+          "action": "matched",
+          "match_to": "the South"
+        },
+        {
+          "name": "the Supreme Court",
+          "action": "created",
+          "created_as": "the Supreme Court",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "douglass",
+        "anna murray douglass",
+        "anna murray",
+        "sophia auld",
+        "garrison",
+        "Compromise of 1877",
+        "hugh auld",
+        "maryland",
+        "charles",
+        "lewis",
+        "hester",
+        "the emancipation proclamation",
+        "the united states",
+        "republicans",
+        "new york city",
+        "the north star",
+        "white abolitionists",
+        "British",
+        "Boston",
+        "United States"
+      ],
+      "resolutions": [
+        {
+          "name": "douglass",
+          "action": "match_failed",
+          "reason": "target \"Frederick Douglass\" not in node set"
+        },
+        {
+          "name": "anna murray douglass",
+          "action": "matched",
+          "match_to": "Anna Douglass (Murray)"
+        },
+        {
+          "name": "anna murray",
+          "action": "matched",
+          "match_to": "Anna Douglass (Murray)"
+        },
+        {
+          "name": "sophia auld",
+          "action": "matched",
+          "match_to": "Sophia Auld"
+        },
+        {
+          "name": "garrison",
+          "action": "matched",
+          "match_to": "William Lloyd Garrison"
+        },
+        {
+          "name": "Compromise of 1877",
+          "action": "created",
+          "created_as": "Compromise of 1877",
+          "type": "event"
+        },
+        {
+          "name": "hugh auld",
+          "action": "matched",
+          "match_to": "Hugh Auld"
+        },
+        {
+          "name": "maryland",
+          "action": "matched",
+          "match_to": "Eastern Shore of Maryland"
+        },
+        {
+          "name": "charles",
+          "action": "matched",
+          "match_to": "Charles Douglass"
+        },
+        {
+          "name": "lewis",
+          "action": "matched",
+          "match_to": "Lewis Douglass"
+        },
+        {
+          "name": "hester",
+          "action": "matched",
+          "match_to": "Hester"
+        },
+        {
+          "name": "the emancipation proclamation",
+          "action": "created",
+          "created_as": "Emancipation Proclamation",
+          "type": "event"
+        },
+        {
+          "name": "the united states",
+          "action": "matched",
+          "match_to": "America"
+        },
+        {
+          "name": "republicans",
+          "action": "created",
+          "created_as": "Republican Party",
+          "type": "organisation"
+        },
+        {
+          "name": "new york city",
+          "action": "created",
+          "created_as": "New York City",
+          "type": "place"
+        },
+        {
+          "name": "the north star",
+          "action": "matched",
+          "match_to": "The North Star"
+        },
+        {
+          "name": "white abolitionists",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Generic descriptor/category rather than a specific graph entity. Can be referenced via individual abolitionist nodes like William Lloyd Garrison or Gerrit Smith as needed."
+        },
+        {
+          "name": "British",
+          "action": "matched",
+          "match_to": "Britain"
+        },
+        {
+          "name": "Boston",
+          "action": "created",
+          "created_as": "Boston",
+          "type": "place"
+        },
+        {
+          "name": "United States",
+          "action": "matched",
+          "match_to": "America"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 6
+}

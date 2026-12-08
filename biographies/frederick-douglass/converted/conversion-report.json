@@ -1,0 +1,12 @@
+{
+  "nodes_mapped": 227,
+  "edges_mapped": 378,
+  "edges_specific": 120,
+  "edges_association": 258,
+  "edges_unattributable": 9,
+  "memories_mapped": 399,
+  "warnings": [
+    "Unknown subgraph_type: group for node Irish people",
+    "Unknown subgraph_type: publication for node The North Star"
+  ]
+}

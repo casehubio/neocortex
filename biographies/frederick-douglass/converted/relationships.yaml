@@ -1,0 +1,989 @@
+type: relationship
+entries:
+- id: person-harriet-bailey
+  name: Harriet Bailey
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.9
+  valid_from: 1818~
+  valid_until: 1825~
+  traits:
+  - Personable
+  properties:
+    relationship: mother of Frederick Douglass
+    role: enslaved laborer
+    occupation: field laborer
+    lifecycle.died: 1825~ (when Douglass was approximately seven years old)
+    lifecycle.nonstandard.separated_from_child: 1818~ (infancy; hired out to farm
+      twelve miles away)
+  associations:
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: separation from mother
+    edge_type: participated
+    confidence: null
+  - entity_ref: Lloyd plantation house
+    edge_type: worked-at
+    confidence: null
+- id: person-aaron-anthony
+  name: Aaron Anthony
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.4
+    dominance: 0.8
+  valid_from: 1818~
+  traits:
+  - Personable
+  properties:
+    role: overseer
+    occupation: plantation overseer
+    probable_relationship: biological father of Frederick Douglass
+    lifecycle.nonstandard.overseeing: 1818~ (overseer of Lloyd plantation; likely
+      fathered Frederick Douglass with Harriet Bailey)
+  associations:
+  - entity_ref: Lloyd plantation house
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Hester
+    edge_type: affair-with
+    confidence: null
+- id: person-betsy-bailey
+  name: Betsy Bailey
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1818~
+  traits:
+  - Personable
+  properties:
+    relationship: maternal grandmother of Frederick Douglass
+    role: enslaved laborer, caregiver
+    occupation: field laborer, sweet potato planter
+    skill: renowned for skill in planting sweet potatoes
+    lifecycle.nonstandard.cared_for_child: 1818~ (raised Frederick Douglass in cabin
+      on edge of plantation; period of relative warmth and safety)
+    lifecycle.nonstandard.separated_from_child: 1824~ (walked Douglass to Lloyd plantation
+      house and left him; he was approximately six years old)
+  associations:
+  - entity_ref: Lloyd plantation house
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: removal from grandmother
+    edge_type: participated
+    confidence: null
+  - entity_ref: Lloyd plantation house
+    edge_type: located-in
+    confidence: null
+  - entity_ref: douglass
+    edge_type: parent-of
+    confidence: null
+- id: person-thomas-auld
+  name: Thomas Auld
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 1800~
+  traits:
+  - Personable
+  properties:
+    social_status: slaveholder
+    character_traits: insecure, small authority, vacillating
+    lifecycle.nonstandard.perceived_threat: 1833 (Douglass's return to Eastern Shore
+      alarmed him)
+    lifecycle.nonstandard.sent_Douglass_to_Covey: 1833 (decision to break Douglass's
+      will)
+    lifecycle.nonstandard.named: 1845-05 (in Narrative as legal owner of Douglass)
+  associations:
+  - entity_ref: Edward Covey
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Baltimore
+    edge_type: at
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: exemplifies
+    confidence: null
+- id: person-edward-covey
+  name: Edward Covey
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.7
+    dominance: 0.9
+  valid_from: 1800~
+  valid_until: 1834~
+  traits:
+  - Personable
+  properties:
+    occupation: negro-breaker
+    social_status: poor farmer
+    reputation: known throughout county
+    lifecycle.nonstandard.established_reputation: 1830~ (known as negro-breaker throughout
+      county)
+    lifecycle.nonstandard.received_Douglass: 1833 (Thomas Auld sent Douglass to him)
+    lifecycle.nonstandard.hired-douglass: 1833~ (as laborer on his farm)
+    lifecycle.nonstandard.fought-douglass: 1834-08 (physical altercation in the barn
+      lasting nearly two hours)
+    lifecycle.nonstandard.ceased-whipping: 1834-08 (after the fight, Douglass remained
+      unmolested for remainder of year)
+  associations:
+  - entity_ref: Negro-breaker
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Year with Covey
+    edge_type: participated
+    confidence: null
+  - entity_ref: Covey's farm
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Negro-breaker
+    edge_type: embodies
+    confidence: null
+  - entity_ref: tyranny
+    edge_type: exemplifies
+    confidence: null
+- id: person-bill
+  name: Bill
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1834~
+  traits:
+  - Personable
+  properties:
+    role: enslaved laborer
+    occupation: farm worker
+    significance: displayed solidarity with Douglass
+    lifecycle.nonstandard.refused-intervention: 1834-08 (declined to help Covey during
+      fight with Douglass; act of solidarity)
+  associations:
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Covey's farm
+    edge_type: at
+    confidence: null
+- id: person-william-lloyd-garrison
+  name: William Lloyd Garrison
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.7
+  valid_from: '1805'
+  traits:
+  - Personable
+  properties:
+    role: abolitionist, newspaper editor
+    occupation: editor, activist
+    nationality: American
+    lifecycle.born: '1805'
+    lifecycle.founded: 1831 (The Liberator newspaper)
+    lifecycle.nonstandard.met Douglass: 1841-08-11 (Nantucket Island speech)
+  associations:
+  - entity_ref: The Liberator
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Garrisonian abolitionism
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Massachusetts Anti-Slavery Society
+    edge_type: championed
+    confidence: null
+  - entity_ref: Abolish slavery through immediate and unconditional action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The North Star
+    edge_type: contradicts
+    confidence: null
+- id: person-lewis-douglass
+  name: Lewis Douglass
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.4
+    dominance: 0.0
+  valid_from: 1836~
+  traits:
+  - Personable
+  properties:
+    role: child
+    relationship_to_douglass: son
+    lifecycle.nonstandard.separated: 1845-08 (from father Douglass's departure to
+      Britain)
+  associations:
+  - entity_ref: The Civil War
+    edge_type: participated
+    confidence: null
+  - entity_ref: 54th Massachusetts Infantry
+    edge_type: participated
+    confidence: null
+  - entity_ref: Rosetta Douglass
+    edge_type: sibling-of
+    confidence: null
+- id: person-frederick-douglass-jr
+  name: Frederick Douglass Jr.
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.4
+    dominance: 0.0
+  valid_from: 1840~
+  traits:
+  - Personable
+  properties:
+    role: child
+    relationship_to_douglass: son
+    lifecycle.nonstandard.separated: 1845-08 (from father Douglass's departure to
+      Britain)
+  associations:
+  - entity_ref: Eastern Shore of Maryland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Talbot County, Maryland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Harriet Bailey
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Aaron Anthony
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Betsy Bailey
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Lloyd plantation house
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Lloyd plantation house
+    edge_type: at
+    confidence: null
+  - entity_ref: separation from mother
+    edge_type: participated
+    confidence: null
+  - entity_ref: removal from grandmother
+    edge_type: participated
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: erasure of origin
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: economic logic of human property
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: 14 February birthday
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Reclaim stolen identity and origin
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and intellectually process systemic trauma
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance the abolitionist movement through authentic testimony
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve memory of maternal love and connection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the cycle of systematic dehumanization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist emotional suppression and honor grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the barn
+    edge_type: at
+    confidence: null
+  - entity_ref: Thomas Auld
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Edward Covey
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Baltimore
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Eastern Shore of Maryland
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Columbian Orator
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Achieve literacy and reading ability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve actual freedom from enslavement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual independence and autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist enslaver authority through non-compliance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve capacity for trust in human nature despite systemic corruption
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Death of his soul
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Year with Covey
+    edge_type: participated
+    confidence: null
+  - entity_ref: Edward Covey
+    edge_type: participated
+    confidence: null
+  - entity_ref: the barn
+    edge_type: at
+    confidence: null
+  - entity_ref: Covey's farm
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: physical resistance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that physical resistance against oppression is possible
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert and prove humanity through public testimony and speech
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve actual freedom from enslavement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the psychological mechanics of tyrannical power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate physical courage as foundation for psychological wholeness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Promote Black military service and armed resistance during the Civil
+      War
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build abolitionist movement based on the principle that tyranny is
+      not invincible
+    edge_type: pursues
+    confidence: null
+  - entity_ref: enslavement (internal vs external condition)
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: tyranny
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: abolitionism
+    edge_type: created-by
+    confidence: null
+  - entity_ref: New Bedford
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the South
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: William Lloyd Garrison
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Liberator
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: anti-slavery meeting on Nantucket Island
+    edge_type: participated
+    confidence: null
+  - entity_ref: Massachusetts Anti-Slavery Society
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Garrisonian abolitionism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Expose slavery's economic irrationality through empirical observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert lived experience into articulate language for persuasion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert and prove humanity through public testimony and speech
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop public speaking platform and anti-slavery advocacy career
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Narrative of the Life of Frederick Douglass, an American Slave
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Thomas Auld
+    edge_type: at
+    confidence: null
+  - entity_ref: Anna Douglass (Murray)
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Lewis Douglass
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Charles Douglass
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Rosetta Douglass
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Massachusetts
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Britain
+    edge_type: at
+    confidence: null
+  - entity_ref: abolitionist movement
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: credibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectualisation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Establish intellectual credibility and analytical authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Refuse subjugation and maintain dignity despite oppressive constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert lived experience into articulate language for persuasion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept calculated personal risk for greater truth and justice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure truth is preserved as the foundation of his credibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain family relationships despite systemic threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure personal freedom from legal recapture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fugitive Slave Act
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Ottilie Assing
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Anna Douglass (Murray)
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Helen Pitts Douglass
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Rochester
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maintain intellectual partnership and philosophical discourse
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve family stability and marital commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid public scandal and maintain social respectability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Compartmentalize public and private identities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain public abolitionist career and prominence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Interracial Intimacy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Compartmentalisation (Defence Mechanism)
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Georg Wilhelm Friedrich Hegel
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Ludwig Feuerbach
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Helen Pitts Douglass
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Douglass-Pitts marriage
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Interracial marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain inner freedom and psychological autonomy despite enslavement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance racial equality through personal example
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intellectual partnership and philosophical discourse
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shield loved ones from social hostility and consequences of his visibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Use wit and humor to defuse social criticism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain dignity and composure amid intellectual and social disparities
+    edge_type: pursues
+    confidence: null
+  - entity_ref: America
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Lewis Douglass
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Rosetta Douglass
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Ottilie Assing
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Eastern Shore of Maryland
+    edge_type: born-at
+    confidence: null
+  - entity_ref: Escape systemic constraints and maintain intellectual independence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Monogamous Marriage
+    edge_type: pursues
+    confidence: null
+- id: person-charles-douglass
+  name: Charles Douglass
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.4
+    dominance: 0.0
+  valid_from: 1842~
+  traits:
+  - Personable
+  properties:
+    role: child
+    relationship_to_douglass: son
+    lifecycle.nonstandard.separated: 1845-08 (from father Douglass's departure to
+      Britain)
+  associations:
+  - entity_ref: The Civil War
+    edge_type: participated
+    confidence: null
+  - entity_ref: Lewis Douglass
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Lewis Douglass
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Rosetta Douglass
+    edge_type: sibling-of
+    confidence: null
+- id: person-rosetta-douglass
+  name: Rosetta Douglass
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.4
+    dominance: 0.0
+  valid_from: 1839~
+  traits:
+  - Personable
+  properties:
+    role: child
+    relationship_to_douglass: daughter
+    lifecycle.nonstandard.separated: 1845-08 (from father Douglass's departure to
+      Britain)
+- id: person-ottilie-assing
+  name: Ottilie Assing
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: '1856'
+  valid_until: '1884'
+  traits:
+  - Personable
+  properties:
+    nationality: German-Jewish
+    role: intellectual, journalist, translator
+    occupation: journalist, translator
+    characteristics: multilingual, atheistic, uninhibited
+    lifecycle.born: ?~ (Germany)
+    lifecycle.died: 1884 (Paris, suicide)
+    lifecycle.nonstandard.emigrated: 1848~ (fled political repression following failed
+      revolutions)
+    lifecycle.nonstandard.met: 1856 (Frederick Douglass, Rochester)
+    lifecycle.nonstandard.translated: 1856~ (Douglass's autobiography into German)
+  associations:
+  - entity_ref: Douglass's Autobiography
+    edge_type: created-by
+    confidence: null
+  - entity_ref: America
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Failed Revolutions of 1848
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+- id: person-anna-douglass-murray
+  name: Anna Douglass (Murray)
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: -0.6
+  valid_from: 1838~
+  valid_until: '1882'
+  traits:
+  - Personable
+  properties:
+    role: wife, household manager
+    occupation: household manager
+    characteristics: loyal, capable, illiterate
+    lifecycle.died: 1882 (Rochester)
+    lifecycle.nonstandard.married: 1838~ (Frederick Douglass)
+    lifecycle.nonstandard.funded: 1838~ (Douglass's escape)
+  associations:
+  - entity_ref: Build stable partnership with Anna Murray
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure personal freedom from legal recapture
+    edge_type: enables
+    confidence: null
+  - entity_ref: Baltimore
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: East Baltimore Mental Improvement Society
+    edge_type: participated
+    confidence: null
+  - entity_ref: Lynn, Massachusetts
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Massachusetts
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Rochester
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Douglass's Autobiography
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: enabled
+    confidence: null
+  - entity_ref: douglass
+    edge_type: married-to
+    confidence: null
+  - entity_ref: douglass
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Ottilie Assing
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Helen Pitts Douglass
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Frederick Douglass Jr.
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Lewis Douglass
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Charles Douglass
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Ottilie Assing
+    edge_type: affected-by
+    confidence: null
+- id: person-georg-wilhelm-friedrich-hegel
+  name: Georg Wilhelm Friedrich Hegel
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1770~
+  traits:
+  - Personable
+  properties:
+    role: philosopher
+    nationality: German
+    characteristics: intellectual figure referenced in Douglass's work
+    lifecycle.nonstandard.referenced: 1856~ (in Douglass's intellectual discussions
+      with Assing)
+- id: person-ludwig-feuerbach
+  name: Ludwig Feuerbach
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1804~
+  traits:
+  - Personable
+  properties:
+    role: philosopher
+    nationality: German
+    characteristics: intellectual figure referenced in Douglass's work
+    lifecycle.nonstandard.referenced: 1856~ (in Douglass's intellectual discussions
+      with Assing)
+- id: person-helen-pitts-douglass
+  name: Helen Pitts Douglass
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1884'
+  traits:
+  - Personable
+  properties:
+    role: clerk, intellectual partner
+    occupation: clerk at Recorder of Deeds office
+    nationality: American
+    race: white
+    age_relative_to_douglass: twenty years younger
+    education: college-educated
+    lifecycle.nonstandard.married: 1884-01 (married Frederick Douglass at Recorder
+      of Deeds office)
+    lifecycle.nonstandard.disowned: 1884 (family disowned her for marrying a Black
+      man)
+  associations:
+  - entity_ref: Recorder of Deeds office
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maintain intellectual partnership and philosophical discourse
+    edge_type: enables
+    confidence: null
+  - entity_ref: Advance racial equality through personal example
+    edge_type: enables
+    confidence: null
+  - entity_ref: Interracial marriage
+    edge_type: exemplifies
+    confidence: null
+- id: person-hester
+  name: Hester
+  properties:
+    relationship_to_frederickdouglass: aunt
+    significance: victim of witnessed violence that became formative moral moment
+      for Frederick Douglass
+    event: beaten by Aaron Anthony for defiance of his prohibition against her relationship
+      with Ned Roberts
+- id: person-ned-roberts
+  name: Ned Roberts
+  properties:
+    status: enslaved
+    relationship: companion of Hester, defied Aaron Anthony's prohibition
+    significance: catalyst for Hester's beating and Frederick Douglass's formative
+      traumatic experience
+  associations:
+  - entity_ref: Hester
+    edge_type: affair-with
+    confidence: null
+- id: person-gore
+  name: Gore
+  properties:
+    role: overseer
+    significance: killed enslaved man named Demby; act of violence that confirmed
+      pattern of systematic violence for Douglass
+    relationship_to_douglass: witnessed authority figure whose violence exemplified
+      the system's operating principles
+  associations:
+  - entity_ref: Demby
+    edge_type: caused-by
+    confidence: null
+- id: person-demby
+  name: Demby
+  properties:
+    status: enslaved
+    death: killed by overseer Gore
+    significance: victim whose murder became part of Douglass's structural understanding
+      of slavery's systematic violence
+- id: person-hugh-auld
+  name: Hugh Auld
+  properties:
+    relationship: Brother of Thomas Auld; enslaver who employed Douglass in Baltimore
+    historical_significance: Forbade Sophia Auld from teaching Douglass to read and
+      articulated the slaveholding system's theory of maintaining control through
+      enforced ignorance
+    location: Baltimore
+  associations:
+  - entity_ref: Thomas Auld
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Baltimore
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Achieve economic self-sufficiency
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Sophia Auld
+    edge_type: married-to
+    confidence: null
+- id: person-sophia-auld
+  name: Sophia Auld
+  properties:
+    relationship: Wife of Hugh Auld; enslaver in Baltimore household
+    historical_significance: Initially treated Douglass with kindness and began teaching
+      him the alphabet before being prohibited by Hugh Auld; subsequently transformed
+      into a vigilant enforcer, exemplifying slavery's corrupting effect on enslavers
+    location: Baltimore
+- id: person-william-freeland
+  name: William Freeland
+  properties:
+    role: slaveholder
+    description: A relatively mild slaveholder who hired Douglass after his year with
+      Covey
+    classification: enslaver
+  associations:
+  - entity_ref: Eastern Shore of Maryland
+    edge_type: located-in
+    confidence: null
+- id: person-david-ruggles
+  name: David Ruggles
+  properties:
+    role: Black abolitionist
+    significance: operated a safe house for fugitive slaves; sheltered and assisted
+      Douglass upon his arrival in New York; facilitated Douglass's reunion with Anna
+      Murray and their marriage
+  associations:
+  - entity_ref: New York
+    edge_type: lives-at
+    confidence: null
+- id: person-john-collins
+  name: John Collins
+  properties:
+    role: general agent of the Massachusetts Anti-Slavery Society
+    relationship_to_douglass: white abolitionist colleague and supervisor
+    significance: advised Douglass to restrict his speeches to narrative rather than
+      political analysis
+  associations:
+  - entity_ref: Massachusetts Anti-Slavery Society
+    edge_type: collaborated-with
+    confidence: null
+- id: person-john-brown
+  name: John Brown
+  properties:
+    role: white abolitionist and revolutionary
+    ideology: armed insurrection against slavery
+    historical_event: Harper's Ferry raid, October 1859
+    fate: captured, tried, and hanged
+    relationship_to_douglass: met 1847 in Springfield; deep, complicated friendship
+      haunted by disagreement over violence
+  associations:
+  - entity_ref: Abolish slavery through immediate and unconditional action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Slavery system
+    edge_type: pursues
+    confidence: null
+  - entity_ref: abolitionism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance justice through political institutions rather than violent
+      revolution
+    edge_type: contradicts
+    confidence: null
+- id: person-abraham-lincoln
+  name: Abraham Lincoln
+  properties:
+    role: 16th President of the United States
+    significance: Issued Emancipation Proclamation; initially resisted Black military
+      service and framed Civil War as union preservation rather than slavery abolition
+  associations:
+  - entity_ref: Secure political participation rights for Black Americans
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate tension between principle and pragmatism in pursuit of justice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain coalition-based political movement for racial justice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance justice through political institutions rather than violent
+      revolution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the White House
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Andrew Johnson
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: The Civil War
+    edge_type: concurrent-with
+    confidence: null
+- id: person-andrew-johnson
+  name: Andrew Johnson
+  properties:
+    role: President of the United States (successor to Lincoln)
+    political_orientation: white supremacist
+    historical_period: Reconstruction era
+    relationship_to_douglass: opposing figure in Reconstruction politics
+  associations:
+  - entity_ref: Secure political participation rights for Black Americans
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Sustain coalition-based political movement for racial justice
+    edge_type: blocks
+    confidence: null
+- id: person-ida-b-wells
+  name: Ida B. Wells
+  properties:
+    role: Black leader and anti-lynching activist
+    era: post-Reconstruction period
+    relationship_to_douglass: younger generation advocating more militant responses
+      to racial violence
+  associations:
+  - entity_ref: End Racial Violence and Lynching
+    edge_type: pursues
+    confidence: null
+- id: person-t-thomas-fortune
+  name: T. Thomas Fortune
+  properties:
+    role: Black leader and activist
+    era: post-Reconstruction period
+    relationship_to_douglass: younger generation advocating more militant responses
+      to racial violence
+  associations:
+  - entity_ref: End Racial Violence and Lynching
+    edge_type: pursues
+    confidence: null
