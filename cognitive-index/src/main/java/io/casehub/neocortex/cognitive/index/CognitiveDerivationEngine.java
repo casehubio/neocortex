@@ -298,6 +298,7 @@ public final class CognitiveDerivationEngine {
         RegulationDefaults      regulation      = deriveRegulationDefaults(axes, facets, ctx);
         CopingDefaults          coping          = deriveCopingDefaults(axes, facets, ctx);
         HabitDefaults           habitDefaults   = deriveHabitDefaults(axes, facets, ctx);
+        RewardProfile           rewardProfile   = deriveRewardProfile(axes, facets, ctx);
 
         if (graphStructure != null) {
             ctx.flow("deriveGraphStructure", "connectiveBias", "deriveSearchBudgetDefaults", "connectiveBias", graphStructure.connectiveBias());
@@ -313,7 +314,8 @@ public final class CognitiveDerivationEngine {
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
-        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults, null);
+        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults,
+                rewardProfile != null ? new AffinityProfile(List.of(), rewardProfile) : null);
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -679,7 +681,100 @@ public final class CognitiveDerivationEngine {
         return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth, null);
     }
 
+    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets) {
+        return deriveRewardProfile(axes, facets, Ctx.NOOP);
+    }
 
+    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
+        if (axes == null) {return null;}
+        ctx.stageStart("deriveRewardProfile");
+
+        // feedbackSpeed
+        double fs = RISK_FEEDBACK_SPEED.getOrDefault(lower(axes.riskAppetite()), 0.5)
+                    + RULE_FEEDBACK_SPEED.getOrDefault(lower(axes.ruleFollowing()), 0.0);
+        ctx.base("feedbackSpeed", fs);
+        if (facets != null && !facets.isEmpty()) {
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
+            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+            double fs0 = fs;
+            fs += (im - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "feedbackSpeed", fs0, fs);
+            fs0 = fs;
+            fs -= (rp - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "feedbackSpeed", fs0, fs);
+            fs0 = fs;
+            fs += (rt - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "feedbackSpeed", fs0, fs);
+        }
+        fs = clamp01(fs);
+        ctx.output("feedbackSpeed", fs);
+
+        // noveltyDemand
+        double nd = RISK_NOVELTY_DEMAND.getOrDefault(lower(axes.riskAppetite()), 0.5);
+        ctx.base("noveltyDemand", nd);
+        if (facets != null && !facets.isEmpty()) {
+            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double wd  = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
+            double ax  = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            double nd0 = nd;
+            nd += (rt - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            nd += (im - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            nd -= (wd - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            nd -= (ax - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "noveltyDemand", nd0, nd);
+        }
+        nd = clamp01(nd);
+        ctx.output("noveltyDemand", nd);
+
+        // masterySatisfaction
+        double ms = RULE_MASTERY_SATISFACTION.getOrDefault(lower(axes.ruleFollowing()), 0.5);
+        ctx.base("masterySatisfaction", ms);
+        if (facets != null && !facets.isEmpty()) {
+            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
+            double pe  = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double ms0 = ms;
+            ms += (rp - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "masterySatisfaction", ms0, ms);
+            ms0 = ms;
+            ms += (pe - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.PERSEVERATION, pe, "masterySatisfaction", ms0, ms);
+            ms0 = ms;
+            ms -= (im - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "masterySatisfaction", ms0, ms);
+        }
+        ms = clamp01(ms);
+        ctx.output("masterySatisfaction", ms);
+
+        ctx.stageEnd();
+
+        return new RewardProfile(
+                fs > 0.67 ? FeedbackSpeed.FAST : fs < 0.33 ? FeedbackSpeed.SLOW : FeedbackSpeed.MODERATE,
+                nd > 0.67 ? NoveltyDemand.HIGH : nd < 0.33 ? NoveltyDemand.LOW : NoveltyDemand.MODERATE,
+                ms > 0.67 ? MasterySatisfaction.HIGH : ms < 0.33 ? MasterySatisfaction.LOW : MasterySatisfaction.MODERATE);
+    }
+
+
+    private static final Map<String, Double> RISK_FEEDBACK_SPEED = Map.of(
+            "bold", 0.8, "measured", 0.5, "conservative", 0.2);
+
+    private static final Map<String, Double> RULE_FEEDBACK_SPEED = Map.of(
+            "flexible", 0.15, "principled", 0.0, "strict", -0.15);
+
+    private static final Map<String, Double> RISK_NOVELTY_DEMAND = Map.of(
+            "bold", 0.8, "measured", 0.5, "conservative", 0.2);
+
+    private static final Map<String, Double> RULE_MASTERY_SATISFACTION = Map.of(
+            "strict", 0.8, "principled", 0.6, "flexible", 0.35);
     private static final Set<String> HOLISTIC_FUNCTIONS = Set.of("ni", "fe", "ne", "fi");
 
     // Tier 2: Withdrawal reduces connective bias — Detachment → reduced social node connectivity (McCrae & Costa 1989, Gore & Widiger 2013)
