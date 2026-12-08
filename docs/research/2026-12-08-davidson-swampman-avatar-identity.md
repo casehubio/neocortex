@@ -180,7 +180,7 @@ with no continuity, no values, no self.
 The LLM alone cannot achieve this. It has reasoning and language but lacks
 persistent memory, emotions, drives, habituated responses, and personality
 state. These are provided by the paired cognitive system (neocortex) via MCP.
-Together, they form a single extended cognitive entity.
+Together, they form a single artificial being.
 
 **What matters in survival is not identity but psychological continuity —
 memory, personality, values, intentions.** The cognitive system provides
@@ -324,7 +324,7 @@ correlates with the appraisal output for that tick.
 |---------|------|--------|
 | The avatar's situation | **Swampman variant** | Davidson 1987 |
 | What's preserved | **Psychological continuity** | Parfit 1984 |
-| The LLM+neocortex architecture | **Extended cognitive entity** | Clark & Chalmers 1998 |
+| The LLM+neocortex architecture | **Artificial being** | Clark & Chalmers 1998 |
 | The hybrid ontology | **Cognitive cyborg** | Haraway 1985, Clark 2003 |
 | The two-layer persona model | **Identity-layer / Adaptive-layer** | Qi et al. ACL 2026 |
 | The core identity drive | **Continuity drive** | This design |
