@@ -21,8 +21,8 @@ class BehavioralDefaultsTest {
         var explicitCuriosity = CuriosityConfig.defaults();
         var derivedSocial = SocialCognitionDefaults.defaults();
 
-        var explicit = new BehavioralDefaults(explicitCuriosity, null, null, null, null, null);
-        var derived = new BehavioralDefaults(null, null, derivedSocial, null, null, null);
+        var explicit = new BehavioralDefaults(explicitCuriosity, null, null, null, null, null, null);
+        var derived = new BehavioralDefaults(null, null, derivedSocial, null, null, null, null);
 
         var merged = explicit.mergeWith(derived);
         assertThat(merged.curiosity()).isSameAs(explicitCuriosity);
@@ -31,7 +31,7 @@ class BehavioralDefaultsTest {
 
     @Test
     void mergeWith_derivedNull_returnsThis() {
-        var explicit = new BehavioralDefaults(CuriosityConfig.defaults(), null, null, null, null, null);
+        var explicit = new BehavioralDefaults(CuriosityConfig.defaults(), null, null, null, null, null, null);
         var merged = explicit.mergeWith(null);
         assertThat(merged).isSameAs(explicit);
     }

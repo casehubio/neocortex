@@ -29,7 +29,7 @@ class LearningProfileTest {
     void extractsSocialCognition() {
         var defaults = CognitiveDefaults.empty("agent-1")
                 .withBehavioralDefaults(new BehavioralDefaults(null, null,
-                        new SocialCognitionDefaults(0.6, ConflictInterpretation.REPAIR), null, null, null));
+                        new SocialCognitionDefaults(0.6, ConflictInterpretation.REPAIR), null, null, null, null));
         var profile = LearningProfile.from(defaults);
         assertThat(profile.trustFormationRate()).isEqualTo(0.6);
         assertThat(profile.conflictInterpretation()).isEqualTo(ConflictInterpretation.REPAIR);

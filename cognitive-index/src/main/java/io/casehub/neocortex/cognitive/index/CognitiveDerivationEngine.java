@@ -314,8 +314,9 @@ public final class CognitiveDerivationEngine {
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
+        double beliefResistance = deriveBeliefResistanceFactor(facets, ctx);
         var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults,
-                rewardProfile != null ? new AffinityProfile(List.of(), rewardProfile) : null);
+                rewardProfile != null ? new AffinityProfile(List.of(), rewardProfile) : null, beliefResistance);
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -1705,6 +1706,19 @@ public final class CognitiveDerivationEngine {
                 d.deprivationConvergenceBoost() + (anxiousness - 0.5) * 0.08,
                 d.lowComprehensionLateralityBoost() + (openness - 0.5) * 0.08,
                 d.highComprehensionConvergenceBoost() + (conscientiousness - 0.5) * 0.08);
+    }
+
+    static double deriveBeliefResistanceFactor(List<PersonalityFacet> facets) {
+        return deriveBeliefResistanceFactor(facets, Ctx.NOOP);
+    }
+
+    static double deriveBeliefResistanceFactor(List<PersonalityFacet> facets, Ctx ctx) {
+        ctx.stageStart("deriveBeliefResistanceFactor");
+        double value = 0.3;
+        value = term(ctx, facets, PersonalityFacet.RIGID_PERFECTIONISM, +0.4, "beliefResistanceFactor", value);
+        value = term(ctx, facets, PersonalityFacet.PERSEVERATION,       +0.3, "beliefResistanceFactor", value);
+        value = term(ctx, facets, PersonalityFacet.SUSPICIOUSNESS,      +0.2, "beliefResistanceFactor", value);
+        return Math.max(0.1, Math.min(0.6, value));
     }
 
     private static double facetScore(List<PersonalityFacet> facets, String name, double defaultValue) {

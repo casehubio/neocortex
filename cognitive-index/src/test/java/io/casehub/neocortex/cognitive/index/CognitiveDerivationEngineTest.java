@@ -733,4 +733,40 @@ class CognitiveDerivationEngineTest {
         assertThat(rd.socialRegulationTendency()).isLessThan(0.4);
     }
 
+    @Test
+    void deriveBeliefResistanceFactor_noFacets_returnsBaseline() {
+        var factor = CognitiveDerivationEngine.deriveBeliefResistanceFactor(List.of());
+        assertThat(factor).isCloseTo(0.3, within(0.01));
+    }
+
+    @Test
+    void deriveBeliefResistanceFactor_highRigidity_returnsHighResistance() {
+        var facets = List.of(
+                new PersonalityFacet(PersonalityFacet.RIGID_PERFECTIONISM, 0.9, "test"),
+                new PersonalityFacet(PersonalityFacet.PERSEVERATION, 0.8, "test"),
+                new PersonalityFacet(PersonalityFacet.SUSPICIOUSNESS, 0.7, "test"));
+        var factor = CognitiveDerivationEngine.deriveBeliefResistanceFactor(facets);
+        assertThat(factor).isCloseTo(0.59, within(0.01));
+    }
+
+    @Test
+    void deriveBeliefResistanceFactor_lowRigidity_clampsToFloor() {
+        var facets = List.of(
+                new PersonalityFacet(PersonalityFacet.RIGID_PERFECTIONISM, 0.0, "test"),
+                new PersonalityFacet(PersonalityFacet.PERSEVERATION, 0.0, "test"),
+                new PersonalityFacet(PersonalityFacet.SUSPICIOUSNESS, 0.0, "test"));
+        var factor = CognitiveDerivationEngine.deriveBeliefResistanceFactor(facets);
+        assertThat(factor).isCloseTo(0.1, within(0.01));
+    }
+
+    @Test
+    void derive_includesBeliefResistanceFactor() {
+        var facets = List.of(
+                new PersonalityFacet(PersonalityFacet.RIGID_PERFECTIONISM, 0.8, "test"));
+        var descriptor = DescriptorView.of("agent1", null, List.of(new WeightedTerm("ni", 1.0)), List.of())
+                .withFacets(facets);
+        var defaults = CognitiveDerivationEngine.derive(descriptor);
+        assertThat(defaults.beliefResistanceFactor()).isCloseTo(0.42, within(0.01));
+    }
+
 }

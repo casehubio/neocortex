@@ -96,6 +96,8 @@ public record CognitiveDefaults(
 
     public AffinityProfile affinityProfile() { return behavioralDefaults != null ? behavioralDefaults.affinityProfile() : null; }
 
+    public Double beliefResistanceFactor() { return behavioralDefaults != null ? behavioralDefaults.beliefResistanceFactor() : null; }
+
 
     // --- Group-level withX() methods ---
 
@@ -225,27 +227,32 @@ public record CognitiveDefaults(
 
     public CognitiveDefaults withCuriosity(CuriosityConfig curiosity) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(curiosity, b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), b.habitDefaults(), b.affinityProfile()));
+        return withBehavioralDefaults(new BehavioralDefaults(curiosity, b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), b.habitDefaults(), b.affinityProfile(), b.beliefResistanceFactor()));
     }
 
     public CognitiveDefaults withTemporalFocus(TemporalFocusConfig temporalFocus) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), temporalFocus, b.socialCognition(), b.cbrStrategy(), b.habitDefaults(), b.affinityProfile()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), temporalFocus, b.socialCognition(), b.cbrStrategy(), b.habitDefaults(), b.affinityProfile(), b.beliefResistanceFactor()));
     }
 
     public CognitiveDefaults withSocialCognition(SocialCognitionDefaults socialCognition) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), socialCognition, b.cbrStrategy(), b.habitDefaults(), b.affinityProfile()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), socialCognition, b.cbrStrategy(), b.habitDefaults(), b.affinityProfile(), b.beliefResistanceFactor()));
     }
 
     public CognitiveDefaults withCbrStrategy(CbrStrategyDefaults cbrStrategy) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), cbrStrategy, b.habitDefaults(), b.affinityProfile()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), cbrStrategy, b.habitDefaults(), b.affinityProfile(), b.beliefResistanceFactor()));
     }
 
     public CognitiveDefaults withHabitDefaults(HabitDefaults habitDefaults) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), habitDefaults, b.affinityProfile()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), habitDefaults, b.affinityProfile(), b.beliefResistanceFactor()));
+    }
+
+    public CognitiveDefaults withBeliefResistanceFactor(Double beliefResistanceFactor) {
+        var b = behavioralDefaults;
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), b.habitDefaults(), b.affinityProfile(), beliefResistanceFactor));
     }
 
 }

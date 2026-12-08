@@ -61,7 +61,7 @@ class AffinityProfileTest {
         var affinity = new AffinityProfile(
                 List.of(new SeededAffinity("test", null, 0.5, null)),
                 null);
-        var bd = new BehavioralDefaults(null, null, null, null, null, affinity);
+        var bd = new BehavioralDefaults(null, null, null, null, null, affinity, null);
         assertEquals(affinity, bd.affinityProfile());
     }
 
@@ -69,10 +69,10 @@ class AffinityProfileTest {
     void behavioralDefaultsMergePreservesExplicitAffinity() {
         var explicit = new BehavioralDefaults(null, null, null, null, null,
                 new AffinityProfile(List.of(
-                        new SeededAffinity("art", null, 0.9, null)), null));
+                        new SeededAffinity("art", null, 0.9, null)), null), null);
         var derived = new BehavioralDefaults(null, null, null, null, null,
                 new AffinityProfile(List.of(
-                        new SeededAffinity("science", null, 0.5, null)), null));
+                        new SeededAffinity("science", null, 0.5, null)), null), null);
         var merged = explicit.mergeWith(derived);
         assertEquals("art", merged.affinityProfile().seeded().get(0).domain());
     }
@@ -88,7 +88,7 @@ class AffinityProfileTest {
                 List.of(new SeededAffinity("test", null, 0.5, null)), null);
         var defaults = CognitiveDefaults.empty("agent1")
                 .withBehavioralDefaults(new BehavioralDefaults(
-                        null, null, null, null, null, affinity));
+                        null, null, null, null, null, affinity, null));
         assertEquals(affinity, defaults.affinityProfile());
     }
 

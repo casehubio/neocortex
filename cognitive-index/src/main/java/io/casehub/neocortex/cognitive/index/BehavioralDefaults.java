@@ -7,10 +7,11 @@ public record BehavioralDefaults(
         SocialCognitionDefaults socialCognition,
         CbrStrategyDefaults cbrStrategy,
         HabitDefaults habitDefaults,
-        AffinityProfile affinityProfile
+        AffinityProfile affinityProfile,
+        Double beliefResistanceFactor
 ) {
     public static BehavioralDefaults empty() {
-        return new BehavioralDefaults(null, null, null, null, null, null);
+        return new BehavioralDefaults(null, null, null, null, null, null, null);
     }
 
     public BehavioralDefaults mergeWith(BehavioralDefaults derived) {
@@ -21,6 +22,7 @@ public record BehavioralDefaults(
                 socialCognition != null ? socialCognition : derived.socialCognition(),
                 cbrStrategy != null ? cbrStrategy : derived.cbrStrategy(),
                 habitDefaults != null ? habitDefaults : derived.habitDefaults(),
-                affinityProfile != null ? affinityProfile : derived.affinityProfile());
+                affinityProfile != null ? affinityProfile : derived.affinityProfile(),
+                beliefResistanceFactor != null ? beliefResistanceFactor : derived.beliefResistanceFactor());
     }
 }
