@@ -571,8 +571,8 @@ them synthetics. They differ in how their identity was sourced.
 | Type | Identity source | Memories? | LLM safety net? |
 |------|----------------|-----------|-----------------|
 | **Briefed synthetic** | Told in a prompt — goals, motivations, needs | None | Depends on subject |
-| **Dispositional synthetic** | Defined from a personality template | None | No |
-| **Distilled synthetic** | Extracted from a lived connectome (#499) | None — personality earned, memories stripped | No |
+| **Dispositional synthetic** | Personality from a cognitive profile | None | No |
+| **Distilled synthetic** | Personality crystallised from a lived connectome (#499) | None — memories stripped | No |
 | **Canonical biographical** | Engram from a subject in the LLM's canon (Darwin, Picard) | Full inherited life | Yes — LLM pre-training reinforces engram |
 | **Bespoke biographical** | Engram from a subject crafted from scratch | Full inherited life | No — engram is sole source |
 
@@ -606,8 +606,27 @@ was commissioned from an 11,000-word biography."
 | Create an instance | **Minting** | `connectome-0.json` → loaded instance | Numismatics |
 | First breath | **Quickening** | instance tick 0 → tick 1 | Highlander / pregnancy |
 | Ongoing experience | **Living** | tick N → tick N+1 | Universal |
+| | | | |
+| | **OPERATIONS** | | |
 | Strip memories, keep personality | **Distillation** | lived connectome → distilled connectome | Chemistry |
 | Branch from a live state | **Forking** | `connectome-N.json` → new instance at tick N | Version control |
+| Suspend indefinitely | **Hibernate** | instance stopped → connectome on disk (in stasis) | Biology / cryogenics |
+| Resume from stasis | **Revive** | connectome loaded → instance continues at tick N | Biology |
+| Checkpoint | **Snapshot** | save connectome at current tick | — |
+| | | | |
+| | **END OF LIFE** | | |
+| Permanent termination | **Cap** | connectome sealed, cannot be continued or minted from | Archive / ZIP |
+| Close from archive | **Decommission** | instance stopped, connectome archived (can recommission) | Naval tradition |
+| Bring back from archive | **Recommission** | archived connectome → minting → quickening | Naval tradition |
+
+**States:**
+
+| State | Description |
+|-------|-----------|
+| **Living** | Instance running, accumulating experience |
+| **In stasis** | Hibernated — suspended on disk, can be revived |
+| **Archived** | Decommissioned — preserved, can be recommissioned |
+| **Capped** | Terminated — preserved for inspection, cannot continue |
 
 For dispositional synthetics, commissioning skips chronicling and extraction:
 **Profiling → Gestation → Inception → Minting → Quickening → Living**
