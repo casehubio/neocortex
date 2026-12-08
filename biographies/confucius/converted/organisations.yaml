@@ -1,0 +1,89 @@
+type: organisation
+entries:
+- id: organisation-zhou-dynasty
+  name: Zhou Dynasty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1046 BCE~
+  traits:
+  - Organisational
+  properties:
+    type: dynastic government
+    region: ancient China
+    notable_rulers: King Wen, Duke of Zhou
+    governance_philosophy: rule through virtue and rites
+    lifecycle.founded: 1046 BCE~ (King Wen established dynasty)
+- id: organisation-ji-family
+  name: Ji family
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: UNKNOWN
+  traits:
+  - Organisational
+  properties:
+    location: Lu
+    power_level: most powerful clan in Lu
+    relationship_to_Kong_Qiu: resentful, adversarial
+    lifecycle.nonstandard.resented-reforms: UNKNOWN (Ji family resented Kong Qiu's
+      reforms and contributed to his departure)
+  associations:
+  - entity_ref: Lu
+    edge_type: located-in
+    confidence: null
+- id: organisation-confucianism
+  name: Confucianism
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 479~
+  traits:
+  - Organisational
+  properties:
+    type: philosophical tradition
+    founder: Kong Qiu
+    founding_period: post-Kong Qiu
+    builders: Mencius, Zhuangzi and others
+    philosophical_domain: ethics, governance, self-cultivation
+    lifecycle.founded: 479~ (built by Kong Qiu's students after his death)
+- id: organisation-christianity
+  name: Christianity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 33~
+  traits:
+  - Organisational
+  properties:
+    comparison_context: analogy for Kong Qiu's transformation of Zhou teachings
+    role: demonstrates radical innovation framed as continuity
+    lifecycle.founded: 33~ (referenced as analogue to Kong Qiu's transformation of
+      Zhou)
+  associations:
+  - entity_ref: Judaism
+    edge_type: influenced-by
+    confidence: null
+- id: organisation-judaism
+  name: Judaism
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 1800~
+  traits:
+  - Organisational
+  properties:
+    comparison_context: analogy for original tradition that Christianity/Kong Qiu
+      transformed
+    role: demonstrates distinction between source and derivative tradition
+    lifecycle.founded: 1800~ (referenced as source tradition)

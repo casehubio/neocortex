@@ -1,0 +1,1431 @@
+type: goal
+entries:
+- id: goal-restore-family-honor-and-social-position
+  name: Restore family honor and social position
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Kong Qiu inherited 'the story of a family that had once been something
+    and was now nothing.' He 'reasoned with the desperate logic of a fatherless child'
+    that the family's lost position 'could be earned back.' His mother taught him
+    that 'there was a path back to dignity that did not require wealth or inherited
+    rank.'
+  dependencies:
+  - ref: Achieve mastery through learning and self-cultivation
+    edge_type: decomposes-into
+- id: goal-achieve-mastery-through-learning-and-self-cultivation
+  name: Achieve mastery through learning and self-cultivation
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: He 'set his heart on learning' at fifteen, though the passage indicates
+    this commitment formed earlier during childhood observation. He developed 'a habit
+    of observation that would define his life,' studying how officials conducted themselves
+    and performed rituals.
+  dependencies:
+  - ref: Achieve mastery through learning and self-cultivation
+    edge_type: contributes-to
+- id: goal-understand-and-codify-the-principles-of-proper-social-conduc
+  name: Understand and codify the principles of proper social conduct
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'He began to ''understand that the difference between a society
+    that worked and one that didn''t was not a difference of laws or punishments but
+    of whether the people performing the rituals actually meant them.'' This became
+    ''the seed of everything he would later teach: that form without feeling was hollow,
+    but feeling without form was chaos.'''
+  associations:
+  - entity_ref: the rites
+    edge_type: pursues
+    confidence: null
+- id: goal-escape-poverty-and-establish-economic-security
+  name: Escape poverty and establish economic security
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: external
+  clarity: '0.6'
+  evidence_basis: His mother 'survived on whatever work she could find' and Kong Qiu
+    'learned to read social hierarchies before he could read texts,' including 'which
+    neighbours it was safe to ask for rice, which doors would open and which would
+    not.' This survival-level need shaped his early consciousness.
+- id: goal-discover-a-meritocratic-path-to-respectability
+  name: Discover a meritocratic path to respectability
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: His mother taught him that 'a person's place was not fixed by birth
+    alone but was something that could be lost — and perhaps... something that could
+    be earned back.' She instructed him in stories 'of a time when rulers governed
+    through virtue and the rites expressed genuine feeling rather than empty form,'
+    establishing that 'there was a path back to dignity that did not require wealth
+    or inherited rank.'
+  associations:
+  - entity_ref: merit recognition
+    edge_type: pursues
+    confidence: null
+- id: goal-process-and-overcome-the-wound-of-paternal-absence
+  name: Process and overcome the wound of paternal absence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: 'The passage states: ''The absence of his father was the first great
+    shaping force of his inner life.'' Kong Qiu ''felt this as a constant low hum
+    of inadequacy'' and experienced ''a cold awareness that he was watching something
+    that existed for other people and not for him, an awareness that settled into
+    his bones and never fully left.'' His father''s absence created a structural void
+    that required someone to ''explain how things worked, to demonstrate how a man
+    conducted himself.'''
+- id: goal-achieve-mastery-through-perfect-execution-of-small-tasks
+  name: Achieve mastery through perfect execution of small tasks
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He believed there was no task too small to do properly, that the
+    quality of attention brought to counting sheep was the same as that brought to
+    governing a state. He counted every bushel twice and insisted livestock records
+    matched actual animals.
+  dependencies:
+  - ref: Be recognized as competent and trustworthy through demonstrated understanding
+    edge_type: contributes-to
+- id: goal-be-recognized-as-competent-and-trustworthy-through-demonstra
+  name: Be recognized as competent and trustworthy through demonstrated understanding
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He wanted to be recognized as someone whose understanding of how
+    things should be done was deep enough to be trusted with responsibility. He wanted
+    competence acknowledged, not status conferred.
+- id: goal-develop-a-transformative-theory-of-knowledge-based-on-relati
+  name: Develop a transformative theory of knowledge based on relationship and intimacy
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'He was building a theory of knowledge: understanding is not information
+    but relationship. To understand a text is to know the person who wrote it. Learning
+    was not accumulation but intimacy.'
+- id: goal-master-ancient-rites-music-and-texts-through-systematic-deep
+  name: Master ancient rites, music, and texts through systematic deep study
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He began to study the rites, music, and ancient texts with systematic
+    intensity. He sought out teachers relentlessly and asked questions about why procedures
+    existed, not just how to perform them.
+  dependencies:
+  - ref: Develop a transformative theory of knowledge based on relationship and intimacy
+    edge_type: contributes-to
+  associations:
+  - entity_ref: understanding as relationship
+    edge_type: pursues
+    confidence: null
+- id: goal-understand-the-intention-and-mind-of-creators-through-texts-
+  name: Understand the intention and mind of creators through texts and music
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: When learning ritual music, he played it repeatedly to reach the
+    'intention' of the composer. He said, 'I have the notes, but not yet the man who
+    wrote them.' He believed you could reach backward through a text or melody and
+    touch the mind that created it.
+  associations:
+  - entity_ref: understanding as relationship
+    edge_type: exemplifies
+    confidence: null
+- id: goal-achieve-self-knowledge-and-understand-one-s-own-motivations
+  name: Achieve self-knowledge and understand one's own motivations
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: He noticed he was good at reading others but less good at reading
+    himself. He sensed dimly that his relentless pursuit of learning contained compulsion
+    and his devotion to rites was partly a way of constructing stability his fatherless
+    childhood denied him.
+- id: goal-practice-daily-self-examination-for-honesty-and-integrity
+  name: Practice daily self-examination for honesty and integrity
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He developed a practice of self-examination — asking himself at
+    the end of each day whether he had been honest, whether he had practised what
+    he preached, whether he had let his desires run ahead of his understanding.
+  associations:
+  - entity_ref: Achieve self-knowledge and understand one's own motivations
+    edge_type: pursues
+    confidence: null
+- id: goal-construct-a-stable-ordered-world-through-understanding-ancie
+  name: Construct a stable, ordered world through understanding ancient traditions
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: His devotion to ancient rites was partly a way of constructing the
+    stable world his fatherless childhood had denied him. This was a subconscious
+    compensation for childhood deprivation.
+  associations:
+  - entity_ref: Achieve self-knowledge and understand one's own motivations
+    edge_type: contradicts
+    confidence: null
+- id: goal-distinguish-virtue-from-mere-status-or-recognition
+  name: Distinguish virtue from mere status or recognition
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He wanted competence acknowledged, not status conferred. He believed
+    these were different things. The distinction mattered enormously to him, though
+    his belief contained a convenient blindness allowing him to pursue recognition
+    while telling himself he was pursuing virtue.
+- id: goal-virtuous-governance
+  name: virtuous governance
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: YYYY~
+  dependencies:
+  - ref: Personal Virtue
+    edge_type: requires
+  - ref: the rites
+    edge_type: requires
+  - ref: Moral Order
+    edge_type: contributes-to
+  associations:
+  - entity_ref: political project
+    edge_type: embodies
+    confidence: null
+- id: goal-political-authority
+  name: political authority
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  valid_from: YYYY~
+  associations:
+  - entity_ref: teaching
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: virtuous governance
+    edge_type: pursues
+    confidence: null
+- id: goal-develop-individualized-teaching-method-based-on-character-sp
+  name: Develop individualized teaching method based on character-specific virtue
+    cultivation
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He reflected back to each student the specific pattern of their
+    self-deception, tailored to their character. With Zilu...he emphasized caution
+    and deliberation. With Ran Qiu...he emphasized boldness and action. With Zigong...he
+    emphasized simplicity and genuine feeling. This individualized approach was not
+    a pedagogical strategy but an expression of his deepest conviction.
+  dependencies:
+  - ref: virtuous governance
+    edge_type: contributes-to
+- id: goal-democratize-access-to-knowledge-regardless-of-wealth-or-soci
+  name: Democratize access to knowledge regardless of wealth or social status
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He charged what people could afford, famously saying that he would
+    teach anyone who brought a bundle of dried meat. This was not false modesty; it
+    was a principled position that knowledge should not be gated by wealth.
+- id: goal-transform-individuals-as-foundation-for-transforming-society
+  name: Transform individuals as foundation for transforming society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: -0.2
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: he genuinely believed that transforming individuals was the foundation
+    of transforming society
+  dependencies:
+  - ref: virtuous governance
+    edge_type: enables
+- id: goal-achieve-political-authority-and-influence-through-merit-rath
+  name: Achieve political authority and influence through merit rather than force
+    of personality
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: as if Zilu's challenge threatened not just an argument but the authority
+    that Kong Qiu needed to believe he had earned through merit rather than assumed
+    through force of personality
+  dependencies:
+  - ref: political authority
+    edge_type: contributes-to
+  - ref: teaching
+    edge_type: enables
+- id: goal-understand-and-reveal-gaps-between-students-stated-beliefs-a
+  name: Understand and reveal gaps between students' stated beliefs and actual behavior
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He asked questions — specific, targeted, often uncomfortable questions
+    designed to expose the gap between what his students thought they believed and
+    what their actions revealed they actually believed.
+- id: goal-make-ideas-concrete-and-testable-through-direct-student-enga
+  name: Make ideas concrete and testable through direct student engagement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Teaching was the arena in which his understanding of human nature
+    became concrete, testable, alive. Without students, his ideas were merely ideas.
+    With them, they became experiments.
+  dependencies:
+  - ref: Recruit and engage genuinely committed students
+    edge_type: requires
+- id: goal-cultivate-harmony-within-each-individual-student-through-vir
+  name: Cultivate harmony within each individual student through virtue
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: that virtue was not a single thing but a harmony, and that each
+    person's path to harmony was different because each person's disharmony was different
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: pursues
+    confidence: null
+- id: goal-recruit-and-engage-genuinely-committed-students
+  name: Recruit and engage genuinely committed students
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: it was also an expression of his hunger for students who would genuinely
+    engage. He needed them.
+- id: goal-reform-judicial-systems-toward-rehabilitation-over-retributi
+  name: Reform judicial systems toward rehabilitation over retribution
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: He reformed judicial procedures, insisting that punishments should
+    aim at rehabilitation rather than retribution... Crime declined. Social order
+    improved.
+  dependencies:
+  - ref: Demonstrate that virtuous governance is practical and effective
+    edge_type: contributes-to
+- id: goal-guide-rulers-toward-virtuous-conduct-to-cascade-morality-thr
+  name: Guide rulers toward virtuous conduct to cascade morality through society
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: I had staked my life's work on the proposition that a ruler could
+    be guided toward virtue... the people he most needed to reach — the rulers, the
+    powerful, those whose virtuous conduct would cascade downward through society
+    — were precisely the people least likely to listen.
+  dependencies:
+  - ref: Demonstrate that virtuous governance is practical and effective
+    edge_type: decomposes-into
+- id: goal-maintain-personal-moral-integrity-while-exercising-political
+  name: Maintain personal moral integrity while exercising political power
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: He found himself making decisions that were politically necessary
+    but morally uncomfortable... The pleasure was intense and disturbing in equal
+    measure... The compromises accumulated.
+- id: goal-secure-influence-over-a-receptive-ruler-to-implement-moral-g
+  name: Secure influence over a receptive ruler to implement moral governance
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The opportunity came when Kong Qiu was in his fifties... though
+    not the supreme advisory role he had imagined for himself... Leaving allowed him
+    to preserve the possibility that his ideas could work somewhere else, with a better
+    ruler, in more favourable circumstances.
+  dependencies:
+  - ref: political authority
+    edge_type: requires
+  - ref: governance through virtue
+    edge_type: decomposes-into
+- id: goal-avoid-witnessing-the-failure-of-his-life-s-philosophical-pro
+  name: Avoid witnessing the failure of his life's philosophical project
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He left because staying would have required him to watch his project
+    fail in real time, and he could not bear that. It was a form of denial disguised
+    as principled withdrawal.
+  dependencies:
+  - ref: Maintain personal moral integrity while exercising political power
+    edge_type: blocks
+- id: goal-vindicate-his-philosophical-theory-through-practical-demonst
+  name: Vindicate his philosophical theory through practical demonstration elsewhere
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Leaving allowed him to preserve the possibility that his ideas could
+    work somewhere else, with a better ruler, in more favourable circumstances...
+    he would spend the next fourteen years proving to himself that it was not.
+  dependencies:
+  - ref: well-lived life
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: pursues
+    confidence: null
+- id: goal-secure-patronage-from-a-virtuous-ruler
+  name: Secure patronage from a virtuous ruler
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Kong Qiu and his students 'travelled from state to state, seeking
+    a ruler who would employ Kong Qiu as an adviser' and 'would present his vision
+    of virtuous governance.' This was his sustained multi-year objective across the
+    states.
+- id: goal-demonstrate-that-virtuous-governance-is-practical-and-effect
+  name: Demonstrate that virtuous governance is practical and effective
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He had 'built his entire identity around the conviction that his
+    understanding of governance was valuable — that if he could only find the right
+    ruler, he could demonstrate that virtue was not just an ideal but a practical
+    methodology for social order.'
+  dependencies:
+  - ref: Secure patronage from a virtuous ruler
+    edge_type: requires
+- id: goal-maintain-moral-integrity-despite-repeated-external-rejection
+  name: Maintain moral integrity despite repeated external rejection
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Kong Qiu 'resisted acknowledging the erosion' of his conviction
+    and 'developed a repertoire of explanations' rather than compromise. When Zilu
+    'pressed Kong Qiu to compromise his principles,' this 'angered Kong Qiu disproportionately,'
+    showing his commitment to maintaining his moral stance.
+- id: goal-protect-self-image-against-evidence-of-impracticality
+  name: Protect self-image against evidence of impracticality
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'The passage describes how Kong Qiu ''developed a repertoire of
+    explanations for each failure'' that ''formed a pattern of externalization that
+    protected him from the more painful question: was it possible that his ideas...were
+    simply not what rulers wanted?'''
+- id: goal-maintain-virtue-as-immutable-core-regardless-of-circumstance
+  name: Maintain virtue as immutable core regardless of circumstances
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Kong Qiu taught that 'a gentleman's character does not change with
+    circumstances, that virtue is not a fair-weather commitment but the structural
+    core of a person.' He continued playing music and teaching during the siege to
+    demonstrate this principle.
+  dependencies:
+  - ref: Spread and validate the Way through teaching and demonstration
+    edge_type: contributes-to
+- id: goal-spread-and-validate-the-way-through-teaching-and-demonstrati
+  name: Spread and validate the Way through teaching and demonstration
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Kong Qiu's repeated question during the siege—'My Way is not wrong.
+    Why have I come to this?'—reveals his core strategic goal. Local rulers actively
+    work to prevent him from proceeding, fearing he will 'strengthen a rival state,'
+    indicating his goal to spread influence through teaching.
+- id: goal-preserve-composure-and-inner-discipline-under-extreme-duress
+  name: Preserve composure and inner discipline under extreme duress
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: During the seven-day siege without food, 'Kong Qiu continued to
+    play music. He continued to teach. He continued to discuss the rites as if they
+    were sitting in a comfortable study rather than starving in a field.' The passage
+    notes 'it was willed composure' and 'Kong Qiu was holding himself together by
+    holding the line.'
+  dependencies:
+  - ref: Avoid admitting that teachings are contingent on favorable conditions
+    edge_type: contributes-to
+- id: goal-avoid-admitting-that-teachings-are-contingent-on-favorable-c
+  name: Avoid admitting that teachings are contingent on favorable conditions
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''If he stopped playing music because they were hungry, he would
+    be admitting that his teachings applied only when things were going well. So he
+    played.'' This reveals his goal to avoid compromising the credibility of his doctrine.'
+- id: goal-secure-validation-that-the-way-is-supremely-great-and-worthy
+  name: Secure validation that the Way is supremely great and worthy despite worldly
+    rejection
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'Kong Qiu ''called his three closest students to him separately
+    and asked each one the same question: My Way is not wrong. Why have I come to
+    this? He was not asking for reassurance; he was testing them.'' Yan Hui''s answer—that
+    rejection proves virtue—was what Kong Qiu needed to hear, and he smiled.'
+  associations:
+  - entity_ref: Seek intellectual honesty in examining assumptions and teaching
+    edge_type: contradicts
+    confidence: null
+- id: goal-seek-intellectual-honesty-in-examining-assumptions-and-teach
+  name: Seek intellectual honesty in examining assumptions and teaching
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '''He had taught his students to examine their assumptions honestly.
+    But in the field between Chen and Cai, starving, with his students ill and frightened,
+    he needed Yan Hui''s answer more than he needed intellectual honesty.'''
+  associations:
+  - entity_ref: Prioritize emotional comfort over logical consistency when survival
+      is threatened
+    edge_type: contradicts
+    confidence: null
+- id: goal-prioritize-emotional-comfort-over-logical-consistency-when-s
+  name: Prioritize emotional comfort over logical consistency when survival is threatened
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: '''He chose comfort, and the choice shaped the rest of his life.''
+    The passage documents that in extreme circumstances, Kong Qiu abandoned intellectual
+    honesty for Yan Hui''s emotionally sustaining but logically circular answer about
+    failure proving virtue.'
+- id: goal-prove-teaching-effectiveness-through-exemplary-student-devel
+  name: Prove teaching effectiveness through exemplary student development
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Yan Hui had been the proof that his teaching worked, the student
+    whose existence justified the teacher's life. Without Yan Hui, what had any of
+    it been for?
+  dependencies:
+  - ref: Find and develop another student embodying Yan Hui's spiritual depth
+    edge_type: decomposes-into
+  - ref: Transform the political order through virtuous rulership
+    edge_type: contributes-to
+- id: goal-find-and-develop-another-student-embodying-yan-hui-s-spiritu
+  name: Find and develop another student embodying Yan Hui's spiritual depth
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: He compensated by doubling down on his teaching of the remaining
+    students, as if intensity could substitute for the irreplaceable presence of Yan
+    Hui... He was looking for Yan Hui in each of them and not finding him
+- id: goal-guide-students-toward-prudent-wisdom-alongside-virtuous-acti
+  name: Guide students toward prudent wisdom alongside virtuous action
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: virtues that Kong Qiu had tried for decades to temper with prudence.
+    He had failed.
+  associations:
+  - entity_ref: Zilu
+    edge_type: enabled
+    confidence: null
+- id: goal-reconcile-purposeless-suffering-with-philosophical-framework
+  name: Reconcile purposeless suffering with philosophical framework
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: The wandering years exacted a price in human life that Kong Qiu
+    never fully reconciled... his philosophy gave him no framework for purposeless
+    suffering.
+  dependencies:
+  - ref: Heaven
+    edge_type: requires
+- id: goal-implement-political-vision-through-rulership
+  name: Implement political vision through rulership
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He had not found his ruler. No state had implemented his vision...
+    He was an old man coming back to the place he had left in hope, returning without
+    the prize he had sought.
+  dependencies:
+  - ref: political project
+    edge_type: contributes-to
+  - ref: virtuous governance
+    edge_type: enables
+- id: goal-teach-refined-humanity-and-proper-feeling-through-curated-cu
+  name: Teach refined humanity and proper feeling through curated cultural texts
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: His editing was not neutral... he was making arguments about what
+    feelings were appropriate, what desires were legitimate... he was curating the
+    textual evidence to support that assertion... proper feeling was the foundation
+    of proper action.
+  dependencies:
+  - ref: text editing and curation
+    edge_type: requires
+  associations:
+  - entity_ref: refined humanity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: proper feeling
+    edge_type: pursues
+    confidence: null
+- id: goal-compile-and-arrange-the-book-of-songs-book-of-documents-and-
+  name: Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn
+    Annals with meticulous care
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: He turned to editing. He compiled and arranged the ancient texts
+    — the Book of Songs, the Book of Documents, the Spring and Autumn Annals — with
+    the meticulous care of a man who has accepted that his influence will be indirect.
+  dependencies:
+  - ref: text editing and curation
+    edge_type: requires
+  - ref: sacrificial vessels
+    edge_type: decomposes-into
+  - ref: mourning garments
+    edge_type: decomposes-into
+  - ref: the texts
+    edge_type: decomposes-into
+  - ref: the rites
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Book of Songs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Book of Documents
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Spring and Autumn Annals
+    edge_type: pursues
+    confidence: null
+- id: goal-avoid-humiliation-from-political-rejection-by-shifting-to-cu
+  name: Avoid humiliation from political rejection by shifting to cultural work
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: it allowed him to continue working in the domain of culture and
+    virtue while avoiding the repeated humiliation of seeking political employment.
+  dependencies:
+  - ref: virtuous governance
+    edge_type: blocks
+  - ref: text editing and curation
+    edge_type: enables
+- id: goal-demonstrate-through-personal-conduct-what-a-well-lived-life-
+  name: Demonstrate through personal conduct what a well-lived life looks like
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'He was building, in these final years, a demonstration of what
+    a well-lived life looked like: disciplined, attentive, engaged with the world
+    but not dependent on the world''s approval.'
+  associations:
+  - entity_ref: well-lived life
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-personal-integrity-and-discipline-through-ritual-pr
+  name: Maintain personal integrity and discipline through ritual practice and correct
+    comportment
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He rose early, edited, taught the students who still came to him,
+    performed the rites with the same careful attention he had always brought to them...
+    He dressed correctly — always correctly, because for Kong Qiu, the way you dressed
+    was not vanity but communication.
+- id: goal-continue-teaching-students-in-cultural-and-moral-philosophy
+  name: Continue teaching students in cultural and moral philosophy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He rose early, edited, taught the students who still came to him,
+    performed the rites with the same careful attention he had always brought to them.
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: pursues
+    confidence: null
+  - entity_ref: refined humanity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: proper feeling
+    edge_type: pursues
+    confidence: null
+- id: goal-demonstrate-that-virtue-can-be-acquired-rather-than-innate
+  name: Demonstrate that virtue can be acquired rather than innate
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'By nature, people are close to one another. By practice, they grow
+    apart. The implication was optimistic: since the differences between people were
+    acquired rather than innate, they could be unacquired through the right kind of
+    training.'
+  dependencies:
+  - ref: Bridge the gap between moral understanding and virtuous practice
+    edge_type: requires
+- id: goal-bridge-the-gap-between-moral-understanding-and-virtuous-prac
+  name: Bridge the gap between moral understanding and virtuous practice
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The gap between understanding and practice — between knowing what
+    was right and doing it — became the central problem of his philosophy, and he
+    never fully solved it.
+- id: goal-achieve-personal-virtue-through-sustained-moral-effort
+  name: Achieve personal virtue through sustained moral effort
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Below them were the learners — people who could become virtuous
+    through sustained effort. He counted himself among these.
+  dependencies:
+  - ref: ren
+    edge_type: requires
+  - ref: li
+    edge_type: requires
+  - ref: Cultivate practical wisdom through daily disciplined practice
+    edge_type: requires
+- id: goal-develop-a-coherent-theory-of-human-nature-and-moral-developm
+  name: Develop a coherent theory of human nature and moral development
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Kong Qiu's understanding of human nature was not a fixed doctrine
+    but an evolving negotiation between hope and experience. He developed a typology
+    that reflected this growing realism.
+- id: goal-cultivate-students-into-virtuous-learners-and-practitioners
+  name: Cultivate students into virtuous learners and practitioners
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He watched students who understood his teaching intellectually but
+    could not embody it. His descriptions of his students are psychologically acute,
+    capturing not just their dominant traits but the specific ways those traits interacted
+    with their weaknesses.
+- id: goal-understand-the-psychology-of-individual-character-and-moral-
+  name: Understand the psychology of individual character and moral weakness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: His theory of mind about other people was sophisticated but systematically
+    biased. He was excellent at reading individual character — his descriptions of
+    his students are psychologically acute, capturing not just their dominant traits
+    but the specific ways those traits interacted with their weaknesses.
+- id: goal-cultivate-deep-attentiveness-and-genuine-care-toward-others
+  name: Cultivate deep attentiveness and genuine care toward others
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: His concept of ren embodied 'a quality of deep attentiveness to
+    other people, treating every human interaction as if it mattered, combining warmth
+    with discipline and spontaneity with structure.' He recognized it in others like
+    Yan Hui.
+  dependencies:
+  - ref: li
+    edge_type: requires
+  - ref: ren
+    edge_type: requires
+- id: goal-impose-order-and-stability-through-ritualistic-structure
+  name: Impose order and stability through ritualistic structure
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'For a man whose childhood lacked order due to father''s loss and
+    economic precariousness, ritual served as psychological coping mechanism: ''rebuilding,
+    one ritual at a time, the stable world his childhood had lacked.'''
+  associations:
+  - entity_ref: stable
+    edge_type: pursues
+    confidence: null
+- id: goal-distinguish-genuine-human-concern-from-mere-ritualistic-prec
+  name: Distinguish genuine human concern from mere ritualistic precision
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: When a stable burned and he asked first about people rather than
+    horses, 'the incident was recorded precisely because his concern for human welfare
+    needed to be distinguished from the ritualistic precision that otherwise characterized
+    his behaviour.'
+  dependencies:
+  - ref: Create a living, interpretive tradition of ancient wisdom
+    edge_type: contributes-to
+  - ref: Maintain integrity and truth-telling in the face of adversity
+    edge_type: contributes-to
+- id: goal-teach-students-to-understand-ren-through-contextual-example-
+  name: Teach students to understand ren through contextual example rather than definition
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: When students asked to define ren, he gave different answers to
+    different students—'Each answer was genuine; none was complete. He was circling
+    something that he felt could not be captured in a single formulation.'
+- id: goal-preserve-social-order-while-advancing-moral-accountability
+  name: Preserve social order while advancing moral accountability
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: He was too invested in social order to endorse rebellion. This required
+    a constant balancing act between deference to authority (which his philosophy
+    of li demanded) and criticism of authority (which his philosophy of ren required
+    when rulers failed their people).
+  associations:
+  - entity_ref: institutional integrity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve social order while advancing moral accountability
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: social order
+    edge_type: pursues
+    confidence: null
+- id: goal-critique-rulers-who-fail-to-govern-virtuously
+  name: Critique rulers who fail to govern virtuously
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His philosophy of ren required criticism of authority when rulers
+    failed their people. The tension was productive but exhausting, and it contributed
+    to the wariness that rulers felt toward him. They sensed, correctly, that his
+    elaborate courtesy concealed judgments that could undermine their legitimacy.
+  dependencies:
+  - ref: mandate to obey
+    edge_type: blocks
+- id: goal-establish-accountability-by-linking-titles-to-actual-behavio
+  name: Establish accountability by linking titles to actual behavior
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: If a ruler who does not govern virtuously is not truly a ruler,
+    then the mandate to obey him is weakened. By insisting that names match realities,
+    Kong Qiu was demanding accountability.
+  dependencies:
+  - ref: Establish accountability by linking titles to actual behavior
+    edge_type: decomposes-into
+- id: goal-cultivate-virtue-and-exemplify-the-rites-in-personal-life
+  name: Cultivate virtue and exemplify the rites in personal life
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Not wrong about the value of virtue — he never doubted that. Not
+    wrong about the importance of the rites — he saw their power daily in his own
+    life
+- id: goal-create-conditions-for-a-sage-ruler-to-emerge-and-govern-wise
+  name: Create conditions for a sage ruler to emerge and govern wisely
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: When he heard a qilin — a mythical creature associated with the
+    appearance of a sage ruler — had been killed... 'My Way is finished'... The qilin's
+    death symbolized, for him, the death of the possibility that a sage ruler would
+    appear in his lifetime
+  dependencies:
+  - ref: Transform the political order through virtuous rulership
+    edge_type: enables
+- id: goal-secure-legacy-through-future-implementation-of-transmitted-w
+  name: Secure legacy through future implementation of transmitted wisdom
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: He was planting seeds. The harvest would come later... It relieved
+    him of the obligation to produce visible results in his lifetime, while still
+    allowing him to believe that his work was essential
+  dependencies:
+  - ref: Secure legacy through future implementation of transmitted wisdom
+    edge_type: enables
+- id: goal-define-ideal-conduct-for-ruler-subject-and-mentor-student-re
+  name: Define ideal conduct for ruler-subject and mentor-student relationships
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He could articulate with great precision what it meant to be a good
+    student, a good minister, a good friend... his discussions of these relationships
+    focused overwhelmingly on the first, second, and fifth categories.
+  dependencies:
+  - ref: Define ideal conduct for ruler-subject and mentor-student relationships
+    edge_type: contributes-to
+- id: goal-avoid-intimate-examination-of-personal-family-performance
+  name: Avoid intimate examination of personal family performance
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: perhaps because his own performance in those roles was not something
+    he wished to examine closely
+  dependencies:
+  - ref: Maintain correct propriety in father-son relationship
+    edge_type: enables
+- id: goal-maintain-correct-propriety-in-father-son-relationship
+  name: Maintain correct propriety in father-son relationship
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Kong Qiu's relationship with him seems to have been correct rather
+    than warm, an enactment of the father-son propriety he taught
+- id: goal-center-male-dominated-relational-frameworks-in-moral-philoso
+  name: Center male-dominated relational frameworks in moral philosophy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: His understanding of human relationships was filtered through his
+    experience, and his experience was dominated by men — students, rulers, officials,
+    rivals... his philosophy reflected this.
+  associations:
+  - entity_ref: Define ideal conduct for ruler-subject and mentor-student relationships
+    edge_type: shapes
+    confidence: null
+- id: goal-maintain-philosophical-integrity-despite-systemic-rejection
+  name: Maintain philosophical integrity despite systemic rejection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: 0.3
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: By his sixties, Kong Qiu continued the pursuit 'not because he expected
+    success but because the pursuit itself had become constitutive of his identity.'
+    He maintained persistence-without-hope as a form of philosophical commitment.
+- id: goal-replace-hope-driven-motivation-with-habit-driven-persistence
+  name: Replace hope-driven motivation with habit-driven persistence
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: By his sixties, 'persistence was a habit rather than a choice.'
+    The passage documents Kong Qiu's transformation from emotionally-driven determination
+    to habitual, identity-constitutive action that no longer depends on expectations
+    of success.
+  dependencies:
+  - ref: persistence-without-hope
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Replace hope-driven motivation with habit-driven persistence
+    edge_type: preceded-by
+    confidence: null
+- id: goal-develop-honest-self-examination-and-accountability
+  name: Develop honest self-examination and accountability
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The junzi examines himself honestly (correction for his tendency
+    to externalize blame for his political failures).
+- id: goal-cultivate-practical-wisdom-through-daily-disciplined-practic
+  name: Cultivate practical wisdom through daily disciplined practice
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Through sustained effort, through the cultivation of ren and the
+    practice of li, through the daily discipline of aligning one's actions with one's
+    understanding.
+- id: goal-achieve-balance-and-contextual-responsiveness-across-all-dom
+  name: Achieve balance and contextual responsiveness across all domains
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'He was courageous but not reckless, cautious but not timid, firm
+    but not rigid, flexible but not spineless. The junzi was, in essence, a theory
+    of emotional regulation embedded in a moral framework: the person who could maintain
+    equilibrium across changing circumstances while remaining genuinely responsive
+    to each situation.'
+- id: goal-witness-the-creation-of-a-virtuous-society-through-ritual-an
+  name: Witness the creation of a virtuous society through ritual and moral governance
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: who would create the kind of society that Kong Qiu had spent his
+    life describing... the spring of hope that had powered his efforts for fifty years
+    had dried up.
+  dependencies:
+  - ref: governance through virtue
+    edge_type: requires
+  - ref: the rites
+    edge_type: requires
+- id: goal-maintain-spiritual-connection-to-ancient-sages
+  name: Maintain spiritual connection to ancient sages
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.6
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He treated them [dreams] as evidence of a kind of spiritual connection
+    with the ancient sage... When the dreams stopped, he interpreted it... as a sign
+    that the connection had been severed.
+  associations:
+  - entity_ref: loss of faith
+    edge_type: blocked-by
+    confidence: null
+- id: goal-continue-daily-practice-of-ritual-and-teaching-despite-loss-
+  name: Continue daily practice of ritual and teaching despite loss of hope
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.15
+    dominance: 0.4
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: He did not stop teaching. He did not stop editing the texts. He
+    did not stop performing the rites. But... what remained was duty without expectation,
+    effort without anticipation, the daily practice of a man who goes on because going
+    on is what he does.
+- id: goal-maintain-honest-self-perception-through-opposition
+  name: Maintain honest self-perception through opposition
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: With Zilu, 'the person who kept him honest by refusing to be impressed.'
+    Kong Qiu values Zilu precisely because he provides 'productive resistance' and
+    challenges that prevent self-deception.
+- id: goal-create-differentiated-authentic-relationships-with-students
+  name: Create differentiated, authentic relationships with students
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Opening statement: ''The relationships between Kong Qiu and his
+    students were not interchangeable. Each bond had its own texture, its own unresolved
+    tensions, its own way of revealing something about both parties that neither could
+    see alone.'''
+- id: goal-seek-intellectual-challenge-and-productive-resistance-in-tea
+  name: Seek intellectual challenge and productive resistance in teaching
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'With Yan Hui: ''there was no productive resistance — no pushback,
+    no challenge, no alternative perspective that could force Kong Qiu to refine his
+    thinking.'' This is described as ''intellectually perilous'' — Kong Qiu recognizes
+    the lack of resistance as a problem.'
+  dependencies:
+  - ref: Seek intellectual challenge and productive resistance in teaching
+    edge_type: decomposes-into
+- id: goal-validate-the-achievability-of-cultivated-personhood-ideal
+  name: Validate the achievability of cultivated personhood ideal
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: In Yan Hui's presence, Kong Qiu felt 'that his project was real,
+    that his vision of the cultivated person was achievable, that the decades of effort
+    had not been wasted.' This emotional nourishment is what Yan Hui specifically
+    provides.
+- id: goal-prioritize-care-and-genuine-concern-for-others-welfare-as-mo
+  name: Prioritize care and genuine concern for others' welfare as moral foundation
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: His deepest moral conviction was the priority of care. The obligation
+    to care for others — to feel genuine concern for their welfare, to act on that
+    concern even when it was inconvenient — was, for him, the foundation of everything
+    else.
+  associations:
+  - entity_ref: ren
+    edge_type: exemplifies
+    confidence: null
+- id: goal-develop-relational-context-dependent-moral-reasoning-grounde
+  name: Develop relational, context-dependent moral reasoning grounded in exemplars
+    rather than abstract principles
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Kong Qiu's moral reasoning was not systematic in the way later philosophers
+    would be systematic... Instead, he reasoned from exemplars — from the behaviour
+    of the ancient sages, from the rites, from the quality of relationships. His morality
+    was relational rather than abstract.
+- id: goal-establish-that-authority-carries-mutual-obligations-rather-t
+  name: Establish that authority carries mutual obligations rather than unilateral
+    power
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He believed that hierarchies were necessary structures for social
+    order, but he insisted that authority carried obligations downward as well as
+    upward. A ruler who exploited his subjects had forfeited the moral basis of his
+    authority.
+- id: goal-advance-moral-reform-through-reframing-as-restoration-of-anc
+  name: Advance moral reform through reframing as restoration of ancient tradition
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Kong Qiu managed the subversion by wrapping it in the language of
+    tradition — by claiming to restore the ancient order rather than to overturn the
+    current one.
+- id: goal-make-loyalty-conditional-on-sustained-moral-integrity-of-the
+  name: Make loyalty conditional on sustained moral integrity of the recipient
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Loyalty was central to his moral framework but conditional in ways
+    that he articulated carefully... the loyalty was owed to the role, not to the
+    person occupying it. If a ruler stopped being a true ruler, the loyalty was no
+    longer owed.
+- id: goal-maintain-intense-but-contingent-relationships-demanding-cont
+  name: Maintain intense but contingent relationships demanding continued moral effort
+    from others
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: His commitment to them was real but also knew that it was contingent
+    on their continued moral effort. It was demanding, and not everyone could sustain
+    it.
+- id: goal-master-ritual-and-physical-discipline-into-automatic-virtue
+  name: Master ritual and physical discipline into automatic virtue
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Kong Qiu lived the rites in physical and literal sense—sitting,
+    standing, eating, dressing correctly as daily practice. The passage states he
+    sought 'the transformation of deliberate effort into effortless naturalness, the
+    point at which virtue becomes character rather than conduct.'
+  dependencies:
+  - ref: Achieve unity between external form and internal reality
+    edge_type: contributes-to
+  - ref: Achieve unity between external form and internal reality
+    edge_type: contributes-to
+- id: goal-reconstruct-personal-order-and-discipline-against-chaos
+  name: Reconstruct personal order and discipline against chaos
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Kong Qiu 'experienced the collapse of order in his childhood, and
+    his physical disciplines were the daily reconstruction of the order he needed
+    to function. Each correctly tied sash was a small act of defiance against chaos.'
+  dependencies:
+  - ref: chaos
+    edge_type: blocks
+- id: goal-achieve-unity-between-external-form-and-internal-reality
+  name: Achieve unity between external form and internal reality
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Kong Qiu called the process of habituation 'becoming real' — defined
+    as 'the moment when the external performance and the internal reality merged,
+    when the form and the feeling were no longer distinguishable.'
+  associations:
+  - entity_ref: Witness the creation of a virtuous society through ritual and moral
+      governance
+    edge_type: contradicts
+    confidence: null
+- id: goal-eliminate-carelessness-by-perfecting-private-conduct
+  name: Eliminate carelessness by perfecting private conduct
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: When asked why the color of undergarments mattered, Kong Qiu 'would
+    explain that the distinction between inner and outer — between what is seen and
+    what is hidden — was false, that a person who was careless in private was building
+    the conditions for carelessness in public.'
+  dependencies:
+  - ref: Master ritual and physical discipline into automatic virtue
+    edge_type: contributes-to
+- id: goal-develop-patience-humility-and-grief-regulation
+  name: Develop patience, humility, and grief regulation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'Kong Qiu acknowledged areas where he had not achieved habituation:
+    ''not in others (patience, humility, the regulation of grief).'' This admission
+    indicates these remain aspirational goals.'
+  dependencies:
+  - ref: Develop patience, humility, and grief regulation
+    edge_type: decomposes-into
+  - ref: Achieve balance and contextual responsiveness across all domains
+    edge_type: decomposes-into
+  - ref: becoming real
+    edge_type: contributes-to
+- id: goal-transform-the-political-order-through-virtuous-rulership
+  name: Transform the political order through virtuous rulership
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He spent his life seeking an 'intelligent ruler' to implement his
+    vision; he explicitly stated at death 'No intelligent ruler arises' as a failure
+    condition, indicating this was a core long-term objective
+  dependencies:
+  - ref: the Way of the ancient kings
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: the Way of the ancient kings
+    edge_type: pursues
+    confidence: null
+- id: goal-secure-appointment-as-teacher-to-a-ruler-or-state
+  name: Secure appointment as teacher to a ruler or state
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Kong Qiu explicitly stated: ''No one in the empire is willing to
+    make me a teacher. My time has come to die.'' This was named as a direct failure
+    at the moment of death'
+  dependencies:
+  - ref: Transform the political order through virtuous rulership
+    edge_type: enables
+- id: goal-maintain-integrity-and-truth-telling-in-the-face-of-adversit
+  name: Maintain integrity and truth-telling in the face of adversity
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'At death, he rejected the ''temptation to reframe failure as hidden
+    success'' and instead stated ''the unadorned truth: the world had not done what
+    he asked of it.'' This reflected ''the characteristic precision that marked even
+    his most emotional statements'''
+  dependencies:
+  - ref: Transform the political order through virtuous rulership
+    edge_type: contributes-to
+- id: goal-maintain-personal-routines-and-discipline-despite-physical-d
+  name: Maintain personal routines and discipline despite physical decline
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: In his final days, 'he maintained his routines as long as his body
+    allowed, and when his body could no longer comply, he maintained them in his mind.'
+    This reflected his lifelong practice of 'doing what he had always done when confronting
+    something he could not control'
+  dependencies:
+  - ref: Maintain integrity and truth-telling in the face of adversity
+    edge_type: contributes-to
+- id: goal-teach-students-to-embody-reflective-practice-and-genuine-fee
+  name: Teach students to embody reflective practice and genuine feeling
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The students carried his teaching forward, and the teaching outlasted
+    everything he might have accomplished as a politician. His teaching lasted two
+    and a half millennia. The thing he thought was second-best (teach students) turned
+    out to be permanent.
+  dependencies:
+  - ref: Create a living, interpretive tradition of ancient wisdom
+    edge_type: contributes-to
+  associations:
+  - entity_ref: self-cultivation
+    edge_type: pursues
+    confidence: null
+- id: goal-establish-rites-and-rituals-with-genuine-feeling-ren
+  name: Establish rites and rituals with genuine feeling (ren)
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The Book of Songs was important not because the poems were beautiful
+    but because they showed that human feeling, properly expressed, was the foundation
+    of social order. Whether form could contain and transmit genuine feeling across
+    time, across cultures, across the vast distance between one human heart and another
+    — remains as open today.
+  associations:
+  - entity_ref: ren
+    edge_type: pursues
+    confidence: null
+- id: goal-create-a-living-interpretive-tradition-of-ancient-wisdom
+  name: Create a living, interpretive tradition of ancient wisdom
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: What he transmitted was not the content of the ancient texts but
+    a way of reading them, a way of treating them as living documents that demanded
+    not just memorization but personal engagement.
+  dependencies:
+  - ref: Transform the political order through virtuous rulership
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Confucian tradition
+    edge_type: resulted-in
+    confidence: null
+- id: goal-understand-whether-form-can-transmit-genuine-human-feeling-a
+  name: Understand whether form can transmit genuine human feeling across time and
+    distance
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The question he spent his life asking — whether form could contain
+    and transmit genuine feeling across time, across cultures, across the vast distance
+    between one human heart and another — remains as open today as it was in the field
+    between Chen and Cai, where a hungry man played music because stopping would have
+    meant admitting that the question had no answer.
+  dependencies:
+  - ref: the examined life
+    edge_type: decomposes-into

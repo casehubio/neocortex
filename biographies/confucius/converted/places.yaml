@@ -1,0 +1,138 @@
+type: place
+entries:
+- id: place-lu
+  name: Lu
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.2
+    dominance: -0.2
+  valid_from: 551 BCE
+  properties:
+    type: state
+    region: ancient China
+    capital: Qufu
+    historical_significance: birthplace of Confucius
+- id: place-qufu
+  name: Qufu
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.1
+    dominance: -0.3
+  valid_from: 551 BCE
+  properties:
+    type: city
+    country: ancient China
+    region: Lu state
+    status: capital of Lu
+    historical_significance: birthplace and home of Confucius
+  associations:
+  - entity_ref: family compound
+    edge_type: located-in
+    confidence: null
+- id: place-family-compound
+  name: family compound
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: -0.1
+    dominance: -0.7
+  valid_from: 551 BCE
+  valid_until: 548 BCE~
+  properties:
+    type: residential structure
+    owner: Kong family
+    location: Lu state
+- id: place-qi
+  name: Qi
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: UNKNOWN
+  properties:
+    type: neighbouring state
+    relationship_to_Lu: rival, adversarial
+  associations:
+  - entity_ref: dancing girls gift
+    edge_type: at
+    confidence: null
+- id: place-chen
+  name: Chen
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1046~
+  properties:
+    type: state
+    country: ancient China
+    region: central plains
+- id: place-cai
+  name: Cai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1046~
+  properties:
+    type: state
+    country: ancient China
+    region: central plains
+- id: place-wei
+  name: Wei
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: YYYY~
+  properties:
+    significance: location where Zilu died in battle
+- id: place-stable
+  name: stable
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 551~
+  properties:
+    description: building housing horses
+    notable_incident: fire that occurred in Kong Qiu's absence
+- id: place-other-states
+  name: other states
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 500~
+  properties:
+    region: ancient China
+    status: at war
+- id: place-temple
+  name: temple
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: YYYY~
+  properties:
+    significance: ritual space requiring physical deference
+- id: place-the-field-between-chen-and-cai
+  name: the field between Chen and Cai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: 500~
+  properties:
+    significance: setting for Kong Qiu's existential moment of musical performance
+    symbolic_weight: represents the gap between form and feeling

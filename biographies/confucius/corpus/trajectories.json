@@ -1,0 +1,3358 @@
+{
+  "habituation": [
+    {
+      "stimulus": "habituation to rejection",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 60-69",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "By his sixties, Kong Qiu experienced a qualitative psychological shift: rejectio"
+        },
+        {
+          "period": "age 30-69",
+          "novelty": "habituated",
+          "score": 0.85,
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        }
+      ],
+      "direction": "habituating",
+      "span": "age 60-69 \u2192 age 30-69"
+    },
+    {
+      "stimulus": "rejection by rulers",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 60-69",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "By his sixties, Kong Qiu experienced a qualitative psychological shift: rejectio"
+        },
+        {
+          "period": "age 50-59",
+          "novelty": "habituated",
+          "score": 0.85,
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        },
+        {
+          "period": "age 30-40",
+          "novelty": "novel",
+          "score": 0.15,
+          "text_preview": "In his thirties and forties, Kong Qiu experienced sharp emotional reactions\u2014surp"
+        },
+        {
+          "period": "age 30-69",
+          "novelty": "habituated",
+          "score": 0.85,
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        }
+      ],
+      "direction": "habituating",
+      "span": "age 60-69 \u2192 age 30-69"
+    },
+    {
+      "stimulus": "the rites",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late adulthood",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Kong Qiu developed a comprehensive daily practice of ritualized comportment\u2014corr"
+        },
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "period": "545-536 BCE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Kong Qiu learned to observe and analyze social conduct\u2014noticing how officials ca"
+        },
+        {
+          "period": "young adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu observed that the Duke of Lu's minister performed sacrifices with mecha"
+        },
+        {
+          "period": "late adulthood",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "late adulthood \u2192 late adulthood"
+    },
+    {
+      "stimulus": "zilu",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "late twenties",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "period": "late career",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Kong Qiu intensified his teaching of remaining students after Yan Hui's death, b"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "mid-life",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu recognized intermittently his own emotional volatility and sharp temper"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        },
+        {
+          "period": "age 55 onwards",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Zilu's anger and pressure on Kong Qiu to compromise his principles provoked a di"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "age 55 onwards \u2192 age 55 onwards"
+    },
+    {
+      "stimulus": "yan hui",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "late twenties",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "period": "mid-life",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu exhibited favoritism toward Yan Hui over others, a blind spot he consci"
+        },
+        {
+          "period": "unspecified (during his teaching career)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu experienced a conflict between his care for Yan Hui and fairness toward"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Kong Qiu intensified his teaching of remaining students after Yan Hui's death, b"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Yan Hui continued to study, reflect, and practice Kong Qiu's teachings without c"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Yan Hui, Kong Qiu's favourite student and proof that his teaching worked, died y"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "age 55 onwards \u2192 Warring States period"
+    },
+    {
+      "stimulus": "virtuous governance",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "late twenties onwards",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        },
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "age 55 onwards \u2192 age 55 onwards"
+    },
+    {
+      "stimulus": "zigong",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "late twenties",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Kong Qiu intensified his teaching of remaining students after Yan Hui's death, b"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "479 BCE",
+          "novelty": "familiar",
+          "score": 0.1,
+          "text_preview": "Kong Qiu told Zigong that he was dying without having secured an intelligent rul"
+        },
+        {
+          "period": "age 55 onwards",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "age 55 onwards \u2192 age 55 onwards"
+    },
+    {
+      "stimulus": "music",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Kong Qiu achieved mastery in ritual, music, and physical deportment through habi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "mid-life (dates unknown) \u2192 adulthood"
+    },
+    {
+      "stimulus": "virtue",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "habituated",
+          "score": 0.95,
+          "text_preview": "Kong Qiu developed a comprehensive daily practice of ritualized comportment\u2014corr"
+        },
+        {
+          "period": "545-536 BCE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Kong Qiu learned to observe and analyze social conduct\u2014noticing how officials ca"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "mid-life (dates unknown) \u2192 545-536 BCE"
+    },
+    {
+      "stimulus": "kong qiu's students",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Kong Qiu and his followers were trapped between Chen and Cai for seven days with"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "mid-life (dates unknown) \u2192 mid-life (dates unknown)"
+    },
+    {
+      "stimulus": "the way",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "late adulthood",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu experienced a profound moment of despair when hearing that a qilin had "
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        }
+      ],
+      "direction": "habituating",
+      "span": "mid-life (dates unknown) \u2192 mid-life (dates unknown)"
+    },
+    {
+      "stimulus": "loss of faith",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "In his later years, Kong Qiu's dreams of the Duke of Zhou ceased. He interpreted"
+        },
+        {
+          "period": "late adulthood",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        }
+      ],
+      "direction": "habituating",
+      "span": "late adulthood \u2192 late adulthood"
+    },
+    {
+      "stimulus": "duke of zhou",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "In his later years, Kong Qiu's dreams of the Duke of Zhou ceased. He interpreted"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu experienced recurring dreams of the Duke of Zhou throughout his life, i"
+        },
+        {
+          "period": "circa 500 BCE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        },
+        {
+          "period": "545-540 BCE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "late adulthood \u2192 545-540 BCE"
+    },
+    {
+      "stimulus": "lu",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late sixties",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu experienced the ambiguity of his homecoming: he was occasionally consul"
+        },
+        {
+          "period": "548 BCE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu inherited not wealth or position but a family story of past greatness n"
+        },
+        {
+          "period": "age 50s",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "age 50s",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Kong Qiu reformed judicial procedures in Lu, emphasizing rehabilitation over ret"
+        },
+        {
+          "period": "late sixties",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Kong Qiu returned to Lu in his late sixties after decades of seeking a ruler to "
+        },
+        {
+          "period": "late adulthood",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        },
+        {
+          "period": "age 50s",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu was appointed Minister of Crime in Lu in his fifties after waiting thir"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "late sixties \u2192 age 50s"
+    },
+    {
+      "stimulus": "social order",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "circa 500 BCE",
+          "novelty": 0.4,
+          "score": 0.4,
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "circa 500 BCE \u2192 circa 500 BCE"
+    },
+    {
+      "stimulus": "wei",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "Warring States period",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "Warring States period",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "Warring States period \u2192 Warring States period"
+    },
+    {
+      "stimulus": "the ancient texts",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late adulthood",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "period": "circa 500 BCE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "late adulthood \u2192 circa 500 BCE"
+    },
+    {
+      "stimulus": "kong qiu's teaching",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late adulthood",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "period": "late adulthood",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        }
+      ],
+      "direction": "habituating",
+      "span": "late adulthood \u2192 late adulthood"
+    },
+    {
+      "stimulus": "mandate to obey",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Kong Qiu recognized that when rulers abandoned their responsibilities while reta"
+        },
+        {
+          "period": "circa 500 BCE",
+          "novelty": 0.4,
+          "score": 0.4,
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        }
+      ],
+      "direction": "habituating",
+      "span": "circa 500 BCE \u2192 circa 500 BCE"
+    },
+    {
+      "stimulus": "book of songs",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "late sixties",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu redirected his life energies from political governance to editing and c"
+        },
+        {
+          "period": "late sixties",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu's editorial work was deliberately curated to teach specific moral lesso"
+        },
+        {
+          "period": "circa 500 BCE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "late sixties \u2192 circa 500 BCE"
+    },
+    {
+      "stimulus": "yan zhengzai",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "548-540 BCE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Kong Qiu's mother Yan Zhengzai moved the family from the family compound to a re"
+        },
+        {
+          "period": "545-540 BCE",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "548-540 BCE \u2192 545-540 BCE"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 46,
+      "triggers": [
+        "frustration with the unbridged gap",
+        "Frustration with political impotence and personal failings",
+        "frustration at inability to directly challenge rulers or implement reform",
+        "Frustration at inability to transform states and governance",
+        "loss of intellectual sparring partner",
+        "emotional discomfort of the unresolved moral tension",
+        "failure to achieve political reform; disappointment in lack of ruler patronage",
+        "Political disengagement and loss of direct governance authority",
+        "despair over failed historical mission",
+        "childhood deprivation and loss",
+        "Thwarted political ambitions; lack of access to political power and rulership",
+        "childhood experience of order collapse and chaotic environment",
+        "deprivation and exclusion",
+        "inability to implement political reforms directly",
+        "Powerlessness to reform rulers directly",
+        "loss of faith in achieving governance transformation",
+        "starvation and siege conditions; physical deprivation and threat",
+        "paternal loss, social dislocation, economic precariousness",
+        "shame about emotional volatility and interpersonal failures",
+        "chronic rejection and hopelessness",
+        "repeated rejection by rulers and failure to secure employment",
+        "Chronic rejection by rulers and blocked political ambitions",
+        "uncertainty about whether his life project would succeed",
+        "unfulfilled desire for political power and governance reform",
+        "inability to directly challenge authority",
+        "physical deprivation and powerlessness",
+        "Personal legacy being appropriated and transformed",
+        "Inability to implement governance reforms politically",
+        "Failure to achieve political power",
+        "frustration with political constraints on virtue-based reform",
+        "Awareness of favoritism and moral weakness; shame at gap between ideal and reality",
+        "inability to influence rulers' decisions",
+        "grief and guilt over Zilu's death and Kong Qiu's failed teaching",
+        "political rejection and loss of influence",
+        "Shame and loss associated with fallen family status",
+        "childhood experience of chaos and collapse of order",
+        "Personal suffering and social rejection",
+        "grief from student deaths",
+        "loss of hope for political realization",
+        "Moral pain and cognitive dissonance from accepting circular reasoning",
+        "His father's absence and his family's loss of status",
+        "Grief and existential despair over Yan Hui's death",
+        "physical confinement and bodily deterioration",
+        "childhood disorder, loss of father, social dislocation, economic precariousness",
+        "material poverty and social stigma of low birth"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "midlife \u2192 Warring States period",
+      "instances": [
+        {
+          "period": "midlife",
+          "strength": 0.75,
+          "trigger": "childhood disorder, loss of father, social dislocation, economic precariousness",
+          "protected_from": "anxiety about an unreliable world; fear that chaos cannot be controlled",
+          "text_preview": "An incident in which a stable burned and Kong Qiu asked first about people rathe"
+        },
+        {
+          "period": "age 60-69",
+          "strength": 0.7,
+          "trigger": "chronic rejection and hopelessness",
+          "protected_from": "rage, despair, and sense of wasted life; redirects energy toward identity-integration and ironic distance",
+          "text_preview": "By his sixties, Kong Qiu experienced a qualitative psychological shift: rejectio"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.6,
+          "trigger": "loss of hope for political realization",
+          "protected_from": "rage and despair about unrealized vision; redirected into continued editing, teaching, and ritual performance",
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "period": "age 50-59",
+          "strength": 0.5,
+          "trigger": "inability to influence rulers' decisions",
+          "protected_from": "rage and helplessness over powerlessness; redirects energy into elaborating explanations and maintaining determination",
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.7,
+          "trigger": "Inability to implement governance reforms politically",
+          "protected_from": "Despair at powerlessness; channels unmet ambition into teaching and moral example",
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.75,
+          "trigger": "starvation and siege conditions; physical deprivation and threat",
+          "protected_from": "despair, demoralization, and loss of meaning in the face of uncontrollable hardship",
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.6,
+          "trigger": "Moral pain and cognitive dissonance from accepting circular reasoning",
+          "protected_from": "Direct confrontation with hypocrisy; channeled into future teaching and philosophy",
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.85,
+          "trigger": "childhood experience of chaos and collapse of order",
+          "protected_from": "overwhelming anxiety about disorder and loss of control",
+          "text_preview": "Kong Qiu achieved mastery in ritual, music, and physical deportment through habi"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.75,
+          "trigger": "physical deprivation and powerlessness",
+          "protected_from": "despair and loss of meaning in suffering",
+          "text_preview": "Kong Qiu and his followers were trapped between Chen and Cai for seven days with"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.7,
+          "trigger": "failure to achieve political reform; disappointment in lack of ruler patronage",
+          "protected_from": "despair at unfulfilled ambitions; channeled into teaching and philosophical systematization",
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.85,
+          "trigger": "childhood experience of order collapse and chaotic environment",
+          "protected_from": "anxiety about chaos, loss of control, psychological disintegration",
+          "text_preview": "Kong Qiu developed a comprehensive daily practice of ritualized comportment\u2014corr"
+        },
+        {
+          "period": "late twenties",
+          "strength": 0.75,
+          "trigger": "Thwarted political ambitions; lack of access to political power and rulership",
+          "protected_from": "Awareness of powerlessness and inability to implement his vision of virtuous governance at scale",
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "period": "479 BCE",
+          "strength": 0.7,
+          "trigger": "physical confinement and bodily deterioration",
+          "protected_from": "despair at loss of physical agency; channeled into maintaining mental and spiritual routines",
+          "text_preview": "Kong Qiu died in Qufu at age 72-73, physically weak and confined to his home, ma"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.75,
+          "trigger": "Awareness of favoritism and moral weakness; shame at gap between ideal and reality",
+          "protected_from": "Despair about human limitation; paralysis from guilt",
+          "text_preview": "Kong Qiu exhibited favoritism toward Yan Hui over others, a blind spot he consci"
+        },
+        {
+          "period": "unspecified (during his teaching career)",
+          "strength": 0.5,
+          "trigger": "emotional discomfort of the unresolved moral tension",
+          "protected_from": "despair at the impossibility of perfect moral consistency",
+          "text_preview": "Kong Qiu experienced a conflict between his care for Yan Hui and fairness toward"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.6,
+          "trigger": "despair over failed historical mission",
+          "protected_from": "total nihilism; redirects energy toward documenting and preserving teachings for future generations (eventual textual legacy)",
+          "text_preview": "Kong Qiu experienced a profound moment of despair when hearing that a qilin had "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.75,
+          "trigger": "loss of faith in achieving governance transformation",
+          "protected_from": "despair, meaninglessness, identity collapse as a failed reformer",
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        },
+        {
+          "period": "late career",
+          "strength": 0.5,
+          "trigger": "loss of intellectual sparring partner",
+          "protected_from": "despair by channeling grief into renewed commitment to teaching and the project of cultivating junzi",
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "uncertainty about whether his life project would succeed",
+          "protected_from": "despair, meaninglessness, doubt about his purpose",
+          "text_preview": "Kong Qiu experienced recurring dreams of the Duke of Zhou throughout his life, i"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.7,
+          "trigger": "Powerlessness to reform rulers directly",
+          "protected_from": "Despair about legacy; redirected toward teaching disciples and preserving doctrine",
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.65,
+          "trigger": "frustration with the unbridged gap",
+          "protected_from": "rage at human weakness and rulers' moral failure; grief over inability to compel virtue",
+          "text_preview": "Kong Qiu experienced repeated frustration watching students who intellectually u"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.4,
+          "trigger": "frustration with political constraints on virtue-based reform",
+          "protected_from": "rage at systemic resistance to idealistic governance",
+          "text_preview": "Kong Qiu experienced the intoxicating pleasure of seeing his theoretical ideas a"
+        },
+        {
+          "period": "548-540 BCE",
+          "strength": 0.7,
+          "trigger": "deprivation and exclusion",
+          "protected_from": "rage and despair by channeling pain into philosophical inquiry and mastery",
+          "text_preview": "Kong Qiu experienced the painful awareness that other boys had fathers to teach "
+        },
+        {
+          "period": "548 BCE",
+          "strength": 0.85,
+          "trigger": "Shame and loss associated with fallen family status",
+          "protected_from": "Despair about unchangeable social circumstance; channeling wound into pursuit of virtue and learning",
+          "text_preview": "Kong Qiu inherited not wealth or position but a family story of past greatness n"
+        },
+        {
+          "period": "545-536 BCE",
+          "strength": 0.75,
+          "trigger": "His father's absence and his family's loss of status",
+          "protected_from": "Overwhelming grief and helplessness; channels despair into intellectual inquiry and observation",
+          "text_preview": "Kong Qiu learned to observe and analyze social conduct\u2014noticing how officials ca"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.6,
+          "trigger": "frustration at inability to directly challenge rulers or implement reform",
+          "protected_from": "rage or despair at systemic injustice",
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.7,
+          "trigger": "Frustration at inability to transform states and governance",
+          "protected_from": "Rage or despair at powerlessness; channeled into role as transmitter and preserver",
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.75,
+          "trigger": "shame about emotional volatility and interpersonal failures",
+          "protected_from": "direct experience of shame and inadequacy by channeling emotional energy into the creation of an idealized moral framework (junzi)",
+          "text_preview": "Kong Qiu recognized intermittently his own emotional volatility and sharp temper"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.7,
+          "trigger": "Political disengagement and loss of direct governance authority",
+          "protected_from": "Confrontation with the failure of his political reforms and powerlessness in court",
+          "text_preview": "Kong Qiu redirected his life energies from political governance to editing and c"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.7,
+          "trigger": "inability to implement political reforms directly",
+          "protected_from": "frustration at lack of political power and influence",
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        },
+        {
+          "period": "young adulthood",
+          "strength": 0.8,
+          "trigger": "childhood deprivation and loss",
+          "protected_from": "grief and abandonment; channels emotional need into systematic pursuit of wisdom and structure",
+          "text_preview": "Kong Qiu sought out ceremonial masters, retired officials, and musicians to stud"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.8,
+          "trigger": "political rejection and loss of influence",
+          "protected_from": "despair, sense of wasted life, rage at being unheeded",
+          "text_preview": "Kong Qiu structured his final years around edited work, teaching students, perfo"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.75,
+          "trigger": "Frustration with political impotence and personal failings",
+          "protected_from": "Despair about unchangeable flaws by channeling energy into teaching and moral idealization of the junzi",
+          "text_preview": "Kong Qiu struggled with honest self-examination and tended to externalize blame "
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.7,
+          "trigger": "Personal suffering and social rejection",
+          "protected_from": "Despair, self-doubt, humiliation",
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.9,
+          "trigger": "paternal loss, social dislocation, economic precariousness",
+          "protected_from": "overwhelming grief, helplessness, fear of abandonment",
+          "text_preview": "Kong Qiu's childhood was marked by disorder \u2014 loss of his father, social disloca"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.7,
+          "trigger": "Failure to achieve political power",
+          "protected_from": "Despair and sense of wasted life; redirects energy toward teaching and legacy-building",
+          "text_preview": "Kong Qiu's decades-long pursuit of political influence ended without success, fo"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.85,
+          "trigger": "political rejection and loss of influence",
+          "protected_from": "despair, humiliation, awareness of wasted life",
+          "text_preview": "Kong Qiu's editorial work was deliberately curated to teach specific moral lesso"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.7,
+          "trigger": "inability to directly challenge authority",
+          "protected_from": "rage at powerlessness, frustration at constraint",
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        },
+        {
+          "period": "centuries following 479 BCE",
+          "strength": 0.6,
+          "trigger": "Personal legacy being appropriated and transformed",
+          "protected_from": "Rage at loss of control, resolved by emphasis on the survival of teachings themselves even if misinterpreted",
+          "text_preview": "Kong Qiu's grave in Qufu became a pilgrimage site and his teachings became state"
+        },
+        {
+          "period": "545-540 BCE",
+          "strength": 0.75,
+          "trigger": "material poverty and social stigma of low birth",
+          "protected_from": "despair and shame; channels emotional pain into striving for knowledge and virtue",
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.6,
+          "trigger": "grief from student deaths",
+          "protected_from": "rage at meaninglessness; channeled into intensified teaching and moral demands on surviving students",
+          "text_preview": "Kong Qiu's students died during the wandering years from illness and political v"
+        },
+        {
+          "period": "age 30-69",
+          "strength": 0.8,
+          "trigger": "Chronic rejection by rulers and blocked political ambitions",
+          "protected_from": "Despair, rage, sense of wasted life; conversion of unachievable political power into educational mission with disciples",
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.7,
+          "trigger": "unfulfilled desire for political power and governance reform",
+          "protected_from": "disappointment at lack of ruler patronage; channeled into teaching and textual interpretation",
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.6,
+          "trigger": "grief and guilt over Zilu's death and Kong Qiu's failed teaching",
+          "protected_from": "despair and nihilism; Kong Qiu will channel grief into intensified teaching of remaining students",
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.75,
+          "trigger": "repeated rejection by rulers and failure to secure employment",
+          "protected_from": "despair, humiliation, and doubt about the value of his life's work",
+          "text_preview": "Yan Hui continued to study, reflect, and practice Kong Qiu's teachings without c"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.7,
+          "trigger": "Grief and existential despair over Yan Hui's death",
+          "protected_from": "Full confrontation with the possibility that his teaching mission may be meaningless",
+          "text_preview": "Yan Hui, Kong Qiu's favourite student and proof that his teaching worked, died y"
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 47,
+      "triggers": [
+        "repeated rejections",
+        "discomfort with recognizing personal emotional flaws",
+        "dimly sensed anxiety about his own motivations and the gap between his self-image and actual self",
+        "tension between moral obligation to criticize and political obligation to defer",
+        "need for validation of abstract philosophical mission",
+        "conflict between care and fairness in teaching practice",
+        "impending death of Zilu and failure of pedagogy",
+        "powerlessness and dismissal",
+        "physical suffering and psychological strain from maintaining composure",
+        "emotional devastation of unachieved mission",
+        "emotional devastation of losing students",
+        "Unbearable emotional pain",
+        "need to reconcile form and substance without fully examining the childhood roots of his form-devotion",
+        "disappointment at the end of life",
+        "Emotional discomfort at recognizing blind spot",
+        "Emotional pain of repeated rejection",
+        "terminal illness and immobility",
+        "Existential distress about suffering",
+        "profound disappointment and loss of faith",
+        "Repeated personal rejection and failure",
+        "emotional devastation at loss of spiritual communion",
+        "fear and bodily distress",
+        "Confrontation with his own moral shortcomings",
+        "emotional collapse",
+        "Being venerated as a person despite explicit teachings against personalism",
+        "repeated failure and emotional pain",
+        "Imminent death and unfulfilled lifelong mission",
+        "Resentment at dependence",
+        "acute grief at Zilu's death",
+        "emotional pain of rejection",
+        "question about why color of undergarments matters",
+        "emotional impact of childhood trauma",
+        "emotional chaos of childhood",
+        "repeated frustration at inability to transform students and rulers",
+        "Emotional pain of failure",
+        "emotional frustration at role limitation",
+        "emotional need for stability and structure from fatherless childhood",
+        "awareness of the revolutionary implications of his own logic (that non-virtuous rulers lose their mandate)",
+        "emotional distance from wife and son",
+        "emotional pain of exclusion and deprivation",
+        "emotional pain of unrealized legacy",
+        "emotional pain of political failure",
+        "Confrontation with failure",
+        "emotional pain of poverty and shame",
+        "the gap between idealistic vision and political reality that emerges during his tenure",
+        "Emotional pain of rejection"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.67,
+      "span": "midlife \u2192 age 55 onwards",
+      "instances": [
+        {
+          "period": "midlife",
+          "strength": 0.6,
+          "trigger": "need to reconcile form and substance without fully examining the childhood roots of his form-devotion",
+          "protected_from": "deeper awareness of how much his philosophy is shaped by early trauma and displacement",
+          "text_preview": "An incident in which a stable burned and Kong Qiu asked first about people rathe"
+        },
+        {
+          "period": "age 60-69",
+          "strength": 0.65,
+          "trigger": "repeated failure and emotional pain",
+          "protected_from": "overwhelming sadness; reframes pursuit as philosophical principle rather than personal wound",
+          "text_preview": "By his sixties, Kong Qiu experienced a qualitative psychological shift: rejectio"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.5,
+          "trigger": "emotional pain of unrealized legacy",
+          "protected_from": "direct confrontation with existential failure; maintained through continued scholarly work",
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "period": "age 50-59",
+          "strength": 0.7,
+          "trigger": "emotional pain of rejection",
+          "protected_from": "acute emotional experience of failure and inadequacy",
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.65,
+          "trigger": "Repeated personal rejection and failure",
+          "protected_from": "Raw emotional pain; reframes the ordeal as a philosophical test of character rather than a failure",
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.6,
+          "trigger": "physical suffering and psychological strain from maintaining composure",
+          "protected_from": "visceral awareness of his own fragility and the limits of will",
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.75,
+          "trigger": "emotional devastation at loss of spiritual communion",
+          "protected_from": "overwhelming grief and sense of worthlessness by converting loss into cosmological interpretation",
+          "text_preview": "In his later years, Kong Qiu's dreams of the Duke of Zhou ceased. He interpreted"
+        },
+        {
+          "period": "age 30-40",
+          "strength": 0.7,
+          "trigger": "repeated rejections",
+          "protected_from": "acute emotional pain; prevents habituation by keeping the rejection at intellectual distance",
+          "text_preview": "In his thirties and forties, Kong Qiu experienced sharp emotional reactions\u2014surp"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "question about why color of undergarments matters",
+          "protected_from": "potential dismissal or ridicule of ritualistic practices",
+          "text_preview": "Kong Qiu achieved mastery in ritual, music, and physical deportment through habi"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.7,
+          "trigger": "fear and bodily distress",
+          "protected_from": "overwhelming panic; reframes siege as moral trial",
+          "text_preview": "Kong Qiu and his followers were trapped between Chen and Cai for seven days with"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.7,
+          "trigger": "emotional impact of childhood trauma",
+          "protected_from": "direct emotional experience of fear and helplessness",
+          "text_preview": "Kong Qiu developed a comprehensive daily practice of ritualized comportment\u2014corr"
+        },
+        {
+          "period": "479 BCE",
+          "strength": 0.6,
+          "trigger": "disappointment at the end of life",
+          "protected_from": "deeper emotional devastation; the passage notes he might 'have meant that influence is not the same as success'\u2014a philosophical abstraction that creates distance from affect",
+          "text_preview": "Kong Qiu died believing he had failed in his life's ambition to reform governanc"
+        },
+        {
+          "period": "479 BCE",
+          "strength": 0.6,
+          "trigger": "terminal illness and immobility",
+          "protected_from": "emotional overwhelm; structured as a philosophical acceptance of natural decline and fate",
+          "text_preview": "Kong Qiu died in Qufu at age 72-73, physically weak and confined to his home, ma"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.6,
+          "trigger": "Emotional discomfort at recognizing blind spot",
+          "protected_from": "Acute shame; fear of moral hypocrisy",
+          "text_preview": "Kong Qiu exhibited favoritism toward Yan Hui over others, a blind spot he consci"
+        },
+        {
+          "period": "unspecified (during his teaching career)",
+          "strength": 0.6,
+          "trigger": "conflict between care and fairness in teaching practice",
+          "protected_from": "guilt and shame at treating students unequally",
+          "text_preview": "Kong Qiu experienced a conflict between his care for Yan Hui and fairness toward"
+        },
+        {
+          "period": "late twenties onwards",
+          "strength": 0.6,
+          "trigger": "emotional frustration at role limitation",
+          "protected_from": "direct acknowledgment of powerlessness; converts to strategic framework",
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.65,
+          "trigger": "emotional collapse",
+          "protected_from": "raw grief; frames the event as cosmic symbolism to be interpreted rather than arbitrary tragedy",
+          "text_preview": "Kong Qiu experienced a profound moment of despair when hearing that a qilin had "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.7,
+          "trigger": "profound disappointment and loss of faith",
+          "protected_from": "emotional devastation; reframes failure as philosophical acceptance of the limits of human agency",
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        },
+        {
+          "period": "late career",
+          "strength": 0.6,
+          "trigger": "acute grief at Zilu's death",
+          "protected_from": "overwhelming despair by focusing on what Zilu's role was in Kong Qiu's intellectual project",
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "need for validation of abstract philosophical mission",
+          "protected_from": "vulnerability to personal ambition or ego-driven motivation",
+          "text_preview": "Kong Qiu experienced recurring dreams of the Duke of Zhou throughout his life, i"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.65,
+          "trigger": "Emotional pain of rejection",
+          "protected_from": "Acute distress; framed as a philosophical problem of power and virtue",
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.7,
+          "trigger": "repeated frustration at inability to transform students and rulers",
+          "protected_from": "despair at the inefficacy of his life's work; powerlessness over others' choices",
+          "text_preview": "Kong Qiu experienced repeated frustration watching students who intellectually u"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.6,
+          "trigger": "powerlessness and dismissal",
+          "protected_from": "emotional impact of irrelevance",
+          "text_preview": "Kong Qiu experienced the ambiguity of his homecoming: he was occasionally consul"
+        },
+        {
+          "period": "548-540 BCE",
+          "strength": 0.75,
+          "trigger": "emotional pain of exclusion and deprivation",
+          "protected_from": "overwhelming shame and helplessness by converting observation into learning",
+          "text_preview": "Kong Qiu experienced the painful awareness that other boys had fathers to teach "
+        },
+        {
+          "period": "mid-life (approximate)",
+          "strength": 0.7,
+          "trigger": "emotional distance from wife and son",
+          "protected_from": "vulnerability and intimate engagement",
+          "text_preview": "Kong Qiu married, had a son and daughter, then divorced or was left by his wife\u2014"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.75,
+          "trigger": "tension between moral obligation to criticize and political obligation to defer",
+          "protected_from": "the anxiety of choosing sides, or the guilt of betraying either principle",
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "young adulthood",
+          "strength": 0.7,
+          "trigger": "dimly sensed anxiety about his own motivations and the gap between his self-image and actual self",
+          "protected_from": "emotional awareness of psychological wounds from his fatherless childhood and his defensive structuring of identity",
+          "text_preview": "Kong Qiu observed that the Duke of Lu's minister performed sacrifices with mecha"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.7,
+          "trigger": "impending death of Zilu and failure of pedagogy",
+          "protected_from": "overwhelming grief and self-recrimination",
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.75,
+          "trigger": "Emotional pain of failure",
+          "protected_from": "Direct confrontation with the disappointment; reframed as philosophical abstraction ('I am a transmitter, not a creator')",
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.6,
+          "trigger": "discomfort with recognizing personal emotional flaws",
+          "protected_from": "overwhelming affect by translating emotional problems into abstract philosophical and ethical categories (ren, li, emotional regulation)",
+          "text_preview": "Kong Qiu recognized intermittently his own emotional volatility and sharp temper"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.85,
+          "trigger": "awareness of the revolutionary implications of his own logic (that non-virtuous rulers lose their mandate)",
+          "protected_from": "the anxiety of appearing to endorse rebellion while remaining committed to social order",
+          "text_preview": "Kong Qiu recognized that when rulers abandoned their responsibilities while reta"
+        },
+        {
+          "period": "young adulthood",
+          "strength": 0.75,
+          "trigger": "emotional need for stability and structure from fatherless childhood",
+          "protected_from": "awareness of emotional deprivation and compulsive need-driven behavior",
+          "text_preview": "Kong Qiu sought out ceremonial masters, retired officials, and musicians to stud"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.75,
+          "trigger": "emotional devastation of unachieved mission",
+          "protected_from": "rage and despair; converts affective pain into philosophical observation about decline of the Way",
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.7,
+          "trigger": "emotional pain of political failure",
+          "protected_from": "direct confrontation with disappointment and loss",
+          "text_preview": "Kong Qiu structured his final years around edited work, teaching students, perfo"
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.8,
+          "trigger": "Confrontation with his own moral shortcomings",
+          "protected_from": "Overwhelming shame and feelings of inadequacy by converting emotional pain into abstract moral philosophy",
+          "text_preview": "Kong Qiu struggled with honest self-examination and tended to externalize blame "
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.75,
+          "trigger": "Existential distress about suffering",
+          "protected_from": "Emotional anguish; converts pain into philosophical truth",
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "479 BCE",
+          "strength": 0.7,
+          "trigger": "Imminent death and unfulfilled lifelong mission",
+          "protected_from": "Raw despair and existential void; reframing failure as philosophical wisdom",
+          "text_preview": "Kong Qiu told Zigong that he was dying without having secured an intelligent rul"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.7,
+          "trigger": "the gap between idealistic vision and political reality that emerges during his tenure",
+          "protected_from": "direct confrontation with the possibility that his life's work may be fundamentally flawed",
+          "text_preview": "Kong Qiu was appointed Minister of Crime in Lu in his fifties after waiting thir"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.75,
+          "trigger": "emotional chaos of childhood",
+          "protected_from": "raw affect; allows engagement with loss through philosophy rather than feeling",
+          "text_preview": "Kong Qiu's childhood was marked by disorder \u2014 loss of his father, social disloca"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.6,
+          "trigger": "Confrontation with failure",
+          "protected_from": "Acute emotional pain; reframes loss as philosophical insight into timing and human limitations",
+          "text_preview": "Kong Qiu's decades-long pursuit of political influence ended without success, fo"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.8,
+          "trigger": "emotional pain of political failure",
+          "protected_from": "rage and despair at unfulfilled ambitions",
+          "text_preview": "Kong Qiu's editorial work was deliberately curated to teach specific moral lesso"
+        },
+        {
+          "period": "centuries following 479 BCE",
+          "strength": 0.7,
+          "trigger": "Being venerated as a person despite explicit teachings against personalism",
+          "protected_from": "The helplessness of being unable to prevent one's legacy from being distorted",
+          "text_preview": "Kong Qiu's grave in Qufu became a pilgrimage site and his teachings became state"
+        },
+        {
+          "period": "548-540 BCE",
+          "strength": 0.5,
+          "trigger": "emotional pain of poverty and shame",
+          "protected_from": "raw affect by converting observation into 'learning' and 'education'; the passage itself uses cognitive framing ('harsh education in social hierarchies')",
+          "text_preview": "Kong Qiu's mother Yan Zhengzai moved the family from the family compound to a re"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.65,
+          "trigger": "emotional devastation of losing students",
+          "protected_from": "raw grief; maintained by framing deaths as philosophical problems rather than personal losses (initially)",
+          "text_preview": "Kong Qiu's students died during the wandering years from illness and political v"
+        },
+        {
+          "period": "age 30-69",
+          "strength": 0.7,
+          "trigger": "Emotional pain of repeated rejection",
+          "protected_from": "Raw grief and disappointment; reframing rejection as evidence of rulers' moral failure, not personal inadequacy",
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.6,
+          "trigger": "Unbearable emotional pain",
+          "protected_from": "Raw emotional devastation; note that the unrestrained weeping suggests intellectualization fails here",
+          "text_preview": "Yan Hui, Kong Qiu's favourite student and proof that his teaching worked, died y"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.65,
+          "trigger": "Resentment at dependence",
+          "protected_from": "Direct emotional experience of shame and inadequacy",
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 12,
+      "triggers": [
+        "tension between attachment to form and need for genuine connection",
+        "Conflict between intellectual honesty and survival necessity",
+        "tension between demanding that authority justify itself (ren) and maintaining deference to authority (li)",
+        "conflict between inner desolation and outer role obligations",
+        "incomplete habituation in certain domains (patience, humility, grief regulation)",
+        "Gratitude for Zigong's help + disdain for worldly skills",
+        "need to maintain both loyalty to authority and moral criticism of it",
+        "need to survive while maintaining radical convictions",
+        "gap between idealistic theory and pragmatic implementation",
+        "Contradiction between self-image as wise man and lived reality of irrelevance to power",
+        "contradiction between his teaching on relationships and his domestic detachment",
+        "contradiction between original ambitions and actual achievements"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.68,
+      "span": "late adulthood \u2192 age 55 onwards",
+      "instances": [
+        {
+          "period": "late adulthood",
+          "strength": 0.85,
+          "trigger": "conflict between inner desolation and outer role obligations",
+          "protected_from": "overwhelming despair that would incapacitate his teaching and ritual performance",
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.65,
+          "trigger": "Conflict between intellectual honesty and survival necessity",
+          "protected_from": "Disintegration of self-concept; allows acceptance of reasoning while maintaining belief in principle",
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "incomplete habituation in certain domains (patience, humility, grief regulation)",
+          "protected_from": "overwhelming sense of failure or inadequacy across all domains",
+          "text_preview": "Kong Qiu developed a comprehensive daily practice of ritualized comportment\u2014corr"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.5,
+          "trigger": "gap between idealistic theory and pragmatic implementation",
+          "protected_from": "cognitive dissonance between principles and practice",
+          "text_preview": "Kong Qiu experienced the intoxicating pleasure of seeing his theoretical ideas a"
+        },
+        {
+          "period": "mid-life (approximate)",
+          "strength": 0.8,
+          "trigger": "contradiction between his teaching on relationships and his domestic detachment",
+          "protected_from": "recognition of hypocrisy or philosophical incompleteness",
+          "text_preview": "Kong Qiu married, had a son and daughter, then divorced or was left by his wife\u2014"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.7,
+          "trigger": "need to maintain both loyalty to authority and moral criticism of it",
+          "protected_from": "the unbearable conflict between the two demands",
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.75,
+          "trigger": "tension between demanding that authority justify itself (ren) and maintaining deference to authority (li)",
+          "protected_from": "the unbearable contradiction between reform and revolution",
+          "text_preview": "Kong Qiu recognized that when rulers abandoned their responsibilities while reta"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.6,
+          "trigger": "contradiction between original ambitions and actual achievements",
+          "protected_from": "cognitive dissonance; allows him to maintain both the value of political work and satisfaction with cultural work",
+          "text_preview": "Kong Qiu structured his final years around edited work, teaching students, perfo"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.7,
+          "trigger": "tension between attachment to form and need for genuine connection",
+          "protected_from": "recognition that ritual may be masking emotional avoidance",
+          "text_preview": "Kong Qiu's childhood was marked by disorder \u2014 loss of his father, social disloca"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.85,
+          "trigger": "need to survive while maintaining radical convictions",
+          "protected_from": "recognition of deep hypocrisy; awareness that his elaborate courtesy may undermine the authenticity of his teaching",
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        },
+        {
+          "period": "age 30-69",
+          "strength": 0.6,
+          "trigger": "Contradiction between self-image as wise man and lived reality of irrelevance to power",
+          "protected_from": "Integration of full identity; maintenance of separate domains (moral self vs. politically powerless self)",
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.6,
+          "trigger": "Gratitude for Zigong's help + disdain for worldly skills",
+          "protected_from": "Cognitive dissonance between accepting help and his ideology",
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        }
+      ]
+    },
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 28,
+      "triggers": [
+        "The vast gap between hoped-for transformation and actual limited influence",
+        "failure to temper virtue with prudence over decades",
+        "constraint to teaching role without political authority",
+        "failure to secure employment with any ruler",
+        "qilin's death and loss of hope",
+        "prolonged failure to effect political transformation",
+        "unconscious recognition of original innovation",
+        "failure to achieve exceptional status despite being dutiful",
+        "moral compromises required by political reality",
+        "Need for Zigong's diplomatic help despite disdaining such skills",
+        "dream cessation during aging",
+        "rejection by the ruler",
+        "Political failure and loss of patronage",
+        "contradiction between deference and radical conviction",
+        "Three decades of unmet expectations",
+        "Repeated rejection by rulers",
+        "marital failure and lack of warmth with son",
+        "His playing of favorites and preferential treatment of Yan Hui",
+        "need to justify shift from active political seeking to solitary editorial work",
+        "being honoured but ignored",
+        "Sustained rejection by multiple rulers despite offering his governance model",
+        "The need to frame departure as principled withdrawal rather than cowardly flight",
+        "repeated rejection by rulers",
+        "Starvation and students' suffering creating impossible choice",
+        "Withdrawal from active politics in late adulthood",
+        "tension between self-image as transmitter and actual role as philosophical innovator",
+        "repeated failure to achieve governance reform",
+        "unconscious awareness that reinterpreting texts is a creative act, not restoration"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.72,
+      "span": "age 50-59 \u2192 age 55 onwards",
+      "instances": [
+        {
+          "period": "age 50-59",
+          "strength": 0.75,
+          "trigger": "repeated rejection by rulers",
+          "protected_from": "recognition that his mission may be fundamentally flawed or unattainable",
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.8,
+          "trigger": "Sustained rejection by multiple rulers despite offering his governance model",
+          "protected_from": "Recognition that his vision may be fundamentally flawed or that his life's work may be futile",
+          "text_preview": "During his thirteen-year wandering, Kong Qiu faced a profound challenge to his s"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.75,
+          "trigger": "Starvation and students' suffering creating impossible choice",
+          "protected_from": "Full awareness of compromising his core principle",
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.8,
+          "trigger": "dream cessation during aging",
+          "protected_from": "recognition that aging naturally diminishes vivid dreams; avoidance of accepting natural decline rather than cosmic rejection",
+          "text_preview": "In his later years, Kong Qiu's dreams of the Duke of Zhou ceased. He interpreted"
+        },
+        {
+          "period": "age 30-40",
+          "strength": 0.85,
+          "trigger": "rejection by the ruler",
+          "protected_from": "awareness that his approach or expectations might be systematically flawed; threat to self-esteem",
+          "text_preview": "In his thirties and forties, Kong Qiu experienced sharp emotional reactions\u2014surp"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.85,
+          "trigger": "unconscious recognition of original innovation",
+          "protected_from": "awareness that he is a creator, not merely a transmitter; potential loss of authority derived from fidelity to tradition",
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "period": "late twenties",
+          "strength": 0.6,
+          "trigger": "His playing of favorites and preferential treatment of Yan Hui",
+          "protected_from": "Awareness that his supposedly merit-based, individualized approach creates emotional harm and hierarchies among students",
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "period": "479 BCE",
+          "strength": 0.7,
+          "trigger": "failure to secure employment with any ruler",
+          "protected_from": "recognition that he may have been wrong about the relative value of teaching versus governance",
+          "text_preview": "Kong Qiu died believing he had failed in his life's ambition to reform governanc"
+        },
+        {
+          "period": "late twenties onwards",
+          "strength": 0.75,
+          "trigger": "constraint to teaching role without political authority",
+          "protected_from": "despair at unfulfilled ambition; reframes teaching as 'demonstration' of readiness",
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.7,
+          "trigger": "qilin's death and loss of hope",
+          "protected_from": "rage at cosmic injustice; reinterprets death as confirmation of inevitable fate rather than absurd tragedy",
+          "text_preview": "Kong Qiu experienced a profound moment of despair when hearing that a qilin had "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.6,
+          "trigger": "repeated failure to achieve governance reform",
+          "protected_from": "shame and self-blame; justifies continued practice by shifting criteria from outcome to faithfulness",
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.75,
+          "trigger": "Repeated rejection by rulers",
+          "protected_from": "Acknowledgment that his method or message may be fundamentally ineffective",
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.5,
+          "trigger": "being honoured but ignored",
+          "protected_from": "recognition that his influence has genuinely waned",
+          "text_preview": "Kong Qiu experienced the ambiguity of his homecoming: he was occasionally consul"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.6,
+          "trigger": "moral compromises required by political reality",
+          "protected_from": "disillusionment with life's theoretical work",
+          "text_preview": "Kong Qiu experienced the intoxicating pleasure of seeing his theoretical ideas a"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.75,
+          "trigger": "The need to frame departure as principled withdrawal rather than cowardly flight",
+          "protected_from": "Awareness that he is fleeing rather than confronting, and that the external explanation (driven out by Ji family) allows him to avoid psychological accountability",
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "mid-life (approximate)",
+          "strength": 0.75,
+          "trigger": "marital failure and lack of warmth with son",
+          "protected_from": "guilt and shame about not applying his relational philosophy to his own family",
+          "text_preview": "Kong Qiu married, had a son and daughter, then divorced or was left by his wife\u2014"
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.65,
+          "trigger": "failure to temper virtue with prudence over decades",
+          "protected_from": "admission of pedagogical powerlessness",
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.8,
+          "trigger": "The vast gap between hoped-for transformation and actual limited influence",
+          "protected_from": "Full acknowledgment that the core assumption of his life's work may be false",
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.6,
+          "trigger": "Withdrawal from active politics in late adulthood",
+          "protected_from": "Sense of retreat or diminishment of influence",
+          "text_preview": "Kong Qiu redirected his life energies from political governance to editing and c"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.85,
+          "trigger": "unconscious awareness that reinterpreting texts is a creative act, not restoration",
+          "protected_from": "recognition that his innovation deviates from explicit transmission claims",
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.7,
+          "trigger": "prolonged failure to effect political transformation",
+          "protected_from": "despair at wasted effort; shame at professional ineffectiveness",
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        },
+        {
+          "period": "mid-life",
+          "strength": 0.7,
+          "trigger": "Political failure and loss of patronage",
+          "protected_from": "Full acknowledgment of personal responsibility for failure and moral inadequacy",
+          "text_preview": "Kong Qiu struggled with honest self-examination and tended to externalize blame "
+        },
+        {
+          "period": "late sixties",
+          "strength": 0.7,
+          "trigger": "need to justify shift from active political seeking to solitary editorial work",
+          "protected_from": "shame and feelings of retreat",
+          "text_preview": "Kong Qiu's editorial work was deliberately curated to teach specific moral lesso"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.65,
+          "trigger": "contradiction between deference and radical conviction",
+          "protected_from": "guilt about hypocrisy or compromise of principles",
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "strength": 0.6,
+          "trigger": "failure to achieve exceptional status despite being dutiful",
+          "protected_from": "shame and inadequacy",
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "period": "age 30-69",
+          "strength": 0.75,
+          "trigger": "Three decades of unmet expectations",
+          "protected_from": "Acknowledgment of fundamental powerlessness; justification of persistence as moral duty rather than compulsive repetition",
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        },
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.85,
+          "trigger": "tension between self-image as transmitter and actual role as philosophical innovator",
+          "protected_from": "recognition of personal originality and creative authority; potential criticism for departing from tradition",
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.75,
+          "trigger": "Need for Zigong's diplomatic help despite disdaining such skills",
+          "protected_from": "Full acknowledgment that his philosophy may be incomplete or that worldly skill has genuine value",
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        }
+      ]
+    },
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 5,
+      "triggers": [
+        "powerlessness over father's absence",
+        "Unbearable shame at his own naivet\u00e9 and inability to influence the Duke",
+        "rage and grief at Zilu's mutilation, which cannot be directed at Zilu (who is dead) or at Kong Qiu himself (without shattering self-identity)",
+        "failure to influence rulers personally",
+        "failure to secure patronage"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.61,
+      "span": "age 30-40 \u2192 Warring States period",
+      "instances": [
+        {
+          "period": "age 30-40",
+          "strength": 0.6,
+          "trigger": "failure to secure patronage",
+          "protected_from": "self-blame; anger is redirected toward the ruler's inadequacy rather than introspection",
+          "text_preview": "In his thirties and forties, Kong Qiu experienced sharp emotional reactions\u2014surp"
+        },
+        {
+          "period": "548-540 BCE",
+          "strength": 0.4,
+          "trigger": "powerlessness over father's absence",
+          "protected_from": "rage at an unchangeable circumstance by focusing on observable social order",
+          "text_preview": "Kong Qiu experienced the painful awareness that other boys had fathers to teach "
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.6,
+          "trigger": "Unbearable shame at his own naivet\u00e9 and inability to influence the Duke",
+          "protected_from": "Full confrontation with his own limitations; easier to blame external enemies than to accept internal inadequacy",
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "late adulthood",
+          "strength": 0.6,
+          "trigger": "failure to influence rulers personally",
+          "protected_from": "self-blame; redirects responsibility to rulers' moral inadequacy and historical decline",
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.85,
+          "trigger": "rage and grief at Zilu's mutilation, which cannot be directed at Zilu (who is dead) or at Kong Qiu himself (without shattering self-identity)",
+          "protected_from": "direct acknowledgment of rage at the cosmic injustice and his own helplessness; the pickled meat becomes a safe target for disgust and rejection",
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 7,
+      "triggers": [
+        "His mother's stories of virtuous rulers and the Zhou Dynasty",
+        "disciples' distress and weeping",
+        "Inherited family narrative",
+        "maternal modeling of resilience through narrative framing",
+        "external failure to convince rulers",
+        "paternal authority and family legacy",
+        "powerlessness in face of father's death and economic loss"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.62,
+      "span": "mid-life (dates unknown) \u2192 age 55 onwards",
+      "instances": [
+        {
+          "period": "mid-life (dates unknown)",
+          "strength": 0.65,
+          "trigger": "disciples' distress and weeping",
+          "protected_from": "guilt; models composed moral steadfastness for followers",
+          "text_preview": "Kong Qiu and his followers were trapped between Chen and Cai for seven days with"
+        },
+        {
+          "period": "548 BCE",
+          "strength": 0.7,
+          "trigger": "Inherited family narrative",
+          "protected_from": "Loss of individual identity; identification with family's past greatness rather than present diminishment",
+          "text_preview": "Kong Qiu inherited not wealth or position but a family story of past greatness n"
+        },
+        {
+          "period": "545-536 BCE",
+          "strength": 0.6,
+          "trigger": "His mother's stories of virtuous rulers and the Zhou Dynasty",
+          "protected_from": "Shame about his present condition; allows him to identify with a noble past and envision a noble future",
+          "text_preview": "Kong Qiu learned to observe and analyze social conduct\u2014noticing how officials ca"
+        },
+        {
+          "period": "548-540 BCE",
+          "strength": 0.6,
+          "trigger": "powerlessness in face of father's death and economic loss",
+          "protected_from": "overwhelming sense of helplessness by identifying with mother's adaptive agency",
+          "text_preview": "Kong Qiu's mother Yan Zhengzai moved the family from the family compound to a re"
+        },
+        {
+          "period": "545-540 BCE",
+          "strength": 0.7,
+          "trigger": "maternal modeling of resilience through narrative framing",
+          "protected_from": "powerlessness; child internalizes mother's strategic reinterpretation of fate",
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "strength": 0.4,
+          "trigger": "paternal authority and family legacy",
+          "protected_from": "loss of family connection and approval",
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "period": "age 55 onwards",
+          "strength": 0.7,
+          "trigger": "external failure to convince rulers",
+          "protected_from": "loss of identity and purpose; Kong Qiu identifies with Yan Hui's unwavering virtue as a reflection of his own values",
+          "text_preview": "Yan Hui continued to study, reflect, and practice Kong Qiu's teachings without c"
+        }
+      ]
+    },
+    {
+      "defense_type": "denial",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 3,
+      "triggers": [
+        "threat to the foundation of his entire philosophical system",
+        "tension between novel synthesis and claimed restoration",
+        "The recognition that his life's philosophical project is built on a false premise about human nature and the teachability of rulers"
+      ],
+      "strength_trend": "decreasing",
+      "avg_strength": 0.68,
+      "span": "circa 500 BCE \u2192 Warring States period",
+      "instances": [
+        {
+          "period": "circa 500 BCE",
+          "strength": 0.8,
+          "trigger": "tension between novel synthesis and claimed restoration",
+          "protected_from": "cognitive dissonance between self-concept as conservative restorer and radical innovator",
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "period": "age 50s",
+          "strength": 0.85,
+          "trigger": "The recognition that his life's philosophical project is built on a false premise about human nature and the teachability of rulers",
+          "protected_from": "Full acceptance that he has wasted thirty years on an impossible task and that his core theory about virtue and governance is fundamentally flawed",
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "Warring States period",
+          "strength": 0.4,
+          "trigger": "threat to the foundation of his entire philosophical system",
+          "protected_from": "recognition that his philosophy may not work as intended; he continues to teach as if Zilu's death was an exception, not evidence of system failure",
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "my life's work is defined by its realization in the world; if it is not realized, my life is a failure",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late adulthood",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "event": "reinforced",
+          "period": "late adulthood",
+          "resistance": 0.9,
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        }
+      ],
+      "span": "late adulthood \u2192 late adulthood"
+    },
+    {
+      "belief": "the problem lies with each individual ruler's inadequacy, not with my mission or approach",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 50-59",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 50-59",
+          "resistance": 0.8,
+          "text_preview": "During his fifties in the early wandering years, Kong Qiu's response to rejectio"
+        }
+      ],
+      "span": "age 50-59 \u2192 age 50-59"
+    },
+    {
+      "belief": "a gentleman's virtue does not change with circumstances",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "mid-life (dates unknown)",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        },
+        {
+          "event": "reinforced",
+          "period": "mid-life (dates unknown)",
+          "resistance": 0.9,
+          "text_preview": "During the siege, Kong Qiu continued playing music and teaching the rites despit"
+        }
+      ],
+      "span": "mid-life (dates unknown) \u2192 mid-life (dates unknown)"
+    },
+    {
+      "belief": "i am transmitting the wisdom of the ancient kings, not inventing something new",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "circa 500 BCE",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "event": "reinforced",
+          "period": "circa 500 BCE",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        }
+      ],
+      "span": "circa 500 BCE \u2192 circa 500 BCE"
+    },
+    {
+      "belief": "human feeling, properly expressed, is the foundation of social order",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "circa 500 BCE",
+          "confidence": 0.85,
+          "cognitive_kind": "value",
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "event": "extraction",
+          "period": "circa 500 BCE",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ],
+      "span": "circa 500 BCE \u2192 circa 500 BCE"
+    },
+    {
+      "belief": "knowledge should not be gated by wealth",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late twenties",
+          "confidence": 0.9,
+          "cognitive_kind": "value",
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "event": "extraction",
+          "period": "late twenties onwards",
+          "confidence": 0.95,
+          "cognitive_kind": "value",
+          "text_preview": "Kong Qiu made the deliberate choice to charge students only what they could affo"
+        }
+      ],
+      "span": "late twenties \u2192 late twenties onwards"
+    },
+    {
+      "belief": "transforming individuals is the foundation of transforming society",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late twenties",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu developed an innovative teaching method in his late twenties that rejec"
+        },
+        {
+          "event": "extraction",
+          "period": "late twenties onwards",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu made the deliberate choice to charge students only what they could affo"
+        }
+      ],
+      "span": "late twenties \u2192 late twenties onwards"
+    },
+    {
+      "belief": "mental discipline and virtue persist even when the body fails",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "479 BCE",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu died in Qufu at age 72-73, physically weak and confined to his home, ma"
+        },
+        {
+          "event": "reinforced",
+          "period": "479 BCE",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu died in Qufu at age 72-73, physically weak and confined to his home, ma"
+        }
+      ],
+      "span": "479 BCE \u2192 479 BCE"
+    },
+    {
+      "belief": "teaching is second-best to political power",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late twenties onwards",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        },
+        {
+          "event": "reinforced",
+          "period": "late twenties onwards",
+          "resistance": 0.8,
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        }
+      ],
+      "span": "late twenties onwards \u2192 late twenties onwards"
+    },
+    {
+      "belief": "intellectual integrity requires regular, honest opposition from those closest to you.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late career",
+          "confidence": 0.85,
+          "cognitive_kind": "value",
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "event": "reinforced",
+          "period": "late career",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        }
+      ],
+      "span": "late career \u2192 late career"
+    },
+    {
+      "belief": "moral truth should persuade those in power to act justly",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 55 onwards",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "event": "reinforced",
+          "period": "age 55 onwards",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        }
+      ],
+      "span": "age 55 onwards \u2192 age 55 onwards"
+    },
+    {
+      "belief": "virtue-based governance is the correct foundation for a just society",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 50s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu experienced the intoxicating pleasure of seeing his theoretical ideas a"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 50s",
+          "resistance": 0.8,
+          "text_preview": "Kong Qiu experienced the intoxicating pleasure of seeing his theoretical ideas a"
+        }
+      ],
+      "span": "age 50s \u2192 age 50s"
+    },
+    {
+      "belief": "a family's virtue and moral standing can be restored through dedicated learning and ethical cultivation",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "548 BCE",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu inherited not wealth or position but a family story of past greatness n"
+        },
+        {
+          "event": "reinforced",
+          "period": "548 BCE",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu inherited not wealth or position but a family story of past greatness n"
+        }
+      ],
+      "span": "548 BCE \u2192 548 BCE"
+    },
+    {
+      "belief": "a ruler can be guided toward virtue through teaching and philosophical argument",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 50s",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "event": "challenged",
+          "period": "age 50s",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        }
+      ],
+      "span": "age 50s \u2192 age 50s"
+    },
+    {
+      "belief": "a sufficiently cultivated person can transform the political order through moral influence alone",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late adulthood",
+          "confidence": 0.3,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        },
+        {
+          "event": "challenged",
+          "period": "late adulthood",
+          "resistance": 0.85,
+          "text_preview": "Kong Qiu produced excellent students and transmitted the ancient texts throughou"
+        }
+      ],
+      "span": "late adulthood \u2192 late adulthood"
+    },
+    {
+      "belief": "proper feeling is the foundation of proper action",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late sixties",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu structured his final years around edited work, teaching students, perfo"
+        },
+        {
+          "event": "extraction",
+          "period": "late sixties",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's editorial work was deliberately curated to teach specific moral lesso"
+        }
+      ],
+      "span": "late sixties \u2192 late sixties"
+    },
+    {
+      "belief": "honest self-examination is a prerequisite for moral growth.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "mid-life",
+          "confidence": 0.85,
+          "cognitive_kind": "value",
+          "text_preview": "Kong Qiu struggled with honest self-examination and tended to externalize blame "
+        },
+        {
+          "event": "reinforced",
+          "period": "mid-life",
+          "resistance": 0.75,
+          "text_preview": "Kong Qiu struggled with honest self-examination and tended to externalize blame "
+        }
+      ],
+      "span": "mid-life \u2192 mid-life"
+    },
+    {
+      "belief": "direct political governance is the primary vehicle for implementing wise reform",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "late sixties",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's decades-long pursuit of political influence ended without success, fo"
+        },
+        {
+          "event": "challenged",
+          "period": "late sixties",
+          "resistance": 0.8,
+          "text_preview": "Kong Qiu's decades-long pursuit of political influence ended without success, fo"
+        }
+      ],
+      "span": "late sixties \u2192 late sixties"
+    },
+    {
+      "belief": "the message matters more than the messenger; teachings should stand on their own principle rather than the authority of ",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "centuries following 479 BCE",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's grave in Qufu became a pilgrimage site and his teachings became state"
+        },
+        {
+          "event": "reinforced",
+          "period": "centuries following 479 BCE",
+          "resistance": 0.95,
+          "text_preview": "Kong Qiu's grave in Qufu became a pilgrimage site and his teachings became state"
+        }
+      ],
+      "span": "centuries following 479 BCE \u2192 centuries following 479 BCE"
+    },
+    {
+      "belief": "i am defined by my lack of exceptional talent",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "childhood to early adulthood (approximate)",
+          "confidence": 0.75,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "event": "reinforced",
+          "period": "childhood to early adulthood (approximate)",
+          "resistance": 0.8,
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        }
+      ],
+      "span": "childhood to early adulthood (approximate) \u2192 childhood to early adulthood (approximate)"
+    },
+    {
+      "belief": "my doctrine is correct and virtuous regardless of rulers' acceptance",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 30-69",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 30-69",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        }
+      ],
+      "span": "age 30-69 \u2192 age 30-69"
+    },
+    {
+      "belief": "i am a transmitter of ancient wisdom, not a creator of new philosophy",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "circa 500 BCE",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        },
+        {
+          "event": "reinforced",
+          "period": "circa 500 BCE",
+          "resistance": 0.9,
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ],
+      "span": "circa 500 BCE \u2192 circa 500 BCE"
+    },
+    {
+      "belief": "my understanding of governance is valuable and would work if i could only find the right ruler to implement it",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 55 onwards",
+          "confidence": 0.65,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Zilu's anger and pressure on Kong Qiu to compromise his principles provoked a di"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 55 onwards",
+          "resistance": 0.9,
+          "text_preview": "Zilu's anger and pressure on Kong Qiu to compromise his principles provoked a di"
+        }
+      ],
+      "span": "age 55 onwards \u2192 age 55 onwards"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "Yan Zhengzai",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "548-540 BCE \u2192 548-536 BCE",
+      "points": [
+        {
+          "period": "548-540 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu's mother Yan Zhengzai moved the family from the family compound to a re"
+        },
+        {
+          "period": "548-536 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with his mother Yan Zhengzai was one of mutual survival "
+        }
+      ]
+    },
+    {
+      "other_agent": "Kong Qiu's mother",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "545-540 BCE \u2192 childhood to adulthood",
+      "points": [
+        {
+          "period": "545-540 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        },
+        {
+          "period": "childhood to adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with his mother was formative in shaping him, though his"
+        }
+      ]
+    },
+    {
+      "other_agent": "students",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "late twenties onwards \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "late twenties onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu recognized that teaching was the essential arena in which his abstract "
+        },
+        {
+          "period": "circa 500 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ]
+    },
+    {
+      "other_agent": "Yan Hui",
+      "trajectory_type": "relationship",
+      "interactions": 15,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "late twenties onwards \u2192 unspecified (during his teaching career)",
+      "points": [
+        {
+          "period": "late twenties onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu developed a close mentoring relationship with Yan Hui, his quiet, brill"
+        },
+        {
+          "period": "age 55 onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Yan Hui continued to study, reflect, and practice Kong Qiu's teachings without c"
+        },
+        {
+          "period": "age 55 onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu developed profound love for Yan Hui, recognizing him as a kindred spiri"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Yan Hui's reframing of failure as proof of virtue emotionally sustained Kong Qiu"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu smiled when Yan Hui offered the answer he needed to hear\u2014that the Way's"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "POSITIVE",
+          "trust_trajectory": "terminated",
+          "domain": "experience",
+          "text_preview": "Yan Hui, Kong Qiu's favourite student and proof that his teaching worked, died y"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "terminated",
+          "domain": "reflection",
+          "text_preview": "Following Yan Hui's death, Kong Qiu felt abandoned by Heaven itself, experiencin"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "POSITIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with Yan Hui shifted from one of pedagogical confidence "
+        },
+        {
+          "period": "teaching career",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu grasped ren as a quality of deep attentiveness to others that combined "
+        },
+        {
+          "period": "mid-life",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Kong Qiu exhibited favoritism toward Yan Hui over others, a blind spot he consci"
+        },
+        {
+          "period": "career",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with Yan Hui lacked productive friction despite complete"
+        },
+        {
+          "period": "career",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu recognised that Yan Hui's uncritical admiration, while confirming his v"
+        },
+        {
+          "period": "unspecified (during his teaching career)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu experienced a conflict between his care for Yan Hui and fairness toward"
+        }
+      ]
+    },
+    {
+      "other_agent": "Duke of Lu",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "age 50s \u2192 age 50s",
+      "points": [
+        {
+          "period": "age 50s",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu was appointed Minister of Crime in Lu in his fifties after waiting thir"
+        },
+        {
+          "period": "age 50s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu experienced a devastating philosophical crisis when he realized that ru"
+        },
+        {
+          "period": "age 50s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "age 50s",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's tenure as Minister of Crime in Lu created a relationship strain with "
+        }
+      ]
+    },
+    {
+      "other_agent": "Zilu",
+      "trajectory_type": "relationship",
+      "interactions": 9,
+      "overall_quality": "MIXED",
+      "trust_direction": "growing",
+      "span": "age 55 onwards \u2192 late career",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Zilu's anger and pressure on Kong Qiu to compromise his principles provoked a di"
+        },
+        {
+          "period": "age 55 onwards",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu and Zilu experienced tension over how to respond to repeated rejection,"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "When Zilu questioned whether a gentleman should suffer privation, Kong Qiu repli"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable (but severed by death)",
+          "domain": "experience",
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        },
+        {
+          "period": "Warring States period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with Zilu was defined by repeated failure to instill pru"
+        },
+        {
+          "period": "age 60-69",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's evolving response to chronic rejection reshaped his relationship with"
+        },
+        {
+          "period": "career (30 years)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's thirty-year relationship with Zilu was marked by productive tension a"
+        },
+        {
+          "period": "late career",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        }
+      ]
+    },
+    {
+      "other_agent": "Zigong",
+      "trajectory_type": "relationship",
+      "interactions": 6,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "age 55 onwards \u2192 479 BCE",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        },
+        {
+          "period": "age 55 onwards",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu and Zigong maintained an ambivalent relationship where Kong Qiu depende"
+        },
+        {
+          "period": "age 60-69",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's shift toward resignation and persistence-without-hope earned admirati"
+        },
+        {
+          "period": "career",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with Zigong involved emotionally asymmetric admiration \u2014"
+        },
+        {
+          "period": "479 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Kong Qiu told Zigong that he was dying without having secured an intelligent rul"
+        },
+        {
+          "period": "479 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu maintained his core commitment to truth-telling and integrity even at t"
+        }
+      ]
+    },
+    {
+      "other_agent": "Kong Qiu",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "mid to late life (philosophical maturity) \u2192 479 BCE onwards",
+      "points": [
+        {
+          "period": "mid to late life (philosophical maturity)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu's philosophical system was built around cultivating relationships, yet "
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "period": "age 60-69",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's transformation through habituation to rejection resonated with his st"
+        },
+        {
+          "period": "479 BCE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Zigong came to visit Kong Qiu in his final days, heard his master speak of impen"
+        },
+        {
+          "period": "479 BCE onwards",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Zigong mourned Kong Qiu by staying six years at a hut built near his grave\u2014twice"
+        }
+      ]
+    },
+    {
+      "other_agent": "Kong Li",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "adulthood \u2192 mid to late life",
+      "points": [
+        {
+          "period": "adulthood",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Kong Qiu's relationship with his son Kong Li was correct but emotionally distant"
+        },
+        {
+          "period": "mid to late life",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Kong Qiu could articulate with great precision what it meant to be a good studen"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Kong Qiu's students",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "late adulthood \u2192 mid-life (dates unknown)",
+      "points": [
+        {
+          "period": "late adulthood",
+          "attribution": "They perceive my inner desolation beneath my composed exterior; they find this phase of my life the most difficult to witness",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Despite losing hope that his life's work would be realized, Kong Qiu continued t"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "They are terrified, losing faith in my leadership, questioning whether my teaching is worth dying for",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu and his followers were trapped between Chen and Cai for seven days with"
+        }
+      ]
+    },
+    {
+      "target": "Yan Hui",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 9,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "mid-life (dates unknown) \u2192 Warring States period",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "Yan Hui offers circular reasoning with the genuine intention to provide emotional comfort and sustenance, recognizing Kong Qiu's despair",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "mid-life",
+          "attribution": "Kong Qiu attributes to Yan Hui exceptional virtue, genuine alignment with Kong Qiu's values, and inherent superiority that naturally draws Kong Qiu's affection.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu exhibited favoritism toward Yan Hui over others, a blind spot he consci"
+        },
+        {
+          "period": "unspecified (during his teaching career)",
+          "attribution": "He is capable of intense moral growth and worthy of special investment and care; he will respond to genuine concern with reciprocal commitment",
+          "accuracy": "unknown",
+          "confidence": 0.8,
+          "text_preview": "Kong Qiu experienced a conflict between his care for Yan Hui and fairness toward"
+        },
+        {
+          "period": "late career",
+          "attribution": "Yan Hui understood Kong Qiu so completely that he offered no productive resistance, only confirmation; this is emotionally nourishing but intellectually perilous.",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "mid-life",
+          "attribution": "Yan Hui benefits from Kong Qiu's favoritism, though Kong Qiu may be unaware of how this biases his teaching",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Kong Qiu recognized intermittently his own emotional volatility and sharp temper"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "Understands that rejection by the world proves the Way's transcendent truth",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "attribution": "Yan Hui possesses effortless intellectual superiority and may regard Kong Li as a mediocre peer",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        },
+        {
+          "period": "age 55 onwards",
+          "attribution": "Yan Hui treats external circumstances as irrelevant to the internal project of virtue cultivation; he is indifferent to rejection and continues study as an act of principle",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Yan Hui continued to study, reflect, and practice Kong Qiu's teachings without c"
+        },
+        {
+          "period": "Warring States period",
+          "attribution": "Yan Hui embodied perfect virtue and was therefore proof that moral teaching produces enlightened individuals",
+          "accuracy": "unknown",
+          "confidence": 0.85,
+          "text_preview": "Yan Hui, Kong Qiu's favourite student and proof that his teaching worked, died y"
+        }
+      ]
+    },
+    {
+      "target": "Kong Qiu's students (collective)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "mid-life (dates unknown) \u2192 Warring States period",
+      "points": [
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "They are suffering from hunger and need assurance that their teacher's teaching (and philosophy) can sustain them even without material resources",
+          "accuracy": "likely",
+          "confidence": 0.8,
+          "text_preview": "Faced with starvation and his students' suffering, Kong Qiu chose to accept Yan "
+        },
+        {
+          "period": "Warring States period",
+          "attribution": "They trusted in his teaching to guide them toward virtue and safety; they did not understand that his philosophy could not protect them from the arbitrary deaths of the Warring States period",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu's students died during the wandering years from illness and political v"
+        }
+      ]
+    },
+    {
+      "target": "Duke of Zhou",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "late adulthood \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "late adulthood",
+          "attribution": "The Duke has withdrawn spiritual communion because the age of sages has ended and my mission is no longer cosmically supported",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "In his later years, Kong Qiu's dreams of the Duke of Zhou ceased. He interpreted"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "Possessed a coherent vision of what society could be, expressed through institutions",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        }
+      ]
+    },
+    {
+      "target": "students",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "circa 500 BCE \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They are capable of embodying the examined life and transmitting genuine feeling through ritual and relationship across generations",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "period": "late twenties onwards",
+          "attribution": "students benefit from Kong Qiu's care and would benefit further if he had political power to implement larger-scale reforms",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu experienced a formative tension between his genuine love and care for h"
+        },
+        {
+          "period": "late adulthood",
+          "attribution": "They seek knowledge and wisdom; some may internalize the teachings even if governance does not change immediately",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        },
+        {
+          "period": "mid-life",
+          "attribution": "They understand the teachings intellectually but lack the will, discipline, or inner transformation to embody them",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu experienced repeated frustration watching students who intellectually u"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They are capable of engaging reflectively with texts and traditions, of embodying ren through personal cultivation",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu reinterpreted the Duke of Zhou's institutions as important not because "
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They are capable of engaging personally with ancient texts and cultivating genuine feeling through ritual practice",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ]
+    },
+    {
+      "target": "society",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "circa 500 BCE \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "attribution": "Society values continuity over change and will accept radical ideas if framed as conservative restoration",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Kong Qiu created a comprehensive vision of the examined life\u2014where every relatio"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "Society participates in collective fiction to avoid the cognitive dissonance of acknowledging that their ruler is not truly a ruler",
+          "accuracy": "inferred from behavior",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu recognized that when rulers abandoned their responsibilities while reta"
+        }
+      ]
+    },
+    {
+      "target": "rulers",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "late adulthood \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "late adulthood",
+          "attribution": "They resist virtue because they prioritize power, comfort, and status over ethical principle",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu experienced a profound loss of faith\u2014not in a deity but in the possibil"
+        },
+        {
+          "period": "mid-life",
+          "attribution": "They acknowledge the value of virtue but allow self-interest, power, and expedience to override their moral knowledge",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu experienced repeated frustration watching students who intellectually u"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They sense that his elaborate courtesy conceals judgments that could undermine their legitimacy",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They value continuity and tradition over radical innovation",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu's teaching established that the Book of Songs was important not for aes"
+        }
+      ]
+    },
+    {
+      "target": "Zilu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 6,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "late career \u2192 Warring States period",
+      "points": [
+        {
+          "period": "late career",
+          "attribution": "Zilu did not flinch when sent into dangerous situations; he was willing to be Kong Qiu's practical agent in the world; he was emotionally transparent and openly challenging.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "Warring States period",
+          "attribution": "Zilu cannot retreat; his bravery and loyalty compel him forward into death",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "Warring States period",
+          "attribution": "Zilu is unaware of or accepts the fatal consequences of his virtue",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu predicted Zilu's death in battle with certain knowledge of his student'"
+        },
+        {
+          "period": "mid-life",
+          "attribution": "Zilu is affected negatively by Kong Qiu's sharp responses, which likely damages their relationship and Zilu's development as a student",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu recognized intermittently his own emotional volatility and sharp temper"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "Believes that suffering is a sign of failure or misalignment with the Way",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "Warring States period",
+          "attribution": "Zilu was incapable of prudent retreat; his bravery and loyalty were virtues but lacked the strategic wisdom to preserve his life.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded all pick"
+        }
+      ]
+    },
+    {
+      "target": "Zigong",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "late career \u2192 age 55 onwards",
+      "points": [
+        {
+          "period": "late career",
+          "attribution": "Zigong admires Kong Qiu without reservation, but his admiration may mask a lack of deeper understanding; his social fluency might substitute for genuine self-cultivation.",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu experienced deep loss when Zilu died \u2014 he lost not merely a student but"
+        },
+        {
+          "period": "mid-life (dates unknown)",
+          "attribution": "Offers a conventional explanation for suffering (similar to Zilu's)",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu tested his three closest students by asking why the Way had brought him"
+        },
+        {
+          "period": "479 BCE",
+          "attribution": "He is wise and trustworthy enough to hear and preserve this final, honest reflection",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu told Zigong that he was dying without having secured an intelligent rul"
+        },
+        {
+          "period": "age 55 onwards",
+          "attribution": "Zigong acts out of loyalty and genuine investment in Kong Qiu's mission, using his diplomatic gifts to serve something larger than himself",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        },
+        {
+          "period": "age 55 onwards",
+          "attribution": "Zigong does not judge Kong Qiu for being unable to open doors himself; he sees it as a natural division of talents",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Zigong used his diplomatic and social skills to negotiate on Kong Qiu's behalf, "
+        }
+      ]
+    },
+    {
+      "target": "Multiple rulers",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "age 55 onwards \u2192 age 55 onwards",
+      "points": [
+        {
+          "period": "age 55 onwards",
+          "attribution": "They fear the implementation costs of moral reform and perceive his demands as threats to their power consolidation",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        },
+        {
+          "period": "age 55 onwards",
+          "attribution": "They lack the moral vision or courage to implement ethical governance",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu experienced repeated rejection from multiple rulers who either ignored "
+        }
+      ]
+    },
+    {
+      "target": "Kong Qiu's mother",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "545-536 BCE \u2192 545-540 BCE",
+      "points": [
+        {
+          "period": "545-536 BCE",
+          "attribution": "She believed in the possibility of restoration through virtue and was deliberately teaching him this belief",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu learned to observe and analyze social conduct\u2014noticing how officials ca"
+        },
+        {
+          "period": "545-540 BCE",
+          "attribution": "She believes her son can transcend his birth circumstances through learning; she is investing in his future because she loves him and refuses to accept his poverty as permanent",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu's mother taught him stories of the Zhou Dynasty's founding, King Wen, a"
+        }
+      ]
+    },
+    {
+      "target": "Duke of Lu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "age 50s \u2192 age 50s",
+      "points": [
+        {
+          "period": "age 50s",
+          "attribution": "The Duke knows what virtue is but chooses pleasure over it because he already has power and doesn't need my teaching; he is not ignorant but unmotivated",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu left Lu, ostensibly driven out by political enemies from the Ji family "
+        },
+        {
+          "period": "age 50s",
+          "attribution": "The Duke is capable of virtue and can be guided toward it through example and counsel",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Kong Qiu was appointed Minister of Crime in Lu in his fifties after waiting thir"
+        }
+      ]
+    },
+    {
+      "target": "later followers",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "circa 500 BCE \u2192 circa 500 BCE",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "attribution": "They would draw the revolutionary conclusion from his logic, even though he did not state it explicitly",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Kong Qiu navigated a tension between his commitment to social order and his mora"
+        },
+        {
+          "period": "circa 500 BCE",
+          "attribution": "His followers will understand the revolutionary implication of his logic (that a non-virtuous ruler can be resisted) even though Kong Qiu himself does not state it explicitly",
+          "accuracy": "prophetic",
+          "confidence": 0.8,
+          "text_preview": "Kong Qiu recognized that when rulers abandoned their responsibilities while reta"
+        }
+      ]
+    },
+    {
+      "target": "Duke of Lu's minister",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "young adulthood \u2192 young adulthood",
+      "points": [
+        {
+          "period": "young adulthood",
+          "attribution": "The minister has ceased to care about the meaning of the sacrifices; he performs them with mechanical precision because repeated performance has drained the meaning from the act",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Kong Qiu observed that the Duke of Lu's minister performed sacrifices with mecha"
+        },
+        {
+          "period": "young adulthood",
+          "attribution": "He performs sacrifices with mechanical precision because he has stopped caring, suggesting his mind is disengaged from the meaning of the rite",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu sought out ceremonial masters, retired officials, and musicians to stud"
+        }
+      ]
+    },
+    {
+      "target": "rulers (collective)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "late adulthood \u2192 age 30-69",
+      "points": [
+        {
+          "period": "late adulthood",
+          "attribution": "They lack genuine understanding of or commitment to virtue; they perform ritual mechanically without grasping its meaning; they prioritize military power and personal gain over moral cultivation",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Kong Qiu spent fourteen years wandering and meeting with rulers across multiple "
+        },
+        {
+          "period": "age 30-69",
+          "attribution": "They value military power and wealth over moral virtue; they are indifferent or hostile to doctrine of ethical governance; they mistake material strength for true strength",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Kong Qiu's sustained experience of rejection by rulers across three decades prog"
+        }
+      ]
+    },
+    {
+      "target": "Kong Qiu",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "unknown",
+      "confidence_trend": "stable",
+      "span": "circa 500 BCE \u2192 childhood to early adulthood (approximate)",
+      "points": [
+        {
+          "period": "circa 500 BCE",
+          "attribution": "He believes that his elaborate courtesy can serve as a strategic mask while his radical philosophy works beneath the surface through teaching and moral influence",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Kong Qiu's elaborate courtesy and deference concealed radical judgments about ru"
+        },
+        {
+          "period": "childhood to early adulthood (approximate)",
+          "attribution": "Kong Qiu expects his son to demonstrate exceptional talent and distinction, and is implicitly disappointed that Kong Li is merely dutiful",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Kong Qiu's son Kong Li was a dutiful but undistinguished student, lacking the ex"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 21,
+    "defense_patterns": 7,
+    "belief_evolutions": 23,
+    "relationship_trajectories": 9,
+    "tom_developments": 16,
+    "total": 76
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "total_orphans": 5,
+  "passages_checked": 5,
+  "gap_entities_found": 9,
+  "edges_added": 24,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-003",
+      "total_entities": 22,
+      "gap_entities": [
+        "Achieve political authority and influence through merit rather than force of personality"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 19,
+      "gap_entities": [
+        "Implement political vision through rulership",
+        "Continue teaching students in cultural and moral philosophy"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 21,
+      "gap_entities": [
+        "sages"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-018",
+      "total_entities": 16,
+      "gap_entities": [
+        "authority"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 6,
+      "gap_entities": [
+        "Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn Annals with meticulous care",
+        "Distinguish genuine human concern from mere ritualistic precision",
+        "Secure appointment as teacher to a ruler or state",
+        "Maintain personal routines and discipline despite physical decline"
+      ],
+      "edges_added": 3,
+      "standalone": [
+        {
+          "name": "Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn Annals with meticulous care",
+          "reason": "While this activity is part of Kong Qiu's broader intellectual work, it is not explicitly mentioned or referenced in this passage about his death and legacy. It has no direct connection to other entities discussed here and appears to belong to a different section of the biography."
+        }
+      ]
+    }
+  ]
+}

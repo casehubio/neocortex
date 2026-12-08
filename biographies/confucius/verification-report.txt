@@ -1,0 +1,63 @@
+Import Readiness: FAIL
+  Findings: 29 (critical=1, fixable=0, warning=27, info=1)
+
+  [CRITICAL] missing_required: Required field 'tier' missing on goal nodes (x2)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 104 goal nodes (warn threshold: 60) (x104)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Kong Qiu' not found in nodes (x148)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'virtue' not found in nodes (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'The Way' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Duke of Lu' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Kong Qiu's teaching' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'governance' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x13)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x19)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x16)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x15)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'taught-by' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x15)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'divorced-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'shapes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resulted-in' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'blocked-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodied-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'applies-to' (x3)
+    Source: extraction -> Fix: extraction
+
+  Checks passed: dangling_edges, enrichment_coverage, field_alignment_goal, memory_domain_validity, sub_thought_types, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

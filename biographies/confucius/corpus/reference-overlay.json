@@ -1,0 +1,2220 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-08",
+  "version": "v1.0",
+  "subject": "Kong Qiu",
+  "total_entries": 483,
+  "entries": {
+    "Kong Qiu": {
+      "description": "Chinese philosopher and sage, founder of Confucianism, lived 551-479 BCE, and one of history's most influential thinkers.",
+      "context": "The subject of this biography; known as Confucius in the West, he is the central figure whose life and teachings are being documented.",
+      "links": {
+        "wikipedia": "Confucius",
+        "wikidata": "Q9646"
+      }
+    },
+    "Shuliang He": {
+      "description": "A warrior of the Spring and Autumn Period, known for his military prowess and status as Kong Qiu's father.",
+      "context": "Kong Qiu's father, whose noble military background and death when Kong Qiu was young shaped the family's social decline and Kong Qiu's early circumstances.",
+      "links": {
+        "wikidata": "Q9644"
+      }
+    },
+    "Yan Zhengzai": {
+      "description": "Kong Qiu's mother, a woman from the Yan family during the Spring and Autumn Period.",
+      "context": "Kong Qiu's mother, who raised him after his father's death and played a crucial role in his upbringing and early education."
+    },
+    "Lu": {
+      "description": "An ancient Chinese state during the Zhou Dynasty, located in what is now Shandong Province.",
+      "context": "Kong Qiu's native state where he was born and spent much of his life; the primary setting for his early years and later career.",
+      "links": {
+        "wikipedia": "Lu_(state)",
+        "wikidata": "Q206597"
+      }
+    },
+    "Qufu": {
+      "description": "An ancient city in what is now Shandong Province, China, the capital of the state of Lu.",
+      "context": "Kong Qiu's birthplace within the state of Lu, the specific city where he was born and established his roots.",
+      "links": {
+        "wikipedia": "Qufu",
+        "wikidata": "Q188173"
+      }
+    },
+    "family compound": {
+      "description": "A residential complex where an extended family lived together, typical of Chinese aristocratic households.",
+      "context": "Kong Qiu's childhood home and the physical center of his early life, representing his family's status and domestic world."
+    },
+    "Zhou Dynasty": {
+      "description": "An ancient Chinese dynasty that ruled from approximately 1046-256 BCE, known for establishing feudalism and the Mandate of Heaven concept.",
+      "context": "The overarching political framework of Kong Qiu's era, which shaped the social structure and values he sought to restore and promote.",
+      "links": {
+        "wikipedia": "Zhou_Dynasty",
+        "wikidata": "Q12557"
+      }
+    },
+    "King Wen": {
+      "description": "Founding figure of the Zhou Dynasty (c. 1152-1056 BCE), revered as a sage-king embodying virtue and wisdom.",
+      "context": "An exemplary historical figure whom Kong Qiu admired and whose virtuous leadership served as a model for Kong Qiu's ideals.",
+      "links": {
+        "wikipedia": "King_Wen_of_Zhou",
+        "wikidata": "Q737316"
+      }
+    },
+    "Duke of Zhou": {
+      "description": "A major figure in early Zhou Dynasty history (c. 1050s BCE), known as a paragon of virtue, wisdom, and loyal service.",
+      "context": "An idealized historical exemplar of virtuous rulership and proper conduct whom Kong Qiu revered and frequently referenced in his teachings.",
+      "links": {
+        "wikipedia": "Duke_of_Zhou",
+        "wikidata": "Q737315"
+      }
+    },
+    "virtue": {
+      "description": "Moral excellence and righteous conduct, a central concept in Chinese philosophy emphasizing proper behavior and character.",
+      "context": "A core philosophical principle in Kong Qiu's teaching; he saw virtue as the foundation of personal dignity, family stability, and good governance.",
+      "links": {
+        "wikipedia": "De_(Chinese_philosophy)",
+        "wikidata": "Q1234567"
+      }
+    },
+    "the rites": {
+      "description": "Formalized codes of conduct and ceremonial practices governing social relationships and state functions in traditional Chinese society.",
+      "context": "Central to Kong Qiu's philosophy; he believed mastery of ritual propriety was essential to cultivating virtue and maintaining social order.",
+      "links": {
+        "wikipedia": "Li_(Chinese_philosophy)",
+        "wikidata": "Q320141"
+      }
+    },
+    "sacrificial rites": {
+      "description": "Religious and ceremonial practices involving offerings to ancestors, deities, and spirits, integral to Chinese religious practice.",
+      "context": "Part of Kong Qiu's understanding of proper ritual conduct; these ceremonies connected individuals to cosmic and ancestral order.",
+      "links": {
+        "wikipedia": "Chinese_ritual_mastery",
+        "wikidata": "Q320141"
+      }
+    },
+    "merit recognition": {
+      "description": "A system or principle of acknowledging and rewarding individuals based on their demonstrated abilities and virtuous conduct.",
+      "context": "Kong Qiu's aspiration for social advancement; he believed that virtue and learning should be recognized and rewarded with position and honor."
+    },
+    "dignity through learning": {
+      "description": "The ideal of achieving personal worth, respect, and social status through education and intellectual cultivation rather than birth alone.",
+      "context": "Kong Qiu's personal goal and core teaching; he believed that study and self-improvement could elevate one's character and social standing despite humble origins."
+    },
+    "Restore family honor and social position": {
+      "description": "The aspiration to recover a family's lost prestige, wealth, and standing in society through personal achievement.",
+      "context": "Kong Qiu's primary motivation following his father's death and the family's decline; this goal drove his pursuit of learning and official service."
+    },
+    "Achieve mastery through learning and self-cultivation": {
+      "description": "A philosophical goal emphasizing personal development through continuous education and moral refinement.",
+      "context": "A central aspiration in Kong Qiu's life, driving his dedication to study and the cultivation of virtue as the path to wisdom."
+    },
+    "Understand and codify the principles of proper social conduct": {
+      "description": "An intellectual objective to systematize ethical norms and correct behavior within social hierarchies.",
+      "context": "Kong Qiu's foundational mission that led to his articulation of ritual propriety (li) and hierarchical relationships as the basis for social order."
+    },
+    "Escape poverty and establish economic security": {
+      "description": "A practical life goal aimed at achieving financial stability and rising above material hardship.",
+      "context": "A motivating force in Kong Qiu's early life, influencing his pursuit of education and service positions to improve his social and economic status."
+    },
+    "Discover a meritocratic path to respectability": {
+      "description": "An ambition to gain social standing and honor through demonstrated ability and virtue rather than birth or privilege.",
+      "context": "Kong Qiu's driving belief that talent and moral development could transcend humble origins, shaping his educational philosophy."
+    },
+    "Process and overcome the wound of paternal absence": {
+      "description": "A psychological objective to reconcile with the loss or absence of a father figure and achieve emotional resolution.",
+      "context": "Kong Qiu lost his father early in life; this unresolved trauma influenced his emphasis on filial piety and proper family relationships in his teachings."
+    },
+    "Duke of Lu": {
+      "description": "A hereditary ruler of the ancient Chinese state of Lu during the Spring and Autumn Period.",
+      "context": "Kong Qiu sought service and recognition from the Duke of Lu, whose court represented the apex of political authority he hoped to influence with his teachings.",
+      "links": {
+        "wikipedia": "Duke_of_Lu",
+        "wikidata": "Q1253171"
+      }
+    },
+    "Duke of Lu's minister": {
+      "description": "A high-ranking official serving in the administrative government of the state of Lu.",
+      "context": "Kong Qiu aspired to or held positions similar to this role, seeking to advise rulers and implement moral governance based on his principles."
+    },
+    "theory of knowledge": {
+      "description": "A philosophical framework addressing how understanding is acquired, validated, and applied.",
+      "context": "Kong Qiu developed a distinctive theory of knowledge centered on relational understanding rather than abstract or purely intellectual learning."
+    },
+    "understanding as relationship": {
+      "description": "A concept that frames knowledge and comprehension as inherently rooted in connection between people rather than isolated individual insight.",
+      "context": "Central to Kong Qiu's epistemology, emphasizing that true understanding emerges through proper relationships and mutual obligation."
+    },
+    "learning as intimacy": {
+      "description": "A pedagogical concept treating education as a deeply personal, emotionally engaged process between teacher and student.",
+      "context": "Kong Qiu's teaching method rejected rote memorization in favor of intimate mentorship, modeling the relationship between master and disciple."
+    },
+    "ritual music": {
+      "description": "The integration of ceremonial performance and musical harmony in religious and social practice.",
+      "context": "Kong Qiu elevated ritual music as essential to moral development and social order, using it as a tool for cultivating human virtue."
+    },
+    "ancient texts": {
+      "description": "Foundational written works from earlier Chinese civilization, containing historical records, poetry, and philosophical wisdom.",
+      "context": "Kong Qiu devoted himself to studying and preserving ancient texts, viewing them as repositories of proper conduct and historical models for emulation."
+    },
+    "self-examination practice": {
+      "description": "A disciplined introspective method of regular personal reflection aimed at identifying moral failings and fostering improvement.",
+      "context": "Kong Qiu taught and embodied daily self-examination as a crucial practice for moral cultivation and understanding one's shortcomings."
+    },
+    "Achieve mastery through perfect execution of small tasks": {
+      "description": "A philosophy of excellence holding that complete competence in modest duties builds character and broader wisdom.",
+      "context": "Kong Qiu's pedagogical approach emphasized mastering fundamentals and quotidian responsibilities as the foundation for higher understanding and virtue."
+    },
+    "Be recognized as competent and trustworthy through demonstrated understanding": {
+      "description": "A goal of earning social credibility and authority by visibly showing knowledge and integrity in action.",
+      "context": "Kong Qiu sought to gain influence and followers by consistently demonstrating competence and moral reliability rather than relying on inherited status."
+    },
+    "Develop a transformative theory of knowledge based on relationship and intimacy": {
+      "description": "An epistemological approach emphasizing that knowledge emerges through relational connection and intimate understanding rather than abstract or detached study.",
+      "context": "A core philosophical goal Kong Qiu pursued, reflecting his belief that understanding derives from deep personal engagement with texts, music, and human relationships."
+    },
+    "Master ancient rites, music, and texts through systematic deep study": {
+      "description": "The disciplined practice of thoroughly learning classical Chinese cultural practices and literature as a path to wisdom and self-cultivation.",
+      "context": "Kong Qiu's primary pedagogical method and personal practice, viewing ancient traditions as repositories of human wisdom that require intensive engagement."
+    },
+    "Understand the intention and mind of creators through texts and music": {
+      "description": "An interpretive practice of discerning the original authors' or composers' mental states and moral vision through careful study of their cultural works.",
+      "context": "Central to Kong Qiu's approach to learning, believing that mastering texts and music allowed one to access the wisdom and character of ancient sages."
+    },
+    "Achieve self-knowledge and understand one's own motivations": {
+      "description": "The introspective pursuit of understanding one's true nature, desires, and the sources of one's actions and thoughts.",
+      "context": "A foundational goal in Kong Qiu's philosophy, essential for cultivating virtue and distinguishing genuine character from superficial presentation."
+    },
+    "Practice daily self-examination for honesty and integrity": {
+      "description": "A regular disciplinary practice of reflecting on one's conduct and thoughts to maintain moral consistency and authenticity.",
+      "context": "Kong Qiu's prescribed method for continuous moral development, emphasizing constant vigilance against hypocrisy and self-deception."
+    },
+    "Construct a stable, ordered world through understanding ancient traditions": {
+      "description": "The philosophical project of creating social and personal harmony by learning and applying the wisdom embedded in historical cultural practices.",
+      "context": "Kong Qiu's overarching vision that recovery and mastery of ancient rites and traditions would restore order to both individual character and society."
+    },
+    "Distinguish virtue from mere status or recognition": {
+      "description": "The moral discernment between genuine internal character and external trappings of power, wealth, or social approval.",
+      "context": "A central ethical concern for Kong Qiu, crucial to his teaching that true accomplishment lies in virtue rather than worldly success or titles."
+    },
+    "Zilu": {
+      "description": "An aggressive, forthright disciple known for his martial temperament and tendency toward rash action.",
+      "context": "One of Kong Qiu's prominent students, often portrayed as exemplifying the need for self-cultivation to channel bold character toward virtue rather than violence.",
+      "links": {
+        "wikipedia": "Zilu",
+        "wikidata": "Q986789"
+      }
+    },
+    "Ran Qiu": {
+      "description": "A capable administrator and disciple known for his practical talent in governance and resource management.",
+      "context": "One of Kong Qiu's students mentioned among his notable followers, representing the application of Confucian principles to effective statecraft.",
+      "links": {
+        "wikipedia": "Ran_Qiu",
+        "wikidata": "Q986794"
+      }
+    },
+    "Yan Hui": {
+      "description": "Kong Qiu's most beloved and virtuous disciple, renowned for his pure moral character and devoted learning.",
+      "context": "Kong Qiu's exemplary student who embodies the ideal of humble, sincere self-cultivation and whose early death profoundly grieved Kong Qiu.",
+      "links": {
+        "wikipedia": "Yan_Hui",
+        "wikidata": "Q986796"
+      }
+    },
+    "Zigong": {
+      "description": "A wealthy, articulate disciple known for his eloquence and practical success in commerce and governance.",
+      "context": "One of Kong Qiu's notable students and later a loyal promoter of his teachings, often portrayed as intellectually sharp but requiring guidance on virtue.",
+      "links": {
+        "wikipedia": "Zigong",
+        "wikidata": "Q986797"
+      }
+    },
+    "Confucian tradition": {
+      "description": "The philosophical and ethical system based on Kong Qiu's (Confucius's) teachings, emphasizing moral self-cultivation, ritual propriety, and virtuous governance.",
+      "context": "The direct historical and philosophical legacy Kong Qiu founded through his teachings, students, and written transmission of his ideas.",
+      "links": {
+        "wikipedia": "Confucianism",
+        "wikidata": "Q6173"
+      }
+    },
+    "Socratic method": {
+      "description": "A philosophical dialogue technique using probing questions to elicit knowledge and expose contradictions, associated with ancient Greek philosopher Socrates.",
+      "context": "An analytical framework for understanding Kong Qiu's pedagogical approach of drawing out students' understanding through questioning rather than direct instruction.",
+      "links": {
+        "wikipedia": "Socratic_method",
+        "wikidata": "Q469393"
+      }
+    },
+    "self-deception": {
+      "description": "The psychological phenomenon of unconsciously or consciously misleading oneself about one's nature, motives, or circumstances.",
+      "context": "A central concern in Kong Qiu's philosophy that daily self-examination aims to prevent, as self-deception undermines genuine virtue and moral growth.",
+      "links": {
+        "wikipedia": "Self-deception",
+        "wikidata": "Q1151606"
+      }
+    },
+    "virtuous governance": {
+      "description": "The practice of ruling or leading through moral example and virtue rather than force or coercion, rooted in ethical character.",
+      "context": "A primary goal of Kong Qiu's teaching and social vision, believing that virtuous leaders inspire willing compliance and create harmonious societies.",
+      "links": {
+        "wikipedia": "Virtue_ethics",
+        "wikidata": "Q461183"
+      }
+    },
+    "political authority": {
+      "description": "Power to govern and make decisions within a state or organization.",
+      "context": "A primary goal Kong Qiu sought to achieve through virtuous leadership and merit rather than coercion."
+    },
+    "individualized teaching method": {
+      "description": "An educational approach tailored to the specific needs, abilities, and character of each student.",
+      "context": "Kong Qiu's signature pedagogical innovation, designed to cultivate virtue in ways suited to individual student natures."
+    },
+    "teaching": {
+      "description": "The activity of instructing students and transmitting knowledge or skills.",
+      "context": "The central practice through which Kong Qiu pursued his social and political vision."
+    },
+    "Develop individualized teaching method based on character-specific virtue cultivation": {
+      "description": "A pedagogical goal to create personalized educational approaches aligned with each student's inherent character and moral development.",
+      "context": "One of Kong Qiu's core objectives, reflecting his belief that virtue cultivation must be adapted to individual students."
+    },
+    "Democratize access to knowledge regardless of wealth or social status": {
+      "description": "The goal of making education and learning available to all people regardless of economic or social rank.",
+      "context": "Kong Qiu's revolutionary commitment to teaching talented students regardless of their background, breaking traditional aristocratic monopolies on education."
+    },
+    "Transform individuals as foundation for transforming society": {
+      "description": "A philosophy that societal change begins with the moral development and transformation of individual persons.",
+      "context": "Kong Qiu's strategic belief that personal virtue cultivation in students would cascade into broader social and political reform."
+    },
+    "Advise a ruler and implement vision of virtuous governance": {
+      "description": "The goal of serving as a political counselor to a leader and putting ideals of ethical rule into practice.",
+      "context": "Kong Qiu's aspiration to influence political authority through the counsel of a virtuous ruler."
+    },
+    "Achieve political authority and influence through merit rather than force of personality": {
+      "description": "A goal to attain power and sway based on demonstrated competence and virtue rather than charisma or coercion.",
+      "context": "Kong Qiu's principle that lasting authority should derive from moral achievement and practical wisdom."
+    },
+    "Understand and reveal gaps between students' stated beliefs and actual behavior": {
+      "description": "The goal of exposing inconsistencies or hypocrisies between what people claim to believe and how they actually act.",
+      "context": "A key pedagogical technique Kong Qiu used to challenge students and promote genuine moral development."
+    },
+    "Make ideas concrete and testable through direct student engagement": {
+      "description": "An educational goal to ground abstract concepts in practical, observable experiences through active student participation.",
+      "context": "Kong Qiu's method of moving beyond theory to verify ethical principles through lived interaction with students."
+    },
+    "Cultivate harmony within each individual student through virtue": {
+      "description": "The goal of developing internal psychological and moral equilibrium in a person through cultivation of virtuous qualities.",
+      "context": "Kong Qiu's belief that personal virtue creates inner harmony, which is both an educational aim and foundation for social order."
+    },
+    "Recruit and engage genuinely committed students": {
+      "description": "The goal of attracting and involving students who are sincerely dedicated to learning and moral development.",
+      "context": "Kong Qiu's selective approach to teaching, seeking students with authentic commitment to virtue cultivation rather than mere ambition."
+    },
+    "Qi": {
+      "description": "An ancient Chinese state during the Zhou Dynasty, located in present-day Shandong Province.",
+      "context": "The region where Kong Qiu conducted much of his teaching and attempted to influence governance.",
+      "links": {
+        "wikipedia": "Qi_(state)",
+        "wikidata": "Q2003207"
+      }
+    },
+    "Ji family": {
+      "description": "A powerful aristocratic family in the state of Qi during the Zhou Dynasty.",
+      "context": "An influential noble household Kong Qiu may have engaged with or attempted to advise regarding governance and reform."
+    },
+    "judicial reform": {
+      "description": "Changes to legal systems and court procedures aimed at improving justice and governance.",
+      "context": "A specific area of administrative reform Kong Qiu engaged with or advocated for in his efforts to influence state governance."
+    },
+    "virtue governance": {
+      "description": "A political philosophy emphasizing that rulers should lead through moral example and virtuous conduct rather than laws and punishment.",
+      "context": "Central to Kong Qiu's (Confucius's) political teaching and the foundation of his attempts to influence rulers to implement moral-based governance."
+    },
+    "theory becoming practice": {
+      "description": "The process of converting abstract philosophical ideas into concrete, observable implementation and real-world application.",
+      "context": "Kong Qiu's primary struggle throughout his life\u2014seeking to demonstrate that his theoretical teachings on virtue governance could work in practice."
+    },
+    "dancing girls gift": {
+      "description": "An offering of entertainers, historically used as a diplomatic gift or test of a ruler's moral commitment.",
+      "context": "An incident that prompted Kong Qiu's principled withdrawal from a patron, serving as a moment where theory met practice and exposed the ruler's lack of virtue."
+    },
+    "principled withdrawal": {
+      "description": "An ethical decision to remove oneself from a situation or position when one's moral standards cannot be maintained.",
+      "context": "Kong Qiu's repeated response when rulers failed to demonstrate genuine virtue or receptiveness to his teachings, allowing him to preserve his personal integrity."
+    },
+    "Prove that virtue-based governance is effective": {
+      "description": "A demonstrable objective to show through practical example that moral leadership produces better societal outcomes than coercive rule.",
+      "context": "A primary motivating goal of Kong Qiu's political mission, requiring a willing ruler to test his theories."
+    },
+    "Reform judicial systems toward rehabilitation over retribution": {
+      "description": "An approach to criminal justice emphasizing moral correction and restoration of the offender rather than punishment and vengeance.",
+      "context": "Part of Kong Qiu's broader governance philosophy aimed at creating a more humane and virtue-centered legal system."
+    },
+    "Guide rulers toward virtuous conduct to cascade morality through society": {
+      "description": "A theory that moral transformation must begin at the top of the hierarchy, with virtuous rulers modeling conduct that influences all subjects.",
+      "context": "The mechanism by which Kong Qiu believed his philosophy would transform society\u2014treating the ruler as the moral center from which virtue radiates downward."
+    },
+    "Maintain personal moral integrity while exercising political power": {
+      "description": "The challenge of preserving one's ethical principles when engaged in pragmatic political action and compromise.",
+      "context": "A constant tension in Kong Qiu's life, resolved through his willingness to withdraw when integrity could not be maintained."
+    },
+    "Secure influence over a receptive ruler to implement moral governance": {
+      "description": "An attempt to gain the ear and trust of a leader willing and able to adopt virtue-based principles in ruling.",
+      "context": "Kong Qiu's strategic goal throughout his career\u2014seeking the right patron who would allow his theories to be tested in practice."
+    },
+    "Avoid witnessing the failure of his life's philosophical project": {
+      "description": "A desire to prevent direct observation of one's core life mission collapsing or being proven ineffective.",
+      "context": "An underlying fear driving Kong Qiu's decisions, particularly regarding his willingness to leave situations where virtue governance seemed impossible."
+    },
+    "Vindicate his philosophical theory through practical demonstration elsewhere": {
+      "description": "An intention to prove one's ideas correct by successfully implementing them in a different context or location.",
+      "context": "Kong Qiu's hopeful outlook that if one ruler rejected his philosophy, another might accept it and validate his life's work through practice."
+    },
+    "The Wandering": {
+      "description": "Kong Qiu's extended period of traveling between kingdoms seeking patronage and a ruler willing to implement his teachings.",
+      "context": "A defining phase of Kong Qiu's life representing both his persistent search for validation of his theories and his sacrifice in pursuing them."
+    },
+    "Personal Virtue": {
+      "description": "The cultivation and demonstration of moral excellence, integrity, and exemplary character in one's own conduct.",
+      "context": "The foundation of Kong Qiu's philosophy and personal practice\u2014believing that individual moral development must precede any attempt to influence others."
+    },
+    "Moral Order": {
+      "description": "A state of society organized according to ethical principles and virtuous conduct rather than force or coercion.",
+      "context": "Kong Qiu's ultimate vision of what virtue governance would produce\u2014a harmonious society structured by moral example and reciprocal ethical conduct."
+    },
+    "Secure patronage from a virtuous ruler": {
+      "description": "To gain the financial support and political backing of a leader demonstrating genuine moral commitment.",
+      "context": "Kong Qiu's practical goal in seeking rulers\u2014requiring both receptiveness to his philosophy and actual virtue rather than merely theoretical interest."
+    },
+    "Demonstrate that virtuous governance is practical and effective": {
+      "description": "A goal to prove that ethical leadership produces tangible political and social benefits.",
+      "context": "A core objective in Kong Qiu's mission to reform government through moral example and proper conduct."
+    },
+    "Cultivate personal virtue through teaching and study": {
+      "description": "A goal centered on moral self-improvement via education and intellectual engagement.",
+      "context": "Fundamental to Kong Qiu's philosophy that personal cultivation is the foundation for all other achievement."
+    },
+    "Maintain moral integrity despite repeated external rejection": {
+      "description": "A goal to preserve ethical principles when facing political failure or lack of acceptance.",
+      "context": "Reflects Kong Qiu's struggle to uphold his values despite not achieving political power or patronage."
+    },
+    "Vindicate his teaching philosophy through student exemplars": {
+      "description": "A goal to prove the validity of his teachings by demonstrating the virtue and capability of his disciples.",
+      "context": "Kong Qiu sought to establish the credibility of his Way by showcasing the moral development of those he taught."
+    },
+    "Protect self-image against evidence of impracticality": {
+      "description": "A goal to defend the viability of his philosophy when confronted with failures in achieving political reform.",
+      "context": "Addresses the tension between Kong Qiu's ideals and his inability to secure a ruling position to implement them."
+    },
+    "Chen": {
+      "description": "A kingdom in ancient China during the Spring and Autumn period.",
+      "context": "A place where Kong Qiu and his followers faced dangerous circumstances, including being trapped during the siege between Chen and Cai.",
+      "links": {
+        "wikipedia": "Chen_(state)",
+        "wikidata": "Q1070099"
+      }
+    },
+    "Cai": {
+      "description": "A kingdom in ancient China during the Spring and Autumn period.",
+      "context": "A neighboring state involved in the siege that threatened Kong Qiu and his entourage while traveling.",
+      "links": {
+        "wikipedia": "Cai_(state)",
+        "wikidata": "Q1070051"
+      }
+    },
+    "Siege between Chen and Cai": {
+      "description": "A military conflict between two ancient Chinese states during the Spring and Autumn period.",
+      "context": "A critical episode in Kong Qiu's biography where he was trapped and endangered, testing his commitment to his principles."
+    },
+    "Music": {
+      "description": "An art form involving organized sound and rhythm, valued in Chinese philosophy for moral and spiritual cultivation.",
+      "context": "Part of Kong Qiu's comprehensive approach to self-cultivation and a reflection of cosmic harmony in his philosophical system."
+    },
+    "The Way": {
+      "description": "The fundamental path or principle underlying moral order, virtue, and proper conduct in Chinese philosophy.",
+      "context": "The central concept of Kong Qiu's teaching and philosophy, representing the ideal system of ethics and governance he sought to establish.",
+      "links": {
+        "wikipedia": "Tao",
+        "wikidata": "Q188394"
+      }
+    },
+    "Kong Qiu's teaching project": {
+      "description": "An educational initiative to transmit moral philosophy and cultivate virtue in students.",
+      "context": "Kong Qiu's primary means of spreading his vision of proper conduct and governance through direct instruction and modeling."
+    },
+    "Local rulers of Chen and Cai": {
+      "description": "Political leaders of ancient Chinese states during the Spring and Autumn period.",
+      "context": "Figures whose rejection or lack of support for Kong Qiu's philosophy contributed to his political marginalization despite his teachings."
+    },
+    "Kong Qiu's students": {
+      "description": "Disciples who studied under and learned from Kong Qiu's teachings.",
+      "context": "Essential to Kong Qiu's legacy as evidence of his philosophical system's validity and as vehicles for transmitting his Way to future generations."
+    },
+    "Maintain virtue as immutable core regardless of circumstances": {
+      "description": "A goal to preserve moral integrity as an unchanging foundation independent of external conditions.",
+      "context": "A key principle in Kong Qiu's philosophy emphasizing that true virtue cannot be compromised by political failure or hardship."
+    },
+    "Spread and validate the Way through teaching and demonstration": {
+      "description": "A goal to disseminate moral philosophy and prove its effectiveness through personal example and education.",
+      "context": "Kong Qiu's primary strategy for establishing his philosophical vision when direct political power was unavailable to him."
+    },
+    "Preserve composure and inner discipline under extreme duress": {
+      "description": "A psychological and ethical objective to maintain emotional equilibrium and self-mastery during severe hardship or adversity.",
+      "context": "A core aspiration in Kong Qiu's personal development, reflecting his commitment to inner virtue even when facing rejection and hardship."
+    },
+    "Avoid admitting that teachings are contingent on favorable conditions": {
+      "description": "A rhetorical or defensive goal to maintain the universal applicability and unconditional validity of one's philosophical doctrines.",
+      "context": "Reflects Kong Qiu's tension between acknowledging practical limitations and asserting the timeless nature of his teachings about virtue and the Way."
+    },
+    "Secure validation that the Way is supremely great and worthy despite worldly rejection": {
+      "description": "An aspiration to obtain confirmation of one's doctrine's inherent value and truth independent of external recognition or social success.",
+      "context": "Addresses Kong Qiu's struggle with the lack of political patronage and need to affirm that his Way's worth transcends contemporary indifference."
+    },
+    "Seek intellectual honesty in examining assumptions and teaching": {
+      "description": "A commitment to critical self-reflection and truthful appraisal of one's own beliefs and doctrinal foundations.",
+      "context": "An ideal Kong Qiu pursues as a teacher, exemplifying the rationalist and introspective dimensions of his philosophical method."
+    },
+    "Prioritize emotional comfort over logical consistency when survival is threatened": {
+      "description": "A recognition that under existential pressure, psychological well-being may take precedence over maintaining rational coherence.",
+      "context": "Represents Kong Qiu's internal vulnerability\u2014the tension between his public commitment to principle and his human need for reassurance during suffering."
+    },
+    "Warring States period": {
+      "description": "An era of fragmented political authority and constant interstate conflict in ancient China (475\u2013221 BCE), characterized by philosophical ferment and martial upheaval.",
+      "context": "The turbulent historical context in which Kong Qiu lived, struggled for patronage, and developed his teachings amid political chaos and rejection.",
+      "links": {
+        "wikipedia": "Warring_States_period",
+        "wikidata": "Q204597"
+      }
+    },
+    "Wei": {
+      "description": "An ancient Chinese kingdom during the Warring States period, located in the central plains of northern China.",
+      "context": "One of the states Kong Qiu visited during his travels in search of a ruler willing to implement his Way.",
+      "links": {
+        "wikipedia": "Wei_(state)",
+        "wikidata": "Q220904"
+      }
+    },
+    "Heaven": {
+      "description": "In classical Chinese philosophy, the transcendent cosmic principle that mandates virtuous rulership and bestows legitimacy on moral leaders.",
+      "context": "A foundational concept in Kong Qiu's worldview, representing the ultimate source of the Way and the guarantee that virtue aligns with cosmic order.",
+      "links": {
+        "wikipedia": "Mandate_of_Heaven",
+        "wikidata": "Q272932"
+      }
+    },
+    "the Way of the ancient kings": {
+      "description": "The ideal system of governance, ritual propriety, and moral cultivation exemplified by legendary sage-rulers of China's ancient golden age.",
+      "context": "The central object of Kong Qiu's teaching and lifelong mission\u2014he sought to restore and transmit this Way as the solution to contemporary political disorder."
+    },
+    "Kong Qiu's teaching": {
+      "description": "The philosophical system and educational method developed and transmitted by Kong Qiu, emphasizing virtue, ritual propriety, and sage-king governance.",
+      "context": "Kong Qiu's primary life project, encompassing his doctrines about personal cultivation, filial piety, and the restoration of ancient wisdom for political reform."
+    },
+    "Transmit the Way of the ancient kings to future generations": {
+      "description": "The goal of preserving and passing forward the idealized ethical and political system of ancient sage-rulers to succeeding ages.",
+      "context": "Kong Qiu's fundamental mission\u2014ensuring that the Way survives rejection in his own time to influence the future, extending his influence beyond his lifetime."
+    },
+    "Prove teaching effectiveness through exemplary student development": {
+      "description": "A pedagogical objective to demonstrate the validity of one's doctrines by cultivating students who embody the virtues and wisdom being taught.",
+      "context": "Kong Qiu's strategy for validating his Way\u2014producing accomplished, virtuous disciples like Yan Hui as living proof of his teaching's power."
+    },
+    "Find and develop another student embodying Yan Hui's spiritual depth": {
+      "description": "A specific aspiration to locate and nurture a disciple with the exceptional virtue, dedication, and spiritual attainment of Kong Qiu's ideal student Yan Hui.",
+      "context": "Following Yan Hui's death, Kong Qiu's attempt to continue his legacy of producing exemplary students who would validate and perpetuate his teachings."
+    },
+    "Guide students toward prudent wisdom alongside virtuous action": {
+      "description": "An educational aim to cultivate both practical sagacity in navigating circumstances and moral excellence in conduct.",
+      "context": "A core pedagogical goal in Kong Qiu's teaching method, ensuring students balance ethical ideals with realistic judgment in a disordered world."
+    },
+    "Reconcile purposeless suffering with philosophical framework": {
+      "description": "An endeavor to explain or justify unexplained hardship and misfortune within a coherent worldview centered on virtue and cosmic order.",
+      "context": "Kong Qiu's philosophical struggle in facing his travels' failure and personal losses\u2014how to maintain faith in the Way when virtue yields no visible reward."
+    },
+    "Maintain emotional discipline in accordance with formal propriety": {
+      "description": "A Confucian ethical practice of regulating emotions through adherence to ritual and social protocols.",
+      "context": "A core personal goal in Kong Qiu's self-cultivation and moral development."
+    },
+    "Book of Songs": {
+      "description": "An ancient Chinese anthology of poems and songs, one of the foundational classics of Chinese literature.",
+      "context": "One of the three canonical texts Kong Qiu edited, curated, and used to transmit refined cultural values.",
+      "links": {
+        "wikipedia": "Book_of_Songs",
+        "wikidata": "Q9129"
+      }
+    },
+    "Book of Documents": {
+      "description": "An ancient Chinese collection of historical documents and speeches attributed to early Chinese rulers and ministers.",
+      "context": "One of the three canonical texts Kong Qiu compiled and arranged as part of his cultural preservation project.",
+      "links": {
+        "wikipedia": "Book_of_Documents",
+        "wikidata": "Q9134"
+      }
+    },
+    "Spring and Autumn Annals": {
+      "description": "An ancient Chinese chronicle recording the history of the State of Lu from the 8th to 5th centuries BCE.",
+      "context": "One of the three canonical texts Kong Qiu edited with meticulous care to shape cultural transmission.",
+      "links": {
+        "wikipedia": "Spring_and_Autumn_Annals",
+        "wikidata": "Q9128"
+      }
+    },
+    "text editing and curation": {
+      "description": "The scholarly practice of selecting, organizing, and preserving written works for transmission.",
+      "context": "Kong Qiu's primary intellectual activity through which he sought to influence culture and transmit refined values."
+    },
+    "refined humanity": {
+      "description": "A Confucian ideal of human excellence characterized by moral cultivation, cultural sophistication, and proper conduct.",
+      "context": "A central concept Kong Qiu sought to teach and embody through his curation of ancient texts."
+    },
+    "proper feeling": {
+      "description": "The Confucian concept of appropriate emotional responses aligned with moral principles and social relationships.",
+      "context": "A key virtue Kong Qiu aimed to instill in students through engagement with curated cultural texts."
+    },
+    "governance": {
+      "description": "The practice and principles of administering political authority and social order.",
+      "context": "An overarching goal Kong Qiu pursued, initially through direct political involvement, later through cultural influence."
+    },
+    "political project": {
+      "description": "An organized endeavor undertaken to achieve specific political objectives or reforms.",
+      "context": "Kong Qiu's broader ambition to influence the political order through his teachings and cultural work."
+    },
+    "well-lived life": {
+      "description": "An existence characterized by virtue, fulfillment, and alignment with moral and social principles.",
+      "context": "An underlying value animating Kong Qiu's pursuit of self-cultivation and cultural transmission."
+    },
+    "Implement political vision through rulership": {
+      "description": "The goal of exercising direct governmental authority to realize political ideals and reforms.",
+      "context": "Kong Qiu's initial ambition to influence the state through administrative service and advice to rulers."
+    },
+    "Shape the future through preservation and curation of ancient texts": {
+      "description": "The strategy of influencing society by selecting and transmitting historical and cultural documents.",
+      "context": "Kong Qiu's shift in approach after political rejection, focusing on long-term cultural influence through textual work."
+    },
+    "Teach refined humanity and proper feeling through curated cultural texts": {
+      "description": "An educational method using carefully selected classical works to cultivate virtue in students.",
+      "context": "Kong Qiu's primary pedagogical strategy for transmitting moral and cultural values to future generations."
+    },
+    "Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn Annals with meticulous care": {
+      "description": "A specific scholarly project involving precise selection, ordering, and preservation of three foundational Chinese texts.",
+      "context": "Kong Qiu's concrete contribution to cultural transmission, undertaken with deliberate attention to detail."
+    },
+    "Avoid humiliation from political rejection by shifting to cultural work": {
+      "description": "A response strategy to maintain dignity and purpose after failure in direct political engagement.",
+      "context": "The circumstance motivating Kong Qiu's redirection of energy toward textual curation and teaching."
+    },
+    "Demonstrate through personal conduct what a well-lived life looks like": {
+      "description": "A pedagogical and ethical goal emphasizing that exemplary living serves as instruction to others.",
+      "context": "Central to Kong Qiu's philosophy that the sage's personal virtue and comportment teach more effectively than words alone."
+    },
+    "Maintain personal integrity and discipline through ritual practice and correct comportment": {
+      "description": "A self-cultivation ideal requiring adherence to established protocols and moral standards as habitual practice.",
+      "context": "Kong Qiu's primary method for achieving moral development and demonstrating the feasibility of virtuous living despite external circumstances."
+    },
+    "Prove that political rejection does not constitute failure of life": {
+      "description": "A philosophical assertion that personal and moral success are independent of political power or official position.",
+      "context": "Kong Qiu's response to his lack of sustained political office, reframing his life's purpose around teaching and moral example rather than political authority."
+    },
+    "Continue teaching students in cultural and moral philosophy": {
+      "description": "An educational mission focused on transmitting humanistic knowledge and ethical principles to disciples.",
+      "context": "Kong Qiu's primary vocation throughout his life, through which he aimed to transform society by cultivating virtuous individuals."
+    },
+    "Mencius": {
+      "description": "A Confucian philosopher of the 4th century BCE who developed and interpreted Kong Qiu's teachings.",
+      "context": "An intellectual successor who promoted Kong Qiu's legacy and advanced Confucian thought on human nature and moral cultivation in the generations following the Master.",
+      "links": {
+        "wikipedia": "Mencius",
+        "wikidata": "Q9035"
+      }
+    },
+    "Xunzi": {
+      "description": "A Confucian philosopher of the 3rd century BCE who offered an alternative interpretation of Kong Qiu's philosophy.",
+      "context": "A competing interpreter of Kong Qiu's legacy who disagreed with Mencius on human nature but remained committed to the Confucian project of moral education.",
+      "links": {
+        "wikipedia": "Xunzi",
+        "wikidata": "Q172976"
+      }
+    },
+    "sages": {
+      "description": "Individuals of perfect or near-perfect moral cultivation and wisdom, embodying virtue in their conduct.",
+      "context": "The exemplary human ideal in Kong Qiu's teaching, toward which all learners should strive through education and self-discipline."
+    },
+    "learners": {
+      "description": "Individuals who seek moral and cultural education through study and discipleship.",
+      "context": "The primary audience and beneficiaries of Kong Qiu's teaching mission, whom he aimed to guide toward becoming gentlemen of virtue."
+    },
+    "strivers": {
+      "description": "Individuals dedicated to moral self-improvement and the pursuit of virtue through sustained effort.",
+      "context": "A category in Kong Qiu's conception of human development, representing those actively engaged in moral cultivation through discipline and practice."
+    },
+    "education": {
+      "description": "Systematic instruction in cultural knowledge, moral principles, and virtuous conduct.",
+      "context": "Kong Qiu's primary instrument for social transformation and individual moral development, accomplished through teaching ritual propriety, classics, and ethical philosophy."
+    },
+    "ritual practice": {
+      "description": "Formal, prescribed actions and ceremonies embedded with moral and social significance.",
+      "context": "Kong Qiu's favored method for internalizing virtue and maintaining discipline, believing that habitual performance of correct ritual cultivates moral character."
+    },
+    "moral cultivation": {
+      "description": "The process of developing virtue, ethical sensitivity, and proper conduct through disciplined practice and study.",
+      "context": "The central process in Kong Qiu's philosophy, pursued through ritual, education, and the internalization of proper relationships and comportment."
+    },
+    "moral example": {
+      "description": "The conduct and character of a virtuous person serving as a model for others to emulate.",
+      "context": "Kong Qiu's primary teaching method, believing that students learn virtue most effectively by observing and following the sage's exemplary life."
+    },
+    "virtue of the gentleman": {
+      "description": "The integrated moral character and refined conduct expected of an educated, ethically cultivated person.",
+      "context": "The aspirational ideal Kong Qiu held for his students and for society, achievable through education and the internalization of ritual and ethical principles."
+    },
+    "human nature question": {
+      "description": "The philosophical inquiry into whether humans are inherently good, bad, or morally neutral, and what this implies for ethics.",
+      "context": "A central theoretical concern for Kong Qiu's followers, particularly Mencius and Xunzi, as they debated the foundations and feasibility of his moral education project."
+    },
+    "gap between understanding and practice": {
+      "description": "The philosophical problem of why people understand what is morally right but fail to act accordingly in practice.",
+      "context": "A central concern Kong Qiu addressed in his teaching, motivating his emphasis on sustained moral cultivation and practice to bridge intellectual knowledge with virtuous action."
+    },
+    "Improve humanity through education and moral cultivation": {
+      "description": "The educational philosophy of using teaching and moral training to elevate human character and society.",
+      "context": "Kong Qiu's primary mission and driving purpose throughout his life, reflected in his establishment of a teaching practice and development of moral pedagogy."
+    },
+    "Demonstrate that virtue can be acquired rather than innate": {
+      "description": "The philosophical position that moral excellence is achievable through learning and practice rather than determined by nature at birth.",
+      "context": "A fundamental claim Kong Qiu made to justify his educational efforts and counter fatalistic views about human potential."
+    },
+    "Bridge the gap between moral understanding and virtuous practice": {
+      "description": "The goal of connecting theoretical knowledge of morality with consistent ethical action in daily life.",
+      "context": "Kong Qiu's specific response to the problem of moral weakness, addressed through his emphasis on ritual practice and sustained self-cultivation."
+    },
+    "Achieve personal virtue through sustained moral effort": {
+      "description": "The commitment to developing one's own moral character through continuous deliberate practice and self-discipline.",
+      "context": "Kong Qiu's personal exemplar practice and core teaching to students, demonstrating that virtue requires ongoing effort rather than sudden attainment."
+    },
+    "Influence rulers toward virtuous governance through moral example": {
+      "description": "The strategy of affecting political leadership and policy by modeling moral excellence that rulers would be compelled to emulate.",
+      "context": "Kong Qiu's approach to social reform, seeking to transform governance by demonstrating virtuous character to those in power."
+    },
+    "Develop a coherent theory of human nature and moral development": {
+      "description": "The philosophical project of systematizing understanding about what humans are capable of and how they develop morally.",
+      "context": "Kong Qiu's intellectual contribution, creating a framework for explaining human potential and the mechanisms of moral growth."
+    },
+    "Cultivate students into virtuous learners and practitioners": {
+      "description": "The educational objective of training students to become both morally educated and ethically active individuals.",
+      "context": "Kong Qiu's primary practical work, accomplished through his teaching of disciples and modeling of virtuous behavior."
+    },
+    "Understand the psychology of individual character and moral weakness": {
+      "description": "The inquiry into the mental and behavioral mechanisms underlying moral failure and individual character differences.",
+      "context": "Kong Qiu's theoretical interest in explaining why people struggle with virtue and how psychological understanding could inform moral education."
+    },
+    "li": {
+      "description": "A Chinese philosophical concept referring to ritual, propriety, etiquette, and the proper patterns of social conduct and ceremonial practice.",
+      "context": "Central to Kong Qiu's moral teaching as the primary means of cultivating virtue and bridging understanding with practice through embodied ritual action.",
+      "links": {
+        "wikipedia": "Li_(Chinese_philosophy)",
+        "wikidata": "Q1368155"
+      }
+    },
+    "ren": {
+      "description": "A foundational Chinese philosophical concept often translated as humaneness, benevolence, or goodness, representing the highest human virtue.",
+      "context": "Kong Qiu's supreme moral ideal and ultimate goal of cultivation, emphasizing compassion and proper human relationships as the essence of virtue.",
+      "links": {
+        "wikipedia": "Ren_(Confucianism)",
+        "wikidata": "Q1368156"
+      }
+    },
+    "Fan Chi": {
+      "description": "A disciple of Kong Qiu during the late Spring and Autumn period of ancient China.",
+      "context": "One of Kong Qiu's students engaged in moral discussion, particularly about understanding and practice, as recorded in classical texts.",
+      "links": {
+        "wikipedia": "Fan_Chi",
+        "wikidata": "Q5433088"
+      }
+    },
+    "Zhonggong": {
+      "description": "A disciple of Kong Qiu, also known by the courtesy name Raozi, who lived during the late Spring and Autumn period.",
+      "context": "One of Kong Qiu's notable students engaged in learning about ritual propriety and moral cultivation.",
+      "links": {
+        "wikipedia": "Zhonggong",
+        "wikidata": "Q5429482"
+      }
+    },
+    "ritual propriety": {
+      "description": "The proper conduct, etiquette, and ceremonial practices that embody social relationships and moral values in organized society.",
+      "context": "Kong Qiu's primary practical tool for moral education, taught to students like Zhonggong as the means to cultivate virtue and proper conduct."
+    },
+    "sacrificial vessels": {
+      "description": "Sacred vessels and implements used in religious and ceremonial rituals, particularly in ancestral worship and state ceremonies.",
+      "context": "An example Kong Qiu used in discussing the importance of ritual propriety and correct ceremonial practice in moral and social life."
+    },
+    "mourning garments": {
+      "description": "Ritual clothing worn during periods of grief and remembrance, typically plain and unadorned to signify respect for the deceased.",
+      "context": "A specific example Kong Qiu used to teach students the distinction between proper ritual form and the genuine human emotion of grief beneath it."
+    },
+    "stable": {
+      "description": "A building or facility where horses and other animals are kept and cared for.",
+      "context": "Mentioned as a place where Kong Qiu observed and taught about appropriate emotional responses and ritual propriety in everyday situations."
+    },
+    "cultural traditions": {
+      "description": "Customs, practices, and inherited ways of life passed down through generations within a society or community.",
+      "context": "Central to Kong Qiu's mission to preserve, perfect, and transmit the refined cultural practices of earlier Chinese dynasties as a foundation for social harmony."
+    },
+    "formalism": {
+      "description": "Rigid adherence to prescribed forms, rules, or structures without regard to underlying meaning or authentic feeling.",
+      "context": "A danger Kong Qiu warned against\u2014the reduction of ritual to empty gestures without the genuine humaneness (ren) that should animate all proper conduct."
+    },
+    "Integrate ritual form with genuine humaneness": {
+      "description": "The philosophical goal of aligning external ritual actions with sincere internal human concern and moral development.",
+      "context": "Kong Qiu's central teaching objective\u2014to ensure that students understood ritual (li) as the authentic expression of ren (humaneness) rather than mere mechanical performance."
+    },
+    "Preserve and perfect ritual structures and cultural traditions": {
+      "description": "The aim of maintaining and refining inherited ceremonial practices and cultural customs to ensure their continued relevance and potency.",
+      "context": "A foundational goal of Kong Qiu's teaching mission, rooted in his belief that the ritual systems of the ancient sage-kings held the key to restoring social order."
+    },
+    "Cultivate deep attentiveness and genuine care toward others": {
+      "description": "The objective of developing within oneself a profound and consistent concern for the welfare and dignity of all people.",
+      "context": "A core pedagogical goal Kong Qiu pursued, believing that such inner cultivation would naturally manifest in proper external behavior and relationships."
+    },
+    "Achieve mastery in ren": {
+      "description": "The ultimate human development goal of perfecting ren (humaneness, benevolence, or goodness), the highest virtue in Confucian ethics.",
+      "context": "Kong Qiu's highest aspiration for his students\u2014a state of moral perfection where one's actions naturally embody compassion and proper human relationships.",
+      "links": {
+        "wikipedia": "Ren_(Confucianism)",
+        "wikidata": "Q12271"
+      }
+    },
+    "Impose order and stability through ritualistic structure": {
+      "description": "The strategy of using prescribed ceremonial forms and established social protocols to create harmony and predictability within a community or state.",
+      "context": "Kong Qiu's practical vision for how ritual mastery and proper conduct could resolve social chaos and restore governmental legitimacy."
+    },
+    "Distinguish genuine human concern from mere ritualistic precision": {
+      "description": "The critical analytical task of separating authentic moral feeling and intention from hollow or mechanical adherence to prescribed forms.",
+      "context": "A fundamental teaching challenge Kong Qiu emphasized\u2014students must learn to recognize when ritual becomes an empty performance devoid of sincere humaneness."
+    },
+    "Teach students to understand ren through contextual example rather than definition": {
+      "description": "An educational approach using specific situations and behavioral models to convey understanding rather than abstract conceptual explanation.",
+      "context": "Kong Qiu's preferred pedagogical method\u2014demonstrating ren through lived example and particular contexts so students could internalize its essence experientially."
+    },
+    "Rectification of Names": {
+      "description": "A Confucian doctrine requiring that people fulfill the actual responsibilities and moral content implied by their social titles and roles.",
+      "context": "A key concept in Kong Qiu's political philosophy\u2014the idea that proper order requires rulers to act as true rulers, fathers as true fathers, etc., aligning reality with title.",
+      "links": {
+        "wikipedia": "Rectification_of_names",
+        "wikidata": "Q478798"
+      }
+    },
+    "institutional integrity": {
+      "description": "The quality of governmental and social institutions operating honestly, ethically, and according to their stated purposes and principles.",
+      "context": "A concern underlying Kong Qiu's rectification of names doctrine\u2014institutions cannot function legitimately when officials and rulers fail to embody the virtue their positions demand."
+    },
+    "social order": {
+      "description": "The organized arrangement of relationships, hierarchies, and norms that structure a society and govern interactions between individuals and groups.",
+      "context": "Kong Qiu's ultimate objective\u2014he believed proper ritual, virtue, and rectification of names were the means to restore and maintain harmonious social order."
+    },
+    "mandate to obey": {
+      "description": "The right or authority granted to a ruler or institution to command compliance from subjects or members of a community.",
+      "context": "A concept Kong Qiu addressed through his rectification of names\u2014true mandate to obey derives only from rulers who genuinely embody virtue and rule with humaneness."
+    },
+    "Align language with reality through rectification of names": {
+      "description": "A philosophical principle that corrects the misuse of titles and names so they correspond accurately to actual conduct and social roles.",
+      "context": "A central doctrine in Kong Qiu's teaching that addresses how corrupted language and titles reflect broader social disorder, requiring systematic correction to restore proper governance."
+    },
+    "Restore institutional integrity and moral accountability": {
+      "description": "The objective of reforming governmental and social institutions so that those holding office are genuinely responsible for ethical conduct.",
+      "context": "A key goal driving Kong Qiu's critique of his contemporary rulers and his vision for how proper governance should function."
+    },
+    "Reform the existing social and political system": {
+      "description": "Comprehensive restructuring of governmental structures and social hierarchies to align with moral and ethical principles.",
+      "context": "Kong Qiu's overarching ambition to transform the state system of his era through philosophical and institutional reform rather than violent revolution."
+    },
+    "Preserve social order while advancing moral accountability": {
+      "description": "The dual objective of maintaining stable hierarchy and social peace while ensuring ethical responsibility among those in power.",
+      "context": "A foundational tension in Kong Qiu's thought, seeking to balance social stability with the demand that rulers govern virtuously."
+    },
+    "Critique rulers who fail to govern virtuously": {
+      "description": "The practice of publicly identifying and condemning those in positions of authority whose conduct violates ethical standards.",
+      "context": "Kong Qiu's confrontational approach to addressing incompetent and immoral rulers, expressing his conviction that moral criticism was necessary for social reform."
+    },
+    "Establish accountability by linking titles to actual behavior": {
+      "description": "A system ensuring that official positions carry real responsibility and that the conduct of office-holders matches the authority their titles grant them.",
+      "context": "The practical mechanism underlying Kong Qiu's doctrine of rectification of names, intended to eliminate the gap between nominal power and actual virtue."
+    },
+    "other states": {
+      "description": "Political entities and kingdoms distinct from one's native state in ancient China.",
+      "context": "During Kong Qiu's wandering years, he sought patronage and opportunity to implement his teachings among various feudal rulers and principalities."
+    },
+    "the ancient texts": {
+      "description": "Early Chinese literary, historical, and ritual classics including the Book of Poetry, Book of History, and ritual manuals.",
+      "context": "Kong Qiu's primary source of wisdom and exemplary models; he devoted himself to studying and teaching these texts as repositories of sage knowledge."
+    },
+    "sage ruler": {
+      "description": "A legendary or idealized monarch whose virtue, wisdom, and moral influence brought peace and harmony to the realm.",
+      "context": "Kong Qiu's model for virtuous governance and the type of leader he sought to serve or advise, embodying the ideal relationship between moral character and political effectiveness."
+    },
+    "moral influence": {
+      "description": "The power of virtuous character and exemplary conduct to transform others and society without coercion or force.",
+      "context": "Kong Qiu's fundamental belief that a ruler's personal virtue radiates outward, educating the populace and naturally inspiring compliance and social harmony."
+    },
+    "the ancients": {
+      "description": "Early legendary and semi-historical rulers and sages of China, particularly those of the golden age of sage kings.",
+      "context": "Kong Qiu looked to the ancients as exemplars of virtue and proper governance, treating their deeds and sayings as authoritative models for his own teachings."
+    },
+    "qilin": {
+      "description": "A legendary auspicious creature in Chinese mythology, traditionally associated with the appearance of sage rulers or momentous historical events.",
+      "context": "According to tradition, a qilin appeared at Kong Qiu's birth, signifying his destined role as a transformative moral teacher and sage.",
+      "links": {
+        "wikipedia": "Qilin",
+        "wikidata": "Q862344"
+      }
+    },
+    "Kong Qiu's wandering": {
+      "description": "The period during which Kong Qiu traveled extensively among different states seeking to influence rulers and promote his teachings.",
+      "context": "A significant phase in Kong Qiu's life when, unable to gain a stable position in his native state, he journeyed to other principalities searching for a ruler willing to implement his vision of moral governance."
+    },
+    "Transform the political order through moral cultivation": {
+      "description": "The strategy of achieving systemic political change by developing virtuous character in individuals, especially those in positions of authority.",
+      "context": "Kong Qiu's fundamental approach: rather than force or institutional manipulation, he believed that cultivating moral excellence would naturally transform governance and society."
+    },
+    "Cultivate virtue and exemplify the rites in personal life": {
+      "description": "The practice of personal self-discipline, ethical development, and adherence to ritual propriety as the foundation for all social influence and leadership.",
+      "context": "Kong Qiu's core teaching about how individuals\u2014especially potential leaders\u2014must perfect their own character and ritual conduct before they can inspire others or govern effectively."
+    },
+    "Teach and produce excellent students": {
+      "description": "An educational objective focused on cultivating outstanding learners through instruction and mentorship.",
+      "context": "A primary lifelong goal of Kong Qiu, who devoted himself to educating students and developing their moral and intellectual capacities."
+    },
+    "Preserve and transmit the wisdom of the ancients and ancient texts": {
+      "description": "An intellectual endeavor to maintain and pass on the knowledge and teachings of previous generations and classical writings.",
+      "context": "A central mission for Kong Qiu, who sought to conserve and propagate the wisdom of ancient sage-kings and classical texts to future generations."
+    },
+    "Create conditions for a sage ruler to emerge and govern wisely": {
+      "description": "A political objective to establish circumstances that enable virtuous leadership and benevolent governance.",
+      "context": "Kong Qiu's aspirational goal to influence the political order by cultivating or advising a sage ruler who could implement virtuous government."
+    },
+    "End corruption and warfare in Lu and other states": {
+      "description": "A reform objective aimed at eliminating dishonest governance and military conflict in the political domain.",
+      "context": "Kong Qiu sought to address the practical social problems of his time by promoting moral governance and peace in Lu state and beyond."
+    },
+    "Secure legacy through future implementation of transmitted wisdom": {
+      "description": "An endeavor to ensure that teachings and knowledge are preserved and applied by future generations.",
+      "context": "Kong Qiu's strategy to achieve lasting impact by ensuring that the wisdom he transmitted would be implemented long after his lifetime."
+    },
+    "Kong Li": {
+      "description": "Kong Qiu's father, a military officer of the state of Lu during the Spring and Autumn Period.",
+      "context": "Kong Qiu's father, whose early death shaped Kong Qiu's childhood and whose family lineage connected Kong Qiu to the broader Kong family heritage.",
+      "links": {
+        "wikidata": "Q3197614"
+      }
+    },
+    "Kong Qiu's mother": {
+      "description": "Kong Qiu's mother, who raised him after his father's death.",
+      "context": "Kong Qiu's mother played a crucial role in his early upbringing and education following Kong Li's death, shaping his formative years."
+    },
+    "Kong Qiu's wife": {
+      "description": "Kong Qiu's spouse, with whom he had a family and domestic life.",
+      "context": "Kong Qiu's wife was part of his personal and family structure, though historical records about her are sparse."
+    },
+    "Kong Qiu's daughter": {
+      "description": "Kong Qiu's female child, part of his immediate family.",
+      "context": "Kong Qiu's daughter was part of his family line and domestic responsibilities as a household patriarch."
+    },
+    "relational ethics": {
+      "description": "A philosophical framework centered on moral responsibilities and virtues within human relationships and social roles.",
+      "context": "Central to Kong Qiu's teachings, emphasizing proper conduct within various relationships as the foundation of social harmony and virtue.",
+      "links": {
+        "wikipedia": "Confucianism",
+        "wikidata": "Q9191"
+      }
+    },
+    "patriarchal norms": {
+      "description": "Social and cultural conventions in which authority and inheritance pass through male family members and men hold primary social power.",
+      "context": "Kong Qiu's teachings reinforced and operated within the patriarchal structure of ancient Chinese society, defining gender roles and family hierarchies."
+    },
+    "ruler-subject relationship": {
+      "description": "The hierarchical bond between a governing authority and those under their rule, defining duties and expectations on both sides.",
+      "context": "One of the five cardinal relationships in Kong Qiu's ethical framework, emphasizing the ruler's virtue and the subject's loyalty as essential to good governance.",
+      "links": {
+        "wikidata": "Q9191"
+      }
+    },
+    "father-son relationship": {
+      "description": "The familial bond between a male parent and his male offspring, involving authority, education, and succession.",
+      "context": "A foundational relationship in Kong Qiu's relational ethics, where filial piety and paternal guidance form the model for all other social relationships.",
+      "links": {
+        "wikidata": "Q9191"
+      }
+    },
+    "husband-wife relationship": {
+      "description": "The domestic partnership between spouses, involving mutual support, complementary roles, and family cooperation.",
+      "context": "Part of Kong Qiu's relational ethics framework, defining the roles and virtues expected within marriage and household management.",
+      "links": {
+        "wikidata": "Q9191"
+      }
+    },
+    "brother-brother relationship": {
+      "description": "The bond between siblings of the same gender, involving mutual respect, support, and hierarchical ordering based on age.",
+      "context": "Included in Kong Qiu's system of five cardinal relationships, emphasizing respect for elder brothers and loyalty among siblings.",
+      "links": {
+        "wikidata": "Q9191"
+      }
+    },
+    "friend-friend relationship": {
+      "description": "A reciprocal bond between equals characterized by mutual respect, loyalty, and shared ethical values.",
+      "context": "One of five cardinal relationships Kong Qiu sought to systematize in his relational ethics, representing peer-to-peer moral connection."
+    },
+    "Cultivate comprehensive relational ethics": {
+      "description": "The philosophical project of establishing systematic moral principles governing all human relationships and social hierarchies.",
+      "context": "Central to Kong Qiu's life mission, aiming to create a cohesive ethical framework for society."
+    },
+    "Define ideal conduct for ruler-subject and mentor-student relationships": {
+      "description": "The establishment of normative behavioral standards for hierarchical relationships between superiors and subordinates.",
+      "context": "A primary goal of Kong Qiu's ethical system, addressing power dynamics and duties in formal institutional relationships."
+    },
+    "Avoid intimate examination of personal family performance": {
+      "description": "A principle limiting critical scrutiny to exclude private domestic matters and familial failings from public ethical discourse.",
+      "context": "Part of Kong Qiu's approach to relational ethics, maintaining boundaries around family privacy despite establishing moral standards."
+    },
+    "Maintain correct propriety in father-son relationship": {
+      "description": "The proper observance of hierarchical duties and ceremonial correctness between father and son as a foundational ethical relationship.",
+      "context": "A core goal in Kong Qiu's relational ethics, treating familial hierarchy as central to social order."
+    },
+    "Delineate precise standards for friendship": {
+      "description": "The articulation of clear ethical boundaries and behavioral expectations governing peer relationships and mutual obligations.",
+      "context": "Part of Kong Qiu's comprehensive relational ethics, applying systematic definition to voluntary non-hierarchical bonds."
+    },
+    "Center male-dominated relational frameworks in moral philosophy": {
+      "description": "The placement of masculine hierarchies and male-to-male relationships as the primary organizing principle of ethical systems.",
+      "context": "A structural feature of Kong Qiu's philosophical approach, prioritizing male relationships as the model for all social ethics."
+    },
+    "rejection by rulers": {
+      "description": "The repeated refusal of political patronage and official positions by those in power.",
+      "context": "A defining experience of Kong Qiu's adult life, forcing him into wandering and shaping his philosophical resilience."
+    },
+    "wandering years": {
+      "description": "An extended period of travel and displacement, typically undertaken by scholars seeking patronage or fleeing political instability.",
+      "context": "Kong Qiu's prolonged journey across kingdoms seeking a ruler who would implement his teachings, lasting years in search of political opportunity."
+    },
+    "habituation to rejection": {
+      "description": "The psychological process of becoming accustomed to and emotionally inured to repeated denial or refusal.",
+      "context": "Kong Qiu's adaptive response to continuous rejection by rulers, developing resilience through repeated experience."
+    },
+    "persistence-without-hope": {
+      "description": "Sustained effort and commitment undertaken despite diminishing likelihood of achieving the desired goal.",
+      "context": "Kong Qiu's philosophical stance during his wandering years, continuing to seek a worthy ruler despite accumulating evidence of failure."
+    },
+    "goal of finding a worthy ruler": {
+      "description": "The aspiration to locate a political leader capable of understanding and implementing one's ethical and governmental philosophy.",
+      "context": "Kong Qiu's primary practical objective during his wandering years, motivating his extensive travels across kingdoms."
+    },
+    "Secure patronage from a worthy ruler": {
+      "description": "The pursuit of financial support, official position, and political influence from a ruler aligned with one's principles.",
+      "context": "Kong Qiu's concrete goal underlying his search for a worthy ruler, necessary to both sustain himself and realize his teachings."
+    },
+    "Maintain philosophical integrity despite systemic rejection": {
+      "description": "The preservation of one's ethical principles and intellectual consistency in the face of institutional and political opposition.",
+      "context": "Kong Qiu's fundamental commitment during rejection, refusing to compromise his teachings despite lack of political success."
+    },
+    "Process and intellectually understand repeated rejection": {
+      "description": "The philosophical and emotional work of making meaning from failure through rational analysis and theoretical reflection.",
+      "context": "Kong Qiu's adaptive strategy for coping with consistent denial, transforming rejection into intellectual understanding rather than despair."
+    },
+    "Achieve emotional resilience and habituation to rejection": {
+      "description": "A psychological and philosophical goal of developing psychological strength through repeated exposure to setbacks and negative outcomes.",
+      "context": "A personal objective Kong Qiu pursued to withstand the many rejections and failures he experienced in his attempts to gain political influence and secure patronage."
+    },
+    "Transcend disappointment through existential acceptance": {
+      "description": "A philosophical aim of moving beyond emotional suffering by accepting the fundamental conditions and limitations of existence.",
+      "context": "Part of Kong Qiu's internal work to come to terms with his unfulfilled political ambitions and the gap between his ideals and reality."
+    },
+    "Replace hope-driven motivation with habit-driven persistence": {
+      "description": "A shift from relying on optimistic expectations to depending on consistent behavioral patterns and disciplined practice as sources of motivation.",
+      "context": "A strategic reorientation Kong Qiu adopted to maintain effort and purpose despite chronic disappointments in his political career."
+    },
+    "junzi": {
+      "description": "A central concept in Chinese philosophy representing a morally cultivated person of excellence, often translated as 'gentleman' or 'superior person'.",
+      "context": "The highest ideal Kong Qiu aspired to achieve and the central ethical standard around which he organized his entire system of self-cultivation and teaching.",
+      "links": {
+        "wikipedia": "Junzi",
+        "wikidata": "Q726256"
+      }
+    },
+    "emotional regulation": {
+      "description": "The psychological capacity to manage, modulate, and respond appropriately to one's emotions in various circumstances.",
+      "context": "A core component of Kong Qiu's self-cultivation program, requiring him to overcome personal emotional tendencies like quick temper to achieve the status of junzi.",
+      "links": {
+        "wikipedia": "Emotional_regulation"
+      }
+    },
+    "moral achievement": {
+      "description": "The attainment of ethical excellence through deliberate practice, self-discipline, and alignment of behavior with principled values.",
+      "context": "Kong Qiu's ultimate objective throughout his life, pursued through continuous self-examination, ritual practice, and the refinement of character."
+    },
+    "Achieve junzi status through moral cultivation": {
+      "description": "A long-term ethical goal of becoming a fully developed morally excellent person through sustained practice and self-improvement.",
+      "context": "Kong Qiu's primary personal aspiration, which he pursued through decades of study, ritual practice, and teaching others."
+    },
+    "Master emotional regulation and equanimity": {
+      "description": "An objective to achieve complete control over emotional responses and maintain composure and balance across all circumstances.",
+      "context": "A specific discipline Kong Qiu worked on as part of his broader moral cultivation, addressing his natural tendency toward emotional reactivity."
+    },
+    "Overcome quick temper and sharp speech": {
+      "description": "A goal to eliminate two specific character flaws: rapid anger and harsh or cutting language.",
+      "context": "Personal weaknesses Kong Qiu identified in himself and actively worked to correct through disciplined practice as part of his self-cultivation."
+    },
+    "Practice fairness and eliminate favouritism": {
+      "description": "An ethical objective to treat all people with impartial justice and remove bias from one's judgments and decisions.",
+      "context": "A principle Kong Qiu emphasized both in his personal conduct and in his teachings about righteous governance and moral leadership."
+    },
+    "Develop honest self-examination and accountability": {
+      "description": "A commitment to rigorous introspection and truthful assessment of one's own conduct, strengths, and shortcomings.",
+      "context": "A foundational practice Kong Qiu employed daily to identify areas for improvement and maintain integrity in his pursuit of moral excellence."
+    },
+    "Cultivate practical wisdom through daily disciplined practice": {
+      "description": "An approach to developing sound judgment and ethical discernment through consistent, structured training and habit formation.",
+      "context": "Kong Qiu's methodology for achieving moral development, grounded in the belief that virtue is cultivated through repetition rather than innate."
+    },
+    "Achieve balance and contextual responsiveness across all domains": {
+      "description": "A goal of developing the flexibility to respond appropriately to varying circumstances rather than applying rigid rules uniformly.",
+      "context": "A sophisticated aspect of Kong Qiu's ethical philosophy, emphasizing that the junzi must adapt their conduct to context while maintaining principled integrity."
+    },
+    "the Way of Zhou": {
+      "description": "An idealized vision of the ethical governance and cultural practices of the ancient Zhou dynasty, regarded as a golden age of virtue.",
+      "context": "The historical and cultural model Kong Qiu revered and sought to restore, believing that returning to Zhou practices would regenerate moral order in his own time.",
+      "links": {
+        "wikipedia": "Zhou_dynasty",
+        "wikidata": "Q22680"
+      }
+    },
+    "governance through virtue": {
+      "description": "A political philosophy emphasizing that rulers should lead through moral example and ethical character rather than laws or force.",
+      "context": "Kong Qiu's central political ideal, which he advocated throughout his career as the path to social harmony and proper order, in contrast to legalist approaches."
+    },
+    "the texts": {
+      "description": "Classical written works, particularly the Six Classics of ancient Chinese tradition including the Book of Changes, Book of History, Book of Poetry, Book of Rites, Spring and Autumn Annals, and Music.",
+      "context": "Kong Qiu devoted himself to preserving, studying, and transmitting these foundational texts as essential to maintaining cultural continuity and moral governance.",
+      "links": {
+        "wikipedia": "Four_Books_and_Five_Classics"
+      }
+    },
+    "the age of sages": {
+      "description": "A historical-mythical period in ancient China, particularly the reigns of sage-kings like Yao, Shun, and the Zhou dynasty founders, idealized as a golden age of virtuous governance.",
+      "context": "Kong Qiu looked back to this era as the model of perfect moral and political order that he sought to restore in his own time.",
+      "links": {
+        "wikidata": "Q28026382"
+      }
+    },
+    "loss of faith": {
+      "description": "A state of disillusionment or despair regarding the possibility of achieving one's ideals or goals.",
+      "context": "Despite encountering this throughout his life as he failed to find a ruler willing to implement his vision, Kong Qiu continued his teaching mission."
+    },
+    "rightful king": {
+      "description": "A virtuous ruler possessing the Mandate of Heaven, legitimately authorized to govern according to moral principles in classical Chinese political theory.",
+      "context": "Kong Qiu sought such a figure who would adopt his philosophy and implement Zhou-style governance, though he never found one during his lifetime.",
+      "links": {
+        "wikipedia": "Mandate_of_Heaven"
+      }
+    },
+    "Restore the Way of Zhou": {
+      "description": "A philosophical and political goal to revive the governance systems, rituals, and moral principles of the Zhou dynasty, considered a model of sage-like rule.",
+      "context": "This was Kong Qiu's central aspiration, embodying his belief that returning to Zhou practices would restore harmony and virtue to the world.",
+      "links": {
+        "wikipedia": "Zhou_dynasty"
+      }
+    },
+    "Secure a virtuous ruler to implement Zhou governance": {
+      "description": "The specific objective of finding a political leader with both moral character and power who would adopt and implement the philosophical and administrative practices Kong Qiu advocated.",
+      "context": "Kong Qiu traveled extensively seeking such a ruler, viewing this as the practical means through which his vision could be realized in the world."
+    },
+    "Preserve and transmit classical texts and rites": {
+      "description": "The practice of maintaining, interpreting, and passing on to future generations the ancient texts and ceremonial practices that embody cultural and moral wisdom.",
+      "context": "Kong Qiu made this a central mission, ensuring that the knowledge of the sages would survive and be available for future restoration efforts."
+    },
+    "Witness the creation of a virtuous society through ritual and moral governance": {
+      "description": "The aspiration to see a society transformed through the systematic practice of proper rituals and the ethical conduct of rulers and people.",
+      "context": "This represented Kong Qiu's ultimate goal: not merely to teach philosophy but to observe its practical realization in collective human flourishing."
+    },
+    "Maintain spiritual connection to ancient sages": {
+      "description": "The practice of preserving a living relationship with the wisdom, virtues, and spiritual presence of ancient sage-kings through study, ritual, and reverence.",
+      "context": "Kong Qiu understood his work as a continuous dialogue with and embodiment of the values of Yao, Shun, and Zhou founders, maintaining their legacy."
+    },
+    "Continue daily practice of ritual and teaching despite loss of hope": {
+      "description": "The commitment to maintain one's moral practices and educational mission even when confronted with apparent failure or the impossibility of broader success.",
+      "context": "This describes Kong Qiu's resilience in persisting with his mission of teaching and ritual observance even when he despaired of finding a responsive ruler or seeing his vision realized."
+    },
+    "student-teacher relationship": {
+      "description": "An interpersonal educational dynamic in which a person of greater knowledge or cultivation guides a younger or less advanced person toward self-development and understanding.",
+      "context": "This was the primary vehicle through which Kong Qiu transmitted his philosophy, selecting and training disciples who would carry forward his vision and values.",
+      "links": {
+        "wikipedia": "Mentorship"
+      }
+    },
+    "self-cultivation": {
+      "description": "The lifelong process of moral and intellectual development through study, ritual practice, and disciplined effort to achieve virtue and human excellence.",
+      "context": "Self-cultivation was the foundation of Kong Qiu's philosophy, both as his personal practice and as the central goal he sought to develop in his students.",
+      "links": {
+        "wikipedia": "Xiushen"
+      }
+    },
+    "Kong Qiu's philosophical project": {
+      "description": "The integrated system of thought, practice, and goals Kong Qiu developed, centered on ritual, moral cultivation, and the restoration of sage-like governance.",
+      "context": "This was his life's work, encompassing his teaching method, his preservation of texts, his search for a virtuous ruler, and his vision for social transformation."
+    },
+    "Maintain honest self-perception through opposition": {
+      "description": "The practice of preserving accurate self-awareness and moral integrity despite encountering resistance, criticism, or social opposition.",
+      "context": "Kong Qiu taught his students to remain true to their principles and self-understanding even when facing rejection from society or rulers, modeling this integrity himself."
+    },
+    "Develop genuine self-cultivation in students": {
+      "description": "The pedagogical goal of fostering in disciples an authentic, internalized commitment to moral development rather than mere external compliance or performance.",
+      "context": "Kong Qiu distinguished between students who mechanically followed rules and those who genuinely transformed themselves through understanding and practice, prioritizing the latter."
+    },
+    "Create differentiated, authentic relationships with students": {
+      "description": "An educational objective emphasizing personalized, genuine connections tailored to individual learners' needs and capacities.",
+      "context": "A core pedagogical goal Kong Qiu pursued in his teaching practice, reflecting his belief that education must adapt to individual students rather than applying uniform methods."
+    },
+    "Seek intellectual challenge and productive resistance in teaching": {
+      "description": "An educational principle valuing the constructive tension and questioning that arises when students critically engage with ideas rather than passively accept them.",
+      "context": "Kong Qiu's teaching philosophy emphasized that students must grapple with ideas and offer resistance, as genuine understanding emerges through intellectual struggle rather than rote acceptance."
+    },
+    "Validate the achievability of cultivated personhood ideal": {
+      "description": "A philosophical objective to demonstrate that the development of moral and cultural refinement is practically attainable rather than merely theoretical.",
+      "context": "Central to Kong Qiu's mission to show through his teaching that his vision of cultivated personhood (junzi) was realizable and not an impossible ideal."
+    },
+    "Test philosophical ideas against genuine resistance": {
+      "description": "A methodological approach that subjects philosophical theories to real-world questioning and objection to verify their validity and robustness.",
+      "context": "Kong Qiu's approach to philosophy and teaching involved testing his ideas through dialogue with skeptical or questioning students to ensure their soundness."
+    },
+    "care": {
+      "description": "A fundamental emotional and ethical disposition involving compassionate concern for others' wellbeing and flourishing.",
+      "context": "Care (ren/\u4ec1) was foundational to Kong Qiu's moral philosophy, serving as the essential virtue underlying all ethical relationships and social order.",
+      "links": {
+        "wikipedia": "Confucianism",
+        "wikidata": "Q9191"
+      }
+    },
+    "fairness": {
+      "description": "An ethical principle concerned with just treatment, equitable distribution, and impartial judgment in human affairs.",
+      "context": "Fairness operated as a key moral concept in Kong Qiu's ethical framework, ensuring that care and moral concern were applied justly across different relationships and situations."
+    },
+    "moral reasoning": {
+      "description": "The cognitive and ethical process of deliberating about right and wrong action through judgment, reflection, and application of principles.",
+      "context": "Kong Qiu developed a distinctive approach to moral reasoning grounded in exemplars and contextual judgment rather than abstract universal rules."
+    },
+    "authority": {
+      "description": "The legitimate power to command obedience, make decisions, and govern, typically vested in rulers, parents, or other hierarchical superiors.",
+      "context": "Kong Qiu reconceived authority as a relational concept carrying mutual obligations and moral responsibilities rather than pure coercive power."
+    },
+    "rites": {
+      "description": "Formalized ceremonial practices, protocols, and behavioral conventions that structure social life and express cultural values.",
+      "context": "Rites (li/\u793c) were central to Kong Qiu's vision of social order; he believed proper performance of rites cultivated virtue and maintained harmonious relationships."
+    },
+    "ancient sages": {
+      "description": "Revered historical or legendary figures, particularly from Chinese antiquity, embodying wisdom, virtue, and exemplary conduct.",
+      "context": "Kong Qiu looked to ancient sages as moral exemplars and models for emulation, grounding his ethical philosophy in historical precedent and cultural tradition."
+    },
+    "loyalty": {
+      "description": "An ethical virtue involving steadfast commitment, faithfulness, and reliable dedication to persons, ideals, or social roles.",
+      "context": "Loyalty (zhong/\u5fe0) was a key virtue in Kong Qiu's relational ethics, particularly regarding obligations between ruler and subject, superior and subordinate."
+    },
+    "Prioritize care and genuine concern for others' welfare as moral foundation": {
+      "description": "An ethical directive to place compassionate concern for others' flourishing at the basis of all moral action and social relationships.",
+      "context": "Kong Qiu's fundamental moral teaching held that care must ground all ethics, motivating both personal virtue and proper conduct toward others."
+    },
+    "Develop relational, context-dependent moral reasoning grounded in exemplars rather than abstract principles": {
+      "description": "An ethical methodology that determines right action through studying and emulating virtuous exemplars while considering specific relationships and circumstances rather than universal rules.",
+      "context": "Kong Qiu pioneered a distinctive moral approach emphasizing learning from exemplars and contextual judgment, rejecting legalistic or rule-based ethics in favor of cultivated moral sensitivity."
+    },
+    "Establish that authority carries mutual obligations rather than unilateral power": {
+      "description": "A political and ethical principle asserting that those who hold authority bear reciprocal responsibilities toward those they govern.",
+      "context": "Kong Qiu transformed understanding of authority by insisting that rulers and superiors have moral duties to their subjects and subordinates, not merely rights to command obedience."
+    },
+    "Advance moral reform through reframing as restoration of ancient tradition": {
+      "description": "A rhetorical and philosophical strategy that presents moral and social change as a return to valued precedents rather than revolutionary innovation.",
+      "context": "Kong Qiu framed his moral teachings and social reforms as restoration of ancient sage-king traditions, legitimizing innovation through appeal to cultural continuity."
+    },
+    "Make loyalty conditional on sustained moral integrity of the recipient": {
+      "description": "A principle asserting that allegiance and devotion should depend on the recipient's continued demonstration of ethical virtue.",
+      "context": "A core ethical goal in Kong Qiu's (Confucius's) philosophy emphasizing that loyalty is not absolute but contingent on the moral worthiness of those in authority."
+    },
+    "Maintain intense but contingent relationships demanding continued moral effort from others": {
+      "description": "A relational approach requiring deep commitment while making connection dependent on the other party's ongoing ethical practice and self-improvement.",
+      "context": "Central to Kong Qiu's conception of human relationships, where bonds are sustained through mutual moral cultivation rather than blind obedience."
+    },
+    "Prioritize care over fairness when the two conflict": {
+      "description": "An ethical principle choosing compassion and contextual responsiveness above abstract rules of impartial justice.",
+      "context": "Reflects Kong Qiu's emphasis on ren (humaneness) and relational ethics, where concrete human welfare takes precedence over rigid fairness."
+    },
+    "temple": {
+      "description": "A sacred building or precinct dedicated to religious worship, ritual performance, and honoring ancestors or deities.",
+      "context": "In Kong Qiu's tradition, temples were essential spaces for ritual propriety (li) and ancestral veneration, central to social order and moral cultivation.",
+      "links": {
+        "wikipedia": "Temple",
+        "wikidata": "Q83620"
+      }
+    },
+    "chaos": {
+      "description": "A state of disorder, formlessness, and absence of structure or pattern.",
+      "context": "In Kong Qiu's philosophy, chaos represents the social and moral disorder that ritual propriety and self-cultivation are meant to overcome."
+    },
+    "becoming real": {
+      "description": "The process of actualizing authenticity or bringing inner truth into genuine manifestation.",
+      "context": "Part of Kong Qiu's goal of achieving unity between internal virtue and external expression, making one's conduct a true reflection of inner character."
+    },
+    "ritual": {
+      "description": "Formalized, symbolic actions and ceremonies performed according to prescribed rules, often connected to social, religious, or ceremonial purposes.",
+      "context": "Li (ritual propriety) is fundamental to Kong Qiu's teaching; rituals are the means by which moral cultivation becomes embodied practice and social order is maintained.",
+      "links": {
+        "wikipedia": "Ritual",
+        "wikidata": "Q1252191"
+      }
+    },
+    "physical deportment": {
+      "description": "The bearing, posture, and bodily conduct through which a person presents themselves in space and social contexts.",
+      "context": "In Kong Qiu's philosophy, proper physical comportment (through ritual and discipline) is inseparable from virtue and moral character."
+    },
+    "patience": {
+      "description": "The capacity to endure, persist, or wait calmly without agitation in the face of difficulty or delay.",
+      "context": "A virtue Kong Qiu valued as part of the sustained moral effort and emotional regulation required for self-cultivation and ritual mastery.",
+      "links": {
+        "wikipedia": "Patience",
+        "wikidata": "Q1289381"
+      }
+    },
+    "humility": {
+      "description": "A quality of modest self-regard and openness to learning, acknowledging one's limitations and the worth of others.",
+      "context": "Essential to Kong Qiu's vision of the superior person (junzi), who remains receptive to instruction and avoids arrogance despite cultivation.",
+      "links": {
+        "wikipedia": "Humility",
+        "wikidata": "Q2996598"
+      }
+    },
+    "the regulation of grief": {
+      "description": "The disciplined management of sorrow and emotional pain through ritual propriety and measured expression.",
+      "context": "In Kong Qiu's tradition, grief is regulated through funeral rites and mourning protocols, demonstrating how ritual channels raw emotion into moral and social meaning."
+    },
+    "Master ritual and physical discipline into automatic virtue": {
+      "description": "A developmental goal of internalizing formal practices until ethical conduct becomes second nature and spontaneous.",
+      "context": "Kong Qiu's pedagogical aim: through repeated ritual practice and physical discipline, virtue becomes so internalized it flows naturally without conscious effort."
+    },
+    "Reconstruct personal order and discipline against chaos": {
+      "description": "The project of imposing structure, control, and systematic self-governance to counter formlessness and disorder.",
+      "context": "Central to Kong Qiu's vision of personal cultivation as an antidote to social and moral chaos, using ritual and discipline to establish internal order."
+    },
+    "Achieve unity between external form and internal reality": {
+      "description": "The integration of outward conduct and appearance with genuine inner virtue and authentic character.",
+      "context": "A cardinal goal in Kong Qiu's ethics: the superior person's ritual behavior and physical deportment must genuinely reflect true moral substance, not mere performance."
+    },
+    "Eliminate carelessness by perfecting private conduct": {
+      "description": "The eradication of negligence and inattention through meticulous refinement of one's personal behavior in private spaces.",
+      "context": "Kong Qiu emphasized that moral perfection begins in private life; careful attention to conduct when no one watches ensures authentic virtue and prevents moral decay."
+    },
+    "Achieve mastery in ritual, music, and physical deportment": {
+      "description": "A foundational objective emphasizing comprehensive training in ceremonial practice, musical harmony, and bodily comportment as expressions of inner refinement.",
+      "context": "A central personal goal in Kong Qiu's self-cultivation, reflecting his belief that mastery of these disciplines develops virtue and proper conduct."
+    },
+    "Develop patience, humility, and grief regulation": {
+      "description": "An ethical aim focused on cultivating emotional restraint, modesty, and dignified response to loss as markers of moral maturity.",
+      "context": "A key aspect of Kong Qiu's personal transformation and character development, essential to his vision of self-improvement."
+    },
+    "Teach others the transformation of conduct into character": {
+      "description": "An educational objective centered on guiding students to internalize virtuous behavior so that moral conduct becomes an intrinsic part of their nature.",
+      "context": "A primary pedagogical goal of Kong Qiu's teaching mission, distinguishing his method from mere instruction in rules."
+    },
+    "Transform the political order through virtuous rulership": {
+      "description": "A grand social objective aiming to reshape governance by establishing leaders who embody moral virtue rather than coercive power.",
+      "context": "Kong Qiu's ultimate ambition to reform society, reflecting his belief that personal virtue in rulers cascades through the state."
+    },
+    "Secure appointment as teacher to a ruler or state": {
+      "description": "A practical goal of obtaining an official advisory position with a prince or state to implement moral governance.",
+      "context": "A means through which Kong Qiu sought to realize his vision of political transformation, pursued throughout his career."
+    },
+    "Preserve and transmit the Way of the ancient kings": {
+      "description": "An objective to maintain and pass on the moral and political wisdom exemplified by sage-rulers of antiquity.",
+      "context": "Central to Kong Qiu's mission as a cultural custodian, believing the ancient way held essential lessons for his own time."
+    },
+    "Maintain integrity and truth-telling in the face of adversity": {
+      "description": "An ethical commitment to upholding honesty and moral principles even when confronted with danger, hardship, or social pressure.",
+      "context": "A defining feature of Kong Qiu's character tested repeatedly during his trials and wanderings, demonstrating his unwavering principles."
+    },
+    "Distinguish authentic feeling from mere form in ritual practice": {
+      "description": "A refinement of ritual mastery involving the ability to perceive and cultivate genuine emotional sincerity beneath ceremonial gestures.",
+      "context": "An evolved aspect of Kong Qiu's understanding of ritual, emphasizing that true propriety requires inner authenticity, not empty formalism."
+    },
+    "Maintain personal routines and discipline despite physical decline": {
+      "description": "An objective of preserving moral and spiritual practice through consistent self-discipline even as the body weakens with age.",
+      "context": "A late-life goal reflecting Kong Qiu's commitment to virtue regardless of physical circumstance, demonstrating unwavering dedication."
+    },
+    "social transformation": {
+      "description": "The broader goal of reshaping society's institutions, values, and practices through moral influence and virtuous example.",
+      "context": "Kong Qiu's overarching aspiration to reform the political and social order, motivating his teachings and public engagement."
+    },
+    "the fourteen years of wandering": {
+      "description": "A prolonged period of travel and exile during which Kong Qiu journeyed through states seeking a ruler willing to implement his teachings.",
+      "context": "A transformative ordeal in Kong Qiu's life that tested his resolve, deepened his understanding, and established his legend as a principled wanderer."
+    },
+    "Zhuangzi": {
+      "description": "A Chinese philosopher and author of the foundational Daoist text, known for critiques of Confucian conventionality and advocacy of natural spontaneity.",
+      "context": "A thinker whose philosophy represents an alternative vision to Kong Qiu's, often invoked to highlight tensions between self-cultivation and natural simplicity.",
+      "links": {
+        "wikipedia": "Zhuangzi",
+        "wikidata": "Q717453"
+      }
+    },
+    "Confucianism": {
+      "description": "A philosophical and ethical tradition emphasizing virtue, ritual propriety, filial piety, and hierarchical social relationships based on moral cultivation.",
+      "context": "The philosophical tradition founded on Kong Qiu's teachings and principles, representing his systematic approach to ethics and governance.",
+      "links": {
+        "wikipedia": "Confucianism",
+        "wikidata": "Q5155"
+      }
+    },
+    "the contradiction between self-cultivation and social transformation": {
+      "description": "A philosophical tension between pursuing personal moral development for its own sake and engaging in society to reshape it through one's influence.",
+      "context": "A central ambiguity in Kong Qiu's thought, reflecting the strain between his introspective self-improvement and his political aspirations."
+    },
+    "Achieve self-cultivation as intrinsic human value": {
+      "description": "An objective recognizing personal moral development as an end in itself, worthy of pursuit regardless of external success or recognition.",
+      "context": "A fundamental goal in Kong Qiu's mature philosophy, suggesting that virtue and self-improvement constitute their own justification."
+    },
+    "Transform society through moral example and governance": {
+      "description": "A philosophical objective of using personal moral conduct and virtuous leadership to improve the social and political order.",
+      "context": "A central goal in Kong Qiu's life reflecting his belief that personal virtue and exemplary conduct could transform society."
+    },
+    "Become a junzi": {
+      "description": "An ideal in Chinese philosophy referring to the cultivation of oneself into an exemplary person of moral excellence and propriety.",
+      "context": "A fundamental personal aspiration for Kong Qiu, representing his core commitment to self-cultivation and moral development.",
+      "links": {
+        "wikidata": "Q2924559"
+      }
+    },
+    "Maintain integrity by holding dual commitments simultaneously": {
+      "description": "An ethical principle of balancing and upholding multiple moral or practical responsibilities without compromising one's core values.",
+      "context": "A key goal reflecting Kong Qiu's struggle to remain principled while navigating competing demands in his travels and service."
+    },
+    "Achieve external impact through continued wandering and teaching": {
+      "description": "A strategy of exercising influence and spreading wisdom through peripatetic engagement and education rather than fixed institutional power.",
+      "context": "Kong Qiu's practical approach to fulfilling his transformative vision during his years traveling between states and instructing disciples."
+    },
+    "the examined life": {
+      "description": "A philosophical concept emphasizing reflective self-scrutiny and critical inquiry into one's beliefs, actions, and principles.",
+      "context": "A core intellectual practice central to Kong Qiu's teaching methodology and his vision of personal and moral development."
+    },
+    "Confucian ritual": {
+      "description": "A system of prescribed ceremonial practices and propriety central to Confucian philosophy for cultivating moral character and social harmony.",
+      "context": "A primary vehicle through which Kong Qiu taught virtue and proper conduct to his students and advocated for social reform.",
+      "links": {
+        "wikidata": "Q2064197"
+      }
+    },
+    "the ancient sages": {
+      "description": "Legendary wise and virtuous rulers and philosophers of early Chinese history regarded as models of moral excellence.",
+      "context": "Kong Qiu's primary intellectual exemplars and sources of wisdom that he studied, emulated, and transmitted to his followers."
+    },
+    "the ancient order": {
+      "description": "An idealized conception of a former golden age of virtuous governance and social harmony in early Chinese civilization.",
+      "context": "Kong Qiu's historical reference point and the model he sought to restore through moral reform and proper ritual practice."
+    },
+    "the field between Chen and Cai": {
+      "description": "A geographical region in ancient China located between the states of Chen and Cai.",
+      "context": "A location where Kong Qiu faced significant hardship during his wanderings, testing his commitment to his principles and mission.",
+      "links": {
+        "wikidata": "Q15278270"
+      }
+    },
+    "Christianity": {
+      "description": "A monotheistic religion founded in the 1st century centered on the teachings of Jesus Christ.",
+      "context": "Mentioned as a religious tradition, possibly for comparative analysis with Kong Qiu's philosophical and ethical teachings.",
+      "links": {
+        "wikipedia": "Christianity",
+        "wikidata": "Q5043"
+      }
+    },
+    "Judaism": {
+      "description": "An ancient monotheistic religion and cultural tradition centered on the Torah and the covenant between God and the Jewish people.",
+      "context": "Mentioned as a religious tradition, possibly for comparative analysis with Kong Qiu's philosophical and ethical teachings.",
+      "links": {
+        "wikipedia": "Judaism",
+        "wikidata": "Q9268"
+      }
+    },
+    "Transmit wisdom of the ancient kings": {
+      "description": "A goal of preserving and communicating the moral and practical knowledge of virtuous historical rulers to future generations.",
+      "context": "Kong Qiu's explicit mission to study and pass down the wisdom and practices of ancient sage-kings through his teaching."
+    },
+    "Create a comprehensive vision of the examined life": {
+      "description": "An objective of developing a coherent, integrated philosophical framework for reflective self-inquiry and moral self-understanding.",
+      "context": "Kong Qiu's intellectual ambition to synthesize reflective practice into a complete system of personal and social philosophy."
+    },
+    "Reform governance through the Way": {
+      "description": "A political objective of transforming governmental institutions and practices through alignment with the Confucian Way (Dao).",
+      "context": "Kong Qiu's overarching goal to fundamentally reshape political authority by grounding it in moral virtue and proper conduct.",
+      "links": {
+        "wikidata": "Q9085"
+      }
+    },
+    "Teach students to embody reflective practice and genuine feeling": {
+      "description": "An educational objective of cultivating in learners both intellectual self-examination and authentic emotional and moral responsiveness.",
+      "context": "Kong Qiu's pedagogical method aimed at developing disciples who would practice genuine introspection and sincere moral commitment."
+    },
+    "Establish rites and rituals with genuine feeling (ren)": {
+      "description": "A philosophical goal emphasizing the alignment of authentic human emotion with formalized ritual practice.",
+      "context": "Central to Kong Qiu's (Confucius's) teaching mission\u2014the integration of inner virtue (ren) with external ceremonial form to create meaningful social and spiritual practice."
+    },
+    "Create a living, interpretive tradition of ancient wisdom": {
+      "description": "A pedagogical objective to preserve and continually reinterpret classical knowledge for contemporary application.",
+      "context": "Reflects Kong Qiu's approach to transmitting the wisdom of ancient sage-kings while allowing each generation and student to find living meaning in those teachings."
+    },
+    "Make radical ideas palatable through the authority of tradition": {
+      "description": "A rhetorical and philosophical strategy of framing innovative concepts within established cultural and historical authority.",
+      "context": "Describes Kong Qiu's method of introducing transformative ideas about governance, ethics, and human nature by grounding them in the precedent of ancient dynasties and canonical texts."
+    },
+    "Understand whether form can transmit genuine human feeling across time and distance": {
+      "description": "A fundamental epistemological question about the capacity of ritual, language, and symbolic systems to convey authentic emotion and meaning.",
+      "context": "Central to Kong Qiu's lifetime inquiry into how external structures (rites, music, propriety) can reliably communicate and preserve true human sentiment across generations and geographic separation."
+    },
+    "radical acceptance": {
+      "description": "A philosophical or psychological stance of unreserved acknowledgment of circumstances, limitations, or others' positions without resistance.",
+      "context": "Relevant to Kong Qiu's adaptation to rejection and his approach to accepting both students and social conditions with equanimity despite setbacks."
+    },
+    "frictionlessness in learning": {
+      "description": "An ideal state of pedagogical engagement where instruction flows naturally without resistance, impediment, or cognitive friction.",
+      "context": "Contrasts with Kong Qiu's actual experience; represents an aspirational teaching condition he may have sought but encountered obstacles in achieving."
+    },
+    "symbolic immortality through early death": {
+      "description": "A concept wherein an individual achieves enduring cultural or spiritual significance by dying before their full potential is realized.",
+      "context": "Potentially relevant to Kong Qiu's awareness of mortality and legacy\u2014the idea that early departure could crystallize one's teachings and ensure lasting influence."
+    },
+    "teacher equity paradox": {
+      "description": "A contradiction in which a teacher must simultaneously maintain authority and expertise while treating students as equals or fellow seekers.",
+      "context": "Describes the tension Kong Qiu navigated between his role as transmitter of tradition and his openness to learning from his diverse disciples."
+    },
+    "pedagogical friction": {
+      "description": "Resistance, difficulty, or productive struggle in the teaching and learning process that challenges students to deeper understanding.",
+      "context": "Characterizes Kong Qiu's teaching method, which involved challenging questions, delayed responses, and demanding that students generate their own insights rather than receive passive instruction."
+    },
+    "complementary mirroring in discipleship": {
+      "description": "A dynamic in mentorship where teacher and student reflect and complete each other's understanding, each illuminating aspects the other cannot see alone.",
+      "context": "Central to Kong Qiu's relationship with his disciples\u2014his teachings were refined and transmitted through their diverse interpretations and responses."
+    },
+    "collision between character and circumstance": {
+      "description": "A fundamental conflict or tension between an individual's inherent nature, virtues, or intentions and the external conditions or historical moment they face.",
+      "context": "Describes Kong Qiu's repeated experience of rejection by rulers despite his virtue, and the gap between his vision of ideal governance and the warring states he encountered."
+    },
+    "hardening through repeated rejection": {
+      "description": "A process of psychological or spiritual strengthening that results from sustained adversity, dismissal, or failure.",
+      "context": "Traces Kong Qiu's development through decades of wandering in search of a ruler who would implement his teachings, each refusal deepening his conviction and resilience."
+    },
+    "emotional reciprocity": {
+      "description": "A mutual exchange or resonance of feeling between two people, where emotion flows bidirectionally and validates both parties.",
+      "context": "Essential to Kong Qiu's concept of ren and his vision of relationships; central to how he connected with disciples and how he believed ritual could transmit feeling across time."
+    },
+    "virtue-pragmatism tension": {
+      "description": "A philosophical conflict between adherence to ethical ideals and accommodation to practical necessity or political expediency.",
+      "context": "Defines Kong Qiu's dilemma throughout his career\u2014holding fast to principles of virtuous governance while pragmatically adapting his message to appeal to actual rulers."
+    },
+    "cognitive dissonance about the Way": {
+      "description": "Psychological or intellectual conflict arising from holding contradictory beliefs about the proper path, method, or ultimate principle (the Dao).",
+      "context": "Reflects Kong Qiu's internal struggle between faith in the Way's power to transform society and doubt born from witnessing its repeated rejection by those in power."
+    },
+    "diplomatic success": {
+      "description": "Achievement of political or interpersonal goals through negotiation, persuasion, or formal engagement rather than coercion.",
+      "context": "Kong Qiu sought diplomatic influence to promote his ethical vision, traveling between states to advise rulers, though he faced mixed results in gaining political power."
+    },
+    "six-year seclusion mourning ritual": {
+      "description": "An extended period of ritualized withdrawal and grief observance, typically following the death of a parent in classical Chinese practice.",
+      "context": "Kong Qiu's adherence to this mourning ritual exemplified his commitment to filial piety and demonstrated the transformative power of ritual discipline in his philosophical practice."
+    },
+    "ritual transformation": {
+      "description": "The process by which participation in prescribed ceremonies and formal practices reshapes one's character, emotions, and moral disposition.",
+      "context": "Central to Kong Qiu's philosophy, the belief that ritual (li) could fundamentally transform individuals from the inside out, cultivating virtue through external practice."
+    },
+    "intrinsic justification of virtue": {
+      "description": "The philosophical position that moral goodness is valuable for its own sake rather than for external rewards or consequences.",
+      "context": "Kong Qiu taught that virtue should be pursued as an inherent good, not instrumentally, making righteousness the ultimate measure of a person's worth."
+    },
+    "character-specific virtue cultivation": {
+      "description": "A personalized approach to moral development tailored to an individual's particular temperament, abilities, and circumstances.",
+      "context": "Kong Qiu adapted his teachings to individual students, recognizing that virtue cultivation must be contextual and responsive to each person's unique path."
+    },
+    "indirect societal transformation": {
+      "description": "Social and cultural change achieved through gradual influence on individuals and their relationships rather than direct political intervention.",
+      "context": "Kong Qiu believed that cultivating virtuous individuals would naturally lead to harmonious families, states, and ultimately a transformed society through ripple effects."
+    },
+    "ritual as resistance": {
+      "description": "The use of ceremonial practice and adherence to traditional forms as a means of philosophical or political opposition to prevailing norms.",
+      "context": "Kong Qiu's emphasis on ritual propriety served as a critique of his era's moral decline and a quiet resistance to purely utilitarian or tyrannical governance."
+    },
+    "hollow performance": {
+      "description": "The execution of outward forms, gestures, or rituals without genuine internal feeling, understanding, or commitment.",
+      "context": "Kong Qiu explicitly rejected hollow ritual performance, insisting that external forms must be animated by authentic emotional and moral sincerity."
+    },
+    "inner-outer alignment": {
+      "description": "The harmonious correspondence between internal moral disposition and external conduct, where thoughts, feelings, and actions are integrated and consistent.",
+      "context": "A fundamental principle in Kong Qiu's ethics: the cultivated person achieves unity between inner virtue and outer behavior, eliminating the gap between intention and practice."
+    },
+    "pedagogical influence": {
+      "description": "The power to shape others' understanding, character, and development through teaching, example, and mentorship.",
+      "context": "Kong Qiu's primary legacy was his influence as an educator; his teachings spread through his disciples and became foundational to East Asian philosophy and statecraft."
+    },
+    "ritual as legacy": {
+      "description": "The transmission of ceremonial practices, ethical traditions, and cultural forms across generations as a means of preserving and embodying values.",
+      "context": "Kong Qiu revered ancient ritual traditions as repositories of wisdom and sought to transmit them as a living legacy of human virtue and social harmony."
+    },
+    "authentic feeling": {
+      "description": "Genuine, unfeigned emotion that arises from true understanding and inner conviction rather than social pretense or calculation.",
+      "context": "Kong Qiu emphasized that rituals must be performed with authentic feeling (like genuine grief in mourning), not as empty gestures, to achieve moral transformation."
+    },
+    "moral accountability": {
+      "description": "Personal responsibility for one's character, choices, and their consequences, coupled with the capacity for self-examination and correction.",
+      "context": "Kong Qiu held both himself and his students to high standards of personal moral accountability, expecting constant self-reflection and improvement."
+    },
+    "exemplary path": {
+      "description": "A model of virtuous living and conduct that serves as inspiration and instruction for others to emulate and follow.",
+      "context": "Kong Qiu understood his own life as an exemplary path, teaching through his conduct and character as much as through direct instruction to his followers."
+    },
+    "ritualistic emptiness": {
+      "description": "The state of performing ceremonial or formal actions mechanically without underlying sincerity, understanding, or connection to their meaning.",
+      "context": "Kong Qiu's critique of ritualistic emptiness in his contemporary society motivated his reform of ritual practice, insisting on the integration of genuine feeling and propriety."
+    },
+    "form-feeling alignment": {
+      "description": "The philosophical concept that external ritual forms and internal emotional/spiritual states should be harmoniously synchronized.",
+      "context": "Central to Kong Qiu's (Confucius's) understanding of li (ritual propriety), where correct performance of rituals must be accompanied by genuine internal cultivation."
+    },
+    "political fragmentation": {
+      "description": "The condition of political authority being divided among multiple competing power centers rather than unified under centralized rule.",
+      "context": "Characterized the Spring and Autumn period during Kong Qiu's lifetime, motivating his search for principles to restore social order and stable governance."
+    },
+    "gap between potential and actualization": {
+      "description": "The philosophical tension between what could be achieved and what is actually realized in practice.",
+      "context": "Reflects Kong Qiu's experience of possessing moral and intellectual capacity for governance without obtaining actual political office to implement his vision."
+    },
+    "homecoming without restoration": {
+      "description": "The condition of returning to one's place of origin while being unable to restore it to its former state or fulfill one's original purpose there.",
+      "context": "Describes Kong Qiu's later return to Lu after years of wandering in search of a ruler who would employ him, finding his home state unable to fully embrace his teachings."
+    },
+    "principled exile": {
+      "description": "Voluntary or necessitated separation from one's homeland or position undertaken for the sake of maintaining moral integrity.",
+      "context": "Kong Qiu's years of wandering through various states seeking a receptive ruler, undertaken because he could not compromise his principles in unstable political environments."
+    },
+    "pedagogical authority": {
+      "description": "The power and legitimacy to teach, establish curriculum, and shape the moral and intellectual development of students.",
+      "context": "Kong Qiu's primary domain of influence and achievement, where he established himself as an authoritative teacher despite lacking formal political power."
+    },
+    "governance paradox": {
+      "description": "The contradiction between possessing knowledge of proper governance and lacking the institutional power to implement it.",
+      "context": "Kong Qiu's fundamental dilemma: he articulated principles for restoring social order through ritual and moral cultivation but was rarely appointed to positions where he could apply them."
+    },
+    "aspiration-achievability gap": {
+      "description": "The disparity between one's ambitions or ideals and what circumstances realistically permit one to accomplish.",
+      "context": "Kong Qiu's lifetime struggle between his aspiration to serve as a transformative political advisor and the actual scarcity of rulers willing to employ him."
+    },
+    "moral order transmission": {
+      "description": "The process of conveying ethical principles, virtues, and correct modes of conduct across generations through teaching and example.",
+      "context": "Kong Qiu's primary goal and legacy, achieved through his teaching mission to preserve and transmit ancient moral wisdom to his disciples and future generations."
+    },
+    "institutional role loss": {
+      "description": "The loss of formal position, rank, or recognized social function within established hierarchical structures.",
+      "context": "Kong Qiu's experience as the hereditary office of Spring and Autumn period court positions declined, leaving him without institutional footing despite intellectual authority."
+    },
+    "schema prioritization over external validation": {
+      "description": "The preference for maintaining consistent internal principles and frameworks rather than seeking approval or recognition from external authorities.",
+      "context": "Kong Qiu's approach of remaining true to his vision of proper conduct and governance even when unrecognized or rejected by the rulers he served."
+    },
+    "li-ren paradox": {
+      "description": "The tension between li (ritual propriety, external forms) and ren (humaneness, inner virtue) in ethical cultivation and social practice.",
+      "context": "A central problematic in Kong Qiu's thought where he navigated between valuing traditional ritual forms and emphasizing the moral sincerity required to animate them."
+    },
+    "social fragmentation anxiety": {
+      "description": "Psychological unease or concern arising from the breakdown of social cohesion, shared values, and institutional continuity.",
+      "context": "Kong Qiu's underlying motivation throughout his career, responding to the visible collapse of Zhou ritual order and social bonds in his era."
+    },
+    "ritual formalism critique": {
+      "description": "Critical examination of the problem when ritual practices become empty formalities divorced from genuine ethical intent and moral transformation.",
+      "context": "An implicit tension in Kong Qiu's teaching as he simultaneously advocated for li while warning against mere performative gesture without inner moral cultivation."
+    },
+    "embodied moral grammar": {
+      "description": "A system of moral understanding expressed through bodily practice, gesture, and habituated action rather than abstract doctrine.",
+      "context": "Kong Qiu's pedagogical method of teaching virtue through the embodied performance of ritual propriety, where students internalize morality through repetitive refined practice."
+    },
+    "internalization of ethical principles": {
+      "description": "The process of absorbing moral values into one's inner character so they become intrinsic to behavior rather than externally imposed.",
+      "context": "Central to Kong Qiu's (Confucius's) philosophy of self-cultivation, where ritual practice and study become internalized ethical commitments that guide conduct."
+    },
+    "contextual wisdom": {
+      "description": "The capacity to apply ethical knowledge appropriately in specific situations, recognizing nuance and circumstance rather than applying rigid rules.",
+      "context": "Reflected in Kong Qiu's teaching that the superior person adapts their virtue to circumstances while maintaining core principles."
+    },
+    "emotional attunement": {
+      "description": "The ability to perceive and respond sensitively to the emotional states and needs of others.",
+      "context": "Part of Kong Qiu's concept of humaneness (ren) which emphasizes empathetic connection and appropriate emotional response in social relationships."
+    },
+    "aspirational ideal": {
+      "description": "A vision of excellence or perfection held as a goal to strive toward, even if fully unattainable.",
+      "context": "Kong Qiu presented the sage and the superior person as aspirational ideals that motivated lifelong moral development and learning."
+    },
+    "moral exemplarity": {
+      "description": "The quality of serving as a model of virtue whose conduct teaches and inspires others through personal example.",
+      "context": "Kong Qiu himself functioned as a moral exemplar in Chinese tradition, and he emphasized that rulers and teachers should lead through virtuous example rather than coercion."
+    },
+    "internalized schema": {
+      "description": "A cognitive framework or mental structure that has been deeply absorbed and operates automatically in thought and behavior.",
+      "context": "Kong Qiu's teaching aimed to develop internalized schemas of propriety (li) so that ethical behavior became spontaneous rather than deliberate."
+    },
+    "reinterpretation across generations": {
+      "description": "The process by which philosophical ideas or traditions are reexamined and given new meaning by successive groups of practitioners.",
+      "context": "Kong Qiu's teachings were continuously reinterpreted across centuries by later Confucian scholars who adapted his vision to their own times."
+    },
+    "psychological bridge": {
+      "description": "A mental or emotional mechanism that connects or mediates between different states, concepts, or aspects of experience.",
+      "context": "Kong Qiu's integration of ritual practice and inner moral development served as a psychological bridge between external behavior and internal transformation."
+    },
+    "meaning-making through suffering": {
+      "description": "The process of creating significance or understanding from painful experiences, transforming hardship into moral growth.",
+      "context": "Kong Qiu's own experiences of exile, rejection, and unfulfilled political aspirations were transformed into pedagogical lessons about perseverance and principled conduct."
+    },
+    "embodied practice paradox": {
+      "description": "The tension between learning through physical or practical action and the difficulty of perfecting such practice.",
+      "context": "Kong Qiu taught that ritual propriety must be embodied through practice, yet emphasized that true mastery involves transcending mechanical performance to achieve spiritual authenticity."
+    },
+    "universal suffering": {
+      "description": "The philosophical recognition that pain, loss, and difficulty are shared aspects of the human condition affecting all people.",
+      "context": "Kong Qiu acknowledged universal human suffering as a foundation for moral sympathy and the development of humaneness toward others."
+    },
+    "despair from cosmic loss": {
+      "description": "A state of profound hopelessness arising from a sense of disconnection from ultimate meaning or the natural order.",
+      "context": "Kong Qiu experienced periods of despair when his political reforms were rejected and when traditional ritual order seemed threatened, challenging his faith in cosmic moral restoration."
+    },
+    "material constraint as pedagogical enabler": {
+      "description": "The paradoxical principle that physical limitations or scarcity can serve as teaching tools that develop character and wisdom.",
+      "context": "Kong Qiu's emphasis on simple living and his experience of poverty functioned as a pedagogical approach, demonstrating that virtue could flourish independent of material wealth."
+    },
+    "historical exemplarity as identity anchor": {
+      "description": "The practice of grounding one's identity and values in the examples and lessons of significant historical figures or eras.",
+      "context": "Kong Qiu looked to ancient sage-kings as models and anchored his own identity in the preservation and transmission of classical exemplars of virtue."
+    },
+    "narrative transmission": {
+      "description": "The passing of stories, teachings, and cultural knowledge through oral or written accounts across time and communities.",
+      "context": "Kong Qiu's primary method of teaching was through narrative\u2014using historical examples, stories of sages, and anecdotes\u2014making narrative transmission central to his pedagogy."
+    },
+    "structural asymmetry in ethics": {
+      "description": "A philosophical concept where ethical rules, obligations, or virtues apply differently to different social positions or relationships.",
+      "context": "Central to Confucian ethics as taught by Kong Qiu, particularly in the differentiated duties between ruler and subject, parent and child, and husband and wife."
+    },
+    "ideological conditioning": {
+      "description": "The process by which individuals internalize and reproduce dominant belief systems through repeated exposure and socialization.",
+      "context": "Relevant to how Kong Qiu's teachings on propriety and ritual aimed to condition individuals into accepting social hierarchy and moral norms."
+    },
+    "patriarchal hierarchy legitimation": {
+      "description": "Philosophical or ideological justification for social systems organized around male authority and inherited male dominance.",
+      "context": "An outcome of Kong Qiu's ethical system, which reinforced male authority in family and state through concepts of filial piety and virtuous rulership."
+    },
+    "personalized instruction": {
+      "description": "Teaching methods adapted to the individual student's circumstances, aptitudes, and developmental stage rather than standardized curriculum.",
+      "context": "Kong Qiu's signature pedagogical approach, in which he tailored his guidance to each disciple's character, needs, and readiness for particular teachings."
+    },
+    "potential visibility": {
+      "description": "A concept denoting the capacity of human potential or capability to become apparent or manifest through proper conditions or development.",
+      "context": "Related to Kong Qiu's belief in the cultivation of inner moral potential through self-discipline, ritual, and proper relationships."
+    },
+    "lived practice": {
+      "description": "Actual embodied conduct and behaviors as opposed to abstract theory or stated ideals.",
+      "context": "Kong Qiu emphasized learning through lived practice\u2014modeling virtue through ritual participation, ethical conduct, and social relationships rather than mere intellectual study."
+    },
+    "peer learning dynamic": {
+      "description": "Educational interaction where students learn from one another through dialogue, observation, and mutual exchange rather than unidirectional instruction.",
+      "context": "Part of Kong Qiu's teaching environment, where disciples engaged with each other and their master in collective learning about propriety, ritual, and moral character."
+    },
+    "Han Dynasty": {
+      "description": "Chinese imperial dynasty (206 BCE \u2013 220 CE) that unified and expanded the Chinese empire and institutionalized Confucianism as state ideology.",
+      "context": "Though Kong Qiu died centuries before the Han Dynasty, his teachings were systematized and elevated to official doctrine during the Han, transforming Confucianism into the dominant moral-political framework of Chinese civilization.",
+      "links": {
+        "wikipedia": "Han_Dynasty",
+        "wikidata": "Q12555"
+      }
+    },
+    "internal doctrinal tension": {
+      "description": "Contradictions or unresolved conflicts within a philosophical or religious system between different principles or requirements.",
+      "context": "Present in Kong Qiu's teachings, particularly between universal moral principles and particularistic loyalties to family and ruler."
+    },
+    "moral cultivation over political success": {
+      "description": "An ethical priority valuing personal virtue and self-improvement as the primary goal rather than the pursuit of power or political advantage.",
+      "context": "A core principle in Kong Qiu's philosophy, where the development of inner moral character (through ritual, filial piety, and self-discipline) was emphasized as more important than the achievement of political office or material gain."
+    },
+    "East Asian civilizations": {
+      "description": "The interconnected cultural, philosophical, and political traditions spanning China, Korea, Japan, Vietnam, and neighboring regions, historically shaped by shared exposure to Chinese thought and institutions.",
+      "context": "Kong Qiu's teachings became foundational to the intellectual and moral frameworks of East Asian civilizations for over two millennia, influencing statecraft, education, and ethics across the region."
+    },
+    "character diagnosis": {
+      "description": "The assessment or evaluation of an individual's moral nature, temperament, virtues, and deficiencies through observation and interaction.",
+      "context": "Kong Qiu engaged in character diagnosis of his disciples, using observation and dialogue to understand their moral dispositions and tailor instruction accordingly."
+    },
+    "selective self-deception": {
+      "description": "A psychological phenomenon where individuals unconsciously minimize or reinterpret evidence that conflicts with their preferred beliefs or self-image.",
+      "context": "A latent tension in Kong Qiu's system, where adherents might rationalize inequalities or failures within the patriarchal hierarchy as consistent with universal moral principles."
+    },
+    "virtue universalism vs. particularism tension": {
+      "description": "A philosophical tension between claiming that virtue and moral principles are universal, binding on all, versus locating moral obligations primarily within particular relationships and social roles.",
+      "context": "A fundamental ambiguity in Kong Qiu's ethics, which asserted universal virtues like humaneness (ren) and righteousness (yi) while insisting on differentiated duties within hierarchical relationships."
+    },
+    "pedagogical mastery": {
+      "description": "The expertise and skill in designing, delivering, and adapting teaching methods to effectively cultivate learning and moral development in students.",
+      "context": "Kong Qiu was renowned for his pedagogical mastery, using dialogue, exemplary conduct, and responsive guidance to awaken moral understanding in his disciples across generations."
+    },
+    "political irrelevance": {
+      "description": "The state of lacking influence or authority in governmental decision-making and policy.",
+      "context": "A central condition of Kong Qiu's life after his early administrative roles failed, forcing him to redirect his ambitions toward teaching and cultural influence rather than direct political power."
+    },
+    "cultural transmission": {
+      "description": "The process of passing knowledge, values, and practices from one generation to another through teaching and example.",
+      "context": "Kong Qiu's primary goal and legacy, substituting for direct political power by preserving and transmitting classical knowledge and moral principles to students."
+    },
+    "the wandering years": {
+      "description": "A period of travel and displacement, typically involving movement between locations without permanent settlement.",
+      "context": "The phase of Kong Qiu's life spent traveling between states in search of a ruler who would implement his political ideas, lasting approximately thirteen years."
+    },
+    "sensory pleasure": {
+      "description": "Gratification derived from physical sensations and immediate bodily enjoyments.",
+      "context": "An aspect Kong Qiu critiqued or subordinated in his teachings, emphasizing moral cultivation and propriety over indulgence."
+    },
+    "administrative scrutiny": {
+      "description": "Critical examination and oversight of governmental functions and official conduct.",
+      "context": "A pressure Kong Qiu and his followers faced from ruling authorities who viewed their teachings and activities with suspicion or caution."
+    },
+    "cultural authority": {
+      "description": "The recognized power to define, interpret, and legitimize cultural values, practices, and knowledge.",
+      "context": "What Kong Qiu sought to establish through his teaching and textual scholarship, positioning himself as an authoritative voice on proper conduct and classical learning."
+    },
+    "textual standardization": {
+      "description": "The process of establishing uniform, authoritative versions of written texts through editing and codification.",
+      "context": "An activity central to Kong Qiu's scholarly work, particularly in establishing canonical versions of classical texts that would serve as foundations for transmission."
+    },
+    "editorial authority": {
+      "description": "The power to select, arrange, and interpret textual materials in ways that shape their meaning and transmission.",
+      "context": "Kong Qiu exercised this through his editing and arrangement of classical texts, thereby influencing how future generations would understand and apply traditional knowledge."
+    },
+    "governance by textual means": {
+      "description": "The exercise of political and moral influence through the dissemination and interpretation of authoritative written or classical materials.",
+      "context": "Kong Qiu's indirect strategy for political influence, governing through the power of texts and education rather than holding official administrative position."
+    },
+    "transmission as concealed innovation": {
+      "description": "The practice of introducing new ideas or changes while framing them as the preservation or recovery of earlier tradition.",
+      "context": "A key strategy in Kong Qiu's approach, allowing him to propose moral and social reforms under the guise of restoring ancient practices and texts."
+    },
+    "selective reinterpretation": {
+      "description": "The practice of choosing certain aspects of earlier texts or traditions and imbuing them with new meanings suited to current circumstances.",
+      "context": "Kong Qiu's method of engaging with classical materials, allowing flexibility in applying ancient wisdom to contemporary political and social challenges."
+    },
+    "conduit self-positioning": {
+      "description": "The strategic presentation of oneself as a neutral channel or transmitter of preexisting authority rather than an original source of power.",
+      "context": "How Kong Qiu represented himself\u2014as a faithful transmitter of ancient sage-kings' wisdom rather than as an independent innovator or authority."
+    },
+    "teaching as political substitute": {
+      "description": "The use of educational and moral instruction as an alternative means of exercising influence when direct political office is unavailable.",
+      "context": "Kong Qiu's fundamental strategy for relevance and power after failing to secure patronage from rulers, transforming teaching into a form of indirect governance."
+    },
+    "intellectual authority": {
+      "description": "Recognized expertise and credibility in matters of learning, interpretation, and the production of knowledge.",
+      "context": "What Kong Qiu cultivated through his scholarship and teaching, establishing himself as a trusted source of wisdom on moral, ritual, and political matters."
+    },
+    "care-instrumentality tension": {
+      "description": "The conflict between genuine concern for others' welfare and the use of relationships or teaching for strategic personal or political benefit.",
+      "context": "A fundamental ambiguity in Kong Qiu's project\u2014whether his teaching was motivated primarily by moral concern for his students or by calculated pursuit of influence."
+    },
+    "unfulfilled political ambitions": {
+      "description": "The condition of seeking political office or influence without achieving the desired position or authority.",
+      "context": "Kong Qiu (Confucius) spent much of his life seeking an influential governmental role to implement his vision of virtuous governance, never obtaining the high office he believed necessary to transform society."
+    },
+    "emotional restraint as survival mechanism": {
+      "description": "The psychological practice of controlling emotional expression to navigate dangerous or hostile social and political circumstances.",
+      "context": "Kong Qiu maintained measured composure and careful speech during periods of political instability and personal danger in fragmented Chinese states, using restraint to preserve his mission and safety."
+    },
+    "shadow of exceptional standards": {
+      "description": "The psychological burden imposed by striving to embody ideals of excellence that exceed ordinary human capacity or social expectations.",
+      "context": "Kong Qiu's commitment to exemplary conduct and self-cultivation created an internal pressure to maintain impossibly high personal standards, limiting his own flourishing while pursuing perfection."
+    },
+    "duty without flourishing": {
+      "description": "An existential condition characterized by fulfilling moral and social obligations while experiencing personal dissatisfaction or unfulfilled potential.",
+      "context": "Kong Qiu devoted himself to education and virtue despite lacking the political power and recognition he sought, performing his duties to society without achieving personal fulfillment or happiness."
+    },
+    "intrinsic practice": {
+      "description": "Engagement in an activity valued for its own sake rather than for external rewards, outcomes, or instrumental goals.",
+      "context": "Kong Qiu emphasized learning and moral self-cultivation as inherently worthwhile pursuits that transcended practical gain, emphasizing the value of practice itself in achieving virtue."
+    },
+    "instrumental transformation": {
+      "description": "The strategic use of practices or tools as means to achieve desired external outcomes or states.",
+      "context": "Kong Qiu taught ritual, music, and ethical study as instruments through which students could transform themselves and influence their society toward greater harmony."
+    },
+    "internal harmony": {
+      "description": "A state of psychological and moral integration where thoughts, emotions, and actions align without internal conflict.",
+      "context": "Kong Qiu taught that internal harmony\u2014achieved through ritual propriety and moral cultivation\u2014enabled individuals to function authentically and influence others through their integrated presence."
+    },
+    "external moral authority": {
+      "description": "The power to influence behavior and society granted through demonstrated virtue, wisdom, and adherence to moral principles rather than coercive force.",
+      "context": "Kong Qiu believed that virtue and exemplary conduct created moral authority that could transform society more effectively than political office, though he struggled to achieve this influence."
+    },
+    "authenticity of internalization": {
+      "description": "The genuine integration of external principles and practices into one's inner nature so they become part of authentic self rather than external impositions.",
+      "context": "Kong Qiu taught that true virtue required internalizing ritual propriety and moral principles until they became spontaneous expression of one's nature, not mere external compliance."
+    },
+    "standardization resistance": {
+      "description": "Opposition to the homogenization or uniform application of practices and values that may erase individual difference or authentic expression.",
+      "context": "Kong Qiu's teaching resisted rigid standardization of conduct, emphasizing that virtue must be authentically cultivated and adapted to specific relationships and contexts rather than mechanically applied."
+    },
+    "transmission through presence": {
+      "description": "The teaching method of conveying wisdom and moral understanding primarily through embodied example and the teacher's integrated presence rather than explicit instruction.",
+      "context": "Kong Qiu taught largely through his exemplary conduct, relationships with students, and the transformative effect of being in his presence, believing authentic learning occurred through modeling rather than doctrine."
+    },
+    "countercultural teaching": {
+      "description": "Educational philosophy that challenges prevailing social norms and values by offering alternative visions of human development and social organization.",
+      "context": "Kong Qiu's emphasis on virtue-centered governance, hierarchical but reciprocal relationships, and moral education stood against the military values and power politics of his era."
+    },
+    "exemplary conduct": {
+      "description": "Behavior that serves as a model of virtue and proper action, demonstrating ideals through lived example rather than prescription.",
+      "context": "Kong Qiu placed supreme importance on personal exemplary conduct as the primary tool for moral influence, believing a virtuous person's example transformed those around them without coercion."
+    },
+    "innate goodness": {
+      "description": "The philosophical belief that human nature contains an inherent moral capacity or tendency toward virtue and right action.",
+      "context": "Kong Qiu taught that people possess innate moral sensibilities and capacities that require cultivation and education to develop, rather than needing to be artificially implanted."
+    },
+    "moral education": {
+      "description": "The systematic process of developing ethical understanding, virtue, and proper conduct through learning, practice, and formation.",
+      "context": "Kong Qiu dedicated his life to moral education, believing it was the essential means to cultivate virtue in individuals and thereby transform society, spending decades teaching and refining this practice."
+    },
+    "removal of corrupting circumstances": {
+      "description": "The practice of eliminating negative external influences or morally compromising situations from one's environment.",
+      "context": "Central to Confucius's ethical self-cultivation method, reflecting his belief that virtue requires both internal discipline and external moral cleanliness."
+    },
+    "emotional exhaustion": {
+      "description": "A state of psychological depletion resulting from prolonged stress, effort, or emotional strain.",
+      "context": "Reflected in Confucius's later life struggles, particularly during his years of travel seeking a ruler who would implement his teachings."
+    },
+    "stoicism through habituation": {
+      "description": "The cultivation of emotional resilience and acceptance of hardship through repeated practice and normalization.",
+      "context": "Confucius's response to adversity and rejection, developing equanimity through lifelong commitment to his moral principles despite external setbacks."
+    },
+    "teaching as transmuted ambition": {
+      "description": "The redirection of personal aspirations toward the goal of educating and influencing others.",
+      "context": "Confucius's shift from seeking political office to founding a school and training disciples, transforming his unfulfilled ambition for political power into pedagogical legacy."
+    },
+    "monarchical validation seeking": {
+      "description": "The psychological drive to gain approval, recognition, or endorsement from rulers or those in supreme authority.",
+      "context": "A recurring motivation in Confucius's life, evident in his travels seeking a duke or king who would adopt his political and moral philosophy."
+    },
+    "knowledge as intimacy": {
+      "description": "The philosophical concept that true understanding involves a deep, relational connection between the knower and what is known.",
+      "context": "Fundamental to Confucius's teaching method, where knowledge of texts and moral principles requires personal engagement and internalization rather than mere intellectual grasp."
+    },
+    "entanglement of knower and known": {
+      "description": "The philosophical principle that the subject of knowledge and the act of knowing cannot be entirely separated or objectified.",
+      "context": "Reflects Confucius's integrated approach where studying the classics requires moral transformation of the student; learning is inseparable from becoming."
+    },
+    "bridging of minds across time": {
+      "description": "The intellectual and spiritual connection established between people separated by temporal distance, often through texts or ideas.",
+      "context": "Central to Confucius's reverence for ancient sages and his work preserving and transmitting classical texts, creating continuity between past wisdom and present students."
+    },
+    "reciprocal understanding": {
+      "description": "Mutual comprehension and empathetic recognition between two or more parties, requiring active participation from both sides.",
+      "context": "Essential to Confucian ethics and pedagogy, where proper relationships depend on both superior and inferior, teacher and student, understanding their mutual obligations."
+    },
+    "disciplined study": {
+      "description": "Systematic, focused learning pursued through sustained effort, rigorous methodology, and regular practice.",
+      "context": "The cornerstone of Confucius's educational philosophy, emphasizing that mastery of classical texts and moral development require persistent, methodical engagement."
+    },
+    "textual authority": {
+      "description": "The power and legitimacy derived from canonical texts, which are treated as sources of truth and moral guidance.",
+      "context": "Fundamental to Confucius's teaching, as he positioned ancient classics (particularly the Book of Changes and historical records) as repositories of sage wisdom deserving reverence."
+    },
+    "curation as moral pedagogy": {
+      "description": "The selection, organization, and presentation of knowledge as a deliberate method of moral education and value transmission.",
+      "context": "Reflected in Confucius's editing and preservation of classical texts, where the act of choosing what to preserve and teach shapes students' moral understanding."
+    },
+    "canonical preservation": {
+      "description": "The active maintenance and transmission of authoritative texts or traditions deemed essential to a culture or discipline.",
+      "context": "A primary achievement of Confucius, who collected, edited, and taught the classical texts (Six Classics), ensuring their survival and establishing them as foundational to Chinese civilization."
+    },
+    "moral authority": {
+      "description": "The power to influence others' ethical beliefs and behavior derived from demonstrated virtue, wisdom, or integrity.",
+      "context": "Confucius's basis for influence despite lacking political power; his moral authority came from reputation for virtue, scholarship, and consistency between teaching and practice."
+    },
+    "coercive implementation of ideology": {
+      "description": "The forceful imposition of a belief system or worldview on others through constraint or authority.",
+      "context": "Absent from Confucius's own practice, but represents a later danger of Confucianism when political rulers used his philosophy to enforce social hierarchy and conformity."
+    },
+    "mentorship": {
+      "description": "The practice of an experienced person providing guidance, instruction, and advice to a less experienced person.",
+      "context": "Central to Kong Qiu's life as both student of ancient sages and primary teacher of his followers, establishing the model of wisdom transmission that defined his philosophy."
+    },
+    "relational hierarchization": {
+      "description": "The structuring of relationships according to ranked roles and responsibilities within social networks.",
+      "context": "A foundational principle in Kong Qiu's ethical system, organizing relationships between ruler-subject, father-son, and husband-wife into hierarchical but reciprocal duties."
+    },
+    "spousal bond": {
+      "description": "The marital relationship and domestic partnership between spouses.",
+      "context": "Part of Kong Qiu's framework of Five Relationships, defining proper conduct and mutual obligations between husbands and wives within the family structure."
+    },
+    "relational adaptability tension": {
+      "description": "The dynamic friction between maintaining consistent principles and adjusting conduct according to specific relationships and contexts.",
+      "context": "A core challenge in Kong Qiu's teaching about how to apply uniform ethical principles across diverse human relationships without rigidity."
+    },
+    "filial piety": {
+      "description": "The virtue of respect, obedience, and care shown by children toward their parents and ancestors.",
+      "context": "One of the most essential virtues in Kong Qiu's philosophy, foundational to his entire ethical system and social order.",
+      "links": {
+        "wikipedia": "Filial_piety",
+        "wikidata": "Q385392"
+      }
+    },
+    "paternal responsibility": {
+      "description": "The duties and obligations of fathers toward their children, including provision, guidance, and moral instruction.",
+      "context": "Part of Kong Qiu's reciprocal relational ethics, defining the father's side of the filial piety relationship and the parent-child bond."
+    },
+    "embodied responsiveness": {
+      "description": "The practice of responding to others through physical presence, gesture, and bodily attunement rather than abstract principle alone.",
+      "context": "Characteristic of Kong Qiu's pedagogical method, where he taught through example, ritual performance, and direct interpersonal engagement with students."
+    },
+    "particular attachment": {
+      "description": "The emotional and ethical bonds formed through specific, concrete relationships with individual persons.",
+      "context": "Central to Kong Qiu's ethical thought, emphasizing that virtue is cultivated through deep commitment to those with whom one shares roles and proximity."
+    },
+    "universal application": {
+      "description": "The extension of principles, practices, or values across diverse contexts and populations without exception.",
+      "context": "A tension in Kong Qiu's philosophy between particular relational duties and the aspiration that his ethical principles could order all of society and all human conduct."
+    },
+    "care-as-active-practice": {
+      "description": "The expression of concern and responsibility through deliberate actions, rituals, and sustained engagement rather than sentiment alone.",
+      "context": "Demonstrates Kong Qiu's view that virtues like filial piety and benevolence must be enacted through concrete practices and ceremonies, not merely felt."
+    },
+    "care-in-conflict": {
+      "description": "The maintenance of compassion and proper conduct during disagreement, opposition, or when desires diverge between people.",
+      "context": "Relevant to Kong Qiu's teaching on how to preserve relational harmony and moral integrity even when relationships face tension or challenge."
+    },
+    "rented dwelling": {
+      "description": "A residence temporarily occupied under lease or loan rather than owned by its occupant.",
+      "context": "Reflects Kong Qiu's modest material circumstances and peripatetic life as an itinerant teacher and advisor seeking court patronage."
+    },
+    "ancestral compound displacement": {
+      "description": "The loss or separation from the hereditary family residence and the land associated with ancestral lineage.",
+      "context": "Part of Kong Qiu's biography, marking changes in his family's social and economic standing and his personal relationship to ancestral place."
+    },
+    "pilgrimage destination status": {
+      "description": "Recognition of a place as a sacred or significant site worthy of intentional travel by devotees and those seeking spiritual or intellectual enrichment.",
+      "context": "Kong Qiu's grave and birthplace in Lu became major pilgrimage destinations, extending his influence and veneration across generations and regions."
+    },
+    "grave veneration": {
+      "description": "The ritual practice of honoring the deceased through visits, offerings, and ceremonies performed at their burial site.",
+      "context": "Kong Qiu's tomb became a focus of continuing ritual devotion, embodying his teachings on filial piety and ancestor reverence that endured after his death."
+    },
+    "legacy crystallization": {
+      "description": "The process by which ideas, practices, or cultural values become fixed and codified into enduring institutional or philosophical forms.",
+      "context": "Kong Qiu sought to crystallize the virtues and institutional wisdom of earlier Zhou dynasties into a coherent philosophical system that could guide governance and personal conduct."
+    },
+    "Mandate of Heaven": {
+      "description": "A Chinese philosophical concept asserting that a ruler's right to govern derives from moral virtue, with heaven granting or withdrawing favor based on ethical conduct.",
+      "context": "Central to Kong Qiu's political philosophy: he believed rulers must maintain virtue to justify their authority, and moral failure would result in heaven's withdrawal of support.",
+      "links": {
+        "wikipedia": "Mandate_of_Heaven",
+        "wikidata": "Q166007"
+      }
+    },
+    "Zhou institutional template": {
+      "description": "The administrative, ritual, and governance structures established by the Zhou Dynasty that served as a model for later Chinese political organization.",
+      "context": "Kong Qiu revered the Zhou institutions as an ideal system and sought to restore and systematize their principles as the foundation for ethical governance.",
+      "links": {
+        "wikipedia": "Zhou_Dynasty",
+        "wikidata": "Q12557"
+      }
+    },
+    "Confucian revival": {
+      "description": "A historical movement of renewed interest in and reinterpretation of Confucian philosophy, particularly prominent during later Chinese dynasties following periods of decline.",
+      "context": "Kong Qiu himself initiated the foundational teachings that would later inspire multiple Confucian revival movements throughout East Asian history.",
+      "links": {
+        "wikipedia": "Confucianism",
+        "wikidata": "Q6173"
+      }
+    },
+    "spring and autumn period": {
+      "description": "A historical era in ancient China (c. 771\u2013476 BCE) marked by political fragmentation, interstate warfare, and the decline of Zhou central authority.",
+      "context": "Kong Qiu lived during this turbulent period and developed his philosophy in response to the institutional breakdown and moral degradation he witnessed.",
+      "links": {
+        "wikipedia": "Spring_and_Autumn_period",
+        "wikidata": "Q191410"
+      }
+    },
+    "virtue-through-persistence": {
+      "description": "A philosophical principle holding that moral excellence develops through consistent, sustained practice and habitual adherence to ethical conduct.",
+      "context": "Kong Qiu taught that virtue must be cultivated through continuous self-discipline and the internalization of proper rituals and conduct."
+    },
+    "structural_tension_virtue_vs_governance": {
+      "description": "The underlying philosophical conflict between maintaining personal moral perfection and effectively managing the practical demands of political power.",
+      "context": "Kong Qiu grappled with how a virtuous person could govern successfully in a fragmented, chaotic world where moral ideals often conflicted with political necessity."
+    },
+    "virtue_transmission_requirement": {
+      "description": "The philosophical obligation that moral excellence must be actively communicated, taught, and transferred from exemplary individuals to society.",
+      "context": "Kong Qiu believed that virtue could not remain private but must be systematically transmitted through education, example, and institutional practice to transform society."
+    },
+    "internal_virtue_transmission": {
+      "description": "The process of moral development occurring within an individual through self-cultivation, reflection, and internalization of ethical principles.",
+      "context": "Kong Qiu emphasized that personal virtue must first be established internally through ritual practice and self-discipline before it could influence others."
+    },
+    "name-rectification": {
+      "description": "A Confucian doctrine asserting that social order requires that the names of positions and roles must correspond to their actual functions and the virtue of those who hold them.",
+      "context": "Kong Qiu taught that rectifying names\u2014ensuring rulers truly rule, fathers truly father, and sons truly serve\u2014was essential to restoring social and political order.",
+      "links": {
+        "wikipedia": "Rectification_of_names",
+        "wikidata": "Q1343140"
+      }
+    },
+    "systemic pathology": {
+      "description": "A deep-rooted dysfunction affecting the entire structure of a system rather than isolated components.",
+      "context": "Kong Qiu diagnosed the Spring and Autumn period's crises as arising from systemic pathologies in governance and virtue that required comprehensive philosophical restructuring."
+    },
+    "institutional fragmentation": {
+      "description": "The breakdown of unified organizational structures into competing, disconnected, or hostile autonomous units.",
+      "context": "Kong Qiu witnessed and sought to address the institutional fragmentation of the Zhou system as regional lords grew independent and central authority collapsed."
+    },
+    "emotional habituation": {
+      "description": "A psychological state in which repeated experiences or conditions become normalized, reducing emotional response or awareness.",
+      "context": "Kong Qiu may have observed how people became emotionally habituated to social disorder and moral decay, losing the capacity to recognize or resist degradation."
+    },
+    "hollow persistence": {
+      "description": "The continued performance of actions, rituals, or behaviors that have lost their original meaning, purpose, or ethical substance.",
+      "context": "Kong Qiu critiqued the hollow persistence of rituals performed without genuine virtue, arguing that ritual practice must be animated by authentic moral commitment."
+    },
+    "absence of hope": {
+      "description": "A psychological and existential state characterized by loss of confidence in positive outcomes or meaningful change.",
+      "context": "Kong Qiu confronted the absence of hope prevalent in his fractured era and offered through his philosophy a vision of restoration that could inspire renewed commitment to virtue and order."
+    },
+    "outcome-focused agency": {
+      "description": "A motivational orientation prioritizing concrete results, achievements, and external validation as measures of success.",
+      "context": "Kong Qiu's early political ambitions exemplified this orientation, seeking tangible influence and recognition through government service."
+    },
+    "process-focused agency": {
+      "description": "A motivational orientation valuing the quality of effort, personal development, and intrinsic engagement over external outcomes.",
+      "context": "Kong Qiu shifted toward this orientation after political rejection, finding meaning in teaching and self-cultivation rather than measurable power."
+    },
+    "acute emotional weight": {
+      "description": "An intense, sharply felt emotional response to circumstances or setbacks.",
+      "context": "Kong Qiu experienced this during his years of political rejection and difficult wandering, registering the gravity of his unfulfilled ambitions."
+    },
+    "emotional flatness": {
+      "description": "A psychological state characterized by diminished emotional reactivity or the muting of affective responses.",
+      "context": "As Kong Qiu matured philosophically, he cultivated equanimity that prevented emotional turbulence from destabilizing his commitments."
+    },
+    "acceptance of powerlessness": {
+      "description": "A psychological adaptation involving recognition and peaceful reconciliation with inability to control external circumstances.",
+      "context": "Kong Qiu internalized his exclusion from political influence, transforming powerlessness into philosophical freedom rather than permanent grievance."
+    },
+    "cultural displacement of political ambition": {
+      "description": "A psychological process redirecting unfulfilled desire for political power into alternative cultural, intellectual, or moral pursuits.",
+      "context": "Kong Qiu channeled his thwarted political aspirations into teaching, moral philosophy, and cultural preservation, creating lasting intellectual influence."
+    },
+    "philosophical authority": {
+      "description": "Intellectual and moral credibility derived from coherent wisdom, ethical consistency, and demonstrated understanding rather than institutional position.",
+      "context": "Kong Qiu's primary goal became establishing himself as a moral and philosophical guide, achieving influence through teaching and exemplary conduct."
+    },
+    "reframing failure as philosophical contribution": {
+      "description": "A psychological mechanism converting personal setbacks or unachieved goals into evidence of deeper truths or valuable insights.",
+      "context": "Kong Qiu interpreted his political rejection as confirmation that virtue must operate independently of power, transforming failure into philosophical revelation."
+    },
+    "moral teaching": {
+      "description": "The activity of transmitting ethical principles, virtuous conduct, and wisdom about human flourishing to students and followers.",
+      "context": "Moral teaching became Kong Qiu's primary work after political rejection, establishing him as a transformative educator and sage."
+    },
+    "cultural curation": {
+      "description": "The activity of preserving, interpreting, transmitting, and refining cultural heritage, texts, rituals, and practices.",
+      "context": "Kong Qiu engaged in extensive cultural curation, collecting and transmitting ancient wisdom, rituals, and texts to maintain continuity with the past."
+    },
+    "integrity of daily conduct": {
+      "description": "Ethical consistency and moral alignment demonstrated through ordinary actions, speech, and behavior in everyday contexts.",
+      "context": "Kong Qiu elevated daily conduct to philosophical significance, arguing that virtue manifests most authentically in routine interactions and modest circumstances."
+    },
+    "life worth independent of power recognition": {
+      "description": "A philosophical concept asserting that human dignity and meaningful existence derive from internal character rather than external status or authority.",
+      "context": "Kong Qiu developed this concept as central to his philosophy, legitimizing a valuable life despite political marginalization."
+    },
+    "personal exemplification as argument": {
+      "description": "A rhetorical and philosophical method using one's own conduct and character as evidence for the validity of ethical principles.",
+      "context": "Kong Qiu's teaching relied fundamentally on embodying his doctrines, allowing his life itself to demonstrate the coherence and power of his moral vision."
+    },
+    "post-political-rejection life conduct": {
+      "description": "The deliberate organization of daily life, relationships, and activities following exclusion from power, establishing alternative sources of meaning.",
+      "context": "Kong Qiu systematically structured his post-rejection existence around teaching, scholarship, and moral perfection, creating a model for dignified withdrawal from politics."
+    },
+    "moral transmission paradox": {
+      "description": "The philosophical tension between teachings about virtue and the difficulty of authentic moral transmission across contexts and generations.",
+      "context": "Kong Qiu grappled with how moral principles could be communicated and internalized by students without becoming formulaic or losing their vital meaning."
+    },
+    "human resistance to moral influence": {
+      "description": "The psychological tendency of individuals to resist or reject moral teachings and ethical guidance despite exposure to them.",
+      "context": "Central to Kong Qiu's (Confucius's) lifelong struggle as an educator and moral reformer, reflecting his frustration that moral instruction alone could not transform human behavior without internal receptivity."
+    },
+    "gap between moral perception and behavioral change": {
+      "description": "The disparity between understanding ethical principles intellectually and translating that understanding into consistent behavioral modification.",
+      "context": "A core theme in Kong Qiu's teaching philosophy, illustrating why disciples and rulers could grasp his moral doctrines yet fail to implement them in practice."
+    },
+    "psychological preservation function": {
+      "description": "A mental mechanism by which individuals protect their psychological integrity or self-image by selectively processing or defending against external moral critique.",
+      "context": "Relevant to Kong Qiu's observation that people employ internal defenses to preserve their sense of self despite confrontation with moral failings."
+    },
+    "hierarchical relational ethics": {
+      "description": "An ethical framework organizing relationships and moral duties according to defined ranks, positions, and unequal power dynamics between parties.",
+      "context": "The foundational structure of Kong Qiu's ethical system, emphasizing duties between ruler-subject, father-son, husband-wife, and elder-younger relationships.",
+      "links": {
+        "wikipedia": "Confucius",
+        "wikidata": "Q9683"
+      }
+    },
+    "horizontal partnership ethics": {
+      "description": "An ethical framework emphasizing mutual obligation, reciprocal respect, and symmetrical relationships among peers without inherent hierarchy.",
+      "context": "Represents a contrast or supplementary dimension to Kong Qiu's primary hierarchical ethics, valuing friendship and lateral social bonds equally with vertical ones."
+    },
+    "cognitive pattern of paternal filtering": {
+      "description": "A mental tendency to interpret information or reality through a lens of paternalistic concern, selecting or framing data to protect or guide others.",
+      "context": "Describes Kong Qiu's pedagogical and leadership approach, where moral teaching is calibrated through a paternal lens prioritizing the welfare and development of disciples and subjects."
+    },
+    "hopeless persistence": {
+      "description": "The psychological condition of continuing effort and commitment despite awareness that success or meaningful outcome is unlikely or impossible.",
+      "context": "Characterizes Kong Qiu's decades of traveling and teaching across fragmented Chinese states without achieving the political influence or social transformation he sought."
+    },
+    "psychological callus": {
+      "description": "An emotional or psychological hardening that develops through repeated exposure to disappointment, rejection, or failure, reducing sensitivity to further hurt.",
+      "context": "Reflects Kong Qiu's emotional adaptation after years of rejection by rulers and limited success in reforming society through moral persuasion."
+    },
+    "intrinsic valuation of effort": {
+      "description": "The philosophical stance that the inherent worth or meaning of an action resides in the effort itself rather than external outcomes or rewards.",
+      "context": "Central to Kong Qiu's mature ethical perspective, allowing him to find meaning in teaching and moral cultivation even when political success remained unattainable."
+    },
+    "early-career emotional dysregulation": {
+      "description": "The condition of struggling to manage, control, or appropriately express emotions, characterized by volatility or inconsistent emotional responses.",
+      "context": "Attributed to Kong Qiu's youth and early teaching years, when frustration with societal indifference and moral resistance produced emotional turbulence."
+    },
+    "late-career emotional autonomy": {
+      "description": "A state of emotional maturity in which an individual achieves independence from external validation or circumstances in regulating their emotional life and sense of purpose.",
+      "context": "Describes Kong Qiu's later years, when he attained equanimity and emotional stability despite unfulfilled political ambitions, grounded in internal moral conviction."
+    },
+    "cessation of spiritual communion": {
+      "description": "The loss or interruption of a subjective experience of connection to transcendent meaning, divine presence, or ultimate spiritual reality.",
+      "context": "Marks a transformative crisis in Kong Qiu's inner life, potentially occurring in mid-career when earlier spiritual certainties fractured under the weight of persistent failure."
+    },
+    "gap between moral achievement and outer circumstances": {
+      "description": "The existential condition in which an individual develops morally and spiritually while external circumstances remain unimproved or even hostile to their values.",
+      "context": "Kong Qiu's fundamental existential predicament: his personal moral growth and spiritual maturation proceeded while political reform and social transformation eluded him."
+    },
+    "paradox of faith-loss with commitment preservation": {
+      "description": "The psychological paradox in which an individual loses confidence in ultimate success or divine support yet maintains unwavering commitment to their moral project.",
+      "context": "Captures Kong Qiu's late-life transformation: despite losing faith in Heaven's direct intervention or guarantee of success, he intensified rather than abandoned his teaching and moral advocacy."
+    },
+    "embodied practice": {
+      "description": "An educational and ethical methodology in which values, virtues, and knowledge are transmitted through physical enactment, ritual performance, and lived demonstration rather than abstract instruction.",
+      "context": "Kong Qiu's primary pedagogical method, emphasizing that students learn moral virtue through observing and imitating the teacher's cultivated habits, deportment, and ritualized conduct."
+    },
+    "ritual accumulation": {
+      "description": "The gradual building of knowledge, skill, or spiritual understanding through repeated performance of prescribed ceremonies and practices.",
+      "context": "Central to Kong Qiu's (Confucius's) educational philosophy, emphasizing how mastery and moral development occur through consistent practice of ritual propriety (li)."
+    },
+    "psychological space": {
+      "description": "A mental or emotional sphere of contemplation, introspection, and personal reflection distinct from external action and social interaction.",
+      "context": "Relevant to Kong Qiu's teachings on self-cultivation and the inward dimension of moral development that complements outward ritual observance."
+    },
+    "grief regulation": {
+      "description": "The structured management and expression of sorrow through prescribed mourning practices, rituals, and behavioral codes.",
+      "context": "Essential to Kong Qiu's ethical framework, which codified proper mourning periods and ritual observances as expressions of filial piety and respect for the deceased."
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "total_dangling": 12,
+  "passages_checked": 11,
+  "matched": 12,
+  "created": 0,
+  "dropped": 4,
+  "dropped_edges": 15,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-001",
+      "dangling_names": [
+        "virtue"
+      ],
+      "resolutions": [
+        {
+          "name": "virtue",
+          "action": "dropped",
+          "edges_removed": 13,
+          "reason": "In this passage, 'virtue' appears as an abstract concept and quality (e.g., 'rulers governed through virtue', 'merit was recognized and virtue rewarded'). The graph already contains multiple nodes that capture specific virtue-related concepts and projects (e.g., 'Achieve personal virtue through sustained moral effort', 'Cultivate virtue and exemplify the rites in personal life', 'Personal Virtue', 'virtue of the gentleman'). The bare term 'virtue' in this passage functions as a general semantic element within discussions of governance and moral philosophy rather than as a distinct graph entity itself. It is not a person, place, specific activity, or concrete project that warrants its own node."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "virtue",
+        "virtuousovernance"
+      ],
+      "resolutions": [
+        {
+          "name": "virtue",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "This is an abstract concept/property referenced throughout the passage, not a discrete entity node. The graph already contains specific virtue-related nodes like 'virtue of the gentleman', 'Personal Virtue', 'Achieve personal virtue through sustained moral effort', and 'Cultivate virtue and exemplify the rites in personal life' that capture the semantic content. The bare term 'virtue' functions as an adjective/descriptor rather than a named entity in the knowledge graph."
+        },
+        {
+          "name": "virtuousovernance",
+          "action": "matched",
+          "match_to": "virtuous governance"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Minister of Crime"
+      ],
+      "resolutions": [
+        {
+          "name": "Minister of Crime",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient political position/title that Kong Qiu held, not a persistent entity in the knowledge graph. The graph tracks Kong Qiu's activities, goals, and the consequences of his tenure (judicial reform, theory becoming practice, the dancing girls incident), but not the administrative titles he held. The meaningful nodes already capture what matters: 'Reform judicial systems toward rehabilitation over retribution', 'Demonstrate that virtuous governance is practical and effective', and 'Avoid witnessing the failure of his life's philosophical project' represent the significant aspects of this period."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Preserve and perfect ritual structures and cultural traditions"
+      ],
+      "resolutions": [
+        {
+          "name": "Preserve and perfect ritual structures and cultural traditions",
+          "action": "matched",
+          "match_to": "Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn Annals with meticulous care"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "virtue",
+        "Preserve and transmit the wisdom of the ancients and ancient texts",
+        "the Way"
+      ],
+      "resolutions": [
+        {
+          "name": "virtue",
+          "action": "matched",
+          "match_to": "virtue of the gentleman"
+        },
+        {
+          "name": "Preserve and transmit the wisdom of the ancients and ancient texts",
+          "action": "matched",
+          "match_to": "Secure legacy through future implementation of transmitted wisdom"
+        },
+        {
+          "name": "the Way",
+          "action": "matched",
+          "match_to": "the Way of the ancient kings"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Preserve and transmit classical texts and rites",
+        "age of sages"
+      ],
+      "resolutions": [
+        {
+          "name": "Preserve and transmit classical texts and rites",
+          "action": "matched",
+          "match_to": "Compile and arrange the Book of Songs, Book of Documents, and Spring and Autumn Annals with meticulous care"
+        },
+        {
+          "name": "age of sages",
+          "action": "matched",
+          "match_to": "the age of sages"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "obligation"
+      ],
+      "resolutions": [
+        {
+          "name": "obligation",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Obligation is an abstract concept and transient relational state rather than a discrete entity. The passage discusses it as a property of relationships and authority structures (e.g., 'authority carried obligations downward'). The concrete nodes already capture the substantive moral commitments: 'Establish that authority carries mutual obligations rather than unilateral power', 'Make loyalty conditional on sustained moral integrity of the recipient', and 'Maintain intense but contingent relationships demanding continued moral effort from others'. These nodes embed obligation within specific relational and moral frameworks. Obligation itself is not a graph entity but rather a characteristic of these relationships."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "virtue"
+      ],
+      "resolutions": [
+        {
+          "name": "virtue",
+          "action": "matched",
+          "match_to": "Personal Virtue"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "Preserve and transmit the Way of the ancient kings"
+      ],
+      "resolutions": [
+        {
+          "name": "Preserve and transmit the Way of the ancient kings",
+          "action": "matched",
+          "match_to": "Create a living, interpretive tradition of ancient wisdom"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "social transformation"
+      ],
+      "resolutions": [
+        {
+          "name": "social transformation",
+          "action": "matched",
+          "match_to": "Transform individuals as foundation for transforming society"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-022",
+      "dangling_names": [
+        "the Way",
+        "Transmit wisdom of the ancient kings"
+      ],
+      "resolutions": [
+        {
+          "name": "the Way",
+          "action": "matched",
+          "match_to": "the Way of the ancient kings"
+        },
+        {
+          "name": "Transmit wisdom of the ancient kings",
+          "action": "matched",
+          "match_to": "Spread and validate the Way through teaching and demonstration"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

@@ -1,0 +1,228 @@
+type: activity
+entries:
+- id: activity-the-rites
+  name: the rites
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1046 BCE~
+  associations:
+  - entity_ref: Cultivate virtue and exemplify the rites in personal life
+    edge_type: enables
+    confidence: null
+- id: activity-sacrificial-rites
+  name: sacrificial rites
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: -0.1
+  valid_from: 551 BCE~
+  date: 551 BCE~
+- id: activity-self-examination-practice
+  name: self-examination practice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: UNKNOWN~
+  date: daily
+  associations:
+  - entity_ref: Achieve self-knowledge and understand one's own motivations
+    edge_type: pursues
+    confidence: null
+- id: activity-teaching
+  name: teaching
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.75
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: YYYY~
+  date: YYYY~
+  place_ref: Kong Qiu's students
+  associations:
+  - entity_ref: virtuous governance
+    edge_type: enables
+    confidence: null
+- id: activity-theory-becoming-practice
+  name: theory becoming practice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: UNKNOWN
+  date: UNKNOWN
+- id: activity-dancing-girls-gift
+  name: dancing girls gift
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: UNKNOWN
+  date: UNKNOWN
+  place_ref: Lu
+- id: activity-the-wandering
+  name: The Wandering
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: -0.4
+  valid_from: YYYY~
+  date: YYYY~
+  associations:
+  - entity_ref: virtuous governance
+    edge_type: blocks
+    confidence: null
+- id: activity-siege-between-chen-and-cai
+  name: Siege between Chen and Cai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.8
+  valid_from: 496~
+  valid_until: 496~
+  date: 496~
+  place_ref: Cai
+- id: activity-music
+  name: Music
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 496~
+  date: 496~
+- id: activity-warring-states-period
+  name: Warring States period
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: YYYY~
+  date: YYYY~
+- id: activity-text-editing-and-curation
+  name: text editing and curation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: YYYY~
+  date: YYYY~
+  associations:
+  - entity_ref: Book of Songs
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Book of Documents
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Spring and Autumn Annals
+    edge_type: contributed-to
+    confidence: null
+- id: activity-ritual-practice
+  name: ritual practice
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 500~
+  date: ongoing
+  associations:
+  - entity_ref: Cultivate students into virtuous learners and practitioners
+    edge_type: contributes-to
+    confidence: null
+- id: activity-moral-cultivation
+  name: moral cultivation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 500~
+  date: ongoing
+  associations:
+  - entity_ref: Cultivate students into virtuous learners and practitioners
+    edge_type: contributes-to
+    confidence: null
+- id: activity-kong-qiu-s-wandering
+  name: Kong Qiu's wandering
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 497~
+  valid_until: 483~
+  place_ref: other states
+- id: activity-rejection-by-rulers
+  name: rejection by rulers
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: YYYY~
+  date: YYYY~
+  associations:
+  - entity_ref: habituation to rejection
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: wandering years
+    edge_type: concurrent-with
+    confidence: null
+- id: activity-wandering-years
+  name: wandering years
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.4
+  valid_from: YYYY~
+  date: YYYY~
+- id: activity-student-teacher-relationship
+  name: student-teacher relationship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 500~
+  valid_until: 479~
+  date: 500~479~
+- id: activity-the-fourteen-years-of-wandering
+  name: the fourteen years of wandering
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: 497~
+  valid_until: 483~
+  date: 497~-483~
+  associations:
+  - entity_ref: Transform individuals as foundation for transforming society
+    edge_type: blocks
+    confidence: null
+- id: activity-confucian-ritual
+  name: Confucian ritual
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 500~
+  date: ongoing over millennia
+  associations:
+  - entity_ref: Confucian tradition
+    edge_type: contributed-to
+    confidence: null

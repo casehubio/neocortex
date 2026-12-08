@@ -1,0 +1,1301 @@
+type: relationship
+entries:
+- id: person-shuliang-he
+  name: Shuliang He
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.1
+    dominance: 0.3
+  valid_from: 571 BCE~
+  valid_until: 548 BCE~
+  traits:
+  - Personable
+  properties:
+    social_rank: minor nobleman
+    occupation: soldier
+    notable_trait: physical strength
+    children: nine daughters, one crippled son, Kong Qiu
+    lifecycle.born: 571 BCE~ (approximate, based on Kong Qiu's birth)
+    lifecycle.died: 548 BCE~ (when Kong Qiu was three years old)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: parent-of
+    confidence: null
+- id: person-yan-zhengzai
+  name: Yan Zhengzai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.6
+  valid_from: 571 BCE~
+  traits:
+  - Personable
+  properties:
+    relationship: concubine of Shuliang He
+    son: Kong Qiu
+    occupation: laborer, subsistence worker
+    lifecycle.nonstandard.became_concubine: 552 BCE~ (taken as concubine by Shuliang
+      He in attempt to produce male heir)
+    lifecycle.nonstandard.relocated: 548 BCE~ (moved to Qufu with young Kong Qiu after
+      husband's death)
+  associations:
+  - entity_ref: Qufu
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: family compound
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Duke of Zhou
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: King Wen
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Zhou Dynasty
+    edge_type: inspired-by
+    confidence: null
+- id: person-king-wen
+  name: King Wen
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  valid_from: 1152 BCE~
+  traits:
+  - Personable
+  properties:
+    title: King
+    role: founder of Zhou Dynasty
+    governance_style: virtuous rule
+    historical_period: Zhou Dynasty
+    lifecycle.nonstandard.founded_dynasty: 1046 BCE~ (established Zhou Dynasty through
+      virtuous rule)
+  associations:
+  - entity_ref: Zhou Dynasty
+    edge_type: preceded-by
+    confidence: null
+- id: person-duke-of-zhou
+  name: Duke of Zhou
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  valid_from: 1050 BCE~
+  traits:
+  - Personable
+  properties:
+    title: Duke
+    role: early Zhou administrator
+    governance_style: virtuous rule, exemplary conduct
+    historical_significance: model for virtuous governance
+    lifecycle.founded: 1050~ (established institutions that Kong Qiu later reinterpreted)
+    lifecycle.nonstandard.served_as_administrator: 1046 BCE~ (early Zhou Dynasty period,
+      exemplified virtuous governance)
+    lifecycle.nonstandard.governed: 1050~ (Zhou Dynasty)
+    lifecycle.nonstandard.returned_power: 1050~ (to the rightful king)
+  associations:
+  - entity_ref: Lu
+    edge_type: located-in
+    confidence: null
+  - entity_ref: dancing girls gift
+    edge_type: participated
+    confidence: null
+  - entity_ref: Lu
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Zhou Dynasty
+    edge_type: created-by
+    confidence: null
+  - entity_ref: governance through virtue
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: rightful king
+    edge_type: preceded-by
+    confidence: null
+- id: person-duke-of-lu-s-minister
+  name: Duke of Lu's minister
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.0
+    dominance: 0.5
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: minister to the Duke of Lu
+    practice: performs sacrifices with mechanical precision
+    lifecycle.nonstandard.observed by Kong Qiu: UNKNOWN~ (performing sacrifices without
+      genuine care)
+  associations:
+  - entity_ref: the rites
+    edge_type: pursues
+    confidence: null
+- id: person-zilu
+  name: Zilu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: YYYY~
+  valid_until: YYYY~
+  traits:
+  - Personable
+  properties:
+    character: impetuous, brave, reckless, loyal, devoted, temperamental
+    relationship_to_kong_qiu: student, challenger of authority
+    notable_trait: willingness to take on challenges
+    lifecycle.born: 542~
+    lifecycle.died: YYYY~ (killed in battle during conflict in Wei; Kong Qiu had advised
+      him to avoid involvement; body mutilated by killers)
+    lifecycle.nonstandard.became_student: YYYY~ (Kong Qiu's most impetuous student)
+    lifecycle.nonstandard.travelled-with: YYYY~ (accompanied Kong Qiu during the wandering,
+      advocated for compromise)
+    lifecycle.nonstandard.confronted: 496~ (questioned Kong Qiu during siege about
+      gentleman's suffering)
+    lifecycle.nonstandard.relationship_documented: YYYY~ (observed Kong Qiu's resignation
+      with frustration)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: The Wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Wei
+    edge_type: at
+    confidence: null
+  - entity_ref: Warring States period
+    edge_type: participated
+    confidence: null
+  - entity_ref: student-teacher relationship
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain honest self-perception through opposition
+    edge_type: enables
+    confidence: null
+  - entity_ref: Seek intellectual challenge and productive resistance in teaching
+    edge_type: enables
+    confidence: null
+- id: person-ran-qiu
+  name: Ran Qiu
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.1
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    character: cautious, passive, self-deprecating
+    relationship_to_kong_qiu: student
+    claimed_weakness: lack of ability
+    actual_capacity: possessed greater capability than acknowledged
+    lifecycle.nonstandard.became_student: YYYY~ (Kong Qiu's student)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Zigong
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Yan Hui
+    edge_type: concurrent-with
+    confidence: null
+- id: person-yan-hui
+  name: Yan Hui
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: YYYY~
+  valid_until: YYYY~
+  traits:
+  - Personable
+  properties:
+    character: quiet, brilliant, independent-minded
+    social_status: poor
+    relationship_to_kong_qiu: favourite student
+    distinguishing_quality: understanding without need for extended explanation
+    lifecycle.born: 521~
+    lifecycle.died: YYYY~ (died young; sources disagree on exact circumstances; Kong
+      Qiu's favourite student)
+    lifecycle.nonstandard.became_favoured_student: YYYY~ (Kong Qiu's preferred disciple)
+    lifecycle.nonstandard.travelled-with: YYYY~ (accompanied Kong Qiu, embodied his
+      teachings through study and practice)
+    lifecycle.nonstandard.tested: 496~ (during siege between Chen and Cai, gave answer
+      about the Way's greatness)
+    lifecycle.nonstandard.relationship_documented: YYYY~ (observed Kong Qiu's resignation
+      with nuanced understanding)
+    lifecycle.nonstandard.met: 500~ (became most devoted student of Kong Qiu)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: The Wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Cultivate harmony within each individual student through virtue
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate his philosophical theory through practical demonstration
+      elsewhere
+    edge_type: enables
+    confidence: null
+  - entity_ref: Kong Qiu's teaching project
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: ren
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: student-teacher relationship
+    edge_type: participated
+    confidence: null
+  - entity_ref: Validate the achievability of cultivated personhood ideal
+    edge_type: enables
+    confidence: null
+  - entity_ref: Seek intellectual challenge and productive resistance in teaching
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Zigong
+    edge_type: concurrent-with
+    confidence: null
+- id: person-zigong
+  name: Zigong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    character: clever, vain
+    relationship_to_kong_qiu: student
+    pedagogical_focus: simplicity and genuine feeling
+    lifecycle.born: 520~
+    lifecycle.nonstandard.became_student: YYYY~ (Kong Qiu's student)
+    lifecycle.nonstandard.travelled-with: YYYY~ (accompanied Kong Qiu, negotiated
+      on his behalf using diplomatic skills)
+    lifecycle.nonstandard.tested: 496~ (during siege, suggested the Way was too demanding)
+    lifecycle.nonstandard.studied-under-kong-qiu: YYYY~ (remained as student after
+      Yan Hui's death; Kong Qiu found his analysis spiritually lacking)
+    lifecycle.nonstandard.relationship_documented: YYYY~ (observed Kong Qiu's resignation
+      with admiration)
+    lifecycle.nonstandard.met: 500~ (became student of Kong Qiu)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: The Wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: student-teacher relationship
+    edge_type: participated
+    confidence: null
+  - entity_ref: self-cultivation
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: concurrent-with
+    confidence: null
+- id: person-local-rulers-of-chen-and-cai
+  name: Local rulers of Chen and Cai
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 496~
+  traits:
+  - Personable
+  properties:
+    role: political leaders
+    occupation: rulers
+    motivation: alarm at Kong Qiu's reputation, fear of strengthening rival states
+    lifecycle.nonstandard.acted: 496~ (sent soldiers to prevent Kong Qiu from proceeding)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: blocks
+    confidence: null
+- id: person-kong-qiu-s-students
+  name: Kong Qiu's students
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: 496~
+  traits:
+  - Personable
+  properties:
+    role: disciples, followers
+    occupation: scholars in training
+    count: multiple, with three closest
+    lifecycle.nonstandard.suffered: 496~ (surrounded without food for seven days,
+      several fell ill, some wept)
+  associations:
+  - entity_ref: Shuliang He
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Yan Zhengzai
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Lu
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Qufu
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: family compound
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the rites
+    edge_type: pursues
+    confidence: null
+  - entity_ref: sacrificial rites
+    edge_type: participated
+    confidence: null
+  - entity_ref: Restore family honor and social position
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mastery through learning and self-cultivation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Discover a meritocratic path to respectability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and overcome the wound of paternal absence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and codify the principles of proper social conduct
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape poverty and establish economic security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Zhou Dynasty
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: King Wen
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Duke of Zhou
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Achieve mastery through learning and self-cultivation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mastery through perfect execution of small tasks
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be recognized as competent and trustworthy through demonstrated understanding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop a transformative theory of knowledge based on relationship
+      and intimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master ancient rites, music, and texts through systematic deep study
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the intention and mind of creators through texts and music
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve self-knowledge and understand one's own motivations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice daily self-examination for honesty and integrity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Construct a stable, ordered world through understanding ancient traditions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish virtue from mere status or recognition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: theory of knowledge
+    edge_type: created-by
+    confidence: null
+  - entity_ref: understanding as relationship
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: learning as intimacy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: ritual music
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ancient texts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: self-examination practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Duke of Lu's minister
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: teaching
+    edge_type: participated
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Ran Qiu
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Yan Hui
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Zigong
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: individualized teaching method
+    edge_type: created-by
+    confidence: null
+  - entity_ref: virtuous governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: political authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and reveal gaps between students' stated beliefs and actual
+      behavior
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Make ideas concrete and testable through direct student engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform individuals as foundation for transforming society
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Democratize access to knowledge regardless of wealth or social status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Socratic method
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: judicial reform
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Duke of Zhou
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Demonstrate that virtuous governance is practical and effective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reform judicial systems toward rehabilitation over retribution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Guide rulers toward virtuous conduct to cascade morality through society
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal moral integrity while exercising political power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid witnessing the failure of his life's philosophical project
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate his philosophical theory through practical demonstration
+      elsewhere
+    edge_type: pursues
+    confidence: null
+  - entity_ref: virtue of the gentleman
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: theory becoming practice
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ji family
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: Secure patronage from a virtuous ruler
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that virtuous governance is practical and effective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral integrity despite repeated external rejection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect self-image against evidence of impracticality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Personal Virtue
+    edge_type: championed
+    confidence: null
+  - entity_ref: the rites
+    edge_type: championed
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Zigong
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Yan Hui
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Siege between Chen and Cai
+    edge_type: participated
+    confidence: null
+  - entity_ref: Music
+    edge_type: participated
+    confidence: null
+  - entity_ref: the rites
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the Way of the ancient kings
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Kong Qiu's teaching project
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Maintain virtue as immutable core regardless of circumstances
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Spread and validate the Way through teaching and demonstration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve composure and inner discipline under extreme duress
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid admitting that teachings are contingent on favorable conditions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure validation that the Way is supremely great and worthy despite
+      worldly rejection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek intellectual honesty in examining assumptions and teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize emotional comfort over logical consistency when survival
+      is threatened
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Local rulers of Chen and Cai
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Siege between Chen and Cai
+    edge_type: participated
+    confidence: null
+  - entity_ref: Spread and validate the Way through teaching and demonstration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove teaching effectiveness through exemplary student development
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Guide students toward prudent wisdom alongside virtuous action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile purposeless suffering with philosophical framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find and develop another student embodying Yan Hui's spiritual depth
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal integrity and discipline through ritual practice
+      and correct comportment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Heaven
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: the Way of the ancient kings
+    edge_type: pursues
+    confidence: null
+  - entity_ref: virtuous governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: text editing and curation
+    edge_type: participated
+    confidence: null
+  - entity_ref: refined humanity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: proper feeling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: well-lived life
+    edge_type: pursues
+    confidence: null
+  - entity_ref: political project
+    edge_type: created-by
+    confidence: null
+  - entity_ref: education
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ritual practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral cultivation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: learners
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: human nature question
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: gap between understanding and practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate students into virtuous learners and practitioners
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate that virtue can be acquired rather than innate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bridge the gap between moral understanding and virtuous practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve personal virtue through sustained moral effort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Guide rulers toward virtuous conduct to cascade morality through society
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop a coherent theory of human nature and moral development
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate students into virtuous learners and practitioners
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the psychology of individual character and moral weakness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral example
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Confucian tradition
+    edge_type: created-by
+    confidence: null
+  - entity_ref: li
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ren
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ritual propriety
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fan Chi
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Zhonggong
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: sacrificial vessels
+    edge_type: pursues
+    confidence: null
+  - entity_ref: mourning garments
+    edge_type: pursues
+    confidence: null
+  - entity_ref: formalism
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: cultural traditions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate deep attentiveness and genuine care toward others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Compile and arrange the Book of Songs, Book of Documents, and Spring
+      and Autumn Annals with meticulous care
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate deep attentiveness and genuine care toward others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Impose order and stability through ritualistic structure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach students to understand ren through contextual example rather
+      than definition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rectification of Names
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Establish accountability by linking titles to actual behavior
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve social order while advancing moral accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve social order while advancing moral accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve social order while advancing moral accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Critique rulers who fail to govern virtuously
+    edge_type: pursues
+    confidence: null
+  - entity_ref: li
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: ren
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: the rites
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate virtue and exemplify the rites in personal life
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove teaching effectiveness through exemplary student development
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure legacy through future implementation of transmitted wisdom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create conditions for a sage ruler to emerge and govern wisely
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure legacy through future implementation of transmitted wisdom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Kong Qiu's teaching project
+    edge_type: participated
+    confidence: null
+  - entity_ref: Kong Qiu's wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: the Way of the ancient kings
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: sage ruler
+    edge_type: pursues
+    confidence: null
+  - entity_ref: qilin
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: divorced-from
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Kong Li
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: relational ethics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: patriarchal norms
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Define ideal conduct for ruler-subject and mentor-student relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Define ideal conduct for ruler-subject and mentor-student relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid intimate examination of personal family performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain correct propriety in father-son relationship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Center male-dominated relational frameworks in moral philosophy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: rejection by rulers
+    edge_type: participated
+    confidence: null
+  - entity_ref: wandering years
+    edge_type: participated
+    confidence: null
+  - entity_ref: Create conditions for a sage ruler to emerge and govern wisely
+    edge_type: pursues
+    confidence: null
+  - entity_ref: habituation to rejection
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: persistence-without-hope
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Replace hope-driven motivation with habit-driven persistence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain philosophical integrity despite systemic rejection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Replace hope-driven motivation with habit-driven persistence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: junzi
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Achieve personal virtue through sustained moral effort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop patience, humility, and grief regulation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop patience, humility, and grief regulation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate carelessness by perfecting private conduct
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop honest self-examination and accountability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate practical wisdom through daily disciplined practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain spiritual connection to ancient sages
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure influence over a receptive ruler to implement moral governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Compile and arrange the Book of Songs, Book of Documents, and Spring
+      and Autumn Annals with meticulous care
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Continue daily practice of ritual and teaching despite loss of hope
+    edge_type: pursues
+    confidence: null
+  - entity_ref: loss of faith
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: student-teacher relationship
+    edge_type: participated
+    confidence: null
+  - entity_ref: Kong Qiu's philosophical project
+    edge_type: created-by
+    confidence: null
+  - entity_ref: self-cultivation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: junzi
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain honest self-perception through opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach students to embody reflective practice and genuine feeling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create differentiated, authentic relationships with students
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek intellectual challenge and productive resistance in teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek intellectual challenge and productive resistance in teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral reasoning
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop relational, context-dependent moral reasoning grounded in
+      exemplars rather than abstract principles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: care
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Prioritize care and genuine concern for others' welfare as moral foundation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: ancient sages
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: rites
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Prioritize care and genuine concern for others' welfare as moral foundation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish that authority carries mutual obligations rather than unilateral
+      power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance moral reform through reframing as restoration of ancient tradition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Make loyalty conditional on sustained moral integrity of the recipient
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intense but contingent relationships demanding continued
+      moral effort from others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: becoming real
+    edge_type: pursues
+    confidence: null
+  - entity_ref: chaos
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: temple
+    edge_type: at
+    confidence: null
+  - entity_ref: ritual practice
+    edge_type: participated
+    confidence: null
+  - entity_ref: physical deportment
+    edge_type: embodies
+    confidence: null
+  - entity_ref: patience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: humility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the regulation of grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master ritual and physical discipline into automatic virtue
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconstruct personal order and discipline against chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve unity between external form and internal reality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master ritual and physical discipline into automatic virtue
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach students to embody reflective practice and genuine feeling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal routines and discipline despite physical decline
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain integrity and truth-telling in the face of adversity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure appointment as teacher to a ruler or state
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create a living, interpretive tradition of ancient wisdom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish genuine human concern from mere ritualistic precision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform individuals as foundation for transforming society
+    edge_type: pursues
+    confidence: null
+  - entity_ref: junzi
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the contradiction between self-cultivation and social transformation
+    edge_type: embodies
+    confidence: null
+  - entity_ref: the fourteen years of wandering
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain integrity and truth-telling in the face of adversity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Spread and validate the Way through teaching and demonstration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand whether form can transmit genuine human feeling across
+      time and distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach students to embody reflective practice and genuine feeling
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand whether form can transmit genuine human feeling across
+      time and distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the examined life
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Duke of Zhou
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: the ancient texts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: the ancient sages
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Advance moral reform through reframing as restoration of ancient tradition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the field between Chen and Cai
+    edge_type: at
+    confidence: null
+  - entity_ref: social order
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Wei
+    edge_type: at
+    confidence: null
+  - entity_ref: mandate to obey
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: moral achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: fairness
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: the ancient order
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: merit recognition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve political authority and influence through merit rather than
+      force of personality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: authority
+    edge_type: pursues
+    confidence: null
+- id: person-mencius
+  name: Mencius
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 372~
+  valid_until: 289~
+  traits:
+  - Personable
+  properties:
+    role: philosopher, Confucian successor
+    occupation: sage, theorist of human nature
+    lifecycle.born: 372~ (China)
+    lifecycle.died: 289~ (China)
+    lifecycle.nonstandard.argued_human_nature_good: 350~ (developed philosophical
+      position on inherent goodness of human nature after Kong Qiu's death)
+    lifecycle.nonstandard.resolved-contradiction: 350~ (chose social engagement as
+      the path of the sage)
+  associations:
+  - entity_ref: Confucian tradition
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Confucianism
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Transform individuals as foundation for transforming society
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: human nature question
+    edge_type: pursues
+    confidence: null
+- id: person-xunzi
+  name: Xunzi
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 310~
+  valid_until: 235~
+  traits:
+  - Personable
+  properties:
+    role: philosopher, Confucian successor
+    occupation: sage, theorist of human nature
+    lifecycle.born: 310~ (China)
+    lifecycle.died: 235~ (China)
+    lifecycle.nonstandard.argued_human_nature_selfish: 270~ (developed philosophical
+      position on inherent selfishness of human nature after Kong Qiu's death)
+  associations:
+  - entity_ref: Confucian tradition
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: human nature question
+    edge_type: pursues
+    confidence: null
+- id: person-fan-chi
+  name: Fan Chi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 520~
+  traits:
+  - Personable
+  properties:
+    role: student of Kong Qiu
+    occupation: disciple
+    lifecycle.born: 520~ (China)
+- id: person-zhonggong
+  name: Zhonggong
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 520~
+  traits:
+  - Personable
+  properties:
+    role: student of Kong Qiu
+    occupation: disciple
+    lifecycle.born: 520~ (China)
+- id: person-kong-li
+  name: Kong Li
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: -0.2
+    dominance: -0.3
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    role: student
+    occupation: scholar
+    father: Kong Qiu
+    character: dutiful but undistinguished
+    lifecycle.born: YYYY~ (as son of Kong Qiu)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: child-of
+    confidence: null
+  - entity_ref: father-son relationship
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Yan Hui
+    edge_type: exemplifies
+    confidence: null
+- id: person-rightful-king
+  name: rightful king
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 1050~
+  traits:
+  - Personable
+  properties:
+    role: legitimate ruler
+    relationship_to_duke_of_zhou: received voluntary return of power
+    lifecycle.nonstandard.received_power: 1050~ (from Duke of Zhou)
+- id: person-ancient-sages
+  name: ancient sages
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: 0.1
+  valid_from: YYYY~
+  traits:
+  - Personable
+  properties:
+    role: moral exemplars
+    occupation: philosophers, virtuous exemplars
+    temporal_reference: ancient period
+    lifecycle.born: YYYY~ (ancient China)
+  associations:
+  - entity_ref: Develop relational, context-dependent moral reasoning grounded in
+      exemplars rather than abstract principles
+    edge_type: contributes-to
+    confidence: null
+- id: person-zhuangzi
+  name: Zhuangzi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: 369~
+  valid_until: 286~
+  traits:
+  - Personable
+  properties:
+    role: Daoist philosopher
+    occupation: sage, philosopher
+    philosophical_position: advocate of inner cultivation and withdrawal
+    relationship_to_Kong_Qiu: philosophical respondent, not direct successor
+    note: not a Confucian
+    lifecycle.born: 369~
+    lifecycle.died: 286~
+    lifecycle.nonstandard.resolved-contradiction: 330~ (chose inner cultivation and
+      withdrawal as the sage's path)
+  associations:
+  - entity_ref: self-cultivation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: influenced-by
+    confidence: null
+- id: person-the-ancient-sages
+  name: the ancient sages
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 1000~
+  traits:
+  - Personable
+  properties:
+    role: sources of wisdom Kong Qiu claimed to transmit
+    significance: authoritative figures Kong Qiu invoked
+    lifecycle.nonstandard.lived: 1000~ (ancient China)

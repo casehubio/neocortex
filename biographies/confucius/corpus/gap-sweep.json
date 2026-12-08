@@ -1,0 +1,1080 @@
+{
+  "stats": {
+    "passages_scanned": 22,
+    "new_entities_found": 153,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Duke of Zhou",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "She told him stories of the Zhou Dynasty's founding, of King Wen and the Duke of Zhou",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Qufu",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "His mother moved them from the family compound to a rented dwelling in Qufu, the Lu capital",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "family compound",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "His mother moved them from the family compound to a rented dwelling in Qufu",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She told him stories of the Zhou Dynasty's founding, of King Wen and the Duke of Zhou, of a time when rulers governed through virtue and the rites expressed genuine feeling rather than empty form",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "the rites",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "of a time when rulers governed through virtue and the rites expressed genuine feeling rather than empty form",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "merit recognition",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "If the world had once been ordered \u2014 if there had been a time when merit was recognized and virtue rewarded",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "sacrificial rites",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "He watched how the officials of Lu carried themselves, how they greeted each other, how they performed the sacrificial rites",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Duke of Lu",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "He could see that the Duke of Lu's minister performed the sacrifices",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "the Duke of Lu's minister",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "the Duke of Lu's minister performed the sacrifices with the mechanical precision of a man who had stopped caring",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "theory of knowledge",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He was, in these years, building a theory of knowledge without knowing that was what he was doing",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "understanding as relationship",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "understanding is not information but relationship",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "learning as intimacy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Learning was not accumulation but intimacy",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "ritual music",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "When he learned a piece of ritual music, he would play it over and over",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "self-examination practice",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "he compensated by developing a practice of self-examination \u2014 asking himself at the end of each day whether he had been honest",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "ancient texts",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "he began to study the rites, the music, and the ancient texts with a systematic intensity",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "the rites",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "he began to study the rites, the music, and the ancient texts",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Socratic method",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "His teaching style was not Socratic in the Western sense",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "that virtue was not a single thing but a harmony",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "self-deception",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He reflected back to each student the specific pattern of their self-deception",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "virtuous governance",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "He wanted to implement his vision of virtuous governance",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "political authority",
+      "type": "goal",
+      "confidence": 0.8,
+      "passage_text": "he was aware, at some level, that his authority as a teacher was a substitute for the political authority he craved",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "teaching method (individualized approach)",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "This individualized approach was not a pedagogical strategy but an expression of his deepest conviction",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Minister of Crime",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "He was appointed Minister of Crime in Lu",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "judicial reform",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "He reformed judicial procedures, insisting that punishments should aim at rehabilitation rather than retribution",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "virtue governance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "he was proving it. The pleasure was intense and disturbing in equal measure \u2014 intense because it confirmed everything he believed",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "dancing girls gift",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "the neighbouring state of Qi sent a gift of eighty beautiful dancing girls to the Duke of Lu",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Ji family",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "the Ji family, Lu's most powerful clan, resented his reforms",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "theory becoming practice",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the intoxicating pleasure of theory becoming practice",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "principled withdrawal",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "It was a form of denial disguised as principled withdrawal",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "The Wandering",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "the wandering that followed was the defining ordeal of his life",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Virtuous Governance",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his vision of virtuous governance \u2014 the importance of the rites, the cultivation of personal virtue, the responsibility of rulers to serve as moral examples",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "The Rites",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the importance of the rites, the cultivation of personal virtue",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Personal Virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the cultivation of personal virtue, the responsibility of rulers to serve as moral examples",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Moral Order",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "virtue was not just an ideal but a practical methodology for social order",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "The States",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "They would arrive in a new state",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Siege between Chen and Cai",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "Kong Qiu and his followers were trapped between the states of Chen and Cai",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "music",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "He continued to play music. He continued to teach.",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "the rites",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He continued to discuss the rites as if they were sitting in a comfortable study",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "gentleman's character",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a gentleman's character does not change with circumstances",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "virtue is not a fair-weather commitment but the structural core of a person",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "students",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Kong Qiu and his students were surrounded, without food",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Local rulers",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Local rulers, alarmed by Kong Qiu's reputation and afraid that he might strengthen a rival state",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Warring States period",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "Some died in the political violence that was endemic to the Warring States period.",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Heaven",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Heaven has forsaken me",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "the Way of the ancient kings",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "if he was meant to transmit the Way of the ancient kings to future generations",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Heaven's mandate",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "If Heaven had a mandate for him",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Spring and Autumn Annals",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "He compiled and arranged the ancient texts \u2014 the Book of Songs, the Book of Documents, the Spring and Autumn Annals",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "refined humanity",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "what expressions of love or anger or grief met the standard of refined humanity he had spent his life defining",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "proper feeling",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "he was asserting that proper feeling was the foundation of proper action",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "text editing/curation",
+      "type": "activity",
+      "confidence": 0.65,
+      "passage_text": "His editing was not neutral. He selected, arranged, emphasized, and omitted with the deliberate purposefulness",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "governance",
+      "type": "goal",
+      "confidence": 0.7,
+      "passage_text": "If he could not shape the present through governance, he would shape the future through the texts he preserved",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "sages",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "At the top were the sages \u2014 people who were born virtuous, who did not need to learn goodness because they were goodness.",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "learners",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Below them were the learners \u2014 people who could become virtuous through sustained effort.",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "strivers",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Below them were those who struggled but kept trying.",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "education",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "through education, ritual practice, and moral cultivation, any person could become virtuous",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "ritual practice",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "through education, ritual practice, and moral cultivation, any person could become virtuous",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "moral cultivation",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "through education, ritual practice, and moral cultivation, any person could become virtuous",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Confucian tradition",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "it would fracture the Confucian tradition after his death",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "moral example",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He consistently overestimated the power of moral example.",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "virtue of the gentleman",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The virtue of the gentleman is like the wind; the virtue of the small man is like grass.",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "ren",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "ren (humaneness, benevolence)",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "ritual propriety",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "li (ritual propriety)",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "sacrificial vessels",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "the sacrificial vessels be placed exactly so",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "mourning garments",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "the mourning garments be worn for the precisely prescribed period",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "stable",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "a stable burned down in his absence",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "attentiveness to other people",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a quality of deep attentiveness to other people",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "cultural traditions",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "preserving cultural traditions",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Rectification of Names",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Kong Qiu's most distinctive political idea \u2014 the \"rectification of names\"",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "ren",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "which his philosophy of ren required when rulers failed their people",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "mandate to obey",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "then the mandate to obey him is weakened",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "social order",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "he was too invested in social order to endorse rebellion",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "institutional integrity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "It was a theory of institutional integrity rooted in his understanding of how trust works",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "the ancients",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "preserve and pass on the wisdom of the ancients",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "the rites",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Not wrong about the importance of the rites \u2014 he saw their power daily in his own life and in the lives of his students",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Not wrong about the value of virtue \u2014 he never doubted that",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "the ancient texts",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "He had transmitted the ancient texts \u2014 but texts were not governance",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "the Way",
+      "type": "concept",
+      "confidence": 0.88,
+      "passage_text": "\"My Way is finished,\" he said",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "sage ruler",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the qilin \u2014 a mythical creature associated with the appearance of a sage ruler",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "moral influence",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a sufficiently cultivated person could, through moral influence alone, transform the political order",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "other states",
+      "type": "place",
+      "confidence": 0.7,
+      "passage_text": "The other states were still at war",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Kong Qiu's mother",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "His relationship with his mother was formative but is recorded only in its outlines.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Kong Qiu's wife",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "He married, had a son and a daughter, and divorced his wife \u2014 or she left him, the sources are unclear.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Kong Qiu's daughter",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "He married, had a son and a daughter, and divorced his wife",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Relational ethics",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "His entire philosophy was built around the cultivation of relationships \u2014 between ruler and subject, father and son, husband and wife, elder brother and younger brother, friend and friend.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Patriarchal norms",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "His attitude toward women, insofar as it can be reconstructed, was shaped by the patriarchal norms of his culture",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Ruler-subject relationship",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His entire philosophy was built around the cultivation of relationships \u2014 between ruler and subject, father and son, husband and wife, elder brother and younger brother, friend and friend.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Father-son relationship",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His entire philosophy was built around the cultivation of relationships \u2014 between ruler and subject, father and son, husband and wife, elder brother and younger brother, friend and friend.",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Zilu",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Zilu found the resignation infuriating \u2014 he wanted the Master to fight.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "habituation to rejection",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He had habituated to rejection to the point where it no longer wounded him acutely \u2014 but the habituation itself had changed him",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "persistence-without-hope",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "he understood that Kong Qiu's persistence-without-hope was both a virtue and a loss",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "emotional habituation pattern",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The pattern of rejection that defined Kong Qiu's wandering years provides a rare longitudinal record of how a consistent stimulus \u2014 the experience of being turned away by a ruler \u2014 shaped and reshaped his responses over time.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "wandering years",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "By the time he was in his fifties, during the early wandering years, the response had shifted.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "junzi",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The concept of the junzi \u2014 the \"gentleman\" or \"exemplary person\"",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "ren",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "through the cultivation of ren and the practice of li",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "emotional regulation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The junzi was, in essence, a theory of emotional regulation embedded in a moral framework",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "moral achievement",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Kong Qiu's most revolutionary move was to redefine it as a term of moral achievement",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "aristocratic birth",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The word originally meant \"son of a lord,\" a term of aristocratic birth",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Duke of Zhou",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "dreaming of the Duke of Zhou \u2014 the legendary regent who had established the institutions of the Zhou Dynasty",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the rightful king",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "who had governed wisely and then voluntarily returned power to the rightful king",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the Way of Zhou",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his mission to restore the Way of Zhou",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "governance through virtue",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "that there might come a ruler like the Duke who would govern through virtue",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the rites",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "who would implement the rites with genuine feeling",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the texts",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "He did not stop editing the texts",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "the age of sages",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "that the age of sages was truly over",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "loss of faith",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "This was Kong Qiu's version of a loss of faith",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "junzi",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Vessels are useful, but a junzi should be more than useful.",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "self-cultivation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "that Zigong's social fluency might be a substitute for the deeper work of self-cultivation",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "the cultivated person",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that his vision of the cultivated person was achievable",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "teaching philosophy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "everything Kong Qiu's philosophy said should not matter",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "student-teacher relationship",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The relationships between Kong Qiu and his students were not interchangeable.",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "ren",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "This was ren at its most basic: the capacity to be moved by another person's situation.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "ancient sages",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "from the behaviour of the ancient sages, from the rites, from the quality of relationships",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "rites",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "from the behaviour of the ancient sages, from the rites, from the quality of relationships",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "care",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "His deepest moral conviction was the priority of care.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "fairness",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He ranked care above fairness, though he valued both.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "authority",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Authority mattered to him, but not as an end in itself.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "moral reasoning",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Kong Qiu's moral reasoning was not systematic in the way later philosophers would be systematic.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "the rites",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "He did not merely believe in the rites; he lived them, in the most physical and literal sense.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "temple",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "When he entered a temple, he hunched his body as if the space were too small for him",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "chaos",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Each correctly tied sash was a small act of defiance against chaos.",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "becoming real",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He called this process \"becoming real\" \u2014 the moment when the external performance and the internal reality merged",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the point at which virtue becomes character rather than conduct",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "ritual",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "He believed he had achieved this in some domains (ritual, music, physical deportment)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "music",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "He believed he had achieved this in some domains (ritual, music, physical deportment)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "physical deportment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He believed he had achieved this in some domains (ritual, music, physical deportment)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "patience",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "and not in others (patience, humility, the regulation of grief)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "humility",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "and not in others (patience, humility, the regulation of grief)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "the regulation of grief",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "and not in others (patience, humility, the regulation of grief)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "the empire",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "No one in the empire is willing to make me a teacher.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Way of the ancient kings",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the Way of the ancient kings was what people should follow, not the way of Kong Qiu",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "formal mourning rites",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "His students mourned him in the traditional manner \u2014 three years of formal mourning, the prescribed period for a teacher",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "state philosophy",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "his teachings became a state philosophy",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Chinese civilization",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "his name became synonymous with Chinese civilization itself",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Kong Qiu's grave",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "building a hut near Kong Qiu's grave and living there",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "pilgrimage site",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "his grave became a site of pilgrimage",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "teaching",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the characteristic precision that marked even his most emotional statements",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "intelligent ruler",
+      "type": "concept",
+      "confidence": 0.65,
+      "passage_text": "No intelligent ruler arises.",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "junzi",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "the work of becoming a junzi was intrinsically valuable",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "self-cultivation",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "he believed that self-cultivation was the highest human activity",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "social transformation",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "he believed that the purpose of self-cultivation was social transformation",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Mencius",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Mencius chose social engagement, arguing that the sage must act in the world",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Confucianism",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "The students who would build Confucianism after his death",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "the wandering",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "the fourteen years of wandering were not a failure but a continuous practice",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "the Duke of Zhou",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "The Duke of Zhou's institutions were important",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the ancient kings",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "he was passing on the wisdom of the ancient kings",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the ancient texts",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "What he transmitted was not the content of the ancient texts",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the Way",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He would have said that the influence should be attributed to the Way",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "ren",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that the tradition embodies ren",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the examined life",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a comprehensive vision of the examined life",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Confucian ritual",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "two and a half millennia of Confucian ritual",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "Confucian tradition",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "the existence of a Confucian tradition",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the ancient sages",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "By claiming to speak for the ancient sages",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "the ancient order",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "His claim to be merely restoring the ancient order",
+      "source_passage": "p-022"
+    }
+  ]
+}

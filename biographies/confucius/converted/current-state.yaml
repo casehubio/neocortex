@@ -1,0 +1,1010 @@
+type: current-state
+entries:
+- id: mood-0283
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during early-discipleship: Discovering Kong Qiu''s teaching;
+    experiencing being truly understood by a master; finding purpose through study
+    and self-cultivation in a supportive mentoring relationship'
+  timestamp: early-discipleship
+- id: mood-0284
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during the-wandering: Facing starvation and rejection alongside
+    Kong Qiu; sustained by reframing suffering as evidence of virtue; experiencing
+    external powerlessness while maintaining internal coherence'
+  timestamp: the-wandering
+- id: mood-0285
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during mature-discipleship: Deepening practice of Kong Qiu''s
+    teachings without complaint; experiencing Kong Qiu''s profound love and recognition;
+    living as exemplar of ren and cultivated personhood; some underlying tension from
+    being preferred student'
+  timestamp: mature-discipleship
+- id: mood-0286
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during early-student-years: Direct, energetic engagement with
+    Kong Qiu''s teaching; confidence in my own understanding; vigorous participation
+    in discussions. High arousal from intellectual sparring; sense of agency and strength.'
+  timestamp: early-student-years
+- id: mood-0287
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during the-wandering-years: Repeated rejection and hardship
+    eroded comfort but intensified commitment. High arousal from constant uncertainty
+    and danger; reduced dominance as external circumstances refused to yield to principle;
+    persistent pleasure from fidelity to Way despite suffering.'
+  timestamp: the-wandering-years
+- id: mood-0288
+  mood:
+    pleasure: 0.4
+    arousal: 0.85
+    dominance: 0.6
+  recent_context: 'Mood during tension-with-kong-qiu: Heated disagreements about compromise
+    and suffering; Kong Qiu''s sharp rebukes; my advocacy for practical concession.
+    High arousal from conflict; maintained dominance through principled opposition;
+    reduced pleasure from repeated failure to convince.'
+  timestamp: tension-with-kong-qiu
+- id: mood-0289
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during maturity-integrated-understanding: Deepened comprehension
+    of Kong Qiu''s methods; recognition that opposition itself was instruction. Mood
+    stabilized as reactive defensiveness transformed into philosophical understanding.
+    Maintained vigorous engagement but with greater acceptance of cosmic indifference.'
+  timestamp: maturity-integrated-understanding
+- id: mood-0290
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during early-discipleship (c. 520-510 BCE): Intellectually
+    energized by Kong Qiu''s individualized teaching; anxiety about his own inadequacy
+    relative to other disciples; eager to prove worth through practical action'
+  timestamp: early-discipleship (c. 520-510 BCE)
+- id: mood-0291
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during the-wandering (c. 497-484 BCE): High stress and activation
+    navigating dangerous states; elevated sense of agency through diplomatic success;
+    underlying discomfort with Kong Qiu''s despair and uncertainty about the Way'
+  timestamp: the-wandering (c. 497-484 BCE)
+- id: mood-0292
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during post-wandering-maturity (c. 480-479 BCE): Philosophical
+    ambivalence about virtue vs. practical engagement; emotional intensity around
+    Kong Qiu''s final illness; awareness of unresolved tensions in the relationship'
+  timestamp: post-wandering-maturity (c. 480-479 BCE)
+- id: mood-0293
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during mourning-period (c. 479-473 BCE): Withdrawn, contemplative,
+    ritualistic; six-year seclusion suggests both grief and attempt at symbolic rebalancing;
+    reduced arousal reflects resigned acceptance'
+  timestamp: mourning-period (c. 479-473 BCE)
+- id: mood-0294
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during early-learning-phase (age 15-25): Discovering that
+    virtue and proper conduct can elevate social position; energized by learning but
+    constrained by lack of institutional power; keenly observing social dynamics with
+    hope for personal advancement through moral cultivation.'
+  timestamp: early-learning-phase (age 15-25)
+- id: mood-0295
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during teaching-establishment-phase (age 30-50): Active teaching
+    and traveling with disciples; finding satisfaction in individualized pedagogy
+    and seeing students embody virtue; moderate dominance through influence over willing
+    students rather than administrative power.'
+  timestamp: teaching-establishment-phase (age 30-50)
+- id: mood-0296
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during political-frustration-phase (age 50-65): Difficulty
+    translating personal virtue into political influence; experiencing rejection and
+    siege conditions; retreating into ritual practice and music as intrinsic goods;
+    existential questioning about whether virtue''s value depends on recognition.'
+  timestamp: political-frustration-phase (age 50-65)
+- id: mood-0297
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during elder-consolidation-phase (age 65+): Reframing legacy
+    as transmission rather than creation; finding peace in embodied practice; accepting
+    that virtue''s transformation of society may be indirect and long-term; reduced
+    expectation of personal recognition.'
+  timestamp: elder-consolidation-phase (age 65+)
+- id: mood-0298
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1920-1925 (Early observation phase): Discovering patterns
+    in social conduct; energized by observation but constrained by lack of authority
+    to implement change'
+  timestamp: 1920-1925 (Early observation phase)
+- id: mood-0299
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1925-1935 (Active service and rejection phase): Attempting
+    to influence rulers; high stress from repeated rejection; awareness of mechanical
+    vs. virtuous ritual performance'
+  timestamp: 1925-1935 (Active service and rejection phase)
+- id: mood-0300
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1935-1945 (Wandering and teaching phase): Sustained
+    by teaching mission despite physical hardship; shifting from seeking political
+    power to exercising pedagogical influence'
+  timestamp: 1935-1945 (Wandering and teaching phase)
+- id: mood-0301
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1945-1950 (Late teaching and transmission phase): Resigned
+    acceptance of political failure; elevated sense of purpose through preservation
+    and transmission; rituals as legacy'
+  timestamp: 1945-1950 (Late teaching and transmission phase)
+- id: mood-0302
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Kong Qiu''s philosophical development (throughout life):
+    Engaged in active philosophical pursuit and moral teaching; sustained by meaningful
+    relationships (exemplified by Yan Hui) and moments of authentic ritual practice,
+    but constrained by the gap between ideal and actual governance; moderate sense
+    of agency tempered by external resistance to reform'
+  timestamp: Kong Qiu's philosophical development (throughout life)
+- id: mood-0303
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during Moments of exemplary ren practice: When form and feeling
+    align—when ritual is performed with genuine care and attentiveness to others;
+    experiencing and witnessing exemplars like Yan Hui embody this state; high satisfaction
+    but requires discipline to sustain'
+  timestamp: Moments of exemplary ren practice
+- id: mood-0304
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Confrontation with ritualistic emptiness or failed
+    governance: When ritual becomes mere external conformity without humaneness, or
+    when rulers govern without moral cultivation; activates critical urgency and moral
+    dissatisfaction; lower dominance reflects the asymmetry between moral insight
+    and political power'
+  timestamp: Confrontation with ritualistic emptiness or failed governance
+- id: mood-0305
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Kong Qiu''s early life in Lu (before 50s): Waiting
+    in relative obscurity, teaching, inheriting family narrative of lost greatness;
+    Lu represented both home and unfulfilled potential'
+  timestamp: Kong Qiu's early life in Lu (before 50s)
+- id: mood-0306
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Kong Qiu''s ministerial period in Lu (50s): Brief window
+    of institutional power and reform; finally translating ideals into action; high
+    engagement but precarious position'
+  timestamp: Kong Qiu's ministerial period in Lu (50s)
+- id: mood-0307
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Kong Qiu''s forced departure from Lu (early wandering):
+    Rationalized as principled withdrawal but experienced as exile; high agitation
+    mixed with defensive reframing; seeking validation elsewhere'
+  timestamp: Kong Qiu's forced departure from Lu (early wandering)
+- id: mood-0308
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during Kong Qiu''s late return to Lu (60s+): Homecoming without
+    full restoration; occasional consultation but no return to former influence; melancholic
+    acceptance of partial recognition'
+  timestamp: Kong Qiu's late return to Lu (60s+)
+- id: mood-0309
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during early-career (age 30-50): Active teaching, intellectual
+    confidence in governance philosophy, but frustrated by lack of political influence;
+    periods of hope when rulers showed interest, followed by disappointment upon rejection'
+  timestamp: early-career (age 30-50)
+- id: mood-0310
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during pre-wandering (age 50-55): Acute awareness of repeated
+    failures, erosion of confidence in personal understanding, mounting tension between
+    self-concept and external validation; heightened emotional arousal from cognitive
+    dissonance'
+  timestamp: pre-wandering (age 50-55)
+- id: mood-0311
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during the-wandering (age 55-68): Profound challenge to identity
+    and self-concept; loss of institutional role; physical hardship and social instability;
+    sustained period of reduced pleasure and minimal sense of control, though arousal
+    remains from existential threat'
+  timestamp: the-wandering (age 55-68)
+- id: mood-0312
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during late-career (age 68+): Return to teaching and textual
+    legacy; acceptance of limited direct political influence; focus shifts toward
+    individual moral education as sustainable contribution to eventual moral order;
+    reduced arousal but modest pleasure from transmission of philosophy'
+  timestamp: late-career (age 68+)
+- id: mood-0313
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during philosophical-development: Engaged in reconciling ritual
+    form with genuine moral sentiment; high cognitive activity and sense of purposeful
+    authority in constructing a coherent ethical system'
+  timestamp: philosophical-development
+- id: mood-0314
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during public-perception-phase: Confronting accusations of
+    formalism and rigidity; defensive yet determined to defend the necessity of li
+    despite misunderstanding'
+  timestamp: public-perception-phase
+- id: mood-0315
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during mature-synthesis: Confidence in the coherence of li-ren
+    integration; reduced anxiety as the framework proves functional for both individual
+    cultivation and social stability'
+  timestamp: mature-synthesis
+- id: mood-0316
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during concept-formation (Kong Qiu''s lifetime): The creative
+    tension of articulating an ideal that Kong Qiu himself strove toward but never
+    fully claimed to embody. High engagement with the problem; moderate confidence
+    due to the inherent impossibility of perfect realization.'
+  timestamp: concept-formation (Kong Qiu's lifetime)
+- id: mood-0317
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during post-formulation (legacy): Junzi as a stable ethical
+    framework offering guidance to others. The anxiety of incompleteness resolves
+    into the generative power of an aspirational ideal that shapes behavior across
+    generations.'
+  timestamp: post-formulation (legacy)
+- id: mood-0318
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Zhou Dynasty (founding era): The Duke of Zhou''s historical
+    moment: consolidating power through legitimacy rather than conquest, establishing
+    ritual frameworks, managing the anxiety of succession. High agency, purposeful
+    restraint.'
+  timestamp: Zhou Dynasty (founding era)
+- id: mood-0319
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Kong Qiu''s formative years (through dream period):
+    Aspiration toward the Duke''s model; reverence mixed with the frustration of living
+    in a degraded present. The Duke of Zhou as psychological ideal compensating for
+    experienced powerlessness.'
+  timestamp: Kong Qiu's formative years (through dream period)
+- id: mood-0320
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Kong Qiu''s later years (post-dream cessation): Acceptance
+    that the Duke of Zhou''s example has been internalized. Shift from seeking guidance
+    to embodying principles. Lower arousal reflects integration rather than longing.'
+  timestamp: Kong Qiu's later years (post-dream cessation)
+- id: mood-0321
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during During active pursuit (formative years): High engagement
+    in learning and teaching; moderate emotional reward from intellectual/spiritual
+    pursuit; awareness of powerlessness against material circumstances'
+  timestamp: During active pursuit (formative years)
+- id: mood-0322
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Crisis of faith (starvation, Yan Hui''s potential death):
+    Acute distress; heightened emotional intensity; vulnerability to despair; dependence
+    on reframing by trusted student'
+  timestamp: Crisis of faith (starvation, Yan Hui's potential death)
+- id: mood-0323
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Post-acceptance (integration phase): Resignation to
+    the Way''s logic; emotional stability through meaning-making; acceptance of limitation
+    within larger purpose'
+  timestamp: Post-acceptance (integration phase)
+- id: mood-0324
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during Confrontation with cosmic loss (qilin death): Profound
+    despair; the Way''s protective logic fails against evidence of universal suffering
+    and decline; existential crisis'
+  timestamp: Confrontation with cosmic loss (qilin death)
+- id: mood-0325
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during early-parenthood (c.551-540 BCE): Widowed, economically
+    precarious, managing relocation and child-rearing alone; high effort/vigilance,
+    constrained agency, sustained by pedagogical purpose'
+  timestamp: early-parenthood (c.551-540 BCE)
+- id: mood-0326
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during mid-life-instruction (c.540-520 BCE): Engaged in deliberate
+    cultural transmission; modest stability through teaching role; some autonomy within
+    confined social sphere'
+  timestamp: mid-life-instruction (c.540-520 BCE)
+- id: mood-0327
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during relational-ethics-deployment: When describing duties
+    of ruler to subject, father to son, husband to wife—the framework presents order,
+    moral coherence, and justification for existing hierarchies as aesthetically and
+    ethically beautiful.'
+  timestamp: relational-ethics-deployment
+- id: mood-0328
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during relational-ethics-tension: When confronted with the
+    contradiction between patriarchal norms and claims of ethical reciprocity—the
+    system experiences internal stress as its universalist pretensions collide with
+    its particularist structure.'
+  timestamp: relational-ethics-tension
+- id: mood-0329
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during early-discipleship: In Kong Qiu''s presence, stimulated
+    by personalized instruction that reveals my specific potential; alert to the gap
+    between who I am and who I might become; subordinate to the teacher''s wisdom
+    while gradually internalizing his vision'
+  timestamp: early-discipleship
+- id: mood-0330
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during peer-learning: Among peers like Zilu, Zigong, and Yan
+    Hui, navigating mutual influence; competitive self-awareness about relative progress
+    in virtue; collaborative yet evaluative dynamic'
+  timestamp: peer-learning
+- id: mood-0331
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during early-formation (551-479 BCE, Kong Qiu era): Founder
+    grappling with political marginalization, seeking influence through teaching;
+    tension between idealism and frustrated ambition; high intellectual energy but
+    limited institutional power'
+  timestamp: early-formation (551-479 BCE, Kong Qiu era)
+- id: mood-0332
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during early-elaboration (Mencius, ~372-289 BCE): Optimistic
+    reinterpretation of human nature; growing confidence in ethical universals; still
+    advocating for rulers but with clearer philosophical grounds'
+  timestamp: early-elaboration (Mencius, ~372-289 BCE)
+- id: mood-0333
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during realistic-systematization (Xunzi, ~310-235 BCE): Sobering
+    alternative vision emphasizing ritual discipline and social order; heightened
+    concern with governance and institutional stability; more pessimistic anthropology
+    but greater realism'
+  timestamp: realistic-systematization (Xunzi, ~310-235 BCE)
+- id: mood-0334
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during institutional-establishment (Han Dynasty onwards, ~200
+    BCE onwards): Tradition achieves state patronage and orthodoxy; ritual becomes
+    institutionalized; pleasure increases with legitimacy, but arousal decreases as
+    doctrine stabilizes; high dominance as state ideology'
+  timestamp: institutional-establishment (Han Dynasty onwards, ~200 BCE onwards)
+- id: mood-0335
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during method-in-practice: Active engagement with individual
+    students; confidence in diagnostic ability to match teaching to character; satisfaction
+    in bespoke moral instruction'
+  timestamp: method-in-practice
+- id: mood-0336
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during underlying-tension: Awareness that customization might
+    reinforce rather than remedy flaws; unexamined assumption that virtue acquisition
+    requires individual pathways'
+  timestamp: underlying-tension
+- id: mood-0337
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during early-wandering-years-1-4: Initial journeys driven
+    by hope and missionary zeal; high activation from pursuit of patronage; low dominance
+    as dependent on rulers'' receptivity; accompanied by loyal students creating sense
+    of purpose despite rejection.'
+  timestamp: early-wandering-years-1-4
+- id: mood-0338
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during mid-wandering-years-5-9: Sustained rejection accumulates;
+    emotional flatness punctuated by frustration; physical hardship (described in
+    memory [42]) compounds psychological strain; dominance further eroded by powerlessness;
+    focus increasingly inward toward students rather than external validation.'
+  timestamp: mid-wandering-years-5-9
+- id: mood-0339
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during late-wandering-years-10-13: Resignation to political
+    failure accompanies subtle shift in satisfaction; arousal decreases as acceptance
+    settles; modest recovery in dominance through redefinition of success as cultural
+    transmission; pleasure rises slightly through relationship depth with students
+    and emerging legacy awareness.'
+  timestamp: late-wandering-years-10-13
+- id: mood-0340
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during During Kong Qiu''s tenure: The Duke maintains comfort
+    and authority in Lu, but the presence of a principled minister creates subtle
+    friction and perhaps awareness of scrutiny regarding his conduct.'
+  timestamp: During Kong Qiu's tenure
+- id: mood-0341
+  mood:
+    pleasure: 0.85
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during During the dancing girls gift incident: The Duke indulges
+    fully in sensory pleasure and the prestige of a lavish gift, temporarily disengaged
+    from administrative concerns and perhaps unaware of or unconcerned with the disappointment
+    this causes his more idealistic associates.'
+  timestamp: During the dancing girls gift incident
+- id: mood-0342
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during post-political-disenchantment: Engaged in scholarly
+    curation work; pleasure comes from intellectual mastery and creating order from
+    fragmented sources; arousal sustained by purposeful activity; dominance reduced
+    compared to earlier political aspirations, but redirected toward cultural authority'
+  timestamp: post-political-disenchantment
+- id: mood-0343
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.55
+  recent_context: 'Mood during during-curation-projects: Active engagement with canonical
+    texts (Songs, Documents, Annals); sense of shaping cultural memory; satisfaction
+    from precision and interpretive control; moderate arousal from intellectual challenge;
+    dominance expressed through editorial authority over meaning-making'
+  timestamp: during-curation-projects
+- id: mood-0344
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during ongoing (project lifecycle): The project operates in
+    a sustained state of purposeful engagement. Pleasure derives from the labour of
+    transmission and the sight of wisdom taking root in students. Arousal remains
+    moderate—neither the frenzy of creation nor the passivity of mere copying, but
+    the focused attention of careful work. Dominance is tempered by explicit self-positioning
+    as servant to the ancients, though this positioning itself becomes a subtle form
+    of influence.'
+  timestamp: ongoing (project lifecycle)
+- id: mood-0345
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Teaching career (primary influence period): High satisfaction
+    from intellectual engagement and student relationships, but moderate dominance
+    due to lack of formal authority; persistent tension between personal fulfillment
+    and unfulfilled political ambitions'
+  timestamp: Teaching career (primary influence period)
+- id: mood-0346
+  mood:
+    pleasure: 0.35
+    arousal: 0.45
+    dominance: 0.4
+  recent_context: 'Mood during childhood-adolescence: Emotionally distant but dutiful
+    relationship with Kong Qiu; mother''s absence; awareness of not meeting exceptional
+    standards set by father and exemplified by Yan Hui. Mood characterized by anxious
+    compliance and muted affect.'
+  timestamp: childhood-adolescence
+- id: mood-0347
+  mood:
+    pleasure: 0.4
+    arousal: 0.35
+    dominance: 0.5
+  recent_context: 'Mood during maturation-adulthood: Established as dutiful but undistinguished;
+    internalized propriety and correct behavior; possible acceptance of limited role,
+    though underlying tension between duty performed and fulfillment unrealized.'
+  timestamp: maturation-adulthood
+- id: mood-0348
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during pre-classical-to-classical-chinese-philosophy: Self-cultivation
+    as concept is vibrant and contested—pursued earnestly by some, critiqued by others,
+    embedded within frameworks of human development. High arousal reflects active
+    philosophical debate; moderate pleasure from intrinsic value; moderate dominance
+    as no single voice dominates the discourse.'
+  timestamp: pre-classical-to-classical-chinese-philosophy
+- id: mood-0349
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Teaching years (c. 510-479 BCE): Fulfilled by transmission
+    and exemplary students, energized by pedagogical engagement and pursuit of the
+    Way, but constrained by lack of political influence and rulers'' resistance to
+    his vision.'
+  timestamp: Teaching years (c. 510-479 BCE)
+- id: mood-0350
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Wandering years (c. 496-484 BCE): High engagement and
+    purposefulness (seeking to teach rulers), but persistent frustration from rejection
+    and inability to implement vision. Dominant mood: missionary zeal meeting institutional
+    indifference.'
+  timestamp: Wandering years (c. 496-484 BCE)
+- id: mood-0351
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Later teaching (c. 484-479 BCE): Return to Lu; legacy-focused;
+    satisfaction from student excellence and text transmission; acceptance of limitations
+    but persistence in cultural influence through education rather than politics.'
+  timestamp: Later teaching (c. 484-479 BCE)
+- id: mood-0352
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during Active teaching phase (c. 350-290 BCE): Engaged in
+    dialogue with rulers and students; confidence in moral philosophy; frustration
+    with rulers who refuse to implement virtuous governance despite intellectual agreement'
+  timestamp: Active teaching phase (c. 350-290 BCE)
+- id: mood-0353
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during Philosophical consolidation: Reflective periods reconciling
+    Kong Qiu''s legacy with lived experience of human nature; satisfaction in developing
+    coherent doctrine; underlying tension between idealism and political reality'
+  timestamp: Philosophical consolidation
+- id: mood-0354
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 30s-40s (early rejection phase): Sharp emotional reactions
+    to rejection; surprise and indignation; still seeking validation from rulers;
+    high frustration, low agency'
+  timestamp: 30s-40s (early rejection phase)
+- id: mood-0355
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 50s (early wandering years): Response to rejection
+    becoming routinized; surprise diminishing; shifting focus to teaching and disciples;
+    moderate emotional volatility'
+  timestamp: 50s (early wandering years)
+- id: mood-0356
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 60s+ (late habituation phase): Qualitative psychological
+    shift; rejection no longer produces emotional turbulence; mastery through acceptance;
+    serene authority; intrinsic sense of purpose'
+  timestamp: 60s+ (late habituation phase)
+- id: mood-0357
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.6
+  recent_context: 'Mood during conceptual-expression: The concept embodies contemplative
+    engagement with meaning-making, meditative study, and reciprocal understanding.
+    High pleasure from relational knowing; moderate arousal from disciplined pursuit;
+    moderate dominance reflecting partnership rather than control.'
+  timestamp: conceptual-expression
+- id: mood-0358
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during editorial-engagement: Active engagement in curation
+    and arrangement; exercising meticulous control over what is preserved and how
+    it is ordered; sense of meaningful work aligned with deeper pedagogical purpose'
+  timestamp: editorial-engagement
+- id: mood-0359
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during post-political-reorientation: Purposeful shift from
+    direct governance to textual authority; initial resignation to limited scope reframed
+    as deliberate commitment to enduring influence through canonical preservation'
+  timestamp: post-political-reorientation
+- id: mood-0360
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during During pursuit of political authority: High ambition
+    and energy directed toward seeking official position, but constrained by the tension
+    between idealistic vision and pragmatic acceptance of compromise; moderate dominance
+    reflecting ongoing frustration with lack of actual power despite influential ideas.'
+  timestamp: During pursuit of political authority
+- id: mood-0361
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during In teaching role (actual influence gained): Greater
+    contentment through direct mentorship and observable impact on students; lower
+    arousal as this role provided stability and meaning; moderate dominance through
+    pedagogical authority and moral influence.'
+  timestamp: In teaching role (actual influence gained)
+- id: mood-0362
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during conceptual-construction: Kong Qiu developing the father-son
+    relationship as the cornerstone of relational ethics; high confidence in hierarchical
+    clarity, moderate tension from need to defend against alternative relational models'
+  timestamp: conceptual-construction
+- id: mood-0363
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during lived-exemplification: Kong Li embodying the father-son
+    relationship in practice; constraint from rigid role expectations, strain from
+    integrating this model with other relational demands (spousal, peer)'
+  timestamp: lived-exemplification
+- id: mood-0364
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during care-as-active-practice: When care is enacted through
+    teaching, mentorship, or response to others'' needs. High pleasure from meaningful
+    connection; moderate arousal from the demands of genuine attentiveness; tempered
+    dominance due to responsiveness to others'' situations rather than assertion of
+    control.'
+  timestamp: care-as-active-practice
+- id: mood-0365
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during care-in-conflict: When care for one person contradicts
+    fair treatment of others. Low pleasure from internal conflict; high arousal from
+    the intensity of the competing commitments; low dominance due to being pulled
+    in multiple directions without clear resolution.'
+  timestamp: care-in-conflict
+- id: mood-0366
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during early-life (rented dwelling phase): Displacement from
+    family compound to urban rented space; mother''s relocation decision; socially
+    marginal but intellectually active'
+  timestamp: early-life (rented dwelling phase)
+- id: mood-0367
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during mature-years (teaching and transmission): Qufu as center
+    of philosophical activity; students gathered; ritual and teaching practices established;
+    sense of purpose and authority'
+  timestamp: mature-years (teaching and transmission)
+- id: mood-0368
+  mood:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during final-years (decline and death): Physical confinement
+    to home; weakening body; routine maintenance; awareness of mortality; legacy crystallizing'
+  timestamp: final-years (decline and death)
+- id: mood-0369
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during post-mortem (pilgrimage era): Qufu transformed into
+    sacred site; teachings canonized; grave becomes center of veneration; maximum
+    cultural influence despite physical absence'
+  timestamp: post-mortem (pilgrimage era)
+- id: mood-0370
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 1046-771 BCE (Early Zhou): Consolidating power after
+    conquest; establishing the Mandate of Heaven ideology; Duke of Zhou''s regency
+    and institutional innovations creating a sense of purposeful expansion.'
+  timestamp: 1046-771 BCE (Early Zhou)
+- id: mood-0371
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 771-476 BCE (Spring and Autumn Period decline): Fragmentation
+    of central authority; rise of feudal states; the Zhou as institution losing political
+    control but gaining spiritual/ideological weight through memory and teaching.'
+  timestamp: 771-476 BCE (Spring and Autumn Period decline)
+- id: mood-0372
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during Post-dissolution (476 BCE onwards): Paradoxically strengthened
+    through absence—the Zhou becomes an intellectual referent, inspiring Confucian
+    revival and state legitimacy claims across dynasties.'
+  timestamp: Post-dissolution (476 BCE onwards)
+- id: mood-0373
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during During active teaching (551-479 BCE estimated): Engaged
+    in transmitting virtue to devoted students like Yan Hui; sense of pedagogical
+    purpose despite lack of political influence. High engagement but constrained agency.'
+  timestamp: During active teaching (551-479 BCE estimated)
+- id: mood-0374
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during During the thirteen-year wandering (542-529 BCE estimated):
+    Confronting existential challenge to self-concept and life direction; rejected
+    by multiple rulers; profound questioning of whether virtue without political implementation
+    has meaning. High distress, low control.'
+  timestamp: During the thirteen-year wandering (542-529 BCE estimated)
+- id: mood-0375
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Post-wandering consolidation (after 529 BCE estimated):
+    Reoriented virtue toward internal transmission and character exemplification rather
+    than political reform. Acceptance of limited scope but deeper philosophical coherence.'
+  timestamp: Post-wandering consolidation (after 529 BCE estimated)
+- id: mood-0376
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Kong Qiu''s teaching era (551-479 BCE): Engaged intellectual
+    work addressing social decay, but constrained by institutional resistance and
+    lack of political adoption of reforms.'
+  timestamp: Kong Qiu's teaching era (551-479 BCE)
+- id: mood-0377
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during early-career (age 30-50): Active courtship of rulers;
+    each rejection carries acute emotional weight; oscillation between hope and despair;
+    high emotional volatility in response to patronage decisions'
+  timestamp: early-career (age 30-50)
+- id: mood-0378
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during middle-career (age 50-65): Progressive habituation
+    setting in; rejection begins to lose its affective sting; emotional arousal declines;
+    sense of agency shifts from outcome-focused to process-focused'
+  timestamp: middle-career (age 50-65)
+- id: mood-0379
+  mood:
+    pleasure: 0.15
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during late-career (age 65+): Habituation complete; rejection
+    no longer triggers acute distress; persistence continues from habit rather than
+    hope; emotional flatness accompanies sustained effort; dominance increases through
+    acceptance of powerlessness'
+  timestamp: late-career (age 65+)
+- id: mood-0380
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Active political pursuit: High engagement in seeking
+    governance roles; frustration and tension from repeated rejection; low actual
+    political power despite sustained effort'
+  timestamp: Active political pursuit
+- id: mood-0381
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during Post-rejection cultural phase: Shift to cultural curation
+    and moral teaching; recovered agency through reframing; increased perceived influence
+    and legacy-building; reduced acute distress'
+  timestamp: Post-rejection cultural phase
+- id: mood-0382
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Later life (post-political-rejection): Engaged in self-directed
+    pursuits (editing, teaching, ritual) with high autonomy despite political marginalization.
+    Pleasure derived from meaningful activity and disciplined mastery rather than
+    external recognition. Low arousal reflects acceptance of circumstances; high dominance
+    reflects active authorship of one''s remaining life.'
+  timestamp: Later life (post-political-rejection)
+- id: mood-0383
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during general: The concept itself reflects idealism and confidence
+    in the power of virtue, though grounded in repeated personal disappointment with
+    actual rulers'' receptiveness'
+  timestamp: general
+- id: mood-0384
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during conceptual-framework-development: Kong Qiu actively
+    constructing relational ethics; high confidence in hierarchical models; some tension
+    when confronting non-hierarchical bonds'
+  timestamp: conceptual-framework-development
+- id: mood-0385
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during early-career (pre-50s): Rejection produces acute emotional
+    dysregulation; persistence is driven by hope and anxiety about failure rather
+    than acceptance.'
+  timestamp: early-career (pre-50s)
+- id: mood-0386
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during late-career (60s-onwards): Rejection is emotionally
+    inert; persistence continues from existential commitment rather than emotional
+    investment. A quieter, more autonomous agency emerges.'
+  timestamp: late-career (60s-onwards)
+- id: mood-0387
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during later years (post-age-of-sages): Spiritual communion
+    with the Duke of Zhou has ceased; dreams no longer arrive. Fifty years of devoted
+    cultivation have not brought the anticipated restoration of social order or personal
+    vindication. The gap between inner moral achievement and outer circumstances widens.'
+  timestamp: later years (post-age-of-sages)
+- id: mood-0388
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during phase-of-pursuit: Engaged in systematic self-cultivation
+    through ritual; moderate satisfaction from disciplined practice; lower dominance
+    reflects orientation toward external standards (virtue, propriety) rather than
+    self-assertion; arousal sustained by ongoing effort and intention'
+  timestamp: phase-of-pursuit

@@ -1,0 +1,731 @@
+type: belief
+entries:
+- id: concept-merit-recognition
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 1046 BCE~
+  description: merit recognition
+- id: concept-theory-of-knowledge
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: UNKNOWN~
+  description: theory of knowledge
+  associations:
+  - entity_ref: understanding as relationship
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: learning as intimacy
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-understanding-as-relationship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.1
+  valid_from: UNKNOWN~
+  description: understanding as relationship
+- id: concept-learning-as-intimacy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: UNKNOWN~
+  description: learning as intimacy
+  associations:
+  - entity_ref: understanding as relationship
+    edge_type: exemplifies
+    confidence: null
+- id: concept-confucian-tradition
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.5
+  valid_from: YYYY~
+  description: Confucian tradition
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: inspired-by
+    confidence: null
+- id: concept-socratic-method
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: YYYY~
+  description: Socratic method
+- id: concept-self-deception
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: YYYY~
+  description: self-deception
+- id: concept-principled-withdrawal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: UNKNOWN
+  description: principled withdrawal
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: embodies
+    confidence: null
+- id: concept-personal-virtue
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: YYYY~
+  description: Personal Virtue
+  associations:
+  - entity_ref: Yan Hui
+    edge_type: exemplifies
+    confidence: null
+- id: concept-moral-order
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: YYYY~
+  description: Moral Order
+- id: concept-heaven
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.7
+  valid_from: YYYY~
+  description: Heaven
+- id: concept-the-way-of-the-ancient-kings
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: YYYY~
+  description: the Way of the ancient kings
+  associations:
+  - entity_ref: Kong Qiu's teaching project
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: embodied-by
+    confidence: null
+  - entity_ref: Yan Hui
+    edge_type: exemplifies
+    confidence: null
+- id: concept-refined-humanity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: YYYY~
+  description: refined humanity
+- id: concept-proper-feeling
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.75
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: YYYY~
+  description: proper feeling
+- id: concept-well-lived-life
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: YYYY~
+  description: well-lived life
+- id: concept-sages
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 500~
+  description: sages
+  associations:
+  - entity_ref: human nature question
+    edge_type: evidence-for
+    confidence: null
+  - entity_ref: Develop a coherent theory of human nature and moral development
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Demonstrate that virtue can be acquired rather than innate
+    edge_type: opposes
+    confidence: null
+- id: concept-learners
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 500~
+  description: learners
+  associations:
+  - entity_ref: Achieve personal virtue through sustained moral effort
+    edge_type: exemplifies
+    confidence: null
+- id: concept-strivers
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 500~
+  description: strivers
+  associations:
+  - entity_ref: Achieve personal virtue through sustained moral effort
+    edge_type: exemplifies
+    confidence: null
+- id: concept-education
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 500~
+  description: education
+  associations:
+  - entity_ref: Cultivate students into virtuous learners and practitioners
+    edge_type: contributes-to
+    confidence: null
+- id: concept-moral-example
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 500~
+  description: moral example
+  associations:
+  - entity_ref: Guide rulers toward virtuous conduct to cascade morality through society
+    edge_type: contributes-to
+    confidence: null
+- id: concept-virtue-of-the-gentleman
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 500~
+  description: virtue of the gentleman
+  associations:
+  - entity_ref: moral example
+    edge_type: exemplifies
+    confidence: null
+- id: concept-human-nature-question
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 500~
+  description: human nature question
+  associations:
+  - entity_ref: gap between understanding and practice
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-gap-between-understanding-and-practice
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 500~
+  description: gap between understanding and practice
+- id: concept-li
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: 551~
+  description: li
+  associations:
+  - entity_ref: ren
+    edge_type: requires
+    confidence: null
+  - entity_ref: formalism
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Preserve social order while advancing moral accountability
+    edge_type: requires
+    confidence: null
+- id: concept-ren
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 551~
+  description: ren
+  associations:
+  - entity_ref: li
+    edge_type: requires
+    confidence: null
+  - entity_ref: Critique rulers who fail to govern virtuously
+    edge_type: requires
+    confidence: null
+- id: concept-ritual-propriety
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: 551~
+  description: ritual propriety
+- id: concept-cultural-traditions
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 551~
+  description: cultural traditions
+- id: concept-formalism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 551~
+  description: formalism
+- id: concept-rectification-of-names
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 500~
+  description: Rectification of Names
+  associations:
+  - entity_ref: institutional integrity
+    edge_type: contributes-to
+    confidence: null
+- id: concept-institutional-integrity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: 500~
+  description: institutional integrity
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: created-by
+    confidence: null
+- id: concept-social-order
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 500~
+  description: social order
+- id: concept-mandate-to-obey
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: 500~
+  description: mandate to obey
+- id: concept-sage-ruler
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 500~
+  description: sage ruler
+- id: concept-moral-influence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: 500~
+  description: moral influence
+  associations:
+  - entity_ref: Transform the political order through virtuous rulership
+    edge_type: enables
+    confidence: null
+- id: concept-the-ancients
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 1000~
+  description: the ancients
+  associations:
+  - entity_ref: the ancient texts
+    edge_type: created-by
+    confidence: null
+- id: concept-qilin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: 400~
+  description: qilin
+- id: concept-relational-ethics
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: YYYY~
+  description: relational ethics
+  associations:
+  - entity_ref: ruler-subject relationship
+    edge_type: embodies
+    confidence: null
+  - entity_ref: father-son relationship
+    edge_type: embodies
+    confidence: null
+  - entity_ref: husband-wife relationship
+    edge_type: embodies
+    confidence: null
+  - entity_ref: brother-brother relationship
+    edge_type: embodies
+    confidence: null
+  - entity_ref: friend-friend relationship
+    edge_type: embodies
+    confidence: null
+- id: concept-patriarchal-norms
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.5
+  valid_from: YYYY~
+  description: patriarchal norms
+  associations:
+  - entity_ref: relational ethics
+    edge_type: contradicts
+    confidence: null
+- id: concept-ruler-subject-relationship
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: YYYY~
+  description: ruler-subject relationship
+- id: concept-father-son-relationship
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: YYYY~
+  description: father-son relationship
+  associations:
+  - entity_ref: husband-wife relationship
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Kong Qiu's students
+    edge_type: created-by
+    confidence: null
+- id: concept-husband-wife-relationship
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.1
+    dominance: -0.2
+  valid_from: YYYY~
+  description: husband-wife relationship
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: created-by
+    confidence: null
+- id: concept-brother-brother-relationship
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.0
+    dominance: -0.1
+  valid_from: YYYY~
+  description: brother-brother relationship
+- id: concept-friend-friend-relationship
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: YYYY~
+  description: friend-friend relationship
+- id: concept-habituation-to-rejection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: -0.5
+    dominance: 0.2
+  valid_from: YYYY~
+  description: habituation to rejection
+  associations:
+  - entity_ref: persistence-without-hope
+    edge_type: contributes-to
+    confidence: null
+- id: concept-persistence-without-hope
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: -0.4
+    dominance: 0.5
+  valid_from: YYYY~
+  description: persistence-without-hope
+- id: concept-junzi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 500~
+  description: junzi
+  associations:
+  - entity_ref: emotional regulation
+    edge_type: embodies
+    confidence: null
+  - entity_ref: moral achievement
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve balance and contextual responsiveness across all domains
+    edge_type: exemplifies
+    confidence: null
+- id: concept-emotional-regulation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: -0.2
+    dominance: 0.3
+  valid_from: 500~
+  description: emotional regulation
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: motivated-by
+    confidence: null
+- id: concept-moral-achievement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 500~
+  description: moral achievement
+- id: concept-governance-through-virtue
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: -0.1
+  valid_from: 1046~
+  description: governance through virtue
+- id: concept-the-age-of-sages
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 1046~
+  description: the age of sages
+- id: concept-loss-of-faith
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: -0.4
+    dominance: -0.6
+  valid_from: 490~
+  description: loss of faith
+  associations:
+  - entity_ref: the age of sages
+    edge_type: caused-by
+    confidence: null
+- id: concept-self-cultivation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 500~
+  description: self-cultivation
+  associations:
+  - entity_ref: junzi
+    edge_type: contributes-to
+    confidence: null
+- id: concept-care
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: YYYY~
+  description: care
+  associations:
+  - entity_ref: ren
+    edge_type: embodies
+    confidence: null
+  - entity_ref: fairness
+    edge_type: contradicts
+    confidence: null
+- id: concept-fairness
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: YYYY~
+  description: fairness
+  associations:
+  - entity_ref: care
+    edge_type: opposes
+    confidence: null
+- id: concept-moral-reasoning
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: YYYY~
+  description: moral reasoning
+- id: concept-authority
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: YYYY~
+  description: authority
+  associations:
+  - entity_ref: Establish that authority carries mutual obligations rather than unilateral
+      power
+    edge_type: associated-with
+    confidence: null
+- id: concept-rites
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: YYYY~
+  description: rites
+  associations:
+  - entity_ref: Develop relational, context-dependent moral reasoning grounded in
+      exemplars rather than abstract principles
+    edge_type: contributes-to
+    confidence: null
+- id: concept-loyalty
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: YYYY~
+  description: loyalty
+  associations:
+  - entity_ref: care
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Make loyalty conditional on sustained moral integrity of the recipient
+    edge_type: associated-with
+    confidence: null
+- id: concept-chaos
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: YYYY~
+  description: chaos
+- id: concept-becoming-real
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.4
+    dominance: 0.7
+  valid_from: YYYY~
+  description: becoming real
+- id: concept-physical-deportment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.65
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: YYYY~
+  description: physical deportment
+  associations:
+  - entity_ref: ritual practice
+    edge_type: embodies
+    confidence: null
+- id: concept-patience
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: -0.3
+    dominance: 0.3
+  valid_from: YYYY~
+  description: patience
+- id: concept-humility
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: YYYY~
+  description: humility
+- id: concept-the-regulation-of-grief
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.6
+    dominance: 0.2
+  valid_from: YYYY~
+  description: the regulation of grief
+- id: concept-the-contradiction-between-self-cultivation-and-social-transf
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.9
+    dominance: -0.1
+  valid_from: 551~
+  description: the contradiction between self-cultivation and social transformation
+- id: concept-the-examined-life
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 500~
+  description: the examined life
+  associations:
+  - entity_ref: the ancient order
+    edge_type: contradicts
+    confidence: null
+- id: concept-the-ancient-order
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1000~
+  description: the ancient order

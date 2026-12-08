@@ -1,0 +1,665 @@
+type: personality-profile
+entries:
+- id: personality-kong-qiu
+  entity_ref: Kong Qiu
+  frameworks:
+    ocean:
+      openness: 0.78
+      conscientiousness: 0.92
+      extraversion: 0.62
+      agreeableness: 0.71
+      neuroticism: 0.68
+      evidence: 'Openness (0.78): Kong Qiu actively explores novel ideas about governance,
+        knowledge as relationship, and innovative pedagogy; seeks mastery of ancient
+        texts and rites; develops unconventional learning methodologies. However,
+        he is also motivated to ''construct a stable, ordered world through understanding
+        ancient traditions,'' suggesting preference for established wisdom over radical
+        novelty. Conscientiousness (0.92): Extraordinary self-discipline evidenced
+        by decades of systematic study of texts, music, and rites; practices ''daily
+        self-examination for honesty and integrity''; meticulous attention to ritual
+        execution; relentless pursuit of mastery; willingness to endure thirteen years
+        of wandering rather than compromise principles; editorial work refining ancient
+        texts. Extraversion (0.62): Moderate-to-high extraversion shown by active
+        teaching practice with hundreds of students, deliberate pedagogical engagement,
+        and pursuit of political authority requiring public action. However, also
+        shows reflective, internal processing (''Achieve self-knowledge and understand
+        one''s own motivations''); experiences profound internal grief privately.
+        Agreeableness (0.71): Demonstrates cooperation with students, flexibility
+        in individualized teaching approaches, emphasis on ''relationship and intimacy''
+        in learning. Yet also shows competitive drive in intellectual sparring with
+        Zilu, rigid adherence to principles despite rejection, and willingness to
+        critique authority (Duke of Lu''s attention to dancing girls). Neuroticism
+        (0.68): Significant emotional reactivity evidenced by: unrestrained weeping
+        upon Yan Hui''s death; visceral discarding of pickled meat upon learning of
+        Zilu''s death; existential crisis when interpreting qilin''s death as symbolic
+        failure; despair during wandering years; destabilization following loss of
+        key students. However, maintains functional resilience and returns to productive
+        activity (editing texts in later life).'
+      confidence: 0.85
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'INTJ (Architect): Ni-Te pattern evidenced by: (1) Dominant Ni: Kong
+        Qiu synthesizes disparate observations into singular comprehensive vision
+        of virtuous governance and human development; interprets recurring dreams
+        of Duke of Zhou as spiritual connection to ancient wisdom; develops coherent
+        philosophical framework integrating ritual, music, texts, and moral self-cultivation
+        into unified system; sees ''gaps between students'' stated beliefs and actual
+        behavior'' by intuitively grasping underlying patterns. (2) Auxiliary Te:
+        Systematic, methodical approach to mastery (''Master ancient rites, music,
+        and texts through systematic deep study''); creates ''individualized teaching
+        method''; implements judicial reform with organizational logic; editorial
+        work on canonical texts; organized state-to-state wandering seeking ruler
+        implementation of governance theory. (3) Tertiary Fi: Deep personal values
+        driving all action (''Distinguish virtue from mere status or recognition'');
+        refuses to compromise principles despite decades of rejection; emotional investment
+        in students (Yan Hui as ''kindred spirit''; disproportionate reaction to Zilu''s
+        pressure). (4) Inferior Se: Limited engagement with present-moment sensory
+        experience; philosophical crisis when confronted with immediate reality of
+        students dying and rulers ignoring proposals; visceral, non-rational response
+        to Zilu''s death suggests Se-inferior breaking through under extreme stress.
+        Not ENTJ (would show more directive action and faster institutional implementation);
+        not INTP (lacks exploratory multiplicity in ideas—Kong Qiu converges on singular
+        coherent system); not INFJ (Fe auxiliary would prioritize group harmony; Kong
+        Qiu prioritizes principle over harmony).'
+      confidence: 0.88
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant Ni: Synthesizes ancient Zhou wisdom, observed human behavior,
+        and ritual practice into singular overarching vision of virtue-based governance
+        and human development. Interprets symbolic patterns (''qilin death as symbolic
+        death of possibility''); grasps underlying essence of texts through relationship
+        with authors'' minds; predicts Zilu''s death with certainty based on character
+        pattern recognition; recognizes Yan Hui as manifestation of his teaching theory—seeing
+        the universal in the particular individual.'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary Te: Systematic methodical approach (''Master ancient rites,
+        music, and texts through systematic deep study''); creates ordered, logical
+        ''individualized teaching method'' tailored to character types (caution for
+        reckless Zilu, boldness for timid student); implements judicial reform emphasizing
+        logical rehabilitation over retribution; organizes editorial work on canonical
+        texts; builds coherent philosophical framework with explicit principles and
+        testable methods.'
+    - function: fi
+      weight: 0.18
+      evidence: 'Tertiary Fi: Deeply held personal values driving all pursuit (''Pursue
+        virtue,'' ''distinguish virtue from mere status''); refuses compromise despite
+        decades of rejection and students'' suffering; visceral emotional responses
+        to value violation (discarding pickled meat after Zilu''s death); profound
+        love for Yan Hui as kindred spirit sharing values; teaching philosophy centered
+        on authentic transformation of character rather than external achievement.'
+    - function: se
+      weight: 0.08
+      evidence: 'Inferior Se: Limited present-moment awareness shown by philosophical
+        shock when confronted with immediate reality (rulers'' repeated rejection,
+        students'' deaths, starvation during wandering); visceral, uncontrolled bodily
+        responses under extreme stress (unrestrained weeping, irrational meat-discarding)
+        suggest Se-inferior breaking through; crisis when theory fails to match observable
+        reality.'
+    - function: ne
+      weight: 0.08
+      evidence: 'Minimal Ne: Does not generate multiple competing possibilities or
+        explore alternative paradigms; instead converges on single unified system;
+        rejects flexibility in principle (''insisted on maintaining principles'' vs.
+        Zilu''s advocacy for compromise); historical focus on Zhou precedent rather
+        than imagining novel futures.'
+    - function: si
+      weight: 0.05
+      evidence: 'Minimal Si: Limited reliance on immediate sensory detail or habitual
+        patterns; instead focuses on abstract principles and inner understanding;
+        though studies ''ancient traditions'' and ''established patterns,'' does so
+        through conceptual understanding rather than embodied sensory recreation.'
+    - function: fe
+      weight: 0.03
+      evidence: 'Minimal Fe: Does not prioritize group harmony or social consensus;
+        insists on principle over accommodation; comfortable challenging authority
+        (Duke of Lu); maintains solitary conviction despite social rejection; teaches
+        through discomfort and critique rather than social smoothing.'
+    - function: ti
+      weight: 0.01
+      evidence: 'Minimal Ti: Does not build internal logical systems independent of
+        external criteria or pursue analytical consistency for its own sake; philosophical
+        framework always grounded in relationship and virtue (Te+Fi) rather than pure
+        logical exploration.'
+    enneagram:
+      type: type-1
+      wing: 1w9
+      evidence: 'Type-1 (Reformer): Kong Qiu is fundamentally motivated by desire
+        to be right, to improve the world through virtue, and to restore proper order.
+        Core drivers: ''Understand and codify the principles of proper social conduct'';
+        ''Construct a stable, ordered world through understanding ancient traditions'';
+        ''Prove that virtue-based governance is effective.'' Demonstrates classic
+        Type-1 internal critic, perfectionism in ritual execution (''Achieve mastery
+        through perfect execution of small tasks''), and moral indignation at corruption
+        (Duke of Lu abandoning court for dancing girls; anger at rulers'' moral failures).
+        Type-1 reformist energy visible in judicial reform, standardization of texts,
+        and pedagogical mission to transform society through individual virtue. Type-1
+        shadow manifest in: repeated failures leading to deep resentment (''rulers
+        are the very people most capable of spreading virtue yet refuse''); harsh
+        self-judgment when philosophy fails to prevent students'' deaths; self-righteousness
+        in maintaining principles despite rejection. Wing-9 (not 1w2): The wing leans
+        toward withdrawal and peaceful acceptance rather than aggressive persuasion.
+        Evidence: accepts rejection without sustained public confrontation; redirects
+        energy to quiet editorial work rather than continued aggressive political
+        pursuit; teaches through gentle individualization rather than forceful doctrine;
+        grief-stricken acceptance (''Heaven itself abandoned me'') rather than angry
+        denunciation; chooses isolation with principles intact over compromise for
+        connection. The 1w9 combination explains both Kong Qiu''s rigidity on principle
+        and his retreat into contemplative work when external reform proves impossible.'
+      confidence: 0.89
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: influence
+      evidence: 'Primary Conscientiousness-DISC: Kong Qiu''s dominant pattern emphasizes
+        accuracy, systematic methodology, quality, and precision. Evidence: ''Master
+        ancient rites, music, and texts through systematic deep study''; meticulous
+        attention to ritual detail; ''Achieve mastery through perfect execution of
+        small tasks''; judicial reform emphasizing careful rehabilitation logic; editorial
+        curation of texts; daily self-examination practice for honesty and integrity;
+        concern for getting ideas right before implementation (''Distinguish virtue
+        from mere status or recognition''). Values competence, reliability, and correct
+        understanding over rapid action or impression management. Secondary Influence:
+        Kong Qiu''s teaching practice, student engagement, and pursuit of political
+        authority show secondary Influence traits. Evidence: active teaching with
+        hundreds of students; individualized pedagogical approach adapting to each
+        student''s character; ''Democratize access to knowledge regardless of wealth
+        or social status''; collaborative relationship-based learning; persuasive
+        articulation of governance philosophy to multiple rulers (even if rejected);
+        ability to inspire deep loyalty in students like Yan Hui and Zilu. However,
+        Influence is secondary because Kong Qiu prioritizes correctness and principle
+        (Conscientiousness-DISC) over maintaining relationships or social harmony—willing
+        to alienate rulers through principle, creates discomfort through targeted
+        critique, maintains uncompromising positions despite relational cost. Not
+        primary Dominance (seeks principle and correctness over control/results; accepts
+        repeated failure without aggressive dominance response; collaborative with
+        students rather than directive). Not primary Steadiness (too restless with
+        intellectual challenge; initiates reform and upheaval; uncomfortable with
+        status quo that violates principle).'
+      confidence: 0.84
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: plant
+      evidence: 'Primary Monitor-Evaluator: Kong Qiu''s core contribution pattern
+        involves strategic evaluation, discernment, and accurate judgment. Evidence:
+        ''sees all options and judges accurately''—Kong Qiu ''Understand and reveal
+        gaps between students'' stated beliefs and actual behavior''; predicts Zilu''s
+        death with certainty; recognizes Yan Hui as living proof of theory; accurately
+        judges each student''s character and needs for differentiated teaching. ''Sober,
+        strategic, discerning'' applies: navigates political landscape with awareness
+        of realistic constraints; withdraws from Lu when political reform proves impossible;
+        accepts reality of thirty-year wait for ministerial position; recognizes that
+        rulers will not implement virtue-based governance. Avoids overcommitment or
+        false optimism—experiences philosophical crisis when theory fails external
+        reality test, then reconstructs explanation rather than maintain illusion.
+        Secondary Plant: Kong Qiu generates novel, creative ideas about knowledge
+        and pedagogy. Evidence: ''Develop a transformative theory of knowledge based
+        on relationship and intimacy''—unconventional understanding of learning as
+        intimate understanding of authors'' minds rather than passive reception of
+        doctrine; ''Develop individualized teaching method'' rejecting standardized
+        lecturing in favor of targeted critique; innovative approach to judicial reform
+        emphasizing rehabilitation and virtue over retribution. However, Plant is
+        secondary because Kong Qiu systematizes and refines ideas through discipline
+        (Monitor-Evaluator work) rather than generating proliferating alternatives;
+        uses creative insights in service of coherent unified framework rather than
+        exploration for its own sake. Not primary Shaper (lacks drive to challenge
+        and push forward under pressure—instead, withdraws to edit texts when political
+        action fails; accepts Yan Hui''s circular reasoning rather than demanding
+        pragmatic action). Not primary Co-ordinator (doesn''t clarify organizational
+        goals and delegate—instead teaches through individual encounter and critique).
+        Not Implementer (too focused on principle and understanding; not primarily
+        focused on turning ideas into practical action through established procedures).'
+      confidence: 0.8
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'Kong Qiu''s dominant conflict mode is Competing: high assertiveness,
+        low cooperativeness. Evidence: (1) Maintains uncompromising principles despite
+        thirteen years of rejection and student suffering—''insisted on maintaining
+        principles'' rather than accepting Zilu''s advocacy for compromise; (2) Pursues
+        political authority and virtuous governance as explicit goals, requiring assertive
+        positioning against rival power structures; (3) Initiates critique and discomfort
+        in teaching—''asks targeted, uncomfortable questions'' designed to expose
+        students'' inconsistencies rather than smooth over disagreements; (4) Shows
+        disproportionate emotional response to Zilu''s pressure to compromise, suggesting
+        deep conflict aversion toward yielding on core values; (5) Leaves Lu when
+        political enemies (Ji family) resist his reforms, choosing exit over accommodation;
+        (6) Rigid stance on principle even when it costs him students'' loyalty and
+        his own security (wandering years, starvation); (7) Intellectual sparring
+        with Zilu involves direct challenge and pressure rather than collaborative
+        problem-solving. However, secondary element of Avoiding appears in: willingness
+        to leave situations rather than directly confront (exits Lu rather than battles
+        Ji family politically); accepts repeated ruler rejection without sustained
+        confrontation. Competing dominates because Kong Qiu actively pursues his agenda
+        and defends his principles; Avoiding is subordinate reaction to impossibility
+        of achieving Competing goals. Not Collaborating (would seek joint problem-solving
+        with Zilu rather than maintain rigid position; would compromise with rulers
+        to gain platform). Not Accommodating (would yield to Zilu''s pressure, rulers''
+        preferences, or Ji family resistance). Not Compromising (would seek middle-ground
+        solutions rather than maintain principle at all costs).'
+      confidence: 0.86
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Kong Qiu''s primary motivational value is Green (Analytic-Autonomizing):
+        motivated by establishing order, understanding systems, and achieving intellectual
+        mastery through independent analysis. Evidence: (1) ''Construct a stable,
+        ordered world through understanding ancient traditions''—core motivation to
+        create systemic coherence; (2) ''Master ancient rites, music, and texts through
+        systematic deep study''—emphasis on methodical analysis and comprehensive
+        understanding; (3) ''Achieve self-knowledge and understand one''s own motivations''—internal
+        autonomy and self-directed understanding; (4) Creates ''individualized teaching
+        method'' and editorial curation—organizing knowledge systems; (5) Daily self-examination
+        practice—autonomous self-analysis; (6) Pursues ''understanding as relationship''
+        and ''learning as intimacy''—understanding as deep internal comprehension
+        rather than external conformity. Green motivation explains Kong Qiu''s: tolerance
+        for isolation (green values autonomy); resistance to compromise (must maintain
+        intellectual integrity); focus on understanding and principle over social
+        harmony; systematic, methodical approach to mastery; willingness to endure
+        rejection if it preserves autonomous integrity; pleasure in intellectual sparring
+        (Zilu) as testing of autonomous understanding. Secondary element of Blue (Altruistic-Nurturing)
+        appears in: teaching mission to ''democratize access to knowledge regardless
+        of wealth or social status''; genuine care for students (Yan Hui, Zilu); judicial
+        reform motivated by rehabilitation and virtue rather than punishment. However,
+        Blue is secondary because Kong Qiu''s primary investment is in understanding
+        and system-building; student welfare is pursued as means to demonstrate teaching
+        philosophy rather than as primary end. Not Red (Assertive-Directing): while
+        Kong Qiu pursues political authority, he does so to implement principle rather
+        than for dominance or achievement for its own sake; accepts years of failure
+        without pushing harder. Not Hub (would seek flexible compromise and group
+        cohesion; Kong Qiu maintains rigid principle despite group cost).'
+      confidence: 0.85
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 15
+      grandiosity: 48
+      deceitfulness: 12
+      attention_seeking: 32
+      hostility: 42
+      suspiciousness: 55
+      intimacy_avoidance: 48
+      emotional_lability: 72
+      anxiousness: 65
+      risk_taking: 38
+      impulsivity: 28
+      withdrawal: 52
+      evidence: 'Callousness (25, low): Kong Qiu shows genuine care for students;
+        profound grief at Yan Hui''s death; weeps ''without restraint''; discards
+        meat irrationally upon hearing of Zilu''s mutilation. These responses demonstrate
+        intact emotional empathy and capacity for care. Not low-empathy personality.
+        Manipulativeness (15, low): No evidence of deception or strategic manipulation
+        of others. Teaching philosophy emphasizes genuine transformation and authenticity;
+        rejects facade and appearance in favor of principle; refuses to compromise
+        for advantage. Grandiosity (48, population average): Moderate score reflecting:
+        believes he has discovered universal principles of governance and human development;
+        interprets recurring dreams as spiritual connection to ancient wisdom; expects
+        rulers to implement his vision. However, not pathologically grandiose—accepts
+        reality of repeated rejection and reconstructs self-understanding (blames
+        Heaven rather than maintaining inflated self-image); recognizes students''
+        limits and his own teaching limitations. Deceitfulness (12, very low): Emphasizes
+        ''honesty and integrity'' in daily self-examination; teaches authenticity;
+        refuses to deceive himself or others about virtue. Attention-seeking (32,
+        below average): Not primarily motivated by recognition or status (''Distinguish
+        virtue from mere status or recognition''); teaches anyone who comes; content
+        to withdraw to editorial work rather than pursue public prominence; however,
+        does desire recognition as ''competent and trustworthy'' and shows some investment
+        in being understood by rulers. Hostility (42, slightly above average): Marked
+        anger toward moral failure (rulers'' indulgence, Zilu''s pressure to compromise);
+        disproportionate visceral response to Zilu''s death; interprets rejection
+        as personal betrayal by Heaven. ''Hostility-prone irritability'' rather than
+        aggressive dominance. Suspiciousness (55, above average): Interprets Duke
+        of Lu''s attention to dancing girls as ''personal betrayal''; recognizes rulers
+        ''fear his influence''; believes political enemies (Ji family) ''resent his
+        reforms''; existential suspicion that the Way itself may be impossible to
+        implement. Not paranoid (concerns grounded in actual political reality) but
+        moderately suspicious of others'' motivations. Intimacy-avoidance (48, population
+        average): Mixed evidence—develops ''profound love for Yan Hui'' and deep mentoring
+        relationship; theory emphasizes ''relationship and intimacy'' in learning;
+        yet maintains emotional distance through role differentiation; experiences
+        devastating loss when relationships end (Yan Hui, Zilu); may avoid intimacy
+        because vulnerability to loss is unbearable. Borderline withdrawal territory.
+        Emotional-lability (72, high): ''Overwhelmed by grief that shattered control'';
+        ''unrestrained weeping''; ''visceral, irrational act'' of discarding meat;
+        ''existential crisis''; ''destabilization''; accepts Yan Hui''s circular reasoning
+        for emotional sustenance during starvation. Clear evidence of emotional reactivity
+        and difficulty maintaining stable affect under stress. Anxiousness (65, elevated):
+        Persistent anxiety about adequacy of philosophy evidenced by: decades-long
+        crisis when theory fails to prevent students'' deaths; existential despair
+        interpreting qilin death as symbolic failure; fear that rulers ''fear his
+        influence'' (projection of anxiety); background anxiety throughout wandering
+        years. Not chronic panic but sustained existential and social anxiety. Risk-taking
+        (38, below average): Does not take high risks despite years of wandering and
+        uncertain outcomes; systematically pursues mastery rather than gambling; prefers
+        principle to speculative advantage; accepts poverty rather than seek financial
+        risk. However, does take reputational risk by maintaining uncompromising positions.
+        Impulsivity (28, low): Highly deliberate, systematic approach; resistant to
+        pressure; takes 30 years to find political opportunity; daily self-examination
+        suggests reflection over impulse; discarding meat is rare impulsive act under
+        extreme stress. Withdrawal (52, population average to slightly elevated):
+        Leaves Lu; accepts years of wandering; eventually withdraws to editorial work
+        in later life; experiences social rejection and consequent isolation; yet
+        maintains active teaching practice and student engagement (not severe withdrawal).
+        Not primarily withdrawn personality but shows situational withdrawal and isolation
+        during crisis periods.'
+      confidence: 0.75
+      source: extracted
+    attachment:
+      style: anxious-preoccupied
+      anxiety: 0.7
+      avoidance: 0.42
+      evidence: 'Anxious-Preoccupied Attachment (high anxiety, moderate-low avoidance):
+        (1) High Anxiety: Kong Qiu''s formative wound is paternal absence—''father
+        Shuliang He died when he was three years old, leaving him without a father
+        figure to explain how the world worked or to demonstrate mastery.'' This core
+        loss drives lifelong seeking for validation and understanding: ''Pursue dignity
+        through learning''; ''Be recognized as competent and trustworthy''; ''Pursue
+        political authority'' as external validation of internal understanding. Clear
+        anxiety about adequacy (''Did my philosophy fail?''; ''Am I truly virtuous?'';
+        ''Will anyone recognize my worth?''). (2) Hypervigilance to relational rupture:
+        ''Destabilization'' following Yan Hui''s death and Zilu''s death suggests
+        extreme sensitivity to attachment loss; ''wept without restraint''; experiences
+        these losses as existential betrayal (''abandoned by Heaven itself''). Disproportionate
+        reaction to Zilu''s pressure to compromise suggests anxiety about being misunderstood
+        or abandoned by closest relationship. (3) Preoccupation with recognition and
+        understanding: Pursues ''being recognized as competent and trustworthy'' across
+        multiple domains (teaching, governance, among rulers); develops philosophy
+        centered on ''relationship and intimacy'' as core to knowing; spends decades
+        seeking a ruler''s recognition and validation of his governance theory. (4)
+        Moderate Avoidance (0.42): Kong Qiu does not show severe avoidance—actively
+        pursues relationships with students, invests deeply in mentoring, creates
+        theory of knowledge as intimacy. However, shows some avoidance through: accepting
+        emotional distance within teaching role (maintains pedagogical rather than
+        peer relationship with students); accepting years of wandering rather than
+        seeking reconciliation; eventually withdrawing to editorial work in solitude.
+        The avoidance appears as compartmentalization and role-maintenance rather
+        than emotional detachment. (5) Oscillation pattern: Kong Qiu alternates between
+        anxious seeking (pursuit of ruler recognition, intense attachment to star
+        students) and anxious withdrawal (leaving Lu when rejected, isolation during
+        wandering years, grief-stricken retreat to texts). Classic anxious-preoccupied
+        oscillation between pursuing connection and withdrawing from anticipated abandonment.
+        The paternal loss in infancy and consequent lifelong anxiety about whether
+        understanding and virtue are ''enough'' to earn recognition and secure attachment
+        appears foundational. Not secure (would not experience existential crisis
+        upon student loss or ruler rejection). Not dismissive-avoidant (would not
+        pursue relationships intensely or invest deeply in students). Possibly fearful-avoidant
+        secondary features (fear of rejection combined with anxiety about connection),
+        but anxious-preoccupied pattern dominates.'
+      confidence: 0.82
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        learning_and_mastery: internal
+        political_influence_and_ruler_response: external
+        moral_adequacy_and_virtue: internal
+        student_outcomes: mixed
+        philosophical_validation: external
+        textual_understanding: internal
+      evidence: 'Kong Qiu demonstrates complex, domain-specific locus of control rather
+        than global internal or external orientation. Learning and mastery (internal):
+        ''Master ancient rites, music, and texts through systematic deep study''—Kong
+        Qiu believes rigorous effort and discipline will yield understanding; ''Achieve
+        self-knowledge through self-examination''—internal locus over own character
+        development; ''daily self-examination for honesty and integrity''—believes
+        he controls his virtue through reflection and practice. Moral adequacy and
+        virtue (internal): ''Distinguish virtue from mere status or recognition''—Kong
+        Qiu locates virtue within himself independent of external validation; maintains
+        principles despite decades of rejection; ''practice virtue'' as direct internal
+        action. Political influence and ruler response (external): Kong Qiu''s thirty-year
+        wait for ministerial position and thirteen-year wandering seeking a responsive
+        ruler suggest belief that external forces (rulers'' choices, political circumstance)
+        control outcome; ''experienced repeated rejection from multiple rulers'' creates
+        accumulated external locus—no amount of internal virtue guarantees ruler acceptance;
+        rulers are ''the very people most capable of spreading virtue yet refuse,''
+        suggesting their choices are externally determined or beyond his influence.
+        Philosophical validation (external): Kong Qiu experiences existential crisis
+        when confronted with reality that his philosophy doesn''t prevent students''
+        deaths or convince rulers—suggests he believed internal correctness of philosophy
+        would automatically produce external validation; when validation doesn''t
+        materialize, he reconstructs explanation (''Heaven abandoned me'') rather
+        than adjust philosophy, indicating rigid internal conviction but attribution
+        of non-implementation to external forces. Student outcomes (mixed): Kong Qiu
+        shows internal locus regarding teaching methodology (''My individualized method
+        will transform character'') but external locus regarding whether students
+        will practice teachings (Yan Hui''s compliance appears exceptional; Zilu''s
+        resistance shown as his character flaw rather than Kong Qiu''s pedagogical
+        responsibility). Textual understanding (internal): Editorial work on canonical
+        texts suggests Kong Qiu believes careful analysis and study will unlock meaning;
+        understands through relationship to author''s mind (internal interpretive
+        process). Overall pattern: Kong Qiu has strong internal locus over domains
+        he controls directly (learning, virtue, teaching method, textual interpretation)
+        but external locus over domains dependent on others'' choices (rulers, students''
+        ultimate behavior, philosophical vindication by history). The gap between
+        these creates significant anxiety—he invests in controllable domains (mastery,
+        virtue, teaching) but measures success in uncontrollable domains (ruler acceptance,
+        historical validation), leading to existential crisis when uncontrollable
+        outcomes fail to match internal effort.'
+      confidence: 0.78
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sage
+    sub_archetype: mentor
+    adjectives:
+    - patient
+    - wise
+    - developmental
+    - guiding
+    - experienced
+    - nurturing
+    - insightful
+    evidence: Kong Qiu developed an individualized pedagogical approach tailored to
+      each student's character, teaching Zilu, Yan Hui, Ran Qiu, and Zigong through
+      targeted, uncomfortable questions rather than lecturing. He democratized access
+      to knowledge by charging students only what they could afford. His teaching
+      methodology produced genuine virtue in students like Yan Hui, whom he recognized
+      as a kindred spirit and living proof of his system's effectiveness. He explicitly
+      believed that teaching was the essential arena where abstract ideas about human
+      nature became concrete and testable.
+    confidence: 0.95
+  - rank: 2
+    family: sage
+    sub_archetype: null
+    adjectives:
+    - rigorous
+    - systematic
+    - empirical
+    - methodical
+    - thorough
+    - philosophical
+    - contemplative
+    evidence: Kong Qiu systematically studied ancient rites, music, and texts with
+      intense focus, seeking out ceremonial masters and retired officials. He created
+      a transformative theory of knowledge based on relationship and intimacy, believing
+      understanding a text meant knowing the person who created it. He engaged in
+      daily self-examination practices for honesty and integrity, and pursued mastery
+      through perfect execution and deep study of ancient traditions. He reconstructed
+      the Way through textual study and created an unconventional philosophy of learning
+      as intimate relationship.
+    confidence: 0.92
+  - rank: 3
+    family: sovereign
+    sub_archetype: reformer
+    adjectives:
+    - principled
+    - improvement-focused
+    - constructive
+    - determined
+    - analytical
+    - bold
+    evidence: Kong Qiu served as Minister of Crime in Lu and reformed judicial procedures,
+      emphasizing rehabilitation over retribution and arguing that virtuous governance
+      would eliminate the need for harsh punishment. He believed virtue-based governance
+      was effective and sought to prove it through practical implementation. He deliberately
+      chose to transform individuals as the foundation for transforming society, viewing
+      his judicial reforms as evidence that his theoretical ideas about virtue-based
+      governance could become practical reality. His reforms represented constructive
+      rebellion against conventional punitive systems.
+    confidence: 0.88
+  - rank: 4
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    - bold
+    evidence: Kong Qiu democratized access to knowledge regardless of wealth or social
+      status at a time when education was restricted to aristocracy. His thirteen-year
+      wandering from state to state represented an attempt to find a ruler who would
+      implement his vision of virtuous governance that could liberate society from
+      oppressive systems. His insistence on maintaining principles despite repeated
+      rejection and suffering demonstrated justice-driven courage. He fundamentally
+      sought to transform the political and social order through virtue-based governance.
+    confidence: 0.81
+  - rank: 5
+    family: innocent
+    sub_archetype: idealist
+    adjectives:
+    - principled
+    - optimistic
+    - reform-minded
+    - earnest
+    - aspirational
+    - steadfast
+    evidence: Kong Qiu held steadfastly to his vision of virtue-based governance despite
+      thirty years of waiting and repeated rejection from multiple rulers. He maintained
+      his principles when Zilu pressured him to compromise, refusing to abandon his
+      core convictions even during starvation and wandering. His mother taught him
+      narratives of the Zhou Dynasty where virtue was rewarded, shaping an idealistic
+      worldview. He continued to study, teach, and practice his philosophy without
+      complaint despite external rejection, embodying earnest aspiration toward an
+      ideal social order.
+    confidence: 0.84
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: semi-autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (Confucian philosophical scholarship and historical biographies frequently
+      characterize Kong Qiu's approach as systematic, visionary, and strategically
+      oriented toward implementing comprehensive governance theory—consistent with
+      INTJ pattern. No direct published typing found in English-language sources,
+      but descriptive patterns in Legge translations and Creel's biography align with
+      strategic-intuitive-thinking pattern.)
+    - type-1 (Enneagram typings of historical figures are rare in published sources.
+      However, Kong Qiu's characterization as reformer motivated by principle, righteousness,
+      and moral improvement is consistent with Type-1 across Confucian scholarship.
+      Palmer and others describe him as perfectionist and principled, supporting Type-1
+      typing.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      emotional-lability: 35
+      anxiousness: 20
+      hostility: 15
+      withdrawal: 18
+    evidence: Upon learning of Zilu's death and mutilation in Wei, Kong Qiu discarded
+      all pickled meat from his household—a visceral, irrational act revealing emotional
+      dysregulation under acute grief (memory 1). When Yan Hui died, Kong Qiu wept
+      without restraint, overwhelmed by grief that shattered his philosophical framework
+      and induced existential crisis (memories 0, 4). During the seven-day siege between
+      Chen and Cai with starvation and no food, Kong Qiu's core convictions eroded
+      under sustained deprivation (memory 6). The death of the qilin triggered profound
+      despair where Kong Qiu interpreted it as symbolic death of possibility itself
+      (memory 2). These episodes demonstrate sharp increases in emotional volatility,
+      anxiety about meaning-making, hostile reactions to perceived abandonment by
+      Heaven, and social withdrawal during crisis.
+  - mode: flow
+    facet_deltas:
+      impulsivity: -25
+      anxiousness: -18
+      withdrawal: -20
+      hostility: -12
+    evidence: Kong Qiu experienced 'the intoxicating pleasure of seeing his theoretical
+      ideas about virtue-based governance become practical reality' during his appointment
+      as Minister of Crime, confirming his philosophy through direct implementation
+      (memory 14). His systematic, intense study of rites, music, and ancient texts
+      with ceremonial masters represents sustained mastery engagement (memory 12).
+      Teaching itself became his essential arena where abstract ideas became 'concrete,
+      testable, and alive' (memory 27). During these flow states of deep study and
+      pedagogical success, Kong Qiu demonstrates decreased impulsivity (methodical,
+      systematic engagement), reduced anxiety (confidence in his methods), decreased
+      social withdrawal (active collaboration), and reduced hostility (absorbed in
+      constructive work rather than frustration).
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -30
+      anxiousness: -15
+      hostility: -20
+      attention-seeking: -25
+    evidence: Kong Qiu developed an unconventional philosophy of 'learning as intimacy,'
+      believing understanding a text meant knowing the person who created it (memory
+      24). His relationship with Yan Hui demonstrates profound non-defensive collaboration—Yan
+      Hui 'understood him almost immediately and never disagreed,' and Kong Qiu smiled
+      when receiving validation from this student (memories 3, 17, 28). Kong Qiu's
+      individualized teaching method tailored to each student's character shows active
+      relational engagement rather than hierarchy or performance (memory 13). He democratized
+      access to knowledge regardless of wealth, charging what students could afford
+      (memory 26). In collaborative, intimate teaching relationships, Kong Qiu demonstrates
+      marked reductions in intimacy-avoidance, anxiety about being understood, hostile
+      defensiveness, and performance-seeking—replaced by genuine mutuality.
+  - mode: social_competitive
+    facet_deltas:
+      hostility: 28
+      suspiciousness: 22
+      attention-seeking: 18
+      impulsivity: 15
+    evidence: Kong Qiu's relationship with Zilu demonstrates competitive tension where
+      Zilu's advocacy for compromise 'provoked a disproportionate reaction from Kong
+      Qiu because it articulated the temptation Kong Qiu himself felt' (memory 32).
+      When the Duke of Lu abandoned court for three days to watch eighty dancing girls
+      gifted by Qi, Kong Qiu 'felt this as a personal betrayal'—interpreting political
+      rivalry as personal affront (memory 9). His repeated rejection by multiple rulers
+      who either ignored his proposals or expressed fear of his influence generated
+      hostile responses and suspicious interpretation of motives (memory 16). Kong
+      Qiu's disproportionate reactions to Zilu's pressure reveal competitive hostility
+      masked as philosophical disagreement, heightened suspicion of rivals' intentions,
+      and attention-seeking validation of his superiority.
+  - mode: social_hierarchical
+    facet_deltas:
+      anxiousness: 25
+      suspiciousness: 20
+      hostility: 18
+      emotional-lability: 20
+    evidence: Kong Qiu experienced 'profound awareness that other boys had fathers
+      to teach them and secure futures, while he watched from outside as an observer'—a
+      formative wound related to paternal absence and hierarchical exclusion (memory
+      11). His thirteen-year wandering seeking a ruler who would employ him as adviser
+      involved sustained status anxiety and hierarchical vulnerability (memory 30).
+      Kong Qiu's core philosophical crisis arose when he 'realized that rulers—the
+      very people most capable of spreading virtue through society—were incapable
+      of understanding virtue' (memory 15). His repeated failures to secure political
+      authority 'eroded his core conviction that his understanding of governance was
+      valuable, forcing him to develop externalized explanations' (memory 31). When
+      appointed Minister of Crime after thirty years of waiting, he approached the
+      role with 'intense focus,' revealing the emotional weight of hierarchical validation
+      (memory 8). These episodes show increased anxiety about status, suspicion of
+      authority's motives, hostile resentment of hierarchical exclusion, and emotional
+      instability under conditions of subordination.

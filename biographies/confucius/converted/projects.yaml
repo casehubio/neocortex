@@ -1,0 +1,248 @@
+type: project
+entries:
+- id: project-ritual-music
+  name: ritual music
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.1
+  valid_from: UNKNOWN~
+  properties:
+    goal: to understand the intention of the composer and reach backward through melody
+      to touch the mind that created it
+    method: playing pieces repeatedly, seeking proper tunings
+    lifecycle.started: UNKNOWN~ (Kong Qiu began studying with musicians)
+    lifecycle.nonstandard.practiced repeatedly: UNKNOWN~ (seeking the intention of
+      composers, not just technical perfection)
+- id: project-ancient-texts
+  name: ancient texts
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: UNKNOWN~
+  properties:
+    Kong Qiu's approach: studying to understand the person who wrote them, not just
+      memorizing content
+    scope: systematic study with relentless questioning
+    lifecycle.started: UNKNOWN~ (Kong Qiu began studying with old ceremonial masters
+      and retired officials)
+- id: project-individualized-teaching-method
+  name: individualized teaching method
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: YYYY~
+  description: tailored pedagogical approach reflecting each student's particular
+    character and disharmony
+  properties:
+    creator: Kong Qiu
+    status: active, implemented
+    methodology: mirror-based reflection of self-deception patterns
+    innovation: non-Socratic, non-doctrinal, question-driven
+    scope: applies to students from various social backgrounds
+    lifecycle.conceived: YYYY~ (as expression of Kong Qiu's deepest conviction about
+      virtue and harmony)
+    lifecycle.nonstandard.implemented: YYYY~ (in teaching practice with students of
+      diverse backgrounds)
+  associations:
+  - entity_ref: self-deception
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate harmony within each individual student through virtue
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Ran Qiu
+    edge_type: applies-to
+    confidence: null
+  - entity_ref: Zigong
+    edge_type: applies-to
+    confidence: null
+  - entity_ref: Zilu
+    edge_type: applies-to
+    confidence: null
+- id: project-judicial-reform
+  name: judicial reform
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: UNKNOWN
+  description: Reformed judicial procedures in Lu to emphasize rehabilitation over
+    retribution
+  properties:
+    initiator: Kong Qiu
+    location: Lu
+    status: implemented and effective
+    outcome: crime declined, social order improved
+    lifecycle.conceived: UNKNOWN (Kong Qiu's philosophical approach to criminal justice)
+    lifecycle.nonstandard.implemented: UNKNOWN (Put into practice during his tenure
+      as Minister of Crime)
+  associations:
+  - entity_ref: Lu
+    edge_type: at
+    confidence: null
+- id: project-kong-qiu-s-teaching-project
+  name: Kong Qiu's teaching project
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 496~
+  description: spreading the Way of virtue and proper conduct
+  properties:
+    agent: Kong Qiu
+    scope: philosophical and ethical system
+    lifecycle.conceived: 520~
+    lifecycle.nonstandard.tested: 496~ (during siege, faced logical circularity in
+      defensive reframing)
+  associations:
+  - entity_ref: the Way of the ancient kings
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Lu
+    edge_type: at
+    confidence: null
+- id: project-book-of-songs
+  name: Book of Songs
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: YYYY~
+  description: ancient text compilation selected and arranged by Kong Qiu
+  properties:
+    type: literary/ritual text
+    author: Kong Qiu (editor/curator)
+    purpose: teach proper feeling, refined humanity, virtue
+    lifecycle.conceived: 1000~ (ancient China)
+    lifecycle.nonstandard.compiled: YYYY~ (Lu, by Kong Qiu in his final years)
+    lifecycle.nonstandard.reinterpreted: 500~ (Kong Qiu's reading emphasized human
+      feeling over aesthetic beauty)
+  associations:
+  - entity_ref: Kong Qiu's students
+    edge_type: inspired-by
+    confidence: null
+- id: project-book-of-documents
+  name: Book of Documents
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: YYYY~
+  description: ancient text compiled and arranged by Kong Qiu
+  properties:
+    type: historical/administrative text
+    author: Kong Qiu (editor/curator)
+    lifecycle.nonstandard.compiled: YYYY~ (Lu, by Kong Qiu)
+- id: project-spring-and-autumn-annals
+  name: Spring and Autumn Annals
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: YYYY~
+  description: ancient chronicle text compiled and arranged by Kong Qiu
+  properties:
+    type: historical chronicle
+    author: Kong Qiu (editor/curator)
+    lifecycle.nonstandard.compiled: YYYY~ (Lu, by Kong Qiu)
+- id: project-political-project
+  name: political project
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.2
+    dominance: -0.6
+  valid_from: YYYY~
+  valid_until: YYYY~
+  description: vision for governance based on virtue and refined humanity
+  properties:
+    agent: Kong Qiu
+    scope: implementation in various states
+    outcome: rejected by all states; no ruler adopted his vision
+    lifecycle.conceived: YYYY~ (Kong Qiu's early life and teaching)
+    lifecycle.nonstandard.failed: YYYY~ (no state implemented his vision; rejection
+      culminated in return to Lu)
+- id: project-sacrificial-vessels
+  name: sacrificial vessels
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 551~
+  description: ritual objects to be placed in precise positions
+  properties:
+    associated_activity: sacrifice ritual
+    cultural_context: ancient Chinese ritual practice
+    lifecycle.nonstandard.used: 551~ (in Kong Qiu's ritual practice)
+- id: project-mourning-garments
+  name: mourning garments
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 551~
+  description: prescribed garments worn for a precisely specified duration
+  properties:
+    associated_activity: mourning ritual
+    cultural_context: ancient Chinese funeral practice
+    lifecycle.nonstandard.used: 551~ (in Kong Qiu's ritual practice)
+- id: project-the-ancient-texts
+  name: the ancient texts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: 500~
+  description: preservation and transmission of ancient wisdom
+  properties:
+    agent: Kong Qiu
+    status: ongoing
+    lifecycle.started: 500~ (Kong Qiu began teaching and transmitting texts)
+    lifecycle.published: 1000~ (ancient China)
+  associations:
+  - entity_ref: Secure legacy through future implementation of transmitted wisdom
+    edge_type: created-by
+    confidence: null
+- id: project-the-texts
+  name: the texts
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 500~
+  description: classical texts edited and preserved by Kong Qiu
+  properties:
+    status: ongoing editing and preservation
+    purpose: record and transmit Way of Zhou
+    lifecycle.nonstandard.began_editing: 500~ (Kong Qiu's mission)
+- id: project-kong-qiu-s-philosophical-project
+  name: Kong Qiu's philosophical project
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  valid_from: 500~
+  description: vision of the cultivated person and moral development through decades
+    of effort
+  properties:
+    goals: testing ideas against genuine resistance, refining thinking through dialogue
+    status: ongoing, potentially vulnerable to consensus without challenge
+    lifecycle.conceived: 500~ (Kong Qiu's teaching career)
+    lifecycle.nonstandard.tested: 500~479~ (through relationships with students, particularly
+      through challenge and resistance)
