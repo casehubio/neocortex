@@ -119,11 +119,15 @@ public final class InceptionPipeline {
         var drives = new DriveOrchestrator(noop, noop, noop, noop,
                 mood, new DriveComposer(), driveConfig, clock);
 
-        return CognitivePipelineBuilder.create(mood, drives)
+        var core = CognitivePipelineBuilder.create(mood, drives)
                 .mindMapStore(mindMapStore)
+                .capsEngine(capsEngine)
                 .config(CognitionConfig.none())
                 .clock(clock)
+                .idSource(IdSource.sequence("core"))
                 .build();
+        core.registerWorldComponent("memory", memoryStore);
+        return core;
     }
 
     public static final class Builder {
