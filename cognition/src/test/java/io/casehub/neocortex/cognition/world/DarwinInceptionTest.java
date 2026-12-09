@@ -119,4 +119,26 @@ class DarwinInceptionTest {
         assertThat(snapshot.components()).containsKey("memory");
         assertThat(snapshot.components()).containsKey("caps");
     }
+
+    @Test
+    @org.junit.jupiter.api.Disabled("FINDING: cross-run determinism requires systematic investigation of non-deterministic sources in core/orchestrator state")
+    void twoRunsProduceIdenticalConnectomes() throws IOException {
+        assumeTrue(Files.exists(ENGRAM_PATH), "Darwin engram not found at " + ENGRAM_PATH);
+
+        var mindMap2 = new InMemoryMindMapStore();
+        var memory2 = new InMemoryMemoryStore(PRINCIPAL);
+        var caps2 = new InMemoryCapsEngine();
+        var pipeline2 = buildPipeline(mindMap2, memory2, caps2);
+
+        InceptionResult result2;
+        try (var is = Files.newInputStream(ENGRAM_PATH)) {
+            result2 = pipeline2.incept(is, CONFIG);
+        }
+
+        String canonical1 = WorldJson.canonical(result.connectome().snapshot());
+        String canonical2 = WorldJson.canonical(result2.connectome().snapshot());
+        assertThat(canonical2).isEqualTo(canonical1);
+        assertThat(result2.connectome().metadata().sha())
+                .isEqualTo(result.connectome().metadata().sha());
+    }
 }
