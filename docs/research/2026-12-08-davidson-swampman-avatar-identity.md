@@ -632,8 +632,68 @@ was commissioned from an 11,000-word biography."
 | **Stasis** | Hibernated — suspended, can be revived |
 | **Archived** | Terminated — preserved for inspection, cannot be continued or forked |
 
-For dispositional synthetics, commissioning skips chronicling and extraction:
-**Profiling → Gestation → Inception → Minting → Quickening → Living**
+For dispositional synthetics, commissioning skips conception:
+**Profiling → Gestation → Formed → Sparked → Kinesis**
+
+### Primes, Variants, and Lineage
+
+The first instance sparked from an inception connectome is the **prime**.
+Any fork is a **variant**. All instances sharing the same inception SHA
+are a **verse** (the Darwin verse, the Picard verse).
+
+**Dot notation** encodes the tree in the name:
+
+```
+darwin.0           ← prime
+darwin.1           ← first fork from prime
+darwin.2           ← second fork from prime
+darwin.1.1         ← first fork from darwin.1
+```
+
+Reading any name gives ancestry: `darwin.1.2` → parent is `darwin.1`,
+grandparent is `darwin.0`, sibling of `darwin.1.1`.
+
+**SHA chain** proves lineage cryptographically. Every connectome carries:
+
+```json
+{
+  "instance": "darwin.1.1",
+  "tick": 800,
+  "sha": "fff666",
+  "parent_sha": "eee555",
+  "inception_sha": "aaa111",
+  "forked_from": "darwin.1",
+  "fork_tick": 800
+}
+```
+
+- Same `inception_sha` = same verse
+- Follow `parent_sha` chain to root = proven ancestry
+- Any `forked_from` in the chain = variant, not prime
+
+### Source Relationship
+
+The historical or fictional person a biographical synthetic was
+commissioned from is the **progenitor**. Darwin the person is the
+progenitor. The Darwin synthetic is the synthetic. These are different
+entities — the synthetic carries the progenitor's patterns but is not
+the progenitor (the Holland principle).
+
+### Cognitive Mode
+
+Which CARMA subsystems are active is the **cognitive mode**. The mode
+is independent of synthetic type and can change during a session or over
+time. Named presets (e.g. full, minimal, selective) are defined at
+implementation time, not here.
+
+### Rules
+
+| Rule | Decision |
+|------|----------|
+| Type transitions | Type is fixed at commissioning. A new type = a new synthetic. |
+| Fork from archived | **No** — archived is inspection only |
+| Distil from archived | **Yes** — read-only extraction, not continuation |
+| Sleep vs stasis | Sleep is automatic (context reset). Stasis requires explicit hibernate. |
 
 ### Concepts
 
