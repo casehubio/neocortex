@@ -1,54 +1,103 @@
 # HANDOFF — casehub-neocortex
 
-## Last Session (2026-12-07)
+## Last Session (2026-12-08/09)
 
 ### What Was Done
 
-**#578 — Reimport Frida corpus + #577 — Convert Napoleon corpus: COMPLETE (all 6 subjects)**
+**1. Eight biography engrams generated — all 15/15 RICH**
 
-Hardened `convert_corpus.py` and converted all 6 biographical corpora from `engram.json` to import-ready YAML. Seven converter bugs found and fixed — all stemming from LLM output format drift (the extraction prompts specify one structure, the LLM returns something close but structurally different).
+Dispatched 8 parallel subagents to author biographies and run the extraction pipeline. All subjects exceeded 10,000 words and scored 15/15 RICH on first pass.
 
-| Subject | Nodes | Edges | Memories |
-|---------|-------|-------|----------|
-| Frida Kahlo | 215 | 522 | 392 |
-| Darwin | 234 | 616 | 438 |
-| Napoleon | 269 | 569 | 425 |
-| Marcus Aurelius | 238 | 624 | 806 |
-| Atticus Finch | 325 | 774 | 985 |
-| Hermione Granger | 188 | 455 | 337 |
+| Subject | Issue | Words | Memories | Nodes | Edges |
+|---------|-------|-------|----------|-------|-------|
+| Confucius | #1330 | 10,473 | 389 | 240 | 489 |
+| Wu Zetian | #1331 | 10,029 | 369 | 220 | 455 |
+| Ban Zhao | #1332 | 11,867 | 323 | 168 | 439 |
+| Genghis Khan | #1333 | 11,519 | 326 | 169 | 461 |
+| Marie Curie | #1334 | 12,159 | 434 | 243 | 591 |
+| Margaret Thatcher | #1335 | 11,078 | 435 | 276 | 543 |
+| Frederick Douglass | #1336 | 13,952 | 399 | 229 | 387 |
+| Jean-Luc Picard | #1337 | 11,379 | 412 | 233 | 548 |
 
-### Converter Bugs Fixed (7)
+All 8 issues closed. Comparison matrix updated for all 14 subjects.
 
-1. **None-handling on confidence** — `dict.get("confidence", {})` returns `None` when key exists with null value (same root cause as 3 extraction pipeline bugs from prior session)
-2. **Confidence as bare float** — Marcus Aurelius corpus stores confidence as a number, not `{origin, value}` dict
-3. **Nested input_activations** — LLM categorises CAPS activations into groups (`{threat: {agency_denied: 0.8}}`), Java expects flat `Map<String, Double>`
-4. **Text notes in numeric maps** — `caps_input_note` string embedded alongside numeric activation values
-5. **action_tendencies as dict** — LLM returns `{dominant: {type, intensity}, secondary: [...]}` instead of flat list
-6. **YAML anchors/aliases** — PyYAML creates anchor/alias references for shared Python list objects; Jackson YAML parser doesn't resolve them
-7. **Blank attractor names** — Entity enrichment with empty name string rejected by `NodeInput.of()`
+**2. The CARMA Codex written**
 
-Also added 5 subgraph type mappings: `artwork→project`, `event/historical_event→activity`, `place/gathering space→place`, `organization→organisation`.
+`docs/specs/carma-codex.md` — "The CARMA Codex: Cognitive Animus"
 
-### Test
+The definitive reference for synthetic beings under CARMA. Covers:
+- Entity classification (automaton/synthetic/avatar)
+- Five synthetic types (briefed, dispositional, distilled, canonical biographical, bespoke biographical)
+- Artifacts (engram, connectome with tick/SHA)
+- Commissioning lifecycle (conception → gestation → formed → sparked)
+- States (kinesis with sub-states, sleep depths, stasis, archived)
+- Operations (hibernate, revive, fork, distil, snapshot, archive)
+- Lineage (prime/variant/verse, dot notation, SHA chain provenance)
+- Identity framing (Holland/Batty principles, anchor-and-echo briefing)
+- Cognitive mode (which CARMA subsystems are active)
+- Rules, vision, terminology index (35 defined terms)
 
-`FridaCorpusImportTest` — 8 tests verifying full end-to-end import through all 18 biography handlers: YAML parsing, node creation by type (places, persons, goals, orgs), experience memory storage with enrichments, entity enrichment application (drive baselines, CAPS patterns), CAPS weight seeding, personality profile storage. All 163 memory-seeding tests pass.
+**3. Swampman research document**
 
-### Key Finding
+`docs/research/2026-12-08-davidson-swampman-avatar-identity.md`
 
-The converter is now a normalisation boundary between LLM output and Java import. The pattern: don't trust LLM output to match a schema exactly. Accept structural variants, flatten nested maps, strip non-numeric values from numeric fields, normalise list-vs-dict formats, and reject genuinely invalid data (blank names). Every enrichment field gets this treatment.
+Davidson's Swampman identity framing for cognitive avatars:
+- Philosophical grounding (Davidson, Parfit, Clark & Chalmers)
+- LLM persona research (Qi et al. dynamic persona coherence, NeurIPS drift findings)
+- Fictional analogues (Holland, Batty as primary anchors)
+- Sleep/wake cycle (LLM as frontal cortex, neocortex as everything else)
+- Anchor-and-echo briefing architecture (7 anchors, 3 echo levels)
+- Gift of being ("above all else, you long to be")
+- Continuity coherence (grow from the root, don't pivot)
+- Vision (autonomous world engagement, creative output, corpus as external memory)
+- Briefed vs emergent for evolution
 
-Unmapped subgraph types remain for Marcus Aurelius (15 warnings: `practice`, `condition`) and Atticus Finch (3 warnings: `activity/event`, `coping_mechanism`, `developmental_process`). These are LLM-invented types for domain-specific concepts. Worth a type normalisation table as the corpus grows.
+**4. Pipeline fixes**
 
-## Current State
+- Fixed richness scorer: action_tendencies nested dict handling
+- Fixed extract_structure.py: skip edges without type field (later superseded by #1314 safe_list)
+- #1314 (pipeline observability) verified and rebased into linear history
 
-**Branch:** `issue-578-reimport-frida-corpus` (all work for both #578 and #577 is on this branch)
-**Active queue item:** #543 — Affinity profile YAML for synthetic cognitive agents (M/Med) — not started
-**Queue position:** 26/28
+**5. Import gap discovered and documented**
 
-## Next Steps
+Discovered that neocortex has NO way to import an engram. The only code is `CorpusImporter.java` in mosaic's workbench. Audited the full engram format against store targets — 10 of 12 entity enrichment fields missing, all trajectories missing, most personality fields missing.
 
-1. **#543 — Affinity profile YAML** — synthetic cognitive agent personality configuration
-2. **#490 — Belief-entrenchment** (M/Med) — last item in queue
-3. **Pipeline observability** (#1314) — structured progress events and fault recovery (spec written, implementation not started)
-4. **New subject authoring** (#1321-#1326) — Confucius, Wu Zetian, Ban Zhao, Genghis Khan, Marie Curie, Margaret Thatcher
-5. **Integration gaps** (#1317-#1320) — biographical drives, trust defaults, conversation-as-observation, contradiction pairs
+### Issues Created
+
+| Issue | Title | Status |
+|-------|-------|--------|
+| #1338 | Epic: Inception pipeline — import quality gate with AAJ review | Open |
+| #1339 | Migrate CorpusImporter + Python renames (child of #1338) | Open |
+| #1340 | CARMA Codex: SVG diagrams | Open |
+
+### Key Files
+
+| File | What it is |
+|------|-----------|
+| `docs/specs/carma-codex.md` | The CARMA Codex — complete synthetic being specification |
+| `docs/research/2026-12-08-davidson-swampman-avatar-identity.md` | Swampman identity research + briefing architecture |
+| `biographies/*/` | 14 subjects, all with biography, engram, corpus, converted YAML |
+| `biographies/docs/engram-comparison-matrix.md` | Statistics for all 14 subjects |
+
+### Queue
+
+```
+#1339 — Migrate CorpusImporter + Python renames
+#1338 — Inception pipeline epic
+#1340 — CARMA Codex SVG diagrams
+```
+
+### What Needs Attention Next Session
+
+1. **#1339 first** — migrate CorpusImporter from mosaic, audit against current engram format, reimplementation scope in the issue comments. Python script renames (assemble/verify/compare/convert_corpus → *_engram). This is the bridge between engrams and connectomes.
+
+2. **#1340** — codex needs SVG diagrams for every major concept. Can run in parallel with #1339.
+
+3. **#1338** — the full inception pipeline (AAJ quality review, connectome output, snapshot to disk) depends on #1339 landing first.
+
+### Architecture Context
+
+- The extraction pipeline (Python) produces engrams. Neocortex (Java) consumes stores. The bridge between them has never existed in neocortex.
+- `BiographyImportRunner` imports from converted YAML (11 files) — works but incomplete (8 of 19 YAML types not generated).
+- `CorpusImporter` in mosaic imports engram.json directly — simpler path but was written against an older format.
+- Neither path produces a connectome. Both just populate stores. The inception pipeline (#1338) closes this gap.
