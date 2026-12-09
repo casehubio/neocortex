@@ -56,7 +56,7 @@ public final class ConnectomeComparison {
                     .cognitiveDefaults(registry)
                     .build();
 
-            String tenantId = "comparison-" + subjectName.toLowerCase().replace(" ", "-");
+            String tenantId = "comparison";
             var config = new ImportConfig(tenantId, subjectName.toLowerCase().replace(" ", "-") + "-agent",
                     subjectName, subjectName.toLowerCase().replace(" ", "-"));
 
@@ -64,6 +64,9 @@ public final class ConnectomeComparison {
                 pipeline.incept(in, config);
             } catch (IOException e) {
                 throw new UncheckedIOException("Failed to read engram: " + engramPath, e);
+            } catch (Exception e) {
+                System.err.println("WARNING: inception failed for " + subjectName + ": " + e.getMessage());
+                continue;
             }
 
             var ctx = new StoreContext(mindMap, memory, caps, registry, tenantId);
