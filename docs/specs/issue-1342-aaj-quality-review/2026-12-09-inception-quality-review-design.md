@@ -86,14 +86,26 @@ Cross-cutting findings that surface contradictions are CRITICAL by default.
 
 ## Types
 
+### StoreContext
+
+Wraps store references to keep the ReviewDimension SPI narrow.
+
+```java
+public record StoreContext(
+    MindMapStore mindMap,
+    CaseMemoryStore memory,
+    CapsEngine caps,
+    CognitiveDefaultsRegistry defaults,
+    String tenantId
+) {}
+```
+
 ### ReviewDimension SPI
 
 ```java
 public interface ReviewDimension {
     String name();
-    ReviewDocument extract(MindMapStore mindMap, CaseMemoryStore memory,
-                           CapsEngine caps, CognitiveDefaultsRegistry defaults,
-                           String tenantId);
+    ReviewDocument extract(StoreContext ctx);
     String systemPrompt();
     List<Finding> parse(String llmResponse);
 }
@@ -205,14 +217,21 @@ When the quality gate fails, an improvement LLM pass runs:
 5. The patched engram becomes input for the next iteration
 
 The improvement prompt includes:
-- The full original engram
-- All findings organized by dimension
-- Specific instructions: "produce a corrected engram that addresses
-  each finding; output only the modified sections as a JSON object
-  with the same top-level keys"
+- All findings organized by dimension with affected entities
+- The relevant engram sections for each finding (not the full engram —
+  context windowing by finding to avoid exceeding LLM context limits)
+- Specific instructions: "produce corrections for each finding as a
+  JSON object with the same top-level keys as the engram"
+
+For large engrams (200+ nodes), the improvement pass runs per-dimension
+rather than all-at-once, sending only the engram sections relevant to
+that dimension's findings.
 
 A `EngramPatcher` utility merges the LLM's corrections into the original
-engram, handling additions, updates, and removals.
+engram, handling additions, updates, and removals. Source-only fields
+(source_passages, justification, extraction metadata) are preserved
+from the original engram — the serializer cannot reconstruct them from
+stores, and they should not be lost during the improvement loop.
 
 ## Pipeline Orchestration
 
