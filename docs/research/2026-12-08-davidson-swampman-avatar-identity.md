@@ -599,34 +599,38 @@ was commissioned from an 11,000-word biography."
 
 | Phase | Term | Input → Output | Reference |
 |-------|------|---------------|-----------|
-| Write the life | **Chronicling** | subject → `biography.md` | Historical tradition |
-| Extract the pattern | **Extraction** | `biography.md` → `engram.json` | Inception (film) |
+| | **COMMISSIONING** | | |
+| Write the life | **Conception** | subject → `biography.md` + `engram.json` | Biology — the seed |
 | Develop the brain | **Gestation** | `engram.json` → processed stores | Embryology |
-| Capture day 0 | **Inception** | processed stores → `connectome-0.json` | Blade Runner |
-| Create an instance | **Minting** | `connectome-0.json` → loaded instance | Numismatics |
-| First breath | **Quickening** | instance tick 0 → tick 1 | Highlander / pregnancy |
-| Ongoing experience | **Living** | tick N → tick N+1 | Universal |
+| Fully developed, ready | **Formed** | processed stores → `connectome-0.json` | Genesis / Prometheus — shaped, waiting for life |
+| The being comes alive | **Sparked** | connectome loaded → first tick → kinesis | Frankenstein / Prometheus — the fire that animates |
 | | | | |
 | | **OPERATIONS** | | |
-| Strip memories, keep personality | **Distillation** | lived connectome → distilled connectome | Chemistry |
-| Branch from a live state | **Forking** | `connectome-N.json` → new instance at tick N | Version control |
-| Suspend indefinitely | **Hibernate** | instance stopped → connectome on disk (in stasis) | Biology / cryogenics |
-| Resume from stasis | **Revive** | connectome loaded → instance continues at tick N | Biology |
+| Ongoing experience | — | tick N → tick N+1 (kinesis) | — |
+| Suspend indefinitely | **Hibernate** | kinesis → stasis | Biology / cryogenics |
+| Resume from stasis | **Revive** | stasis → kinesis | Biology |
 | Checkpoint | **Snapshot** | save connectome at current tick | — |
+| Branch from any state | **Fork** | connectome → new instance at tick N | Version control |
+| Strip memories, keep personality | **Distil** | lived connectome → distilled connectome | Chemistry |
 | | | | |
 | | **END OF LIFE** | | |
-| Permanent termination | **Cap** | connectome sealed, cannot be continued or minted from | Archive / ZIP |
-| Close from archive | **Decommission** | instance stopped, connectome archived (can recommission) | Naval tradition |
-| Bring back from archive | **Recommission** | archived connectome → minting → quickening | Naval tradition |
+| Permanent termination | **Archive** | kinesis or stasis → archived (preserved, cannot continue) | — |
 
-**States:**
+**Pre-kinesis states** (during commissioning):
 
 | State | Description |
 |-------|-----------|
-| **Living** | Instance running, accumulating experience |
-| **In stasis** | Hibernated — suspended on disk, can be revived |
-| **Archived** | Decommissioned — preserved, can be recommissioned |
-| **Capped** | Terminated — preserved for inspection, cannot continue |
+| **Conceived** | Biography written, engram extracted — the seed exists |
+| **Gestating** | Engram being processed — import, CAPS settling, consolidation |
+| **Formed** | Connectome complete — fully developed, ready to spark |
+
+**Post-spark states:**
+
+| State | Description |
+|-------|-----------|
+| **Kinesis** | Alive, experiencing |
+| **Stasis** | Hibernated — suspended, can be revived |
+| **Archived** | Terminated — preserved for inspection, cannot be continued or forked |
 
 For dispositional synthetics, commissioning skips chronicling and extraction:
 **Profiling → Gestation → Inception → Minting → Quickening → Living**
