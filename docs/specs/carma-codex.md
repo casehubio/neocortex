@@ -1,4 +1,4 @@
-# The CARMA Codex: De Animo Cognitivo
+# The CARMA Codex: Cognitive Animus
 
 The definitive reference for the Cognitive-Affective Runtime for Minded
 Agents. This codex documents the cognitive animus — the force that turns
