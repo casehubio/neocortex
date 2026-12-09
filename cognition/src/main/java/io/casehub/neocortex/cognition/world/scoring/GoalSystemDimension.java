@@ -11,7 +11,7 @@ final class GoalSystemDimension implements ConnectomeDimension {
     @Override
     public DimensionScore score(StoreContext ctx) {
         var goalNodes = ctx.mindMap().search(
-                MindMapQuery.of(ctx.tenantId(), 1000).withType("goal"));
+                MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("goal"));
         int goalCount = goalNodes.size();
 
         var mems = ScoringHelper.experienceMemories(ctx);

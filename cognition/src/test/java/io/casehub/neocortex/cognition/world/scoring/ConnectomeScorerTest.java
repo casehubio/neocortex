@@ -49,7 +49,7 @@ class ConnectomeScorerTest {
 
     @Test
     void emptyStoresAllNone() {
-        var report = scorer.score(ctx);
+        var report = scorer.score(ctx, "test");
         assertEquals(15, report.dimensions().size());
         assertEquals(15, report.summary().none());
         assertEquals(0, report.summary().rich());
@@ -64,7 +64,7 @@ class ConnectomeScorerTest {
         memoryStore.store(MemoryInput.of(SUBJECT, EXPERIENCE, TENANT, "test memory")
                 .withPad(0.5, 0.3, 0.2).withAttributes(Map.of("occ-emotions", "joy:0.80")));
 
-        var report = scorer.score(ctx);
+        var report = scorer.score(ctx, "test");
         assertEquals(15, report.dimensions().size());
         assertEquals(15, report.summary().total());
         assertEquals(1, report.totalMemories());
@@ -242,7 +242,7 @@ class ConnectomeScorerTest {
         memoryStore.store(MemoryInput.of(SUBJECT, EXPERIENCE, TENANT, "plain text only")
                 .withPad(0.0, 0.0, 0.0));
 
-        var report = scorer.score(ctx);
+        var report = scorer.score(ctx, "test");
         for (var dim : report.dimensions()) {
             assertEquals(RichnessGrade.NONE, dim.grade(),
                     "Expected NONE for " + dim.dimension() + " but got " + dim.grade());

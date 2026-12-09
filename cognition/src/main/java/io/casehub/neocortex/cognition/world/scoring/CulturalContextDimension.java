@@ -43,9 +43,9 @@ final class CulturalContextDimension implements ConnectomeDimension {
         }
 
         var conceptNodes = ctx.mindMap().search(
-                MindMapQuery.of(ctx.tenantId(), 1000).withType("concept"));
+                MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("concept"));
         var orgNodes = ctx.mindMap().search(
-                MindMapQuery.of(ctx.tenantId(), 1000).withType("organisation"));
+                MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("organisation"));
         int nodeCount = conceptNodes.size() + orgNodes.size();
 
         var texts = new ArrayList<String>();

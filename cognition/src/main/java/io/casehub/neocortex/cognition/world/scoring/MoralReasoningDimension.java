@@ -54,7 +54,7 @@ final class MoralReasoningDimension implements ConnectomeDimension {
             grade = RichnessGrade.NONE;
         } else if ((structuredCount >= 8 && foundations.size() >= 3) || (count >= 10 && pct >= 0.15)) {
             grade = RichnessGrade.RICH;
-        } else if ((structuredCount >= 3 && foundations.size() >= 2) || count >= 4) {
+        } else if ((structuredCount >= 3 && foundations.size() >= 2) || (count >= 4 && pct >= 0.05)) {
             grade = RichnessGrade.ADEQUATE;
         } else {
             grade = RichnessGrade.THIN;

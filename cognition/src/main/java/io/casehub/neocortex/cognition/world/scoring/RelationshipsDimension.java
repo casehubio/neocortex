@@ -10,7 +10,7 @@ final class RelationshipsDimension implements ConnectomeDimension {
     @Override
     public DimensionScore score(StoreContext ctx) {
         var personNodes = ctx.mindMap().search(
-                MindMapQuery.of(ctx.tenantId(), 1000).withType("person"));
+                MindMapQuery.of(ctx.tenantId(), Integer.MAX_VALUE).withType("person"));
         int personCount = personNodes.size();
 
         var relMems = ctx.memory().scan(

@@ -26,7 +26,7 @@ public final class ConnectomeScorer {
             new HabituationDimension()
     );
 
-    public ConnectomeReport score(StoreContext ctx) {
+    public ConnectomeReport score(StoreContext ctx, String subject) {
         var allMems = ctx.memory().scan(
                 new MemoryScanRequest(ctx.tenantId(), null, null, null, Integer.MAX_VALUE, null));
         int totalMemories = allMems.size();
@@ -52,7 +52,7 @@ public final class ConnectomeScorer {
             }
         }
 
-        return new ConnectomeReport("unknown", totalMemories, totalNodes, totalEdges,
+        return new ConnectomeReport(subject, totalMemories, totalNodes, totalEdges,
                 scores, new ReportSummary(rich, adequate, thin, none, scores.size()));
     }
 }

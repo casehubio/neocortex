@@ -41,9 +41,10 @@ public final class ConnectomeComparison {
         var scorer = new ConnectomeScorer();
 
         for (Path engramPath : engramPaths) {
-            String subjectName = engramPath.getParent().getFileName().toString()
-                    .replace("-", " ");
-            subjectName = subjectName.substring(0, 1).toUpperCase() + subjectName.substring(1);
+            String rawName = engramPath.getParent().getFileName().toString().replace("-", " ");
+            String subjectName = java.util.Arrays.stream(rawName.split(" "))
+                    .map(w -> w.isEmpty() ? w : Character.toUpperCase(w.charAt(0)) + w.substring(1))
+                    .collect(java.util.stream.Collectors.joining(" "));
 
             var mindMap = new InMemoryMindMapStore();
             var memory = new InMemoryMemoryStore(PRINCIPAL);
@@ -70,14 +71,11 @@ public final class ConnectomeComparison {
             }
 
             var ctx = new StoreContext(mindMap, memory, caps, registry, tenantId);
-            var report = scorer.score(ctx);
-
-            var namedReport = new ConnectomeReport(subjectName, report.totalMemories(),
-                    report.totalNodes(), report.totalEdges(), report.dimensions(), report.summary());
+            var report = scorer.score(ctx, subjectName);
 
             subjects.add(subjectName);
-            reports.put(subjectName, namedReport);
-            perSubjectSummary.put(subjectName, namedReport.summary());
+            reports.put(subjectName, report);
+            perSubjectSummary.put(subjectName, report.summary());
         }
 
         var noneColumns = new ArrayList<String>();
