@@ -36,13 +36,17 @@ public final class RelationshipWebDimension implements ReviewDimension {
         byPartner.forEach((partner, count) ->
                 sb.append("- ").append(partner).append(": ").append(count).append(" memories\n"));
 
-        Set<String> partnersWithRelationships = new LinkedHashSet<>(byPartner.keySet());
+        Set<String> partnersLower = new LinkedHashSet<>();
+        for (String p : byPartner.keySet()) partnersLower.add(p.toLowerCase());
         var personNodes = ctx.mindMap().search(MindMapQuery.of(ctx.tenantId(), 10000));
         sb.append("\n## Persons without relationship memories\n");
         int missing = 0;
         for (var node : personNodes) {
             if (!SubgraphTypes.PERSON.equals(node.subgraphType())) continue;
-            if (!partnersWithRelationships.contains(node.name().toLowerCase())) {
+            String nameLower = node.name().toLowerCase();
+            boolean hasRelationship = partnersLower.contains(nameLower)
+                    || partnersLower.stream().anyMatch(p -> p.contains(nameLower) || nameLower.contains(p));
+            if (!hasRelationship) {
                 sb.append("- ").append(node.name()).append("\n");
                 missing++;
             }

@@ -220,13 +220,12 @@ public final class InceptionReviewPipeline {
             return this;
         }
 
-        public Builder tenantId(String tenantId) {
-            return this;
-        }
-
         public InceptionReviewPipeline build() {
             if (registry == null) registry = new CognitiveDefaultsRegistry();
             if (clock == null) clock = Clock.systemUTC();
+            if (llmFunction == null) {
+                throw new IllegalStateException("llmFunction is required");
+            }
             if (storeFactory == null) {
                 throw new IllegalStateException("storeFactory is required");
             }

@@ -13,7 +13,9 @@ import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -44,8 +46,9 @@ public final class EngramSerializer {
         root.put("format", "engram-v1");
         root.put("subject", subjectName);
 
-        serializeNodes(root, mindMap, tenantId);
-        serializeEdges(root, mindMap, tenantId);
+        List<MindMapNode> allNodes = mindMap.search(MindMapQuery.of(tenantId, 10000));
+        serializeNodes(root, allNodes);
+        serializeEdges(root, mindMap, tenantId, allNodes);
         serializeMemories(root, memory, tenantId);
         root.putObject("entity_enrichments");
         root.putObject("personality_profile");
@@ -58,9 +61,8 @@ public final class EngramSerializer {
         }
     }
 
-    private static void serializeNodes(ObjectNode root, MindMapStore store, String tenantId) {
+    private static void serializeNodes(ObjectNode root, List<MindMapNode> allNodes) {
         ArrayNode nodes = root.putArray("nodes");
-        var allNodes = store.search(MindMapQuery.of(tenantId, 10000));
         for (MindMapNode node : allNodes) {
             ObjectNode n = nodes.addObject();
             n.put("name", node.name());
@@ -85,9 +87,13 @@ public final class EngramSerializer {
         }
     }
 
-    private static void serializeEdges(ObjectNode root, MindMapStore store, String tenantId) {
+    private static void serializeEdges(ObjectNode root, MindMapStore store, String tenantId,
+                                        List<MindMapNode> allNodes) {
         ArrayNode edges = root.putArray("edges");
-        var allNodes = store.search(MindMapQuery.of(tenantId, 10000));
+        Map<String, String> nameById = new HashMap<>();
+        for (MindMapNode node : allNodes) {
+            nameById.put(node.id(), node.name());
+        }
         Set<String> seen = new HashSet<>();
 
         for (MindMapNode node : allNodes) {
@@ -95,19 +101,12 @@ public final class EngramSerializer {
                 String key = edge.sourceNodeId() + "|" + edge.targetNodeId() + "|" + edge.edgeType();
                 if (seen.add(key)) {
                     ObjectNode e = edges.addObject();
-                    String sourceName = findNodeName(store, edge.sourceNodeId(), tenantId);
-                    String targetName = findNodeName(store, edge.targetNodeId(), tenantId);
-                    e.put("source", sourceName != null ? sourceName : edge.sourceNodeId());
-                    e.put("target", targetName != null ? targetName : edge.targetNodeId());
+                    e.put("source", nameById.getOrDefault(edge.sourceNodeId(), edge.sourceNodeId()));
+                    e.put("target", nameById.getOrDefault(edge.targetNodeId(), edge.targetNodeId()));
                     e.put("type", edge.edgeType());
                 }
             }
         }
-    }
-
-    private static String findNodeName(MindMapStore store, String nodeId, String tenantId) {
-        MindMapNode node = store.getNode(nodeId, tenantId);
-        return node != null ? node.name() : null;
     }
 
     private static void serializeMemories(ObjectNode root, CaseMemoryStore store, String tenantId) {

@@ -33,15 +33,25 @@ public final class MemoryCoverageDimension implements ReviewDimension {
 
         var allMemories = ctx.memory().scan(new MemoryScanRequest(ctx.tenantId(), null, null, null, 10000, null));
         Set<String> memorisedSubjects = new LinkedHashSet<>();
+        Set<String> mentionedEntities = new LinkedHashSet<>();
         for (Memory mem : allMemories) {
             if (mem.subject() != null) memorisedSubjects.add(mem.subject().id().toLowerCase());
+            String mentioned = mem.attributes().get("mentioned-entities");
+            if (mentioned != null) {
+                for (String e : mentioned.split(",")) {
+                    mentionedEntities.add(e.trim().toLowerCase());
+                }
+            }
         }
 
         var personNodes = ctx.mindMap().search(MindMapQuery.of(ctx.tenantId(), 10000));
         sb.append("\n## Entity-memory coverage\n");
         for (var node : personNodes) {
             if (!SubgraphTypes.PERSON.equals(node.subgraphType())) continue;
-            boolean hasMemories = memorisedSubjects.contains(node.name().toLowerCase());
+            String nameLower = node.name().toLowerCase();
+            boolean hasMemories = memorisedSubjects.contains(nameLower)
+                    || mentionedEntities.contains(nameLower)
+                    || memorisedSubjects.stream().anyMatch(s -> s.contains(nameLower) || nameLower.contains(s));
             sb.append("- ").append(node.name())
                     .append(hasMemories ? " ✓" : " [NO MEMORIES]")
                     .append("\n");
