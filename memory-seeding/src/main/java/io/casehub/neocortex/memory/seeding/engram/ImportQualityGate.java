@@ -4,6 +4,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
+
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -19,13 +20,13 @@ public final class ImportQualityGate {
     private ImportQualityGate() {}
 
     public static void analyze(MindMapStore mindMap, CaseMemoryStore memory,
-                               String tenantId, ImportQualityReport report) {
+                               String tenantId, Subject subject, ImportQualityReport report) {
         detectMergeCandidates(mindMap, tenantId, report);
         try {
-            detectConnectivityGaps(mindMap, memory, tenantId, report);
+            detectConnectivityGaps(mindMap, memory, tenantId, subject, report);
         } catch (SecurityException ignored) {}
         try {
-            detectEvidenceGaps(memory, tenantId, report);
+            detectEvidenceGaps(memory, tenantId, subject, report);
         } catch (SecurityException ignored) {}
         detectSchemaGaps(mindMap, tenantId, report);
     }
@@ -78,13 +79,13 @@ public final class ImportQualityGate {
                                 "GATE-MERGE-" + findingCount,
                                 FindingCategory.ENTITY_AMBIGUITY,
                                 combined >= 0.9
-                                        ? ImportQualityReport.Severity.INFO
+                                        ? ImportQualityReport.Severity.WARNING
                                         : ImportQualityReport.Severity.WARNING,
                                 "ImportQualityGate",
-                                "Merge candidate: '" + a.name() + "' and '" + b.name() + "'",
                                 combined >= 0.9
-                                        ? ImportQualityReport.Action.MERGED
-                                        : ImportQualityReport.Action.REPORTED,
+                                        ? "Auto-merge candidate (score >= 0.9): '" + a.name() + "' and '" + b.name() + "'"
+                                        : "Merge candidate: '" + a.name() + "' and '" + b.name() + "'",
+                                ImportQualityReport.Action.REPORTED,
                                 Map.of("nodeA", a.name(), "nodeB", b.name(),
                                         "jw", jw, "jaccard", jaccard, "combined", combined)));
                     }
@@ -94,7 +95,7 @@ public final class ImportQualityGate {
     }
 
     private static void detectConnectivityGaps(MindMapStore mindMap, CaseMemoryStore memory,
-                                                String tenantId, ImportQualityReport report) {
+                                                String tenantId, Subject subject, ImportQualityReport report) {
         var nodes = mindMap.search(MindMapQuery.of(tenantId, 100_000));
         for (var node : nodes) {
             int degree = 0;
@@ -102,7 +103,7 @@ public final class ImportQualityGate {
             if (degree > 1) continue;
 
             var mentions = memory.query(
-                    MemoryQuery.forSubject(new Subject("person", "unknown"),
+                    MemoryQuery.forSubject(subject,
                             new MemoryDomain("experience"), tenantId)
                             .withQuestion(node.name()).withLimit(10));
             if (mentions.size() >= 3) {
@@ -121,10 +122,10 @@ public final class ImportQualityGate {
     }
 
     private static void detectEvidenceGaps(CaseMemoryStore memory, String tenantId,
-                                            ImportQualityReport report) {
+                                            Subject subject, ImportQualityReport report) {
         var subjectCounts = new HashMap<String, Integer>();
         var experiences = memory.query(
-                MemoryQuery.forSubject(new Subject("person", "unknown"),
+                MemoryQuery.forSubject(subject,
                         new MemoryDomain("experience"), tenantId).withLimit(10_000));
         for (var mem : experiences) {
             var related = mem.attributes().get("related-entities");
