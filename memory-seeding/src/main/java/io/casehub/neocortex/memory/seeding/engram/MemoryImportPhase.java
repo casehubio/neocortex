@@ -27,8 +27,22 @@ final class MemoryImportPhase {
         nodeNames.sort((a, b) -> b.length() - a.length());
 
         int count = 0;
+        var seenTexts = new java.util.HashSet<String>();
         for (JsonNode mem : memoriesArray) {
             String text = mem.get("text").asText();
+            String normalised = text.toLowerCase().replaceAll("\\s+", " ").trim()
+                    .replaceAll("[.!?,;:]+$", "");
+            if (!seenTexts.add(normalised)) {
+                ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
+                        "M-DUP-" + count,
+                        FindingCategory.DUPLICATE_MEMORY,
+                        ImportQualityReport.Severity.INFO,
+                        "MemoryImportPhase",
+                        "Duplicate memory skipped: '" + text.substring(0, Math.min(60, text.length())) + "...'",
+                        ImportQualityReport.Action.DEDUPED,
+                        Map.of("text", text.substring(0, Math.min(100, text.length())))));
+                continue;
+            }
             String domain = mem.has("domain") ? mem.get("domain").asText() : "experience";
             if (!"experience".equals(domain)) ctx.stats().domainsSplit++;
 

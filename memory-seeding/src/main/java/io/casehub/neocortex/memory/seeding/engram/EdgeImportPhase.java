@@ -16,14 +16,32 @@ final class EdgeImportPhase {
     static void execute(JsonNode edgesArray, MindMapStore store, String tenantId, ImportContext ctx) {
         if (edgesArray == null || !edgesArray.isArray()) return;
         int count = 0;
+        int dangling = 0;
+        int total = 0;
         for (JsonNode edge : edgesArray) {
+            total++;
             String source = edge.get("source").asText().toLowerCase();
             String target = edge.get("target").asText().toLowerCase();
             String type = edge.get("type").asText();
 
             String sourceId = ctx.getNodeId(source);
             String targetId = ctx.getNodeId(target);
-            if (sourceId == null || targetId == null) continue;
+            if (sourceId == null || targetId == null) {
+                String missing = sourceId == null ? edge.get("source").asText() : edge.get("target").asText();
+                dangling++;
+                ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
+                        "E-DANGLE-" + dangling,
+                        FindingCategory.DANGLING_EDGE,
+                        ImportQualityReport.Severity.WARNING,
+                        "EdgeImportPhase",
+                        "Dangling edge: '" + missing + "' not found (edge " + type + ")",
+                        ImportQualityReport.Action.REPORTED,
+                        Map.of("source", edge.get("source").asText(),
+                               "target", edge.get("target").asText(),
+                               "type", type,
+                               "missing", missing)));
+                continue;
+            }
 
             var edgeInput = EdgeInput.of(sourceId, targetId, type);
 
@@ -44,6 +62,17 @@ final class EdgeImportPhase {
             count++;
         }
         ctx.stats().edgeCount += count;
+        if (total > 0 && dangling * 100 / total > 10) {
+            ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
+                    "E-DANGLE-CRITICAL",
+                    FindingCategory.DANGLING_EDGE,
+                    ImportQualityReport.Severity.CRITICAL,
+                    "EdgeImportPhase",
+                    dangling + "/" + total + " edges (" + (dangling * 100 / total) + "%) dangle",
+                    ImportQualityReport.Action.REPORTED,
+                    Map.of("dangling", dangling, "total", total,
+                           "percentage", dangling * 100 / total)));
+        }
     }
 
     static Map<String, String> buildEdgeProperties(JsonNode edge) {

@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class NodeDuplicateDetectionTest {
 
-    private static final String TENANT = "test-tenant";
+    private static final String TENANT = "tenant-1";
 
     private ImportResult importEngram(String json) {
         var mindMap = new InMemoryMindMapStore();
