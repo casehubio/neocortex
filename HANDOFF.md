@@ -1,62 +1,62 @@
 # HANDOFF — casehub-neocortex
 
-## Last Session (2026-12-09)
+## Last Session (2026-12-11)
 
 ### What Was Done
 
-**#1338, #1341, #1342 — Inception pipeline: quality review pipeline**
+**Three parallel tracks — Franklin commissioning, Darwin gestation, import quality gate.**
 
-Completed 3 issues in one session, all on branch `issue-1338-inception-pipeline`:
+| Track | Issue | Branch | Status |
+|-------|-------|--------|--------|
+| Franklin commissioning | #1350 | `wip/1350-franklin-commissioning` (worktree) | Engram produced (263 nodes, 555 edges, 424 memories). Ready for quality gate + gestation. |
+| Darwin gestation test | #1351 | worktree `agent-a58cf2c29279321b5` | 23/23 tests green, lossless roundtrip confirmed, connectome-0.json format defined. |
+| Import quality gate | #1352 | `1` (active branch) | Layers B + A implemented. Layer G (gestation findings) not wired. |
 
-| Issue | Title | What was built |
-|-------|-------|---------------|
-| #1338 | Inception pipeline epic | All 4 batches done (InceptionConsolidationFactory, InceptionPipeline, Darwin integration, build verification) |
-| #1341 | Engram to connectome | Already done from #1338's implementation — pipeline produces connectome end-to-end |
-| #1342 | AAJ quality review for inception | Dimensional LLM review pipeline with iterative engram improvement |
+#### Import Quality Gate (#1352) — Active Work
 
-#### Quality Review Pipeline (#1342)
+Built three-layer quality validation for engram import:
 
-Built a full dimensional review system in `cognition/world/review/`:
+**Layer B (inline):** NodeImportPhase JW duplicate detection (auto-merge ≥0.95, flag ≥0.85), EdgeImportPhase dangling edge reporting (CRITICAL when >10%), MemoryImportPhase text dedup by normalised hash.
 
-**Types (12 files):** StoreContext, ReviewDocument, Finding, Severity, DimensionGrade, Grade, QualityReport, GateResult, InceptionReviewResult, ReviewDimension SPI, GradeDerivation, FindingParser
+**Layer A (post-import):** ImportQualityGate — merge candidates (JW+Jaccard+thin-evidence guard), connectivity gaps, evidence gaps, schema completeness. Wired into EngramImporter after all 11 import phases.
 
-**8 Review Dimensions + CrossCutting:** GraphStructure, EntityRichness, MemoryCoverage, CapsCoherence, AffectTrajectory, GoalStructure, RelationshipWeb, TemporalCoherence. Each implements `ReviewDimension` SPI with `extract(StoreContext)`, `systemPrompt()`, `parse(String)`. CrossCuttingDimension takes `List<DimensionGrade>` instead.
+**Darwin calibration:** 130 findings (35 entity ambiguity, 75 evidence gaps, 16 schema gaps, 3 dangling edges, 1 connectivity gap). Gate: WARN. No false CRITICALs. 257/257 tests green.
 
-**EngramSerializer** (`memory-seeding/engram/`): Store state → engram JSON. Core fields round-trip; complex enrichment format reversal deferred (improvement loop uses original engram bytes).
+**Code review fixes:** C1 wrong subject in memory queries (was hardcoded "unknown", now passes resolved subject). C2 false MERGED action on merge candidates (changed to REPORTED since gate doesn't perform merges).
 
-**EngramPatcher** (`memory-seeding/engram/`): Merges LLM corrections into engram. Match-by-name for nodes, match-by-text for memories, edge dedup by source|target|type. Preserves source-only fields.
+### What Remains on #1352
 
-**InceptionReviewPipeline:** Orchestrator with `StoreFactory` pattern (creates fresh in-memory stores per iteration). `BiFunction<String, String, String>` for LLM calls (mock in tests, SessionPipeline in production). Quality gate: no CRITICAL dimensions, max 1 WEAK. Max 2 improvement iterations.
+1. **Layer G wiring** — consolidation phases writing findings to ImportQualityReport
+2. **Edge auto-resolve** — dangling edges with unique JW ≥0.9 name match
+3. **Goal near-miss re-eval** — engram's goal_dedup.near_misses checked against graph
+4. **Dimensional richness check** — richness scorer against imported stores
+5. **Extract JaroWinkler** to shared module (I1 from review — currently duplicated)
+6. **Re-import Darwin** with complete gate, then gestate on quality-checked state
 
-**Review findings addressed:** Removed no-op `tenantId()` builder trap, fixed N+1 query in EngramSerializer edge serialization, added per-finding error isolation in FindingParser, fixed entity-memory name matching in MemoryCoverage and RelationshipWeb dimensions, added builder validation.
+### Key Decisions
 
-**Tests:** 40 tests across review types (12), dimensions (13), serializer (3), patcher (7), pipeline (4), Darwin integration (1).
-
-### Queue
-
-```
-Active: #1343 — Inception quality scoring (S/Med) — not started
-Remaining: none after #1343
-Done waiting to land: #1338, #1341, #1342
-```
-
-### What Needs Attention Next Session
-
-1. **#1343 — Inception quality scoring.** Numerical metrics per dimension. The dimensional structure is in place — this adds scoring on top of the grades. Natural extension.
-
-2. **Run with real LLM.** The review pipeline works with mock LLM responses. Running Darwin's engram through with a real SessionPipeline will reveal whether the prompts surface real issues and whether the improvement loop closes gaps.
-
-3. **EngramSerializer enrichment sections.** Currently stubs entity_enrichments, personality_profile, and trajectories as empty objects. The improvement loop works without them (patches the original engram), but a full round-trip serializer would need these sections implemented.
+- Conception determines *what the synthetic knows*; gestation determines *what it understands about what it knows*. Gestation refines but cannot generate.
+- Import is the first whole-graph cross-reference — the natural place for quality gating.
+- Auto-fix above thresholds, report below. Block on CRITICAL, proceed on WARNING.
+- Darwin is the calibration subject — 15/15 RICH, most mature engram.
 
 ### Key Files
 
 | File | What it is |
 |------|-----------|
-| `cognition/src/main/java/.../world/review/InceptionReviewPipeline.java` | Pipeline orchestrator |
-| `cognition/src/main/java/.../world/review/ReviewDimension.java` | Dimension SPI |
-| `cognition/src/main/java/.../world/review/dimensions/` | 8 dimensions + CrossCutting |
-| `cognition/src/main/java/.../world/review/GradeDerivation.java` | Finding → grade mapping |
-| `cognition/src/main/java/.../world/review/GateResult.java` | Composite quality gate |
-| `memory-seeding/src/main/java/.../engram/EngramSerializer.java` | Store → engram JSON |
-| `memory-seeding/src/main/java/.../engram/EngramPatcher.java` | Merge corrections into engram |
-| `docs/specs/issue-1342-aaj-quality-review/` | Design spec + decisions |
+| `memory-seeding/src/main/java/.../engram/ImportQualityReport.java` | Finding accumulator with PASS/WARN/BLOCK gating |
+| `memory-seeding/src/main/java/.../engram/ImportQualityGate.java` | Post-import whole-graph analysis |
+| `memory-seeding/src/main/java/.../engram/GapReportGenerator.java` | Findings → gap-report/v1 JSON |
+| `memory-seeding/src/main/java/.../engram/FindingCategory.java` | 9-category enum |
+| `memory-seeding/src/main/java/.../engram/JaroWinkler.java` | Name similarity (to be extracted to shared module) |
+| `docs/specs/2026-12-11-import-quality-gate-design.md` | Full design spec |
+| `docs/blog/2026-12-11-mdp03-the-first-whole-graph-view.md` | Diary entry |
+
+### Worktrees
+
+Two worktrees with uncommitted-to-main work:
+
+| Worktree | Branch | Contains |
+|----------|--------|----------|
+| `.claude/worktrees/agent-a42308191806da63b` | `wip/1350-franklin-commissioning` | Franklin cognitive profile YAML + biography + engram |
+| `.claude/worktrees/agent-a58cf2c29279321b5` | Darwin gestation branch | EngramImporter (already on main), DarwinGestationTest, ConnectomeSerializer |
