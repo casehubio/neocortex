@@ -42,3 +42,4 @@
 | [2026-12-09-mdp03-measuring-the-mind.md](2026-12-09-mdp03-measuring-the-mind.md) | 2026-12-09 | Mechanical quality scorer for inception connectomes — 15 dimensions, RICH/ADEQUATE/THIN/NONE grading, cross-subject comparison matrix |
 | [2026-12-11-mdp01-measuring-the-gap.md](2026-12-11-mdp01-measuring-the-gap.md) | 2026-12-11 | Field survey of cognitive-affective architectures — nobody has built the integration CARMA attempts |
 | [2026-12-11-mdp02-the-session-that-remembers-itself.md](2026-12-11-mdp02-the-session-that-remembers-itself.md) | 2026-12-11 | Session self-debriefing and three-tier retrieval — the session that lived it consolidates itself |
+| [2026-12-11-mdp03-the-first-whole-graph-view.md](2026-12-11-mdp03-the-first-whole-graph-view.md) | 2026-12-11 | Import is the first whole-graph view of the engram — three-layer quality gate, Darwin calibration, Franklin commissioned |
