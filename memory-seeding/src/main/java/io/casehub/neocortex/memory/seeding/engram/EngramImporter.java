@@ -58,6 +58,8 @@ public class EngramImporter {
 
         VocabularyRegistrationPhase.execute(mindMapStore, ctx.edgeTypes());
 
+        ImportQualityGate.analyze(mindMapStore, memoryStore, config.tenantId(), ctx.qualityReport());
+
         var s = ctx.stats();
         return new ImportResult(s.nodeCount, s.edgeCount, s.memoryCount,
                 s.enrichmentsApplied, s.trajectoriesImported,
