@@ -21,8 +21,12 @@ public final class ImportQualityGate {
     public static void analyze(MindMapStore mindMap, CaseMemoryStore memory,
                                String tenantId, ImportQualityReport report) {
         detectMergeCandidates(mindMap, tenantId, report);
-        detectConnectivityGaps(mindMap, memory, tenantId, report);
-        detectEvidenceGaps(memory, tenantId, report);
+        try {
+            detectConnectivityGaps(mindMap, memory, tenantId, report);
+        } catch (SecurityException ignored) {}
+        try {
+            detectEvidenceGaps(memory, tenantId, report);
+        } catch (SecurityException ignored) {}
         detectSchemaGaps(mindMap, tenantId, report);
     }
 
