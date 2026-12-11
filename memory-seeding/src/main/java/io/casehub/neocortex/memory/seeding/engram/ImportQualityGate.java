@@ -154,7 +154,7 @@ public final class ImportQualityGate {
                                 "GATE-MERGE-" + findingCount,
                                 FindingCategory.ENTITY_AMBIGUITY,
                                 combined >= 0.9
-                                        ? ImportQualityReport.Severity.WARNING
+                                        ? ImportQualityReport.Severity.INFO
                                         : ImportQualityReport.Severity.WARNING,
                                 "ImportQualityGate",
                                 combined >= 0.9

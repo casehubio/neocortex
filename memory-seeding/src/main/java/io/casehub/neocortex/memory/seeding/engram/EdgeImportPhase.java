@@ -18,7 +18,6 @@ final class EdgeImportPhase {
         if (edgesArray == null || !edgesArray.isArray()) {return;}
         int count    = 0;
         int dangling = 0;
-        int resolved = 0;
         int total    = 0;
         for (JsonNode edge : edgesArray) {
             total++;
@@ -31,11 +30,9 @@ final class EdgeImportPhase {
 
             if (sourceId == null) {
                 sourceId = fuzzyResolve(source, edge.get("source").asText(), ctx);
-                if (sourceId != null) {resolved++;}
             }
             if (targetId == null) {
                 targetId = fuzzyResolve(target, edge.get("target").asText(), ctx);
-                if (targetId != null) {resolved++;}
             }
 
             if (sourceId == null || targetId == null) {

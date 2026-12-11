@@ -24,8 +24,9 @@ final class GoalNearMissPhase {
 
         int count = 0;
         for (JsonNode nm : nearMisses) {
-            String nameA = nm.get("a").asText();
-            String nameB = nm.get("b").asText();
+            String nameA = nm.path("a").asText(null);
+            String nameB = nm.path("b").asText(null);
+            if (nameA == null || nameB == null) continue;
             String idA = ctx.getNodeId(nameA);
             String idB = ctx.getNodeId(nameB);
             if (idA == null || idB == null) continue;
@@ -49,12 +50,15 @@ final class GoalNearMissPhase {
             count++;
             if (combined >= 0.9) {
                 boolean merged = false;
+                String mergeError = null;
                 try {
                     if (store.capabilities().contains(io.casehub.neocortex.mindmap.MindMapCapability.MERGE)) {
                         store.mergeNodes(idA, idB, tenantId);
                         merged = true;
                     }
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    mergeError = e.getMessage();
+                }
                 ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
                         "GOAL-NM-" + count,
                         FindingCategory.GOAL_DEDUP,
@@ -62,7 +66,8 @@ final class GoalNearMissPhase {
                         "GoalNearMissPhase",
                         merged
                                 ? "Goal auto-merged: '" + nameA + "' and '" + nameB + "' (combined " + String.format("%.3f", combined) + ")"
-                                : "Goal merge candidate: '" + nameA + "' and '" + nameB + "' (combined " + String.format("%.3f", combined) + ")",
+                                : "Goal merge candidate: '" + nameA + "' and '" + nameB + "' (combined " + String.format("%.3f", combined) + ")"
+                                        + (mergeError != null ? " [merge failed: " + mergeError + "]" : ""),
                         merged ? ImportQualityReport.Action.MERGED : ImportQualityReport.Action.REPORTED,
                         Map.of("goalA", nameA, "goalB", nameB,
                                 "jw", jw, "jaccard", jaccard, "combined", combined)));
