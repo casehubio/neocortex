@@ -48,6 +48,7 @@ public class EngramImporter {
         MemoryImportPhase.execute(root.get("memories"), memoryStore, config.tenantId(), ctx, subject);
         CooccurrenceEdgePhase.execute(root.get("memories"), mindMapStore, config.tenantId(), ctx);
         GoalLinkagePhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx, config.subjectName());
+        GoalNearMissPhase.execute(root, mindMapStore, config.tenantId(), ctx);
         MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId());
         EntityEnrichmentPhase.execute(root.get("entity_enrichments"), mindMapStore, memoryStore,
                 capsEngine, config.tenantId(), config.agentId(), ctx, subject);

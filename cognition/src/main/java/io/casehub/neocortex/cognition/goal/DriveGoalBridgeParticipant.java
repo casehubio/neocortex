@@ -14,7 +14,7 @@ import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.JaroWinkler;
+import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.platform.api.identity.PrincipalId;
 
 import java.util.ArrayList;

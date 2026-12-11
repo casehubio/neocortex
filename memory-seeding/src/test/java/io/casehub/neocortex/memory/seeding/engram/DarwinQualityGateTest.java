@@ -74,6 +74,16 @@ class DarwinQualityGateTest {
     }
 
     @Test
+    void goalNearMissesDetected() {
+        var goalFindings = report.findingsByCategory(FindingCategory.GOAL_DEDUP);
+        assertThat(goalFindings).as("should detect goal near-misses from engram").isNotEmpty();
+        for (var f : goalFindings) {
+            assertThat(f.phase()).isEqualTo("GoalNearMissPhase");
+        }
+    }
+
+
+    @Test
     void gapReportSummaryCountsMatchFindings() {
         long reported = report.findings().stream()
                 .filter(f -> f.action() == ImportQualityReport.Action.REPORTED)

@@ -3,7 +3,7 @@ package io.casehub.neocortex.mindmap.intelligence;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.JaroWinkler;
+import io.casehub.neocortex.mindmap.JaroWinkler;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.util.ArrayList;

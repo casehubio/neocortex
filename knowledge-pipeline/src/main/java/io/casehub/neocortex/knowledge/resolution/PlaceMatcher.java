@@ -4,7 +4,7 @@ import io.casehub.neocortex.knowledge.CachedEntity;
 import io.casehub.neocortex.knowledge.EntityMatcher;
 import io.casehub.neocortex.knowledge.MatchResult;
 import io.casehub.neocortex.knowledge.MatchTier;
-import io.casehub.neocortex.mindmap.intelligence.consolidation.JaroWinkler;
+import io.casehub.neocortex.mindmap.JaroWinkler;
 
 import java.util.ArrayList;
 import java.util.List;

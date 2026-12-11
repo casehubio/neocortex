@@ -1,6 +1,8 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import org.junit.jupiter.api.Test;
+import io.casehub.neocortex.mindmap.JaroWinkler;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 

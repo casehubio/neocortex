@@ -4,7 +4,8 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
-
+import io.casehub.neocortex.mindmap.AttentionSignal;
+import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -30,6 +31,80 @@ public final class ImportQualityGate {
         } catch (SecurityException ignored) {}
         detectSchemaGaps(mindMap, tenantId, report);
     }
+
+    public static void collectGestationFindings(List<AttentionSignal> signals,
+                                                ImportQualityReport report) {
+        int count = 0;
+        for (var signal : signals) {
+            var mapped = mapSignalToFinding(signal, ++count);
+            if (mapped != null) {report.addFinding(mapped);}
+        }
+    }
+
+    public static void analyzeRichness(Map<String, String> dimensionGrades,
+                                       ImportQualityReport report) {
+        int count = 0;
+        for (var entry : dimensionGrades.entrySet()) {
+            count++;
+            String grade = entry.getValue();
+            if ("NONE".equals(grade) || "THIN".equals(grade)) {
+                report.addFinding(new ImportQualityReport.Finding(
+                        "GATE-RICH-" + count,
+                        FindingCategory.SCHEMA_GAP,
+                        ImportQualityReport.Severity.CRITICAL,
+                        "ImportQualityGate",
+                        "Dimensional richness " + grade + ": " + entry.getKey(),
+                        ImportQualityReport.Action.REPORTED,
+                        Map.of("dimension", entry.getKey(), "grade", grade)));
+            } else if ("ADEQUATE".equals(grade)) {
+                report.addFinding(new ImportQualityReport.Finding(
+                        "GATE-RICH-" + count,
+                        FindingCategory.SCHEMA_GAP,
+                        ImportQualityReport.Severity.WARNING,
+                        "ImportQualityGate",
+                        "Dimensional richness ADEQUATE: " + entry.getKey(),
+                        ImportQualityReport.Action.REPORTED,
+                        Map.of("dimension", entry.getKey(), "grade", grade)));
+            }
+        }
+    }
+
+    private static ImportQualityReport.Finding mapSignalToFinding(AttentionSignal signal, int seq) {
+        return switch (signal.category()) {
+            case MERGE_CANDIDATE -> new ImportQualityReport.Finding(
+                    "GEST-MERGE-" + seq,
+                    FindingCategory.ENTITY_AMBIGUITY,
+                    ImportQualityReport.Severity.WARNING,
+                    "Gestation:MergeDetection",
+                    "Gestation merge candidate: " + signal.sourceName(),
+                    ImportQualityReport.Action.REPORTED,
+                    Map.of("node", signal.sourceName(),
+                           "significance", signal.significance(),
+                           "reason", signal.reason()));
+            case DECAY_DETECTED -> new ImportQualityReport.Finding(
+                    "GEST-DECAY-" + seq,
+                    FindingCategory.EVIDENCE_GAP,
+                    ImportQualityReport.Severity.INFO,
+                    "Gestation:GoalPrioritization",
+                    "Decay detected: " + signal.sourceName(),
+                    ImportQualityReport.Action.REPORTED,
+                    Map.of("node", signal.sourceName(),
+                           "significance", signal.significance(),
+                           "reason", signal.reason()));
+            case THOUGHT_RECURRENCE -> new ImportQualityReport.Finding(
+                    "GEST-RECUR-" + seq,
+                    FindingCategory.EVIDENCE_GAP,
+                    ImportQualityReport.Severity.INFO,
+                    "Gestation:RecurringThought",
+                    "Recurring thought pattern: " + signal.sourceName(),
+                    ImportQualityReport.Action.REPORTED,
+                    Map.of("node", signal.sourceName(),
+                           "significance", signal.significance(),
+                           "reason", signal.reason()));
+            default -> null;
+        };
+    }
+
 
     private static void detectMergeCandidates(MindMapStore mindMap, String tenantId,
                                                ImportQualityReport report) {

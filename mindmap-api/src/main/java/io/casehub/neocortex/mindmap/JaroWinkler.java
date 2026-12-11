@@ -1,4 +1,4 @@
-package io.casehub.neocortex.mindmap.intelligence.consolidation;
+package io.casehub.neocortex.mindmap;
 
 public final class JaroWinkler {
 
@@ -45,7 +45,7 @@ public final class JaroWinkler {
         }
 
         double jaro = ((double) matches / len1 + (double) matches / len2
-            + (double) (matches - transpositions / 2) / matches) / 3.0;
+                + (double) (matches - transpositions / 2) / matches) / 3.0;
 
         int prefix = 0;
         for (int i = 0; i < Math.min(Math.min(len1, len2), WINKLER_MAX_PREFIX); i++) {
