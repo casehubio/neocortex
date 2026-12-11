@@ -30,11 +30,11 @@ The import quality gate checks content at three points, all accumulating finding
 
 If anything is critical — more than 10% of edges dangling, structural corruption — the gate blocks. Everything else proceeds with a warning.
 
-**Layer G — during gestation.** The consolidation phases surface further issues that only become visible after derived content is created. This layer isn't wired yet — it's the next piece.
+**Layer G — during gestation.** The consolidation phases surface further issues that only become visible after derived content is created. `collectGestationFindings()` bridges consolidation signals — merge candidates, decay detection, recurring thought patterns — into the same report. The phases produce `AttentionSignal` objects; the bridge translates them to findings with the right category and severity. Same report, different vantage point.
 
 ## Darwin Calibration
 
-I ran Darwin's engram (208 nodes, 575 edges, 438 memories, 15/15 RICH) through the gate as a calibration exercise. 130 findings:
+I ran Darwin's engram (208 nodes, 575 edges, 438 memories, 15/15 RICH) through the complete gate. 131 findings:
 
 | Category | Count |
 |----------|-------|
@@ -43,8 +43,9 @@ I ran Darwin's engram (208 nodes, 575 edges, 438 memories, 15/15 RICH) through t
 | Schema gaps | 16 |
 | Dangling edges | 3 |
 | Connectivity gaps | 1 |
+| Goal near-misses | 1 |
 
-Gate result: WARN, not BLOCK. The three dangling edges are all references to 'Francis' (Darwin's son) — the extraction produced edges to him but no node. The 35 entity ambiguities include goal near-misses the extraction pipeline had already flagged but not resolved. The 75 evidence gaps are entities mentioned in only one memory — not necessarily wrong, but each is a point where gestation can't corroborate.
+Gate result: WARN, not BLOCK. The three dangling edges are all references to 'Francis' (Darwin's son) — the extraction produced edges to him but no node. The edge auto-resolver looked for a unique JW >= 0.9 name match among existing nodes, found none — 'Francis' is too common a name fragment to resolve without ambiguity. The 35 entity ambiguities include goal near-misses the extraction pipeline had already flagged but not resolved. The goal near-miss phase found one pair above the 0.7 threshold: "Maintain intellectual partnership and scholarly rigor in marriage" vs "Maintain intellectual integrity and recognize merit in others" at a combined score of 0.733 — close enough to flag, not close enough to auto-merge. The 75 evidence gaps are entities mentioned in only one memory — not necessarily wrong, but each is a point where gestation can't corroborate.
 
 No false CRITICALs, no spurious auto-merges. The thresholds need more subjects to calibrate properly, but Darwin is the right starting point — it's the most mature engram we have.
 
@@ -64,7 +65,13 @@ Benjamin Franklin is the first commissioned synthetic. His engram came out today
 
 The edge-to-node ratio is lower than Darwin's (2.11 vs 2.76). The goal sprawl is part of it — 20 near-miss goal pairs that the extraction flagged but didn't merge. The quality gate should catch these. The other factor is that the biography generated more reflections than experiences (182 vs 112), and reflections don't create entity relationships the way experiences do. A broader, shallower biography produces a broader, shallower graph.
 
-Franklin isn't ready for gestation yet — the quality gate needs Layer G wired, and his engram needs to go through the gate first. But the engram exists, the cognitive profile is defined (25 PID-5 facets, disposition axes calibrated for high diversive curiosity and high affiliation), and the pipeline that processes him is growing its quality muscles.
+The quality gate is now complete — all three layers wired, edge auto-resolution, goal near-miss detection, and dimensional richness checking in place. Franklin's engram is ready to go through the gate and into gestation. The cognitive profile is defined (25 PID-5 facets, disposition axes calibrated for high diversive curiosity and high affiliation), and the pipeline that processes him has its quality muscles.
+
+## The Name Similarity Problem
+
+One thing that fell out of this work: Jaro-Winkler name similarity was duplicated. The consolidation scheduler in `mindmap-intelligence` had its own copy. The import quality gate in `memory-seeding` had another. Same algorithm, same thresholds, different packages — the kind of drift that compounds quietly until someone changes one and not the other.
+
+The fix was to extract it to `mindmap-api` as a shared public utility. Both consumers already depended on `mindmap-api`, so no new dependency edges. Ten consumers across five modules updated in one pass. Small refactoring, but it mattered: the name similarity algorithm underpins merge detection, fuzzy node resolution, edge auto-resolution, and goal near-miss detection. Having one copy means one place to tune thresholds, one place to add improvements, and no silent divergence.
 
 ## Also: Lossless Roundtrip
 
