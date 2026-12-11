@@ -13,6 +13,10 @@ public final class ImportContext {
     private final Map<String, String> subgraphIds = new LinkedHashMap<>();
     private final Set<String> edgeTypes = new LinkedHashSet<>();
     private final ImportStats stats = new ImportStats();
+    private final ImportQualityReport qualityReport = new ImportQualityReport();
+
+    public ImportQualityReport qualityReport() {return qualityReport;}
+
 
     public void putNodeId(String name, String id) {
         nodeIds.put(name.toLowerCase(), id);

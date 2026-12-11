@@ -7,5 +7,6 @@ public record ImportResult(
         int enrichments,
         int trajectories,
         boolean personalityDerived,
-        String subjectName
+        String subjectName,
+        ImportQualityReport qualityReport
 ) {}

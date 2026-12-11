@@ -40,8 +40,39 @@ final class NodeImportPhase {
 
             input = applyTemporalBounds(input, node);
 
-            String nodeId = store.addNode(input, tenantId);
-            ctx.putNodeId(name, nodeId);
+            // Check for near-duplicate names against already-imported nodes
+            boolean merged = false;
+            for (var existing : ctx.nodeIds().keySet()) {
+                double jw = JaroWinkler.similarity(name.toLowerCase(), existing);
+                if (jw >= 0.85 && !name.equalsIgnoreCase(existing)) {
+                    if (jw >= 0.95 && type.equals(resolveType(existing, ctx, nodesArray))) {
+                        ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
+                                "N-DUP-" + ctx.stats().nodeCount,
+                                FindingCategory.ENTITY_AMBIGUITY,
+                                ImportQualityReport.Severity.INFO,
+                                "NodeImportPhase",
+                                "Auto-merged: '" + name + "' into '" + existing + "'",
+                                ImportQualityReport.Action.MERGED,
+                                Map.of("score", jw, "existingName", existing)));
+                        ctx.putNodeId(name, ctx.getNodeId(existing));
+                        merged = true;
+                        break;
+                    } else {
+                        ctx.qualityReport().addFinding(new ImportQualityReport.Finding(
+                                "N-DUP-" + ctx.stats().nodeCount,
+                                FindingCategory.ENTITY_AMBIGUITY,
+                                ImportQualityReport.Severity.WARNING,
+                                "NodeImportPhase",
+                                "Near-duplicate: '" + name + "' and '" + existing + "'",
+                                ImportQualityReport.Action.REPORTED,
+                                Map.of("score", jw, "existingName", existing)));
+                    }
+                }
+            }
+            if (!merged) {
+                String nodeId = store.addNode(input, tenantId);
+                ctx.putNodeId(name, nodeId);
+            }
         }
         ctx.stats().nodeCount = ctx.nodeIds().size();
     }
@@ -181,4 +212,15 @@ final class NodeImportPhase {
 
         return props;
     }
+
+    private static String resolveType(String existingNameLower, ImportContext ctx, JsonNode nodesArray) {
+        if (nodesArray == null) {return "concept";}
+        for (JsonNode node : nodesArray) {
+            if (node.get("name").asText().toLowerCase().equals(existingNameLower)) {
+                return node.has("subgraph_type") ? node.get("subgraph_type").asText() : "concept";
+            }
+        }
+        return "concept";
+    }
+
 }

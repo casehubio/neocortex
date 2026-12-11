@@ -61,7 +61,7 @@ public class EngramImporter {
         var s = ctx.stats();
         return new ImportResult(s.nodeCount, s.edgeCount, s.memoryCount,
                 s.enrichmentsApplied, s.trajectoriesImported,
-                s.personalityDerived, config.subjectName());
+                s.personalityDerived, config.subjectName(), ctx.qualityReport());
     }
 
     private static Subject resolveSubject(JsonNode root, ImportConfig config) {
