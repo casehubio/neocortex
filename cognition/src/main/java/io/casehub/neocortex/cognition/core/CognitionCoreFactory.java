@@ -228,17 +228,8 @@ public class CognitionCoreFactory {
             builder.idSource(idSource.get());
         }
         if (effectiveDefaults.isResolvable()) {
-            var defaults = effectiveDefaults.get();
-            if (cognitiveJournal.isResolvable()) {
-                var journal = cognitiveJournal.get();
-                defaults.setDerivationObserverFactory(
-                        tenantId -> {
-                            var bridge = new DerivationJournalBridge(journal, tenantId);
-                            bridge.setClock(pipelineClock);
-                            return bridge;
-                        });
-            }
-            builder.effectiveDefaults(defaults);
+            // The builder wires derivation into the journal when both are given.
+            builder.effectiveDefaults(effectiveDefaults.get());
         }
         if (appraisalStrategy.isResolvable() && salienceStrategy.isResolvable()) {
             builder.appraisal(appraisalStrategy.get(), salienceStrategy.get());

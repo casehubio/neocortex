@@ -191,6 +191,12 @@
       <artifactId>casehub-neocortex-caps-testing</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- CognitionBootTest: boots the default beans in a real CDI container (ArC). -->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-junit</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
   <build>
     <plugins>

@@ -66,6 +66,11 @@ public final class AnticipationTickParticipant implements CognitionTickParticipa
             mood.clearStandingBias(MOOD_BIAS, context.agentId(), context.tenantId());
         } else {
             var pull = Anticipation.moodPull(current);
+            if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), "anticipation.pull", java.util.Map.of(
+                        "p", pull.pleasure() * MOOD_SHARE, "a", pull.arousal() * MOOD_SHARE, "d", pull.dominance() * MOOD_SHARE,
+                        "pull.p", pull.pleasure(), "share", MOOD_SHARE, "prospects", (double) current.size()));
+            }
             mood.setStandingBias(MOOD_BIAS, context.agentId(), context.tenantId(),
                                  pull.pleasure() * MOOD_SHARE, pull.arousal() * MOOD_SHARE,
                                  pull.dominance() * MOOD_SHARE);

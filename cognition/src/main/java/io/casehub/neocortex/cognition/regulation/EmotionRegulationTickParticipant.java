@@ -365,6 +365,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         results.remove(context.agentId() + ":" + context.tenantId());
 
         if (appraisal.get().emotions().isEmpty()) {return;}
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), "regulation.input",
+                    io.casehub.neocortex.cognition.core.SignalTracer.emotions(appraisal.get().emotions()));
+        }
 
         var settlement = settlementParticipant != null
                 ? settlementParticipant.currentSettlement(context.agentId(), context.tenantId()).orElse(null)
@@ -627,9 +631,25 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 appraisalParticipant.setRegulatedNarrative(
                         context.agentId(), context.tenantId(), result.narrative());
             }
+            double poolBefore = cognitiveResourcePool != null
+                                ? cognitiveResourcePool.currentDepletion(context.agentId(), context.tenantId()) : Double.NaN;
             if (cognitiveResourcePool != null) {
                 cognitiveResourcePool.recordEffort(context.agentId(), context.tenantId(),
                                                    regulationEffort * REGULATION_CONTRIBUTION_RATE);
+            }
+            if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                var values = new java.util.TreeMap<String, Double>();
+                values.put("peak", result.peakOriginalIntensity());
+                values.put("regulated", result.regulatedIntensity());
+                values.put("effectiveness", result.effectiveness());
+                values.put("effort", regulationEffort);
+                if (cognitiveResourcePool != null) {
+                    values.put("pool.charge", regulationEffort * REGULATION_CONTRIBUTION_RATE);
+                    values.put("pool.before", poolBefore);
+                    values.put("pool.after", cognitiveResourcePool.currentDepletion(context.agentId(), context.tenantId()));
+                }
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), "regulation.outcome", values,
+                        Map.of("strategy", result.strategy().name(), "source", strategySource));
             }
             var signal = regulationMonitor.record(context.agentId(), context.tenantId(), result);
             if (signal != null) {
@@ -982,8 +1002,20 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private void learnAndSave(CognitionTickContext context, Map<String, Double> inputActivations,
                               String actionName, EmotionRegulationResult result) {
         try {
+            boolean tracing = io.casehub.neocortex.cognition.core.SignalTracer.tracing();
+            var before = tracing ? capsEngine.loadState(context.tenantId(), context.agentId()) : null;
             capsEngine.updateAndSave(context.tenantId(), context.agentId(),
                                      state -> learnActionOutcome(state, inputActivations, actionName, result));
+            if (tracing) {
+                var after = capsEngine.loadState(context.tenantId(), context.agentId());
+                var values = new java.util.TreeMap<String, Double>();
+                inputActivations.forEach((k, v) -> values.put("input." + k, v));
+                values.put("effectiveness", result.effectiveness());
+                values.put("outcomeIntensity", Math.abs(result.peakOriginalIntensity() - result.regulatedIntensity()));
+                if (before != null) {values.put("generation.before", (double) before.generation());}
+                if (after != null) {values.put("generation.after", (double) after.generation());}
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), "caps.learning", values, Map.of("action", actionName));
+            }
         } catch (io.casehub.neocortex.caps.StaleCapsStateException e) {
             LOG.fine(() -> "CAPS learning step dropped after repeated conflicts for agent=" + context.agentId());
         }

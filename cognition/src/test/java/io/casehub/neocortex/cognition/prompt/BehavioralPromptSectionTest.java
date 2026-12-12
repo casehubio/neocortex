@@ -140,6 +140,7 @@ class BehavioralPromptSectionTest {
         assertThat(rendered).isNotNull();
         assertThat(rendered).contains("emerging");
         assertThat(rendered).contains("fading");
+        assertThat(rendered).contains("an emerging").doesNotContain("a emerging");
     }
 
     @Test

@@ -57,6 +57,14 @@ public class MoodOrchestrator {
                 k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId), clock.instant()));
         state.pendingSignals.addLast(signal);
         state.lastActivityTimestamp = clock.instant();
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            String cause = signal instanceof MoodSignal.DirectShift ds ? ds.cause()
+                           : signal instanceof MoodSignal.InteractionAppraisal ia ? ia.cause() : null;
+            var notes = new java.util.TreeMap<String, String>(Map.of("kind", signal.getClass().getSimpleName()));
+            if (cause != null) {notes.put("cause", cause);}
+            io.casehub.neocortex.cognition.core.SignalTracer.hop(tenantId, agentId, "mood.signal",
+                    Map.of("p", signal.pleasureDelta(), "a", signal.arousalDelta(), "d", signal.dominanceDelta()), notes);
+        }
     }
 
     public MoodTick tick(String agentId, String tenantId) {
@@ -98,12 +106,19 @@ public class MoodOrchestrator {
         } else {
             state.standingBiases.put(source, new double[]{pleasure, arousal, dominance});
         }
+        traceBias(source, agentId, tenantId, pleasure, arousal, dominance);
+    }
+
+    private static void traceBias(String source, String agentId, String tenantId, double p, double a, double d) {
+        io.casehub.neocortex.cognition.core.SignalTracer.hop(tenantId, agentId, "mood.bias",
+                Map.of("p", p, "a", a, "d", d), Map.of("source", source));
     }
 
     /** Removes a standing bias; a no-op when the agent or source is unknown. */
     public void clearStandingBias(String source, String agentId, String tenantId) {
         var state = states.get(stateKey(agentId, tenantId));
         if (state != null) {state.standingBiases.remove(source);}
+        traceBias(source, agentId, tenantId, 0.0, 0.0, 0.0);
     }
 
 
@@ -126,6 +141,7 @@ public class MoodOrchestrator {
         double a     = state.currentMood.arousal();
         double d     = state.currentMood.dominance();
         String cause = state.currentMood.cause();
+        final double p0 = p, a0 = a, d0 = d;
 
         // Decay first: bring stale mood toward effective baseline before applying fresh signals
         boolean decayed = false;
@@ -147,6 +163,7 @@ public class MoodOrchestrator {
             }
         }
 
+        final double pDecayed = p, aDecayed = a, dDecayed = d;
         // Then the tick's signals. They are summed first and applied once, so that a regulation
         // shift undoing part of an appraisal is netted against that appraisal before the bound
         // applies (applied one by one, the push away was damped and the undo was not, and mood
@@ -178,6 +195,16 @@ public class MoodOrchestrator {
 
         state.currentMood       = shifted;
         state.lastTickTimestamp = now;
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            var v = new java.util.TreeMap<String, Double>();
+            v.put("before.p", p0); v.put("before.a", a0); v.put("before.d", d0);
+            v.put("decayed.p", pDecayed); v.put("decayed.a", aDecayed); v.put("decayed.d", dDecayed);
+            v.put("delta.p", dp); v.put("delta.a", da); v.put("delta.d", dd);
+            v.put("settling.p", eb.pleasure()); v.put("settling.a", eb.arousal()); v.put("settling.d", eb.dominance());
+            v.put("after.p", p); v.put("after.a", a); v.put("after.d", d);
+            v.put("signals", (double) drained.size());
+            io.casehub.neocortex.cognition.core.SignalTracer.hop(state.tenantId, state.agentId, "mood.tick", v, Map.of());
+        }
 
         if (drained.isEmpty() && !decayed) {
             return new MoodTick.NoChange("no signals, no decay");

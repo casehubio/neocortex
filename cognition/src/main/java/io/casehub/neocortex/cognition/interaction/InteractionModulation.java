@@ -157,7 +157,8 @@ public final class InteractionModulation {
                 out.add(e);
             }
         }
-        if (p.provocation() >= INJECT_PROVOCATION && a.effectiveIrritation() >= INJECT_IRRITATION) {
+        double floor = angerFloor(a, p);
+        if (floor > 0) {
             // Standing irritation voiced as anger, no stronger than the act that provoked it: the
             // provocation sets the scale and irritation the share of it, p·E. It is a floor on the
             // anger the act produces, whatever else the appraisal holds: the state process
@@ -171,26 +172,34 @@ public final class InteractionModulation {
             // the provocation once sensitisation had built up, compressing the irritation
             // difference between personalities out of the floor (audit, "personality under
             // sustained provocation").
-            double intensity = p.provocation() * Math.max(0.0, Math.min(1.0, a.effectiveIrritation()));
-            if (intensity > 0.01) {
-                int at = -1;
-                for (int k = 0; k < out.size(); k++) {
-                    if (out.get(k).type() == EmotionType.ANGER && (at < 0 || out.get(k).intensity() > out.get(at).intensity())) {
-                        at = k;
-                    }
+            double intensity = floor;
+            int at = -1;
+            for (int k = 0; k < out.size(); k++) {
+                if (out.get(k).type() == EmotionType.ANGER && (at < 0 || out.get(k).intensity() > out.get(at).intensity())) {
+                    at = k;
                 }
-                if (at < 0) {
-                    out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
-                                                 EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));
-                } else if (out.get(at).intensity() < intensity) {
-                    var existing = out.get(at);
-                    out.set(at, new CognitiveEmotion(EmotionType.ANGER, intensity, existing.subjectId(), existing.onset(),
-                                                     existing.source(), AlmaPadTable.project(EmotionType.ANGER, intensity)));
-                }
+            }
+            if (at < 0) {
+                out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
+                                             EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));
+            } else if (out.get(at).intensity() < intensity) {
+                var existing = out.get(at);
+                out.set(at, new CognitiveEmotion(EmotionType.ANGER, intensity, existing.subjectId(), existing.onset(),
+                                                 existing.source(), AlmaPadTable.project(EmotionType.ANGER, intensity)));
             }
         }
         return new AppraisalResult(out, result.actionTendencies(), result.updatedHabituation(),
                                    result.narrative(), result.secDimensions());
+    }
+
+    /**
+     * The anger floor {@link #amplify} applies: standing irritation voiced as anger, {@code p·E}, when the act
+     * provokes and irritation stands above their thresholds and the result exceeds 0.01; otherwise 0.
+     */
+    public static double angerFloor(InteractionDynamics.Assessment a, InteractionDynamics.Provocation p) {
+        if (p.provocation() < INJECT_PROVOCATION || a.effectiveIrritation() < INJECT_IRRITATION) {return 0.0;}
+        double intensity = p.provocation() * Math.max(0.0, Math.min(1.0, a.effectiveIrritation()));
+        return intensity > 0.01 ? intensity : 0.0;
     }
 
     /**

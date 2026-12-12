@@ -673,7 +673,13 @@ The core does only what a tick carries. Everything below is the host's job; the 
 | Clock | one `java.time.Clock` bean (factory) or `builder.clock(clock)` | System time; no replay. |
 | Ids | an `IdSource` bean (factory, used when present) or `builder.idSource(ids)`, plus id sources on the stores | Random ids; a restored world does not replay byte for byte. |
 | CAPS | nothing with the factory (default `VolatileCapsEngine`); `builder.capsEngine(engine)` with the builder | Builder without an engine: no CAPS settlement, no regulation learning. |
-| A model | a `SessionPipeline` bean / `builder.sessionPipeline(...)` | Every LLM-backed part (appraisal, regulation, coping, goal formation, inner life) does nothing. |
+| A model | a `SessionPipeline` bean / `builder.sessionPipeline(...)` | Factory (CDI): the default `AppraisalStrategy` producer throws `IllegalStateException` and the core is not built. Builder: every LLM-backed part (appraisal, regulation, coping, goal formation, inner life) does nothing. |
+| CAPS situations | a `SituationClassifier` bean (factory) or `builder.situationClassifier(...)`; none is provided by default | No per-tick situation classification for CAPS and no behavioural synthesis (`BehavioralSynthesisPhase` needs one), so no behavioural section in the prompt, although the capability manifest still reports CAPS and behavioural as wired. |
+| Behavioural trace (optional) | `core.configureBehavioralSynthesis(phase)` with the `BehavioralSynthesisPhase` your consolidation runs | The pipeline trace carries no CAPS settlement snapshot. The phase itself runs with consolidation either way. |
+| Tenant registration (optional) | `core.configureTenantRegistrar(tenantId -> ...)`, called with the tenant id at the start of every tick | — (a hook, e.g. to tell your consolidation scheduler which tenants are live). |
+| Prompt tier filter (optional) | `core.configureTierFilter(personalityDominance)` | The core builds the filter from the agent's derived defaults when it has them; call this only to override personality dominance. |
+| Goal proposals | read the drive goal proposals with `core.goals().currentProposals(agentId, tenantId)` and adopt the ones you act on with `registerGoals(...)` / `appendGoals(...)` | Proposals are cached for one proposal tick and cleared on cooldown ticks; a goal that is never registered is formed again on the next proposal tick. |
+| Entity knowledge | a `CognitiveProfile` bean (factory) or `builder.cognitiveProfile(...)` | The entity-knowledge section never renders. |
 | Idle-state eviction | nothing with the factory; `builder.cacheEviction(new CacheEvictionScheduler(clock))` with the builder | Builder: per-agent state for idle agents is never evicted. |
 | Proactive regulation (opt-in) | factory: `casehub.cognition.proactive-regulation.enabled=true`; builder: `proactiveRegulation(mode, decayTimeConstant)` | Off. |
 

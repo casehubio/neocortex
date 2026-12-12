@@ -189,6 +189,18 @@ private volatile           io.casehub.neocortex.cognition.tom.@org.jspecify.anno
     private volatile           io.casehub.neocortex.cognitive.observability.@org.jspecify.annotations.Nullable PipelineSnapshotStore               pipelineSnapshotStore;
 private final              java.util.concurrent.atomic.AtomicInteger                                                                           tickCounter = new java.util.concurrent.atomic.AtomicInteger();
 private volatile           io.casehub.neocortex.cognition.journal.CognitiveJournal                                                             cognitiveJournal = io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP;
+    /**
+     * The journal as parts built by the core see it: it forwards to whatever journal is configured when an
+     * entry is recorded, so a part built before {@link #configureCognitiveJournal} (the builder configures
+     * regulation, and with it the CAPS settlement participant, first) still records to it.
+     */
+    private final io.casehub.neocortex.cognition.journal.CognitiveJournal journalView = new io.casehub.neocortex.cognition.journal.CognitiveJournal() {
+        @Override public void record(io.casehub.neocortex.cognition.journal.CognitiveEntry entry) {cognitiveJournal.record(entry);}
+
+        @Override public boolean enabled() {return cognitiveJournal.enabled();}
+    };
+    /** Per-hop signal trace into the journal; records only while the journal is enabled. */
+    private final SignalTracer signalTracer = new SignalTracer(() -> cognitiveJournal, java.time.Clock.systemUTC());
 private volatile           io.casehub.neocortex.cognition.personality.@org.jspecify.annotations.Nullable DispositionSignalRecorder             dispositionSignalRecorder;
 private volatile @org.jspecify.annotations.Nullable CacheEvictionScheduler                                                                     cacheEvictionScheduler;
 private volatile @org.jspecify.annotations.Nullable Consumer<String>                                                                           tenantRegistrar;
@@ -345,6 +357,13 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         var facets = defaults != null ? defaults.restingFor(tenantId, agentId).facets() : null;
         io.casehub.neocortex.cognition.relationship.RelationalSchemaWriter.write(
                 store, agentId, subjectId, tenantId, trust, facets);
+        if (SignalTracer.tracing()) {
+            var written = new io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver(store)
+                    .resolve(agentId, subjectId, tenantId);
+            var values = new java.util.TreeMap<String, Double>(Map.of("usermodel.trust", trust.value(), "usermodel.signed", trust.signed()));
+            if (written != null) {values.put("schema.trust", written.trust());}
+            SignalTracer.hop(tenantId, agentId, "relational.schema", values, Map.of("partner", subjectId));
+        }
     }
 
     public void tick(String agentId, String tenantId,
@@ -402,6 +421,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         }
         var tickEventRef = io.casehub.neocortex.cognition.journal.EventRef.tick(tickNumber);
         if (cognitiveJournal instanceof ScopedCognitiveJournal scoped) scoped.beginScope(e -> true);
+        var traceScope = signalTracer.enter(agentId, tenantId, tickEventRef);
         try {
 
         var registrar = this.tenantRegistrar;
@@ -623,6 +643,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
         } finally {
             scopedView.remove();
+            SignalTracer.leave(traceScope);
             if (cognitiveJournal instanceof ScopedCognitiveJournal scoped) scoped.endScope();
         }
 
@@ -648,6 +669,19 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                                   @Nullable String subjectId,
                                   String userMessage, String response,
                                   @Nullable CognitiveImpact impact) {
+        var traceScope = signalTracer.enter(agentId, tenantId,
+                io.casehub.neocortex.cognition.journal.EventRef.event("exchange:" + (subjectId != null ? subjectId : "-")));
+        try {
+            recordInteractionTraced(agentId, tenantId, subjectId, userMessage, response, impact);
+        } finally {
+            SignalTracer.leave(traceScope);
+        }
+    }
+
+    private void recordInteractionTraced(String agentId, String tenantId,
+                                         @Nullable String subjectId,
+                                         String userMessage, String response,
+                                         @Nullable CognitiveImpact impact) {
         if (config.moodEnabled()) {
             if (impact != null && impact.moodSignal() != null) {
                 var sig = impact.moodSignal();
@@ -785,6 +819,12 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             var jsonEnd = json.lastIndexOf('}');
             if (jsonStart >= 0 && jsonEnd > jsonStart) {
                 json = json.substring(jsonStart, jsonEnd + 1);
+                if (SignalTracer.tracing()) {
+                    var reported = json;
+                    SignalTracer.here("reply.mood-appraisal", Map.of(), Map.of("absent", SignalTracer.absent(
+                            List.of("pleasure", "arousal", "dominance"),
+                            f -> Pattern.compile("\"" + f + "\"\\s*:\\s*-?[0-9.]").matcher(reported).find())));
+                }
                 double p = extractDouble(json, "pleasure");
                 double a = extractDouble(json, "arousal");
                 double d = extractDouble(json, "dominance");
@@ -1575,7 +1615,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         }
         if (capsEngine != null) {
             this.settlementParticipant = new io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant(
-                    appraisalParticipant, capsEngine, cognitiveJournal, config,
+                    appraisalParticipant, capsEngine, journalView, config,
                     mindMapStore, regulationTracker, mood);
             this.settlementParticipant.setClock(clock);
             if (interactionDynamics != null) {
@@ -1729,7 +1769,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         this.situationalPersonalityParticipant = new io.casehub.neocortex.cognition.situational.SituationalPersonalityParticipant(
                 stateService, detector, integrator, sitConfig, effDefaults,
                 appraisalAccessor, moodAccessor, trustAccessor, this.settlementParticipant,
-                cognitiveJournal, clock);
+                journalView, clock);
         if (mindMapStore != null) {
             this.situationalPersonalityParticipant.setMindMapStore(mindMapStore);
         }
@@ -2082,6 +2122,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
      */
     public void setClock(java.time.Clock clock) {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
+        signalTracer.setClock(clock);
         if (appraisalParticipant != null && interactionDynamics == null) {
             appraisalParticipant.setClock(clock);
         }
@@ -2670,11 +2711,16 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         var centre = io.casehub.neocortex.cognition.mood.EmotionCentre.signal(result.emotions());
         if (centre == null) {return;}
         double p = centre[0], a = centre[1], d = centre[2];
-        mood.record(new MoodSignal.DirectShift(
+        var shift = new MoodSignal.DirectShift(
                 Math.max(-2.0, Math.min(2.0, p)),
                 Math.max(-2.0, Math.min(2.0, a)),
                 Math.max(-2.0, Math.min(2.0, d)),
-                "appraisal-emotions"), agentId, tenantId);
+                "appraisal-emotions");
+        if (SignalTracer.tracing()) {
+            SignalTracer.hop(tenantId, agentId, "mood.push", SignalTracer.with(SignalTracer.emotions(result.emotions()),
+                    Map.of("push.p", shift.pleasureDelta(), "push.a", shift.arousalDelta(), "push.d", shift.dominanceDelta())));
+        }
+        mood.record(shift, agentId, tenantId);
     }
 
     private void tickMood(String agentId, String tenantId) {

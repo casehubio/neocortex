@@ -57,6 +57,13 @@ public class GoalEmotionMoodBridge implements CognitionTickParticipant {
                 agentId, tenantId, null,
                 clamp(weightedPleasure), clamp(weightedArousal), clamp(weightedDominance),
                 "goal-emotions", null, java.util.Set.of(), java.util.Map.of());
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            var values = new java.util.TreeMap<String, Double>(io.casehub.neocortex.cognition.core.SignalTracer.emotions(emotions));
+            values.put("p", bias.pleasure());
+            values.put("a", bias.arousal());
+            values.put("d", bias.dominance());
+            io.casehub.neocortex.cognition.core.SignalTracer.hop(tenantId, agentId, "goal-emotion", values);
+        }
         moodOrchestrator.setGoalBias(agentId, tenantId, bias);
     }
 

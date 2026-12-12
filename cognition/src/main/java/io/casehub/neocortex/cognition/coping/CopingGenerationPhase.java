@@ -261,6 +261,10 @@ public class CopingGenerationPhase {
         if (narrative == null || narrative.isBlank()) return null;
         narrative = cap(narrative, MAX_DESCRIPTION_LENGTH);
 
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            io.casehub.neocortex.cognition.core.SignalTracer.here("reply.coping", java.util.Map.of(), java.util.Map.of("absent", io.casehub.neocortex.cognition.core.SignalTracer.absent(
+                    java.util.List.of("goalOperations", "driveModulations", "attentionDirectives"), f -> root.path(f).isArray())));
+        }
         var goalOperations = parseGoalOperations(root.path("goalOperations"));
         var driveModulations = parseDriveModulations(root.path("driveModulations"));
         var attentionDirectives = parseAttentionDirectives(root.path("attentionDirectives"));

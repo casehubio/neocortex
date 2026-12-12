@@ -69,6 +69,21 @@ public class AppraisalPromptSection implements CognitionPromptRenderer {
     }
 
     private static String describeTendency(ActionTendency t) {
+        // The emotion mapper leaves the target empty and the model's reply names it only sometimes:
+        // without one the tendency is described with no object, never as "toward ."
+        if (t.target().isBlank()) {
+            return switch (t.readiness()) {
+                case APPROACH -> "You feel drawn in.";
+                case AVOIDANCE -> "You want to get away.";
+                case ATTENDING -> "Your attention is fixed.";
+                case REJECTION -> "You feel repelled.";
+                case ANTAGONISM -> "You feel combative.";
+                case INTERRUPTION -> "Your attention wanders — you want something new.";
+                case SUBMISSION -> "You feel like yielding.";
+                case DOMINANCE -> "You feel like asserting control.";
+                case INDIFFERENCE -> "You feel nothing much.";
+            };
+        }
         return switch (t.readiness()) {
             case APPROACH -> "You feel drawn toward " + t.target() + ".";
             case AVOIDANCE -> "You want to get away from " + t.target() + ".";

@@ -319,6 +319,17 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                         observation != null ? standingContext(context.agentId(), context.tenantId()) : null,
                         partnerStanding);
         var result = appraisalStrategy.appraise(appraisalContext);
+        boolean tracing = io.casehub.neocortex.cognition.core.SignalTracer.tracing();
+        if (tracing) {
+            traceContext(context, appraisalContext);
+            var dims = result.secDimensions();
+            var raw = new java.util.TreeMap<String, Double>(io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()));
+            dims.forEach((k, v) -> raw.put("sec." + k, v));
+            var notes = new java.util.TreeMap<String, String>();
+            notes.put("absent", io.casehub.neocortex.cognition.core.SignalTracer.absent(REQUESTED_CHECKS, dims::containsKey));
+            if (partner != null) {notes.put("partner", partner);}
+            trace(context, "appraisal.raw", raw, notes);
+        }
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was
         // already fearing or hoping for, which only its previous appraisal knows.
@@ -332,6 +343,11 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                                                Math.max(prior.hope(), heldPrior.hope()));
         }
         result = ProspectEmotions.resolve(result, prior, clock.instant());
+        if (tracing) {
+            trace(context, "appraisal.prospect", io.casehub.neocortex.cognition.core.SignalTracer.with(
+                    io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()),
+                    Map.of("prior.fear", prior.fear(), "prior.hope", prior.hope())), Map.of());
+        }
         if (standing != null) {
             var outcomes = java.util.EnumSet.noneOf(io.casehub.neocortex.cognitive.EmotionType.class);
             for (var e : result.emotions()) {
@@ -353,12 +369,21 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             result = io.casehub.neocortex.cognition.interaction.InteractionModulation.shiftAppraisal(
                     result, assessment, dynamics.config(), partner, clock.instant());
         }
+        if (tracing) {
+            var extra = assessment != null
+                        ? Map.of("impatience", assessment.impatience(), "boredom", assessment.boredom())
+                        : Map.<String, Double>of();
+            trace(context, "appraisal.interaction-shift", io.casehub.neocortex.cognition.core.SignalTracer.with(
+                    io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()), extra),
+                  Map.of("applied", String.valueOf(assessment != null)));
+        }
 
         // Habituation: the same stimulus met again draws a weaker response, unless it is strong
         // or enough time has passed. The count is kept here so it works for every strategy.
         // A provoking act from another agent recruits sensitisation instead (Groves & Thompson
         // 1970): the decrement is weakened in proportion to how provoking the act is.
         String stimulusText = situation.narrative() != null ? situation.narrative() : observation;
+        double tracedRepetitions = 0.0, tracedRate = 0.0;
         if (stimulusText != null && !stimulusText.isBlank()) {
             // With interaction dynamics live, who it came from is part of the stimulus: the same
             // words from a second person are not a repetition of the first person's act.
@@ -376,6 +401,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                 repetitions *= 1.0 - provocation.sensitisingWeight();
             }
             result = HabituationResponse.apply(result, repetitions, rate);
+            tracedRepetitions = repetitions;
+            tracedRate = rate;
             if (result.updatedHabituation().observationCounts().getOrDefault(stimulus, 0) <= priorCount) {
                 double novelty = result.secDimensions().getOrDefault(SecDimensions.NOVELTY, 1.0);
                 result = new AppraisalResult(result.emotions(), result.actionTendencies(),
@@ -389,12 +416,44 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         // increment carries the hostility / lability gain of interaction dynamics), so neither of those
         // quantities gets the trait a second time; the anger gain below is a function of irritation, not
         // of a facet. See ReactivityGain.
+        if (tracing) {
+            trace(context, "appraisal.habituation", io.casehub.neocortex.cognition.core.SignalTracer.with(
+                    io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()),
+                    Map.of("repetitions", tracedRepetitions, "rate", tracedRate)), Map.of());
+        }
         result = ReactivityGain.apply(result, weights);
+        if (tracing) {
+            var values = new java.util.TreeMap<String, Double>(io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()));
+            if (weights != null) {
+                values.put("gain.negative", weights.negativeReactivity());
+                values.put("gain.positive", weights.positiveReactivity());
+                for (var k : io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()).keySet()) {
+                    if (!k.startsWith("emotion.")) {continue;}
+                    var type = io.casehub.neocortex.cognitive.EmotionType.valueOf(k.substring(8).replaceAll("#.*", ""));
+                    values.put("gain." + k.substring(8),
+                               ReactivityGain.gainFor(type, weights.negativeReactivity(), weights.positiveReactivity()));
+                }
+            }
+            trace(context, "appraisal.reactivity", values, Map.of());
+        }
 
         if (assessment != null) {
             result = io.casehub.neocortex.cognition.interaction.InteractionModulation.amplify(
                     result, assessment, provocation, dynamics.config(), partner, clock.instant());
             dynamics.commit(assessment, provocation, result, context.tickEventRef());
+        }
+        if (tracing) {
+            var values = new java.util.TreeMap<String, Double>(io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()));
+            if (assessment != null) {
+                values.put("anger.gain", io.casehub.neocortex.cognition.interaction.InteractionModulation.angerGain(
+                        assessment, provocation, dynamics.config()));
+                values.put("irritation", assessment.effectiveIrritation());
+                values.put("provocation", provocation.provocation());
+                values.put("boredom", assessment.boredom());
+                values.put("floor", io.casehub.neocortex.cognition.interaction.InteractionModulation.angerFloor(assessment, provocation));
+            }
+            trace(context, "appraisal.interaction-amplify", values, Map.of("applied", String.valueOf(assessment != null)));
+            trace(context, "appraisal.felt", io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()), Map.of());
         }
 
         results.put(agentKey, result);
@@ -799,6 +858,35 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         moodOrchestrator.record(
                 new MoodSignal.DirectShift(clamp(p), clamp(a), clamp(d), "appraisal-emotions"),
                 context.agentId(), context.tenantId());
+    }
+
+    /** The stimulus checks the appraisal asks the sub-model for; one it leaves out is traced as absent. */
+    static final List<String> REQUESTED_CHECKS = List.of(
+            SecDimensions.RELEVANCE, SecDimensions.CONDUCIVENESS, SecDimensions.CONTROLLABILITY, SecDimensions.NOVELTY,
+            SecDimensions.URGENCY, SecDimensions.INTERNAL_STANDARDS, SecDimensions.EXTERNAL_STANDARDS,
+            SecDimensions.SELF_AGENCY, SecDimensions.OTHER_AGENCY);
+
+    private static void trace(CognitionTickContext context, String hop, Map<String, Double> values, Map<String, String> notes) {
+        io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), hop, values, notes);
+    }
+
+    /** What the appraisal is given about mood and the partner, for the signal trace. */
+    private static void traceContext(CognitionTickContext context, AppraisalContext ac) {
+        var values = new java.util.TreeMap<String, Double>();
+        var m = ac.currentMood();
+        if (m != null) {
+            values.put("mood.p", m.pleasure());
+            values.put("mood.a", m.arousal());
+            values.put("mood.d", m.dominance());
+        }
+        if (ac.targetSchema() != null) {values.put("schema.trust", ac.targetSchema().trust());}
+        var standing = ac.partnerStanding() != null ? ac.partnerStanding().evidencedTrust() : null;
+        if (standing != null) {
+            values.put("standing.trust", standing.value());
+            values.put("standing.signed", standing.signed());
+        }
+        var situation = ac.situation() != null ? ac.situation().narrative() : null;
+        trace(context, "appraisal.context", values, situation != null ? Map.of("situation", situation) : Map.of());
     }
 
     private static double clamp(double value) {

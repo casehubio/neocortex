@@ -145,6 +145,11 @@ public final class SocialBeliefs implements CognitionTickParticipant {
             mood.clearStandingBias(MOOD_BIAS, agentId, context.tenantId());
         } else {
             var fear = AlmaPadTable.project(EmotionType.FEAR, position.exposureFelt() * MOOD_SHARE);
+            if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), agentId, "social.exposure", java.util.Map.of(
+                        "exposureFelt", position.exposureFelt(), "share", MOOD_SHARE,
+                        "p", fear.pleasure(), "a", fear.arousal(), "d", fear.dominance()));
+            }
             mood.setStandingBias(MOOD_BIAS, agentId, context.tenantId(),
                                  fear.pleasure(), fear.arousal(), fear.dominance());
         }

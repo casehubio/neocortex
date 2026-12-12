@@ -48,6 +48,22 @@ class AppraisalPromptSectionTest {
     }
 
     @Test
+    void aTendencyWithNoTargetNamesNoBlankTarget() {
+        // The emotion mapper leaves the target empty; the model's reply fills it only when it names one.
+        var emotion = new CognitiveEmotion(EmotionType.JOY, 0.5, "s", Instant.now(), EmotionSource.INTRINSIC,
+                                           new PadProjection(0.4, 0.2, 0.1));
+        var tendencies = java.util.Arrays.stream(ActionReadiness.values())
+                                         .map(r -> new ActionTendency(r, 0.9, "")).toList();
+        var result = new AppraisalResult(List.of(emotion), tendencies, HabituationState.empty());
+        var rendered = new AppraisalPromptSection(participantReturning(Optional.of(result)))
+                .render(new CognitionRenderContext("a1", "t1", null));
+
+        assertThat(rendered).doesNotContain(" .").doesNotContain("toward .").doesNotContain("from .")
+                            .doesNotContain("by .").doesNotContain("to .").doesNotContain("over .")
+                            .doesNotContain("about .");
+    }
+
+    @Test
     void rendersEmptyResultAsNull() {
         var result = AppraisalResult.empty();
         var participant = participantReturning(Optional.of(result));

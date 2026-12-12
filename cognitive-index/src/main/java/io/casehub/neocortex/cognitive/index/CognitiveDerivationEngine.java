@@ -1652,7 +1652,9 @@ public final class CognitiveDerivationEngine {
         ctx.base("conscientiousness", conscientiousness);
         int    maxEffort    = (int) (6 + conscientiousness * 8);
         double recoveryRate = 0.3 + conscientiousness * 0.4;
-        ctx.mod(PersonalityFacet.IMPULSIVITY, impulsivity, "maxEffort", 6.0, maxEffort);
+        // The journal entry is Impulsivity's own effect: the value with Impulsivity at its midpoint, then with it.
+        int maxEffortAtMidpoint = (int) (6 + (ruleFollowingNumeric + 1.0 - 0.5) / 2.0 * 8);
+        ctx.mod(PersonalityFacet.IMPULSIVITY, impulsivity, "maxEffort", maxEffortAtMidpoint, maxEffort);
         // Anhedonia — aberrant effort-based reward dynamics (Wen et al. 2024, Cerebral Cortex, nonclinical sample)
         double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
         double me0 = maxEffort; maxEffort -= (int) Math.round((an - 0.5) * 3.0);

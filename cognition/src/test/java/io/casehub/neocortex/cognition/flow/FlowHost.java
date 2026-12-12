@@ -47,6 +47,8 @@ public final class FlowHost {
 
     public static final String TENANT = "flow";
     public static final String AVA = "ava", BEN = "ben";
+    /** A neutral agent (every facet at the midpoint) and one that receives sub-model replies with fields left out. */
+    public static final String NEU = "neu", OMI = "omi";
     public static final List<String> PLAYERS = List.of(AVA, BEN, "sam", "mara", "cal");
     public static final Instant START = Instant.parse("2026-03-02T09:00:00Z");
 
@@ -59,10 +61,20 @@ public final class FlowHost {
     public final FlowBeans beans = new FlowBeans();
     public final CognitionCore core;
     public final Map<String, AgentDescriptor> descriptors = new LinkedHashMap<>();
+    /** The per-tick cognitive journal, wired on both assembly paths. */
+    public final io.casehub.neocortex.cognition.journal.CognitiveTrace journal = new io.casehub.neocortex.cognition.journal.CognitiveTrace();
     /** Values observed during the arc, by name, for the flow checks. */
     public final Map<String, Object> seen = new LinkedHashMap<>();
 
     public FlowHost(Path path, CognitionConfig config) {
+        this(path, config, false);
+    }
+
+    /**
+     * @param withProfile also supplies a {@code CognitiveProfile} (over the MindMap and memory stores), so what
+     *                    consolidation graduates reaches the entity-knowledge section
+     */
+    public FlowHost(Path path, CognitionConfig config, boolean withProfile) {
         this.path = path;
         mindMap.setClock(clock);
         mindMap.setIdSource(IdSource.sequence("node"));
@@ -82,7 +94,12 @@ public final class FlowHost {
              .put(io.casehub.neocortex.mindmap.GoalAppraisal.class,
                   new io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal(clock))
              .put(io.casehub.neocortex.caps.SituationClassifier.class, null)
+             .put(io.casehub.neocortex.cognition.journal.CognitiveJournal.class, journal)
              .withProductionDefaults();
+        if (withProfile) {
+            beans.put(io.casehub.neocortex.cognitive.index.CognitiveProfile.class,
+                      new io.casehub.neocortex.cognitive.index.CognitiveProfile(mindMap, memory));
+        }
         if (beans.has(CapsEngine.class)) {
             beans.put(io.casehub.neocortex.caps.SituationClassifier.class,
                       new io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier(beans.get(CapsEngine.class).topology()));
@@ -93,6 +110,10 @@ public final class FlowHost {
         descriptors.put(BEN, descriptor(BEN, "independent", "flexible", "bold", "autonomous", "competing", List.of(
                 new AmpdFacet("Hostility", 85), new AmpdFacet("Emotional Lability", 85),
                 new AmpdFacet("Suspiciousness", 75), new AmpdFacet("Impulsivity", 70))));
+        descriptors.put(NEU, descriptor(NEU, "collaborative", "principled", "measured", "semi-autonomous", "compromising",
+                                        neutralFacets()));
+        descriptors.put(OMI, descriptor(OMI, "collaborative", "principled", "measured", "semi-autonomous", "compromising",
+                                        List.of()));
     }
 
     /** The builder path: what a host that uses the builder passes, from the same beans. */
@@ -102,6 +123,7 @@ public final class FlowHost {
         var builder = CognitivePipelineBuilder.create(b.get(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class),
                                                       b.get(io.casehub.neocortex.cognition.drive.DriveOrchestrator.class))
                 .config(config)
+                .cognitiveJournal(journal)
                 .clock(clockBean)
                 .idSource(b.get(IdSource.class))
                 .userModel(b.get(io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator.class))
@@ -151,6 +173,9 @@ public final class FlowHost {
                         io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(), clockBean))
                 .anticipation(new io.casehub.neocortex.cognitive.index.prospect.StandingProspects(
                         mindMap, memory, clockBean, io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), clockBean);
+        if (b.has(io.casehub.neocortex.cognitive.index.CognitiveProfile.class)) {
+            builder.cognitiveProfile(b.get(io.casehub.neocortex.cognitive.index.CognitiveProfile.class));
+        }
         var core = builder.build();
         core.setMoodPersister(state -> memory.store(io.casehub.neocortex.memory.mood.MoodEvents.toMemoryInput(state)));
         return core;
@@ -189,6 +214,21 @@ public final class FlowHost {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /** Every AMPD facet the derivation reads, at the midpoint (50 of 100, so 0.5). */
+    public static List<AmpdFacet> neutralFacets() {
+        var out = new java.util.ArrayList<AmpdFacet>();
+        for (var f : io.casehub.neocortex.cognitive.index.PersonalityFacet.class.getDeclaredFields()) {
+            if (f.getType() == String.class && java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                try {
+                    out.add(new AmpdFacet((String) f.get(null), 50));
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
+        }
+        return out;
+    }
 
     static AgentDescriptor descriptor(String id, String social, String rules, String risk, String autonomy,
                                       String conflict, List<AmpdFacet> facets) {

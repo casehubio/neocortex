@@ -72,6 +72,21 @@ public sealed interface CognitiveEntry {
     record CapsSettled(String tenantId, String agentId, EventRef eventRef, Instant timestamp,
                        Map<String, Double> inputActivations,
                        @Nullable CapsSettlingResult settling) implements CognitiveEntry {}
+    /**
+     * One hop of a signal through the pipeline: what a stage received or emitted, as named numbers,
+     * with string notes (for example which fields a sub-model reply omitted). A field that was not
+     * there is absent from {@code values}, never 0.0. Recorded only when the journal is
+     * {@linkplain CognitiveJournal#enabled() enabled}; used to check that values are conserved,
+     * bounded and modulated once from one stage to the next.
+     */
+    record SignalHop(String tenantId, String agentId, EventRef eventRef, Instant timestamp,
+                     String hop, Map<String, Double> values, Map<String, String> notes) implements CognitiveEntry {
+        public SignalHop {
+            values = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(values));
+            notes = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(notes));
+        }
+    }
+
     // --- Stage tick domain ---
 
     record TemporalFocusTicked(String tenantId, String agentId, EventRef eventRef, Instant timestamp,

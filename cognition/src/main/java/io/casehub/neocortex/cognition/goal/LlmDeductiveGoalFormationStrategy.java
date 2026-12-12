@@ -82,6 +82,10 @@ public class LlmDeductiveGoalFormationStrategy implements DeductiveGoalFormation
 
             Map<DriveAxis, Double> contributions = new HashMap<>();
             var contribNode = node.path("driveContributions");
+            if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                io.casehub.neocortex.cognition.core.SignalTracer.here("reply.goal-formation", Map.of(), Map.of("goal", goalName, "absent",
+                        contribNode.isObject() ? "" : "driveContributions"));
+            }
             if (contribNode.isObject()) {
                 contribNode.fields().forEachRemaining(entry -> {
                     try {

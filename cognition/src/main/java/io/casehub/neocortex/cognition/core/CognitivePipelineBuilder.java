@@ -578,6 +578,17 @@ public final class CognitivePipelineBuilder {
         }
 
         if (effectiveDefaults != null) {
+            if (cognitiveJournal != null) {
+                // Derivation is journalled on whichever path assembles the core (the factory and
+                // a host's builder alike), and before any agent's defaults are derived.
+                var journal = cognitiveJournal;
+                var bridgeClock = clock;
+                effectiveDefaults.setDerivationObserverFactory(tenantId -> {
+                    var bridge = new DerivationJournalBridge(journal, tenantId);
+                    if (bridgeClock != null) {bridge.setClock(bridgeClock);}
+                    return bridge;
+                });
+            }
             core.setEffectiveDefaults(effectiveDefaults);
         }
         if (appraisalStrategy != null && salienceStrategy != null) {

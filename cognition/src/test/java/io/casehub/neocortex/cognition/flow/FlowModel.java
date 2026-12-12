@@ -62,6 +62,18 @@ public final class FlowModel {
     /** Strategy actually used per regulation call, with "pinned:" or "free:" prefix. */
     public final java.util.List<String> regulationLog = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
     private volatile double defaultEffectiveness = 0.5;
+    /**
+     * When set, every sub-model reply leaves out fields a parser can do without: the appraisal gives three
+     * of its nine checks, regulation leaves out the peak and regulated intensities, coping leaves out its
+     * lists, goal formation its drive contributions.
+     */
+    public volatile boolean sparse;
+    /** The goal every scripted goal-formation reply names, whichever agent asks. */
+    public static final String SCRIPTED_GOAL = "mend-things-with-sam";
+    /** Relevance and (negated) conduciveness of a sparse appraisal reply. */
+    public volatile double sparseStrength = 0.95;
+    /** The checks a sparse appraisal reply gives; the other six are left out. */
+    public static final java.util.Set<String> SPARSE_DIMENSIONS = java.util.Set.of("relevance", "conduciveness", "other-agency");
     private final SessionPipeline pipeline;
     /** Every prompt sent, as "category NUL prompt", in order. */
     public final java.util.List<String> prompts = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
@@ -145,6 +157,31 @@ public final class FlowModel {
     }
 
     private String answer(String category, String prompt) {
+        if (sparse) {
+            switch (category) {
+                case "appraisal" -> {
+                    String v = String.format(java.util.Locale.ROOT, "%.3f", sparseStrength);
+                    return "{\"narrative\":\"scripted\",\"dimensions\":{\"relevance\":" + v + ",\"conduciveness\":-" + v
+                           + ",\"other-agency\":0.950}}";
+                }
+                case "regulation" -> {
+                    var pinned = PINNED.matcher(prompt);
+                    boolean isPinned = pinned.find();
+                    String strategy = isPinned ? pinned.group(1) : "COGNITIVE_CHANGE";
+                    regulationLog.add((isPinned ? "pinned:" : "free:") + strategy);
+                    return "{\"strategy\":\"" + strategy + "\",\"targetEmotions\":[\"scripted\"],\"targetDrives\":[],"
+                           + "\"effectiveness\":0.500,\"narrative\":\"regulated by " + strategy + "\"}";
+                }
+                case "coping" -> {
+                    return "{\"strategy\":\"PLANNING\",\"narrative\":\"I can work out what to do next.\"}";
+                }
+                case "goal-formation" -> {
+                    return "[{\"goalName\":\"" + SCRIPTED_GOAL + "\",\"description\":\"Find out where things stand with Sam.\","
+                           + "\"reasoning\":\"affiliation is high after the exchanges with Sam\"}]";
+                }
+                default -> { }
+            }
+        }
         return switch (category) {
             case "appraisal" -> appraisal(prompt);
             case "regulation" -> regulation(prompt);

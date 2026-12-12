@@ -27,12 +27,19 @@ public class EntityKnowledgePromptSection implements CognitionPromptRenderer {
 
     @Override
     public @Nullable String render(CognitionRenderContext context) {
-        if (entities.isEmpty()) {return null;}
+        // An entity with nothing known about it would render as a bare heading.
+        var known = entities.stream().filter(EntityKnowledgePromptSection::hasContent).toList();
+        if (known.isEmpty()) {return null;}
         var sb = new StringBuilder("Entity knowledge:");
-        for (var ek : entities) {
+        for (var ek : known) {
             renderEntity(sb, ek);
         }
         return sb.toString();
+    }
+
+    private static boolean hasContent(EntityKnowledge ek) {
+        return !ek.edges().isEmpty() || ek.trajectory() != null || !ek.unresolvedRefs().isEmpty()
+               || ek.memories().values().stream().anyMatch(m -> !m.isEmpty());
     }
 
     private void renderEntity(StringBuilder sb, EntityKnowledge ek) {

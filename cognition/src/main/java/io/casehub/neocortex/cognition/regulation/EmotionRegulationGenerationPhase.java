@@ -865,6 +865,14 @@ public class EmotionRegulationGenerationPhase {
         Double peakField = number(root, "peakOriginalIntensity");
         Double regulatedField = number(root, "regulatedIntensity");
         Double effectivenessField = number(root, "effectiveness");
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            var reported = new java.util.TreeMap<String, Double>();
+            if (peakField != null) {reported.put("peakOriginalIntensity", peakField);}
+            if (regulatedField != null) {reported.put("regulatedIntensity", regulatedField);}
+            if (effectivenessField != null) {reported.put("effectiveness", effectivenessField);}
+            io.casehub.neocortex.cognition.core.SignalTracer.here("reply.regulation", reported, java.util.Map.of("absent", io.casehub.neocortex.cognition.core.SignalTracer.absent(
+                    java.util.List.of("peakOriginalIntensity", "regulatedIntensity", "effectiveness"), reported::containsKey)));
+        }
         if (regulatedField == null && effectivenessField == null) return null;
         double peakOriginalIntensity = peakField != null ? peakField : strongest(appraisal);
         double effectiveness;

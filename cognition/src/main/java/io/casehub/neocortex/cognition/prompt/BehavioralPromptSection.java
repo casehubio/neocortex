@@ -298,8 +298,8 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
             } else if (strength < previous - trendDelta()) {trend = " but it's fading";}
         }
 
-        return String.format("You have a %s %s%s%s.",
-                             label, attractorName, trend, sourceContext);
+        return String.format("You have %s %s %s%s%s.",
+                             label.startsWith("e") ? "an" : "a", label, attractorName, trend, sourceContext);
     }
 
     private static String renderGutFeeling(GutFeeling gut) {
