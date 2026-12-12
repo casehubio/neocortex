@@ -20,6 +20,7 @@ import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.neocortex.mindmap.intelligence.InformationGapScore;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
 import org.junit.jupiter.api.BeforeAll;
@@ -54,10 +55,8 @@ class DarwinGestationTest {
     private static final ImportConfig CONFIG = new ImportConfig(TENANT, AGENT, "Charles Darwin", "darwin");
     private static final int CONSOLIDATION_PASSES = 3;
     private static final Subject SUBJECT = new Subject("person", "unknown");
-    private static final Set<String> SINGLETON_CARDINALITY_TYPES = Set.of(
-            "born-in", "born-at", "died-in", "died-at",
-            "married-to", "buried-at", "nationality"
-                                                                         );
+    private static final Set<String> SINGLETON_CARDINALITY_TYPES =
+            ContradictionResolutionPhase.SINGLETON_CARDINALITY_TYPES;
 
 
     private static Path resolveEngramPath() {

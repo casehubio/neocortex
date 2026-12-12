@@ -39,7 +39,7 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
     private static final Logger LOG = Logger.getLogger(
             ContradictionResolutionPhase.class.getName());
 
-    static final Set<String> SINGLETON_CARDINALITY_TYPES = Set.of(
+    public static final Set<String> SINGLETON_CARDINALITY_TYPES = Set.of(
             "born-in", "born-at", "died-in", "died-at",
             "married-to", "buried-at", "nationality"
     );
