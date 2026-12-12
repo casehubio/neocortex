@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Printed scenario output, also written to {@code target/longitudinal/<calling class>.txt} so the numbers
  * a test prints (recovery times, tables, prompt samples) survive the run. Each file is truncated the first
- * time it is written in a JVM.
+ * time it is written in a JVM. While {@link HostPath} is on, names get a {@code -host} suffix.
  */
 public final class Report {
 
@@ -32,7 +32,12 @@ public final class Report {
         write(caller, text + "\n");
     }
 
+    /** Appends to {@code target/longitudinal/<name>.txt}, or {@code <name>-host.txt} while {@link HostPath} is on. */
     public static synchronized void write(String name, String text) {
+        writeRaw(name + HostPath.suffix(), text);
+    }
+
+    static synchronized void writeRaw(String name, String text) {
         var dir = Path.of("target", "longitudinal");
         try {
             Files.createDirectories(dir);

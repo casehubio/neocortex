@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
 
-/** Per-tick rows of state, written to {@code target/longitudinal/<name>.csv}. */
+/** Per-tick rows of state, written to {@code target/longitudinal/<name>.csv} ({@code <name>-host.csv} while {@link HostPath} is on). */
 public final class Recorder {
 
     private final String name;
@@ -74,7 +74,8 @@ public final class Recorder {
         var dir = Path.of("target", "longitudinal");
         try {
             Files.createDirectories(dir);
-            var file = dir.resolve(name + ".csv");
+            HostPath.recorded(name);
+            var file = dir.resolve(name + HostPath.suffix() + ".csv");
             Files.writeString(file, csv(0, rows.size(), 1));
             return file;
         } catch (IOException e) {

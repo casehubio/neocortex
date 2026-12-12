@@ -31,9 +31,13 @@ class S10bRelationshipHistoryOnceTest {
 
     static Recorder run(boolean declared) {
         var p = pipeline(Profiles.NEUTRAL, null);
-        if (declared) {
+        // On the host path the default strategy is already declared relationship-aware (the factory's), so
+        // the plain arm sets the undeclared one explicitly: the A/B is this scenario's, on both paths.
+        if (declared || p.hostPath) {
             AppraisalTickParticipant participant = p.appraisal();
-            set(participant, "appraisalStrategy", new LlmAppraisalStrategy(p.model.pipeline(), true));
+            var strategy = new LlmAppraisalStrategy(p.model.pipeline(), declared);
+            if (p.hostPath) {strategy.setClock(p.clock);}
+            set(participant, "appraisalStrategy", strategy);
         }
         rate = p.defaults.forAgentOrDefaults(LongRunPipeline.TENANT, AGENT).socialCognition().trustFormationRate();
         var rec = new Recorder(declared ? "s10b-aware" : "s10b-plain");

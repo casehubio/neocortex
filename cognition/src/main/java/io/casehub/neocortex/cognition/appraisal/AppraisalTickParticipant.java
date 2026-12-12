@@ -229,6 +229,9 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         if (!config.appraisalEnabled()) {return;}
 
         var agentKey    = context.agentId() + ":" + context.tenantId();
+        // Every tick counts as activity, as in the other participants: an agent that is still
+        // ticking with nothing new to appraise keeps what it last felt through an eviction pass.
+        lastTickTimes.put(agentKey, clock.instant());
         freshThisTick.remove(agentKey);
         var observation = context.observation();
 
@@ -465,7 +468,6 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         contexts.put(agentKey, appraisalContext);
         habituationStates.put(agentKey, result.updatedHabituation());
         boundHabituation(agentKey, clock.instant());
-        lastTickTimes.put(agentKey, clock.instant());
         if (context.tickEventRef() != null) {
             resultEventRefs.put(agentKey, context.tickEventRef());
         }

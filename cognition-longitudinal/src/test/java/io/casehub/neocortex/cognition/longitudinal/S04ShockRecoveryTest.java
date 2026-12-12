@@ -29,6 +29,9 @@ class S04ShockRecoveryTest {
 
     @BeforeAll
     static void run() {
+        // The host-path subclass runs this again in the same JVM; without the clear it would append to (and
+        // its tests would read back) the hand-built run's recoveries.
+        recoveries.clear();
         p = pipeline(Profiles.NEUTRAL, null);
         rec = new Recorder("s04-shock");
         var stream = shock(SHOCK);

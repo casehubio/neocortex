@@ -92,7 +92,8 @@ class S08LearningTest {
         var regAttractors = p.caps.settle(st, inputs).attractors().stream()
                                   .filter(a -> "regulation".equals(a.category()))
                                   .map(a -> a.nodeId() + "=" + String.format(Locale.ROOT, "%.3f", a.strength())).toList();
-        Report.println("S08B regulation attractors after 300 episodes on " + inputs + ": " + regAttractors);
+        // sorted for the report: the map is a Map.copyOf, whose iteration order changes from JVM to JVM
+        Report.println("S08B regulation attractors after 300 episodes on " + new java.util.TreeMap<>(inputs) + ": " + regAttractors);
         var fresh = pipeline(Profiles.NEUTRAL, null);
         var st0 = fresh.caps.loadState(LongRunPipeline.TENANT, AGENT);
         Report.println("S08B regulation attractors before learning: " + fresh.caps.settle(st0, inputs).attractors().stream()

@@ -142,9 +142,11 @@ null, null, 100_000, null)).size());
         var nodes = p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 100_000).withType(SubgraphTypes.COGNITIVE))
                              .stream().filter(n -> n.property("source-memory-id").isPresent()).toList();
         Report.println("S09 graduated nodes " + nodes.size() + " for " + rec.lastD("experiences") + " experiences; "
-                       + "observation counts " + nodes.stream()
-                               .map(n -> n.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse("?"))
-                               .toList());
+                       + "observation counts by subject " + nodes.stream()
+                               // by subject: the store lists nodes in id order, and these ids are random
+                               .map(n -> n.property("identity-anchor").orElse("?") + "="
+                                         + n.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse("?"))
+                               .sorted().toList());
         assertThat(rec.lastD("cognitive_nodes")).as("graduated nodes").isLessThan(SUBJECTS.length * 4);
         assertThat(nodes).hasSize(SUBJECTS.length);
         assertThat(nodes.stream().mapToInt(n -> Integer.parseInt(

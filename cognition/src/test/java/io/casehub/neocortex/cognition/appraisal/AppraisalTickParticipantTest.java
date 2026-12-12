@@ -498,6 +498,42 @@ class AppraisalTickParticipantTest {
     }
 
 
+    /**
+     * An agent that keeps ticking but has nothing new to appraise is not idle: what it last
+     * felt and how habituated it is must survive an eviction pass. Before, the participant only
+     * stamped the agent's activity time when it produced an appraisal, so a quiet stretch longer
+     * than the idle limit wiped a still-ticking agent's state; with a shared scheduler, another
+     * agent's ticks decided when that happened.
+     */
+    @Test
+    void anAgentThatKeepsTickingWithoutObservationsIsNotEvicted() {
+        var config = CognitionConfig.none().with("appraisal", true);
+        AppraisalStrategy strategy = ctx -> new AppraisalResult(List.of(emotion(0.5)), List.of(), null);
+        var participant = new AppraisalTickParticipant(
+                salienceStrategy, strategy, driveOrchestrator, moodOrchestrator, null, config);
+        var now = new AtomicReference<>(Instant.parse("2026-01-01T00:00:00Z"));
+        participant.setClock(new java.time.Clock() {
+            @Override public java.time.ZoneId getZone() {return java.time.ZoneOffset.UTC;}
+            @Override public java.time.Clock withZone(java.time.ZoneId zone) {return this;}
+            @Override public Instant instant() {return now.get();}
+        });
+
+        participant.tick(contextWithObservation("Someone shouted at me"));
+        for (int minute = 1; minute <= 20; minute++) {
+            now.set(now.get().plus(Duration.ofMinutes(1)));
+            participant.tick(new CognitionTickContext("a1", "t1", null, (a, t) -> Set.of(), null));
+        }
+        participant.evictIdle(Duration.ofMinutes(10));
+
+        assertThat(participant.currentResult("a1", "t1")).isPresent();
+        assertThat(participant.currentHabituation("a1", "t1")).isNotNull();
+
+        // An agent that has really stopped ticking is still evicted.
+        now.set(now.get().plus(Duration.ofMinutes(11)));
+        participant.evictIdle(Duration.ofMinutes(10));
+        assertThat(participant.currentResult("a1", "t1")).isEmpty();
+    }
+
     @Test
     void anAgentWithNoDriveProfileStillAppraises() {
         when(driveOrchestrator.currentDrives("a1", "t1")).thenReturn(Optional.empty());

@@ -738,10 +738,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                                                 List<Map<String, Double>> perExperienceActivations) {
         List<Map<String, Double>> matching = perExperienceActivations.stream()
                                                                      .filter(act -> {
-                                                                         String perExpDominant = act.entrySet().stream()
-                                                                                                    .max(Map.Entry.comparingByValue())
-                                                                                                    .map(Map.Entry::getKey).orElse("");
-                                                                         return dominantInput.equals(perExpDominant);
+                                                                         return dominantInput.equals(dominantOf(act));
                                                                      })
                                                                      .toList();
         if (matching.isEmpty()) {return Map.of();}
@@ -763,11 +760,22 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
     record NodeClassification(MindMapNode node, Map<String, Double> activations, String caseId) {
         String dominantInput() {
-            return activations.entrySet().stream()
-                              .max(Map.Entry.comparingByValue())
-                              .map(Map.Entry::getKey)
-                              .orElse("");
+            return dominantOf(activations);
         }
+    }
+
+    /**
+     * The input with the highest activation; among equal activations the one whose name sorts first
+     * (design choice: any fixed rule will do, the point is that it is fixed). The activation maps are
+     * {@code Map.copyOf} copies, whose iteration order is randomised per JVM, so a tie left to iteration
+     * order sent the same experience to a different partition and attractor from one run to the next.
+     */
+    static String dominantOf(Map<String, Double> activations) {
+        return activations.entrySet().stream()
+                          .max(Map.Entry.<String, Double>comparingByValue()
+                                        .thenComparing(Map.Entry.<String, Double>comparingByKey().reversed()))
+                          .map(Map.Entry::getKey)
+                          .orElse("");
     }
 
 

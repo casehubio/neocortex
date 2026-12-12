@@ -36,7 +36,8 @@ public final class Scenarios {
     public static LongRunPipeline pipeline(Profiles profile, Consumer<ScriptedModel> modelSetup, boolean experienceHygiene) {
         var model = Situations.register(new ScriptedModel());
         if (modelSetup != null) {modelSetup.accept(model);}
-        var p = new LongRunPipeline(model, io.casehub.neocortex.cognition.core.CognitionConfig.all(), false, experienceHygiene);
+        var p = new LongRunPipeline(model, io.casehub.neocortex.cognition.core.CognitionConfig.all(),
+                                    new LongRunPipeline.Options(null, experienceHygiene, null, null, null));
         p.addAgent(AGENT, profile);
         p.initialiseCaps(AGENT);
         return p;

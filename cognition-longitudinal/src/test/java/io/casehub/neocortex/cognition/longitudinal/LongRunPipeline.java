@@ -117,18 +117,22 @@ public final class LongRunPipeline {
     private final Map<String, Profiles> profiles = new LinkedHashMap<>();
     private int tick;
     public final boolean deterministicIds;
+    /** True when this pipeline was assembled on the host path ({@link HostPath}). */
+    public final boolean hostPath;
+    /** The host path's journal totals; null on the hand-built path. */
+    final @org.jspecify.annotations.Nullable HostJournal journal;
 
     public LongRunPipeline(ScriptedModel model) {
         this(model, CognitionConfig.all());
     }
 
     public LongRunPipeline(ScriptedModel model, CognitionConfig config) {
-        this(model, config, false);
+        this(model, config, new Options(null, true, null, null, null));
     }
 
     /** With {@code interactionDynamics} the subsystem added in 05a4529 is wired, on the simulated clock. */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics) {
-        this(model, config, interactionDynamics, true);
+        this(model, config, new Options(interactionDynamics, true, null, null, null));
     }
 
     /**
@@ -137,18 +141,23 @@ public final class LongRunPipeline {
      */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics,
                            boolean experienceHygiene) {
-        this(model, config, new Options(interactionDynamics, experienceHygiene, false, false, null));
+        this(model, config, new Options(interactionDynamics, experienceHygiene, null, null, null));
     }
 
     /**
-     * Which optional subsystems the pipeline wires.
+     * Which optional subsystems the pipeline wires. A null switch means the scenario did not choose: the
+     * hand-built assembly leaves the subsystem out (as it always has), the host path wires it as
+     * {@code CognitionCoreFactory} does when the config enables it. A switch set by the scenario (an A/B arm)
+     * is honoured on both paths.
      *
      * @param anticipation    standing prospects over the MindMap store, on the simulated clock
      * @param socialInference hidden-role inference ({@code InMemorySocialInference})
      * @param habitConfig     habit rendering config (null = defaults)
      */
-    public record Options(boolean interactionDynamics, boolean experienceHygiene, boolean anticipation,
-                          boolean socialInference,
+    public record Options(@org.jspecify.annotations.Nullable Boolean interactionDynamics,
+                          @org.jspecify.annotations.Nullable Boolean experienceHygiene,
+                          @org.jspecify.annotations.Nullable Boolean anticipation,
+                          @org.jspecify.annotations.Nullable Boolean socialInference,
                           io.casehub.neocortex.cognition.habit.@org.jspecify.annotations.Nullable HabitConfig habitConfig) {
         /**
          * Every optional subsystem on.
@@ -160,8 +169,29 @@ public final class LongRunPipeline {
         this(model, config, options, false);
     }
 
-    /** With {@code deterministicIds} every store and id source of the pipeline counts ids from one. */
+    /**
+     * With {@code deterministicIds} every store and id source of the pipeline counts ids from one.
+     *
+     * <p>Two assemblies. <b>Hand-built</b> (the default; every existing report): the collaborators listed
+     * in the builder call below and nothing else. <b>Host path</b> (while {@link HostPath} is on): the same
+     * collaborators plus what a host gets from {@code CognitionCoreFactory} over the production default
+     * beans and does not get here otherwise: interaction dynamics, anticipation and social inference (each
+     * as its config flag says, unless the scenario chose), cognitive goals with the goal-emotion mood
+     * bridge, sub-thoughts, the cognitive profile and domain activation (both {@code @ApplicationScoped}
+     * beans of cognitive-index), idle-state cache eviction on the pipeline clock, the relationship-aware
+     * appraisal strategy and the curiosity section reading the drive's own deprivation bias (the factory's
+     * {@code appraisalStrategy} and {@code curiosity} defaults), a cognitive journal ({@link HostJournal})
+     * and counted ids with every store on the simulated clock (as a replayable host, e.g. cognition's
+     * {@code FlowHost}). The CAPS engine is the same class on both paths ({@code InMemoryCapsEngine} is
+     * {@code VolatileCapsEngine}, the factory default), initialised up front by the harness exactly as the
+     * core would initialise it lazily on the first tick.
+     */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, Options options, boolean deterministicIds) {
+        boolean host = HostPath.active();
+        this.hostPath = host;
+        this.journal = host ? new HostJournal() : null;
+        if (journal != null) {HostPath.register(journal);}
+        deterministicIds = deterministicIds || uses(host, "ids");
         this.deterministicIds = deterministicIds;
         if (deterministicIds) {
             // Every store on the simulated clock and counting its ids: the run replays exactly.
@@ -171,8 +201,11 @@ public final class LongRunPipeline {
             cbr.setClock(clock);
             cbr.setIdSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("case"));
         }
-        boolean interactionDynamics = options.interactionDynamics();
-        boolean experienceHygiene = options.experienceHygiene();
+        boolean interactionDynamics = chosen(options.interactionDynamics(),
+                                             uses(host, "interaction-dynamics") && config.interactionDynamicsEnabled());
+        boolean experienceHygiene = chosen(options.experienceHygiene(), true);
+        boolean anticipation = chosen(options.anticipation(), uses(host, "anticipation") && config.anticipationEnabled());
+        boolean socialInference = chosen(options.socialInference(), uses(host, "social-inference") && config.socialInferenceEnabled());
         this.model = model;
         var pipeline = model.pipeline();
         ReflectionOrchestrator noReflections = (agentId, tenantId, since, max) -> List.of();
@@ -236,7 +269,7 @@ public final class LongRunPipeline {
                 .consolidationMediator(consolidationMediator)
                 .sessionPipeline(pipeline)
                 .effectiveDefaults(defaults)
-                .appraisal(new LlmAppraisalStrategy(pipeline),
+                .appraisal(uses(host, "appraisal") ? hostAppraisal(pipeline, clock) : new LlmAppraisalStrategy(pipeline),
                            new EntityAwareSalienceStrategy(new ConcernBasedSalienceStrategy()))
                 .situationClassifier(new RuleBasedSituationClassifier(caps.topology()))
                 .gutFeeling(memory)
@@ -246,30 +279,91 @@ public final class LongRunPipeline {
                 .cognitiveResourcePool(pool)
                 .capsEngine(caps)
                 .searchBudget(curiosity, pool)
-                .curiosity(curiosity, channelComputer, 0.0, 0.4)
+                // The factory passes no deprivation bias (the section reads the drive's own); the hand-built
+                // assembly has always passed 0.0.
+                .curiosity(curiosity, channelComputer, uses(host, "curiosity") ? Double.NaN : 0.0, 0.4)
                 .interactionDynamics(interactionDynamics
                         ? new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                                 io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(), clock)
                         : null)
                 .clock(clock);
-        if (options.anticipation()) {
+        if (anticipation) {
             builder.anticipation(new io.casehub.neocortex.cognitive.index.prospect.StandingProspects(
                     mindMap, memory, clock, io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), clock);
         }
         if (deterministicIds) {
             builder.idSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("core"));
         }
-        if (options.socialInference()) {
+        if (socialInference) {
             builder.socialInference(new io.casehub.neocortex.social.inference.InMemorySocialInference());
         }
         if (options.habitConfig() != null) {
             builder.habitConfig(options.habitConfig());
+        }
+        if (host) {
+            // What CognitionCoreFactory adds over the production default beans (see the constructor's javadoc).
+            builder.cognitiveJournal(journal);
+            if (uses(host, "cache-eviction")) {
+                builder.cacheEviction(new io.casehub.neocortex.cognition.core.CacheEvictionScheduler(clock));
+            }
+        }
+        if (uses(host, "sub-thoughts")) {
+            var subThoughts = new io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant(
+                    new io.casehub.neocortex.cognition.subthought.RuleBasedSubThoughtExtractor(), mentalModel,
+                    (a, t) -> Set.of());
+            subThoughts.setClock(clock);
+            builder.subThoughts(subThoughts);
+        }
+        if (uses(host, "cognitive-profile")) {
+            builder.cognitiveProfile(new io.casehub.neocortex.cognitive.index.CognitiveProfile(mindMap, memory))
+                   .domainActivation(new io.casehub.neocortex.cognitive.index.DomainActivation(mindMap, memory));
+        }
+        if (uses(host, "cognitive-goals")) {
+            var goalConfig = io.casehub.neocortex.cognition.goal.CognitiveGoalConfig.defaults();
+            // As CognitionOrchestratorDefaults.cognitiveGoalOrchestrator: resting mood from the agent's derived baseline.
+            var cognitiveGoals = new io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator(
+                    mindMap, new io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal(clock), memory,
+                    goalConfig, this::restingMood, clock);
+            builder.cognitiveGoalOrchestrator(cognitiveGoals)
+                   .cognitiveGoalConfig(goalConfig)
+                   .goalEmotionMoodBridge(new io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge(cognitiveGoals, mood));
         }
         core = builder.build();
 
         // As CognitionCoreFactory does: mood history is what affect correlation and the gut-feeling
         // fallback read.
         core.setMoodPersister(state -> memory.store(io.casehub.neocortex.memory.mood.MoodEvents.toMemoryInput(state)));
+    }
+
+    /**
+     * Whether a host-path addition is wired: on the host path, unless named in the system property
+     * {@code longitudinal.host.without} (comma-separated: interaction-dynamics, anticipation, social-inference,
+     * ids, appraisal, curiosity, cache-eviction, sub-thoughts, cognitive-profile, cognitive-goals). The property
+     * is for attributing a host-path difference to one addition by removing it; the module's runs leave it unset.
+     */
+    static boolean uses(boolean host, String addition) {
+        if (!host) {return false;}
+        var without = System.getProperty("longitudinal.host.without", "");
+        return !java.util.Arrays.asList(without.split(",")).contains(addition);
+    }
+
+    /** The scenario's choice when it made one, otherwise the assembly's default. */
+    private static boolean chosen(@org.jspecify.annotations.Nullable Boolean choice, boolean otherwise) {
+        return choice != null ? choice : otherwise;
+    }
+
+    /** CognitionDefaultBeans.appraisalStrategy: relationship-aware, on the pipeline clock. */
+    private static LlmAppraisalStrategy hostAppraisal(io.casehub.platform.agent.session.SessionPipeline pipeline,
+                                                      java.time.Clock clock) {
+        var strategy = new LlmAppraisalStrategy(pipeline, true);
+        strategy.setClock(clock);
+        return strategy;
+    }
+
+    private io.casehub.neocortex.cognitive.PadProjection restingMood(String agentId, String tenantId) {
+        var b = defaults.forAgentOrDefaults(tenantId, agentId).moodBaseline();
+        return b != null ? new io.casehub.neocortex.cognitive.PadProjection(b.pleasure(), b.arousal(), b.dominance())
+                         : new io.casehub.neocortex.cognitive.PadProjection(0, 0, 0);
     }
 
     // ------------------------------------------------------------------ world

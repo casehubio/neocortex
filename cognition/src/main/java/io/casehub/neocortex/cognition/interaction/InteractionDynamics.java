@@ -725,6 +725,19 @@ public final class InteractionDynamics {
         mood.setStandingBias(MOOD_BIAS_SOURCE, agentId, tenantId, -0.51 * s, 0.59 * s, 0.25 * s);
     }
 
+    /**
+     * The agent ticked. A tick counts as activity, as it does for the tick participants: the agent's
+     * irritation still sets its standing mood bias every tick, so it is not idle while it keeps ticking.
+     * Holds nothing new for an agent with no ledger.
+     */
+    public void noteTick(String agentId, String tenantId) {
+        var ledger = ledgers.get(key(agentId, tenantId));
+        if (ledger == null) {return;}
+        synchronized (ledger) {
+            ledger.lastActive = clock.instant();
+        }
+    }
+
     public void evictIdle(Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         ledgers.entrySet().removeIf(e -> {

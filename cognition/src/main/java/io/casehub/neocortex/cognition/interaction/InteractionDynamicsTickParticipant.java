@@ -21,6 +21,7 @@ public final class InteractionDynamicsTickParticipant implements CognitionTickPa
     @Override
     public void tick(CognitionTickContext context) {
         if (!config.interactionDynamicsEnabled()) {return;}
+        dynamics.noteTick(context.agentId(), context.tenantId());
         dynamics.refreshMoodBias(context.agentId(), context.tenantId());
     }
 }

@@ -50,6 +50,34 @@ class InteractionDynamicsUnitTest {
         assertThat(InteractionDynamics.trajectory(List.of(turn(0.1), turn(0.7), turn(0.1), turn(0.7), turn(0.1)))).isEqualTo(Trajectory.OSCILLATING);
     }
 
+    /**
+     * An agent that keeps ticking is not idle: its irritation still exerts a standing mood bias every
+     * tick, so an eviction pass must not drop it ten minutes after the last exchange. Before, only an
+     * exchange stamped the ledger's activity time, so the bias vanished at whichever eviction pass came
+     * first; with one scheduler for several agents, the other agents' ticks decided when.
+     */
+    @Test
+    void anAgentThatKeepsTickingKeepsItsIrritationThroughAnEvictionPass() {
+        var h = new InteractionHarness();
+        for (int i = 0; i < 6; i++) {h.turn("alice", "bob", DEMAND);}
+        for (int minute = 0; minute < 15; minute++) {
+            h.clock.advance(Duration.ofMinutes(1));
+            h.idle("alice");
+        }
+        double before = h.pattern("alice", "bob").effectiveIrritation();
+        assertThat(before).as("still irritated after a quiet quarter hour").isGreaterThan(0.05);
+
+        h.dynamics.evictIdle(Duration.ofMinutes(10));
+
+        assertThat(h.dynamics.heldAgents(TENANT)).contains("alice");
+        assertThat(h.pattern("alice", "bob").effectiveIrritation()).isEqualTo(before);
+
+        // An agent that has stopped ticking is still evicted.
+        h.clock.advance(Duration.ofMinutes(11));
+        h.dynamics.evictIdle(Duration.ofMinutes(10));
+        assertThat(h.dynamics.heldAgents(TENANT)).doesNotContain("alice");
+    }
+
     @Test
     void sensitisationGeneralisesToSimilarStimuliFromTheSameSourceAndRecoversWithTime() {
         var h = new InteractionHarness();

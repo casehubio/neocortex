@@ -83,7 +83,10 @@ class S12AnticipationTest {
         //                                       rel   cond  ctrl  nov   urg   int   ext   self  other
         model.situation(EXAM_BAD, new ScriptedModel.Dims(0.90, -0.80, 0.30, 0.40, 0.50, 1.00, 1.00, 0.30, 0.30));
         model.situation(EXAM_CANCELLED, new ScriptedModel.Dims(0.90, 0.70, 0.50, 0.60, 0.20, 1.00, 1.00, 0.10, 0.50));
-        var p = new LongRunPipeline(model, CognitionConfig.all(), interaction);
+        // The scenario wires anticipation itself (below) and leaves it out of variant D on purpose, so it
+        // says so: the host path must not add a second anticipation participant, or one to D.
+        var p = new LongRunPipeline(model, CognitionConfig.all(),
+                                    new LongRunPipeline.Options(interaction, true, false, null, null));
         p.addAgent(AGENT, Profiles.NEUTRAL);
         p.initialiseCaps(AGENT);
         if (anticipation) {
