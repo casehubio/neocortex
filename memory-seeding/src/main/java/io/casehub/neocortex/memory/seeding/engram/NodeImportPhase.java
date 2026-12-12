@@ -3,8 +3,9 @@ package io.casehub.neocortex.memory.seeding.engram;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
-import io.casehub.neocortex.mindmap.LifecycleResolver;
 import io.casehub.neocortex.mindmap.JaroWinkler;
+import io.casehub.neocortex.mindmap.LifecycleResolver;
+import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeRef;
@@ -73,10 +74,34 @@ final class NodeImportPhase {
             if (!merged) {
                 String nodeId = store.addNode(input, tenantId);
                 ctx.putNodeId(name, nodeId);
+                registerNamePartAliases(name, type, nodeId, store, tenantId);
             }
         }
         ctx.stats().nodeCount = ctx.nodeIds().size();
     }
+
+    static void registerNamePartAliases(String name, String type, String nodeId,
+                                        MindMapStore store, String tenantId) {
+        if (!"person".equalsIgnoreCase(type)) {return;}
+        String[] parts = name.trim().split("\\s+");
+        if (parts.length < 2) {return;}
+
+        String lastName = parts[parts.length - 1];
+        registerIfUnambiguous(nodeId, lastName, store, tenantId);
+
+        if (parts.length > 2) {
+            String firstLast = parts[0] + " " + lastName;
+            registerIfUnambiguous(nodeId, firstLast, store, tenantId);
+        }
+    }
+
+    private static void registerIfUnambiguous(String nodeId, String alias,
+                                              MindMapStore store, String tenantId) {
+        MindMapNode existing = store.resolveNode(alias, null, tenantId);
+        if (existing != null && !existing.id().equals(nodeId)) {return;}
+        store.addAlias(nodeId, alias, tenantId);
+    }
+
 
     private static NodeInput applyConfidence(NodeInput input, JsonNode node) {
         JsonNode confNode = node.get("confidence");
