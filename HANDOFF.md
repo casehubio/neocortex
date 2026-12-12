@@ -2,16 +2,39 @@
 
 ## Last Session
 
-Decomposed epic #1353 (gestation quality) into 6 child issues and completed 5 of them. Fixed the core orphan node problem: `ExperienceConsolidationPhase` now creates `about` edges from graduated nodes to entities resolved from memory attributes, and `BehavioralSynthesisPhase` creates `crystallised-from` edges from attractors to source COGNITIVE nodes. Wired 12 consolidation phases into the gestation test (up from 3) via `InceptionConsolidationFactory`. Re-enabled the disabled `orphanRatioDoesNotIncrease` test.
+Completed #1359 (alias-aware merge detection) and #1360 (ContradictionResolutionPhase). The contradiction phase has two layers: mechanical resolution (subsumption BFS, temporal separation, singleton-cardinality allowlist) and LLM-backed re-extraction (targeted questions from contradiction context, structured JSON response with KEEP/REFINE/REMOVE actions, confidence-based fallback with audit trail). 10 unit tests green.
+
+Attempted `work end` to land 10 stacked branches (#1350-#1360). Hit two blockers:
+1. Slot main had diverged from canonical (rebased to fix — canonical had CI commit, slot had handover)
+2. Stacked branches have duplicate commits from incomplete rebases across sessions — the ceremony's base tracking is stale
+
+Filed #1366: DarwinGestationTest contradiction gate fails (551 contradictions post-gestation vs 123 pre) — pre-existing from #1359's more aggressive alias-aware merging, not from #1360.
 
 ## Immediate Next Step
 
-#1359 — MergeDetectionPhase alias-aware matching. JW similarity between "Darwin" and "Charles Robert Darwin" is 0.68, below the 0.85 threshold. Need to register name parts as aliases during import, then enhance merge scoring to use alias overlap. M/Med.
+**Untangle the branch stack and land.** The 10 done branches (#1350-#1360) need their stacks cleaned before `work end` can land them. The work is complete — the problem is branch mechanics, not code.
+
+Approach:
+1. For each branch in order (1350, 1353, 1354, ..., 1360), identify its OWN commits (not inherited from the branch below)
+2. Rebase each branch onto its predecessor so it contains only its own commits plus the predecessor's
+3. Remove stale "branch closed" stamps where the content hasn't actually been landed
+4. Retry the ceremony — it should now see clean, properly-stacked branches
+5. Squash review each branch before landing
+
+Key detail: #1351 is already on main (landed in a previous session). #1350 was rebased onto main this session. The remaining branches (1353-1360) are still based on old positions. The `issue-1350-franklin-conception` branch was rebased onto main and has 5 commits above main. The others stack on top.
+
+After landing: `work next` picks up #1366 (the contradiction gate bug).
+
+## Queue State
+
+10 done items waiting to land. Active: #1360 (marked done). Next in queue after landing: #1366 (DarwinGestationTest contradiction gate).
 
 ## References
 
-- `docs/blog/2026-12-11-mdp05-gestation-needs-gravity.md` — session diary
-- `docs/blog/2026-12-11-mdp04-the-volume-trap.md` — prior entry (problem diagnosis)
-- `mindmap-intelligence/.../consolidation/ExperienceConsolidationPhase.java` — edge creation on graduation
-- `mindmap-intelligence/.../consolidation/BehavioralSynthesisPhase.java` — crystallised-from edges
-- `mindmap-intelligence/.../consolidation/InceptionConsolidationFactory.java` — plain-Java factory for all phases
+- `mindmap-intelligence/.../consolidation/ContradictionResolutionPhase.java` — the new phase
+- `mindmap-intelligence/.../consolidation/ContradictionResolutionPhaseTest.java` — 10 tests
+- `mindmap-intelligence/.../consolidation/InceptionConsolidationFactory.java` — factory wiring
+- `memory-seeding/.../engram/DarwinGestationTest.java` — gestation pipeline with phase at @Priority(28)
+- `docs/specs/issue-1360-contradiction-resolution/` — design spec and decisions
+- `plans/2026-12-12-contradiction-resolution-phase.md` — implementation plan
+- #1366 — DarwinGestationTest contradiction gate bug (pre-existing from #1359)
