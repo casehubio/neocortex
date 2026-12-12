@@ -1,0 +1,91 @@
+name: casehub-neocortex
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.14.1, ONNX Runtime JVM
+github: casehubio/neocortex
+work_tracking: true
+documentation_index:
+- topic: Module structure (inference, RAG, CBR, memory, mindmap, cognition, CAPS)
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: Internal architecture (fusion, retrieval, decorators)
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: CDI decorator priority chain
+  document: docs/guides/contributor-guide.md
+  section: §CDI Decorator Priority Chain Summary
+- topic: Store SPI API conventions
+  document: docs/guides/contributor-guide.md
+  section: §Store SPI API Conventions
+- topic: Knowledge model internals (Thing, MindMap, TypeRegistry)
+  document: docs/guides/contributor-guide.md
+  section: §Knowledge Model Internals
+- topic: Cognition pipeline internals
+  document: docs/guides/contributor-guide.md
+  section: §Cognition Pipeline Internals
+- topic: CAPS engine internals
+  document: docs/guides/contributor-guide.md
+  section: §CAPS Engine Internals
+- topic: Consolidation pipeline
+  document: docs/guides/contributor-guide.md
+  section: §Consolidation Pipeline
+- topic: Configuration reference
+  document: docs/guides/contributor-guide.md
+  section: §Configuration Reference
+- topic: Consumer APIs (InferenceModel, CaseRetriever, CbrRecordStore)
+  document: docs/guides/consumer-guide.md
+  section: §Key Abstractions
+- topic: Cognitive pipeline hosting
+  document: docs/guides/consumer-guide.md
+  section: §Hosting the Cognitive Pipeline
+- topic: Agent save/restore/fork
+  document: docs/guides/consumer-guide.md
+  section: §Saving and restoring an agent
+- topic: Consumer configuration
+  document: docs/guides/consumer-guide.md
+  section: §Configuration
+- topic: Pipeline defaults
+  document: cognition/src/main/resources/cognitive-pipeline-defaults.properties
+  section: —
+build:
+  commands:
+  - 'mvn clean install                        # build all modules'
+  - 'mvn test                                  # full test suite'
+  - 'mvn test -pl api                          # single module'
+  notes:
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: Five Capability Areas
+  content: '1. **Neural Text Inference** (`inference-*`) — ONNX inference for NLI, classification, SPLADE, cross-encoder.
+    Shared with Hortora.
+
+    2. **RAG Integration** (`rag-*`) — LangChain4j RAG pipeline with hybrid dense+sparse+BM25 search via RRF fusion.
+
+    3. **CBR Memory** (`memory-*`) — Agent memory SPI + all backends (in-memory, JPA, SQLite, Mem0, Graphiti) + CBR record
+    store.
+
+    4. **MindMap** (`mindmap-*`) — Structural knowledge graph SPI for cognitive subsystem integration.
+
+    5. **Cognition** (`cognition-api`, `cognition`) — Single-agent cognitive stack (CARMA appraisal, BDI, mood, drives, personality).
+
+
+    ---'
+- title: Generator-First Annotation Hygiene
+  content: 'When adding annotations that feed code generators (`@McpDomain`, `@PlatformQuery`, etc.),
+
+    check whether richer metadata would improve the generated output. Generators amplify
+
+    annotation quality across every consumer.
+
+
+    ---'
+critical_gotchas:
+- '**`inference-api` is zero-dep.** No casehub imports, no Quarkus. Shared with Hortora.'
+- '**CDI decorator ordering matters.** The priority chain is documented in contributor-guide §CDI Decorator Priority Chain
+  Summary. Incorrect priority causes silent data loss in memory stores.'
+- '**Memory backend exclusivity.** Do NOT combine `memory-inmem` with `memory-jpa` or `memory-sqlite` in the same scope —
+  silent store split.'
+- '**`@ObservesAsync` delivery is unreliable in `@QuarkusTest`.** Use direct method calls for cognitive pipeline testing.'
+- '**CBR store isolation in tests.** `InMemoryCbrCaseMemoryStore` is `@ApplicationScoped` — cases persist across test classes.
+  Call `eraseByScope()` at test start.'
+- '**Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.'
+repo_key: neocortex
+project_type: java
