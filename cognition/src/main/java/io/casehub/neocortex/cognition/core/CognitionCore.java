@@ -1087,8 +1087,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 case MEMORY_HYGIENE -> CapabilityStatus.flagged(subsystem, enabled, memoryHygiene != null, "memory-hygiene orchestrator");
                 case INNER_LIFE -> CapabilityStatus.flagged(subsystem, enabled, innerLife != null, "inner-life orchestrator; the host must call it, tick() does not");
                 case DIRECTIVE_PROMPTS -> CapabilityStatus.flagged(subsystem, enabled, true, "rendering option");
-                case CHARACTER_DRIVES -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store; section is suppressed while appraisal is live");
-                case NEEDS_PYRAMID -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store");
+                case CHARACTER_DRIVES -> CapabilityStatus.flagged(subsystem, enabled, store,
+                        "MindMap store; renders host-seeded drive-intensity nodes (see character-nodes); section is suppressed while appraisal is live").needingHost();
+                case NEEDS_PYRAMID -> CapabilityStatus.flagged(subsystem, enabled, store,
+                        "MindMap store; renders host-seeded drive-intensity and need-satisfaction nodes (see character-nodes)").needingHost();
                 case ATTENTION -> CapabilityStatus.flagged(subsystem, enabled, attentionMediator != null, "attention mediator");
                 case TEMPORAL_FOCUS -> CapabilityStatus.flagged(subsystem, enabled, temporalFocus != null, "temporal-focus orchestrator");
                 case REFLECTION -> CapabilityStatus.flagged(subsystem, enabled, reflectionOrchestrator != null, "reflection-retrieval orchestrator");
@@ -1136,9 +1138,45 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                   + " (add casehub-neocortex-caps-llm-classifier with a SessionPipeline; no keyword default)"));
         out.add(CapabilityStatus.unflagged("caps-engine", regulationCapsEngine != null,
                 "CAPS engine: per-tick settlement, regulation cascade, CAPS learning; agents are initialised from their descriptor on first tick"));
+        out.add(CapabilityStatus.hostSupplied("character-nodes",
+                "MindMap cognitive nodes neocortex reads but never writes: drive-intensity (character drives: appraisal concerns,"
+                + " character-drives and needs-pyramid sections, observation builder, DriveAdaptationPhase and five consolidation"
+                + " phases), relational-schema, personality-facet and attachment-style (drive-description and other-model"
+                + " derivation). Without them those readers do nothing; the four drive axes still reach appraisal through the"
+                + " drive profile. Seeded by the host (consumer guide, What a host must call)"));
         out.add(CapabilityStatus.unflagged("resource-pool", cognitiveResourcePool != null, "shared fatigue pool"));
         out.add(CapabilityStatus.unflagged("journal", cognitiveJournal != io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP, "per-tick cognitive journal"));
-        out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null, "per-tick pipeline snapshots"));
+        out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null,
+                "per-tick pipeline snapshots; no default store (a default would keep every tick's trace with no bound): the host"
+                + " passes one (configurePipelineSnapshotStore, or a PipelineSnapshotStore bean on the factory path)").needingHost());
+        out.add(CapabilityStatus.optIn("drive-goal-bridge", participant(DriveGoalBridgeParticipant.class) != null,
+                "writes drive goal proposals into the goal subgraph; needs a TermNormalizer (casehub-neocortex-knowledge-pipeline"
+                + " bean on the factory path, builder driveGoalBridge(store, normalizer)). Not defaulted: it adopts proposals"
+                + " without the host's registerGoals step").needingHost());
+        out.add(CapabilityStatus.optIn("mood-congruent-goal-appraisal", false,
+                "MoodCongruentGoalAppraisal is not wired: the mapping from mood displacement to fear threshold and urgency weight"
+                + " is a design choice with no confirmed source (affect infusion, Forgas 1995, is general); mood already reaches"
+                + " appraisal through the prompt's mood line, so a second path would count it twice; and agency's goal"
+                + " orchestrator passes current mood as the baseline, which makes it inert (closed loop bounded, gain <= 0.11"
+                + " per cycle: MoodCongruentGoalAppraisalLoopTest)"));
+        out.add(CapabilityStatus.optIn("heuristic-action-appraisal", false,
+                "HeuristicActionAppraisal is not wired: it would apply self/other standards strictness to an outcome"
+                + " experience that the situation classifier already reads with the same two values"
+                + " (PersonalityMetadataEnricher -> appraisal.* metadata), and ActionAppraisalObserver discards the emotions it"
+                + " returns; the default ActionAppraisal is NoOpActionAppraisal"));
+        out.add(CapabilityStatus.optIn("cbr-record-hygiene", false,
+                "MemoryHygieneOrchestratorImpl over a CbrRecordStore, and MemoryHygieneScheduler, are not wired: eviction of"
+                + " CBR records has no reader-window rule (experience hygiene retires only what no reader can still read),"
+                + " so it could retire records a reader still retrieves. Experience hygiene is wired (memory-hygiene)"));
+        out.add(CapabilityStatus.hostSupplied("group-narrative",
+                "GroupNarrativeOrchestrator: the host names the group and its members and calls tick(groupId, tenantId);"
+                + " the core keeps per-agent narratives only"));
+        out.add(CapabilityStatus.hostSupplied("corpus-knowledge-section",
+                "CorpusKnowledgePromptSection: the host builds it with a retriever and the query text and adds it as a"
+                + " prompt section; the core has no query of its own to give it"));
+        out.add(CapabilityStatus.hostSupplied("recurrence-expansion",
+                "RecurrenceGenerator: expands a node's rrule into dated instances when the host calls it; nothing in the"
+                + " core or consolidation calls it"));
         out.add(CapabilityStatus.unflagged("cache-eviction", cacheEvictionScheduler != null, "idle-state eviction"));
         boolean emergent = lintGate.emergent();
         out.add(CapabilityStatus.unflagged("character-source", true, emergent

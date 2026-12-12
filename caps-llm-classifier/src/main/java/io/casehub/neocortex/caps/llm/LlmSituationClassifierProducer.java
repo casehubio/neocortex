@@ -8,6 +8,12 @@ import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
+/**
+ * The default {@link SituationClassifier} of a cognitive host that has this module and a model: the LLM classifier.
+ * Classifying a situation into CAPS inputs is semantic resolution, which belongs to the model (project rule), so
+ * there is no keyword default. {@code @DefaultBean}: a host's own classifier displaces it
+ * ({@code ClassifierBootHostWinsTest}); before, a host bean made the injection ambiguous.
+ */
 @ApplicationScoped
 public class LlmSituationClassifierProducer {
 
@@ -26,6 +32,7 @@ public class LlmSituationClassifierProducer {
 
     @Produces
     @ApplicationScoped
+    @io.quarkus.arc.DefaultBean
     public SituationClassifier produce() {
         return new LlmSituationClassifier(sessionPipeline,
                                           capsEngine.topology(),

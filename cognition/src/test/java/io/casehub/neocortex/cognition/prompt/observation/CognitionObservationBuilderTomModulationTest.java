@@ -91,7 +91,7 @@ class CognitionObservationBuilderTomModulationTest {
                 new PersonalityFacet(PersonalityFacet.SUSPICIOUSNESS, suspiciousness, "test"),
                 new PersonalityFacet(PersonalityFacet.ANXIOUSNESS, 0.5, "test"),
                 new PersonalityFacet(PersonalityFacet.CALLOUSNESS, 0.0, "test"));
-        var profile = new PersonalityProfile(null, null, null, null, facets);
+        var profile = new PersonalityProfile(null, null, null, facets);
         var defaults = CognitiveDefaults.empty("observer")
                 .withPersonalityProfile(profile).withTenantId("t1");
         var effective = EffectiveCognitiveDefaults.forTesting(defaults);

@@ -453,6 +453,20 @@ If coping finds nothing to act on, ordinary regulation applies.
 
 Basis: published model. Lazarus & Folkman (1984): coping is a cycle of appraisal, action and re-appraisal. The strategy list follows Carver, Scheier & Weintraub (1989). The 0.6 to 0.75 window and the limit of three iterations are design choices.
 
+**Coping teaches CAPS and shifts mood from the next tick (fix batch B1/B2, 2026-12-12).** A coping episode that ends
+in a direct strategy teaches the CAPS network once per episode, at the strategy's output node, with effectiveness
+(peak − after) / peak, the definition regulation already uses (no new constant). Its regulated mood shift is recorded
+for the next mood tick (`MoodOrchestrator.recordForNextTick`), so the felt response registers on its own tick and
+coping changes what follows. Basis: published finding (direction only): Folkman & Lazarus (1985, 1988), abstracts seen,
+coping goes with emotion change between stages of an encounter; Gross (1998), abstract seen, response-focused
+regulation acts once an emotion is under way. One tick per stage is a design choice. The deferred shift is sized to
+the contribution it undoes: the share of the felt tick's push mood kept (the displacement bound damps a large push)
+times the decay retained between the two ticks, exp(−Δt/τ) with the mood time constant (design choice implementing the
+A1 contract: a regulated shift is opposite to the regulated emotion and no larger than its contribution,
+`EmotionCentre.shiftWhenRegulated`). Without that sizing a coping shift could lift mood past the level it would have had without the
+emotion (found in S12: P −0.61 → +0.006 and A below baseline one tick after a feared event). Ordinary regulation still
+shifts mood on its own tick: no confirmed source settles that order.
+
 ### 5.4 Effects of regulation
 
 A successful regulation records the outcome, replaces the felt-state wording, charges the shared resource pool, writes history, shifts mood by the change it makes to the appraisal's emotion centre (§3), and teaches the CAPS network.

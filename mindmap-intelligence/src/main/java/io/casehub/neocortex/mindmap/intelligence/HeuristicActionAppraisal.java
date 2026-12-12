@@ -11,6 +11,19 @@ import io.casehub.neocortex.mindmap.ActionOutcome;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Praise/blame appraisal of an action outcome scaled by self- and other-standards strictness.
+ *
+ * <p><b>Not wired</b> (B6, 2026-12-12). The default {@code ActionAppraisal} is {@link NoOpActionAppraisal}; the
+ * capability manifest reports this class as {@code heuristic-action-appraisal: off}. Wiring it would make the two
+ * strictness values act twice on one outcome experience: {@code PersonalityMetadataEnricher} already writes
+ * {@code appraisal.selfStandardsStrictness} and {@code appraisal.otherStandardsStrictness} into the metadata of
+ * every graduated experience node that {@code BehavioralSynthesisPhase} (and {@code DriveProfileDerivationPhase})
+ * classifies, and the LLM classifier's prompt renders them ({@code PersonalityPromptBuilder.appraisalSuffix}); an
+ * outcome experience appraised here would, once graduated, be evaluated with the same two values again. Separately,
+ * {@link ActionAppraisalObserver} calls {@code appraise} and discards the emotions it returns, so wiring this
+ * class alone would change nothing.
+ */
 public class HeuristicActionAppraisal implements ActionAppraisal {
 
     private static final double BASE_THRESHOLD = 0.2;

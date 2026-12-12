@@ -517,13 +517,16 @@ class SignalTraceTest {
             }
             return r.hops("regulation.outcome").isEmpty() ? "no regulation outcome" : problems.isEmpty() ? null : String.join("; ", problems);
         }));
-        out.add(new Case("regulation x conservation: CAPS learns from the outcome regulation reported", r -> {
+        // B1: a coping episode without regulation teaches CAPS from its own outcome (coping.outcome hop), with the
+        // same effectiveness definition: (peak − after) / peak.
+        out.add(new Case("regulation x conservation: CAPS learns from the outcome regulation or coping reported", r -> {
             var problems = new ArrayList<String>();
             var learning = r.hops("caps.learning");
             if (learning.isEmpty()) {return "no CAPS learning step recorded";}
             for (var l : learning) {
                 var o = r.at(l.agentId(), "regulation.outcome", l.eventRef());
-                if (o == null) {problems.add(l.agentId() + " " + l.eventRef() + " learning without a regulation outcome"); continue;}
+                if (o == null) {o = r.at(l.agentId(), "coping.outcome", l.eventRef());}
+                if (o == null) {problems.add(l.agentId() + " " + l.eventRef() + " learning without a regulation or coping outcome"); continue;}
                 if (!o.values().get("effectiveness").equals(l.values().get("effectiveness"))) {
                     problems.add(l.agentId() + " effectiveness " + l.values().get("effectiveness") + " != outcome " + o.values().get("effectiveness"));
                 }
@@ -538,7 +541,19 @@ class SignalTraceTest {
             var problems = new ArrayList<String>();
             for (var s : r.hops("mood.signal")) {
                 if (!"RegulatedShift".equals(s.notes().get("kind"))) {continue;}
-                var felt = r.at(s.agentId(), "appraisal.felt", s.eventRef());
+                // B2: coping's shift is applied by the tick after the one it was felt on; its felt emotion is on the
+                // tick that deferred it (the agent's last mood.deferred hop before the one applying it; the applied
+                // shift is sized to what mood kept, so its values are not the deferred ones).
+                var feltRef = s.eventRef();
+                if ("deferred".equals(s.notes().get("applied"))) {
+                    SignalHop last = null;
+                    for (var e : r.entries()) {
+                        if (e == s) {break;}
+                        if (e instanceof SignalHop h && h.agentId().equals(s.agentId()) && h.hop().equals("mood.deferred")) {last = h;}
+                    }
+                    if (last != null) {feltRef = last.eventRef();}
+                }
+                var felt = r.at(s.agentId(), "appraisal.felt", feltRef);
                 if (felt == null) {problems.add(s.agentId() + " " + s.eventRef() + " regulated shift with no felt emotion"); continue;}
                 double centre = EmotionCentre.signal(emotions(felt))[0];
                 if (centre < 0 && s.values().get("p") < 0) {problems.add(s.agentId() + " " + s.eventRef() + " centre " + centre + " shift " + s.values().get("p"));}

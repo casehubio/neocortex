@@ -115,7 +115,15 @@ critical_gotchas:
   value stops flowing between subsystems, or when a type has two default producers.'
 - '**No default `SituationClassifier`.** Behavioural synthesis and per-tick CAPS situations need one: put `caps-llm-classifier`
   on the classpath (factory) or pass one to the builder. Without it the manifest reports `behavioral` and `caps-situations`
-  as not wired. There is deliberately no keyword default.'
+  as not wired. There is deliberately no keyword default. The classifier from `caps-llm-classifier` is a `@DefaultBean`:
+  a host `SituationClassifier` bean replaces it.'
+- '**The capability manifest names what the core never builds.** `CognitionCore.capabilityManifest()` lists host-supplied
+  features (`character-nodes`, `group-narrative`, `corpus-knowledge-section`, `recurrence-expansion`) and classes left
+  unwired on purpose (`mood-congruent-goal-appraisal`, `heuristic-action-appraisal`, `cbr-record-hygiene`), each with the
+  reason. `SignalCensusTest` fails when a pipeline class is neither constructed nor listed with its reason.'
+- '**Coping shifts mood from the next tick.** A coping episode''s regulated mood shift is recorded with
+  `MoodOrchestrator.recordForNextTick` and applied by the next mood tick, sized to what mood kept of the felt push; ordinary
+  regulation shifts mood on its own tick. Waiting shifts are in the save point (`MoodSnapshot.carriedSignals`).'
 - '**Character drives are host-seeded.** Neocortex writes no `drive-intensity`, `personality-facet`, `attachment-style` or
   `relational-schema` nodes; without host-seeded `drive-intensity` nodes the character-drive readers and five derivation
   phases do nothing. See consumer-guide §What a host must call.'

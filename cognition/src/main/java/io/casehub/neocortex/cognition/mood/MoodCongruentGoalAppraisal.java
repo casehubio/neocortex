@@ -10,6 +10,26 @@ import io.casehub.neocortex.mindmap.MindMapNode;
 
 import java.util.List;
 
+/**
+ * Goal appraisal whose fear-onset threshold and urgency weight move with the mood's displacement from the agent's
+ * resting baseline.
+ *
+ * <p><b>Not wired</b> (B5, 2026-12-12). No main code constructs it; the capability manifest reports it as
+ * {@code mood-congruent-goal-appraisal: off}. Reasons:
+ * <ul>
+ *   <li>That mood infuses judgement is a published model (affect infusion, Forgas 1995, abstract seen); the mapping
+ *       used here (arousal lowers the fear threshold and raises urgency, pleasure raises the threshold) and its
+ *       factors are design choices with no confirmed source.</li>
+ *   <li>Mood already reaches appraisal through the appraisal prompt's mood line; a second, mechanical path would count
+ *       mood twice in one process.</li>
+ *   <li>Agency's goal-orchestrator producer passes the agent's CURRENT mood as {@code moodBaseline}, so under agency
+ *       the displacement is always zero and this class is inert.</li>
+ * </ul>
+ * Closed-loop experiment ({@code MoodCongruentGoalAppraisalLoopTest}, neutral baseline, one standing goal, steady
+ * state): bounded for every case; gain per cycle 0.009–0.105 (worst: urgency 0.9, feasibility 0.8, surfaced); the
+ * fixed point moves the goal bias by at most 0.03 (urgency 0.9, feasibility 0.2, surfaced: pleasure −0.295 → −0.324,
+ * arousal 0.281 → 0.308).
+ */
 public class MoodCongruentGoalAppraisal implements GoalAppraisal {
 
     private final GoalAppraisal delegate;

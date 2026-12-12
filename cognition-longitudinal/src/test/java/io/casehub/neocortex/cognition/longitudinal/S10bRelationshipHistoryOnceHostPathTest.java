@@ -1,31 +1,69 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
-import org.junit.jupiter.api.Disabled;
+import io.casehub.neocortex.cognition.usermodel.RelationalTrust;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import static io.casehub.neocortex.cognition.longitudinal.Scenarios.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
+
 /**
  * {@link S10bRelationshipHistoryOnceTest} with every pipeline assembled on the host path; reports go to {@code S10bRelationshipHistoryOnceTest-host.txt}.
- * Assertions that fail on the host path are kept unchanged and disabled here as FINDINGs, with the numbers.
+ *
+ * <p>Restated host-path expectations (fix batch B11). The base tests put the scripted repair size (0.60) into the
+ * trust and wariness formulas. On the host path interaction dynamics changes the appraised size of the act (by
+ * ablation: with {@code -Dlongitudinal.host.without=interaction-dynamics} the base assertions pass), so the
+ * scripted size is not the size the update used. The documented rule is the same on both paths:
+ * {@code Δtrust = FORMATION_GAIN · rate · size · (1 − t)}, times {@code (1 − w)} only when the strategy is not
+ * declared relationship-aware, and {@code w' = w · (1 − WARINESS_HEALING · size)}. Here the size is the one the run
+ * used, recovered from the declared arm's trust gain, and the rule is checked with it.
  */
 @ExtendWith(HostPath.class)
 class S10bRelationshipHistoryOnceHostPathTest extends S10bRelationshipHistoryOnceTest {
 
-    /** Attributed by ablation: the test passes on the host path with -Dlongitudinal.host.without=interaction-dynamics (interaction dynamics left out, everything else kept). The assertion is kept in {@link S10bRelationshipHistoryOnceTest#notDeclaredDiscountsTheRepairByWarinessAsBefore} and still runs on the hand-built path. */
-    @Override
-    @Test
-    @Disabled("FINDING (host path): first repair, not declared: trust 0.13204, formula on the scripted repair size gives 0.13363 (diff 0.00159). The formula assumes the appraised size is the scripted one; interaction dynamics changes the appraised size.")
-    void notDeclaredDiscountsTheRepairByWarinessAsBefore() {super.notDeclaredDiscountsTheRepairByWarinessAsBefore();}
+    /** The act size the declared arm's first repair was updated with (no wariness discount in that arm). */
+    static double appraisedSize() {
+        double t0 = aware.d(FIRST_REPAIR - 1, "um_trust");
+        return (aware.d(FIRST_REPAIR, "um_trust") - t0) / (RelationalTrust.FORMATION_GAIN * rate * (1 - t0));
+    }
 
-    /** Attributed by ablation: the test passes on the host path with -Dlongitudinal.host.without=interaction-dynamics (interaction dynamics left out, everything else kept). The assertion is kept in {@link S10bRelationshipHistoryOnceTest#declaredGivesTheRepairItsUndiscountedGainOnTheAppraisedSize} and still runs on the hand-built path. */
+    /** Not declared: the same act size, discounted once by wariness. */
     @Override
     @Test
-    @Disabled("FINDING (host path): first repair, declared: trust 0.20328, undiscounted formula on the scripted size gives 0.20719 (diff 0.00391), for the same reason.")
-    void declaredGivesTheRepairItsUndiscountedGainOnTheAppraisedSize() {super.declaredGivesTheRepairItsUndiscountedGainOnTheAppraisedSize();}
+    void notDeclaredDiscountsTheRepairByWarinessAsBefore() {
+        double t0 = plain.d(FIRST_REPAIR - 1, "um_trust"), w0 = plain.d(FIRST_REPAIR - 1, "um_wariness");
+        assertThat(w0).isGreaterThan(0.3);
+        double size = appraisedSize();
+        assertThat(size).isGreaterThan(0.0);
+        double expected = t0 + RelationalTrust.FORMATION_GAIN * rate * size * (1 - w0) * (1 - t0);
+        assertThat(plain.d(FIRST_REPAIR, "um_trust")).isCloseTo(expected, within(1e-9));
+    }
 
-    /** Attributed by ablation: the test passes on the host path with -Dlongitudinal.host.without=interaction-dynamics (interaction dynamics left out, everything else kept). The assertion is kept in {@link S10bRelationshipHistoryOnceTest#theBuildAndTheBetrayalAreTheSameEitherWay} and still runs on the hand-built path. */
+    /** Declared: the plain arm's act size with its wariness discount taken out, never discounted again. */
     @Override
     @Test
-    @Disabled("FINDING (host path): wariness after the first repair is 0.50903, the healing formula on the scripted size gives 0.50149 (diff 0.00754), for the same reason.")
-    void theBuildAndTheBetrayalAreTheSameEitherWay() {super.theBuildAndTheBetrayalAreTheSameEitherWay();}
+    void declaredGivesTheRepairItsUndiscountedGainOnTheAppraisedSize() {
+        double pt0 = plain.d(FIRST_REPAIR - 1, "um_trust"), pw0 = plain.d(FIRST_REPAIR - 1, "um_wariness");
+        double plainSize = (plain.d(FIRST_REPAIR, "um_trust") - pt0)
+                           / (RelationalTrust.FORMATION_GAIN * rate * (1 - pw0) * (1 - pt0));
+        double t0 = aware.d(FIRST_REPAIR - 1, "um_trust"), w0 = aware.d(FIRST_REPAIR - 1, "um_wariness");
+        assertThat(w0).isGreaterThan(0.3);
+        double undiscounted = t0 + RelationalTrust.FORMATION_GAIN * rate * plainSize * (1 - t0);
+        double discounted = t0 + RelationalTrust.FORMATION_GAIN * rate * plainSize * (1 - w0) * (1 - t0);
+        assertThat(aware.d(FIRST_REPAIR, "um_trust")).isCloseTo(undiscounted, within(1e-9))
+                                                    .isNotCloseTo(discounted, within(1e-6));
+    }
+
+    /** Identical through the betrayal; wariness heals by the rule on the act size the run used. */
+    @Override
+    @Test
+    void theBuildAndTheBetrayalAreTheSameEitherWay() {
+        for (int i = 0; i <= ARC_BETRAYAL; i++) {
+            assertThat(aware.d(i, "um_trust")).as("row %d", i).isEqualTo(plain.d(i, "um_trust"));
+            assertThat(aware.d(i, "um_wariness")).as("row %d", i).isEqualTo(plain.d(i, "um_wariness"));
+        }
+        assertThat(aware.d(FIRST_REPAIR, "um_wariness")).isCloseTo(
+                aware.d(FIRST_REPAIR - 1, "um_wariness") * (1 - RelationalTrust.WARINESS_HEALING * appraisedSize()), within(1e-9));
+    }
 }

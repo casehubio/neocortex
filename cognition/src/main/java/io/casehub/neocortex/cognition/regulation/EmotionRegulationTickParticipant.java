@@ -498,7 +498,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         // CAPS learning: in this social context, the strategy that was used worked to this degree.
         if (result != null && capsEngine != null && capsState != null && capsInputActivations != null) {
-            learnAndSave(context, capsInputActivations, result.strategy().name(), result);
+            learnAndSave(context, capsInputActivations, result.strategy().name(), ActionOutcome.of(result));
         }
     }
 
@@ -563,6 +563,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         var                     lastAttempt    = copingState.strategiesAttempted().get(copingState.strategiesAttempted().size() - 1);
         var                     copingStrategy = lastAttempt.strategy();
         EmotionRegulationResult result         = null;
+        ActionOutcome           outcome        = null;
 
         if (copingStrategy.isRegulationRouted()) {
             var regulationTarget = copingStrategy.regulationStrategy().orElseThrow();
@@ -579,18 +580,28 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             result = handleRegulationResult(context, appraisal, result, regulationEffort,
                                             peakEmotion != null ? peakEmotion.type() : null,
                                             "COPING:" + copingStrategy.name());
+            outcome = result != null ? ActionOutcome.of(result) : null;
         } else {
             LOG.fine(() -> String.format("coping → direct effect: agent=%s coping=%s (no regulation)",
                                          context.agentId(), copingStrategy));
             applyDirectCopingOutcome(context, appraisal, copingState, peakEmotion, copingStrategy.name(), regulationEffort);
+            outcome = directCopingOutcome(copingState, peakEmotion);
+            if (outcome != null && io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(context.tenantId(), context.agentId(), "coping.outcome",
+                        Map.of("peak", outcome.peakOriginalIntensity(), "regulated", outcome.regulatedIntensity(),
+                               "effectiveness", outcome.effectiveness()),
+                        Map.of("strategy", copingStrategy.name()));
+            }
         }
         copingStates.put(context.agentId() + ":" + context.tenantId(), copingState);
 
-        // CAPS learning on the coping strategy that was used (not the regulation attractor)
-        if (capsEngine != null && result != null && settlement != null) {
+        // CAPS learning on the coping strategy that was used (not the regulation attractor), once per
+        // episode: the rationale's CAPS-learning table says regulation and coping both teach the output
+        // node of the strategy used, at its effectiveness (cognitive-model rationale §4.4).
+        if (capsEngine != null && outcome != null && settlement != null) {
             String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
                                 ? "coping_acceptance" : copingStrategy.name();
-            learnAndSave(context, settlement.inputs(), copingNode, result);
+            learnAndSave(context, settlement.inputs(), copingNode, outcome);
         }
 
         // Dispatch accumulated effects from CopingState
@@ -669,9 +680,17 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(
                         appraisal.emotions(), dominantType, result.regulatedIntensity());
                 if (shift[0] != 0.0 || shift[1] != 0.0 || shift[2] != 0.0) {
-                    moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
-                            shift[0], shift[1], shift[2],
-                            result.strategy().name(), dominantType), context.agentId(), context.tenantId());
+                    var moodShift = new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
+                            shift[0], shift[1], shift[2], result.strategy().name(), dominantType);
+                    // A coping episode's change applies from the next tick, after the felt response has
+                    // registered (B2: Folkman & Lazarus 1985, 1988). Ordinary regulation is unchanged: whether
+                    // its change belongs on the same tick is not settled by a confirmed source (see the
+                    // cognitive-model rationale §5.4).
+                    if (strategySource.startsWith("COPING:")) {
+                        moodOrchestrator.recordForNextTick(moodShift, context.agentId(), context.tenantId());
+                    } else {
+                        moodOrchestrator.record(moodShift, context.agentId(), context.tenantId());
+                    }
                 }
             }
         } else {
@@ -910,7 +929,9 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(
                 appraisal.emotions(), peakEmotion.type(), after);
         if (shift[0] == 0.0 && shift[1] == 0.0 && shift[2] == 0.0) {return;}
-        moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
+        // The felt response registers on this tick; coping's change applies from the next (B2; see
+        // MoodOrchestrator.recordForNextTick).
+        moodOrchestrator.recordForNextTick(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
                 shift[0], shift[1], shift[2], strategyName, peakEmotion.type()),
                                 context.agentId(), context.tenantId());
     }
@@ -993,6 +1014,39 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     }
 
     /**
+     * What one regulation or coping episode achieved, as CAPS learning reads it: the peak intensity, the
+     * intensity after, and the effectiveness, with {@code after = peak × (1 − effectiveness)} (the definition
+     * the regulation prompt states).
+     */
+    record ActionOutcome(double peakOriginalIntensity, double regulatedIntensity, double effectiveness) {
+        static ActionOutcome of(EmotionRegulationResult r) {
+            return new ActionOutcome(r.peakOriginalIntensity(), r.regulatedIntensity(), r.effectiveness());
+        }
+    }
+
+    /**
+     * The outcome of a coping strategy that acts directly (problem-focused: it changes the situation's
+     * meaning and the loop re-appraises; Lazarus &amp; Folkman 1984). Nothing reports its effectiveness, so it
+     * is defined exactly as regulation's: the fall of the peak emotion relative to the peak,
+     * {@code (peak − after) / peak}, clamped to [0, 1]; {@code after} is the same emotion's intensity in the
+     * coping loop's final re-appraisal (0 when the re-appraisal no longer finds it; a re-appraisal that stated
+     * nothing left the working emotions unchanged, so it reads as no reduction). Same definition as the
+     * regulation prompt, no new constant (cognitive-model rationale §4.4, §5.3).
+     *
+     * @return null when there is no peak emotion to measure against
+     */
+    static @Nullable ActionOutcome directCopingOutcome(CopingState copingState, @Nullable CognitiveEmotion peakEmotion) {
+        if (peakEmotion == null || peakEmotion.intensity() <= 0.0) {return null;}
+        double peak = peakEmotion.intensity();
+        double after = copingState.workingEmotions().stream()
+                                  .filter(e -> e.type() == peakEmotion.type())
+                                  .mapToDouble(CognitiveEmotion::intensity)
+                                  .max().orElse(0.0);
+        double effectiveness = Math.max(0.0, Math.min(1.0, (peak - after) / peak));
+        return new ActionOutcome(peak, peak * (1.0 - effectiveness), effectiveness);
+    }
+
+    /**
      * Learns from the outcome against the agent's current stored state and saves it as one step.
      * The state loaded at the start of the tick may be stale by now (a model call sits between
      * load and save, and consolidation writes the same state), so the learning step is applied
@@ -1000,7 +1054,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
      * learning step is better than overwriting another writer's.
      */
     private void learnAndSave(CognitionTickContext context, Map<String, Double> inputActivations,
-                              String actionName, EmotionRegulationResult result) {
+                              String actionName, ActionOutcome result) {
         try {
             boolean tracing = io.casehub.neocortex.cognition.core.SignalTracer.tracing();
             var before = tracing ? capsEngine.loadState(context.tenantId(), context.agentId()) : null;
@@ -1030,7 +1084,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
      * weakest part of this loop and should be replaced by an observed outcome when one exists.
      */
     private AgentCapsState learnActionOutcome(AgentCapsState capsState, Map<String, Double> inputActivations,
-                                              String actionName, EmotionRegulationResult result) {
+                                              String actionName, ActionOutcome result) {
         var settled = capsEngine.settle(capsState, inputActivations).activations();
         double outcomeIntensity = Math.abs(result.peakOriginalIntensity() - result.regulatedIntensity());
         return capsEngine.updateWeights(capsState, WeightUpdateContext.forTargets(

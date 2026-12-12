@@ -35,6 +35,9 @@ class S02SteadyStreamTest {
         // regulation target since finding 8 was fixed, so it teaches CAPS nothing).
         regulatedPipeline = pipeline(Profiles.NEUTRAL, null);
         regulated = Scenarios.run(regulatedPipeline, "s02-regulated", TOTAL, MINUTE, steady(AVERSIVE, T_AVERSIVE, STREAM), "mara");
+        var copingCounts = new java.util.TreeMap<String, Integer>();
+        regulatedPipeline.model.copingLog.forEach(c -> copingCounts.merge(c, 1, Integer::sum));
+        Report.println("S02 regulated stream: coping calls " + copingCounts);
         Report.println("S02 regulated stream: regulation log " + regulatedPipeline.model.regulationLog.size()
                        + " largest CAPS weight at 0/100/200/250/300: " + regulated.d(0, "caps_max_w") + " / "
                        + regulated.d(99, "caps_max_w") + " / " + regulated.d(199, "caps_max_w") + " / "
@@ -115,6 +118,11 @@ class S02SteadyStreamTest {
         assertThat(regulatedPipeline.model.regulationLog.size()).as("exchanges regulated").isGreaterThan(STREAM / 2);
         assertThat(Math.abs(regulated.d(STREAM - 1, "caps_sum_w") - regulated.d(0, "caps_sum_w")))
                 .as("the stream teaches the network something").isGreaterThan(0.05);
+        assertCapsConverges();
+    }
+
+    /** The convergence half of {@link #capsWeightsConverge}, shared with the host path. */
+    static void assertCapsConverges() {
         double change = Math.abs(regulated.d(STREAM - 1, "caps_max_w") - regulated.d(STREAM - 101, "caps_max_w"));
         assertThat(change).as("largest CAPS weight change over the last 100 exchanges").isLessThan(0.05);
         double sumChange = Math.abs(regulated.d(STREAM - 1, "caps_sum_w") - regulated.d(STREAM - 101, "caps_sum_w"));

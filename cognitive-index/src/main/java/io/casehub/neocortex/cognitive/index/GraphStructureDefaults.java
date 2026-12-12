@@ -15,21 +15,18 @@
  */
 package io.casehub.neocortex.cognitive.index;
 
-import java.util.Objects;
 
 public record GraphStructureDefaults(
-    InferenceStyle inferenceStyle,
     double connectiveBias
 ) {
-    public enum InferenceStyle { CONNECTIVE, CATEGORICAL, BALANCED }
+    // (A bucketed inferenceStyle was removed on 2026-12-12, B7: nothing read it; EdgeInferencePhase reads connectiveBias.)
 
     public GraphStructureDefaults {
-        Objects.requireNonNull(inferenceStyle, "inferenceStyle required");
         if (connectiveBias < 0.0 || connectiveBias > 1.0)
             throw new IllegalArgumentException("connectiveBias must be in [0,1], got " + connectiveBias);
     }
 
     public static GraphStructureDefaults defaults() {
-        return new GraphStructureDefaults(InferenceStyle.BALANCED, 0.5);
+        return new GraphStructureDefaults(0.5);
     }
 }

@@ -164,7 +164,8 @@ Read in this order:
 2. **Hostile and neutral characters still converge under a real appraiser** by about the 4th identical
    insult. Two upstream causes are identified and not resolved: the hostile-labile profile habituates
    faster (rate derived from boldness and Impulsivity, applied to provocation as well as to neutral
-   repetition), and the neutral agent's appraisal worsens across the arc while the hostile agent's does
+   repetition; B9 removed the boldness term, which Neary & Zuckerman 1976 and Ridgeway & Hare 1981 contradict,
+   so the base rate is 0.2 for every risk position and only the Impulsivity term, a design choice, remains), and the neutral agent's appraisal worsens across the arc while the hostile agent's does
    not (drive lines in the appraisal prompt change most; the affiliation drive jumps after the first
    insult). See the "Open" section in the temporal-dynamics rationale.
 3. **The relationship-aware default is on by a thin margin** (repair gain per exchange 0.0278 against
@@ -198,40 +199,65 @@ Read in this order:
    - 23 of 108 replayed real-model rows in `SustainedProvocationTraceTest` did not match its recomputation.
    - Agency `speech-ws` (`SpeechSession.perceiveUserMessage`) has never been compiled; it reads correctly.
 
-**Open after the A1–A19 fix batch (2026-12-12), each with the question that settles it:**
+**Closed by the B1–B11 fix batch (2026-12-12):** A12 coping and CAPS (B1: direct coping teaches the strategy's
+output node once per episode at (peak − after) / peak); S10 hand-built mood after the betrayal (B2: coping's mood
+shift applies from the next tick, sized to what mood kept, so the felt betrayal takes mood to -0.0786); the S05,
+S02, S03, S10 and S10b host-path FINDINGs (B11 and B2: restated as the documented direction or ordering, or passing;
+no `@Disabled` remains in neocortex). The A3/A8 character-node question is now answered in the manifest
+(`character-nodes`, host-supplied).
 
-- **A12, coping and CAPS learning.** Coping pre-empting regulation is by design (the gate in
-  `EmotionRegulationTickParticipant`: coping takes an episode it finds something to work on, regulation is
-  the fallback). But a coping strategy that is not regulation-routed applies its effect directly and teaches
-  CAPS nothing (`result` is null, so `learnAndSave` is skipped), although the cognitive-model rationale's
-  CAPS-learning table says regulation *and coping* teach the output node of the strategy used, at its
-  effectiveness. On the S02 host path 297 coping episodes taught nothing and regulation taught 3. Question:
-  what is a direct coping outcome's effectiveness (the fall in the peak emotion's intensity is the natural
-  measure, a design choice), and does every coping strategy have a CAPS output node to credit? Experiment:
-  credit direct coping at `(peak − after) / peak` and rerun S02 host path (`capsWeightsConverge`).
-- **A12, S05/S02 host-path habituation.** The rationale documents the combination (temporal-dynamics
-  rationale §3–§4 and §11): sensitisation acts once, in the habituation decrement; irritation acts on the
-  felt anger through the gain or the floor, whichever is larger; the persisting irritation is a standing
-  mood bias, as goals and anticipation are. That is not one signal counted three times by the project's
-  written rule, and S05b documents sensitisation as intended when interaction dynamics is wired. The S05
-  and S02 host-path FINDINGs therefore encode the unwired expectation; they are left recorded until the
-  owner confirms that the documented direction (no habituation below the irritation floor under repeated
-  provocation by one partner) is the host-path expectation.
-- **A14 (S03, S10, S10b, S14) left as recorded FINDINGs**; see the comparison file and the fix-batch report.
-- **S10 hand-built, mood right after the betrayal (from A1).** The earlier -0.146 was reached through the A1
-  defect: coping takes the betrayal's REPROACH (0.64) to zero on the same tick, and the old
-  `EmotionCentre.shiftWhenRegulated` moved pleasure further down when it did. Felt response with no
-  regulation shift -0.0786; old regulation -0.1458; regulation fixed to its contract +0.0158 (host path
-  -0.0004, still passing). Disabled as a FINDING on the hand-built path. Question: should coping cancel all of
-  an emotion's mood contribution on the tick it is felt? Experiment: record P before and after the
-  regulation step and compare same-tick coping with coping that acts from the next tick.
-- **A3/A8:** character dossier kinds are host obligations (consumer guide §What a host must call); whether
-  neocortex should derive any of them (facets from the descriptor, attachment style from derivation) is open,
-  but their readers run only with host `drive-intensity` nodes, so a writer would change nothing by itself.
+**Open after the B1–B11 fix batch, each with the question or experiment that settles it:**
+
+- **Ordinary regulation's mood order.** Coping's shift now applies from the next tick; ordinary regulation still
+  shifts mood on the felt tick. No confirmed source settles whether the two should share one order.
+- **Suppression and mood.** Gross (1998, JPSP, abstract) found suppression did not reduce felt disgust; whether a
+  RESPONSE_MODULATION regulation should shift mood at all is for the owner.
+- **Mood history under a steady provoked stream.** The core persists mood at both mood ticks of a step when it
+  moved by ≥ 0.02; with coping deferred, a steady aversive stream moves mood within each step (relief, then the
+  next insult) and the S02 host run now writes two mood memories per step (39 → 622 memories over 400 ticks; the
+  end-of-step mood is constant). Question: persist only the end-of-step mood?
+- **Unsupported personality terms (B9), relabelled design choice and kept:** novelty threshold axis map,
+  Impulsivity / Risk Taking habituation terms, Attention Seeking → arousal, `deriveHabitDefaults`,
+  `deriveChannelModulationDefaults` (not in the multiplier form), the belief-resistance clamp, Perseveration →
+  belief resistance, Rigid Perfectionism −0.1 on reappraisal, Impulsivity → working-memory span, CPD →
+  affect sensitivity. Owner decides keep, re-form or drop.
+- **Not wired, by decision (B5/B6/B8; manifest entries with reasons):** `MoodCongruentGoalAppraisal`
+  (closed loop bounded, gain ≤ 0.11 per cycle, but a second mood-on-appraisal path), `HeuristicActionAppraisal`
+  (would double-count standards strictness; `ActionAppraisalObserver` discards its result), CBR-record hygiene
+  (no reader-window rule), `drive-goal-bridge` (opt-in; adopts proposals without the host's `registerGoals`).
+- **PLANNING has no active-cue CAPS connections**, so direct coping by PLANNING teaches an output node no
+  situation feeds (topology question).
+- **Citation:** Bereczkei 2014 vs 2017 left for the owner (citation-fixes-for-java §E).
 
 ## 9. State at handover
 
-**A1–A19 fix batch (2026-12-12), state after the last edit.** Every module is from its own full run after
+**B1–B11 fix batch (2026-12-12), state after the last edit.** Each module below ran in full after the last edit
+(installed in dependency order first); cognition-longitudinal ran twice after the last edit and
+`target/longitudinal` was byte-identical (198 files).
+
+| Module | Tests | Failed | Skipped |
+|---|---|---|---|
+| cognitive-api | 228 | 0 | 0 |
+| cognitive-index | 675 | 0 | 0 |
+| mindmap-intelligence | 871 | 0 | 0 |
+| cognition-api | 203 | 0 | 0 |
+| cognition | 2187 | 0 | 1 (needs `-Dbiographies.dir`) |
+| cognition-longitudinal | 270 | 0 | 40 (real-model and trace/probe diagnostics, property-gated) |
+| caps-engine | 160 | 0 | 0 |
+| caps-llm-classifier | 82 | 0 | 0 |
+| memory-seeding | 298 | 0 | 0 |
+| cognitive-runtime | 144 | 0 | 0 |
+| cognitive-observability-core | 81 | 0 | 0 |
+| cognitive-eidos, mindmap-core, schema-generator | 40, 74, 20 | 0 | 0 |
+| agency (`agency` module) | 1875 | 0 | 0 |
+
+No `@Disabled` test remains in neocortex. `corpus-management` cannot resolve `rag-scoring` offline here (not
+built). `DarwinEngramIntegrationTest.darwinNodeHasPad` was flaky (text search hit a node that only mentions
+Darwin; random ids) and now selects the node by name.
+
+**A1–A19 fix batch (earlier the same day), for history:**
+
+Every module is from its own full run after
 its last change. cognition-longitudinal was run twice after the last edit, and the reports were byte-identical.
 
 | Module | Tests | Failed | Skipped |

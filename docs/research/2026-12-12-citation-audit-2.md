@@ -465,3 +465,22 @@ These passes find candidate records; they do not confirm title, venue or claim.
 - Semantic Scholar rate-limited every request in the last hour, so no Frijda 1986 or Bereczkei
   2014 search there.
 - No `.java` or `.properties` file was edited.
+
+## 16. Sources confirmed during the second fix batch (2026-12-12)
+
+Confirmed against bibliographic records (OpenAlex, Semantic Scholar, Crossref). "Abstract seen" means the claim noted
+was read in the abstract; no full text was read for any entry.
+
+| Source | Record | What was seen | Used for |
+|---|---|---|---|
+| Gross, J. J. (1998). The emerging field of emotion regulation: an integrative review. *Review of General Psychology* 2(3), 271–299. doi:10.1037/1089-2680.2.3.271 | OpenAlex | abstract: regulation can act at five points in the emotion-generative process | B2 (order of regulation and mood) |
+| Gross, J. J. (1998). Antecedent- and response-focused emotion regulation. *JPSP* 74(1), 224–237. doi:10.1037/0022-3514.74.1.224 | OpenAlex | abstract: reappraisal decreased disgust experience; suppression did not, and increased sympathetic activation | B2; owner question on suppression's mood shift |
+| Gross, J. J., & John, O. P. (2003). *JPSP* 85(2), 348–362 | OpenAlex | record | B2 |
+| Folkman, S., & Lazarus, R. S. (1985). If it changes it must be a process. *JPSP* 48(1), 150–170. doi:10.1037/0022-3514.48.1.150 | OpenAlex | abstract: an encounter unfolds; emotion and coping assessed at three stages | B2 (coping changes what follows) |
+| Folkman, S., & Lazarus, R. S. (1988). Coping as a mediator of emotion. *JPSP* 54(3), 466–475. doi:10.1037/0022-3514.54.3.466 | OpenAlex | abstract: coping mediated emotion change between two stages of an encounter | B2 |
+| Neary, R. S., & Zuckerman, M. (1976). Sensation seeking, trait and state anxiety, and the electrodermal orienting response. *Psychophysiology* 13(3), 205–211. doi:10.1111/j.1469-8986.1976.tb00098.x | OpenAlex | abstract: high sensation seekers gave a greater initial orienting response to novel stimuli; no difference in habituation rate in two experiments | B9: risk-axis habituation term removed |
+| Ridgeway, D., & Hare, R. D. (1981). Sensation seeking and psychophysiological responses to auditory stimulation. *Psychophysiology* 18(6), 613–618. doi:10.1111/j.1469-8986.1981.tb01833.x | OpenAlex | abstract: no difference in skin-conductance or vasomotor habituation between high and low sensation seekers (n = 16, 15) | B9 |
+| King, R. J., Bayon, E. P., Clark, D. B., & Taylor, C. B. (1988). *Psychiatry Research* 25(1), 65–72. doi:10.1016/0165-1781(88)90159-x | OpenAlex | abstract: in 35 panic patients, histrionic traits correlated with activity level, not heart rate | B9: Attention Seeking → arousal relabelled design choice |
+| Bronstein, M. V., Everaert, J., Castro, A., Joormann, J., & Cannon, T. D. (2019). *Behaviour Research and Therapy* 113, 18–24. doi:10.1016/j.brat.2018.12.006 | Semantic Scholar | abstract: n = 231; impaired belief revision partially mediated the link between analytic reasoning and persecutory ideation | B9: Suspiciousness → belief resistance, direction only |
+| Akkuş Çutuk, Z. (2020). *Journal of Human Sciences* 17(4). doi:10.14687/jhs.v17i4.6090 | Crossref | abstract: n = 375; perfectionism related to lower cognitive flexibility | B9: Rigid Perfectionism → belief resistance, direction only for flexibility |
+| Forgas, J. P. (1995). Mood and judgment: the affect infusion model (AIM). *Psychological Bulletin* 117(1), 39–66. doi:10.1037/0033-2909.117.1.39 | OpenAlex | abstract: affect infusion into judgments depends on processing strategy (multiprocess model) | B5: MoodCongruentGoalAppraisal left unwired; javadoc |

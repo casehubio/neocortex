@@ -87,7 +87,7 @@ class DerivationDirectionTest {
         facet(ANXIOUSNESS, "noveltyThreshold", o -> o.d().habituationConfig().noveltyThreshold(), -1);
         facet(RISK_TAKING, "noveltyThreshold", o -> o.d().habituationConfig().noveltyThreshold(), +1);
         facet(PERSEVERATION, "habituationRate", o -> o.d().habituationConfig().habituationRate(), -1);
-        axis(Axis.RISK_APPETITE, "conservative", "bold", "habituationRate", o -> o.d().habituationConfig().habituationRate(), +1);
+        // risk axis → habituationRate removed (B9: no confirmed source; direct tests found no difference)
         axis(Axis.RULE_FOLLOWING, "flexible", "strict", "repetitionTolerance", o -> o.d().habituationConfig().repetitionTolerance(), +1);
         // Regulation
         facet(EMOTIONAL_LABILITY, "reappraisalCapacity", o -> o.d().regulationDefaults().reappraisalCapacity(), -1);

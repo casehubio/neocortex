@@ -21,8 +21,7 @@ class AffinityGoalSeedingTest {
                 new SeededAffinity("mastery-and-competence",
                         "intellectual-competence", 0.8, null),
                 new SeededAffinity("creative-expression",
-                        null, 0.6, "Express ideas unconventionally")),
-                null);
+                        null, 0.6, "Express ideas unconventionally")));
         int count = SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         assertEquals(2, count);
@@ -34,8 +33,7 @@ class AffinityGoalSeedingTest {
     void skipsAffinitiesBelowThreshold() {
         var store = new InMemoryMindMapStore();
         var affinities = new AffinityProfile(List.of(
-                new SeededAffinity("weak-domain", null, 0.2, null)),
-                null);
+                new SeededAffinity("weak-domain", null, 0.2, null)));
         int count = SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         assertEquals(0, count);
@@ -46,8 +44,7 @@ class AffinityGoalSeedingTest {
         var store = new InMemoryMindMapStore();
         var affinities = new AffinityProfile(List.of(
                 new SeededAffinity("art", null, 0.7,
-                        "Create visual art that challenges perception")),
-                null);
+                        "Create visual art that challenges perception")));
         SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         var goals = goalNodes(store);
@@ -60,8 +57,7 @@ class AffinityGoalSeedingTest {
         var store = new InMemoryMindMapStore();
         var affinities = new AffinityProfile(List.of(
                 new SeededAffinity("mastery-and-competence",
-                        "intellectual-competence", 0.8, null)),
-                null);
+                        "intellectual-competence", 0.8, null)));
         SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         var goals = goalNodes(store);
@@ -73,8 +69,7 @@ class AffinityGoalSeedingTest {
         var store = new InMemoryMindMapStore();
         var affinities = new AffinityProfile(List.of(
                 new SeededAffinity("creative-expression",
-                        null, 0.7, null)),
-                null);
+                        null, 0.7, null)));
         SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         var goals = goalNodes(store);
@@ -85,8 +80,7 @@ class AffinityGoalSeedingTest {
     void setsProvenanceAndProperties() {
         var store = new InMemoryMindMapStore();
         var affinities = new AffinityProfile(List.of(
-                new SeededAffinity("art", "painting", 0.7, null)),
-                null);
+                new SeededAffinity("art", "painting", 0.7, null)));
         SyntheticGraphWriter.writeAffinityGoals(
                 "agent1", "tenant1", affinities, store);
         var goals = goalNodes(store);

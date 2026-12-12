@@ -45,7 +45,6 @@ class HabituationStateTest {
         assertThat(config.habituationRate()).isCloseTo(0.2, within(0.001));
         assertThat(config.noveltyThreshold()).isCloseTo(0.3, within(0.001));
         assertThat(config.repetitionTolerance()).isCloseTo(5.0, within(0.001));
-        assertThat(config.domainModulation()).isEmpty();
     }
 
 }

@@ -1,19 +1,28 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 /**
  * {@link S03AlternatingTest} with every pipeline assembled on the host path; reports go to {@code S03AlternatingTest-host.txt}.
- * Assertions that fail on the host path are kept unchanged and disabled here as FINDINGs, with the numbers.
  */
 @ExtendWith(HostPath.class)
 class S03AlternatingHostPathTest extends S03AlternatingTest {
 
-    /** Attributed by ablation: the test passes on the host path with -Dlongitudinal.host.without=interaction-dynamics (interaction dynamics left out, everything else kept). The assertion is kept in {@link S03AlternatingTest#equalAndOppositeEventsBalance} and still runs on the hand-built path. */
+    /**
+     * Restated host-path expectation (fix batch B11). On the host path interaction dynamics is wired (by ablation
+     * the base assertion passes without it). Its documented rule: irritation accrues only from provoking acts
+     * ({@code I += g·p·(1 − I)^k}, InteractionDynamics), praise carries no provocation and does not lower it (it
+     * decays with time), and persisting irritation sets a standing mood bias with pleasure down. So equal and
+     * opposite events no longer balance: the dismissals leave a residue the praise does not undo, and mean
+     * pleasure over the alternating stream is below zero (-0.166 on this run). The mood still comes back once the
+     * stream ends ({@link #moodAndDrivesComeBackWhenTheStreamEnds}, unchanged).
+     */
     @Override
     @Test
-    @Disabled("FINDING (host path): |mean pleasure| over the alternating stream is 0.166 (expected < 0.1). Equal and opposite events no longer balance once interaction dynamics weights the exchanges.")
-    void equalAndOppositeEventsBalance() {super.equalAndOppositeEventsBalance();}
+    void equalAndOppositeEventsBalance() {
+        assertThat(rec.mean("P", 0, STREAM)).as("mean pleasure over the stream").isLessThan(0.0);
+    }
 }

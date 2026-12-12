@@ -18,14 +18,26 @@ import java.util.Map;
  * @param pendingSignals  signals recorded and not yet applied by a tick, oldest first
  * @param standingBiases  standing pulls on the settling point, by source: [pleasure, arousal, dominance]
  * @param lastTickCall    when {@code tick} was last called for the agent (idle eviction); null if never
+ * @param carriedSignals  signals the next tick applies (recorded for the next tick before the last tick); null reads as none
+ * @param deferredSignals signals recorded for the next tick since the last tick (applied by the tick after next); null reads as none
  */
 public record MoodSnapshot(@Nullable MoodBaseline baseline, @Nullable MoodState currentMood, @Nullable Instant lastTick,
                            @Nullable Instant lastActivity, List<Signal> pendingSignals,
-                           Map<String, List<Double>> standingBiases, @Nullable Instant lastTickCall) {
+                           Map<String, List<Double>> standingBiases, @Nullable Instant lastTickCall,
+                           @Nullable List<Signal> carriedSignals, @Nullable List<Signal> deferredSignals) {
 
     public MoodSnapshot {
         pendingSignals = List.copyOf(pendingSignals);
         standingBiases = Map.copyOf(standingBiases);
+        carriedSignals = carriedSignals == null ? List.of() : List.copyOf(carriedSignals);
+        deferredSignals = deferredSignals == null ? List.of() : List.copyOf(deferredSignals);
+    }
+
+    /** A snapshot with no signals carried to the next tick (the form saved before these were kept). */
+    public MoodSnapshot(@Nullable MoodBaseline baseline, @Nullable MoodState currentMood, @Nullable Instant lastTick,
+                        @Nullable Instant lastActivity, List<Signal> pendingSignals,
+                        Map<String, List<Double>> standingBiases, @Nullable Instant lastTickCall) {
+        this(baseline, currentMood, lastTick, lastActivity, pendingSignals, standingBiases, lastTickCall, null, null);
     }
 
     /**

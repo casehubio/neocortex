@@ -28,8 +28,28 @@ import java.util.Locale;
  * @param enabled the flag value; always true for capabilities that have no flag
  * @param wired   true when the collaborator the capability needs is present in this pipeline
  * @param note    what "wired" was judged on, or why it can never be wired
+ * @param hostSupplied true when the capability does something only with data or a call the host supplies
+ *                     (seeded MindMap nodes, a scheduler, a host call); neocortex itself never provides it
  */
-public record CapabilityStatus(String name, boolean flagged, boolean enabled, boolean wired, String note) {
+public record CapabilityStatus(String name, boolean flagged, boolean enabled, boolean wired, String note,
+                               boolean hostSupplied) {
+
+    public CapabilityStatus(String name, boolean flagged, boolean enabled, boolean wired, String note) {
+        this(name, flagged, enabled, wired, note, false);
+    }
+
+    /** The same line, marked as needing host-supplied data or calls. */
+    CapabilityStatus needingHost() {
+        return new CapabilityStatus(name, flagged, enabled, wired, note, true);
+    }
+
+    /**
+     * Something the pipeline reads but neocortex never writes or calls: present only when the host supplies it.
+     * Reported as wired (the readers are present) and marked host-supplied.
+     */
+    static CapabilityStatus hostSupplied(String name, String note) {
+        return new CapabilityStatus(name, false, true, true, note, true);
+    }
 
     /** True when the capability can do something in this pipeline. */
     public boolean live() {
@@ -58,7 +78,8 @@ public record CapabilityStatus(String name, boolean flagged, boolean enabled, bo
 
     @Override
     public String toString() {
-        String state = !enabled ? "off" : wired ? "live" : "ENABLED BUT NOT WIRED";
+        String state = !enabled ? "off" : wired ? (hostSupplied ? "live only with host-supplied data or calls" : "live")
+                                                : "ENABLED BUT NOT WIRED";
         return name + ": " + state + " (" + note + ")";
     }
 }

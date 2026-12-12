@@ -45,17 +45,8 @@ class SignalCensusTest {
 
     static {
         // ── derived defaults (CognitiveDerivationEngine output) with no production reader ──
-        ALLOW.put("derived:GraphStructureDefaults.inferenceStyle",
-                "seed: derived and journalled, no consumer yet (owner list)");
-        ALLOW.put("derived:ExpressionStyleDefaults.driveExpressions",
-                "seed: derived, no consumer yet (owner list)");
-        ALLOW.put("derived:AffinityProfile.rewardProfile",
-                "seed: derived, no consumer yet (owner list)");
-        ALLOW.put("derived:RewardProfile.feedbackSpeed", "only reachable through AffinityProfile.rewardProfile (seed)");
-        ALLOW.put("derived:RewardProfile.noveltyDemand", "only reachable through AffinityProfile.rewardProfile (seed)");
-        ALLOW.put("derived:RewardProfile.masterySatisfaction", "only reachable through AffinityProfile.rewardProfile (seed)");
-        ALLOW.put("derived:HabituationConfig.domainModulation",
-                "seed: no unambiguous consumer — owner decision pending");
+        // (B7, 2026-12-12: inferenceStyle, driveExpressions, rewardProfile and domainModulation had no reader and no
+        //  confirmed source; their derivations and record components were removed.)
 
         // ── memory domains ──
         ALLOW.put("domain-written-unread:disposition-transition",
@@ -93,6 +84,24 @@ class SignalCensusTest {
                 "read by DriveDescriptionGenerationPhase; no deterministic writer (only LLM extraction or seeding data). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
         ALLOW.put("kind-read-unwritten:attachment-style",
                 "read by DriveDescriptionGenerationPhase; no deterministic writer (seeding writes the property personality-attachment-style, not this kind). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
+
+        // ── pipeline classes no main code constructs (B5, B6, B8); each is listed in the capability manifest ──
+        ALLOW.put("unconstructed:MoodCongruentGoalAppraisal",
+                "B5 not wired: weight mapping is a design choice with no confirmed source, mood already reaches appraisal through the prompt, agency passes current mood as baseline (inert); loop bounded, gain <= 0.11/cycle (MoodCongruentGoalAppraisalLoopTest). Manifest: mood-congruent-goal-appraisal");
+        ALLOW.put("unconstructed:HeuristicActionAppraisal",
+                "B6 not wired: strictness would act twice on one outcome experience (PersonalityMetadataEnricher already gives the classifier appraisal.self/otherStandardsStrictness) and ActionAppraisalObserver discards the result. Manifest: heuristic-action-appraisal");
+        ALLOW.put("unconstructed:MemoryHygieneScheduler",
+                "B8 not wired: drives the CBR-record hygiene path, which has no reader-window rule. Manifest: cbr-record-hygiene");
+        ALLOW.put("unconstructed:GroupNarrativeOrchestrator",
+                "B8 host-constructed: the host names the group and members. Manifest: group-narrative");
+        ALLOW.put("unconstructed:CorpusKnowledgePromptSection",
+                "B8 host-constructed with its retriever and query text. Manifest: corpus-knowledge-section");
+        ALLOW.put("unconstructed:RecurrenceGenerator",
+                "B8 host-called utility (rrule expansion); no core caller. Manifest: recurrence-expansion");
+        ALLOW.put("unconstructed:DriveAdaptationPhase",
+                "B3 host bean: needs the host's reinforcement map (consumer guide, character dossier row); updates host-seeded drive-intensity nodes only. Manifest: character-nodes");
+        ALLOW.put("unconstructed:GapReportGenerator",
+                "engram-import tooling: renders an import quality report for a person running the import; not a pipeline participant");
 
         // ── config keys read by code but not in cognitive-pipeline-defaults.properties (prefix match) ──
         String storage = "storage/backend tuning owned by its module, not cognitive pipeline defaults";
@@ -601,6 +610,40 @@ class SignalCensusTest {
                                          .map(k -> k.substring(k.indexOf(':') + 1))
                                          .filter(kind -> !section.contains("`" + kind + "`")).toList();
         assertThat(undocumented).as("host-seeded node kinds named in consumer-guide §What a host must call").isEmpty();
+    }
+
+    // ───────────────────────── 7. pipeline classes never constructed ─────────────────────────
+
+    static final Pattern PUBLIC_CLASS = Pattern.compile("^public\\s+(?:final\\s+)?class\\s+(\\w+)([^{]*)\\{", Pattern.MULTILINE);
+    static final Pattern PIPELINE_SPI = Pattern.compile("\\b(GoalAppraisal|ActionAppraisal|CognitionPromptRenderer|CognitionTickParticipant|ConsolidationPhase)\\b");
+    static final Pattern CDI_SCOPE = Pattern.compile("@(ApplicationScoped|Singleton|Dependent|RequestScoped)\\b");
+
+    /**
+     * B5, B6, B8: a pipeline implementation (appraisal, prompt section, tick participant, consolidation phase) or an
+     * orchestrator, scheduler or generator that no main code constructs and that is not a CDI bean does nothing
+     * unless a host builds it. Each one is listed with the reason it is not wired. A utility class (private
+     * constructor) counts as used when main code calls it.
+     */
+    @Test
+    void everyPipelineClassIsConstructedOrItsAbsenceIsDocumented() {
+        String all = String.join("\n", SRC.values());
+        Map<String, String> found = new TreeMap<>();
+        SRC.forEach((path, text) -> {
+            Matcher m = PUBLIC_CLASS.matcher(text);
+            while (m.find()) {
+                String name = m.group(1), header = m.group(2);
+                if (!PIPELINE_SPI.matcher(header).find() && !name.matches(".*(Orchestrator|Scheduler|Generator)")) continue;
+                if (CDI_SCOPE.matcher(text.substring(Math.max(0, m.start() - 400), m.start())).find()) continue;
+                boolean utility = text.contains("private " + name + "()");
+                String others = all.replace(text, "");
+                boolean used = utility
+                        ? others.contains(name + ".")
+                        : Pattern.compile("new\\s+(?:[\\w.]+\\.)?" + name + "\\s*[(<]|\\b" + name + "::new").matcher(all).find()
+                          || Pattern.compile("@Produces[^;{]*?\\b" + name + "\\b\\s+\\w+\\s*\\(", Pattern.DOTALL).matcher(all).find();
+                if (!used) found.put("unconstructed:" + name, root.relativize(path).toString());
+            }
+        });
+        check("unconstructed", found);
     }
 
     // ───────────────────────── helpers ─────────────────────────

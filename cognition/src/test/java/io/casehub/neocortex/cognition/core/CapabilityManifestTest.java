@@ -83,6 +83,49 @@ class CapabilityManifestTest {
         assertThat(with.get("caps-situations").wired()).isTrue();
     }
 
+    /**
+     * B3: the character-drive nodes ({@code cognitiveKind=drive-intensity}) and the relational-schema,
+     * personality-facet and attachment-style nodes are read by the core and by consolidation phases but written
+     * by no neocortex code; a host seeds them. The manifest must say so instead of reporting the sections that
+     * read them as plainly live.
+     */
+    @Test
+    void characterNodesAreReportedAsHostSupplied() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        var manifest = byName(CognitivePipelineBuilder.create(mood, drives).mindMapStore(store).build().capabilityManifest());
+
+        var nodes = manifest.get("character-nodes");
+        assertThat(nodes).isNotNull();
+        assertThat(nodes.hostSupplied()).isTrue();
+        assertThat(nodes.note()).contains("drive-intensity", "relational-schema", "personality-facet", "attachment-style");
+        assertThat(nodes.toString()).contains("host-supplied");
+        assertThat(manifest.get("character-drives").hostSupplied()).isTrue();
+        assertThat(manifest.get("needs-pyramid").hostSupplied()).isTrue();
+        assertThat(manifest.get("mood").hostSupplied()).isFalse();
+    }
+
+    /**
+     * B5, B6, B8: classes the core never constructs are listed in the manifest with why, as "off" (nothing a host
+     * gets by default) or host-supplied, so a host reading the manifest is not left to find them in the sources.
+     */
+    @Test
+    void classesTheCoreNeverBuildsAreReportedWithTheirReason() {
+        var manifest = byName(CognitivePipelineBuilder.create(mood, drives).build().capabilityManifest());
+        for (String off : List.of("mood-congruent-goal-appraisal", "heuristic-action-appraisal", "cbr-record-hygiene")) {
+            assertThat(manifest.get(off)).as(off).isNotNull();
+            assertThat(manifest.get(off).enabled()).as(off).isFalse();
+            assertThat(manifest.get(off).note()).as(off).contains("not wired");
+        }
+        for (String host : List.of("group-narrative", "corpus-knowledge-section", "recurrence-expansion", "snapshot-store",
+                                   "drive-goal-bridge")) {
+            assertThat(manifest.get(host)).as(host).isNotNull();
+            assertThat(manifest.get(host).hostSupplied()).as(host).isTrue();
+        }
+        var core = CognitivePipelineBuilder.create(mood, drives).build();
+        assertThat(core.enabledButUnwired()).doesNotContain("mood-congruent-goal-appraisal", "heuristic-action-appraisal",
+                                                           "cbr-record-hygiene");
+    }
+
     @Test
     void minimalCoreReportsMoodAndDrivesLive() {
         var manifest = byName(CognitivePipelineBuilder.create(mood, drives).build().capabilityManifest());

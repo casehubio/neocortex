@@ -11,26 +11,20 @@ import static org.assertj.core.api.Assertions.within;
 
 class CognitiveDerivationEngineHabituationTest {
 
+    /**
+     * The risk axis does not set the habituation rate. The term it replaced ("sensation seeking habituates faster",
+     * cited to Zuckerman 1994) has no confirmed source, and the two direct tests found report no difference in
+     * habituation rate between high and low sensation seekers (Neary &amp; Zuckerman 1976; Ridgeway &amp; Hare 1981;
+     * abstracts seen; citation audit 2, §16). Removed (B9); every risk level now starts at the default rate.
+     */
     @Test
-    void boldRisk_fastHabituation() {
-        var axes = new DispositionAxes("collaborative", "principled", "bold", "semi-autonomous", "collaborating");
-        var descriptor = DescriptorView.of("agent-h1", axes, List.of(), List.of());
-
-        var result = CognitiveDerivationEngine.derive(descriptor);
-
-        assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate());
-    }
-
-    @Test
-    void conservativeRisk_slowHabituation() {
-        var axes = new DispositionAxes("collaborative", "principled", "conservative", "semi-autonomous", "collaborating");
-        var descriptor = DescriptorView.of("agent-h2", axes, List.of(), List.of());
-
-        var result = CognitiveDerivationEngine.derive(descriptor);
-
-        assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().habituationRate()).isLessThan(0.15);
+    void riskAxisDoesNotSetTheHabituationRate() {
+        for (var risk : List.of("conservative", "measured", "bold")) {
+            var axes = new DispositionAxes("collaborative", "principled", risk, "semi-autonomous", "collaborating");
+            var result = CognitiveDerivationEngine.derive(DescriptorView.of("agent-" + risk, axes, List.of(), List.of()));
+            assertThat(result.habituationConfig().habituationRate()).as(risk)
+                    .isEqualTo(HabituationConfig.defaults().habituationRate());
+        }
     }
 
     @Test
@@ -77,21 +71,9 @@ class CognitiveDerivationEngineHabituationTest {
     }
 
     @Test
-    void goalsProduceDomainModulation() {
-        var axes = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "collaborating");
-        var descriptor = DescriptorView.of("agent-h7", axes, List.of(), List.of("advance career"));
-
-        var result = CognitiveDerivationEngine.derive(descriptor);
-
-        assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().domainModulation()).isNotEmpty();
-        assertThat(result.habituationConfig().domainModulation()).containsKey("PROJECT");
-    }
-
-    @Test
     void deriveAndMerge_explicitHabituationWins() {
         var axes = new DispositionAxes("collaborative", "principled", "bold", "semi-autonomous", "collaborating");
-        var explicitHab = new HabituationConfig(0.9, 0.8, 2.0, Map.of());
+        var explicitHab = new HabituationConfig(0.9, 0.8, 2.0);
         var explicit = CognitiveDefaults.empty("agent-h8")
                 .withTenantId("t1")
                 .withHabituationConfig(explicitHab)
@@ -112,6 +94,8 @@ class CognitiveDerivationEngineHabituationTest {
         var result = EffectiveCognitiveDefaults.merge(explicit, CognitiveDerivationEngine.derive(explicit.descriptor()));
 
         assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate());
+        // Was isGreaterThan(defaults): it encoded the risk-axis term removed in B9; the derived rate now falls through.
+        assertThat(result.habituationConfig().habituationRate()).isEqualTo(
+                CognitiveDerivationEngine.derive(explicit.descriptor()).habituationConfig().habituationRate());
     }
 }

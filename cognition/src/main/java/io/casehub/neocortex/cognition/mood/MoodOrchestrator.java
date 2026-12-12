@@ -67,6 +67,26 @@ public class MoodOrchestrator {
         }
     }
 
+    /**
+     * Records a signal that is applied from the next mood tick on, not the one that follows this call.
+     * Coping's change to an emotion felt on this tick goes here: the felt response registers on its own tick
+     * and coping changes what follows. Basis: published finding (direction only): Folkman &amp; Lazarus (1985,
+     * 1988) assess the emotion experienced at each stage of an encounter and find coping associated with
+     * changes in emotion between stages (abstracts seen); a tick is one stage (design choice).
+     */
+    public void recordForNextTick(MoodSignal signal, String agentId, String tenantId) {
+        var state = states.computeIfAbsent(stateKey(agentId, tenantId),
+                k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId), clock.instant()));
+        state.deferredSignals.addLast(signal);
+        state.lastActivityTimestamp = clock.instant();
+        if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+            // Traced as mood.signal when a tick applies it (doTick); here only that it was deferred.
+            io.casehub.neocortex.cognition.core.SignalTracer.hop(tenantId, agentId, "mood.deferred",
+                    Map.of("p", signal.pleasureDelta(), "a", signal.arousalDelta(), "d", signal.dominanceDelta()),
+                    Map.of("kind", signal.getClass().getSimpleName()));
+        }
+    }
+
     public MoodTick tick(String agentId, String tenantId) {
         var key = stateKey(agentId, tenantId);
         lastTickTimes.put(key, clock.instant());
@@ -129,10 +149,27 @@ public class MoodOrchestrator {
         while ((polled = state.pendingSignals.pollFirst()) != null) {
             drained.add(polled);
         }
-
+        // Signals deferred before the previous tick apply now; those deferred since wait for the next one.
+        // A carried signal was sized at the felt tick to what mood absorbed of the felt push (below); here it
+        // is reduced by the decay since that tick, as the contribution it undoes has decayed by as much
+        // (the A1 contract: a regulated shift is no larger than the regulated emotion's contribution).
+        double retained = state.lastTickTimestamp == null ? 1.0
+                : Math.exp(-Math.max(0L, Duration.between(state.lastTickTimestamp, now).toMillis())
+                           / (double) Math.max(1L, config.decayTimeConstant().toMillis()));
+        while ((polled = state.carriedSignals.pollFirst()) != null) {
+            polled = scaled(polled, retained, retained, retained);
+            drained.add(polled);
+            if (io.casehub.neocortex.cognition.core.SignalTracer.tracing()) {
+                io.casehub.neocortex.cognition.core.SignalTracer.hop(state.tenantId, state.agentId, "mood.signal",
+                        Map.of("p", polled.pleasureDelta(), "a", polled.arousalDelta(), "d", polled.dominanceDelta()),
+                        Map.of("kind", polled.getClass().getSimpleName(), "applied", "deferred"));
+            }
+        }
         if (drained.isEmpty() && state.lastTickTimestamp != null) {
             Duration sinceLast = Duration.between(state.lastTickTimestamp, now);
             if (sinceLast.toMillis() < config.decayTimeConstant().toMillis() / 10) {
+                // Nothing was pushed on this tick, so nothing was damped: deferred signals carry unscaled.
+                while ((polled = state.deferredSignals.pollFirst()) != null) {state.carriedSignals.addLast(polled);}
                 return new MoodTick.NoChange("no signals, decay not significant");
             }
         }
@@ -188,6 +225,14 @@ public class MoodOrchestrator {
         p = clampAxis(p, state.baseline.pleasure(), config.maxDisplacement());
         a = clampAxis(a, state.baseline.arousal(), config.maxDisplacement());
         d = clampAxis(d, state.baseline.dominance(), config.maxDisplacement());
+
+        // Signals deferred during this tick (coping's change to the emotion felt now) are carried to the next
+        // tick, sized to the share of this tick's push that mood kept on each axis: what the bound damped away
+        // never reached mood, so undoing it would lift mood past where it would be without the emotion.
+        double keptP = kept(p - pDecayed, dp), keptA = kept(a - aDecayed, da), keptD = kept(d - dDecayed, dd);
+        while ((polled = state.deferredSignals.pollFirst()) != null) {
+            state.carriedSignals.addLast(scaled(polled, keptP, keptA, keptD));
+        }
 
         var shifted = new MoodState(state.agentId, state.tenantId,
                                     now, p, a, d, cause != null ? cause : "tick",
@@ -261,6 +306,25 @@ public class MoodOrchestrator {
      * the remaining headroom with no position of its own, so a mild event every minute against a
      * 20-minute decay settled at 0.85 of the way to the edge.
      */
+    /** The share of a summed push that mood kept, in [0, 1]; 1 when the tick pushed nothing (nothing damped). */
+    static double kept(double moved, double pushed) {
+        if (Math.abs(pushed) < 1e-12) {return 1.0;}
+        return Math.max(0.0, Math.min(1.0, moved / pushed));
+    }
+
+    /** The signal with each axis scaled (a coping shift sized to the contribution it undoes). */
+    static MoodSignal scaled(MoodSignal signal, double sp, double sa, double sd) {
+        if (sp == 1.0 && sa == 1.0 && sd == 1.0) {return signal;}
+        return switch (signal) {
+            case MoodSignal.RegulatedShift r -> new MoodSignal.RegulatedShift(r.pleasureDelta() * sp,
+                    r.arousalDelta() * sa, r.dominanceDelta() * sd, r.regulationStrategy(), r.targetEmotion());
+            case MoodSignal.DirectShift ds -> new MoodSignal.DirectShift(ds.pleasureDelta() * sp,
+                    ds.arousalDelta() * sa, ds.dominanceDelta() * sd, ds.cause());
+            case MoodSignal.InteractionAppraisal ia -> new MoodSignal.InteractionAppraisal(ia.pleasureDelta() * sp,
+                    ia.arousalDelta() * sa, ia.dominanceDelta() * sd, ia.cause());
+        };
+    }
+
     static double push(double current, double delta, double settling, double lower, double upper) {
         if (delta == 0.0 || !Double.isFinite(delta)) {return current;}
         double displacement = current - settling;
@@ -352,11 +416,15 @@ public class MoodOrchestrator {
         return withLock(key, () -> {
             var pending = new java.util.ArrayList<io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal>();
             for (var signal : state.pendingSignals) {pending.add(saved(signal));}
+            var carried = new java.util.ArrayList<io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal>();
+            for (var signal : state.carriedSignals) {carried.add(saved(signal));}
+            var deferred = new java.util.ArrayList<io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal>();
+            for (var signal : state.deferredSignals) {deferred.add(saved(signal));}
             var biases = new java.util.TreeMap<String, java.util.List<Double>>();
             state.standingBiases.forEach((source, b) -> biases.put(source, java.util.List.of(b[0], b[1], b[2])));
             return new io.casehub.neocortex.cognition.snapshot.MoodSnapshot(
                     state.baseline, state.currentMood, state.lastTickTimestamp, state.lastActivityTimestamp,
-                    pending, biases, lastTickCall);
+                    pending, biases, lastTickCall, carried, deferred);
         });
     }
 
@@ -375,6 +443,8 @@ public class MoodOrchestrator {
             state.lastTickTimestamp = snapshot.lastTick();
             state.lastActivityTimestamp = snapshot.lastActivity();
             for (var s : snapshot.pendingSignals()) {state.pendingSignals.addLast(signal(s));}
+            for (var s : snapshot.carriedSignals()) {state.carriedSignals.addLast(signal(s));}
+            for (var s : snapshot.deferredSignals()) {state.deferredSignals.addLast(signal(s));}
             snapshot.standingBiases().forEach((source, b) ->
                     state.standingBiases.put(source, new double[]{b.get(0), b.get(1), b.get(2)}));
             states.put(key, state);
@@ -415,6 +485,10 @@ public class MoodOrchestrator {
         final String tenantId;
         final MoodBaseline baseline;
         final ConcurrentLinkedDeque<MoodSignal> pendingSignals = new ConcurrentLinkedDeque<>();
+        /** Recorded for the next tick; moved to {@link #carriedSignals} by the next tick. */
+        final ConcurrentLinkedDeque<MoodSignal> deferredSignals = new ConcurrentLinkedDeque<>();
+        /** Applied by the next tick. */
+        final ConcurrentLinkedDeque<MoodSignal> carriedSignals = new ConcurrentLinkedDeque<>();
         MoodState currentMood;
         Instant lastTickTimestamp;
         Instant lastActivityTimestamp;

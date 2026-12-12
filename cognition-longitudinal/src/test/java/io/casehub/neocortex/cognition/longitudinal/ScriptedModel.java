@@ -25,7 +25,8 @@ import java.util.regex.Pattern;
  *   <li><b>regulation</b>: honours a pinned strategy ("Strategy: X" or "Regulation target: X"), otherwise
  *       uses {@link #defaultRegulationStrategy}; reports the peak intensity it was shown and reduces it by
  *       the effectiveness registered for the strategy.</li>
- *   <li><b>coping</b>: a fixed problem-focused answer.</li>
+ *   <li><b>coping</b>: honours a pinned strategy ("Pinned strategy: X"), as regulation does; otherwise a fixed
+ *       problem-focused answer (PLANNING). Effects are empty.</li>
  *   <li>anything else: {@code {}}.</li>
  * </ul>
  *
@@ -50,6 +51,9 @@ public final class ScriptedModel {
 
     private static final Pattern SITUATION = Pattern.compile("Situation:\\n([^\\n]*)");
     private static final Pattern PINNED = Pattern.compile("(?:Strategy|Regulation target): ([A-Z_]+)");
+    private static final Pattern PINNED_COPING = Pattern.compile("Pinned strategy: ([A-Z_]+)");
+    /** Strategy answered per coping call, with "pinned:" or "free:" prefix. */
+    public final java.util.List<String> copingLog = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
     private static final Pattern INTENSITY = Pattern.compile("intensity=([0-9.]+)");
 
     private final Map<String, Dims> situations = new ConcurrentHashMap<>();
@@ -135,12 +139,20 @@ public final class ScriptedModel {
         return switch (category) {
             case "appraisal" -> appraisal(prompt);
             case "regulation" -> regulation(prompt);
-            case "coping" -> """
-                    {"strategy":"PLANNING","narrative":"I can work out what to do next.",
-                     "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""";
+            case "coping" -> coping(prompt);
             case "bdi" -> "{\"beliefs\":[],\"desires\":[],\"intentions\":[]}";
             default -> "{}";
         };
+    }
+
+    private String coping(String prompt) {
+        var pinned = PINNED_COPING.matcher(prompt);
+        boolean isPinned = pinned.find();
+        String strategy = isPinned ? pinned.group(1) : "PLANNING";
+        copingLog.add((isPinned ? "pinned:" : "free:") + strategy);
+        return String.format(Locale.ROOT, """
+                {"strategy":"%s","narrative":"I can work out what to do next.",
+                 "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""", strategy);
     }
 
     private String appraisal(String prompt) {

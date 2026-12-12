@@ -1,6 +1,7 @@
 package io.casehub.neocortex.cognition.regulation;
 
 import io.casehub.neocortex.caps.AgentCapsState;
+import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsEngine;
 import io.casehub.neocortex.caps.ConvergenceType;
@@ -160,5 +161,48 @@ class RegulationCascadeTest {
         verify(capsEngine).updateAndSave(eq("t1"), eq("a1"), any());
         verify(capsEngine).updateWeights(
                 any(AgentCapsState.class), any(WeightUpdateContext.class));
+    }
+
+    /**
+     * Cognitive-model rationale §4.4: regulation AND coping teach the output node of the strategy used, at its
+     * effectiveness. A coping strategy that acts directly (not routed to regulation) has no reported
+     * effectiveness; it is defined as regulation's own (prompt: regulated = peak × (1 − effectiveness)), from the
+     * peak emotion before coping and the same emotion after the coping loop's re-appraisal. One learning step
+     * per episode.
+     */
+    @Test
+    void directCopingTeachesItsOwnOutputNodeAtTheReductionRelativeToPeak() {
+        setupAppraisal(0.65);
+        setupCapsSettling(new CapsAttractor("regulation", "cognitive_change", 0.5, false, 1));
+        var peak = new CognitiveEmotion(EmotionType.ANGER, 0.65, "subject1",
+                Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var after = new CognitiveEmotion(EmotionType.ANGER, 0.26, "subject1",
+                Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        when(appraisalParticipant.currentContext("a1", "t1"))
+                .thenReturn(Optional.of(mock(io.casehub.neocortex.cognition.appraisal.AppraisalContext.class)));
+        var copingState = io.casehub.neocortex.cognition.coping.CopingState.initial("original", Map.of(), List.of(peak))
+                .withStrategy(new io.casehub.neocortex.cognition.coping.CopingStrategyAttempt(
+                        io.casehub.neocortex.cognition.coping.CopingStrategy.PLANNING, 0, "a plan"))
+                .withEmotions(List.of(after));
+        var loop = mock(io.casehub.neocortex.cognition.coping.CopingMicroLoop.class);
+        when(loop.execute(any(), any(), any(), any(), any(), any(), any())).thenReturn(copingState);
+        when(capsEngine.updateWeights(any(), any(WeightUpdateContext.class)))
+                .thenReturn(new AgentCapsState("a1", "t1", 2, Map.of(), Map.of()));
+        when(capsEngine.updateAndSave(any(), any(), any())).thenCallRealMethod();
+
+        var participant = new EmotionRegulationTickParticipant(
+                appraisalParticipant, config.with("coping", true), generationPhase, null, null, null, null,
+                capsEngine, RegulationCascadeConfig.defaults(), null, loop, null, null, null, null, null,
+                settlementParticipant);
+        participant.tick(context);
+
+        var captured = org.mockito.ArgumentCaptor.forClass(WeightUpdateContext.class);
+        verify(capsEngine, org.mockito.Mockito.times(1)).updateAndSave(eq("t1"), eq("a1"), any());
+        verify(capsEngine, org.mockito.Mockito.times(1)).updateWeights(any(AgentCapsState.class), captured.capture());
+        org.mockito.Mockito.verifyNoInteractions(generationPhase);
+        assertThat(captured.getValue().targets()).containsOnlyKeys("planning");
+        assertThat(captured.getValue().targets().get("planning")).isCloseTo((0.65 - 0.26) / 0.65,
+                org.assertj.core.api.Assertions.within(1e-12));
+        assertThat(captured.getValue().outcomeIntensity()).isCloseTo(0.39, org.assertj.core.api.Assertions.within(1e-12));
     }
 }

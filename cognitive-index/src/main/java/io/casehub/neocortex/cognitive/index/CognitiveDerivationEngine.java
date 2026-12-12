@@ -122,11 +122,12 @@ public final class CognitiveDerivationEngine {
         "measured", 90,
         "bold", 120
     );
-    // Sensation seeking habituates faster and needs more novelty (Zuckerman 1994); magnitudes heuristic.
-    private static final Map<String, Double>  RISK_HABITUATION_RATE = Map.of(
-            "conservative", 0.1,
-            "measured", 0.2,
-            "bold", 0.3);
+    // Habituation rate: the risk axis does not set it. Direct tests found no difference in habituation rate between
+    // high and low sensation seekers (Neary & Zuckerman 1976; Ridgeway & Hare 1981; abstracts seen, citation audit 2),
+    // so the former "sensation seeking habituates faster" term was removed. Base rate 0.2 = HabituationConfig default.
+    private static final double BASE_HABITUATION_RATE = 0.2;
+    // Novelty threshold by risk axis — design choice. High sensation seekers give a larger initial orienting response to
+    // novel stimuli (Neary & Zuckerman 1976, abstract), which does not by itself determine a novelty threshold.
     private static final Map<String, Double>  RISK_NOVELTY_THRESHOLD = Map.of(
             "conservative", 0.2,
             "measured", 0.3,
@@ -298,7 +299,6 @@ public final class CognitiveDerivationEngine {
         RegulationDefaults      regulation      = deriveRegulationDefaults(axes, facets, ctx);
         CopingDefaults          coping          = deriveCopingDefaults(axes, facets, ctx);
         HabitDefaults           habitDefaults   = deriveHabitDefaults(axes, facets, ctx);
-        RewardProfile           rewardProfile   = deriveRewardProfile(axes, facets, ctx);
 
         if (graphStructure != null) {
             ctx.flow("deriveGraphStructure", "connectiveBias", "deriveSearchBudgetDefaults", "connectiveBias", graphStructure.connectiveBias());
@@ -308,15 +308,14 @@ public final class CognitiveDerivationEngine {
         RecurringThoughtConfig      recurringThought = deriveRecurringThoughtConfig(facets, axes, ctx);
         CognitiveCapacityConfig     capacity         = deriveCapacity(descriptor.dispositionProfile(), facets, ctx);
         double                      personalityDom   = derivePersonalityDominance(descriptor.formationPadSummary());
-        ExpressionStyleDefaults     expressionStyles = deriveExpressionStyles(facets, ctx);
-        PersonalityProfile          personalityProf  = new PersonalityProfile(personality, personalityDom, expressionStyles, null, facets);
+        PersonalityProfile          personalityProf  = new PersonalityProfile(personality, personalityDom, null, facets);
 
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
         double beliefResistance = deriveBeliefResistanceFactor(facets, ctx);
         var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults,
-                rewardProfile != null ? new AffinityProfile(List.of(), rewardProfile) : null, beliefResistance);
+                null, beliefResistance);   // affinities are seeded by the host (B7: the derived reward profile had no reader)
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -367,7 +366,7 @@ public final class CognitiveDerivationEngine {
             associative -= (ax - 0.5) * 0.2;
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "workingMemorySpan", wm0, wmSpan);
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "associativeReach", ar0, associative);
-            // Depressivity — Nikolin 2021 meta (d=0.34-0.65)
+            // Depressivity — n-back working-memory deficit in depression (Nikolin et al. 2021 meta-analysis; effect sizes not checked)
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             wm0 = wmSpan; wmSpan -= (dp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "workingMemorySpan", wm0, wmSpan);
@@ -482,7 +481,8 @@ public final class CognitiveDerivationEngine {
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             a0 = arousal; arousal += (si - 0.5) * 0.15;
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "arousal", a0, arousal);
-            // Attention Seeking — HPD clinical literature
+            // Attention Seeking — design choice. The one record found (King et al. 1988, abstract: histrionic traits went
+            // with activity level, not heart rate, n=35 panic patients) does not support a felt-arousal term.
             double as = facetScore(facets, PersonalityFacet.ATTENTION_SEEKING, 0.5);
             a0 = arousal; arousal += (as - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.ATTENTION_SEEKING, as, "arousal", a0, arousal);
@@ -652,6 +652,8 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabitDefaults");
+        // All terms in this stage are design choices (no source). Their form (integer threshold, additive offsets) is not
+        // the 1 + Σ c × (facet − 0.5) multiplier form; left as is and reported for the owner.
 
         int    habitThreshold = 10;
         double arousalOnset   = 0.3;
@@ -682,87 +684,6 @@ public final class CognitiveDerivationEngine {
         return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth, null);
     }
 
-    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets) {
-        return deriveRewardProfile(axes, facets, Ctx.NOOP);
-    }
-
-    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
-        axes = canon(axes);
-        if (axes == null) {return null;}
-        ctx.stageStart("deriveRewardProfile");
-
-        // feedbackSpeed
-        double fs = RISK_FEEDBACK_SPEED.getOrDefault(lower(axes.riskAppetite()), 0.5)
-                    + RULE_FEEDBACK_SPEED.getOrDefault(lower(axes.ruleFollowing()), 0.0);
-        ctx.base("feedbackSpeed", fs);
-        if (facets != null && !facets.isEmpty()) {
-            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
-            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
-            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
-            double fs0 = fs;
-            fs += (im - 0.5) * 0.3;
-            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "feedbackSpeed", fs0, fs);
-            fs0 = fs;
-            fs -= (rp - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "feedbackSpeed", fs0, fs);
-            fs0 = fs;
-            fs += (rt - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "feedbackSpeed", fs0, fs);
-        }
-        fs = clamp01(fs);
-        ctx.output("feedbackSpeed", fs);
-
-        // noveltyDemand
-        double nd = RISK_NOVELTY_DEMAND.getOrDefault(lower(axes.riskAppetite()), 0.5);
-        ctx.base("noveltyDemand", nd);
-        if (facets != null && !facets.isEmpty()) {
-            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
-            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
-            double wd  = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
-            double ax  = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
-            double nd0 = nd;
-            nd += (rt - 0.5) * 0.3;
-            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "noveltyDemand", nd0, nd);
-            nd0 = nd;
-            nd += (im - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "noveltyDemand", nd0, nd);
-            nd0 = nd;
-            nd -= (wd - 0.5) * 0.3;
-            ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "noveltyDemand", nd0, nd);
-            nd0 = nd;
-            nd -= (ax - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "noveltyDemand", nd0, nd);
-        }
-        nd = clamp01(nd);
-        ctx.output("noveltyDemand", nd);
-
-        // masterySatisfaction
-        double ms = RULE_MASTERY_SATISFACTION.getOrDefault(lower(axes.ruleFollowing()), 0.5);
-        ctx.base("masterySatisfaction", ms);
-        if (facets != null && !facets.isEmpty()) {
-            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
-            double pe  = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
-            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
-            double ms0 = ms;
-            ms += (rp - 0.5) * 0.3;
-            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "masterySatisfaction", ms0, ms);
-            ms0 = ms;
-            ms += (pe - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.PERSEVERATION, pe, "masterySatisfaction", ms0, ms);
-            ms0 = ms;
-            ms -= (im - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "masterySatisfaction", ms0, ms);
-        }
-        ms = clamp01(ms);
-        ctx.output("masterySatisfaction", ms);
-
-        ctx.stageEnd();
-
-        return new RewardProfile(
-                fs > 0.67 ? FeedbackSpeed.FAST : fs < 0.33 ? FeedbackSpeed.SLOW : FeedbackSpeed.MODERATE,
-                nd > 0.67 ? NoveltyDemand.HIGH : nd < 0.33 ? NoveltyDemand.LOW : NoveltyDemand.MODERATE,
-                ms > 0.67 ? MasterySatisfaction.HIGH : ms < 0.33 ? MasterySatisfaction.LOW : MasterySatisfaction.MODERATE);
-    }
 
 
     private static final Map<String, Double> RISK_FEEDBACK_SPEED = Map.of(
@@ -801,15 +722,9 @@ public final class CognitiveDerivationEngine {
             connectiveBias = Math.max(0.0, Math.min(1.0, connectiveBias));
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "connectiveBias", cb0, connectiveBias);
         }
-        GraphStructureDefaults.InferenceStyle style;
-        if (connectiveBias > 0.6) {
-            style = GraphStructureDefaults.InferenceStyle.CONNECTIVE;
-        } else if (connectiveBias < 0.4) {style = GraphStructureDefaults.InferenceStyle.CATEGORICAL;} else {
-            style = GraphStructureDefaults.InferenceStyle.BALANCED;
-        }
         ctx.output("connectiveBias", connectiveBias);
         ctx.stageEnd();
-        return new GraphStructureDefaults(style, connectiveBias);
+        return new GraphStructureDefaults(connectiveBias);
     }
 
 
@@ -875,7 +790,7 @@ public final class CognitiveDerivationEngine {
     // Jungian function terms are a small modifier only. MBTI S/N correlates with Openness, not
     // Neuroticism (McCrae & Costa 1989), so it has no established link to threat sensitivity; the
     // fear and urgency function terms are design heuristics capped at +-0.05. T/F correlates with
-    // Agreeableness (McCrae & Costa 1989, r ~ .3), hence the slightly larger relationship term.
+    // Agreeableness (McCrae & Costa 1989, r ~ .3, not checked), hence the slightly larger relationship term.
     private static final double JUNG_URGENCY      = 0.05;
     private static final double JUNG_RELATIONSHIP = 0.075;
     private static final double JUNG_FEAR         = 0.05;
@@ -1049,7 +964,7 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabituationConfig");
-        double habRate = RISK_HABITUATION_RATE.getOrDefault(lower(axes.riskAppetite()), 0.2);
+        double habRate = BASE_HABITUATION_RATE;
         double novelty = RISK_NOVELTY_THRESHOLD.getOrDefault(lower(axes.riskAppetite()), 0.3);
         double repTol  = RULE_REPETITION_TOLERANCE.getOrDefault(lower(axes.ruleFollowing()), 5.0)
                          + AUTONOMY_REPETITION_TOLERANCE.getOrDefault(lower(axes.autonomy()), 0.0);
@@ -1060,6 +975,7 @@ public final class CognitiveDerivationEngine {
             double im = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
             double rt = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
             double hr0 = habRate, nt0 = novelty, rt0 = repTol;
+            // Impulsivity / Risk Taking → habituation, novelty, repetition tolerance — design choice (no source).
             habRate += (im - 0.5) * 0.2;
             novelty += (rt - 0.5) * 0.2;
             repTol -= (im - 0.5) * 2.0;
@@ -1093,18 +1009,8 @@ public final class CognitiveDerivationEngine {
         ctx.output("habituationRate", habRate);
         ctx.output("noveltyThreshold", novelty);
         ctx.output("repetitionTolerance", Math.max(2.0, repTol));
-        Map<String, Double> domainMod = new HashMap<>();
-        if (goals != null) {
-            for (String goal : goals) {
-                if (goal == null) {continue;}
-                String lowerGoal = goal.toLowerCase();
-                for (var entry : GOAL_SUBGRAPH_MAPPING.entrySet()) {
-                    if (lowerGoal.contains(entry.getKey())) {domainMod.put(entry.getValue(), 0.5);}
-                }
-            }
-        }
         ctx.stageEnd();
-        return new HabituationConfig(habRate, novelty, Math.max(2.0, repTol), domainMod);
+        return new HabituationConfig(habRate, novelty, Math.max(2.0, repTol));
     }
 
 
@@ -1297,7 +1203,7 @@ public final class CognitiveDerivationEngine {
         double fix1 = fixation;
         fixation -= (perseveration - 0.5) * 0.15;
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "fixationThreshold", fix1, fixation);
-        // Rigid Perfectionism — Xie 2019 meta (k=12, rumination)
+        // Rigid Perfectionism — Xie 2019 meta (k=12 not checked, rumination)
         double rigidPerf = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
         fix1 = fixation;
         fixation -= (rigidPerf - 0.5) * 0.1;
@@ -1349,122 +1255,7 @@ public final class CognitiveDerivationEngine {
         return Math.clamp((ratio + 1.0) / 2.0, 0.0, 1.0);
     }
 
-    static ExpressionStyleDefaults deriveExpressionStyles(List<PersonalityFacet> facets) {
-        return deriveExpressionStyles(facets, Ctx.NOOP);
-    }
-
-    static ExpressionStyleDefaults deriveExpressionStyles(List<PersonalityFacet> facets, Ctx ctx) {
-        if (facets == null || facets.isEmpty()) {return null;}
-        ctx.stageStart("deriveExpressionStyles");
-
-        double grandiosity      = facetScore(facets, PersonalityFacet.GRANDIOSITY, 0.5);
-        double callousness      = facetScore(facets, PersonalityFacet.CALLOUSNESS, 0.5);
-        double manipulativeness = facetScore(facets, PersonalityFacet.MANIPULATIVENESS, 0.5);
-        double suspiciousness   = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);
-        double hostility        = facetScore(facets, PersonalityFacet.HOSTILITY, 0.5);
-        double riskTaking       = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
-
-        ctx.base(PersonalityFacet.GRANDIOSITY, grandiosity);
-        ctx.base(PersonalityFacet.CALLOUSNESS, callousness);
-        ctx.base(PersonalityFacet.MANIPULATIVENESS, manipulativeness);
-        ctx.base(PersonalityFacet.SUSPICIOUSNESS, suspiciousness);
-        ctx.base(PersonalityFacet.HOSTILITY, hostility);
-        ctx.base(PersonalityFacet.RISK_TAKING, riskTaking);
-
-        var styles = new HashMap<String, String>();
-        // Thresholds are symmetric about the 0.5 midpoint: high = score >= 0.7, low = score <= 0.3
-        // (PersonalityFacet.isHigh/isLow); anything in between takes the "else" (moderate) branch.
-        // Keys are character-drive categories (triumph, gloating, scheming, ...), not CAPS output categories.
-
-        // McAdams (2001) Level 2 characteristic adaptations: same trait produces
-        // different behavioral signatures depending on co-occurring traits
-        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.CALLOUSNESS)) {
-            styles.put("triumph", "public, theatrical, needs audience to witness");
-        } else if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isLow(facets, PersonalityFacet.CALLOUSNESS)) {
-            styles.put("triumph", "expansive, generous, wants to share the glory");
-        } else if (isLow(facets, PersonalityFacet.GRANDIOSITY)) {
-            styles.put("triumph", "private, quiet satisfaction, deflects credit");
-        } else {
-            styles.put("triumph", "measured acknowledgment, neither deflecting nor amplifying");
-        }
-
-        // Paulhus & Williams (2002) Dark Triad: convergence of narcissism, psychopathy,
-        // Machiavellianism predicts schadenfreude and dominance displays
-        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.CALLOUSNESS)
-            && isHigh(facets, PersonalityFacet.MANIPULATIVENESS)) {
-            styles.put("gloating", "savoring, deliberate, wants the other to know");
-        } else if (isHigh(facets, PersonalityFacet.CALLOUSNESS) && !isHigh(facets, PersonalityFacet.GRANDIOSITY)) {
-            styles.put("gloating", "cold satisfaction, indifferent rather than triumphant");
-        } else if (isLow(facets, PersonalityFacet.CALLOUSNESS)) {
-            styles.put("gloating", "uncomfortable with others' misfortune, suppresses it");
-        } else {
-            styles.put("gloating", "notices but does not dwell, moves on quickly");
-        }
-
-        // Mischel & Shoda (1995) CAPS: if-then profiles predict situation-specific strategy selection
-        if (isHigh(facets, PersonalityFacet.MANIPULATIVENESS) && isHigh(facets, PersonalityFacet.SUSPICIOUSNESS)) {
-            styles.put("scheming", "elaborate, multi-step, assumes others are doing the same");
-        } else if (isHigh(facets, PersonalityFacet.MANIPULATIVENESS) && isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
-            styles.put("scheming", "opportunistic, charm-based, reads openings not threats");
-        } else if (isLow(facets, PersonalityFacet.MANIPULATIVENESS)) {
-            styles.put("scheming", "transparent, prefers direct negotiation");
-        } else {
-            styles.put("scheming", "pragmatic, considers angles but prefers straightforward approaches");
-        }
-
-        // Krueger et al. (2012) AMPD: Grandiosity facet reflects both compensatory
-        // and genuine self-enhancement depending on co-occurring Negative Affectivity
-        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.HOSTILITY)) {
-            styles.put("proving-worth", "combative, proving through dominance and comparison");
-        } else if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isLow(facets, PersonalityFacet.HOSTILITY)) {
-            styles.put("proving-worth", "demonstrative, seeking admiration through competence display");
-        } else if (isLow(facets, PersonalityFacet.GRANDIOSITY)) {
-            styles.put("proving-worth", "quiet competence, lets work speak, uncomfortable with praise");
-        } else {
-            styles.put("proving-worth", "balanced, acknowledges contributions without seeking spotlight");
-        }
-
-        // Costa & McCrae (1992) FFM: high Agreeableness (low AMPD Antagonism) predicts
-        // prosocial helping motivated by empathic concern vs. reciprocity expectations
-        if (isLow(facets, PersonalityFacet.CALLOUSNESS) && isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
-            styles.put("gallantry", "genuine, protective, feels others' vulnerability");
-        } else if (isLow(facets, PersonalityFacet.CALLOUSNESS) && isHigh(facets, PersonalityFacet.SUSPICIOUSNESS)) {
-            styles.put("gallantry", "cautious protectiveness, helps but watches for betrayal");
-        } else if (isHigh(facets, PersonalityFacet.CALLOUSNESS)) {
-            styles.put("gallantry", "instrumental, helps when it serves a purpose");
-        } else {
-            styles.put("gallantry", "willing to help when asked, neither driven nor reluctant");
-        }
-
-        // Krueger et al. (2012): Suspiciousness loads on both Detachment and Psychoticism,
-        // co-occurring Hostility shifts from avoidant vigilance to aggressive preemption
-        if (isHigh(facets, PersonalityFacet.SUSPICIOUSNESS) && isHigh(facets, PersonalityFacet.HOSTILITY)) {
-            styles.put("distrust", "aggressive vigilance, reads threats into neutral behavior");
-        } else if (isHigh(facets, PersonalityFacet.SUSPICIOUSNESS) && isLow(facets, PersonalityFacet.HOSTILITY)) {
-            styles.put("distrust", "watchful withdrawal, avoids rather than confronts");
-        } else if (isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
-            styles.put("distrust", "trusts by default, slow to suspect");
-        } else {
-            styles.put("distrust", "measured caution, verifies then trusts");
-        }
-
-        // Patrick et al. (2009) Triarchic: boldness + meanness interaction
-        // determines whether resource defense is proactive or reactive
-        if (isHigh(facets, PersonalityFacet.HOSTILITY) && isHigh(facets, PersonalityFacet.RISK_TAKING)) {
-            styles.put("territorial", "aggressive, preemptive, expands boundaries");
-        } else if (isHigh(facets, PersonalityFacet.HOSTILITY) && isLow(facets, PersonalityFacet.RISK_TAKING)) {
-            styles.put("territorial", "defensive, reactive, guards existing ground");
-        } else if (isLow(facets, PersonalityFacet.HOSTILITY)) {
-            styles.put("territorial", "shares space easily, low boundary sensitivity");
-        } else {
-            styles.put("territorial", "maintains clear boundaries without rigidity");
-        }
-
-        ctx.output("stylesResolved", styles.size());
-        ctx.stageEnd();
-
-        return styles.isEmpty() ? null : new ExpressionStyleDefaults(styles);
-    }
+    // (deriveExpressionStyles was removed on 2026-12-12, B7: its per-drive expression map had no reader.)
 
 
     private static final Map<String, Double> RULE_FOLLOWING_NUMERIC = Map.of(
@@ -1684,6 +1475,8 @@ public final class CognitiveDerivationEngine {
     }
 
 
+    // Design choice (no source): facet composites standing in for openness/conscientiousness shift the curiosity
+    // channel modulation. Additive form, not the multiplier form; reported for the owner.
     private static ChannelModulationConfig deriveChannelModulationDefaults(
             List<PersonalityFacet> facets, DispositionAxes axes) {
         axes = canon(axes);
@@ -1717,6 +1510,12 @@ public final class CognitiveDerivationEngine {
 
     static double deriveBeliefResistanceFactor(List<PersonalityFacet> facets, Ctx ctx) {
         ctx.stageStart("deriveBeliefResistanceFactor");
+        // Rigid Perfectionism — published finding (direction only) for lower cognitive flexibility (Akkuş Çutuk 2020,
+        //   abstract); mapping that to belief resistance is a design choice.
+        // Perseveration — design choice.
+        // Suspiciousness — published finding (direction only): impaired belief revision goes with persecutory ideation
+        //   (Bronstein et al. 2019, abstract). Magnitudes are design choices. The clamp [0.1, 0.6] is not the multiplier
+        //   form (0.3 × [0.5, 1.5] = [0.15, 0.45]); reported for the owner, not changed.
         double value = 0.3;
         value = term(ctx, facets, PersonalityFacet.RIGID_PERFECTIONISM, +0.4, "beliefResistanceFactor", value);
         value = term(ctx, facets, PersonalityFacet.PERSEVERATION,       +0.3, "beliefResistanceFactor", value);

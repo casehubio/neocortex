@@ -372,4 +372,55 @@ class MoodOrchestratorTest {
         @Override
         public Instant instant()           {return now;}
     }
+
+    /**
+     * B2: a change coping makes to an emotion felt on this tick is applied from the next mood tick, so the
+     * felt response registers first (Folkman &amp; Lazarus 1985, 1988: emotion is experienced at a stage of the
+     * encounter and coping goes with the change in emotion between stages).
+     */
+    @Test void signalForNextTick_isAppliedByTheFollowingTickNotThisOne() {
+        orchestrator.record(new MoodSignal.DirectShift(-0.3, 0.0, 0.0, "felt"), "agent-1", "tenant-1");
+        orchestrator.recordForNextTick(new MoodSignal.RegulatedShift(0.3, 0.0, 0.0, "PLANNING", null),
+                                       "agent-1", "tenant-1");
+        var first = (MoodTick.Updated) orchestrator.tick("agent-1", "tenant-1");
+        assertThat(first.moodState().pleasure()).as("the felt response registers on its own tick")
+                .isCloseTo(-0.3, within(0.01));
+        // a save point between the two ticks keeps the carried shift
+        var saved = orchestrator.snapshot("agent-1", "tenant-1");
+        var other = new MoodOrchestrator(MoodConfig.defaults(), clock);
+        other.restore("agent-1", "tenant-1", saved);
+        for (var o : new MoodOrchestrator[]{orchestrator, other}) {
+            var second = o.tick("agent-1", "tenant-1");
+            assertThat(second).isInstanceOf(MoodTick.Updated.class);
+            assertThat(((MoodTick.Updated) second).moodState().pleasure()).as("coping's change on the next tick")
+                    .isGreaterThan(-0.3 + 0.1);
+        }
+    }
+
+    /**
+     * A1 contract, kept when coping's change is deferred (B2): a regulated shift is no larger than the regulated
+     * emotion's contribution to mood. Applied a tick later, the contribution is what mood absorbed of the felt push
+     * (the displacement bound damps it) and what of that is left after decay, so cancelling all of an emotion can
+     * bring mood back to where it would be without the emotion, never past it.
+     */
+    @Test void deferredShiftNeverUndoesMoreThanMoodKeptOfTheFeltPush() {
+        orchestrator.record(new MoodSignal.DirectShift(-0.9, -0.9, 0.0, "felt"), "agent-1", "tenant-1");
+        orchestrator.recordForNextTick(new MoodSignal.RegulatedShift(0.9, 0.9, 0.0, "PLANNING", null),
+                                       "agent-1", "tenant-1");
+        var first = ((MoodTick.Updated) orchestrator.tick("agent-1", "tenant-1")).moodState();
+        double baselineP = MoodConfig.defaults().baseline().pleasure(), baselineA = MoodConfig.defaults().baseline().arousal();
+        assertThat(first.pleasure()).as("the felt push is damped by the bound").isGreaterThan(-0.9);
+        var saved = orchestrator.snapshot("agent-1", "tenant-1");
+        // same instant, and ten minutes later (decay in between)
+        var later = new MoodOrchestrator(MoodConfig.defaults(),
+                Clock.offset(clock, java.time.Duration.ofMinutes(10)));
+        later.restore("agent-1", "tenant-1", saved);
+        for (var o : new MoodOrchestrator[]{orchestrator, later}) {
+            var m = ((MoodTick.Updated) o.tick("agent-1", "tenant-1")).moodState();
+            assertThat(m.pleasure()).as("pleasure not lifted past the level without the emotion")
+                    .isLessThanOrEqualTo(baselineP + 1e-9).isCloseTo(baselineP, within(1e-6));
+            assertThat(m.arousal()).as("arousal not lifted past the level without the emotion")
+                    .isLessThanOrEqualTo(baselineA + 1e-9).isCloseTo(baselineA, within(1e-6));
+        }
+    }
 }

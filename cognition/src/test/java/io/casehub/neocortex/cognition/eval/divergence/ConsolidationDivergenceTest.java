@@ -99,14 +99,12 @@ class ConsolidationDivergenceTest {
         assertThat(open).isNotNull();
         assertThat(cautious).isNotNull();
 
-        boolean differs = open.inferenceStyle() != cautious.inferenceStyle()
-                || open.connectiveBias() != cautious.connectiveBias();
+        boolean differs = open.connectiveBias() != cautious.connectiveBias();
 
         assertThat(differs)
                 .as("graph structure (belief revision) should differ — "
-                    + "open[style=%s bias=%.2f] vs cautious[style=%s bias=%.2f]",
-                        open.inferenceStyle(), open.connectiveBias(),
-                        cautious.inferenceStyle(), cautious.connectiveBias())
+                    + "open[bias=%.2f] vs cautious[bias=%.2f]",
+                        open.connectiveBias(), cautious.connectiveBias())
                 .isTrue();
     }
 

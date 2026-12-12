@@ -94,7 +94,6 @@ public final class LearningProfile {
     public CognitiveCapacityConfig capacityConfig() { return delegate.capacityConfig(); }
     public SearchBudgetConfig searchBudgetConfig() { return delegate.searchBudgetConfig(); }
     public CognitiveResourcePoolConfig cognitiveResourcePoolConfig() { return delegate.cognitiveResourcePoolConfig(); }
-    public ExpressionStyleDefaults expressionStyles() { return delegate.expressionStyles(); }
     public PersonalityWeights personality() { return delegate.personality(); }
     public Double personalityDominance() { return delegate.personalityDominance(); }
     public CuriosityConfig curiosity() { return delegate.curiosity(); }

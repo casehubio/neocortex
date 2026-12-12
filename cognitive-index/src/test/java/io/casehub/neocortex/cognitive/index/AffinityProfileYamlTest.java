@@ -21,11 +21,6 @@ class AffinityProfileYamlTest {
         assertEquals(0.6, ap.seeded().get(1).strength());
         assertEquals("Express ideas through unconventional formats",
                 ap.seeded().get(1).content());
-        assertNotNull(ap.rewardProfile());
-        assertEquals(FeedbackSpeed.FAST, ap.rewardProfile().feedbackSpeed());
-        assertEquals(NoveltyDemand.HIGH, ap.rewardProfile().noveltyDemand());
-        assertEquals(MasterySatisfaction.HIGH,
-                ap.rewardProfile().masterySatisfaction());
     }
 
     @Test

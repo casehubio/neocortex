@@ -552,7 +552,7 @@ class CognitiveExplorationEvalTest {
 
         var anxiousConfig = new SearchBudgetConfig(
                 6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 0.8, null, 0.85, null, null);
-        var habConfig = new HabituationConfig(0.1, 0.3, 0.8, Map.of());
+        var habConfig = new HabituationConfig(0.1, 0.3, 0.8);
         var habState = new HabituationState(Map.of("anxiety-topic", 5), Map.of("anxiety-topic", 0.5));
 
         var harness = CognitionTestHarness.builder()

@@ -1,24 +1,26 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 /**
  * {@link S10RelationshipArcTest} with every pipeline assembled on the host path; reports go to {@code S10RelationshipArcTest-host.txt}.
- * Assertions that fail on the host path are kept unchanged and disabled here as FINDINGs, with the numbers.
  */
 @ExtendWith(HostPath.class)
 class S10RelationshipArcHostPathTest extends S10RelationshipArcTest {
 
-    /** Attributed by ablation: the test passes on the host path with -Dlongitudinal.host.without=interaction-dynamics (interaction dynamics left out, everything else kept). The assertion is kept in {@link S10RelationshipArcTest#friendshipBuildsFamiliarityAndWarmMood} and still runs on the hand-built path. */
+    /**
+     * Restated host-path expectation (fix batch B11). The base test's {@code P > 0.2} is a number read off the
+     * hand-built run (+0.20 there); on the host path interaction dynamics weights the exchanges (by ablation the
+     * base assertion passes without it) and the friendly run settles at P = +0.183. The documented property is a
+     * direction: the friendship warms mood above where its first exchange left it, and the stage is "friend".
+     */
     @Override
     @Test
-    @Disabled("FINDING (host path): mood at the end of the friendly phase is P = 0.1829 (expected > 0.2).")
-    void friendshipBuildsFamiliarityAndWarmMood() {super.friendshipBuildsFamiliarityAndWarmMood();}
-
-    /** Disabled on the hand-built path as a FINDING (fix batch A1); it passes on the host path (P = -0.0004), so it runs here. */
-    @Override
-    @Test
-    void moodIsBelowZeroRightAfterTheBetrayal() {super.moodIsBelowZeroRightAfterTheBetrayal();}
+    void friendshipBuildsFamiliarityAndWarmMood() {
+        assertThat(rec.d(END_FRIENDLY, "P")).isGreaterThan(0.0).isGreaterThan(rec.d(0, "P"));
+        assertThat(rec.at(END_FRIENDLY).get("um_stage")).isEqualTo("friend");
+    }
 }

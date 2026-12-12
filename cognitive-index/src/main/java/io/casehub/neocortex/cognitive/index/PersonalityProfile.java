@@ -7,7 +7,6 @@ import java.util.List;
 public record PersonalityProfile(
         PersonalityWeights personality,
         Double personalityDominance,
-        ExpressionStyleDefaults expressionStyles,
         AttachmentProfile attachment,
         List<PersonalityFacet> facets
 ) {

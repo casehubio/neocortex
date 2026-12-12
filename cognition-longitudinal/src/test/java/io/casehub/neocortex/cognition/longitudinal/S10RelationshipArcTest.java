@@ -2,7 +2,6 @@ package io.casehub.neocortex.cognition.longitudinal;
 
 import io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -77,17 +76,14 @@ class S10RelationshipArcTest {
     // The property: a betrayal by a friend takes mood below its resting level (0.0 for the neutral profile, S01),
     // undoing the friendship's warmth (P +0.20 at the end of the friendly run), not only lowering it.
     //
-    // FINDING (fix batch A1): the -0.146 above was reached through the A1 defect. Coping takes the betrayal's
-    // REPROACH (0.64) to zero on the same tick, and EmotionCentre.shiftWhenRegulated took the change in the
-    // re-weighted mean, so removing reproach moved pleasure further down (-0.067), against its own contract.
-    // Measured on this path: felt response with no regulation shift -0.0786; old regulation -0.1458; regulation
-    // fixed to the contract (shift opposite to the regulated emotion, no larger than its contribution) +0.0158.
-    // The felt betrayal still takes mood below zero; what is open is whether coping should cancel all of
-    // reproach's mood contribution on the tick it is felt (class M, no confirmed source settles it). Experiment:
-    // record P before and after the regulation step on this tick and on the host path (-0.0004 there), and
-    // compare a same-tick coping credit of (peak - after)/peak against coping that acts from the next tick.
+    // Fix batch A1 corrected the regulation shift (it was moving pleasure further down when coping removed
+    // reproach). Fix batch B2 then settled the ordering: an emotion is felt before it is coped with (Gross 1998,
+    // response-focused regulation acts on an emotion already generated; Folkman & Lazarus 1985/1988, coping is a
+    // response to an appraised encounter), so a coping-routed shift enters mood from the next tick
+    // (MoodOrchestrator.recordForNextTick) and no longer cancels the betrayal's contribution on the tick it is
+    // felt. Measured: hand-built P right after the betrayal -0.0786 (was +0.0158 with the A1 fix alone), host
+    // path -0.0947 (was -0.0004).
     @Test
-    @Disabled("FINDING (fix batch A1): mood right after the betrayal is P = +0.0158 (expected < 0). The felt response is -0.0786; same-tick coping of REPROACH 0.64 to zero now lifts it, where the A1 defect had pushed it down to -0.1458.")
     void moodIsBelowZeroRightAfterTheBetrayal() {
         assertThat(rec.d(AFTER_BETRAYAL, "P")).as("mood right after the betrayal").isLessThan(0.0);
     }

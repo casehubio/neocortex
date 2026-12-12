@@ -65,10 +65,6 @@ public record CognitiveDefaults(
         return personalityProfile != null ? personalityProfile.personalityDominance() : null;
     }
 
-    public ExpressionStyleDefaults expressionStyles() {
-        return personalityProfile != null ? personalityProfile.expressionStyles() : null;
-    }
-
     public MoodBaseline moodBaseline() { return emotionDefaults.moodBaseline(); }
     public AppraisalWeights appraisalWeights() { return emotionDefaults.appraisalWeights(); }
     public RegulationDefaults regulationDefaults() { return emotionDefaults.regulationDefaults(); }
@@ -136,19 +132,15 @@ public record CognitiveDefaults(
     // --- Leaf-level withX() methods (delegates through groups) ---
 
     public CognitiveDefaults withPersonality(PersonalityWeights personality) {
-        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
-        return withPersonalityProfile(new PersonalityProfile(personality, pp.personalityDominance(), pp.expressionStyles(), pp.attachment(), pp.facets()));
+        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, List.of());
+        return withPersonalityProfile(new PersonalityProfile(personality, pp.personalityDominance(), pp.attachment(), pp.facets()));
     }
 
     public CognitiveDefaults withPersonalityDominance(Double personalityDominance) {
-        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
-        return withPersonalityProfile(new PersonalityProfile(pp.personality(), personalityDominance, pp.expressionStyles(), pp.attachment(), pp.facets()));
+        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, List.of());
+        return withPersonalityProfile(new PersonalityProfile(pp.personality(), personalityDominance, pp.attachment(), pp.facets()));
     }
 
-    public CognitiveDefaults withExpressionStyles(ExpressionStyleDefaults expressionStyles) {
-        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
-        return withPersonalityProfile(new PersonalityProfile(pp.personality(), pp.personalityDominance(), expressionStyles, pp.attachment(), pp.facets()));
-    }
 
     public CognitiveDefaults withMoodBaseline(MoodBaseline moodBaseline) {
         var e = emotionDefaults;

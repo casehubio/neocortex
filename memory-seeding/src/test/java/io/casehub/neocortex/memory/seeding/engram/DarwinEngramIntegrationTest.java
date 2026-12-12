@@ -103,7 +103,10 @@ class DarwinEngramIntegrationTest {
 
     @Test
     void darwinNodeHasPad() {
-        var darwin = mindMap.search(MindMapQuery.of(TENANT, 10).withText("Charles Darwin"));
+        // The text search also matches nodes that only mention Darwin in a property, and node ids are random, so
+        // the first hit was not always the Darwin node (flaky). Take the node named Charles Darwin.
+        var darwin = mindMap.search(MindMapQuery.of(TENANT, 500).withText("Charles Darwin")).stream()
+                            .filter(n -> n.name().equalsIgnoreCase("Charles Darwin")).toList();
         assertThat(darwin).isNotEmpty();
         var node = darwin.getFirst();
         assertThat(node.pleasure()).isNotNull();
