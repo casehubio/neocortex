@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** Embedding, retrieval, CBR, cognitive memory
+**This repo:** Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality)
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -82,6 +82,12 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Agent save/restore/fork | `docs/guides/consumer-guide.md` | §Saving and restoring an agent |
 | Consumer configuration | `docs/guides/consumer-guide.md` | §Configuration |
 | Pipeline defaults | `cognition/src/main/resources/cognitive-pipeline-defaults.properties` | — |
+| Corpus SPIs & storage | `docs/guides/contributor-guide.md` | §Corpus Internals |
+| Cognitive exploration (curiosity, search budget) | `docs/guides/contributor-guide.md` | §Cognitive Exploration Subsystem |
+| Experience-to-behaviour catalogue | `docs/guides/contributor-guide.md` | §Experience-to-Behaviour Catalogue |
+| Entity tokenisation pipeline | `docs/guides/consumer-guide.md` | §Inline Entity Tokenisation |
+| Knowledge lifecycle | `docs/guides/consumer-guide.md` | §Knowledge Lifecycle |
+| Corpus management & web capture | `docs/guides/consumer-guide.md` | §Web Capture Pipeline |
 
 ---
 
@@ -107,7 +113,6 @@ mvn test -pl api                          # single module
 4. **MindMap** (`mindmap-*`) — Structural knowledge graph SPI for cognitive subsystem integration.
 5. **Cognition** (`cognition-api`, `cognition`) — Single-agent cognitive stack (CARMA appraisal, BDI, mood, drives, personality).
 
----
 
 ---
 
@@ -117,7 +122,6 @@ When adding annotations that feed code generators (`@McpDomain`, `@PlatformQuery
 check whether richer metadata would improve the generated output. Generators amplify
 annotation quality across every consumer.
 
----
 
 ---
 

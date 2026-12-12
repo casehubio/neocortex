@@ -1,4 +1,5 @@
 name: casehub-neocortex
+description: "Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality)"
 stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.14.1, ONNX Runtime JVM
 github: casehubio/neocortex
 work_tracking: true
@@ -45,6 +46,24 @@ documentation_index:
 - topic: Pipeline defaults
   document: cognition/src/main/resources/cognitive-pipeline-defaults.properties
   section: —
+- topic: Corpus SPIs & storage
+  document: docs/guides/contributor-guide.md
+  section: §Corpus Internals
+- topic: Cognitive exploration (curiosity, search budget)
+  document: docs/guides/contributor-guide.md
+  section: §Cognitive Exploration Subsystem
+- topic: Experience-to-behaviour catalogue
+  document: docs/guides/contributor-guide.md
+  section: §Experience-to-Behaviour Catalogue
+- topic: Entity tokenisation pipeline
+  document: docs/guides/consumer-guide.md
+  section: §Inline Entity Tokenisation
+- topic: Knowledge lifecycle
+  document: docs/guides/consumer-guide.md
+  section: §Knowledge Lifecycle
+- topic: Corpus management & web capture
+  document: docs/guides/consumer-guide.md
+  section: §Web Capture Pipeline
 build:
   commands:
   - 'mvn clean install                        # build all modules'
@@ -66,8 +85,7 @@ repo_sections:
 
     5. **Cognition** (`cognition-api`, `cognition`) — Single-agent cognitive stack (CARMA appraisal, BDI, mood, drives, personality).
 
-
-    ---'
+    '
 - title: Generator-First Annotation Hygiene
   content: 'When adding annotations that feed code generators (`@McpDomain`, `@PlatformQuery`, etc.),
 
@@ -75,8 +93,7 @@ repo_sections:
 
     annotation quality across every consumer.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**`inference-api` is zero-dep.** No casehub imports, no Quarkus. Shared with Hortora.'
 - '**CDI decorator ordering matters.** The priority chain is documented in contributor-guide §CDI Decorator Priority Chain
