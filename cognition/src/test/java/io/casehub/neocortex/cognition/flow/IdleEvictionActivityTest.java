@@ -41,4 +41,94 @@ class IdleEvictionActivityTest {
         assertThat(innerLife.holds(AVA, TENANT)).as("ava kept ticking").isTrue();
         assertThat(innerLife.holds(BEN, TENANT)).as("ben stopped ticking").isFalse();
     }
+
+    // ------------------------------------------------------------------ the orchestrators the core does tick,
+    // when their own tick is gated: the host holds state in them (it wrote it, or ticked them itself) and the
+    // core's tick is the only activity. One test per orchestrator.
+
+    /** ava and ben tick for 35 minutes, then only ava for another 70 (eviction passes run while ben is idle). */
+    private static void avaKeepsTickingBenStops(FlowHost h) {
+        for (int i = 0; i < 70; i++) {
+            tick(h, AVA, Duration.ofSeconds(15));
+            tick(h, BEN, Duration.ofSeconds(15));
+        }
+        for (int i = 0; i < 70; i++) {
+            tick(h, AVA, Duration.ofMinutes(1));
+        }
+    }
+
+    /** A bare core tick: no observation, no partner, so nothing but the tick itself touches the orchestrators. */
+    private static void tick(FlowHost h, String agent, Duration advance) {
+        h.clock.advance(advance);
+        h.core.tick(agent, TENANT, h.descriptors.get(agent), (a, t) -> java.util.Set.of(), null, null, null);
+    }
+
+    @Test
+    void aTickingAgentKeepsItsGoalStateWhileGoalsAreGatedAndAnIdleOneLosesIt() {
+        // Regulation off as well: its goal participant writes goal state on every tick, which is activity of its own.
+        var h = new FlowHost(FlowHost.Path.FACTORY, CognitionConfig.all().without(CognitionConfig.Subsystem.GOALS)
+                                                                   .without(CognitionConfig.Subsystem.REGULATION));
+        var goals = h.core.goals();
+        assertThat(goals).isNotNull();
+        for (var agent : new String[]{AVA, BEN}) {
+            goals.registerGoals(agent, TENANT, java.util.List.of(new io.casehub.neocortex.cognition.goal.DriveGoalProposal(
+                    io.casehub.neocortex.cognition.drive.DriveAxis.AUTONOMY, "host-goal", "d", "r", 0.6)));
+        }
+        avaKeepsTickingBenStops(h);
+        assertThat(goals.registeredGoals(AVA, TENANT)).as("ava kept ticking").isNotEmpty();
+        assertThat(goals.registeredGoals(BEN, TENANT)).as("ben stopped ticking").isEmpty();
+    }
+
+    @Test
+    void aTickingAgentKeepsItsStrategyStateWhileStrategyIsGatedAndAnIdleOneLosesIt() {
+        var h = new FlowHost(FlowHost.Path.FACTORY, CognitionConfig.all().without(CognitionConfig.Subsystem.STRATEGY));
+        var strategy = h.core.strategy();
+        assertThat(strategy).isNotNull();
+        for (var agent : new String[]{AVA, BEN}) {
+            strategy.record(new io.casehub.neocortex.cognition.strategy.EngagementSignal.TurnOutcome(
+                    new io.casehub.neocortex.memory.engagement.EngagementEvent(
+                            agent, "sam", TENANT, "case-1", "turn-1", null, "a turn", null, java.util.Map.of(),
+                            true, null, 100, 0.5, null, true),
+                    java.util.Map.of("verbosity", 0.5), "excerpt"), agent, "sam", TENANT);
+            strategy.tick(agent, TENANT);       // the host ticks it itself: the core's tick is gated
+        }
+        avaKeepsTickingBenStops(h);
+        assertThat(strategy.snapshot(AVA, TENANT)).as("ava kept ticking").isNotNull();
+        assertThat(strategy.snapshot(AVA, TENANT).totalSignals()).as("ava's counters").isEqualTo(1);
+        assertThat(strategy.snapshot(BEN, TENANT)).as("ben stopped ticking").isNull();
+    }
+
+    @Test
+    void aTickingAgentKeepsItsNarrativeWhileNarrativeIsGatedAndAnIdleOneLosesIt() {
+        var h = new FlowHost(FlowHost.Path.FACTORY, CognitionConfig.all().without(CognitionConfig.Subsystem.NARRATIVE));
+        var narrative = h.core.narrative();
+        assertThat(narrative).isNotNull();
+        var memory = new io.casehub.neocortex.cognition.narrative.NarrativeMemory(
+                h.cbr, h.beans.get(io.casehub.neocortex.cognition.narrative.NarrativeConfig.class));
+        for (var agent : new String[]{AVA, BEN}) {
+            memory.store(new io.casehub.neocortex.cognition.narrative.NarrativeState(
+                    agent, TENANT, io.casehub.neocortex.cognition.narrative.NarrativeScope.INDIVIDUAL,
+                    java.util.List.of(new io.casehub.neocortex.cognition.narrative.IndividualEpisode(
+                            "e1", h.clock.instant(), null, java.util.List.of("tag"), "met Sam", 0.5, java.util.List.of())),
+                    h.clock.instant(), 5));
+            narrative.tick(agent, TENANT);      // the host ticks it itself: the core's tick is gated
+            assertThat(narrative.currentNarrative(agent, TENANT)).as(agent + " has a narrative").isPresent();
+        }
+        avaKeepsTickingBenStops(h);
+        assertThat(narrative.currentNarrative(AVA, TENANT)).as("ava kept ticking").isPresent();
+        assertThat(narrative.currentNarrative(BEN, TENANT)).as("ben stopped ticking").isEmpty();
+    }
+
+    @Test
+    void aTickingAgentKeepsItsDriveProfileWhileDrivesAreGatedAndAnIdleOneLosesIt() {
+        var h = new FlowHost(FlowHost.Path.FACTORY, CognitionConfig.all().without(CognitionConfig.Subsystem.DRIVES));
+        var drives = h.core.drives();
+        for (var agent : new String[]{AVA, BEN}) {
+            drives.tick(agent, TENANT, h.descriptors.get(agent));   // the host ticks it itself: the core's tick is gated
+            assertThat(drives.currentDrives(agent, TENANT)).as(agent + " has a drive profile").isPresent();
+        }
+        avaKeepsTickingBenStops(h);
+        assertThat(drives.currentDrives(AVA, TENANT)).as("ava kept ticking").isPresent();
+        assertThat(drives.currentDrives(BEN, TENANT)).as("ben stopped ticking").isEmpty();
+    }
 }

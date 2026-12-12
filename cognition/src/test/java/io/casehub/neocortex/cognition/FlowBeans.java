@@ -231,7 +231,13 @@ public final class FlowBeans {
     public CognitionCoreFactory factory;
 
     public CognitionCore viaFactory(CognitionConfig config) {
+        return viaFactory(config, f -> {});
+    }
+
+    /** As {@link #viaFactory(CognitionConfig)}, with {@code setup} applied to the injected factory before it builds. */
+    public CognitionCore viaFactory(CognitionConfig config, java.util.function.Consumer<CognitionCoreFactory> setup) {
         factory = inject(new CognitionCoreFactory());
+        setup.accept(factory);
         return factory.create(config);
     }
 

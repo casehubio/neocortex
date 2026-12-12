@@ -398,6 +398,22 @@ class MoodOrchestratorTest {
     }
 
     /**
+     * A tick that pushed nothing damped nothing, so a shift deferred before it is applied in full by the tick after.
+     */
+    @Test void signalDeferredBeforeAnEmptyTick_isAppliedInFullByTheTickAfter() {
+        orchestrator.record(new MoodSignal.DirectShift(-0.3, 0.0, 0.0, "felt"), "agent-1", "tenant-1");
+        var felt = ((MoodTick.Updated) orchestrator.tick("agent-1", "tenant-1")).moodState();
+        orchestrator.recordForNextTick(new MoodSignal.RegulatedShift(0.2, 0.0, 0.0, "PLANNING", null),
+                                       "agent-1", "tenant-1");
+        assertThat(orchestrator.tick("agent-1", "tenant-1")).as("nothing to apply on the tick the shift was deferred on")
+                .isInstanceOf(MoodTick.NoChange.class);
+        var after = orchestrator.tick("agent-1", "tenant-1");
+        assertThat(after).as("the tick after applies the deferred shift").isInstanceOf(MoodTick.Updated.class);
+        assertThat(((MoodTick.Updated) after).moodState().pleasure()).as("the whole shift, on the same instant")
+                .isCloseTo(felt.pleasure() + 0.2, within(1e-9));
+    }
+
+    /**
      * A1 contract, kept when coping's change is deferred (B2): a regulated shift is no larger than the regulated
      * emotion's contribution to mood. Applied a tick later, the contribution is what mood absorbed of the felt push
      * (the displacement bound damps it) and what of that is left after decay, so cancelling all of an emotion can

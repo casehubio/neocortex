@@ -205,4 +205,86 @@ class RegulationCascadeTest {
                 org.assertj.core.api.Assertions.within(1e-12));
         assertThat(captured.getValue().outcomeIntensity()).isCloseTo(0.39, org.assertj.core.api.Assertions.within(1e-12));
     }
+
+    // --- coping's change to mood applies from the tick after the felt response ---
+
+    private static final PadProjection ANGER_PAD = new PadProjection(-0.5, 0.6, 0.3);
+
+    private CognitiveEmotion anger(double intensity) {
+        return new CognitiveEmotion(EmotionType.ANGER, intensity, "subject1",
+                Instant.now(), EmotionSource.INTRINSIC, ANGER_PAD);
+    }
+
+    private io.casehub.neocortex.cognition.mood.MoodOrchestrator moodWithTheFeltResponse() {
+        var mood = new io.casehub.neocortex.cognition.mood.MoodOrchestrator(
+                io.casehub.neocortex.cognition.mood.MoodConfig.defaults(),
+                java.time.Clock.fixed(Instant.parse("2026-08-21T00:00:00Z"), java.time.ZoneId.of("UTC")));
+        mood.record(new io.casehub.neocortex.cognition.mood.MoodSignal.DirectShift(
+                ANGER_PAD.pleasure(), ANGER_PAD.arousal(), ANGER_PAD.dominance(), "felt"), "a1", "t1");
+        return mood;
+    }
+
+    /** Ticks the participant on a coping episode that used {@code strategy}, with a real mood orchestrator. */
+    private io.casehub.neocortex.cognition.mood.MoodOrchestrator moodAfterCopingWith(
+            io.casehub.neocortex.cognition.coping.CopingStrategy strategy) {
+        var felt = anger(0.65);
+        when(appraisalParticipant.freshResult("a1", "t1"))
+                .thenReturn(Optional.of(new AppraisalResult(List.of(felt), List.of(), null)));
+        setupCapsSettling(new CapsAttractor("regulation", "cognitive_change", 0.5, false, 1));
+        when(appraisalParticipant.currentContext("a1", "t1"))
+                .thenReturn(Optional.of(mock(io.casehub.neocortex.cognition.appraisal.AppraisalContext.class)));
+        var copingState = io.casehub.neocortex.cognition.coping.CopingState.initial("original", Map.of(), List.of(felt))
+                .withStrategy(new io.casehub.neocortex.cognition.coping.CopingStrategyAttempt(strategy, 0, "an attempt"))
+                .withEmotions(List.of(anger(0.26)));
+        var loop = mock(io.casehub.neocortex.cognition.coping.CopingMicroLoop.class);
+        when(loop.execute(any(), any(), any(), any(), any(), any(), any())).thenReturn(copingState);
+        when(capsEngine.updateWeights(any(), any(WeightUpdateContext.class)))
+                .thenReturn(new AgentCapsState("a1", "t1", 2, Map.of(), Map.of()));
+        when(capsEngine.updateAndSave(any(), any(), any())).thenCallRealMethod();
+        if (strategy.isRegulationRouted()) {
+            var regulated = new EmotionRegulationResult(strategy.regulationStrategy().orElseThrow(),
+                    List.of("ANGER"), List.of(), 0.65, 0.26, 0.6, "seen another way", null, null);
+            when(generationPhase.generateForCoping(any(), any(), any(), anyDouble(), anyDouble(), any(), any(), any()))
+                    .thenReturn(regulated);
+        }
+        var mood = moodWithTheFeltResponse();
+        var participant = new EmotionRegulationTickParticipant(
+                appraisalParticipant, config.with("coping", true), generationPhase, null, null, null, null,
+                capsEngine, RegulationCascadeConfig.defaults(), null, loop, null, null, null, null, mood,
+                settlementParticipant);
+        participant.tick(context);
+        return mood;
+    }
+
+    private void assertTheCopingShiftArrivesATickAfterTheFeltResponse(
+            io.casehub.neocortex.cognition.mood.MoodOrchestrator mood) {
+        var feltOnly = ((io.casehub.neocortex.cognition.mood.MoodTick.Updated) moodWithTheFeltResponse().tick("a1", "t1"))
+                .moodState();
+        var first = ((io.casehub.neocortex.cognition.mood.MoodTick.Updated) mood.tick("a1", "t1")).moodState();
+        assertThat(first.pleasure()).as("pleasure on the tick of the felt response: the felt response alone")
+                .isEqualTo(feltOnly.pleasure());
+        assertThat(first.arousal()).as("arousal on the tick of the felt response: the felt response alone")
+                .isEqualTo(feltOnly.arousal());
+        var second = mood.tick("a1", "t1");
+        assertThat(second).as("the following tick applies coping's change")
+                .isInstanceOf(io.casehub.neocortex.cognition.mood.MoodTick.Updated.class);
+        var after = ((io.casehub.neocortex.cognition.mood.MoodTick.Updated) second).moodState();
+        assertThat(after.pleasure()).as("coping eased the anger, so pleasure recovers on the following tick")
+                .isGreaterThan(first.pleasure());
+        assertThat(after.arousal()).as("and arousal comes down on the following tick").isLessThan(first.arousal());
+    }
+
+    @Test
+    void directCopingChangesMoodFromTheTickAfterTheFeltResponse() {
+        var mood = moodAfterCopingWith(io.casehub.neocortex.cognition.coping.CopingStrategy.PLANNING);
+        org.mockito.Mockito.verifyNoInteractions(generationPhase);
+        assertTheCopingShiftArrivesATickAfterTheFeltResponse(mood);
+    }
+
+    @Test
+    void copingRoutedThroughRegulationChangesMoodFromTheTickAfterTheFeltResponse() {
+        var mood = moodAfterCopingWith(io.casehub.neocortex.cognition.coping.CopingStrategy.POSITIVE_REINTERPRETATION);
+        verify(generationPhase).generateForCoping(any(), any(), any(), anyDouble(), anyDouble(), any(), any(), any());
+        assertTheCopingShiftArrivesATickAfterTheFeltResponse(mood);
+    }
 }

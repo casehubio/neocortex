@@ -75,6 +75,18 @@ public final class FlowHost {
      *                    consolidation graduates reaches the entity-knowledge section
      */
     public FlowHost(Path path, CognitionConfig config, boolean withProfile) {
+        this(path, config, withProfile, h -> {}, f -> {});
+    }
+
+    /**
+     * @param hostBeans   registers the host's own beans (over this host's stores and clock) before the production
+     *                    defaults fill the rest: a bean registered here displaces the default, as a host bean does
+     * @param factorySetup sets the factory's configuration-injected fields before it builds the core (factory
+     *                    path only); a container injects them from properties
+     */
+    public FlowHost(Path path, CognitionConfig config, boolean withProfile,
+                    java.util.function.Consumer<FlowHost> hostBeans,
+                    java.util.function.Consumer<io.casehub.neocortex.cognition.core.CognitionCoreFactory> factorySetup) {
         this.path = path;
         mindMap.setClock(clock);
         mindMap.setIdSource(IdSource.sequence("node"));
@@ -94,8 +106,9 @@ public final class FlowHost {
              .put(io.casehub.neocortex.mindmap.GoalAppraisal.class,
                   new io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal(clock))
              .put(io.casehub.neocortex.caps.SituationClassifier.class, null)
-             .put(io.casehub.neocortex.cognition.journal.CognitiveJournal.class, journal)
-             .withProductionDefaults();
+             .put(io.casehub.neocortex.cognition.journal.CognitiveJournal.class, journal);
+        hostBeans.accept(this);
+        beans.withProductionDefaults();
         if (withProfile) {
             beans.put(io.casehub.neocortex.cognitive.index.CognitiveProfile.class,
                       new io.casehub.neocortex.cognitive.index.CognitiveProfile(mindMap, memory));
@@ -105,7 +118,7 @@ public final class FlowHost {
                       new io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier(beans.get(CapsEngine.class).topology()));
         }
 
-        core = path == Path.FACTORY ? beans.viaFactory(config) : viaBuilder(config);
+        core = path == Path.FACTORY ? beans.viaFactory(config, factorySetup) : viaBuilder(config);
         descriptors.put(AVA, descriptor(AVA, "collaborative", "principled", "measured", "semi-autonomous", "compromising", List.of()));
         descriptors.put(BEN, descriptor(BEN, "independent", "flexible", "bold", "autonomous", "competing", List.of(
                 new AmpdFacet("Hostility", 85), new AmpdFacet("Emotional Lability", 85),

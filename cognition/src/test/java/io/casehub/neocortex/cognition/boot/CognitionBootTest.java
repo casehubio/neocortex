@@ -64,6 +64,10 @@ public class CognitionBootTest {
             "casehub.cognition.dissonance.enabled", "dissonance",
             "casehub.cognition.belief-revision.enabled", "belief-revision");
 
+    /** Run-time properties that opt in to a capability the factory otherwise leaves out, and that capability. */
+    static final Map<String, String> OPT_IN_PROPERTIES = Map.of(
+            "casehub.cognition.proactive-regulation.enabled", "proactive-regulation");
+
     @Inject CognitionCoreFactory factory;
     @Inject @Any Instance<Object> beans;
 
@@ -93,6 +97,12 @@ public class CognitionBootTest {
                 out.add("enabled but unwired: " + c.name() + " (" + c.note() + ")");
             }
         }
+        // An opt-in capability is live exactly when its property says so (W10: the factory reads the property).
+        OPT_IN_PROPERTIES.forEach((property, capability) -> {
+            boolean on = config.getOptionalValue(property, Boolean.class).orElse(false);
+            boolean live = core.capabilityManifest().stream().anyMatch(c -> c.name().equals(capability) && c.live());
+            if (on != live) {out.add(property + "=" + on + " but " + capability + (live ? " is live" : " is not live"));}
+        });
         for (var type : List.of(io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationScheduler.class,
                                 io.casehub.neocortex.mindmap.intelligence.consolidation.ExperienceConsolidationPhase.class,
                                 io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.class,

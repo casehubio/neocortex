@@ -115,4 +115,26 @@ class DerivationTraceTest {
         assertThat(trace.allFacetEffects()).isEmpty();
         assertThat(trace.stages()).isNotEmpty();
     }
+
+    /**
+     * A journalled facet effect runs from the value with that facet at its midpoint to the value with it, so
+     * its delta is the facet's own contribution.
+     */
+    @Test
+    void journal_impulsivitysEffectOnMaxEffortStartsFromTheValueAtItsMidpoint() {
+        var trace = new DerivationTrace();
+        var impulsive = CognitiveDerivationEngine.derive(new DescriptorView("traced-agent", DEFAULT_AXES, BALANCED_PROFILE,
+                List.of(), null, List.of(new PersonalityFacet(PersonalityFacet.IMPULSIVITY, 0.9, "test"))), trace);
+        var atMidpoint = CognitiveDerivationEngine.derive(new DescriptorView("midpoint-agent", DEFAULT_AXES, BALANCED_PROFILE,
+                List.of(), null, List.of(new PersonalityFacet(PersonalityFacet.IMPULSIVITY, 0.5, "test"))));
+        int with = impulsive.cognitiveResourcePoolConfig().maxEffort();
+        int without = atMidpoint.cognitiveResourcePoolConfig().maxEffort();
+        assertThat(with).as("high Impulsivity lowers the effort ceiling").isLessThan(without);
+
+        var effects = trace.effectsIn("derivePoolConfig").stream()
+                .filter(e -> PersonalityFacet.IMPULSIVITY.equals(e.facet()) && "maxEffort".equals(e.field())).toList();
+        assertThat(effects).hasSize(1);
+        assertThat(effects.getFirst().before()).as("before: the ceiling with Impulsivity at its midpoint").isEqualTo(without);
+        assertThat(effects.getFirst().after()).as("after: the ceiling with it").isEqualTo(with);
+    }
 }

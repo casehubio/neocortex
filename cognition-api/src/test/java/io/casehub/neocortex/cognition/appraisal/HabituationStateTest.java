@@ -47,4 +47,19 @@ class HabituationStateTest {
         assertThat(config.repetitionTolerance()).isCloseTo(5.0, within(0.001));
     }
 
+    /** A6: an observation whose appraisal gave no novelty is counted, and writes no novelty score. */
+    @Test
+    void anObservationWithNoNoveltyIsCountedAndWritesNoScore() {
+        var state = HabituationState.empty().withObservation("abc").withObservation("abc");
+        assertThat(state.observationCounts()).containsExactly(entry("abc", 2));
+        assertThat(state.noveltyScores()).as("absent novelty is not a score").isEmpty();
+    }
+
+    /** A6: an earlier novelty score survives a later observation that gave none. */
+    @Test
+    void anObservationWithNoNoveltyKeepsTheEarlierScore() {
+        var state = HabituationState.empty().withObservation("abc", 0.7).withObservation("abc");
+        assertThat(state.observationCounts()).containsExactly(entry("abc", 2));
+        assertThat(state.noveltyScores()).containsExactly(entry("abc", 0.7));
+    }
 }

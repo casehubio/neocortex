@@ -183,6 +183,8 @@ class GoalAffectPhaseTest {
         assertThat(memories).hasSize(1);
         assertThat(memories.get(0).attributes().get("emotion-type")).isEqualTo("FEAR");
         assertThat(memories.get(0).attributes().get("emotion-intensity")).isEqualTo("0.7");
+        // The text is recalled into prompts: it names the emotion and carries no theory's initials.
+        assertThat(memories.get(0).text()).isEqualTo("Emotion: FEAR");
     }
 
     @Test

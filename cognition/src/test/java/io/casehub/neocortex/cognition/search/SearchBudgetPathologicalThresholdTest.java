@@ -123,6 +123,39 @@ class SearchBudgetPathologicalThresholdTest {
                    "Low arousal + habituation failure should stay below pathological threshold");
     }
 
+    /**
+     * A6d: a stimulus met ten times whose appraisals gave no novelty has no recorded novelty score, and that is
+     * not a failure to habituate. With the same high arousal as the collapsing case (0.8 + 0.0 = 0.8, below the
+     * 1.4 threshold) convergence keeps its value; the same repetitions with a recorded novelty of 0.5 collapse it.
+     */
+    @Test
+    void repetitionWithNoRecordedNoveltyIsNotAHabituationFailure() {
+        var unscored = HabituationState.empty();
+        for (int i = 0; i < 10; i++) {unscored = unscored.withObservation("hash1");}
+
+        assertTrue(convergenceWith(unscored) > 0.0,
+                   "repetition with no recorded novelty must not collapse convergence, got " + convergenceWith(unscored));
+        assertEquals(0.0, convergenceWith(buildHabituation("hash1", 10, 0.5)), 0.001,
+                     "the same repetitions with a recorded novelty above the threshold do collapse it");
+    }
+
+    /** Convergence after one tick at arousal 0.8 with the given habituation state (the collapsing case's setup). */
+    private double convergenceWith(HabituationState habituation) {
+        var emotion = new CognitiveEmotion(EmotionType.FEAR, 0.8,
+                                           AGENT, Instant.now(), EmotionSource.INTRINSIC,
+                                           new PadProjection(-0.5, 0.8, -0.3));
+        var harness = CognitionTestHarness.builder()
+                                          .agentFromDefaults(AGENT, CognitiveDefaults.empty(AGENT)
+                                                                                     .withSearchBudgetConfig(new SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.3, 1.4, null, 0.85, null, null))
+                                                                                     .withHabituationConfig(HabituationConfig.defaults()))
+                                          .withHabituationState(AGENT, habituation)
+                                          .withAppraisalResult(AGENT, new AppraisalResult(List.of(emotion), List.of(), habituation))
+                                          .build();
+        harness.observe(AGENT, TENANT, "test observation");
+        harness.tick(AGENT, TENANT);
+        return harness.searchBudget(AGENT, TENANT).orElseThrow().convergence();
+    }
+
     // --- helpers ---
 
     private HabituationState buildHabituation(String hash, int count, double novelty) {

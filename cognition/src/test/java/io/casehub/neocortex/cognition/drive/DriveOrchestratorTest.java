@@ -166,5 +166,32 @@ class DriveOrchestratorTest {
                 .isCloseTo(referenceResult, org.assertj.core.data.Offset.offset(0.001));
     }
 
+    /**
+     * A15: recording an appraisal modulation is activity. An agent whose drive state is still being written is
+     * not evicted because the last call to {@code tick} is older than the idle limit.
+     */
+    @Test
+    void recordingAnAppraisalModulationCountsAsActivity() {
+        var clock = new io.casehub.neocortex.cognitive.world.SimulatedClock(java.time.Instant.parse("2026-08-23T12:00:00Z"));
+        DriveSource curiosity = (a, t) -> new DriveIntensity(DriveAxis.CURIOSITY, 0.6, "gap");
+        DriveSource competence = (a, t) -> new DriveIntensity(DriveAxis.COMPETENCE, 0.3, "task");
+        DriveSource affiliation = (a, t) -> new DriveIntensity(DriveAxis.AFFILIATION, 0.2, "bond");
+        DriveSource autonomy = (a, t) -> new DriveIntensity(DriveAxis.AUTONOMY, 0.4, "choice");
+        var orchestrator = new DriveOrchestrator(curiosity, competence, affiliation, autonomy,
+                                                 new MoodOrchestrator(MoodConfig.defaults(), clock), new DriveComposer(),
+                                                 DriveConfig.defaults(), clock);
+        var descriptor = mock(AgentDescriptor.class);
+        when(descriptor.agentId()).thenReturn(AGENT);
+        when(descriptor.disposition()).thenReturn(null);
+        orchestrator.tick(AGENT, TENANT, descriptor);
+        orchestrator.tick("idle", TENANT, descriptor);
 
+        clock.advance(Duration.ofMinutes(40));
+        orchestrator.recordAppraisalModulation(AGENT, TENANT, Map.of(DriveAxis.CURIOSITY, 0.1));
+        clock.advance(Duration.ofMinutes(5));
+        orchestrator.evictIdle(Duration.ofMinutes(30));
+
+        assertThat(orchestrator.currentDrives(AGENT, TENANT)).as("written to 5 minutes ago").isPresent();
+        assertThat(orchestrator.currentDrives("idle", TENANT)).as("untouched for 45 minutes").isEmpty();
+    }
 }

@@ -52,4 +52,33 @@ class AbsentDimensionTest {
         assertThat(reply.cause()).isEqualTo("teasing");
         assertThat(CognitionCore.parseMoodReply("{\"cause\": \"x\"}")).as("no axis at all is no signal").isNull();
     }
+
+    /**
+     * A6a: when the strategy does not count the stimulus itself, the tick participant does. An appraisal that
+     * left novelty out is still counted there (so repetition habituates it), with no novelty score written.
+     */
+    @Test
+    void theParticipantCountsAStimulusWhoseAppraisalLeftNoveltyOut() {
+        AppraisalStrategy leavesNoveltyOut = context -> new AppraisalResult(
+                List.of(), List.of(), HabituationState.empty(), "n",
+                Map.of(SecDimensions.RELEVANCE, 0.8, SecDimensions.CONDUCIVENESS, -0.6));
+        var participant = new AppraisalTickParticipant(
+                new NoOpSalienceStrategy(), leavesNoveltyOut,
+                org.mockito.Mockito.mock(io.casehub.neocortex.cognition.drive.DriveOrchestrator.class),
+                org.mockito.Mockito.mock(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class), null,
+                io.casehub.neocortex.cognition.core.CognitionConfig.none().with("appraisal", true));
+        var tick = new io.casehub.neocortex.cognition.core.CognitionTickContext(
+                "a1", "t1", null, (a, t) -> java.util.Set.of(), "Mara mocked you");
+
+        participant.tick(tick);
+        var once = participant.currentHabituation("a1", "t1");
+        assertThat(once).isNotNull();
+        assertThat(once.observationCounts().values()).as("counted once").containsExactly(1);
+        assertThat(once.noveltyScores()).as("absent novelty is not recorded as a score").isEmpty();
+
+        participant.tick(tick);
+        var twice = participant.currentHabituation("a1", "t1");
+        assertThat(twice.observationCounts().values()).as("counted again").containsExactly(2);
+        assertThat(twice.noveltyScores()).isEmpty();
+    }
 }

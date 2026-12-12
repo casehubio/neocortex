@@ -568,4 +568,29 @@ class StrategyLearningOrchestratorTest {
         var afterEviction = orchestrator.tick("agent-1", "tenant-1");
         assertThat(afterEviction).isInstanceOf(StrategyLearningTick.NoChange.class);
     }
+
+    /**
+     * A15: recording an engagement signal is activity. The counters of an agent whose signals keep arriving are
+     * not evicted because the last call to {@code tick} is older than the idle limit.
+     */
+    @Test void recordingASignalCountsAsActivity() {
+        var moving = new io.casehub.neocortex.cognitive.world.SimulatedClock(Instant.parse("2026-08-21T00:00:00Z"));
+        var orch = new StrategyLearningOrchestrator(strategyMemory, reflectionOrchestrator,
+                                                    StrategyLearningConfig.defaults(), moving, null);
+        orch.record(turnOutcome("case-1", true, 0.5, 100), "agent-1", "user-1", "tenant-1");
+        orch.tick("agent-1", "tenant-1");
+        orch.record(turnOutcome("case-9", true, 0.5, 100), "idle", "user-1", "tenant-1");
+        orch.tick("idle", "tenant-1");
+
+        moving.advance(Duration.ofMinutes(40));
+        orch.record(turnOutcome("case-1", false, -0.5, 200), "agent-1", "user-1", "tenant-1");
+        moving.advance(Duration.ofMinutes(5));
+        orch.evictIdle(Duration.ofMinutes(30));
+
+        var kept = orch.tick("agent-1", "tenant-1");
+        assertThat(kept).as("written to 5 minutes ago: the pending signal and the earlier counters are kept")
+                        .isInstanceOf(StrategyLearningTick.Observed.class);
+        assertThat(((StrategyLearningTick.Observed) kept).engagementRate()).isCloseTo(0.5, within(0.01));
+        assertThat(orch.snapshot("idle", "tenant-1")).as("untouched for 45 minutes").isNull();
+    }
 }

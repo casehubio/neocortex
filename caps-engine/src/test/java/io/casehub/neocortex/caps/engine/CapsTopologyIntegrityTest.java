@@ -127,4 +127,21 @@ class CapsTopologyIntegrityTest {
             assertThat(topology.nodes().get(id).type()).isEqualTo(NodeType.OUTPUT);
         }
     }
+
+    /**
+     * A9d: every output node carries a plain-language description. The behavioural prompt describes a tendency
+     * in those words; an output without one is printed as its identifier.
+     */
+    @Test
+    void everyOutputNodeHasADescription() {
+        var undescribed = new TreeSet<String>();
+        int outputs = 0;
+        for (CapsNode node : topology.nodes().values()) {
+            if (node.type() != NodeType.OUTPUT) {continue;}
+            outputs++;
+            if (node.description() == null || node.description().isBlank()) {undescribed.add(node.id());}
+        }
+        assertThat(outputs).as("output nodes in the shipped topology").isPositive();
+        assertThat(undescribed).as("output nodes with no description").isEmpty();
+    }
 }

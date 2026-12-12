@@ -827,4 +827,43 @@ void capabilityDeclaresRequiredKindsAndProducedTraits() {
         "personality-facet", "formative-experience", "drive-intensity");
     assertThat(cap.producedTraits()).containsExactly("DriveDescriptionGenerated");
 }
+
+    /** More than one candidate bean: not unsatisfied, and not resolvable either; {@code get()} throws. */
+    @SuppressWarnings("unchecked")
+    private static <T> Instance<T> ambiguousInstance() {
+        return new Instance<>() {
+            @Override public T get() { throw new jakarta.enterprise.inject.AmbiguousResolutionException("two candidates"); }
+            @Override public boolean isUnsatisfied() { return false; }
+            @Override public boolean isResolvable() { return false; }
+            @Override public boolean isAmbiguous() { return true; }
+            @Override public void destroy(T instance) {}
+            @Override public Handle<T> getHandle() { return null; }
+            @Override public Iterable<Handle<T>> handles() { return List.of(); }
+            @Override public Instance<T> select(java.lang.annotation.Annotation... q) { return this; }
+            @Override public <U extends T> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { return (Instance<U>) this; }
+            @Override public <U extends T> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { return (Instance<U>) this; }
+            @Override public java.util.Iterator<T> iterator() { return List.<T>of().iterator(); }
+        };
+    }
+
+    @Test
+    void aLookupThatCannotBeResolvedIsLeftOutAndThePhaseStillRuns() {
+        var noLookups = new DriveDescriptionGenerationPhase(store, ambiguousInstance(), ambiguousInstance(), ambiguousInstance());
+        noLookups.setSessionPipeline(StubPipelines.create(init -> new AgentSession() {
+            @Override public Multi<AgentEvent> query(String userPrompt) {
+                capturedUserPrompts.add(userPrompt);
+                return Multi.createFrom().items(new AgentEvent.TextDelta("{\"description\": \"A warmth rises through your chest.\"}"));
+            }
+            @Override public io.smallrye.mutiny.Uni<Void> interrupt() { return io.smallrye.mutiny.Uni.createFrom().voidItem(); }
+            @Override public void close(java.time.Duration timeout) {}
+        }));
+        seedDriveNode("gallantry", 0.9);
+        seedFormationMemory("Your father knelt to help the stranger", "gallantry");
+
+        noLookups.run(TENANT, List.of());
+
+        assertThat(findDescriptionNodes()).as("the description is written without the optional lookups").hasSize(1);
+        assertThat(capturedUserPrompts).as("with no relational context in the prompt")
+                .isNotEmpty().noneMatch(p -> p.contains("Relationships"));
+    }
 }

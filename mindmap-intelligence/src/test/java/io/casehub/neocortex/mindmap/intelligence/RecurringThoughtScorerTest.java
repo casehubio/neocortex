@@ -266,4 +266,20 @@ class RecurringThoughtScorerTest {
                     .withAttributes(Map.of("event-type", "observation", "subject", topicName)));
         }
     }
+
+    @Test
+    void repetitionWithNoRecordedNoveltyIsNotAnInSessionHabituationFailure() {
+        var counted = io.casehub.neocortex.cognition.appraisal.HabituationState.empty();
+        var scored = io.casehub.neocortex.cognition.appraisal.HabituationState.empty();
+        for (int i = 0; i < 6; i++) {
+            counted = counted.withObservation("seen-often");
+            scored = scored.withObservation("seen-often", 0.5);
+        }
+        assertThat(counted.observationCounts()).containsEntry("seen-often", 6);
+
+        assertThat(scorer.scoreHabituationFailure(java.util.List.of(), counted, Duration.ofDays(7)))
+                .as("six observations, novelty never recorded").isEqualTo(0.0);
+        assertThat(scorer.scoreHabituationFailure(java.util.List.of(), scored, Duration.ofDays(7)))
+                .as("six observations that stayed novel").isEqualTo(1.0);
+    }
 }

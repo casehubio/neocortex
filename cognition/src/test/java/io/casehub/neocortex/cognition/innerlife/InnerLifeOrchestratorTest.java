@@ -373,4 +373,58 @@ class InnerLifeOrchestratorTest {
         assertThat(result).isInstanceOf(InnerLifeTick.Silent.class);
     }
 
+    private InnerLifeOrchestrator onClock(java.time.Clock clock) {
+        return new InnerLifeOrchestrator(reflectionOrchestrator, List.of(), InnerLifeConfig.defaults(),
+                                         driveOrchestrator, null, clock);
+    }
+
+    private AgentDescriptor idleDescriptor() {
+        var idle = mock(AgentDescriptor.class);
+        when(idle.agentId()).thenReturn("idle");
+        when(idle.tenancyId()).thenReturn("tenant-1");
+        return idle;
+    }
+
+    /**
+     * A15: an observation is activity. An agent that is still being observed keeps its inner-life state though
+     * the last call to {@code tick} is older than the idle limit.
+     */
+    @Test
+    void observingCountsAsActivity() {
+        var clock = new io.casehub.neocortex.cognitive.world.SimulatedClock(Instant.parse("2026-08-23T12:00:00Z"));
+        var orch = onClock(clock);
+        var idle = idleDescriptor();
+        orch.observe(event("hello"), descriptor);
+        orch.tick(descriptor, "context");
+        orch.observe(event("hello"), idle);
+        orch.tick(idle, "context");
+
+        clock.advance(Duration.ofMinutes(40));
+        orch.observe(event("still here"), descriptor);
+        clock.advance(Duration.ofMinutes(5));
+        orch.evictIdle(Duration.ofMinutes(30));
+
+        assertThat(orch.holds("agent-1", "tenant-1")).as("observed 5 minutes ago").isTrue();
+        assertThat(orch.holds("idle", "tenant-1")).as("untouched for 45 minutes").isFalse();
+    }
+
+    /** A15: a response to the agent is activity, as an observation is. */
+    @Test
+    void anObservedResponseCountsAsActivity() {
+        var clock = new io.casehub.neocortex.cognitive.world.SimulatedClock(Instant.parse("2026-08-23T12:00:00Z"));
+        var orch = onClock(clock);
+        var idle = idleDescriptor();
+        orch.observe(event("hello"), descriptor);
+        orch.tick(descriptor, "context");
+        orch.observe(event("hello"), idle);
+        orch.tick(idle, "context");
+
+        clock.advance(Duration.ofMinutes(40));
+        orch.observeResponse(descriptor);
+        clock.advance(Duration.ofMinutes(5));
+        orch.evictIdle(Duration.ofMinutes(30));
+
+        assertThat(orch.holds("agent-1", "tenant-1")).as("answered 5 minutes ago").isTrue();
+        assertThat(orch.holds("idle", "tenant-1")).as("untouched for 45 minutes").isFalse();
+    }
 }
