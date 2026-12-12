@@ -79,7 +79,7 @@ Argues that maximum likelihood (point estimate) methods for opponent modeling ar
 
 **Relevance:** Validates our design choice of POSTERIOR as the default transfer mode in the composition layer. MAP (point estimate) is available when appropriate, but full posterior distribution is the default because it preserves uncertainty through the inference chain.
 
-> Inga, J., et al. (2025). Bayesian Inverse Games with High-Dimensional Multi-Modal Observations. *arXiv:2601.00696*.
+> Jain, Y., Liu, X., Peters, L., Fridovich-Keil, D., & Topcu, U. (2026). Bayesian Inverse Games with High-Dimensional Multi-Modal Observations. *arXiv:2601.00696*. (Authors and year corrected against the arXiv record, 2026-12-12; the earlier text named "Inga, J." and 2025. The summary above was not checked against the paper.)
 
 ### Survey: Opponent Modeling in Adversarial Domains (JAIR)
 

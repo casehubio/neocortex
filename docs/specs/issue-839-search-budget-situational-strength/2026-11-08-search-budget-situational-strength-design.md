@@ -509,6 +509,6 @@ Captured as GitHub issues per review protocol:
 - Carter, E.C. & McCullough, M.E. (2014). Publication bias and the limited strength model of self-control. *Frontiers in Psychology*, 5, 823.
 - Corbett, M. (2015). From law to folklore: work stress and the Yerkes-Dodson Law. *Journal of Managerial Psychology*, 30(6), 741-752.
 - Teigen, K.H. (1994). Yerkes-Dodson: A law for all seasons. *Theory & Psychology*, 4(4), 525-547.
-- Bosse, T. et al. (2010). A BDI-based model of emotion regulation using exhaustion. *Cognitive Systems Research*, 11(3), 289-302.
+- Bosse, T., Pontier, M. & Treur, J. (2010). A computational model based on Gross' emotion regulation theory. *Cognitive Systems Research*, 11(3), 211–230. doi:10.1016/j.cogsys.2009.10.001. (Title and pages corrected against the Crossref record, 2026-12-12; no Bosse 2010 paper titled "A BDI-based model of emotion regulation using exhaustion" was found. What the paper says about exhaustion was not checked.)
 - Dalal, R.S., Meyer, R.D. et al. (2015). Personality strength and situational influences on behavior. *Journal of Management*, 41(1), 261-287.
 - Kahneman, D. (2011). *Thinking, Fast and Slow*. Farrar, Straus and Giroux.

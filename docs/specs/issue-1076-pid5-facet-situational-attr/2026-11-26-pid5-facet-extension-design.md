@@ -88,7 +88,7 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 | `deriveSearchBudget` | convergenceMidpoint | ↑ | +(pv−0.5)×0.1 | "Depressive interlock" — Fredrickson 2001 inverse |
 | `deriveHabituation` | habituationRate | ↓ | −(pv−0.5)×0.1 | design choice (the PERCS 2026 preprint is a persistence framework from mouse experiments and does not support it) |
 | `deriveHabituation` | repetitionTolerance | ↑ | +(pv−0.5)×1.0 | design choice |
-| `deriveCapacity` | associativeReach | ↓ | −(pv−0.5)×0.1 | Feng et al. 2026, BMC Psychology (set-shifting → divergent thinking) |
+| `deriveCapacity` | associativeReach | ↓ | −(pv−0.5)×0.1 | Fischer et al. 2026, *BMC Psychology* 14, doi:10.1186/s40359-026-04584-5 (set-shifting → divergent thinking, N = 344 adolescents; author corrected from "Feng" in the 2026-12-12 citation audit) |
 
 #### Rigid Perfectionism
 | CDE Method | Parameter | Direction | Coefficient | Citation |
@@ -138,7 +138,7 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 |---|---|---|---|---|
 | `deriveCapacity` | workingMemorySpan | ↓ | −(cd−0.5)×0.1 | Siddi 2017 meta (67 studies) |
 | `deriveSearchBudget` | depthMidpoint | ↓ | −(cd−0.5)×0.1 | Guralnik 2000 (DPD attention deficits) |
-| `deriveExtractionBias` | affectSensitivity | ↓ | −(cd−0.5)×0.1 | Ozdemir et al. 2025 meta (alexithymia-schizotypy; association not significant, k = 3; details not confirmed) |
+| `deriveExtractionBias` | affectSensitivity | ↓ | −(cd−0.5)×0.1 | Ozdemir, Xiao, Griffiths & MacBeth 2025, *J. Clinical Psychology* 81(6), 410–424 (alexithymia–schizotypy meta-analysis; the k = 3 non-significant result is not in the abstract and was not checked) |
 
 #### Eccentricity
 | CDE Method | Parameter | Direction | Coefficient | Citation |
@@ -314,7 +314,7 @@ For each derivation method that gains new facet rules, add test cases verifying:
 - Credé 2017 — Grit-Conscientiousness meta-analysis (N=66,807)
 - Connor-Smith 2007 — Personality and coping meta-analysis (N=33,094)
 - Siddi 2017 — Schizotypy WM meta-analysis (67 studies)
-- Ozdemir et al. 2025 — Alexithymia-schizotypy meta-analysis (bibliographic details not confirmed)
+- Ozdemir, E., Xiao, Z., Griffiths, H. M. & MacBeth, A. M. (2025). Alexithymia in schizophrenia and psychosis vulnerability: a systematic review and meta-analysis. *Journal of Clinical Psychology* 81(6), 410–424. doi:10.1002/jclp.23788
 - Carson 2003 — Reduced latent inhibition and creativity
 - Wang 2018 — Overinclusive thinking mediation
 - Nelson & Rawlings 2010 — Schizotypy as predictor of creative experience

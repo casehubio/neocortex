@@ -115,7 +115,7 @@ personality dynamics, drive orchestration, memory) provides adaptive-layer
 evolution. The Holland framing tells the LLM what each layer is and why they
 work together.
 
-### Persona Drift (NeurIPS 2025)
+### Persona Drift (NeurIPS 2025) [UNCONFIRMED CITATION — see citation audit; no paper is named and none was identified]
 
 Most LLMs begin diverging from assigned personas after ~100 turns. The
 hardest dimension to maintain: "identity consistency — whether the agent
@@ -883,6 +883,7 @@ But this is a hypothesis — the only way to know is to run both.
 - Clark, A. & Chalmers, D. (1998). "The Extended Mind." *Analysis*, 58(1), 7–19.
 - Clark, A. (2003). *Natural-Born Cyborgs*. Oxford University Press.
 - Haraway, D. (1985). "A Cyborg Manifesto." *Socialist Review*, 80, 65–108.
-- Qi, W. et al. (2026). "Beyond Static Persona Consistency: Dynamic Persona Coherence." *ACL 2026*.
-- Ji, Y. et al. (2025). "Persona-Aware Contrastive Learning." *ACL 2025*.
+- Qi, Y. et al. (2026). "Beyond Static Persona Consistency: Dynamic Persona Coherence in LLM Role-Playing." *ACL 2026 (Long Papers)*, 28942–28956. doi:10.18653/v1/2026.acl-long.1336.
+- Ji, K. et al. (2025). "Enhancing Persona Consistency for LLMs' Role-Playing using Persona-Aware Contrastive Learning." *Findings of ACL 2025*, 26221–. doi:10.18653/v1/2025.findings-acl.1344.
+- Park, J., Park, C. & Lim, H. (2025). "CharacterGPT: A Persona Reconstruction Framework for Role-Playing Agents." *NAACL 2025 (Industry Track)*, 287–. doi:10.18653/v1/2025.naacl-industry.24. (Reference added by the 2026-12-12 citation audit; the quoted phrase "thin characterizations that degrade quickly" was not checked against the paper.)
 - Moore, A. (1984). *Saga of the Swamp Thing* #21: "The Anatomy Lesson." DC Comics.

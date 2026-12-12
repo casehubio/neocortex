@@ -48,5 +48,5 @@ The 12/12 drive profile failure appeared to be a CAPS discrimination problem (ov
 ## References
 
 - Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2(3), 271–299.
-- Milicka, J. et al. (2024). Can LLMs simulate child cognition? *PLOS ONE*.
+- Milička, J., Marklová, A., VanSlambrouck, K., Pospíšilová, E. et al. (2024). Large language models are able to downplay their cognitive abilities to fit the persona they simulate. *PLOS ONE*, 19, e0298522. doi:10.1371/journal.pone.0298522 (title corrected against the Crossref record, 2026-12-12; the earlier title was a paraphrase)
 - Petter, E. A. et al. (2025). Cognitive load and emotion regulation strategy selection.

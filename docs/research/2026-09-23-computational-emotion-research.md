@@ -158,14 +158,14 @@ continuous representation in affective computing.
 | -P-A+D | - | - | + | **Disdainful** | Contemptuous, reproachful |
 | -P-A-D | - | - | - | **Bored** | Distressed, despairing, pitying |
 
-**Critical finding (Limbrecht et al.):** Pleasure maps reliably across individuals,
+**Critical finding (Bakker et al. 2014; the earlier text said "Limbrecht et al.", see the reference below) [UNCONFIRMED CITATION — see citation audit: the finding was not checked against the paper (no abstract available), and no Limbrecht paper on PAD was found]:** Pleasure maps reliably across individuals,
 but Arousal and Dominance are personality-dependent — they require individual
 calibration. This validates the use of personality-modulated PAD baselines.
 
 **Key references:**
 - Mehrabian, A. & Russell, J. A. (1974). *An Approach to Environmental Psychology*. MIT Press.
 - Mehrabian, A. (1996). "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in Temperament." *Current Psychology*, 14, 261–292.
-- Limbrecht-Ecklundt, K. et al. (2013). "Pleasure, Arousal, Dominance: Mehrabian and Russell revisited."
+- Bakker, I., van der Voordt, T., Vink, P. & de Boon, J. (2014). "Pleasure, Arousal, Dominance: Mehrabian and Russell revisited." *Current Psychology*, 33(3), 405–421. doi:10.1007/s12144-014-9219-4. (Authors and year corrected against the Crossref/OpenAlex record, 2026-12-12; the earlier text named Limbrecht-Ecklundt, K. et al. (2013), who are not authors of this paper.)
 
 ### 1.4 Plutchik's Wheel of Emotions (1980)
 
@@ -294,7 +294,7 @@ BDI reasoning and a meta-cognitive layer.
 - Scherer-inspired appraisal process
 
 **Key reference:**
-- Dias, J. et al. (2022). "FAtiMA Toolkit: Toward an Accessible Tool for the Development of Socio-emotional Agents." *ACM TIIS*, 12(2).
+- Mascarenhas, S., Guimarães, M., Prada, R., Santos, P. A., Dias, J. et al. (2022). "FAtiMA Toolkit: Toward an Accessible Tool for the Development of Socio-emotional Agents." *ACM Transactions on Interactive Intelligent Systems*, 12(1), 1–30. doi:10.1145/3510822. (First author and issue corrected against the Crossref record, 2026-12-12. The 2014 paper in the heading is Dias, J., Mascarenhas, S. & Paiva, A. (2014). "FAtiMA Modular: Towards an Agent Architecture with a Generic Appraisal Framework." LNCS, 44–56. doi:10.1007/978-3-319-12973-0_3.)
 
 ### 2.4 EMA (Marsella & Gratch 2009)
 
@@ -716,7 +716,7 @@ Post-miss: Remorse(0.6) — if agent blames itself for not being insistent enoug
 - Gebhard, P. (2005). "ALMA — A Layered Model of Affect." *AAMAS 2005*. [PDF](https://alma.dfki.de/papers/aamas05.pdf)
 - Gebhard, P. & Kipp, K. H. (2006). "Are computer-generated emotions and moods plausible to humans?" *IVA 2006*. [PDF](https://alma.dfki.de/papers/iva06.pdf)
 - Becker-Asano, C. (2008). *WASABI: Affect Simulation for Agents with Believable Interactivity*. PhD Thesis, University of Bielefeld. [Springer](https://link.springer.com/article/10.1007/s10458-009-9094-9)
-- Dias, J. et al. (2022). "FAtiMA Toolkit." *ACM TIIS*, 12(2). [ACM](https://dl.acm.org/doi/full/10.1145/3510822)
+- Mascarenhas, S. et al. (2022). "FAtiMA Toolkit." *ACM TIIS*, 12(1), 1–30. [ACM](https://dl.acm.org/doi/full/10.1145/3510822)
 - Marsella, S. & Gratch, J. (2009). "EMA: A process model of appraisal dynamics." *Cognitive Systems Research*, 10(1), 70–90.
 - Marsella, S., Gratch, J., & Petta, P. (2010). "Computational Models of Emotion." In *A Blueprint for Affective Computing*. [PDF](https://people.ict.usc.edu/gratch/public_html/papers/MarGraPet_Review.pdf)
 
@@ -727,7 +727,7 @@ Post-miss: Remorse(0.6) — if agent blames itself for not being insistent enoug
 
 ### Mappings and Calibration
 
-- Limbrecht-Ecklundt, K. et al. (2013). "Pleasure, Arousal, Dominance: Mehrabian and Russell revisited." [ResearchGate](https://www.researchgate.net/publication/265439455_Pleasure_Arousal_Dominance_Mehrabian_and_Russell_revisited)
+- Bakker, I., van der Voordt, T., Vink, P. & de Boon, J. (2014). "Pleasure, Arousal, Dominance: Mehrabian and Russell revisited." *Current Psychology*, 33(3), 405–421 (corrected from "Limbrecht-Ecklundt et al. 2013"). [ResearchGate](https://www.researchgate.net/publication/265439455_Pleasure_Arousal_Dominance_Mehrabian_and_Russell_revisited)
 - Scherer, K. R. (1997). "Profiles of Emotion-antecedent Appraisal: Testing Theoretical Predictions across Cultures." *JPSP*, 73(5), 902–922.
 - Bartneck, C. (2002). "Integrating the OCC model of emotions in embodied characters." [PDF](https://www.bartneck.de/publications/2002/integratingTheOCCModel/bartneckHF2002.pdf)
 

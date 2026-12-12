@@ -6,7 +6,7 @@
 
 ## Overview
 
-Implement LLM-backed reflection synthesis that analyses agent experience trajectories and extracts actionable conditional heuristics. Failure-derived heuristics are prioritised based on research showing +14.3% improvement over success-derived ones (arXiv:2603.24639).
+Implement LLM-backed reflection synthesis that analyses agent experience trajectories and extracts actionable conditional heuristics. Failure-derived heuristics are prioritised based on research showing +14.3% improvement over success-derived ones (arXiv:2603.24639). [CLAIM NOT SUPPORTED BY CITED SOURCE — in the paper, +14.3% is failure heuristics over the no-heuristic baseline on the Search split only; success heuristics gain +9.0% on Execution. The paper does say failure-derived heuristics "substantially outperform success-derived ones overall" (direction supported).]
 
 Cross-repo split following the issue-345 SPI-inversion pattern:
 - **neocortex** — TrajectoryGrouper: pure Java infrastructure for grouping, ordering, and classifying experience memories into structured trajectories

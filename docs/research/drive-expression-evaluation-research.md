@@ -33,7 +33,7 @@ Four cognitive subsystems — DriveAdaptationPhase (priority 17), BehavioralSynt
 - Lazarus (1991) — *Emotion and Adaptation*. Goal relevance is the primary appraisal dimension; greater goal relevance produces more intense emotion. Provided the theoretical basis for wiring character drives into the SEC relevance check.
 - Smith & Kirby (2009) — motivational relevance drives emotion intensity. Empirical confirmation of the Lazarus mechanism.
 - Mehrabian (1996) — PAD framework. Considered as bridge medium for drive→memory salience via dimensional proximity (Bower 1981; Rubin & Talarico 2009 confirmed dimensional models outperform categorical for memory retrieval). Used for memory salience operationalisation, NOT as a drive-representation medium (rejected in Wrong Turn 1).
-- Riddell, Wolf & Lappe (2026) — motivation biases behavioral responses without altering perception (*Communications Psychology*). Supports drives as activations (biasing output) rather than weight changes (altering processing structure).
+- Wolf, Lappe & Riddell (2026) — motivation biases behavioral responses without altering perception (*Communications Psychology*). Supports drives as activations (biasing output) rather than weight changes (altering processing structure).
 - Ellsworth & Scherer (2003) — appraisal and emotion. SEC relevance check explicitly evaluates goal/need relevance.
 - Moors et al. (2013) — state of the art in appraisal theories. Context for the appraisal integration design.
 
@@ -499,7 +499,7 @@ Drive differentiation working correctly: protection at 5 for danger, 1 for non-d
 - Pillemer, D.B. (2003). Directive functions of autobiographical memory. *Memory, 11*(2), 193-202.
 - Read, S.J. & Miller, L.C. (2002). Virtual personalities: A neural network model of personality. *Personality and Social Psychology Review, 6*(4), 357-369.
 - Read, S.J., Brown, A.D., Wang, P. & Miller, L.C. (2018). The neurobiological basis of personality.
-- Riddell, H., Wolf, C. & Lappe, M. (2026). Motivation biases behavioral responses without altering perception. *Communications Psychology.*
+- Wolf, C., Lappe, M. & Riddell, H. (2026). Motivation biases behavior but not perception. *Communications Psychology*, 4, 72. https://doi.org/10.1038/s44271-026-00461-4 (author order and title corrected against the Crossref record, 2026-12-12; the abstract says motivation "biases responses without altering perception")
 - Rubin, D.C. & Talarico, J.M. (2009). A comparison of dimensional models of emotion.
 - Semerari, A. et al. (2003). How to evaluate metacognitive functioning in psychotherapy? *Clinical Psychology & Psychotherapy, 10*, 238-261.
 - Singer, J.A., Blagov, P., Berry, M. & Oost, K.M. (2013). Self-defining memories, scripts, and the life story. *Memory, 21*(4), 527-543.

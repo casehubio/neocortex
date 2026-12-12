@@ -38,7 +38,7 @@
 **Alternatives:**
 - Free-form insights — more flexible but harder to retrieve and apply
 - Hybrid (structured + free-form context) — more complex prompt, context field adds noise not signal for the consuming LLM
-**Rationale:** The consuming LLM applies conditional rules effectively without needing context/reasoning. Retrieval precision is better with focused text. The +14.3% improvement from arXiv:2603.24639 comes from this format specifically. sourceMemoryIds provides the audit trail. Higher-level meta-observations are a level 2+ concern.
+**Rationale:** The consuming LLM applies conditional rules effectively without needing context/reasoning. Retrieval precision is better with focused text. The +14.3% improvement from arXiv:2603.24639 comes from this format specifically. [CLAIM NOT SUPPORTED BY CITED SOURCE — the paper's +14.3% is failure heuristics over baseline on its Search split; the paper does not attribute it to this format.] sourceMemoryIds provides the audit trail. Higher-level meta-observations are a level 2+ concern.
 **Trade-offs:** Forces all insights into if/then structure; some patterns may not fit neatly — acceptable for level 1
 **Sources:** arXiv:2603.24639 (conditional heuristic format + failure prioritisation), Generative Agents (Park et al. — general reflection architecture, uses free-form not conditional)
 **Exploration:** deep-analysis

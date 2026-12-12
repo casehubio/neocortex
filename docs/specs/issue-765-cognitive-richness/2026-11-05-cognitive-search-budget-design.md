@@ -229,14 +229,14 @@ If future research strengthens these, they can be added to the derivation chain.
 - De Bono, E. (1970). *Lateral Thinking*. Harper & Row. — laterality as distance from problem
 - Charnov, E.L. (1976). Optimal foraging, the marginal value theorem. *Theoretical Population Biology*, 9(2), 129-136. — patch-leaving / convergence
 - Mischel, W. & Shoda, Y. (1995). A cognitive-affective system theory of personality. *Psychological Review*, 102(4), 246-268. — CAPS logistic activation, constraint satisfaction
-- Shoda, Y. & LeeTiernan, S. (2002). What remains invariant? *Personality and Social Psychology Review*, 6(4), 316-325. — CAPS recurrent network settling
+- Shoda, Y., LeeTiernan, S. & Mischel, W. (2002). Personality as a dynamical system: emergence of stability and distinctiveness from intra- and interpersonal interactions. *Personality and Social Psychology Review*, 6(4), 316–325. doi:10.1207/s15327957pspr0604_06. (Corrected against the Crossref record, 2026-12-12: the volume and pages given belong to this paper. No record titled "What remains invariant?" was found.) — CAPS recurrent network settling
 - Frijda, N.H. (1986). *The Emotions*. Cambridge University Press. — control precedence, action readiness
 - Frijda, N.H. (2007). *The Laws of Emotion*. Erlbaum. — control precedence claiming priority
 - Pirolli, P. & Card, S.K. (1999). Information foraging. *Psychological Review*, 106(4), 643-675. — MVT for cognitive search
 - DeYoung, C.G. (2015). Cybernetic Big Five Theory. *Journal of Research in Personality*, 56, 33-58. — Openness as cognitive exploration, dopamine
 - Deci, E.L. & Ryan, R.M. (2000). The "what" and "why" of goal pursuits. *Psychological Inquiry*, 11(4), 227-268. — SDT drive composition
 - Grajzel, K. et al. (2023). The Big Five and divergent thinking: A meta-analysis. *Personality and Individual Differences*. — Openness r=0.20, Extraversion r=0.09
-- Davis, R.N. & Nolen-Hoeksema, S. (1998). Cognitive inflexibility among ruminators. *Cognitive Therapy and Research*, 22(4), 419-432. — perseverative errors, convergence failure
+- Davis, R.N. & Nolen-Hoeksema, S. (2000). Cognitive inflexibility among ruminators and nonruminators. *Cognitive Therapy and Research*, 24(6), 699–711. doi:10.1023/A:1005591412406. (Year, volume and pages corrected against the Crossref record, 2026-12-12.) — perseverative errors, convergence failure
 - Schmidt, A.M. & DeShon, R.P. (2007). What to do? *Journal of Applied Psychology*, 92(4), 928-941. — discrepancy-based resource allocation
 - Louro, M.J., Pieters, R. & Zeelenberg, M. (2007). Dynamics of multiple-goal pursuit. *JPSP*, 93(2), 174-193. — emotion × proximity → effort allocation
 - Krueger, R.F. et al. (2012). Initial construction of a maladaptive personality trait model. *Psychological Medicine*, 42(9), 1879-1890. — PID-5 to Big Five dimensional alignment

@@ -2269,7 +2269,7 @@ evolution early for review.
 - Corr, P.J. (2008). Reinforcement Sensitivity Theory of Personality
 - Carver, C.S. & White, T.L. (1994). BIS/BAS scales
 - Tamada, Y. et al. (2025). Childhood abuse, BIS/BAS, and depression (SEM)
-- Bijttebier, P. et al. (2009). Gray's RST in clinical samples. *Journal of Psychopathology and Behavioral Assessment*
+- Bijttebier, P., Beck, I., Claes, L. & Vandereycken, W. (2009). Gray's Reinforcement Sensitivity Theory as a framework for research on personality–psychopathology associations. *Clinical Psychology Review*, 29, 421–430. doi:10.1016/j.cpr.2009.04.002 (title and venue corrected against the Crossref record, 2026-12-12)
 - Miu, A.C. et al. (2022). Severe trauma and BAS decrease
 
 ### CBT (Beck's Cognitive Model)

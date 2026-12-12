@@ -59,7 +59,9 @@ weight, and (for the agent's own turns) its effective irritation when it spoke.
   the conversation topic set by the host (`setConversationTopic`), the agent's active concerns
   (drive descriptions and active goal names the appraisal participant already gathers), and the
   salience strategy's concern salience when present. A turn is off the point at relevance < 0.15.
-  With nothing to compare against, relevance is unknown and nothing counts as a tangent. Basis:
+  With nothing to compare against, relevance is unknown and nothing counts as a tangent. A repair
+  (an apology) addresses the exchange itself and is never off the point: it neither extends a run of
+  tangents nor costs patience as one (design choice, consistent with its zero provocation). Basis:
   Grice's (1975) maxim of relation for the idea that hearers track whether a contribution is to
   the point; the measure and threshold are design choices.
 - State is per agent and tenant, read through the injected `Clock`, evicted after `maxIdle`
@@ -255,7 +257,7 @@ already has is a conversational cost; the form and every number are design choic
 from the appraisal's novelty check, otherwise 1 − repeat similarity; unknown relevance counts as
 0.5), decaying with a 20-minute time constant. Boredom lowers the relevance check (up to 40 %) and
 damps interest and joy (up to 50 %). Basis: published finding for the definition (Eastwood,
-Frischen, Fenske & Smilek 2012: boredom is the aversive state of wanting but being unable to engage
+Eastwood, Frischen, Fenske & Smilek 2012: boredom is the aversive state of wanting but being unable to engage
 in satisfying activity, tied to failures of attention); the integrator and every size are design
 choices.
 
@@ -369,6 +371,46 @@ quantity counted four times: the response to this event, the state built from ea
 long that state lasts, and how fast patience goes. No quantity receives a facet twice: the anger gain
 and the floor read irritation, not a facet; the reactivity gain applies before the anger gain, to
 the appraised emotion only, and the floor (irritation voiced as anger) does not receive it.
+
+**Other facet-derived terms, off the provocation path (added 2026-12-12 by the citation audit).**
+The table above covers only the provocation path. `CognitiveDerivationEngine` has the following
+further facet terms. Coefficients are read from the code as it stood on 2026-12-12; a term
+`+c` means `+c × (facet − 0.5)`. Source status is from
+[`2026-12-12-citation-audit-2.md`](2026-12-12-citation-audit-2.md) (bib = bibliographic record
+seen; abs = abstract seen; "claim" = the abstract supports the direction). All sizes are design
+choices.
+
+| Method → output | Facets (coefficient) | Cited source and status |
+|---|---|---|
+| `deriveAppraisalWeights` → fearOnsetThreshold | Anxiousness −0.5, Lability −0.15, Depressivity −0.15, Risk Taking +0.2 (on 1 + Jungian and risk-axis terms; clamp [0.5, 1.5]) | Javadoc list (Bar-Haim 2007, Gray & McNaughton 2000, Zuckerman 1994 …): bib; claims not checked |
+| … → urgencyWeight | Lability +0.4, Impulsivity +0.3, Anxiousness +0.2 | Whiteside & Lynam 2001, Cyders & Smith 2008: bib |
+| … → relationshipWeight | Callousness −0.5, Separation Insecurity +0.2, Withdrawal −0.1 | Blair 2005, Downey & Feldman 1996: bib |
+| … → selfStandardsStrictness | Rigid Perfectionism +0.5, Irresponsibility −0.2 | Hewitt & Flett 1991: bib |
+| … → otherStandardsStrictness | Hostility +0.4, Rigid Perfectionism +0.2, Suspiciousness +0.1 | Crick & Dodge 1994, Kuppens et al. 2007: bib |
+| … → positiveReactivity | Anhedonia −0.5, Withdrawal −0.3 | Larsen & Ketelaar 1991, Carver & White 1994: bib |
+| `deriveCapacity` → working-memory span | Impulsivity −0.2, Depressivity −0.1, Distractibility −0.2, Cognitive Perceptual Dysregulation −0.1 | Kofler 2024 (bib; opposite causal direction), Heydarloo 2024 (abs, claim), Nikolin 2021 (abs; d range not in abstract), Martinussen 2005 (bib), Siddi 2017 (bib) |
+| `deriveCapacity` → associative reach | Anxiousness −0.2, Perseveration −0.1 | McCrae & Costa 1989, Gore & Widiger 2013 (bib); Fischer et al. 2026 (abs, claim; the code says "Feng") |
+| `deriveCuriosity` → strategy weights | Withdrawal −0.2 (structural), Impulsivity −0.2 (quality), Risk Taking +0.2 (centrality), Anhedonia −0.15 (all) | Silvia 2006 (bib); others none |
+| `deriveCbrStrategy` | Impulsivity −0.2 on minSimilarity; Risk Taking +60 d, Anhedonia −30 d, Irresponsibility −20 d on decay | Pulcu et al. 2014 (bib), Manning et al. 2014 (bib) |
+| `deriveSocialCognition` → trustRate | Suspiciousness −0.4 | Costa & McCrae 1992 (manual; not confirmed this session) |
+| `deriveGraphStructure` → connectiveBias | Withdrawal −0.2 | McCrae & Costa 1989, Gore & Widiger 2013: bib |
+| `deriveExtractionBias` | Callousness −0.2 and Separation Insecurity +0.15 on relationshipBias; Lability +0.2, Restricted Affectivity −0.2, Cognitive Perceptual Dysregulation −0.1 on affectSensitivity | Blair 2005 (bib), Mikulincer & Shaver 2003 (bib), Trevisan et al. 2019 (abs, number confirmed; mapping to the facet is a design choice), Ozdemir et al. 2025 (abs; k = 3 not in abstract) |
+| `deriveRegulationDefaults` | Lability −0.2, Depressivity −0.1, Rigid Perfectionism −0.1, Restricted Affectivity −0.15 on reappraisal; Restricted Affectivity +0.2 on suppression; Callousness −0.3, Withdrawal −0.2, Separation Insecurity −0.1 on social regulation | Joormann & Gotlib 2010 (bib), Vois, Damian & Negru-Subtirica 2026 (abs, claim: group level only; the code says "J. Personality 2026"), Read et al. 2018 (bib), Preece et al. 2023 (bib), Gross & John 2003 (bib) |
+| `deriveCopingDefaults` | Big Five composites built from facets; Irresponsibility +0.2 on disengagement | Connor-Smith & Flachsbart 2007: bib |
+| `deriveRecurringThoughtConfig` → thresholds (lower = more) | Depressivity −0.1 on rumination; Perseveration −0.15, Rigid Perfectionism −0.1, Separation Insecurity −0.1 on fixation | Nolen-Hoeksema 1991, Davis & Nolen-Hoeksema 2000, Xie et al. 2019 (abs; k = 12 not in abstract): bib; Separation Insecurity is a design choice |
+| `deriveHabitDefaults` | Impulsivity −10 on habitThreshold (clamp [3, 20]); Anxiousness +0.4 on arousalOnset | **no citation** |
+| `deriveRewardProfile` | feedbackSpeed: Impulsivity +0.3, Rigid Perfectionism −0.2, Risk Taking +0.2; noveltyDemand: Risk Taking +0.3, Impulsivity +0.2, Withdrawal −0.3, Anxiousness −0.2; masterySatisfaction: Rigid Perfectionism +0.3, Perseveration +0.2, Impulsivity −0.2 (on axis bases, clamp [0, 1], then bucketed) | **no citation** |
+| `deriveBeliefResistanceFactor` | base 0.3; Rigid Perfectionism +0.4, Perseveration +0.3, Suspiciousness +0.2; clamp [0.1, 0.6] | **no citation**; not in the `1 + Σ`, [0.5, 1.5] form |
+| `deriveChannelModulationDefaults` | "openness" composite (1 − Withdrawal, 1 − Intimacy Avoidance, 1 − Suspiciousness) and "conscientiousness" composite (rule axis, 1 − Impulsivity), Anxiousness; coefficients 0.06–0.10 added to defaults | **no citation** |
+| `deriveSearchBudgetDefaults` | Anhedonia +0.15 depth midpoint; Perseveration +0.15 laterality, −0.1 convergence; Rigid Perfectionism −0.1 convergence, +0.1 laterality; Distractibility +0.15 depth, +0.1 breadth steepness; Eccentricity −0.1 laterality, +0.1 breadth steepness; Deceitfulness −0.1 laterality and depth; Cognitive Perceptual Dysregulation +0.1 depth | Pillny et al. 2026 (abs, g = −0.28 confirmed), Chamberlain 2006, Esterman et al. 2014, Carson et al. 2003, Wang et al. 2018, Guralnik et al. 2000 (bib); Bereczkei 2014 not found (2017 book found) |
+| `derivePoolConfig` → maxEffort | Anhedonia −3, Depressivity −2, Rigid Perfectionism +3, Distractibility −2, Irresponsibility −3 (rounded) | Wen et al. 2024, Philp et al. 2012, Esterman & Rothlein 2019, Credé et al. 2017 (bib); Pillny 2026 (abs) |
+| `deriveExpressionStyles` | categorical (facet high/low combinations, not coefficients) | McAdams 2001, Paulhus & Williams 2002, Mischel & Shoda 1995, Krueger et al. 2012, Patrick et al. 2009 (bib); Costa & McCrae 1992 not confirmed |
+
+The urgency and other-standards rows repeat the "Appraisal" row of the table above (they act only
+through the prompt, with a real model) and are listed here for their sources; the other rows are off
+the provocation path, so none adds a second application there. Suspiciousness, Rigid Perfectionism and Perseveration each appear in several processes, but
+in different ones. The four **no citation** rows have no source; the owner should decide whether
+they are labelled "design choice" in the code.
 
 **Diagnosis of the convergence (trace: `SustainedProvocationTraceTest`, `-Dtrace=true`).** The
 states differ by personality in the expected direction: irritation at the 5th insult hostile-labile

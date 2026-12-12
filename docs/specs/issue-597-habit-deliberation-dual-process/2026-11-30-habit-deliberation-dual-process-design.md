@@ -325,7 +325,7 @@ Four limitations identified during review require empirical validation:
 
 - Daw, N.D., Niv, Y. & Dayan, P. (2005). Uncertainty-based competition between prefrontal and dorsolateral striatal systems for behavioral control. *Nature Neuroscience*, 8(12), 1704-1711.
 - Lee, S.W., Shimojo, S. & O'Doherty, J.P. (2014). Neural computations underlying arbitration between model-based and model-free learning. *Neuron*, 81(3), 687-699.
-- Moskovitz, T. et al. (2024). The minimum description length principle for online continual learning (MDL-C). *arXiv:2211.07036*.
+- Moskovitz, T., Miller, K., Sahani, M. & Botvinick, M. M. (2022). A unified theory of dual-process control. *arXiv:2211.07036*. (Title, authors and year corrected against the arXiv record, 2026-12-12; the earlier title "The minimum description length principle for online continual learning" is not this paper's. The abstract describes minimising the description length of the agent's own behaviour; the model is called MDL-C in the full text.)
 - Wood, W. & Neal, D.T. (2007). A new look at habits and the habit-goal interface. *Psychological Review*, 114(4), 843-863.
 - Wood, W. & Rünger, D. (2016). Psychology of habit. *Annual Review of Psychology*, 67, 289-314.
 - Adriaanse, M.A. et al. (2011). Breaking habits with implementation intentions. *Journal of Experimental Social Psychology*, 47(2), 502-507.

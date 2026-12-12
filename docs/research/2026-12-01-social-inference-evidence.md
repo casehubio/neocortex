@@ -83,7 +83,7 @@ What this settles: a faithful player's accusation, vote or defence is a judgemen
 | Phillips, L. D., & Edwards, W. (1966). Conservatism in a simple probability inference task. *Journal of Experimental Psychology*, 72(3), 346–354 | Abstract | **Direction and form**: conservatism was unaffected by prior probabilities, constant over the amount of data, and *smaller* when each datum was less diagnostic; estimates were most nearly Bayesian on a log-odds scale. Implication: humans read weak cues (LR near 1) almost as Bayes would and under-weight strong ones. The module has no strength-dependent conservatism; this is a candidate parameter, not added |
 | Nickerson, R. S. (1998). Confirmation bias: a ubiquitous phenomenon in many guises. *Review of General Psychology*, 2(2), 175–220 | Abstract | **Direction**: evidence is sought and read in ways partial to the belief held |
 | Rabin, M., & Schrag, J. L. (1999). First impressions matter: a model of confirmatory bias. *Quarterly Journal of Economics*, 114(1), 37–82 | Abstract | **Form** (theirs, not used): ambiguous evidence misread as confirming; can lead to near-certain false belief |
-| Asch, S. E. (1946). Forming impressions of personality | Secondary only | **Direction**: order of trait words changes the impression (primacy). The paper itself was not returned |
+| Asch, S. E. (1946). Forming impressions of personality. *Journal of Abnormal and Social Psychology*, 41(3), 258–290. DOI 10.1037/h0055756 (OpenAlex bibliographic record, seen 2026-12-12) | Secondary only (record seen; text not read) | **Direction**: order of trait words changes the impression (primacy). The paper itself was not returned |
 | Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire (AIHQ). DOI 10.1080/13546800600787854 | Abstract-level | **Direction**: hostile attributions relate to paranoia most consistently for ambiguous situations |
 | Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13(6), 675–682 | Metadata and abstract; the asymmetry principle via a secondary source (Poortinga & Pidgeon 2004) | **Direction**: trust is easier to destroy than to build |
 
@@ -109,7 +109,7 @@ What this settles: a faithful player's accusation, vote or defence is a judgemen
 - A JSAI 2017 log analysis of One Night Werewolf (100 games, 10 participants): found, in Japanese, not read.
 - An LLM Werewolf paper reporting non-seer roles "roughly 50%" correct: language models, not humans; not used.
 - In-group trust and hostile-attribution literature beyond Combs et al.: not searched in this task.
-- Grether (1980) as a source for separate weights on likelihood and prior: still unchecked (see the citation audit).
+- Grether (1980) as a source for separate weights on likelihood and prior: the paper exists (Grether, D. M. (1980). Bayes rule as a descriptive model: the representativeness heuristic. *Quarterly Journal of Economics*, 95(3), 537ff. DOI 10.2307/1885092; bibliographic record only). The claim was not checked against its text.
 
 ## 4. What changed
 
