@@ -127,6 +127,10 @@ public class ContradictionResolutionPhase implements ConsolidationPhase {
                     if (tryLlmResolution(cluster, edges, tenantId)) {
                         resolved++;
                     }
+                } else {
+                    if (fallbackConfidenceResolution(cluster, edges, tenantId)) {
+                        resolved++;
+                    }
                 }
             }
         }

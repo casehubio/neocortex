@@ -3,13 +3,13 @@ package io.casehub.neocortex.mindmap.intelligence.consolidation;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapEdge;
+import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
-import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
-import io.casehub.platform.agent.session.SessionPipeline;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
+import io.casehub.platform.agent.session.SessionPipeline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -99,21 +99,27 @@ class ContradictionResolutionPhaseTest {
     }
 
     @Test
-    void noSessionPipeline_leavesNonMechanicalContradictions() {
+    void noSessionPipeline_resolvesViaConfidenceFallback() {
         String darwin = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
         String placeA = store.addNode(NodeInput.of("Shrewsbury", sgId), TENANT);
         String placeB = store.addNode(NodeInput.of("Mount House", sgId), TENANT);
 
         store.addEdge(EdgeInput.of(darwin, placeA, "born-at")
-            .withConfidence(Confidence.stated(0.9, NOW)), TENANT);
+                               .withConfidence(Confidence.stated(0.9, NOW)), TENANT);
         store.addEdge(EdgeInput.of(darwin, placeB, "born-at")
-            .withConfidence(Confidence.stated(0.8, NOW)), TENANT);
+                               .withConfidence(Confidence.stated(0.8, NOW)), TENANT);
 
         int pre = MindMapAnalyzer.contradictions(store, sgId, TENANT).size();
-        phase.run(TENANT, List.of());
-        int post = MindMapAnalyzer.contradictions(store, sgId, TENANT).size();
+        assertThat(pre).as("pre-resolution contradictions").isEqualTo(1);
 
-        assertThat(post).isEqualTo(pre);
+        phase.run(TENANT, List.of());
+
+        int post = MindMapAnalyzer.contradictions(store, sgId, TENANT).size();
+        assertThat(post).as("confidence fallback resolves singleton contradiction").isEqualTo(0);
+
+        List<MindMapEdge> remaining = store.neighbors(darwin, "born-at", TENANT);
+        assertThat(remaining).hasSize(1);
+        assertThat(remaining.getFirst().targetNodeId()).isEqualTo(placeA);
     }
 
     // --- Layer 2: LLM resolution tests ---

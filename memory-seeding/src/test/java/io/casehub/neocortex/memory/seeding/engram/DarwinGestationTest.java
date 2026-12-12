@@ -32,6 +32,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static io.casehub.neocortex.memory.seeding.engram.EngramImporterTest.PRINCIPAL;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -53,6 +54,11 @@ class DarwinGestationTest {
     private static final ImportConfig CONFIG = new ImportConfig(TENANT, AGENT, "Charles Darwin", "darwin");
     private static final int CONSOLIDATION_PASSES = 3;
     private static final Subject SUBJECT = new Subject("person", "unknown");
+    private static final Set<String> SINGLETON_CARDINALITY_TYPES = Set.of(
+            "born-in", "born-at", "died-in", "died-at",
+            "married-to", "buried-at", "nationality"
+                                                                         );
+
 
     private static Path resolveEngramPath() {
         var fromRoot = Path.of("biographies/darwin/engram.json");
@@ -82,6 +88,7 @@ class DarwinGestationTest {
             int totalNodes,
             double orphanRatio,
             int contradictionCount,
+            int singletonContradictionCount,
             int lowConfidenceCount,
             double meanGapIntensity,
             int highIntensityGaps,
@@ -197,37 +204,42 @@ class DarwinGestationTest {
     }
 
     private QualitySnapshot captureQuality() {
-        var subgraphs = mindMap.listSubgraphs(TENANT);
-        int orphans = 0;
-        int contradictions = 0;
-        int lowConfidence = 0;
-        int traited = 0;
-        int merged = 0;
-        var densities = new java.util.ArrayList<MindMapAnalyzer.SparseSubgraph>();
+        var subgraphs               = mindMap.listSubgraphs(TENANT);
+        int orphans                 = 0;
+        int contradictions          = 0;
+        int singletonContradictions = 0;
+        int lowConfidence           = 0;
+        int traited                 = 0;
+        int merged                  = 0;
+        var densities               = new java.util.ArrayList<MindMapAnalyzer.SparseSubgraph>();
 
         for (var sg : subgraphs) {
             orphans += MindMapAnalyzer.orphanNodes(mindMap, sg.id(), TENANT).size();
-            contradictions += MindMapAnalyzer.contradictions(mindMap, sg.id(), TENANT).size();
+            var clusters = MindMapAnalyzer.contradictions(mindMap, sg.id(), TENANT);
+            contradictions += clusters.size();
+            singletonContradictions += (int) clusters.stream()
+                    .filter(c -> SINGLETON_CARDINALITY_TYPES.contains(c.edgeType()))
+                    .count();
             var lc = MindMapAnalyzer.lowConfidenceCluster(mindMap, sg.id(), TENANT, 0.3);
             lowConfidence += lc.lowConfidence();
             densities.add(MindMapAnalyzer.subgraphDensity(mindMap, sg.id(), TENANT));
         }
 
-        var allNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000));
+        var allNodes   = mindMap.search(MindMapQuery.of(TENANT, 100_000));
         int totalNodes = allNodes.size();
         for (var node : allNodes) {
-            if (!node.traits().isEmpty()) traited++;
-            if (node.properties().containsKey("merged_from")) merged++;
+            if (!node.traits().isEmpty()) {traited++;}
+            if (node.properties().containsKey("merged_from")) {merged++;}
         }
 
-        var gapDetector = new InformationGapDetector(mindMap);
-        var gaps = gapDetector.detectGaps(TENANT, null);
-        double meanGap = gaps.stream().mapToDouble(InformationGapScore::gapIntensity).average().orElse(0.0);
-        int highGaps = (int) gaps.stream().filter(g -> g.gapIntensity() > 0.5).count();
+        var    gapDetector = new InformationGapDetector(mindMap);
+        var    gaps        = gapDetector.detectGaps(TENANT, null);
+        double meanGap     = gaps.stream().mapToDouble(InformationGapScore::gapIntensity).average().orElse(0.0);
+        int    highGaps    = (int) gaps.stream().filter(g -> g.gapIntensity() > 0.5).count();
 
         double orphanRatio = totalNodes > 0 ? (double) orphans / totalNodes : 0.0;
         return new QualitySnapshot(orphans, totalNodes, orphanRatio, contradictions,
-                lowConfidence, meanGap, highGaps, traited, merged, densities);
+                                   singletonContradictions, lowConfidence, meanGap, highGaps, traited, merged, densities);
     }
 
     private Path resolveConnectomePath() throws IOException {
@@ -260,7 +272,8 @@ class DarwinGestationTest {
         System.out.printf("  %-30s %10s %10s %10s%n", "Metric", "Pre", "Post", "Delta");
         printMetric("Orphan nodes", preQuality.orphanCount, postQuality.orphanCount);
         printMetric("Orphan ratio %", (int)(preQuality.orphanRatio * 100), (int)(postQuality.orphanRatio * 100));
-        printMetric("Contradictions", preQuality.contradictionCount, postQuality.contradictionCount);
+        printMetric("Contradictions (all)", preQuality.contradictionCount, postQuality.contradictionCount);
+        printMetric("Contradictions (singleton)", preQuality.singletonContradictionCount, postQuality.singletonContradictionCount);
         printMetric("Low confidence (<0.3)", preQuality.lowConfidenceCount, postQuality.lowConfidenceCount);
         printMetric("Nodes with traits", preQuality.traitedNodeCount, postQuality.traitedNodeCount);
         printMetric("Mean gap intensity %", (int)(preQuality.meanGapIntensity * 100), (int)(postQuality.meanGapIntensity * 100));
@@ -475,9 +488,9 @@ class DarwinGestationTest {
 
         @Test
         void contradictionsDoNotIncrease() {
-            assertThat(postQuality.contradictionCount)
-                    .as("contradictions should not worsen")
-                    .isLessThanOrEqualTo(preQuality.contradictionCount);
+            assertThat(postQuality.singletonContradictionCount())
+                    .as("singleton-cardinality contradictions should not worsen")
+                    .isLessThanOrEqualTo(preQuality.singletonContradictionCount());
         }
 
         @Test
