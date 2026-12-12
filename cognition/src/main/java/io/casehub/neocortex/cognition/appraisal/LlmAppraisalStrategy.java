@@ -105,7 +105,7 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
                 "<tendency>": "<what the tendency is directed at>"
               }
             }
-            action_targets: for each Frijda action tendency that fires, name what it is \
+            action_targets: for each action tendency that fires, name what it is \
             directed at. Keys are lowercase tendency names (approach, avoidance, attending, \
             rejection, antagonism, interruption, submission, dominance). Only include \
             tendencies that are relevant. Example: {"approach": "the discovery", \
@@ -179,7 +179,7 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
         var dimsNode = root.path("dimensions");
         if (dimsNode.isMissingNode() || !dimsNode.isObject()) {
             return new AppraisalResult(List.of(), List.of(),
-                    updateHabituation(context, 1.0), narrative);
+                    updateHabituation(context, null), narrative);
         }
 
         var dims = parseDimensions(dimsNode);
@@ -190,17 +190,17 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
         var tendencies = EmotionMapper.mapTendencies(secResults);
         tendencies = applyTargets(tendencies, root.path("action_targets"));
 
-        double novelty = dims.getOrDefault(SecDimensions.NOVELTY, 1.0);
-        var habituation = updateHabituation(context, novelty);
+        // An absent novelty is absent: the observation is counted, no novelty score is written (A6). It was
+        // recorded as 1.0 here while EmotionMapper read the same absence as 0.0.
+        var habituation = updateHabituation(context, dims.get(SecDimensions.NOVELTY));
 
         return new AppraisalResult(emotions, tendencies, habituation, narrative, dims);
     }
 
-    private static HabituationState updateHabituation(AppraisalContext context, double novelty) {
+    private static HabituationState updateHabituation(AppraisalContext context, @Nullable Double novelty) {
         var hash = normalizedHash(context.situation().narrative());
-        return context.habituation() != null
-               ? context.habituation().withObservation(hash, novelty)
-               : HabituationState.empty().withObservation(hash, novelty);
+        var prior = context.habituation() != null ? context.habituation() : HabituationState.empty();
+        return novelty != null ? prior.withObservation(hash, novelty) : prior.withObservation(hash);
     }
 
     private static final java.util.Set<String> STOP_WORDS = java.util.Set.of(

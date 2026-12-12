@@ -254,7 +254,7 @@ class BehavioralSynthesisPhaseTest {
                                                  new ClassificationResult(List.of(new SituationActivation("reward", 0.8)));
         var emotionPhase = new BehavioralSynthesisPhase(store, emotionEngine, classifier, 20);
 
-        store.addNode(NodeInput.of("OCC emotion: FEAR", cognitiveSubgraphId)
+        store.addNode(NodeInput.of("Emotion: FEAR", cognitiveSubgraphId)
                                .withProperties(Map.of(
                                        "source-memory-id", "mem-e1",
                                        "agent-id", AGENT,

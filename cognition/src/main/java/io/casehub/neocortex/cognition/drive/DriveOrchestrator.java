@@ -165,6 +165,7 @@ public class DriveOrchestrator {
                                           Map<DriveAxis, Double> modulation,
                                           @Nullable Map<DriveAxis, String> descriptions) {
         var key = agentId + ":" + tenantId;
+        lastTickTimes.put(key, clock.instant());
         pendingAppraisalModulations.merge(key, new EnumMap<>(modulation), (existing, incoming) -> {
             var merged = new EnumMap<DriveAxis, Double>(DriveAxis.class);
             merged.putAll(existing);
@@ -281,6 +282,17 @@ public class DriveOrchestrator {
             if (snapshot.lastTick() != null) {lastTickTimes.put(key, snapshot.lastTick());}
             return null;
         });
+    }
+
+    /**
+     * The agent is active: its core ticked, or one of this orchestrator's writers was called. Idle eviction
+     * is measured from the last activity, not only from the last call to {@code tick}: state written through
+     * another entry point, or held for an agent whose core keeps ticking while this orchestrator's own tick is
+     * not called (it is gated, or host-called), is not evicted because another agent's ticks triggered an
+     * eviction pass (A15, the same defect class as the appraisal and interaction-ledger eviction).
+     */
+    public void noteActivity(String agentId, String tenantId) {
+        lastTickTimes.put(agentId + ":" + tenantId, clock.instant());
     }
 
     public void evictIdle(java.time.Duration maxIdle) {

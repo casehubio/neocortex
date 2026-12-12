@@ -17,6 +17,4 @@ public interface DriveAdaptationConfig {
     @WithDefault("1.0")
     double maxIntensity();
 
-    @WithDefault("20")
-    int maxPerPass();
 }

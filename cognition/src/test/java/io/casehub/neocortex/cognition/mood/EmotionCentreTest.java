@@ -31,6 +31,27 @@ class EmotionCentreTest {
         }
     }
 
+    /**
+     * SignalTraceTest's betrayal tick: the dominant but milder REPROACH coped to zero beside a harsher FEAR.
+     * Taking the change in the mean moved pleasure toward FEAR (further down); the contract is that the
+     * shift only takes back REPROACH's own contribution, so on every axis it is opposite in sign to
+     * REPROACH's PAD and no larger than its contribution.
+     */
+    @Test
+    void regulatingAMilderDominantEmotionNeverPushesTheSignalFurtherIntoItsOwnDirection() {
+        var reproach = e(EmotionType.REPROACH, 0.64);
+        var emotions = List.of(reproach, e(EmotionType.FEAR, 0.5), e(EmotionType.DISTRESS, 0.3));
+        double total = emotions.stream().mapToDouble(CognitiveEmotion::intensity).sum();
+        var shift = EmotionCentre.shiftWhenRegulated(emotions, EmotionType.REPROACH, 0.0);
+        double[] pad = {reproach.pad().pleasure(), reproach.pad().arousal(), reproach.pad().dominance()};
+        for (int axis = 0; axis < 3; axis++) {
+            assertThat(shift[axis] * pad[axis]).as("axis %d moves opposite to the regulated emotion", axis).isLessThanOrEqualTo(0.0);
+            assertThat(Math.abs(shift[axis])).as("axis %d at most its contribution", axis)
+                    .isLessThanOrEqualTo(reproach.intensity() * Math.abs(pad[axis]) / total + 1e-12);
+        }
+        assertThat(shift[0]).isPositive();
+    }
+
     @Test
     void regulatingTheOnlyEmotionAwayTakesBackExactlyWhatItAdded() {
         var emotions = List.of(e(EmotionType.ANGER, 0.9));

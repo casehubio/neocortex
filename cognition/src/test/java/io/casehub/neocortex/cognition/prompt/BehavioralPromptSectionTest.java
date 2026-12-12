@@ -30,6 +30,27 @@ class BehavioralPromptSectionTest {
         context = new CognitionRenderContext("agent1", "t1", null);
     }
 
+    /** A9: an attractor's node name joins two CAPS ids; the prompt describes them, it does not print them. */
+    @Test
+    void anAttractorIsDescribedNotPrintedAsItsIdentifiers() {
+        var sgId = store.createSubgraph(new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("situation_selection-social_threat", sgId)
+            .withTraits(Set.of("CapsGenerated"))
+            .withProperties(Map.of("caps-node-id", "situation_selection", "dominant-input", "social_threat",
+                                   "category", "regulation", "strength", "0.5", "agent-id", "agent1",
+                                   "source-count", "3", "source-names", "the insult")), "t1");
+        var plain = section.render(context);
+        assertThat(plain).doesNotContain("situation_selection").doesNotContain("social_threat").doesNotContain("_");
+        var described = new BehavioralPromptSection(store, null, null, null, null, null,
+                io.casehub.neocortex.cognition.habit.HabitConfig.defaults(), null,
+                Map.of("situation_selection", "keeping away from situations like this",
+                       "social_threat", "Public humiliation or being mocked in front of others")::get)
+                .render(context);
+        assertThat(described).contains("keeping away from situations like this")
+                             .contains("public humiliation or being mocked in front of others")
+                             .doesNotContain("situation selection");
+    }
+
     @Test
     void returnsNullWhenNoAttractors() {
         assertThat(section.render(context)).isNull();
@@ -71,7 +92,7 @@ class BehavioralPromptSectionTest {
             "t1");
 
         var rendered = section.render(context);
-        assertThat(rendered).contains("cautious_approach").doesNotContain("stale label");
+        assertThat(rendered).contains("cautious approach").doesNotContain("stale label").doesNotContain("cautious_approach");
     }
 
     @Test
@@ -520,12 +541,12 @@ class BehavioralPromptSectionTest {
         assertThat(rendered)
                 .as("Mid-tier approach-avoidance attractors must not be dropped")
                 .contains("withdraw")
-                .contains("proximity_seek");
+                .contains("proximity seek");
         assertThat(rendered)
                 .as("All six above-threshold attractors should render")
-                .contains("co_regulation")
-                .contains("cautious_approach")
-                .contains("emotional_regulation")
+                .contains("co regulation")
+                .contains("cautious approach")
+                .contains("emotional regulation")
                 .contains("hypervigilance");
     }
 

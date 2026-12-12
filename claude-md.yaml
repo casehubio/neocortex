@@ -113,6 +113,14 @@ critical_gotchas:
   consolidation and memory hygiene have nothing to work on. See consumer-guide §What a host must call.'
 - '**Run `PipelineFlowTest` after wiring changes.** It fails when a manifest capability is enabled but unwired, when a
   value stops flowing between subsystems, or when a type has two default producers.'
+- '**No default `SituationClassifier`.** Behavioural synthesis and per-tick CAPS situations need one: put `caps-llm-classifier`
+  on the classpath (factory) or pass one to the builder. Without it the manifest reports `behavioral` and `caps-situations`
+  as not wired. There is deliberately no keyword default.'
+- '**Character drives are host-seeded.** Neocortex writes no `drive-intensity`, `personality-facet`, `attachment-style` or
+  `relational-schema` nodes; without host-seeded `drive-intensity` nodes the character-drive readers and five derivation
+  phases do nothing. See consumer-guide §What a host must call.'
+- '**`-Dsurefire.rerunFailingTestsCount=0` has no effect.** The parent POM sets `rerunFailingTestsCount` to 2 in the plugin
+  configuration, which wins over the user property: a failing test is run three times.'
 - '**Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.'
 repo_key: neocortex
 project_type: java

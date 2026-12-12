@@ -168,7 +168,9 @@ public class RecurringThoughtScorer {
             var counts = habituation.observationCounts();
             var novelties = habituation.noveltyScores();
             for (var entry : counts.entrySet()) {
-                if (entry.getValue() > 5 && novelties.getOrDefault(entry.getKey(), 1.0) > 0.3) {
+                // a stimulus with no recorded novelty (the appraisal left the check out) is no evidence of
+                // staying novel under repetition (absent is absent)
+                if (entry.getValue() > 5 && novelties.getOrDefault(entry.getKey(), 0.0) > 0.3) {
                     inSession = 1.0;
                     break;
                 }

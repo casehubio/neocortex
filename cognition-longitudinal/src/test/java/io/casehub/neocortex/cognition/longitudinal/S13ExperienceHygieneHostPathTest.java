@@ -1,6 +1,5 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -11,9 +10,21 @@ import org.junit.jupiter.api.extension.ExtendWith;
 @ExtendWith(HostPath.class)
 class S13ExperienceHygieneHostPathTest extends S13ExperienceHygieneTest {
 
-    /** Attributed by ablation: passes with -Dlongitudinal.host.without=cognitive-profile. On the host path DomainActivation is wired and the builder registers its experience reader with a 7-day window (DomainActivationParticipant.DEFAULT_WINDOW), so hygiene retires nothing younger than a week. The assertion is kept in {@link S13ExperienceHygieneTest#overAWeekTheCurrentExperiencesLevelOff} and still runs on the hand-built path. */
+    /**
+     * A13, restated for the host path from the documented rule (cognitive-model rationale §9.6, reader table):
+     * on the host path DomainActivation is wired, and its participant reads the agent's experiences of the last
+     * seven days (DomainActivationParticipant.DEFAULT_WINDOW, the query's since); the builder registers that
+     * window as a reader, and hygiene retires nothing a reader can still read. The run spans exactly one week,
+     * so every experience is inside the window and none may be retired. The window equals what the reader
+     * queries (it does not over-claim), so this is the expected host-path outcome, not a defect. The
+     * hand-built expectation (fewer than half kept) still runs in {@link S13ExperienceHygieneTest}.
+     */
     @Override
     @Test
-    @Disabled("FINDING (host path): after a week all 1008 experiences are kept (expected fewer than 504); hygiene retires none.")
-    void overAWeekTheCurrentExperiencesLevelOff() {super.overAWeekTheCurrentExperiencesLevelOff();}
+    void overAWeekTheCurrentExperiencesLevelOff() {
+        int week = 7 * 24 * 6;
+        org.assertj.core.api.Assertions.assertThat(longOff.finalCount()).isEqualTo(week);
+        org.assertj.core.api.Assertions.assertThat(longOn.retired()).as("inside the domain-activation window").isZero();
+        org.assertj.core.api.Assertions.assertThat(longOn.finalCount()).isEqualTo(week);
+    }
 }

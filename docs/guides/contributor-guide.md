@@ -1867,7 +1867,6 @@ The same properties drive the Quarkus and Spring Boot modules.
 | `casehub.drive-adaptation.arousal-weight` | `0.3` | Arousal contribution to drive updates |
 | `casehub.drive-adaptation.min-intensity` | `0.1` | Minimum drive intensity floor |
 | `casehub.drive-adaptation.max-intensity` | `1.0` | Maximum drive intensity ceiling |
-| `casehub.drive-adaptation.max-per-pass` | `20` | Maximum drive updates per adaptation pass |
 
 ### Cognition — Needs Pyramid (cognition)
 

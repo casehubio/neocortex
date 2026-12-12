@@ -161,7 +161,7 @@ public class CopingGenerationPhase {
 
         sb.append("Situation narrative:\n").append(state.interpretationNarrative()).append("\n\n");
 
-        sb.append("SEC dimensions:\n");
+        sb.append("Appraisal dimensions:\n");
         double controllability = state.secDimensions().getOrDefault(SecDimensions.CONTROLLABILITY, 0.5);
         double adjustability = state.secDimensions().getOrDefault(SecDimensions.ADJUSTABILITY, 0.5);
         sb.append("  controllability: ").append(String.format("%.2f", controllability));

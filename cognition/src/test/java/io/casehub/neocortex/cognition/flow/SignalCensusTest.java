@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -63,8 +64,6 @@ class SignalCensusTest {
                 "read by MemoryCoverageDimension through a String[] DOMAINS list the census cannot follow; written only by the engram import (memory-seeding)");
         ALLOW.put("domain-written-unread:solution",
                 "CbrCaseEntry.DOMAIN (memory-api): generic CBR entry helper; nothing in the cognitive modules writes it either (CbrCaseEntry has no caller) — dead in scope, owner decision pending");
-        ALLOW.put("domain-read-unwritten:belief",
-                "GoalProposalOrchestrator queries MemoryDomain(\"belief\") for goal formation; no cognitive module writes that domain (beliefs live as MindMap nodes), so the list is always empty unless a host writes it — owner decision pending");
         ALLOW.put("domain-unused:concern",
                 "AppraisalTickParticipant builds transient Memory objects in this domain for the appraisal's concern list; never stored or queried by design");
         ALLOW.put("domain-unused:strategy-learning",
@@ -87,13 +86,13 @@ class SignalCensusTest {
         ALLOW.put("kind-written-unread:synthetic-seed",
                 "marks cold-start seeded goal nodes (SyntheticGraphWriter); provenance only");
         ALLOW.put("kind-read-unwritten:drive-intensity",
-                "read by MindMapDriveSource, AppraisalTickParticipant (concerns), CharacterDrivePromptSection, NeedsPyramidPromptSection, CognitionObservationBuilder, DriveAdaptationPhase (updates existing nodes only) and five mindmap-intelligence phases; no main code or seeding data in any module writes such a node — only tests do. Either a host obligation nobody documents or a missing writer — owner decision pending");
+                "host-seeded character drives (consumer guide §What a host must call): read by MindMapDriveSource, AppraisalTickParticipant (concerns), CharacterDrivePromptSection, NeedsPyramidPromptSection, CognitionObservationBuilder, DriveAdaptationPhase (updates existing nodes only) and five mindmap-intelligence phases. Neocortex has no character-drive source; its four drive axes already reach appraisal through the drive profile and would count twice as nodes");
         ALLOW.put("kind-read-unwritten:relational-schema",
-                "read by OtherModelDerivationPhase and DriveDescriptionGenerationPhase; no deterministic writer — present only if an LLM extraction (MindMapExtractor) or seeding data names this kind. The core's relational schema is per-agent state, not a node. Owner decision pending");
+                "read by OtherModelDerivationPhase and DriveDescriptionGenerationPhase; no deterministic writer — present only if an LLM extraction (MindMapExtractor) or seeding data names this kind. The core writes its relational schema as person-subgraph overlay nodes (RelationalSchemaWriter), which these readers do not read; both readers run only with host drive-intensity nodes. Host-seeded (consumer guide §What a host must call)");
         ALLOW.put("kind-read-unwritten:personality-facet",
-                "read by DriveDescriptionGenerationPhase; no deterministic writer (only LLM extraction or seeding data). Owner decision pending");
+                "read by DriveDescriptionGenerationPhase; no deterministic writer (only LLM extraction or seeding data). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
         ALLOW.put("kind-read-unwritten:attachment-style",
-                "read by DriveDescriptionGenerationPhase; no deterministic writer (seeding writes the property personality-attachment-style, not this kind). Owner decision pending");
+                "read by DriveDescriptionGenerationPhase; no deterministic writer (seeding writes the property personality-attachment-style, not this kind). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
 
         // ── config keys read by code but not in cognitive-pipeline-defaults.properties (prefix match) ──
         String storage = "storage/backend tuning owned by its module, not cognitive pipeline defaults";
@@ -101,15 +100,6 @@ class SignalCensusTest {
         ALLOW.put("config-undocumented:casehub.memory.", storage);
         ALLOW.put("config-undocumented:casehub.mindmap.sqlite.", storage);
         ALLOW.put("config-undocumented:casehub.cognitive.", "cognitive-index runtime housekeeping (profile/rules dirs, eviction scan), not model constants");
-        ALLOW.put("config-undocumented:casehub.mindmap.attention.", "documentation gap: attention mediator constants, unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.mindmap.consolidation.", "documentation gap: scheduler interval/starvation/significance and some phase keys (graduation embedding/keyword, contradiction, edge-inference embedding) unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.mindmap.schema-discovery.", "documentation gap: schema discovery thresholds unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.caps.classification.", "documentation gap: CAPS LLM classifier and CBR cache keys unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.cognition.retrieval-modulation.", "documentation gap: retrieval modulation switches and weights unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.cognition.relationship.", "documentation gap: relationship scheduler interval and subgraph — owner to document");
-        ALLOW.put("config-undocumented:casehub.cognition.hygiene-adaptation.", "documentation gap: cbr-min-similarity and stability-threshold missing from the hygiene adaptation section");
-        ALLOW.put("config-undocumented:casehub.drive-adaptation.", "documentation gap: drive adaptation mapping unlabelled — owner to document");
-        ALLOW.put("config-undocumented:casehub.needs-pyramid.", "documentation gap: needs pyramid mapping unlabelled — owner to document");
 
         // ── CognitionCore.configure* not called by builder or factory: host-called (asserted in the guide) ──
         ALLOW.put("host-configure:configureBehavioralSynthesis",
@@ -467,14 +457,49 @@ class SignalCensusTest {
             }
             Matcher mm = mapping.matcher(text);
             if (mm.find()) {
-                Matcher me = method.matcher(text);
+                // nested group interfaces: a method returning one contributes its keys under the method's name
+                Map<String, String> groups = new HashMap<>();
+                String top = text.substring(text.indexOf('{', mm.end()) + 1);
+                Matcher gi = Pattern.compile("\\binterface\\s+(\\w+)\\s*\\{").matcher(top);
+                StringBuilder outer = new StringBuilder();
+                int from = 0;
+                while (gi.find(from)) {
+                    int open = gi.end() - 1, depth = 0, close = open;
+                    for (int i = open; i < top.length(); i++) {
+                        if (top.charAt(i) == '{') depth++;
+                        else if (top.charAt(i) == '}' && --depth == 0) {close = i; break;}
+                    }
+                    groups.put(gi.group(1), top.substring(open + 1, close));
+                    outer.append(top, from, gi.start());
+                    from = close + 1;
+                }
+                outer.append(top.substring(from));
+                Pattern returning = Pattern.compile("(?:@WithName\\(\"([^\"]+)\"\\)\\s*)?(\\w+)\\s+(\\w+)\\(\\)\\s*;");
+                Matcher me = method.matcher(outer);
                 while (me.find()) {
                     String name = me.group(1) != null ? me.group(1) : me.group(2) != null ? me.group(2) : kebab(me.group(3));
-                    keys.put(mm.group(1) + "." + name, file);
+                    Matcher rt = returning.matcher(me.group());
+                    String group = rt.find() ? groups.get(rt.group(2)) : null;
+                    if (group == null) {keys.put(mm.group(1) + "." + name, file); continue;}
+                    Matcher ge = method.matcher(group);
+                    while (ge.find()) {
+                        String inner = ge.group(1) != null ? ge.group(1) : ge.group(2) != null ? ge.group(2) : kebab(ge.group(3));
+                        keys.put(mm.group(1) + "." + name + "." + inner, file);
+                    }
                 }
             }
         }
         return keys;
+    }
+
+    /** A group method returning a nested interface contributes that interface's keys under its own name. */
+    @Test
+    void aNestedConfigGroupNamesItsKeysUnderTheGroup() {
+        Map<String, String> keys = codeKeys();
+        assertThat(keys).containsKeys("casehub.needs-pyramid.decay.safety", "casehub.needs-pyramid.resting.understanding",
+                "casehub.mindmap.consolidation.graduation.text-similarity.embedding-threshold");
+        assertThat(keys).doesNotContainKeys("casehub.needs-pyramid.safety", "casehub.needs-pyramid.decay",
+                "casehub.mindmap.consolidation.graduation.enabled");
     }
 
     @Test
@@ -560,6 +585,22 @@ class SignalCensusTest {
         List<String> undocumented = found.keySet().stream().map(k -> k.substring(k.indexOf(':') + 1))
                                          .filter(name -> !section.contains(name)).toList();
         assertThat(undocumented).as("host-called configure methods named in consumer-guide §What a host must call").isEmpty();
+    }
+
+    /**
+     * A node kind that main code reads but no neocortex code writes has to come from the host; each one is
+     * then a host obligation, named in consumer-guide §What a host must call (A3, A8).
+     */
+    @Test
+    void everyKindReadButNotWrittenIsADocumentedHostObligation() throws IOException {
+        String guide = Files.readString(root.resolve("docs/guides/consumer-guide.md"));
+        int at = guide.indexOf("### What a host must call (cognition)");
+        int end = guide.indexOf("\n### ", at + 5);
+        String section = guide.substring(at, end < 0 ? guide.length() : end);
+        List<String> undocumented = ALLOW.keySet().stream().filter(k -> k.startsWith("kind-read-unwritten:"))
+                                         .map(k -> k.substring(k.indexOf(':') + 1))
+                                         .filter(kind -> !section.contains("`" + kind + "`")).toList();
+        assertThat(undocumented).as("host-seeded node kinds named in consumer-guide §What a host must call").isEmpty();
     }
 
     // ───────────────────────── helpers ─────────────────────────

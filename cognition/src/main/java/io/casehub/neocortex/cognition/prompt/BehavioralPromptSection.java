@@ -31,6 +31,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     private final @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor;
     private final           HabitConfig habitConfig;
     private final @Nullable BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAccessor;
+    private final java.util.function.Function<String, @Nullable String> descriptions;
 
 
     public BehavioralPromptSection(MindMapStore mindMapStore) {
@@ -67,6 +68,26 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                    @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor,
                                    HabitConfig habitConfig,
                                    @Nullable BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAccessor) {
+        this(mindMapStore, gutFeelingParticipant, config, classificationAccessor, arousalAccessor,
+             competitionGroupAccessor, habitConfig, habitDefaultsAccessor, null);
+    }
+
+    /**
+     * As above, with {@code descriptions}: the plain-language description of a CAPS node id (the topology's
+     * node descriptions), or null when it has none. Behaviour and situation ids are rendered through it; an
+     * id with no description is rendered as words (underscores as spaces). Raw ids, and the attractor's
+     * node name that joins two of them ({@code situation_selection-social_threat}), are never printed (A9).
+     */
+    public BehavioralPromptSection(MindMapStore mindMapStore,
+                                   @Nullable GutFeelingParticipant gutFeelingParticipant,
+                                   @Nullable PromptRenderingConfig config,
+                                   @Nullable BiFunction<String, String, Optional<Map<String, Double>>> classificationAccessor,
+                                   @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor,
+                                   @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor,
+                                   HabitConfig habitConfig,
+                                   @Nullable BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAccessor,
+                                   java.util.function.@Nullable Function<String, @Nullable String> descriptions) {
+        this.descriptions             = descriptions != null ? descriptions : id -> null;
         this.mindMapStore             = mindMapStore;
         this.gutFeelingParticipant    = gutFeelingParticipant;
         this.config                   = config;
@@ -191,15 +212,15 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private String renderHabitEntry(String capsNodeId, double reliability, boolean capped,
                                     Map<String, Set<String>> groups, List<MindMapNode> tendencyNodes) {
-        String response = capsNodeId.replace('_', ' ');
+        String response = describe(capsNodeId);
         if (reliability >= habitConfig.automaticBand()) {
-            return "Without thinking, you " + response
+            return "Without thinking, you find yourself " + response
                    + " — this is automatic, a pattern from many similar moments.";
         }
         if (capped) {
             String winner = findCompetitionWinner(capsNodeId, groups, tendencyNodes);
             return "You feel a pull toward " + response
-                   + ", though your stronger tendency is toward " + winner.replace('_', ' ') + ".";
+                   + ", though your stronger tendency is toward " + describe(winner) + ".";
         }
         return "You feel a familiar pull toward " + response + " — you've been here before.";
     }
@@ -276,8 +297,10 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
             sourceContext = " — rooted in " + sourceNames.get();
         }
 
-        // The attractor is named by its node; no producer sets a separate personality label.
-        String attractorName = node.name();
+        // The attractor is described by its CAPS output and the situation it formed in (its node name joins
+        // the two ids and is not printed); no producer sets a separate personality label.
+        String situation = situation(node);
+        String attractorName = behaviour(node) + (situation != null ? " in moments of " + situation : "");
 
         if (oscillating) {
             return String.format(
@@ -298,7 +321,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
             } else if (strength < previous - trendDelta()) {trend = " but it's fading";}
         }
 
-        return String.format("You have %s %s %s%s%s.",
+        return String.format("You have %s %s pull toward %s%s%s.",
                              label.startsWith("e") ? "an" : "a", label, attractorName, trend, sourceContext);
     }
 
@@ -314,6 +337,33 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
         return resonance + feeling + " (transient, may not apply here).";
     }
 
+
+    /** The plain-language description of a CAPS node id, or the id as words. */
+    String describe(String id) {
+        String d = null;
+        try {
+            d = descriptions.apply(id);
+        } catch (RuntimeException ignored) {
+            // a host description source that fails falls back to the id as words
+        }
+        if (d != null && !d.isBlank()) {return d.strip();}
+        return id.replace('_', ' ');
+    }
+
+    /** The situation an attractor formed in, described, lower-cased at the start; null when none. */
+    private @Nullable String situation(MindMapNode node) {
+        String input = node.property("dominant-input").orElse("");
+        if (input.isBlank()) {return null;}
+        String d = describe(input);
+        return d.isEmpty() ? null : Character.toLowerCase(d.charAt(0)) + d.substring(1);
+    }
+
+    /** What an attractor node is a tendency toward: its CAPS output described, or its name as words. */
+    private String behaviour(MindMapNode node) {
+        String capsId = node.property("caps-node-id").orElse("");
+        if (capsId.isBlank()) {return node.name() == null ? "" : node.name().replace('_', ' ');}
+        return describe(capsId);
+    }
 
     private static double parseDouble(MindMapNode node, String property) {
         return node.property(property).map(Double::parseDouble).orElse(0.0);
@@ -367,12 +417,12 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     }
 
     private String renderIntentionOverride(String capsNodeId, double reliability, IntentionMatch match) {
-        String response = capsNodeId.replace('_', ' ');
+        String response = describe(capsNodeId);
         if (reliability >= habitConfig.automaticBand()) {
-            return "You feel a strong automatic pull to " + response
+            return "You feel a strong automatic pull toward " + response
                    + ", but you've committed to " + match.replacementBehavior() + " — it takes effort.";
         }
-        return "You feel the pull to " + response
+        return "You feel the pull toward " + response
                + ", but your commitment to " + match.replacementBehavior() + " kicks in.";
     }
 

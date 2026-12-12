@@ -198,7 +198,57 @@ Read in this order:
    - 23 of 108 replayed real-model rows in `SustainedProvocationTraceTest` did not match its recomputation.
    - Agency `speech-ws` (`SpeechSession.perceiveUserMessage`) has never been compiled; it reads correctly.
 
+**Open after the A1–A19 fix batch (2026-12-12), each with the question that settles it:**
+
+- **A12, coping and CAPS learning.** Coping pre-empting regulation is by design (the gate in
+  `EmotionRegulationTickParticipant`: coping takes an episode it finds something to work on, regulation is
+  the fallback). But a coping strategy that is not regulation-routed applies its effect directly and teaches
+  CAPS nothing (`result` is null, so `learnAndSave` is skipped), although the cognitive-model rationale's
+  CAPS-learning table says regulation *and coping* teach the output node of the strategy used, at its
+  effectiveness. On the S02 host path 297 coping episodes taught nothing and regulation taught 3. Question:
+  what is a direct coping outcome's effectiveness (the fall in the peak emotion's intensity is the natural
+  measure, a design choice), and does every coping strategy have a CAPS output node to credit? Experiment:
+  credit direct coping at `(peak − after) / peak` and rerun S02 host path (`capsWeightsConverge`).
+- **A12, S05/S02 host-path habituation.** The rationale documents the combination (temporal-dynamics
+  rationale §3–§4 and §11): sensitisation acts once, in the habituation decrement; irritation acts on the
+  felt anger through the gain or the floor, whichever is larger; the persisting irritation is a standing
+  mood bias, as goals and anticipation are. That is not one signal counted three times by the project's
+  written rule, and S05b documents sensitisation as intended when interaction dynamics is wired. The S05
+  and S02 host-path FINDINGs therefore encode the unwired expectation; they are left recorded until the
+  owner confirms that the documented direction (no habituation below the irritation floor under repeated
+  provocation by one partner) is the host-path expectation.
+- **A14 (S03, S10, S10b, S14) left as recorded FINDINGs**; see the comparison file and the fix-batch report.
+- **S10 hand-built, mood right after the betrayal (from A1).** The earlier -0.146 was reached through the A1
+  defect: coping takes the betrayal's REPROACH (0.64) to zero on the same tick, and the old
+  `EmotionCentre.shiftWhenRegulated` moved pleasure further down when it did. Felt response with no
+  regulation shift -0.0786; old regulation -0.1458; regulation fixed to its contract +0.0158 (host path
+  -0.0004, still passing). Disabled as a FINDING on the hand-built path. Question: should coping cancel all of
+  an emotion's mood contribution on the tick it is felt? Experiment: record P before and after the
+  regulation step and compare same-tick coping with coping that acts from the next tick.
+- **A3/A8:** character dossier kinds are host obligations (consumer guide §What a host must call); whether
+  neocortex should derive any of them (facets from the descriptor, attachment style from derivation) is open,
+  but their readers run only with host `drive-intensity` nodes, so a writer would change nothing by itself.
+
 ## 9. State at handover
+
+**A1–A19 fix batch (2026-12-12), state after the last edit.** Every module is from its own full run after
+its last change. cognition-longitudinal was run twice after the last edit, and the reports were byte-identical.
+
+| Module | Tests | Failed | Skipped |
+|---|---|---|---|
+| cognition | 2164 | 0 | 1 |
+| cognition-api | 203 | 0 | 0 |
+| cognitive-index | 697 | 0 | 0 |
+| mindmap-intelligence | 871 | 0 | 0 |
+| caps-engine | 160 | 0 | 0 |
+| memory-seeding | 298 | 0 | 0 |
+| cognitive-runtime | 144 | 0 | 0 |
+| caps-llm-classifier | 80 | 0 | 0 |
+| cognitive-observability-core | 81 | 0 | 0 |
+| cognition-longitudinal | 270 | 0 | 50 (real-model, diagnostics, and recorded FINDINGs) |
+
+`@Disabled("FINDING …")` entries are back in cognition-longitudinal (host-path files, plus S10 hand-built
+above). The table below this paragraph is the earlier hand-over state, kept for history.
 
 **Neocortex branch `claude/magical-sagan-5e2uum` — everything on it is verified** by an independent re-run
 in the main session after the last change (install `social-inference` and `cognition`, then test dependents):

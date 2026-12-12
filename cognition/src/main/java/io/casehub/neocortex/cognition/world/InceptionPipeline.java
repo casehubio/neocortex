@@ -56,7 +56,7 @@ public final class InceptionPipeline {
 
     public InceptionResult incept(InputStream engram, ImportConfig config) {
         // Stage 1: Import
-        var importer = new EngramImporter(mindMapStore, memoryStore, capsEngine, registry);
+        var importer = new EngramImporter(mindMapStore, memoryStore, capsEngine, registry, clock);
         var importResult = importer.importEngram(engram, config);
 
         // Stage 2: CAPS initialisation is handled by EntityEnrichmentPhase during import

@@ -36,6 +36,8 @@ public class CognitiveGoalOrchestrator implements CognitionTickParticipant {
     private final Clock clock;
 
     private final ConcurrentHashMap<String, CognitiveGoalState> states = new ConcurrentHashMap<>();
+    /** Per agent: whether its last tick found a goal that can still surface (active or blocked). */
+    private final ConcurrentHashMap<String, Boolean> standing = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Instant> lastSurfacedTimestamps = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
 
@@ -84,6 +86,7 @@ public class CognitiveGoalOrchestrator implements CognitionTickParticipant {
         String prefix = agentId + "|";
         lastSurfacedTimestamps.keySet().removeIf(k -> k.startsWith(prefix));
         states.remove(agentId + "|" + tenantId);
+        standing.remove(agentId + "|" + tenantId);
         if (snapshot == null) {return;}
         snapshot.lastSurfaced().forEach((goalId, at) -> lastSurfacedTimestamps.put(prefix + goalId, at));
     }
@@ -97,8 +100,18 @@ public class CognitiveGoalOrchestrator implements CognitionTickParticipant {
         return state != null ? state.revisions() : List.of();
     }
 
+    /**
+     * Whether the agent's last tick found a goal that can still surface (active or blocked), whether or not
+     * it was appraised on that tick. A goal on its surfacing cooldown still stands; the goal-emotion mood
+     * bridge holds the pull of its last appraisal while it does (A7).
+     */
+    public boolean hasStandingGoals(String agentId, String tenantId) {
+        return standing.getOrDefault(agentId + "|" + tenantId, false);
+    }
+
     private void doTick(String agentId, String tenantId, String key) {
         List<MindMapNode> goals = queryGoals(tenantId, agentId);
+        standing.put(key, goals.stream().anyMatch(g -> SURFACEABLE_STATUSES.contains(g.property("status").orElse("active"))));
         if (goals.isEmpty()) {
             states.put(key, new CognitiveGoalState(List.of(), List.of()));
             return;

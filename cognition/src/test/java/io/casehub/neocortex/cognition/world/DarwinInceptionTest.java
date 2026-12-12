@@ -121,7 +121,6 @@ class DarwinInceptionTest {
     }
 
     @Test
-    @org.junit.jupiter.api.Disabled("FINDING: cross-run determinism requires systematic investigation of non-deterministic sources in core/orchestrator state")
     void twoRunsProduceIdenticalConnectomes() throws IOException {
         assumeTrue(Files.exists(ENGRAM_PATH), "Darwin engram not found at " + ENGRAM_PATH);
 

@@ -42,7 +42,11 @@ public class CognitionBootTest {
             "snapshot-store", "per-tick pipeline snapshots: host-supplied (cognitive-observability)",
             "entity-knowledge", "needs a CognitiveProfile bean; no default bean (a host constructs one over its stores)",
             "perspective-comparison", "needs a CognitiveProfile bean, as entity-knowledge",
-            "domain-activation", "needs a DomainActivation bean (cognitive-index); no default bean");
+            "domain-activation", "needs a DomainActivation bean (cognitive-index); no default bean",
+            // A5: the situation classifier is the LLM one in caps-llm-classifier, not a cognition dependency;
+            // with no classifier on the classpath the manifest rightly reports these unwired (no keyword default).
+            "behavioral", "needs a SituationClassifier bean (caps-llm-classifier on the classpath)",
+            "caps-situations", "needs a SituationClassifier bean (caps-llm-classifier on the classpath)");
 
     record SwitchedBean(Class<?> type, String ifMissing) {}
 

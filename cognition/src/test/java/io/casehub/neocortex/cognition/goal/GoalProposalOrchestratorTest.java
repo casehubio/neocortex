@@ -520,6 +520,39 @@ class GoalProposalOrchestratorTest {
     }
 
 
+    /**
+     * A4: beliefs live as Belieflike MindMap nodes in the agent's cognitive subgraph (graduation writes them
+     * there with an agent-id property); nothing writes a "belief" memory domain, so deductive goal formation
+     * always saw an empty belief list.
+     */
+    @Test
+    void deductiveStrategyReceivesTheAgentsBeliefNodes() {
+        org.mockito.ArgumentCaptor<DeductiveFormationContext> captor =
+                org.mockito.ArgumentCaptor.forClass(DeductiveFormationContext.class);
+        DeductiveGoalFormationStrategy deductive = mock(DeductiveGoalFormationStrategy.class);
+        when(deductive.propose(captor.capture())).thenReturn(List.of());
+        var mindMap = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        var sg = mindMap.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("cognitive-a1",
+                io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t1");
+        mindMap.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Mara cannot be trusted", sg)
+                .withTraits(Set.of("Belieflike")).withProperties(Map.of("agent-id", "a1")), "t1");
+        mindMap.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Sam is kind", sg)
+                .withTraits(Set.of("Belieflike")).withProperties(Map.of("agent-id", "someone-else")), "t1");
+        mindMap.addNode(io.casehub.neocortex.mindmap.NodeInput.of("an experience", sg)
+                .withProperties(Map.of("agent-id", "a1")), "t1");
+
+        var orch = new GoalProposalOrchestrator(
+                driveOrchestrator, List.of(), null, deductive,
+                Optional.empty(), null, null, null,
+                GoalProposalConfig.defaults(), GoalEscalationConfig.defaults(), clock,
+                null, null, null, mindMap);
+
+        setupDrives("a1", "t1", DriveAxis.CURIOSITY, 0.7);
+        orch.tick("a1", "t1", descriptorWithGoals());
+
+        assertThat(captor.getValue().beliefs()).containsExactly("Mara cannot be trusted");
+    }
+
     @Test
     void appendGoalsAddsToExistingRegisteredGoals() {
         var goal1 = new DriveGoalProposal(DriveAxis.AUTONOMY, "goal-1", "desc1", "reason1", 0.5);
@@ -656,6 +689,31 @@ class GoalProposalOrchestratorTest {
 
         // Stale proposals must be cleared on any NoChange path
         assertThat(orch.currentProposals("a1", "t1")).isEmpty();
+    }
+
+    /**
+     * A15: registering participant goals (regulation does it every tick) is activity; an agent whose goal state
+     * is still being written must not lose it to an eviction pass because only {@code tick} stamped activity.
+     */
+    @Test
+    void writingGoalStateCountsAsActivity() {
+        var now = new java.util.concurrent.atomic.AtomicReference<>(Instant.parse("2026-08-23T12:00:00Z"));
+        var movingClock = new Clock() {
+            @Override public ZoneId getZone() {return ZoneId.of("UTC");}
+            @Override public Clock withZone(ZoneId zone) {return this;}
+            @Override public Instant instant() {return now.get();}
+        };
+        var orch = new GoalProposalOrchestrator(driveOrchestrator, List.of(curiosityMapper), Optional.empty(),
+                                                GoalProposalConfig.defaults(), movingClock);
+        setupDrives("a1", "t1", DriveAxis.CURIOSITY, 0.5);
+        orch.tick("a1", "t1", descriptorWithGoals());
+        now.set(now.get().plus(Duration.ofMinutes(40)));
+        orch.registerParticipantGoals("regulation", "a1", "t1",
+                List.of(new DriveGoalProposal(DriveAxis.AUTONOMY, "regulation-reappraise", "d", "r", 0.6)));
+        now.set(now.get().plus(Duration.ofMinutes(5)));
+        orch.evictIdle(Duration.ofMinutes(30));
+        assertThat(orch.currentProposals("a1", "t1")).get().asList()
+                .extracting(g -> ((DriveGoalProposal) g).goalName()).contains("regulation-reappraise");
     }
 
     @Test

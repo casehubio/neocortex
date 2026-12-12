@@ -22,9 +22,20 @@ public class EngramImporter {
     private final CaseMemoryStore memoryStore;
     private final CapsEngine capsEngine;
     private final CognitiveDefaultsRegistry registry;
+    private final java.time.Clock clock;
 
     public EngramImporter(MindMapStore mindMapStore, CaseMemoryStore memoryStore,
                           CapsEngine capsEngine, CognitiveDefaultsRegistry registry) {
+        this(mindMapStore, memoryStore, capsEngine, registry, java.time.Clock.systemUTC());
+    }
+
+    /**
+     * As above, with the clock the import stamps time-of-import values on (the mood baseline). An import into a
+     * world on a simulated clock must not read the wall clock, or two imports of one engram differ (A16).
+     */
+    public EngramImporter(MindMapStore mindMapStore, CaseMemoryStore memoryStore,
+                          CapsEngine capsEngine, CognitiveDefaultsRegistry registry, java.time.Clock clock) {
+        this.clock = Objects.requireNonNull(clock);
         this.mindMapStore = Objects.requireNonNull(mindMapStore);
         this.memoryStore = Objects.requireNonNull(memoryStore);
         this.capsEngine = Objects.requireNonNull(capsEngine);
@@ -49,7 +60,7 @@ public class EngramImporter {
         CooccurrenceEdgePhase.execute(root.get("memories"), mindMapStore, config.tenantId(), ctx);
         GoalLinkagePhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx, config.subjectName());
         GoalNearMissPhase.execute(root, mindMapStore, config.tenantId(), ctx);
-        MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId());
+        MoodBaselinePhase.execute(root.get("memories"), memoryStore, config.tenantId(), config.agentId(), clock.instant());
         EntityEnrichmentPhase.execute(root.get("entity_enrichments"), mindMapStore, memoryStore,
                 capsEngine, config.tenantId(), config.agentId(), ctx, subject);
         PersonalityImportPhase.execute(root.get("personality_profile"), mindMapStore,

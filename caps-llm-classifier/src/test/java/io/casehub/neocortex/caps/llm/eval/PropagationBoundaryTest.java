@@ -94,9 +94,12 @@ class PropagationBoundaryTest {
 
         assertNotNull(output,
                 "BehavioralPromptSection should render non-null when CapsGenerated attractors exist");
-        // The attractor is named by its node; no producer sets a separate personality label.
-        assertTrue(output.contains("attractor-gallantry"),
-                "rendered output should name the attractor");
+        // The attractor is described by the behaviour it pulls toward (its caps-node-id), not printed as its
+        // node name, which is an identifier (A9).
+        assertTrue(output.contains("pull toward gallantry"),
+                "rendered output should describe the attractor's behaviour: " + output);
+        assertTrue(!output.contains("attractor-gallantry"),
+                "rendered output should not print the attractor's node identifier: " + output);
     }
 
     @Test

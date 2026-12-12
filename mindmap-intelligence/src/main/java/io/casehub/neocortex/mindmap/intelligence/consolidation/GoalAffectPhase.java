@@ -198,7 +198,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
                 metadata.put("emotion-intensity", String.valueOf(dominant.intensity()));
                 var observation = new Observation(
                         agentId, tenantId, null, null, now,
-                        "OCC emotion: " + dominant.type().name(),
+                        "Emotion: " + dominant.type().name(),
                         dominant.intensity(), metadata, node.name());
                 memoryStore.store(ExperienceEvents.toMemoryInput(observation));
             }

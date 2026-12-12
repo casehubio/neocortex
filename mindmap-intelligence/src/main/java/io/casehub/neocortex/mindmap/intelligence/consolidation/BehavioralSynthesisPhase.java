@@ -281,7 +281,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                 }
             }
 
+            // Sorted by node id: classifications finish in thread order, not a fixed one (A17).
             List<Map<String, Double>> allPerExperienceActivations = nodeClassifications.stream()
+                                                                                       .sorted(java.util.Comparator.comparing(nc -> nc.node().id()))
                                                                                        .map(NodeClassification::activations)
                                                                                        .filter(a -> !a.isEmpty())
                                                                                        .toList();
@@ -734,7 +736,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         return Optional.ofNullable(nodes.getFirst().properties().get("archetype-1-family"));
     }
 
-    private static Map<String, Double> computeFingerprintVector(String dominantInput,
+    static Map<String, Double> computeFingerprintVector(String dominantInput,
                                                                 List<Map<String, Double>> perExperienceActivations) {
         List<Map<String, Double>> matching = perExperienceActivations.stream()
                                                                      .filter(act -> {
@@ -743,14 +745,23 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                                                      .toList();
         if (matching.isEmpty()) {return Map.of();}
         if (matching.size() == 1) {return matching.getFirst();}
-        Map<String, Double> averaged = new HashMap<>();
+        // Floating-point addition is not associative, and the experiences arrive in the order their
+        // classifications finished (virtual threads), so each input's values are summed in ascending
+        // order: the same experiences give the same bits whatever order they arrive in (A17).
+        Map<String, List<Double>> values = new java.util.TreeMap<>();
         for (Map<String, Double> m : matching) {
             for (var e : m.entrySet()) {
-                averaged.merge(e.getKey(), e.getValue(), Double::sum);
+                values.computeIfAbsent(e.getKey(), k -> new java.util.ArrayList<>()).add(e.getValue());
             }
         }
         double count = matching.size();
-        averaged.replaceAll((k, v) -> v / count);
+        Map<String, Double> averaged = new HashMap<>();
+        values.forEach((k, vs) -> {
+            vs.sort(null);
+            double sum = 0.0;
+            for (double v : vs) {sum += v;}
+            averaged.put(k, sum / count);
+        });
         return averaged;
     }
 

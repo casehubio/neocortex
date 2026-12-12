@@ -591,6 +591,7 @@ public final class CognitivePipelineBuilder {
             }
             core.setEffectiveDefaults(effectiveDefaults);
         }
+        core.setSituationClassifier(situationClassifier);
         if (appraisalStrategy != null && salienceStrategy != null) {
             core.configureAppraisal(appraisalStrategy, salienceStrategy,
                                     effectiveDefaults, situationClassifier);

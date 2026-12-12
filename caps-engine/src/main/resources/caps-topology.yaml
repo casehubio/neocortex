@@ -599,53 +599,90 @@ nodes:
         source_models: [bandura]
 
   output:
+    # Each output carries a plain-language description: the behavioural prompt describes a tendency in
+    # these words instead of printing the node id (descriptions are design choices, wording only).
     approach_avoidance:
-      - approach
-      - withdraw
-      - cautious_approach
+      - id: approach
+        description: "moving toward what is happening"
+      - id: withdraw
+        description: "pulling away"
+      - id: cautious_approach
+        description: "approaching carefully"
     social:
-      - trust
-      - distrust
-      - proximity_seek
-      - distance_maintain
+      - id: trust
+        description: "trusting the people involved"
+      - id: distrust
+        description: "distrusting the people involved"
+      - id: proximity_seek
+        description: "seeking closeness"
+      - id: distance_maintain
+        description: "keeping your distance"
     conflict:
-      - fight
-      - flight
-      - freeze
-      - fawn
-      - assert
-      - submit
+      - id: fight
+        description: "fighting back"
+      - id: flight
+        description: "getting away"
+      - id: freeze
+        description: "freezing"
+      - id: fawn
+        description: "placating the other person"
+      - id: assert
+        description: "standing your ground"
+      - id: submit
+        description: "giving way"
     achievement:
-      - persist
-      - abandon
-      - perfectionism
-      - risk_take
+      - id: persist
+        description: "keeping at it"
+      - id: abandon
+        description: "giving up"
+      - id: perfectionism
+        description: "holding yourself to exacting standards"
+      - id: risk_take
+        description: "taking risks"
     autonomy:
-      - comply
-      - rebel
-      - self_direct
-      - depend
+      - id: comply
+        description: "going along with what is expected"
+      - id: rebel
+        description: "pushing against what is expected"
+      - id: self_direct
+        description: "following your own course"
+      - id: depend
+        description: "relying on others"
     learning:
-      - explore
-      - consolidate
+      - id: explore
+        description: "exploring"
+      - id: consolidate
+        description: "sticking with what you know"
       # generalize and discriminate are intentionally predictor-only:
       # abstract learning operations not referenced by any CAPS consumer
       # (no resting activations, not in DriveCompetitionDetector).
       # Vocabulary labels for potential learning subsystem integration.
       # See casehubio/neocortex#1051.
-      - generalize
-      - discriminate
+      - id: generalize
+        description: "treating new things like familiar ones"
+      - id: discriminate
+        description: "telling similar things apart"
     regulation:
-      - situation_selection
-      - situation_modification
-      - attentional_deployment
-      - cognitive_change
-      - response_modulation
-      - social_support_seeking
-      - social_sharing
-      - social_withdrawal
-      - co_regulation
-      - deliberate_provocation
+      - id: situation_selection
+        description: "keeping away from situations like this"
+      - id: situation_modification
+        description: "changing the situation"
+      - id: attentional_deployment
+        description: "turning your attention elsewhere"
+      - id: cognitive_change
+        description: "seeing things differently"
+      - id: response_modulation
+        description: "holding your feelings in"
+      - id: social_support_seeking
+        description: "looking to others for support"
+      - id: social_sharing
+        description: "talking about what you feel"
+      - id: social_withdrawal
+        description: "keeping to yourself"
+      - id: co_regulation
+        description: "settling down together with someone"
+      - id: deliberate_provocation
+        description: "provoking others"
     # Coping nodes: 9 primary strategies have CAPS connections (below).
     # 7 secondary strategies (seek_information, suppress_information,
     # shift_responsibility, wishful_thinking, denial, procrastination,
@@ -655,22 +692,38 @@ nodes:
     # CAPS settles on the broad regulation family; the coping subsystem
     # refines within it.  See casehubio/neocortex#1051.
     coping:
-      - seek_information
-      - suppress_information
-      - shift_responsibility
-      - wishful_thinking
-      - denial
-      - mental_disengagement
-      - positive_reinterpretation
-      - coping_acceptance
-      - planning
-      - seek_instrumental_support
-      - seek_emotional_support
-      - active_confrontation
-      - suppression
-      - procrastination
-      - resignation
-      - avoidance
+      - id: seek_information
+        description: "finding out more"
+      - id: suppress_information
+        description: "not wanting to know"
+      - id: shift_responsibility
+        description: "putting the blame elsewhere"
+      - id: wishful_thinking
+        description: "hoping it turns out well"
+      - id: denial
+        description: "telling yourself it isn't so"
+      - id: mental_disengagement
+        description: "switching off"
+      - id: positive_reinterpretation
+        description: "finding the good in it"
+      - id: coping_acceptance
+        description: "accepting it"
+      - id: planning
+        description: "planning what to do"
+      - id: seek_instrumental_support
+        description: "asking others for practical help"
+      - id: seek_emotional_support
+        description: "turning to others for comfort"
+      - id: active_confrontation
+        description: "confronting it head on"
+      - id: suppression
+        description: "pushing it down"
+      - id: procrastination
+        description: "putting it off"
+      - id: resignation
+        description: "resigning yourself to it"
+      - id: avoidance
+        description: "avoiding it"
 
 # Key connections with initial weights and provenance.
 # Format: source -> target, weight, provenance (empirical/consensus/estimated)

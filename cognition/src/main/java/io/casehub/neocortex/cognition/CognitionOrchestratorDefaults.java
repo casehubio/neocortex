@@ -207,7 +207,7 @@ public class CognitionOrchestratorDefaults {
                 orNull(escalationPolicy),
                 orNull(crossAxisEnricher),
                 config, escalationConfig, clock,
-                orNull(defaultsRegistry), mood, orNull(memoryStore));
+                orNull(defaultsRegistry), mood, orNull(memoryStore), orNull(mindMapStore));
     }
 
     @Produces @DefaultBean @Singleton

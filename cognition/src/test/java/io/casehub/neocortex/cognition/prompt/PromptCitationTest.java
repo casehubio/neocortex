@@ -28,6 +28,16 @@ class PromptCitationTest {
     static final Pattern CITATION = Pattern.compile(
             "\\b\\p{Lu}[\\p{L}'\\-]+(?: et al\\.?| (?:&|and) \\p{Lu}[\\p{L}'\\-]+)?,? \\(?(?:19|20)\\d{2}[a-z]?\\b");
 
+    /**
+     * A theory owner's name or a theory's initials used as a label, with no year: "Frijda action tendency",
+     * "SEC dimensions", "OCC emotion". The author–year pattern misses these (citation audit 2026-12-12, C1–C3).
+     * The list holds the surnames and initials of the theories this module implements; an ordinary word
+     * that happens to be a surname ("Gross", "Collins", "Smith") is left out to avoid false hits.
+     */
+    static final Pattern OWNER_LABEL = Pattern.compile(
+            "\\b(?:Frijda|Scherer|Lazarus|Folkman|Ortony|Clore|Marsella|Gratch|Mehrabian|Plutchik|Ekman|Mischel|Shoda"
+            + "|Bandura|Bowlby|Nathanson|Carver|Damasio|Kahneman|Tversky|Gebhard|OCC|SEC|SECs|EMA|ALMA|CARMA)\\b");
+
     private static final Pattern TEXT_BLOCK = Pattern.compile("\"\"\"(.*?)\"\"\"", Pattern.DOTALL);
     private static final Pattern LITERAL = Pattern.compile("\"((?:[^\"\\\\\\n]|\\\\.)*)\"");
     private static final Pattern LINE_COMMENT = Pattern.compile("//[^\\n]*");
@@ -54,6 +64,33 @@ class PromptCitationTest {
                 "Cognitive load: HIGH")) {
             assertThat(CITATION.matcher(fine).find()).as(fine).isFalse();
         }
+    }
+
+    @Test
+    void theOwnerLabelPatternCatchesTheOldLabels() {
+        for (var old : List.of(
+                "action_targets: for each Frijda action tendency that fires, name what it is",
+                "SEC dimensions:\n",
+                "OCC emotion: FEAR")) {
+            assertThat(OWNER_LABEL.matcher(old).find()).as(old).isTrue();
+        }
+        for (var fine : List.of("Appraisal dimensions:", "action tendency", "Emotion: FEAR", "second", "Gross income")) {
+            assertThat(OWNER_LABEL.matcher(fine).find()).as(fine).isFalse();
+        }
+    }
+
+    @Test
+    void noPromptLiteralUsesATheoryOwnerNameOrInitialsAsALabel() throws IOException {
+        var found = new ArrayList<String>();
+        for (var file : promptSources()) {
+            for (var lit : literals(Files.readString(file))) {
+                Matcher m = OWNER_LABEL.matcher(lit);
+                while (m.find()) {
+                    found.add(file.getFileName() + ": " + m.group() + " in \"" + lit.strip().lines().findFirst().orElse("") + "\"");
+                }
+            }
+        }
+        assertThat(found).isEmpty();
     }
 
     @Test

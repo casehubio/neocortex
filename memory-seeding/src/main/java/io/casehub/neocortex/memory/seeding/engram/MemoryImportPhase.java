@@ -24,7 +24,10 @@ final class MemoryImportPhase {
         if (memoriesArray == null || !memoriesArray.isArray()) return;
 
         var nodeNames = new ArrayList<>(ctx.nodeIds().keySet());
-        nodeNames.sort((a, b) -> b.length() - a.length());
+        // Longest first (so a longer name is matched before a name it contains), then by name: the order of
+        // the mentioned-entities list must not depend on the node-id map's iteration order (A16, design choice
+        // for the tie-break).
+        nodeNames.sort(java.util.Comparator.comparingInt(String::length).reversed().thenComparing(java.util.Comparator.naturalOrder()));
 
         int count = 0;
         var seenTexts = new java.util.HashSet<String>();

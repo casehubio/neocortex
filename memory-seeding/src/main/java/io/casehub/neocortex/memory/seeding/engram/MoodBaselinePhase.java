@@ -13,7 +13,7 @@ final class MoodBaselinePhase {
     private MoodBaselinePhase() {}
 
     static void execute(JsonNode memoriesArray, CaseMemoryStore store,
-                        String tenantId, String agentId) {
+                        String tenantId, String agentId, Instant now) {
         if (memoriesArray == null || !memoriesArray.isArray()) return;
         double sumP = 0, sumA = 0, sumD = 0;
         int count = 0;
@@ -28,7 +28,7 @@ final class MoodBaselinePhase {
             }
         }
         if (count > 0) {
-            var mood = new MoodState(agentId, tenantId, Instant.now(),
+            var mood = new MoodState(agentId, tenantId, now,
                     sumP / count, sumA / count, sumD / count,
                     "baseline from biography", null, null, Map.of());
             store.store(MoodEvents.toMemoryInput(mood));

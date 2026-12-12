@@ -16,4 +16,9 @@ class S10RelationshipArcHostPathTest extends S10RelationshipArcTest {
     @Test
     @Disabled("FINDING (host path): mood at the end of the friendly phase is P = 0.1829 (expected > 0.2).")
     void friendshipBuildsFamiliarityAndWarmMood() {super.friendshipBuildsFamiliarityAndWarmMood();}
+
+    /** Disabled on the hand-built path as a FINDING (fix batch A1); it passes on the host path (P = -0.0004), so it runs here. */
+    @Override
+    @Test
+    void moodIsBelowZeroRightAfterTheBetrayal() {super.moodIsBelowZeroRightAfterTheBetrayal();}
 }

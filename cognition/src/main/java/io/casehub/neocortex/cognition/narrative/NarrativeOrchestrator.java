@@ -82,6 +82,17 @@ public class NarrativeOrchestrator {
         lastTickTimes.remove(key);
     }
 
+    /**
+     * The agent is active: its core ticked, or one of this orchestrator's writers was called. Idle eviction
+     * is measured from the last activity, not only from the last call to {@code tick}: state written through
+     * another entry point, or held for an agent whose core keeps ticking while this orchestrator's own tick is
+     * not called (it is gated, or host-called), is not evicted because another agent's ticks triggered an
+     * eviction pass (A15, the same defect class as the appraisal and interaction-ledger eviction).
+     */
+    public void noteActivity(String agentId, String tenantId) {
+        lastTickTimes.put(agentId + ":" + tenantId, clock.instant());
+    }
+
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {

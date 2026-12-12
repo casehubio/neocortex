@@ -260,7 +260,10 @@ public final class InteractionDynamics {
             double maxSalience = salience == null ? -1.0
                     : salience.values().stream().mapToDouble(Double::doubleValue).max().orElse(-1.0);
             if (maxSalience >= 0) {relevance = Math.max(relevance, Math.min(1.0, maxSalience));}
-            boolean offTopic = relevance >= 0 && relevance < config.offTopicRelevance();
+            // A repair (an apology) addresses the exchange itself, so it is not off the point: its tangent
+            // provocation was already exempt (provocation 0 for a repair), and counting it toward the tangent
+            // run and the patience cost contradicted that (A10). Design choice, consistent with the exemption.
+            boolean offTopic = act != ExchangeAct.REPAIR && relevance >= 0 && relevance < config.offTopicRelevance();
             int tangentRun = offTopic ? 1 + consecutiveTangents : 0;
 
             double tangentMultiplier = tangentMultiplier(agentId, priorUrgency);

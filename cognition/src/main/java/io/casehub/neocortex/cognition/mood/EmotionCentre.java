@@ -106,10 +106,27 @@ public final class EmotionCentre {
      * to the appraisal's mood signal. The earlier signal was the emotion's whole PAD change,
      * which for one emotion among several removed more than the appraisal had added, so a run of
      * regulated insults moved pleasure up. Returns zeros when nothing changes.
+     *
+     * <p>The contribution is taken with the appraisal's weight total held fixed: the shift is
+     * {@code (r·f − I)·pad / T}, where {@code I} and {@code pad} are the emotion's intensity and PAD,
+     * {@code r} its regulated intensity (at most {@code I}), {@code f = r / I} and {@code T} the
+     * denominator of {@link #of}. Taking the change in the re-weighted mean instead (as before) let
+     * removing a milder dominant emotion move the mean toward the harsher ones that remain, so
+     * regulation pushed mood further in the regulated emotion's own direction (SignalTraceTest,
+     * betrayal tick: REPROACH 0.64 coped to zero moved pleasure −0.067). With the total fixed the shift
+     * is opposite in sign to the emotion's PAD on every axis and no larger than its contribution, which
+     * is what this method's contract states (plain defect, fixed to the contract). Regulation does not
+     * raise an emotion here: a regulated intensity above the felt one is held at the felt one (design
+     * choice, same contract). Off the pooling ramps this is exactly the change in the mean with the
+     * weights' total unchanged; for a pooled partition the emotion's own contribution is used (design
+     * choice).
      */
     public static double[] shiftWhenRegulated(List<CognitiveEmotion> emotions, EmotionType type, double regulatedIntensity) {
-        var before = of(emotions);
-        if (before == null) {return new double[3];}
+        double total = 0.0;
+        for (var e : pooled(emotions)) {
+            if (e.pad() != null && e.intensity() > 0) {total += e.intensity();}
+        }
+        if (!(total > 0)) {return new double[3];}
         int index = -1;
         for (int i = 0; i < emotions.size(); i++) {
             var e = emotions.get(i);
@@ -117,14 +134,12 @@ public final class EmotionCentre {
         }
         if (index < 0) {return new double[3];}
         var target = emotions.get(index);
-        double r = Double.isFinite(regulatedIntensity) ? Math.max(0.0, Math.min(1.0, regulatedIntensity)) : target.intensity();
-        double f = target.intensity() > 0 ? r / target.intensity() : 0.0;
-        var changed = new ArrayList<CognitiveEmotion>(emotions);
         var pad = target.pad();
-        changed.set(index, new CognitiveEmotion(target.type(), r, target.subjectId(), target.onset(), target.source(),
-                pad == null ? null : new PadProjection(pad.pleasure() * f, pad.arousal() * f, pad.dominance() * f)));
-        var after = of(changed);
-        if (after == null) {return new double[]{-before[0], -before[1], -before[2]};}
-        return new double[]{after[0] - before[0], after[1] - before[1], after[2] - before[2]};
+        double felt = target.intensity();
+        if (pad == null || !(felt > 0)) {return new double[3];}
+        double r = Double.isFinite(regulatedIntensity) ? Math.max(0.0, Math.min(felt, regulatedIntensity)) : felt;
+        double f = r / felt;
+        double scale = (r * f - felt) / total;
+        return new double[]{scale * pad.pleasure(), scale * pad.arousal(), scale * pad.dominance()};
     }
 }

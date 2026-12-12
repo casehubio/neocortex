@@ -115,6 +115,10 @@ public final class EmotionMapper {
         var dims     = mergeDimensions(results);
         var emotions = new ArrayList<CognitiveEmotion>();
 
+        // Neutral handling of an absent check, stated per check (A6): relevance, novelty and urgency only
+        // ever open an emotion when above a threshold, so absent reads as 0.0 = "opens nothing";
+        // conduciveness and controllability absent take the old defaults with strict comparisons (below);
+        // the standards absent read as 1.0 = "no violation".
         double relevance       = dims.getOrDefault(SecDimensions.RELEVANCE, 0.0);
         double novelty         = dims.getOrDefault(SecDimensions.NOVELTY, 0.0);
         double urgency         = dims.getOrDefault(SecDimensions.URGENCY, 0.0);
@@ -250,7 +254,10 @@ public final class EmotionMapper {
 
         double conduciveness   = dims.getOrDefault(SecDimensions.CONDUCIVENESS, 0.0);
         double controllability = dims.getOrDefault(SecDimensions.CONTROLLABILITY, 0.5);
-        double novelty         = dims.getOrDefault(SecDimensions.NOVELTY, 0.0);
+        // An absent novelty is absent (A6): it neither attends nor interrupts. Read as 0.0 it meant "fully
+        // familiar" and fired an interruption tendency for every appraisal that left the check out.
+        Double givenNovelty    = dims.get(SecDimensions.NOVELTY);
+        double novelty         = givenNovelty != null ? givenNovelty : 0.0;
         double urgency         = dims.getOrDefault(SecDimensions.URGENCY, 0.0);
         double internalStd     = dims.getOrDefault(SecDimensions.INTERNAL_STANDARDS, 1.0);
         boolean selfBlame      = internalStd < 0.5;
@@ -292,7 +299,7 @@ public final class EmotionMapper {
                                              urgency > 0.6 ? urgency * 0.9 : 0.0);
         if (attendingIntensity > 0.0) {
             tendencies.add(new ActionTendency(ActionReadiness.ATTENDING, clampIntensity(attendingIntensity), ""));
-        } else if (novelty < 0.2) {
+        } else if (givenNovelty != null && novelty < 0.2) {
             tendencies.add(new ActionTendency(ActionReadiness.INTERRUPTION, clampIntensity((1.0 - novelty) * 0.3), ""));
         }
 

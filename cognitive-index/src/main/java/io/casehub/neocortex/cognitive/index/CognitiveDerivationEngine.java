@@ -331,8 +331,8 @@ public final class CognitiveDerivationEngine {
 
     // Impulsivity lowers working memory span: design choice for the direction and size. The sources only show an
     // association: Kofler et al. (2024) report working-memory load causing inhibition errors in ADHD (the opposite
-    // causal direction); a 2024 Memory study (authorship not confirmed here) links working memory to prospective
-    // memory through lack of perseverance.
+    // causal direction); Heydarloo, Issazadeghan & Soleymani (2024, Memory 33(2)) find lack of perseverance partly
+    // mediates the link from working memory to prospective memory (cross-sectional).
 // Tier 2: Anxiousness narrows associative reach — attentional narrowing via Negative Affectivity (McCrae & Costa 1989, Gore & Widiger 2013)
     static CognitiveCapacityConfig deriveCapacity(List<WeightedTerm> profile, List<PersonalityFacet> facets) {
         return deriveCapacity(profile, facets, Ctx.NOOP);
@@ -380,8 +380,8 @@ public final class CognitiveDerivationEngine {
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             wm0 = wmSpan; wmSpan -= (cd - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "workingMemorySpan", wm0, wmSpan);
-            // Perseveration — better set-shifting predicts more divergent thinking (Feng et al. 2026, BMC Psychology,
-            // adolescents); the size is a design choice.
+            // Perseveration — better set-shifting predicts more divergent thinking (Fischer et al. 2026, BMC Psychology
+            // 14, doi:10.1186/s40359-026-04584-5; 344 adolescents); the size is a design choice.
             double pv = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
             ar0 = associative; associative -= (pv - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "associativeReach", ar0, associative);
@@ -854,9 +854,9 @@ public final class CognitiveDerivationEngine {
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (ra - 0.5) * 0.2;
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "affectSensitivity", as0, affectSensitivity);
-            // Cognitive Perceptual Dysregulation — disorganised schizotypy and difficulty identifying feelings: a positive
-            // association that was not significant (k = 3) in a 2025 meta-analysis (Ozdemir et al.; bibliographic details
-            // not confirmed here). Direction and size are design choices.
+            // Cognitive Perceptual Dysregulation — difficulty identifying feelings: Ozdemir, Xiao, Griffiths & MacBeth 2025
+            // (J. Clinical Psychology 81(6)) report r = 0.32 with disorganized symptoms in schizophrenia samples, not
+            // significant (k = 3, n = 2827). No schizotypy estimate is given. Direction and size are design choices.
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (cd - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "affectSensitivity", as0, affectSensitivity);
@@ -1144,7 +1144,8 @@ public final class CognitiveDerivationEngine {
             r0 = reappraisal; reappraisal -= (dp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "reappraisalCapacity", r0, reappraisal);
             // Rigid Perfectionism — perfectionistic concerns and suppression are related over time at the group level in a
-            // three-wave study (J. Personality 2026; authorship not confirmed here, and no within-person effect was found)
+            // three-wave study (Vois, Damian & Negru-Subtirica 2026, J. Personality; no within-person effect was found).
+            // The term acts on reappraisal; the study links reappraisal to strivings, not concerns: design choice.
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             r0 = reappraisal; reappraisal -= (rp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "reappraisalCapacity", r0, reappraisal);

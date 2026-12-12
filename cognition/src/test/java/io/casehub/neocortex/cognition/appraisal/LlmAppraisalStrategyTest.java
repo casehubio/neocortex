@@ -423,7 +423,7 @@ class LlmAppraisalStrategyTest {
     }
 
 
-    private static AppraisalContext context(String observation, List<Drive> drives) {
+    static AppraisalContext context(String observation, List<Drive> drives) {
         return new AppraisalContext("test-agent", 
                 PerceivedSituation.passThrough(observation),
                 drives, null, HabituationConfig.defaults(),
@@ -488,7 +488,7 @@ void missingActionTargets_tendenciesStillWork() {
     var result = strategy.appraise(ctx);
     assertThat(result.actionTendencies()).isNotEmpty();
 }
-private static LlmAppraisalStrategy stubStrategy(String response) {
+static LlmAppraisalStrategy stubStrategy(String response) {
         var strategy = new LlmAppraisalStrategy(StubPipelines.create(init -> new AgentSession() {
             @Override public Multi<AgentEvent> query(String prompt) {
                 return Multi.createFrom().item(new AgentEvent.TextDelta(response));

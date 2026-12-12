@@ -407,9 +407,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             tracedRepetitions = repetitions;
             tracedRate = rate;
             if (result.updatedHabituation().observationCounts().getOrDefault(stimulus, 0) <= priorCount) {
-                double novelty = result.secDimensions().getOrDefault(SecDimensions.NOVELTY, 1.0);
+                Double novelty = result.secDimensions().get(SecDimensions.NOVELTY);
                 result = new AppraisalResult(result.emotions(), result.actionTendencies(),
-                                             habituation.withObservation(stimulus, novelty),
+                                             novelty != null ? habituation.withObservation(stimulus, novelty)
+                                                             : habituation.withObservation(stimulus),
                                              result.narrative(), result.secDimensions());
             }
         }

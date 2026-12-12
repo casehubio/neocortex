@@ -689,6 +689,7 @@ class AgentSnapshotTest {
                 Map.entry("NarrativeOrchestrator.tickLocks", "locks"),
                 Map.entry("NarrativeOrchestrator.lastTickTimes", "idle eviction of the narrative cache, which is itself derived"),
                 Map.entry("CognitiveGoalOrchestrator.states", "goal emotions recomputed from the MindMap store every tick"),
+                Map.entry("CognitiveGoalOrchestrator.standing", "whether a goal stands, recomputed from the MindMap store every tick (A7)"),
                 Map.entry("PersonalityStateService.stateCache", "written to the MindMap store on every transition and read back from it"),
                 Map.entry("PersonalityStateService.subgraphIds", "per-tenant lookup of a subgraph id in the MindMap store"),
                 Map.entry("CognitiveProfileParticipant.lastComparisons", "one value for all agents, recomputed every tick"),

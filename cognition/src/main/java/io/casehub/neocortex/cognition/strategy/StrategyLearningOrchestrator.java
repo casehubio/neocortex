@@ -133,6 +133,7 @@ public class StrategyLearningOrchestrator {
 
     public void record(EngagementSignal signal, String agentId,
                         String subjectId, String tenantId) {
+        lastTickTimes.put(stateKey(agentId, tenantId), clock.instant());
         var state = states.computeIfAbsent(stateKey(agentId, tenantId),
                 k -> new AgentLearningState(agentId, tenantId, config.maxBufferSize()));
         state.lastActivityTimestamp = clock.instant();
@@ -744,6 +745,17 @@ public class StrategyLearningOrchestrator {
         } finally {
             lock.unlock();
         }
+    }
+
+    /**
+     * The agent is active: its core ticked, or one of this orchestrator's writers was called. Idle eviction
+     * is measured from the last activity, not only from the last call to {@code tick}: state written through
+     * another entry point, or held for an agent whose core keeps ticking while this orchestrator's own tick is
+     * not called (it is gated, or host-called), is not evicted because another agent's ticks triggered an
+     * eviction pass (A15, the same defect class as the appraisal and interaction-ledger eviction).
+     */
+    public void noteActivity(String agentId, String tenantId) {
+        lastTickTimes.put(stateKey(agentId, tenantId), clock.instant());
     }
 
     public void evictIdle(java.time.Duration maxIdle) {

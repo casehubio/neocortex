@@ -62,6 +62,27 @@ class CapabilityManifestTest {
         }
     }
 
+    /**
+     * A5: behavioural attractors come from behavioural synthesis, which classifies each experience with a
+     * {@code SituationClassifier}; without one nothing reaches the behavioural section, so the manifest
+     * must not report it as wired.
+     */
+    @Test
+    void withoutASituationClassifierBehaviouralSynthesisIsReportedAsNotWired() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        var without = byName(CognitivePipelineBuilder.create(mood, drives).mindMapStore(store).build().capabilityManifest());
+        assertThat(without.get("behavioral").wired()).isFalse();
+        assertThat(without.get("behavioral").note()).contains("SituationClassifier");
+        assertThat(without.get("caps-situations").wired()).isFalse();
+
+        var topology = new io.casehub.neocortex.caps.engine.VolatileCapsEngine().topology();
+        var with = byName(CognitivePipelineBuilder.create(mood, drives).mindMapStore(store)
+                .situationClassifier(new io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier(topology))
+                .build().capabilityManifest());
+        assertThat(with.get("behavioral").wired()).isTrue();
+        assertThat(with.get("caps-situations").wired()).isTrue();
+    }
+
     @Test
     void minimalCoreReportsMoodAndDrivesLive() {
         var manifest = byName(CognitivePipelineBuilder.create(mood, drives).build().capabilityManifest());

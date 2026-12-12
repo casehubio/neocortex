@@ -54,6 +54,7 @@ public class GoalProposalOrchestrator {
     private final @Nullable CognitiveDefaultsRegistry cognitiveDefaultsRegistry;
     private final @Nullable MoodOrchestrator moodOrchestratorRef;
     private final @Nullable CaseMemoryStore memoryStoreRef;
+    private final io.casehub.neocortex.mindmap.@Nullable MindMapStore mindMapStoreRef;
 
 
     private final ConcurrentHashMap<String, GoalProposalState> states = new ConcurrentHashMap<>();
@@ -75,6 +76,32 @@ public class GoalProposalOrchestrator {
             @Nullable CognitiveDefaultsRegistry cognitiveDefaultsRegistry,
             @Nullable MoodOrchestrator moodOrchestrator,
             @Nullable CaseMemoryStore memoryStore) {
+        this(driveOrchestrator, mappers, formationStrategy, deductiveStrategy, goalSignalStore, narrativeOrchestrator,
+             escalationPolicy, crossAxisEnricher, config, escalationConfig, clock, cognitiveDefaultsRegistry,
+             moodOrchestrator, memoryStore, null);
+    }
+
+    /**
+     * As the constructor above, with the MindMap the agent's beliefs live in (Belieflike nodes in its cognitive
+     * subgraph); null leaves deductive goal formation without beliefs.
+     */
+    public GoalProposalOrchestrator(
+            DriveOrchestrator driveOrchestrator,
+            List<DriveGoalMapper> mappers,
+            @Nullable DriveGoalFormationStrategy formationStrategy,
+            @Nullable DeductiveGoalFormationStrategy deductiveStrategy,
+            Optional<GoalSignalStore> goalSignalStore,
+            @Nullable NarrativeOrchestrator narrativeOrchestrator,
+            @Nullable GoalEscalationPolicy escalationPolicy,
+            @Nullable CrossAxisGoalEnricher crossAxisEnricher,
+            GoalProposalConfig config,
+            GoalEscalationConfig escalationConfig,
+            Clock clock,
+            @Nullable CognitiveDefaultsRegistry cognitiveDefaultsRegistry,
+            @Nullable MoodOrchestrator moodOrchestrator,
+            @Nullable CaseMemoryStore memoryStore,
+            io.casehub.neocortex.mindmap.@Nullable MindMapStore mindMapStore) {
+        this.mindMapStoreRef           = mindMapStore;
         this.driveOrchestrator         = driveOrchestrator;
         this.mappers                   = List.copyOf(mappers);
         this.formationStrategy         = formationStrategy;
@@ -159,6 +186,7 @@ public class GoalProposalOrchestrator {
                                List<DriveGoalProposal> goals) {
         String key = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
         state.registeredGoals = List.copyOf(goals);
     }
 
@@ -166,6 +194,7 @@ public class GoalProposalOrchestrator {
                             List<DriveGoalProposal> goals) {
         String            key    = agentId + ":" + tenantId;
         GoalProposalState state  = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
         var               merged = new java.util.ArrayList<>(state.registeredGoals);
         merged.addAll(goals);
         state.registeredGoals = List.copyOf(merged);
@@ -174,6 +203,7 @@ public class GoalProposalOrchestrator {
     public void requestAbandonment(String agentId, String tenantId, String goalName, String reason) {
         String            key   = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
         state.requestedAbandonments.add(new RequestedAbandonment(goalName, reason));
     }
 
@@ -181,6 +211,7 @@ public class GoalProposalOrchestrator {
                                 GoalPriority priority, String reason) {
         String            key   = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
         state.requestedDemotions.add(new PriorityAdjustment(goalName, priority, reason));
     }
 
@@ -189,12 +220,14 @@ public class GoalProposalOrchestrator {
                                          String tenantId, List<DriveGoalProposal> goals) {
         String            key   = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
         state.namespacedGoals.put(participantId, List.copyOf(goals));
     }
 
     /** Removes the goals a participant registered, when what they depended on has ended. */
     public void clearParticipantGoals(String participantId, String agentId, String tenantId) {
         GoalProposalState state = states.get(agentId + ":" + tenantId);
+        if (state != null) {lastTickTimes.put(agentId + ":" + tenantId, clock.instant());}
         if (state != null) {state.namespacedGoals.remove(participantId);}
     }
 
@@ -230,6 +263,7 @@ public class GoalProposalOrchestrator {
         }
 
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
+        lastTickTimes.put(key, clock.instant());
 
         if (isCooldownActive(state)) {
             state.cachedProposals = List.of();
@@ -355,17 +389,10 @@ public class GoalProposalOrchestrator {
             mood = moodOrchestratorRef.currentMood(agentId, tenantId).orElse(null);
         }
 
-        List<String> beliefs        = List.of();
+        List<String> beliefs        = beliefs(agentId, tenantId);
         List<String> recentMemories = List.of();
         if (memoryStoreRef != null) {
             try {
-                var beliefQuery = MemoryQuery.forSubject(
-                                                     Subject.of("agent", agentId),
-                                                     new MemoryDomain("belief"), tenantId)
-                                             .withLimit(10);
-                beliefs = memoryStoreRef.query(beliefQuery).stream()
-                                        .map(Memory::text).toList();
-
                 var experienceQuery = MemoryQuery.forSubject(
                                                          Subject.of("agent", agentId),
                                                          new MemoryDomain("experience"), tenantId)
@@ -394,6 +421,42 @@ public class GoalProposalOrchestrator {
         }
     }
 
+
+    static final int MAX_BELIEFS = 10;
+
+    /**
+     * The agent's beliefs as they live in the pipeline: Belieflike nodes in a cognitive subgraph whose
+     * {@code agent-id} property (graduation, DissonanceDetectionPhase) or principal (BeliefRevisionPhase) is
+     * the agent. Most confident first, then by name, at most {@value #MAX_BELIEFS} (the earlier limit). The
+     * earlier code queried a "belief" memory domain that nothing writes, so the list was always empty
+     * (plain defect).
+     */
+    private List<String> beliefs(String agentId, String tenantId) {
+        if (mindMapStoreRef == null) {return List.of();}
+        try {
+            var out = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+            for (var sg : mindMapStoreRef.listSubgraphs(tenantId)) {
+                if (!io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE.equals(sg.type())) {continue;}
+                for (var node : mindMapStoreRef.nodesIn(sg.id(), tenantId)) {
+                    if (!node.traits().contains("Belieflike")) {continue;}
+                    String owner = node.properties().get("agent-id");
+                    if (owner == null && node.principalId() != null) {owner = node.principalId().id();}
+                    if (agentId.equals(owner)) {out.add(node);}
+                }
+            }
+            return out.stream()
+                      .sorted(java.util.Comparator.comparingDouble(
+                                      (io.casehub.neocortex.mindmap.MindMapNode n) -> n.confidence() != null ? -n.confidence().value() : 0.0)
+                              .thenComparing(io.casehub.neocortex.mindmap.MindMapNode::name))
+                      .limit(MAX_BELIEFS)
+                      .map(io.casehub.neocortex.mindmap.MindMapNode::name)
+                      .toList();
+        } catch (RuntimeException e) {
+            java.util.logging.Logger.getLogger(GoalProposalOrchestrator.class.getName())
+                .log(java.util.logging.Level.FINE, "Failed to read beliefs for deductive context", e);
+            return List.of();
+        }
+    }
 
     private List<DriveGoalProposal> evaluateMappers(String agentId, String tenantId,
                                                     DriveProfile profile,
@@ -771,6 +834,17 @@ public class GoalProposalOrchestrator {
             }
             return null;
         });
+    }
+
+    /**
+     * The agent is active: its core ticked, or one of this orchestrator's writers was called. Idle eviction
+     * is measured from the last activity, not only from the last call to {@code tick}: state written through
+     * another entry point, or held for an agent whose core keeps ticking while this orchestrator's own tick is
+     * not called (it is gated, or host-called), is not evicted because another agent's ticks triggered an
+     * eviction pass (A15, the same defect class as the appraisal and interaction-ledger eviction).
+     */
+    public void noteActivity(String agentId, String tenantId) {
+        lastTickTimes.put(agentId + ":" + tenantId, clock.instant());
     }
 
     public void evictIdle(java.time.Duration maxIdle) {

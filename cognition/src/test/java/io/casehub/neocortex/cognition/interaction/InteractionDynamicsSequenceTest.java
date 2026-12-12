@@ -230,6 +230,25 @@ class InteractionDynamicsSequenceTest {
         assertThat(curious.section("alice")).contains("detours interest you");
     }
 
+    /**
+     * A10: an apology addresses the exchange itself. Its tangent provocation was already exempt (provocation 0
+     * for a repair), but it still extended the run of tangents and drew patience as one, so after two
+     * tangents and an apology the prompt said the conversation had left the point three times in a row.
+     */
+    @Test
+    void anApologyIsNotATangentAndEndsTheRunOfThem() {
+        var h = new InteractionHarness();
+        h.core.setConversationTopic("alice", TENANT, "bob", "finishing the quarterly budget forecast");
+        h.turn("alice", "bob", "Did you see the football last night.");
+        h.turn("alice", "bob", "My cat learned to open doors.");
+        double before = h.pattern("alice", "bob").patience();
+        h.turn("alice", "bob", "Sorry, I have been rambling and was rude earlier.");
+        var p = h.pattern("alice", "bob");
+        assertThat(p.tangentRun()).isZero();
+        assertThat(p.patience()).isGreaterThanOrEqualTo(before);
+        assertThat(h.section("alice")).doesNotContain("left the point");
+    }
+
     @Test
     void theThirdTimeTheAgentWouldSayTheSameThingToTheSamePartnerItsReluctanceIsPresentAndDescribed() {
         var h = new InteractionHarness();

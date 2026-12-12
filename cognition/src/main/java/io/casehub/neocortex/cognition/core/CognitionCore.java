@@ -476,6 +476,14 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                     tenantId, agentId, tickEventRef, clock.instant(), subjects.size()));
         }
         var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, tickBriefing, targetAgentId, regulationContext, tickEventRef);
+        // A tick is activity for every orchestrator that holds per-agent state, whether or not its own tick runs
+        // this time (gated by a flag or a descriptor, or host-called like inner life): idle eviction must not
+        // drop an agent that keeps ticking because another agent's ticks triggered an eviction pass (A15).
+        if (goals != null) {goals.noteActivity(agentId, tenantId);}
+        if (strategy != null) {strategy.noteActivity(agentId, tenantId);}
+        if (narrative != null) {narrative.noteActivity(agentId, tenantId);}
+        if (innerLife != null) {innerLife.noteActivity(agentId, tenantId);}
+        if (drives != null) {drives.noteActivity(agentId, tenantId);}
 
         if (effectiveDefaults != null && descriptor != null && descriptor.disposition() != null) {
             if (previousDescriptor == null || !descriptor.disposition().equals(previousDescriptor.disposition())) {
@@ -814,21 +822,24 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 .filter(e -> e instanceof AgentEvent.TextDelta)
                 .map(e -> ((AgentEvent.TextDelta) e).text())
                 .forEach(responseText::append);
-            var json = responseText.toString();
-            var jsonStart = json.indexOf('{');
-            var jsonEnd = json.lastIndexOf('}');
-            if (jsonStart >= 0 && jsonEnd > jsonStart) {
-                json = json.substring(jsonStart, jsonEnd + 1);
-                if (SignalTracer.tracing()) {
-                    var reported = json;
-                    SignalTracer.here("reply.mood-appraisal", Map.of(), Map.of("absent", SignalTracer.absent(
-                            List.of("pleasure", "arousal", "dominance"),
-                            f -> Pattern.compile("\"" + f + "\"\\s*:\\s*-?[0-9.]").matcher(reported).find())));
-                }
-                double p = extractDouble(json, "pleasure");
-                double a = extractDouble(json, "arousal");
-                double d = extractDouble(json, "dominance");
-                var cause = extractJsonString(json, "cause");
+            var reply = parseMoodReply(responseText.toString());
+            if (SignalTracer.tracing()) {
+                var given = reply;
+                SignalTracer.here("reply.mood-appraisal", Map.of(), Map.of("absent", SignalTracer.absent(
+                        List.of("pleasure", "arousal", "dominance"),
+                        f -> given != null && switch (f) {
+                            case "pleasure" -> given.pleasure() != null;
+                            case "arousal" -> given.arousal() != null;
+                            default -> given.dominance() != null;
+                        })));
+            }
+            if (reply != null) {
+                // An axis the reply leaves out moves nothing on that axis: 0.0 is the neutral of a shift,
+                // stated here (A6). A reply with no axis records no signal.
+                double p = reply.pleasure() != null ? reply.pleasure() : 0.0;
+                double a = reply.arousal() != null ? reply.arousal() : 0.0;
+                double d = reply.dominance() != null ? reply.dominance() : 0.0;
+                var cause = reply.cause();
                 p = Math.clamp(p, -0.3, 0.3);
                 a = Math.clamp(a, -0.3, 0.3);
                 d = Math.clamp(d, -0.3, 0.3);
@@ -999,16 +1010,50 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         }
     }
 
-    private static double extractDouble(String json, String key) {
-        var pattern = Pattern.compile("\"" + key + "\"\\s*:\\s*(-?\\d+\\.?\\d*)");
-        var matcher = pattern.matcher(json);
-        return matcher.find() ? Double.parseDouble(matcher.group(1)) : 0.0;
+    /** A mood-appraisal reply: each axis, or null when the reply leaves it out; the cause, or "". */
+    public record MoodReply(@Nullable Double pleasure, @Nullable Double arousal, @Nullable Double dominance, String cause) {}
+
+    private static final com.fasterxml.jackson.databind.ObjectMapper MOOD_REPLY_MAPPER =
+            com.fasterxml.jackson.databind.json.JsonMapper.builder()
+                    .enable(com.fasterxml.jackson.core.json.JsonReadFeature.ALLOW_LEADING_DECIMAL_POINT_FOR_NUMBERS)
+                    .enable(com.fasterxml.jackson.core.json.JsonReadFeature.ALLOW_TRAILING_DECIMAL_POINT_FOR_NUMBERS)
+                    .enable(com.fasterxml.jackson.core.json.JsonReadFeature.ALLOW_LEADING_PLUS_SIGN_FOR_NUMBERS)
+                    .build();
+
+    /**
+     * The mood-appraisal reply read as JSON (the prompt asks for JSON): the first '{' to the last '}'. An axis
+     * the reply leaves out (or gives as a non-number) is null, not 0.0; a reply with no axis at all is null (no
+     * signal). The earlier regex read an absent axis as 0.0 and missed ".5" and exponents (A6, plain defect).
+     */
+    public static @Nullable MoodReply parseMoodReply(String reply) {
+        if (reply == null) {return null;}
+        int start = reply.indexOf('{'), end = reply.lastIndexOf('}');
+        if (start < 0 || end <= start) {return null;}
+        com.fasterxml.jackson.databind.JsonNode root;
+        try {
+            root = MOOD_REPLY_MAPPER.readTree(reply.substring(start, end + 1));
+        } catch (Exception e) {
+            return null;
+        }
+        if (root == null || !root.isObject()) {return null;}
+        Double p = axis(root, "pleasure"), a = axis(root, "arousal"), d = axis(root, "dominance");
+        if (p == null && a == null && d == null) {return null;}
+        var cause = root.path("cause");
+        return new MoodReply(p, a, d, cause.isTextual() ? cause.asText() : "");
     }
 
-    private static String extractJsonString(String json, String key) {
-        var pattern = Pattern.compile("\"" + key + "\"\\s*:\\s*\"([^\"]+)\"");
-        var matcher = pattern.matcher(json);
-        return matcher.find() ? matcher.group(1) : "";
+    private static @Nullable Double axis(com.fasterxml.jackson.databind.JsonNode root, String field) {
+        var node = root.path(field);
+        if (node.isNumber()) {return Double.isFinite(node.asDouble()) ? node.asDouble() : null;}
+        if (node.isTextual()) {
+            try {
+                double v = Double.parseDouble(node.asText().trim());
+                return Double.isFinite(v) ? v : null;
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
     }
 
     private volatile boolean searchBudgetConfigured;
@@ -1052,7 +1097,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 case DOMAIN_ACTIVATION -> CapabilityStatus.flagged(subsystem, enabled, domainActivationConfigured, "domain activation + MindMap store");
                 case APPRAISAL -> CapabilityStatus.flagged(subsystem, enabled, appraisal, "appraisal participant; needs an observation on tick()");
                 case SALIENCE -> CapabilityStatus.flagged(subsystem, enabled, appraisal, "appraisal participant");
-                case BEHAVIORAL -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store; attractors come from consolidation");
+                case BEHAVIORAL -> CapabilityStatus.flagged(subsystem, enabled, store && situationClassifier != null,
+                        situationClassifier != null
+                        ? "MindMap store; attractors come from consolidation (behavioural synthesis)"
+                        : "no SituationClassifier: behavioural synthesis classifies nothing, so no attractors reach the prompt"
+                          + " (add casehub-neocortex-caps-llm-classifier with a SessionPipeline, or pass one to the builder)");
                 case SUB_THOUGHTS -> CapabilityStatus.flagged(subsystem, enabled, subThoughtParticipant != null, "sub-thought participant");
                 case OTHER_MODEL -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store");
                 case REGULATION -> CapabilityStatus.flagged(subsystem, enabled, regulationParticipant != null, "regulation participant; needs appraisal");
@@ -1080,6 +1129,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 "proactive-regulation participant; opt-in (builder proactiveRegulation(...), factory casehub.cognition.proactive-regulation.enabled); acts on ticks whose regulation context names a location"));
         out.add(CapabilityStatus.unflagged("cognitive-goals", cognitiveGoalOrchestrator != null && goalEmotionMoodBridge != null,
                 "cognitive goal orchestrator (MindMap GOAL nodes -> goal emotions) + goal-emotion mood bridge"));
+        out.add(CapabilityStatus.unflagged("caps-situations", situationClassifier != null,
+                situationClassifier != null
+                ? "situation classifier: per-tick CAPS situation input and behavioural synthesis"
+                : "no SituationClassifier: no per-tick CAPS situation input, no behavioural synthesis"
+                  + " (add casehub-neocortex-caps-llm-classifier with a SessionPipeline; no keyword default)"));
         out.add(CapabilityStatus.unflagged("caps-engine", regulationCapsEngine != null,
                 "CAPS engine: per-tick settlement, regulation cascade, CAPS learning; agents are initialised from their descriptor on first tick"));
         out.add(CapabilityStatus.unflagged("resource-pool", cognitiveResourcePool != null, "shared fatigue pool"));
@@ -1316,8 +1370,14 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                     effectiveDefaults != null
                             ? (a, t) -> { var d = effectiveDefaults.forAgent(t, a); return d != null ? d.habitDefaults() : null; }
                             : null;
+            java.util.Map<String, String> capsDescriptions = new java.util.HashMap<>();
+            if (regulationCapsEngine != null) {
+                regulationCapsEngine.topology().nodes().forEach((id, n) -> {
+                    if (n.description() != null && !n.description().isBlank()) {capsDescriptions.put(id, n.description());}
+                });
+            }
             sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant, null,
-                    classificationAcc, arousalAcc, competitionAcc, habitConfig, habitDefaultsAcc));
+                    classificationAcc, arousalAcc, competitionAcc, habitConfig, habitDefaultsAcc, capsDescriptions::get));
         }
         if (config.dissonanceEnabled() && dissonancePhase != null && lastAgentId != null) {
             var tensions = dissonancePhase.activeTensionSnapshots(lastAgentId, lastTenantId);
@@ -1476,11 +1536,22 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         configureAppraisal(appraisalStrategy, salienceStrategy, effectiveDefaults, null);
     }
 
+    /**
+     * The situation classifier the host wired, for the capability manifest (A5); the appraisal participant
+     * receives it through {@link #configureAppraisal}.
+     */
+    private io.casehub.neocortex.caps.@Nullable SituationClassifier situationClassifier;
+
+    public void setSituationClassifier(io.casehub.neocortex.caps.@Nullable SituationClassifier situationClassifier) {
+        this.situationClassifier = situationClassifier;
+    }
+
     public void configureAppraisal(
             io.casehub.neocortex.cognition.appraisal.AppraisalStrategy appraisalStrategy,
             io.casehub.neocortex.cognition.appraisal.SalienceStrategy salienceStrategy,
             io.casehub.neocortex.cognitive.index.@Nullable EffectiveCognitiveDefaults effectiveDefaults,
             io.casehub.neocortex.caps.@Nullable SituationClassifier situationClassifier) {
+        if (situationClassifier != null) {this.situationClassifier = situationClassifier;}
         this.regulationAppraisalStrategy = appraisalStrategy;
         this.appraisalParticipant = new io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant(
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,

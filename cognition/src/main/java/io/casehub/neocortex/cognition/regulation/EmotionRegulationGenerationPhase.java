@@ -197,7 +197,7 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlm(context, appraisal, history, regulationEffort,
                     regulationFatigue, failureSignal, pinnedStrategy);
             if (response == null) return null;
-            return parseResponse(response, appraisal);
+            return holdPin(parseResponse(response, appraisal), pinnedStrategy);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -218,7 +218,7 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlm(context, appraisal, history, regulationEffort,
                                         regulationFatigue, failureSignal, pinnedStrategy, axes, dominantEmotionType);
             if (response == null) {return null;}
-            return parseResponse(response, appraisal);
+            return holdPin(parseResponse(response, appraisal), pinnedStrategy);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -263,7 +263,7 @@ public class EmotionRegulationGenerationPhase {
                     regulationFatigue, failureSignal, effectiveStrategy, axes, dominantEmotionType,
                     regulationDefaults, shameContext, situationContext);
             if (response == null) return null;
-            return parseResponse(response, appraisal);
+            return holdPin(parseResponse(response, appraisal), effectiveStrategy);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -293,7 +293,7 @@ public class EmotionRegulationGenerationPhase {
                     regulationFatigue, failureSignal, effectiveStrategy, axes, dominantEmotionType,
                     regulationDefaults, shameContext, situationContext, distressTrajectories);
             if (response == null) return null;
-            return parseResponse(response, appraisal);
+            return holdPin(parseResponse(response, appraisal), effectiveStrategy);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Emotion regulation generation failed", e);
             return null;
@@ -313,13 +313,40 @@ public class EmotionRegulationGenerationPhase {
             String response = invokeLlmForCoping(context, appraisal, history, regulationEffort,
                                                  regulationFatigue, copingStrategy, regulationTarget, reinterpretedNarrative);
             if (response == null) {return null;}
-            return parseResponse(response, appraisal);
+            return holdPin(parseResponse(response, appraisal), regulationTarget);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Coping-routed regulation generation failed", e);
             return null;
         }
     }
 
+
+    /**
+     * The strategy a reply is recorded under when the strategy was decided before the call. The safety
+     * gate ("hard gate"), the CAPS cascade, the predictor and a surface-level shame context pin the
+     * strategy, and the prompt names it and asks for the experience of that strategy; coping-routed
+     * regulation says the strategy is pre-selected. The parser accepted whatever strategy a reply named,
+     * so a pinned episode could be recorded, learned from (CAPS) and acted on (an environmental directive)
+     * as a strategy nobody chose. A reply naming another strategy is kept for its numbers and narrative
+     * and recorded as the pinned strategy; the parts that belong only to the strategy it named (an
+     * environmental directive and axis for a non-environmental pin, a target agent for a non-social pin)
+     * are dropped. Keeping the reply rather than rejecting it is a design choice (the gates' javadoc does
+     * not say which); the pin itself is the gates' stated intent.
+     */
+    static @Nullable EmotionRegulationResult holdPin(@Nullable EmotionRegulationResult result,
+                                                     @Nullable EmotionRegulationStrategy pinned) {
+        if (result == null || pinned == null || result.strategy() == pinned) {return result;}
+        var probe = new EmotionRegulationResult(pinned, result.targetEmotions(), result.targetDrives(),
+                result.peakOriginalIntensity(), result.regulatedIntensity(), result.effectiveness(),
+                result.narrative(), null, null, null);
+        boolean environmental = probe.isEnvironmentalStrategy();
+        boolean social = probe.isSocialStrategy();
+        LOG.fine(() -> "regulation reply named " + result.strategy() + " for a pinned " + pinned + "; recorded as " + pinned);
+        return new EmotionRegulationResult(pinned, result.targetEmotions(), result.targetDrives(),
+                result.peakOriginalIntensity(), result.regulatedIntensity(), result.effectiveness(), result.narrative(),
+                environmental ? result.regulationAxis() : null, environmental ? result.environmentalDirective() : null,
+                social ? result.targetAgentId() : null);
+    }
 
     private String systemPrompt() {
         if (socialRegulationEnabled) return SYSTEM_PROMPT;

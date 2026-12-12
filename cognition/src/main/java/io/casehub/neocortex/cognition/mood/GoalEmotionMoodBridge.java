@@ -24,34 +24,40 @@ public class GoalEmotionMoodBridge implements CognitionTickParticipant {
         var stateOpt = goalOrchestrator.currentState(agentId, tenantId);
         if (stateOpt.isEmpty()) {return;}
 
-        var emotions = stateOpt.get().goals().stream()
-                               .flatMap(ge -> ge.emotions().stream())
-                               .toList();
+        // Each goal's appraisal is pooled on its own, as the appraisal bridges pool one appraisal's ramp split
+        // (EmotionCentre.pooled); emotions of different goals are separate responses and are not pooled
+        // together. The centre is the intensity-weighted mean EmotionCentre takes (A7). CognitiveEmotion requires a
+        // PAD, so there is no null PAD to guard against.
+        var emotions = new java.util.ArrayList<CognitiveEmotion>();
+        for (var ge : stateOpt.get().goals()) {emotions.addAll(EmotionCentre.pooled(ge.emotions()));}
 
         if (emotions.isEmpty()) {
-            // No goal carries an emotion any more: the pull they exerted ends with them.
-            moodOrchestrator.clearStandingBias("goal-emotions", agentId, tenantId);
+            // Nothing was appraised this tick. A goal on its surfacing cooldown still stands, and so does the
+            // pull of its last appraisal (a standing bias lasts as long as its condition, as the anticipation
+            // and dissonance biases do); the pull ends when no goal stands. Clearing it on every cooldown tick
+            // made it flicker on and off (plain defect).
+            if (!goalOrchestrator.hasStandingGoals(agentId, tenantId)) {
+                moodOrchestrator.clearStandingBias("goal-emotions", agentId, tenantId);
+            }
             return;
         }
 
-        double totalIntensity = emotions.stream()
-                                        .mapToDouble(CognitiveEmotion::intensity)
-                                        .sum();
-
-        if (totalIntensity <= 0) {
+        // Intensity-weighted centre over the pooled lists (EmotionCentre.of would pool across goals again).
+        double total = 0.0, weightedPleasure = 0.0, weightedArousal = 0.0, weightedDominance = 0.0;
+        for (var e : emotions) {
+            if (!(e.intensity() > 0)) {continue;}
+            total += e.intensity();
+            weightedPleasure += e.intensity() * e.pad().pleasure();
+            weightedArousal += e.intensity() * e.pad().arousal();
+            weightedDominance += e.intensity() * e.pad().dominance();
+        }
+        if (total <= 0) {
             moodOrchestrator.clearStandingBias("goal-emotions", agentId, tenantId);
             return;
         }
-
-        double weightedPleasure = emotions.stream()
-                                          .mapToDouble(e -> e.intensity() * e.pad().pleasure())
-                                          .sum() / totalIntensity;
-        double weightedArousal = emotions.stream()
-                                         .mapToDouble(e -> e.intensity() * e.pad().arousal())
-                                         .sum() / totalIntensity;
-        double weightedDominance = emotions.stream()
-                                           .mapToDouble(e -> e.intensity() * e.pad().dominance())
-                                           .sum() / totalIntensity;
+        weightedPleasure /= total;
+        weightedArousal /= total;
+        weightedDominance /= total;
 
         var bias = new io.casehub.neocortex.memory.mood.MoodState(
                 agentId, tenantId, null,

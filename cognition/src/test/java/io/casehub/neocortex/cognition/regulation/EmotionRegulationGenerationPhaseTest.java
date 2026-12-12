@@ -113,6 +113,55 @@ class EmotionRegulationGenerationPhaseTest {
         assertThat(result.environmentalDirective()).isEqualTo("Avoid being alone with Muttley");
     }
 
+    /**
+     * A2: the safety gate (and CAPS, the predictor, the shame context) pins the strategy and the prompt asks
+     * for the experience of that strategy; a reply naming another strategy is recorded as the pinned one.
+     */
+    @Test
+    void aReplyNamingAnotherStrategyIsRecordedAsThePinnedOne() {
+        var json = """
+                {
+                    "strategy": "SITUATION_SELECTION",
+                    "targetEmotions": ["fear"],
+                    "targetDrives": [],
+                    "peakOriginalIntensity": 0.9,
+                    "regulatedIntensity": 0.5,
+                    "effectiveness": 0.45,
+                    "narrative": "You look away",
+                    "regulationAxis": "AFFILIATION",
+                    "environmentalDirective": "Leave the room"
+                }
+                """;
+        when(managedSession.query(any())).thenReturn(Multi.createFrom().item(new AgentEvent.TextDelta(json)));
+        var emotion = new CognitiveEmotion(EmotionType.FEAR, 0.9, "subject1", Instant.now(), EmotionSource.INTRINSIC,
+                                           PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+        var result = new EmotionRegulationGenerationPhase(sessionPipeline)
+                .generate(context, appraisal, List.of(), 0.5, 0.2, null, EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT);
+        assertThat(result).isNotNull();
+        assertThat(result.strategy()).isEqualTo(EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT);
+        assertThat(result.regulatedIntensity()).isEqualTo(0.5);
+        assertThat(result.environmentalDirective()).as("an environmental directive belongs to the strategy the reply named").isNull();
+        assertThat(result.regulationAxis()).isNull();
+    }
+
+    @Test
+    void aCopingRoutedReplyNamingAnotherStrategyIsRecordedAsTheTarget() {
+        var json = """
+                {"strategy": "RESPONSE_MODULATION", "targetEmotions": ["anger"], "targetDrives": [],
+                 "peakOriginalIntensity": 0.6, "regulatedIntensity": 0.3, "effectiveness": 0.5, "narrative": "n"}
+                """;
+        when(managedSession.query(any())).thenReturn(Multi.createFrom().item(new AgentEvent.TextDelta(json)));
+        var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.6, "subject1", Instant.now(), EmotionSource.INTRINSIC,
+                                           PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+        var result = new EmotionRegulationGenerationPhase(sessionPipeline)
+                .generateForCoping(context, appraisal, List.of(), 0.5, 0.2, CopingStrategy.values()[0],
+                                   EmotionRegulationStrategy.COGNITIVE_CHANGE, "it was a joke");
+        assertThat(result).isNotNull();
+        assertThat(result.strategy()).isEqualTo(EmotionRegulationStrategy.COGNITIVE_CHANGE);
+    }
+
     @Test
     void returnsNullOnEmptyResponse() {
         when(managedSession.query(any())).thenReturn(Multi.createFrom().empty());

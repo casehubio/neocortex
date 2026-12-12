@@ -115,6 +115,7 @@ public class InnerLifeOrchestrator {
     }
 
     public void observe(final LevelEvent<?> event, final AgentDescriptor descriptor) {
+        lastTickTimes.put(agentKey(descriptor), clock.instant());
         var state = agentStates.computeIfAbsent(agentKey(descriptor), k -> new AgentState(clock.instant()));
         synchronized (state) {
             state.eventBuffer.add(event);
@@ -127,6 +128,7 @@ public class InnerLifeOrchestrator {
     public void observeResponse(final AgentDescriptor descriptor) {
         var state = agentStates.get(agentKey(descriptor));
         if (state != null) {
+            lastTickTimes.put(agentKey(descriptor), clock.instant());
             synchronized (state) {
                 state.consecutiveInitiationsWithoutResponse = 0;
             }
@@ -445,6 +447,22 @@ public class InnerLifeOrchestrator {
             LOG.warning("Failed to parse motivation assessment: " + e.getMessage());
             return null;
         }
+    }
+
+    /** Whether this orchestrator holds state for the agent (diagnostics and tests). */
+    public boolean holds(String agentId, String tenantId) {
+        return agentStates.containsKey(agentId + ":" + tenantId);
+    }
+
+    /**
+     * The agent is active: its core ticked, or one of this orchestrator's writers was called. Idle eviction
+     * is measured from the last activity, not only from the last call to {@code tick}: state written through
+     * another entry point, or held for an agent whose core keeps ticking while this orchestrator's own tick is
+     * not called (it is gated, or host-called), is not evicted because another agent's ticks triggered an
+     * eviction pass (A15, the same defect class as the appraisal and interaction-ledger eviction).
+     */
+    public void noteActivity(String agentId, String tenantId) {
+        lastTickTimes.put(agentId + ":" + tenantId, clock.instant());
     }
 
     public void evictIdle(java.time.Duration maxIdle) {

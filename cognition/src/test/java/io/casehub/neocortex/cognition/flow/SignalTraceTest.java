@@ -128,12 +128,7 @@ class SignalTraceTest {
      * defect), with the reason. A known case that fails is reported as skipped with its finding; one that
      * passes fails, so the entry is removed once the behaviour changes.
      */
-    static final Map<String, String> KNOWN = Map.of(
-            "regulation x sign: regulating a negative emotion does not push mood further down",
-            "EmotionCentre.shiftWhenRegulated takes the change in the intensity-weighted MEAN; removing the dominant "
-            + "but milder emotion moves the mean toward the remaining harsher ones (betrayal tick: REPROACH 0.64 "
-            + "coped to 0 moves pleasure -0.067 toward FEAR). Its javadoc says regulation removes at most what the "
-            + "emotion contributed; whether the change should hold the weight total fixed is a modelling decision.");
+    static final Map<String, String> KNOWN = Map.of();
 
     private static DynamicTest test(String name, String known, java.util.function.Supplier<String> check) {
         return DynamicTest.dynamicTest(name, () -> {

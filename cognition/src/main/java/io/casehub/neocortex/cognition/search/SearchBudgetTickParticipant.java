@@ -279,7 +279,9 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
         if (habituation != null && habConfig != null) {
             boolean anyFailure = habituation.observationCounts().entrySet().stream()
                                             .anyMatch(e -> e.getValue() > habConfig.repetitionTolerance()
-                                                           && habituation.noveltyScores().getOrDefault(e.getKey(), 1.0)
+                                                           // no recorded novelty (the appraisal left the check
+                                                           // out) is no evidence of a failure to habituate (A6)
+                                                           && habituation.noveltyScores().getOrDefault(e.getKey(), 0.0)
                                                               > habConfig.noveltyThreshold());
             if (arousalScore + (anyFailure ? 1.0 : 0.0) > config.pathologicalThreshold()) {
                 base = 0.0;
