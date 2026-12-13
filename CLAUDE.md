@@ -79,6 +79,10 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Configuration reference | `docs/guides/contributor-guide.md` | §Configuration Reference |
 | Consumer APIs (InferenceModel, CaseRetriever, CbrRecordStore) | `docs/guides/consumer-guide.md` | §Key Abstractions |
 | Cognitive pipeline hosting | `docs/guides/consumer-guide.md` | §Hosting the Cognitive Pipeline |
+| What a host must call (per tick, exchanges, experiences, consolidation, social, inner life) and switches | `docs/guides/consumer-guide.md` | §What a host must call |
+| Pipeline flow harness (scripted, both factory and builder paths, ~2 s) | `cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java` | — |
+| Provenance register (label and sources for every personality derivation term) | `docs/research/provenance-register.yaml` | — |
+| Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md` | — |
 | Agent save/restore/fork | `docs/guides/consumer-guide.md` | §Saving and restoring an agent |
 | Consumer configuration | `docs/guides/consumer-guide.md` | §Configuration |
 | Pipeline defaults | `cognition/src/main/resources/cognitive-pipeline-defaults.properties` | — |
@@ -125,6 +129,59 @@ annotation quality across every consumer.
 
 ---
 
+## Provenance of Cognitive Rules and Constants
+
+Every rule, constant, coefficient, threshold and mapping in the cognitive modules that shapes what a
+character feels, thinks or does carries exactly one provenance label — in a comment or Javadoc where it is
+defined, and in the register `docs/research/provenance-register.yaml`.
+
+| Label | Meaning | Must record |
+|-------|---------|-------------|
+| `published model` | Its form or value comes from a published model | Citation; what was seen (full text / abstract / record only) |
+| `published finding` | A published empirical result supports it | Citation; what was seen; "direction only" unless the magnitude was seen |
+| `first principles` | Our own argument from stated premises | The argument, or a link to it |
+| `own experiment` | Our own test supports it | Experiment id, model, exact n, date; predictions written before the run |
+| `contested` | Published findings disagree | Both sides, each with what was seen |
+| `unsourced` | No source found yet | What was searched, how (browser / metadata only), and when |
+| `engineering choice` | Not a claim about minds (a clamp, a tie-break, a tick size) | The reason |
+
+**Unsourced is an open TODO, not a defect.** Do not delete an `unsourced` or `contested` term and do not
+replace it with a neutral value: a neutral value is also a claim — that characters do not differ on that
+setting. A term is removed or reversed only when it is shown wrong: by published evidence against it,
+read in full, with nothing published for it; by our own experiment; or by a first-principles argument (for
+example, it makes one trait act twice in one process). When published findings point both ways the term is
+`contested` and stays: it is settled by the process below, not by counting papers. Say which proof applied
+in the commit, and keep the removed entry in the register with the proof. The same holds for a derived
+value that nothing reads yet: it is unfinished wiring to track, not dead code to delete.
+
+**How a term gets resolved** — work through `unsourced` and `contested` entries in this order:
+
+1. Name what the term does in the model and which human measure it corresponds to. A source about a
+   different measure counts neither for nor against it.
+2. Search and read the sources — full text where it can be had, through a browser (Playwright), never from
+   memory. Cite only what was seen in the session or is recorded as seen in the citation audits
+   (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`).
+3. List the published findings the model must reproduce for that process (benchmark findings), each with
+   what was seen.
+4. Write the predictions down, then test the candidates in the scripted pipeline (seconds, no model
+   calls): which candidate reproduces the benchmark findings.
+5. Only then a real-model run: small, exact n, blind judging, predictions written first.
+6. Relabel the term and record the evidence in the register.
+
+Our own runs can show that a term has an effect, that the model reproduces a published human pattern, or
+that judges find behaviour more believable. They cannot show how people differ; only human data can. Label
+accordingly (`own experiment`, never `published finding`).
+
+Never tune a number to make a test pass. Nothing is "validated"; give exact n and the model used.
+Provenance lives in comments, Javadoc and the register only — never in prompt text for emergent
+characters, which carries no citations, author names or theory names.
+
+`ProvenanceRegisterTest` (`cognitive-index`) fails the build when a personality derivation term has no
+register entry, or an entry lacks what its label must record.
+
+
+---
+
 ## Critical Gotchas
 
 These cause silent failures — read before making changes in the relevant area.
@@ -134,6 +191,13 @@ These cause silent failures — read before making changes in the relevant area.
 - **Memory backend exclusivity.** Do NOT combine `memory-inmem` with `memory-jpa` or `memory-sqlite` in the same scope — silent store split.
 - **`@ObservesAsync` delivery is unreliable in `@QuarkusTest`.** Use direct method calls for cognitive pipeline testing.
 - **CBR store isolation in tests.** `InMemoryCbrCaseMemoryStore` is `@ApplicationScoped` — cases persist across test classes. Call `eraseByScope()` at test start.
+- **The core never records experiences.** The host stores them (and fires `ExperienceRecorded` in CDI); without that, consolidation and memory hygiene have nothing to work on. See consumer-guide §What a host must call.
+- **Run `PipelineFlowTest` after wiring changes.** It fails when a manifest capability is enabled but unwired, when a value stops flowing between subsystems, or when a type has two default producers.
+- **No default `SituationClassifier`.** Behavioural synthesis and per-tick CAPS situations need one: put `caps-llm-classifier` on the classpath (factory) or pass one to the builder. Without it the manifest reports `behavioral` and `caps-situations` as not wired. There is deliberately no keyword default. The classifier from `caps-llm-classifier` is a `@DefaultBean`: a host `SituationClassifier` bean replaces it.
+- **The capability manifest names what the core never builds.** `CognitionCore.capabilityManifest()` lists host-supplied features (`character-nodes`, `group-narrative`, `corpus-knowledge-section`, `recurrence-expansion`) and classes left unwired on purpose (`mood-congruent-goal-appraisal`, `heuristic-action-appraisal`, `cbr-record-hygiene`), each with the reason. `SignalCensusTest` fails when a pipeline class is neither constructed nor listed with its reason.
+- **Coping shifts mood from the next tick.** A coping episode's regulated mood shift is recorded with `MoodOrchestrator.recordForNextTick` and applied by the next mood tick, sized to what mood kept of the felt push; ordinary regulation shifts mood on its own tick. Waiting shifts are in the save point (`MoodSnapshot.carriedSignals`).
+- **Character drives are host-seeded.** Neocortex writes no `drive-intensity`, `personality-facet`, `attachment-style` or `relational-schema` nodes; without host-seeded `drive-intensity` nodes the character-drive readers and five derivation phases do nothing. See consumer-guide §What a host must call.
+- **`-Dsurefire.rerunFailingTestsCount=0` has no effect.** The parent POM sets `rerunFailingTestsCount` to 2 in the plugin configuration, which wins over the user property: a failing test is run three times.
 - **Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.
 
 ---

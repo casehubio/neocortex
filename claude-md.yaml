@@ -43,6 +43,12 @@ documentation_index:
 - topic: Pipeline flow harness (scripted, both factory and builder paths, ~2 s)
   document: cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java
   section: —
+- topic: Provenance register (label and sources for every personality derivation term)
+  document: docs/research/provenance-register.yaml
+  section: —
+- topic: Citation audits (what was actually seen for each cited source)
+  document: docs/research/2026-12-12-citation-audit-2.md
+  section: —
 - topic: Agent save/restore/fork
   document: docs/guides/consumer-guide.md
   section: §Saving and restoring an agent
@@ -100,6 +106,55 @@ repo_sections:
     annotation quality across every consumer.
 
     '
+- title: Provenance of Cognitive Rules and Constants
+  content: |
+    Every rule, constant, coefficient, threshold and mapping in the cognitive modules that shapes what a
+    character feels, thinks or does carries exactly one provenance label — in a comment or Javadoc where it is
+    defined, and in the register `docs/research/provenance-register.yaml`.
+
+    | Label | Meaning | Must record |
+    |-------|---------|-------------|
+    | `published model` | Its form or value comes from a published model | Citation; what was seen (full text / abstract / record only) |
+    | `published finding` | A published empirical result supports it | Citation; what was seen; "direction only" unless the magnitude was seen |
+    | `first principles` | Our own argument from stated premises | The argument, or a link to it |
+    | `own experiment` | Our own test supports it | Experiment id, model, exact n, date; predictions written before the run |
+    | `contested` | Published findings disagree | Both sides, each with what was seen |
+    | `unsourced` | No source found yet | What was searched, how (browser / metadata only), and when |
+    | `engineering choice` | Not a claim about minds (a clamp, a tie-break, a tick size) | The reason |
+
+    **Unsourced is an open TODO, not a defect.** Do not delete an `unsourced` or `contested` term and do not
+    replace it with a neutral value: a neutral value is also a claim — that characters do not differ on that
+    setting. A term is removed or reversed only when it is shown wrong: by published evidence against it,
+    read in full, with nothing published for it; by our own experiment; or by a first-principles argument (for
+    example, it makes one trait act twice in one process). When published findings point both ways the term is
+    `contested` and stays: it is settled by the process below, not by counting papers. Say which proof applied
+    in the commit, and keep the removed entry in the register with the proof. The same holds for a derived
+    value that nothing reads yet: it is unfinished wiring to track, not dead code to delete.
+
+    **How a term gets resolved** — work through `unsourced` and `contested` entries in this order:
+
+    1. Name what the term does in the model and which human measure it corresponds to. A source about a
+       different measure counts neither for nor against it.
+    2. Search and read the sources — full text where it can be had, through a browser (Playwright), never from
+       memory. Cite only what was seen in the session or is recorded as seen in the citation audits
+       (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`).
+    3. List the published findings the model must reproduce for that process (benchmark findings), each with
+       what was seen.
+    4. Write the predictions down, then test the candidates in the scripted pipeline (seconds, no model
+       calls): which candidate reproduces the benchmark findings.
+    5. Only then a real-model run: small, exact n, blind judging, predictions written first.
+    6. Relabel the term and record the evidence in the register.
+
+    Our own runs can show that a term has an effect, that the model reproduces a published human pattern, or
+    that judges find behaviour more believable. They cannot show how people differ; only human data can. Label
+    accordingly (`own experiment`, never `published finding`).
+
+    Never tune a number to make a test pass. Nothing is "validated"; give exact n and the model used.
+    Provenance lives in comments, Javadoc and the register only — never in prompt text for emergent
+    characters, which carries no citations, author names or theory names.
+
+    `ProvenanceRegisterTest` (`cognitive-index`) fails the build when a personality derivation term has no
+    register entry, or an entry lacks what its label must record.
 critical_gotchas:
 - '**`inference-api` is zero-dep.** No casehub imports, no Quarkus. Shared with Hortora.'
 - '**CDI decorator ordering matters.** The priority chain is documented in contributor-guide §CDI Decorator Priority Chain
