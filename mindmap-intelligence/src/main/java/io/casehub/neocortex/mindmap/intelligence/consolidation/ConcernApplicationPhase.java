@@ -31,6 +31,13 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
         this.concernWriter = concernWriter;
     }
 
+    @jakarta.inject.Inject
+    public ConcernApplicationPhase(MindMapStore store,
+                                    jakarta.enterprise.inject.Instance<ConcernWriter> concernWriter) {
+        this.store = store;
+        this.concernWriter = concernWriter.isResolvable() ? concernWriter.get() : null;
+    }
+
     @Override
     public String name() { return "concern-application"; }
 
@@ -46,6 +53,11 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        if (concernWriter == null) {
+            pendingArtifacts.add(new ConsolidationArtifact.ConcernApplied(
+                    tenantId, 0, 0, Instant.now()));
+            return;
+        }
         var allConcerns = concernWriter.loadExistingConcerns(tenantId);
         var accepted = allConcerns.values().stream()
                 .filter(c -> c.status() == ConcernStatus.ACCEPTED)

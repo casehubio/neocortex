@@ -202,4 +202,35 @@ class ConcernWriterTest {
                 RemediationOutcome.UNRESOLVABLE, FindingCategory.UNRESOLVED_CONTRADICTION))
                 .isEqualTo(ConcernRecommendation.NEEDS_HUMAN_JUDGMENT);
     }
+
+    @Test
+    void prunesOldSnapshotsBeyondRetention() {
+        store  = new InMemoryMindMapStore();
+        writer = new ConcernWriter(store,
+                                   new ConcernSnapshotConfig(ConcernSnapshotDepth.FULL, 2));
+
+        var finding = new InspectionFinding(
+                FindingCategory.ORPHANED_NODE, InspectionSeverity.MEDIUM,
+                "Orphan", List.of("node-1"), "Who is X?",
+                Map.of("entityName", "X"));
+        var result = new RemediationResult(finding,
+                                           RemediationOutcome.UNRESOLVABLE, 0, 0, "Cannot resolve");
+
+        var t1 = Instant.parse("2026-01-01T00:00:00Z");
+        var t2 = Instant.parse("2026-01-02T00:00:00Z");
+        var t3 = Instant.parse("2026-01-03T00:00:00Z");
+
+        writer.writeConcerns(List.of(result), TENANT, t1);
+        writer.writeConcerns(List.of(result), TENANT, t2);
+        writer.writeConcerns(List.of(result), TENANT, t3);
+
+        var allNodes = store.search(MindMapQuery.of(TENANT, 1000)
+                                                .withType(SubgraphTypes.CONCERN_REGISTRY));
+        var sentinels = allNodes.stream()
+                                .filter(n -> n.name().startsWith("_concern-snapshot-"))
+                                .toList();
+        assertThat(sentinels).hasSize(2);
+        assertThat(sentinels.stream().map(n -> n.name()).toList())
+                .noneMatch(name -> name.contains("2026-01-01"));
+    }
 }
