@@ -125,7 +125,8 @@ class SustainedProvocationTraceTest {
                 sb.append(String.format(Locale.ROOT,
                         " %2d %.3f %.3f %.3f %5.2f %.3f %.3f   %.3f   %.3f   %.3f    %.3f %.3f  %.3f  %-5s %.3f      %s %s %+.3f %+.3f%n",
                         i + 1, last.provocation(), last.sensitisingWeight(), e, s, pat,
-                        HabituationResponse.remainingFraction(maxAf(shifted), reps, rate),
+                        // every anger-family emotion has negative pleasure, so one fraction serves the family
+                        HabituationResponse.remainingFraction(EmotionType.ANGER, reps, rate),
                         maxAf(raw), maxAf(habd), maxAf(reacted), gain, ampPath, floor, route, feltPeak,
                         Math.abs(ampPeak - feltPeak) < 0.01 ? "y" : "n(" + String.format(Locale.ROOT, "%.3f", ampPeak) + ")",
                         r == null ? "  -  " : String.format(Locale.ROOT, "%.3f", r.regulatedIntensity()),

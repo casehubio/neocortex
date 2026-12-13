@@ -143,6 +143,13 @@ Basis: published findings. Thompson & Spencer (1966) set out these properties of
 
 Limit: a stimulus is "the same" only if its normalised text matches. Two descriptions of one event do not habituate each other.
 
+**Note added 2026-12-13.** The formula and the second bullet above describe the law until 2026-12-13. It is now a fixed share per repetition with one constant per valence:
+
+    remaining = (1 − share) ^ repetitions
+    share = constant × rate / 0.2        constant: 0.017 (pleasure negative), 0.04 (pleasure positive)
+
+A weak response no longer habituates faster than a strong one, and a response at full intensity fades like any other. Basis: published finding (Yartsev, John & Ayduk 2026, full text and supplement read 2026-12-13) under the linking assumptions in `2026-12-13-habituation-experiment-protocol.md`, which also gives the evidence against the `(1 − intensity)` factor. The recovery rule and the 30-minute half-life are unchanged; the half-life is unsourced. The class Javadoc of `HabituationResponse` carries the full statement.
+
 **Bounded by what it is for.** A stimulus whose remaining repetitions have recovered below 0.01 carries no habituation (the response to it is within about one per cent of the unhabituated one) and its entry is dropped; past 512 stimuli per agent the least recently seen are dropped (`AppraisalTickParticipant.boundHabituation`, `RECOVERED_REPETITIONS`, `MAX_TRACKED_STIMULI`). With the 30-minute half-life a stimulus seen once is dropped after about 3.3 hours. Both values are design choices. The long-run audit found one entry per distinct observation text kept for ever (301 after 300 exchanges); at one new stimulus a minute the map now holds about 200, and never more than 512.
 
 ### 2.5 Anticipation

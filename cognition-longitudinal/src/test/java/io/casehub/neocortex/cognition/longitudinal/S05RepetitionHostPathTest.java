@@ -26,18 +26,37 @@ class S05RepetitionHostPathTest extends S05RepetitionTest {
                                                   .isLessThan(0.9);
     }
 
-    /** The neutral remarks raise nothing and are not regulated; every regulated insult is logged once. */
+    /**
+     * The neutral remarks raise nothing and nobody acts on them; every insult is acted on exactly once, by ordinary
+     * regulation or by a coping episode, never by both and never by neither.
+     *
+     * <p>Was (until 2026-12-13) "every insult whose recomputed effort is at least 0.01 is in the regulation log".
+     * That held while every insult stayed in regulation's range. Under the habituation law of 2026-12-13 the wired
+     * insult is felt more strongly (0.48, 0.52, 0.57, then 0.61 and above), and from the fourth insult on coping
+     * takes the episode ({@code EmotionRegulationTickParticipant}: "coping takes the episode when it finds
+     * something to work on"), so the regulation log alone no longer says who acted. The counts are the scripted
+     * model's calls per tick, recorded by {@link S05RepetitionTest#run}.
+     */
     @Override
     @Test
     void theNeutralEventRaisesNothing() {
         for (int i = N; i < 2 * N; i++) {
             assertThat(rec.d(i, "n_emotions")).as("row %d", i).isZero();
             assertThat(rec.d(i, "reg_effort")).as("row %d", i).isZero();
+            assertThat(rec.d(i, "regulation_calls") + rec.d(i, "coping_calls")).as("acted on, row %d", i).isZero();
         }
-        int regulated = 0;
-        for (int i = 0; i < N; i++) {if (rec.d(i, "reg_effort") >= 0.01) {regulated++;}}
+        int regulated = 0, coped = 0;
+        for (int i = 0; i < N; i++) {
+            assertThat(rec.d(i, "reg_effort")).as("effort, row %d", i).isGreaterThanOrEqualTo(0.01);
+            assertThat(rec.d(i, "regulation_calls") + rec.d(i, "coping_calls"))
+                    .as("insult %d: regulation %s, coping %s", i + 1, rec.at(i).get("regulation_calls"), rec.at(i).get("coping_calls"))
+                    .isEqualTo(1.0);
+            regulated += (int) rec.d(i, "regulation_calls");
+            coped += (int) rec.d(i, "coping_calls");
+        }
         assertThat(regulated).isPositive();
         assertThat(p.model.regulationLog).hasSize(regulated);
+        assertThat(p.model.copingLog).hasSize(coped);
     }
 
     /** Effort follows the emotion: the insult is still felt, so effort on the 50th has not fallen to a quarter. */

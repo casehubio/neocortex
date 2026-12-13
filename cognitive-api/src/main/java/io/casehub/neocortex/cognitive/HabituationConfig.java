@@ -18,6 +18,10 @@ import java.util.Map;
  * reads it, no code yet fixes how a factor is applied to the rate. It was removed on 2026-12-12 (B7) for having no
  * reader and no source, and restored on 2026-12-13: neither is a reason to delete under the provenance rule.
  *
+ * @param habituationRate  how fast a repeated emotion fades for this agent. The appraisal step reads it as a
+ *                         multiple of the neutral rate 0.2: the share of an emotion lost per repetition is the
+ *                         law's constant × {@code habituationRate / 0.2} ({@code HabituationResponse} in the
+ *                         cognition module).
  * @param domainModulation per-domain factor on habituation, keyed by subgraph type (PROJECT, PERSON, RESEARCH_AREA,
  *                         ORGANISATION); empty when the agent's goals name no domain. Null reads as empty.
  */

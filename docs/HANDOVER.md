@@ -176,6 +176,24 @@ Read in this order:
    contested term stays until it is shown wrong. Open question: these sources measure physiological habituation;
    whether that is the right human measure for this model variable is not yet settled (resolution: the
    habituation experiment, provenance process steps 1–4).
+   **Note added 2026-12-13: the habituation law changed.** `HabituationResponse` now takes a fixed share of an
+   emotion per repetition, one constant per valence: `remaining = (1 − share)^repetitions`,
+   `share = constant × rate / 0.2`, constants 0.017 (pleasure negative) and 0.04 (pleasure positive), label
+   `published finding` (Yartsev, John & Ayduk 2026, full text and supplement read). The factor `(1 − intensity)`
+   was removed: published evidence against it on the matching measure, nothing found for it there. Protocol,
+   candidates and closed-form results: `docs/research/2026-12-13-habituation-experiment-protocol.md`. In the
+   scripted pipeline (`HabituationBenchmarkTest`, no model calls) the four benchmark slopes are −0.3925, −0.6794,
+   −0.2915 and −0.3472, inside the ±2 SE bands of the published slopes. Not changed and still open: the
+   derivation of the rate (the `contested` risk-axis term above; the rate is now read as a multiple of the
+   neutral rate 0.2), the recovery half-life (`unsourced`), one event a minute (the law leaves 61.5% after
+   thirty; people's ratings did not fall), and joy at a partner's repeated act, which boredom damping lowers on
+   top of habituation (slopes −1.0668 and −0.5452, outside the bands). No real-model run was made.
+   Scenario tests that asserted how fast the old law faded a response were restated to the new law's closed form
+   (`InteractionDynamicsSequenceTest`, `S05RepetitionTest`, `S05b…`), and `S05RepetitionHostPathTest` now asserts
+   that every insult is acted on once, by regulation or by coping. `S07bSustainedProvocationTest.theIrritableAgentFeelsItsIrritationUnderSustainedProvocation`
+   keeps its "half of the irritation difference" claim only where the anger floor binds, which under the new law is
+   at none of the insults checked (experiment protocol, section 15).
+   The 50th identical insult with interaction dynamics off is now felt at 0.21 (was 0.0025; first 0.48).
 3. **The relationship-aware default is on by a thin margin** (repair gain per exchange 0.0278 against
    formation 0.029, n = 15, about one standard error). Neither flag setting matches the intended single
    discount (≈ 0.0226; on 0.0278, off 0.0144). Re-sample at n ≥ 30 per setting; consider whether wariness

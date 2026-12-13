@@ -449,3 +449,91 @@ Other things the stage showed, recorded as found:
   that the partner did not cause the event.
 - The host's side counts too: a character that gives the same reply every time adds to its own boredom (JOY slopes
   −1.4335 and −0.9014).
+
+## 15. Stage 2: the law change in the pipeline
+
+Added 2026-12-13. The law in `HabituationResponse` is now `remaining = (1 − share)^repetitions`, with
+`share = constant × rate / 0.2`: 0.017 for an emotion whose pleasure is negative and 0.04 for one whose pleasure
+is positive, at the neutral rate 0.2. The recovery rule and its half-life, the provocation rule, the reactivity
+gain and the personality derivation are unchanged. Scripted appraisal, no model calls, both assembly paths (the
+numbers are identical). Test: `HabituationBenchmarkTest`. The stage-1 numbers of section 14 are kept in that test
+as a record.
+
+### Predictions
+
+Neutral agent, 10 presentations 10 s apart, rating = felt × 30, unless stated.
+
+| | Prediction | Outcome |
+|---|---|---|
+| S3 | All four slopes inside the published ±2 SE bands | Holds. −0.3925 (band −0.6041 .. −0.2959), −0.6794 (−0.7996 .. −0.4604), −0.2915 (−0.3478 .. −0.1522), −0.3472 (−0.4729 .. −0.2671). Felt equals the closed form to 1e-9 on every presentation |
+| B5 | Pleasant falls faster than unpleasant | Holds. −0.6794 against −0.3925; −0.3472 against −0.2915 |
+| B8 | A stronger first reaction falls by more rating points | Holds. DISTRESS −0.4748 (first rating 30) against −0.2290 (14.47); JOY −1.0201 against −0.4920 |
+| B9 | Same kind, same slope (no partner) | Holds. FEAR equals DISTRESS and LOVE equals JOY to 1e-9 |
+| S4 | Bold against conservative: share lost 3 to 1 | Holds. DISTRESS 0.0255 against 0.0085, JOY 0.06 against 0.02; ratio 3.000000 |
+| S5 | One a minute, 30 times, intensity 0.5: 55–70% left | Holds as predicted: 61.52% left at the 30th. Humans show no fall (B11), so this is still a miss against the benchmark |
+| S2 | From a partner who did not cause the event, the slopes are those without a partner | Holds for the unpleasant conditions (−0.3925, −0.2915; difference 0.0000). **Fails for joy**, kept as a known failure: −1.0668 and −0.5452, both steeper than the bands |
+
+The S2 joy failure is the one found in stage 1: boredom with a partner who repeats himself lowers joy a second
+time (felt = habituated × (1 − 0.5 × boredom), boredom 0.46 at the tenth presentation). The habituation stage's
+own output is the closed form to 1e-9. Boredom damping was not changed.
+
+### Tests that asserted the old law's own output
+
+Three tests claimed a size that only the old law produced ("under half by the 10th repetition", "under 0.02 by
+the 50th"). Nothing published supports near zero by the 50th, and the old law missed all four bands (section 13).
+They now assert a fall at every repetition and the law's closed form, computed in the test from
+`HabituationResponse`.
+
+| Test | Before | Now |
+|---|---|---|
+| `InteractionDynamicsSequenceTest.anIdenticalNeutralBackgroundStimulusStillHabituates` | 10th under half of the 1st | 10th = 1st × what the law leaves after 9 repetitions 30 s apart |
+| `S05RepetitionTest.theRepeatedResponseHabituates` | 50th under 0.02 | 50th = 1st × what the law leaves after 49 repetitions a minute apart (0.48 → 0.2112) |
+| `S05b…unwiredBaselineFallsWithEveryRepetitionAsTheLawGives` (was `…StillHabituatesToNearZero`) and its host-path twin | 50th under 0.02 | the same closed form |
+
+**Who acts on a repeated insult (`S05RepetitionHostPathTest`).** With the response no longer fading to nothing,
+every one of the 50 insults is now strong enough to be acted on. On the host path ordinary regulation takes
+insults 1–3 (felt 0.48, 0.52, 0.57) and a coping episode takes insults 4–50 (felt 0.61 and above). Each insult is
+handled exactly once, none by both and none by neither; the neutral remarks are handled by nothing. The test
+asserted a count of regulation calls; it now asserts exactly that one-handler property.
+
+**Irritation under sustained provocation (`S07bSustainedProvocationTest`).** Two agents that react alike to one
+insult; one builds more irritation. Insult 10:
+
+| | Provocation p | Irritation met E | Reproach after habituation | Anger gain | Amplified | Floor p·E | Felt |
+|---|---|---|---|---|---|---|---|
+| Neutral, old law | 0.552 | 0.754 | 0.377 | 1.755 | 0.565 | 0.416 | 0.565 |
+| Irritable, old law | 0.568 | 0.800 | 0.383 | 1.800 | 0.581 | 0.454 | 0.581 |
+| Neutral, new law | 0.552 | 0.754 | 0.462 | 1.755 | 0.663 | 0.416 | 0.663 |
+| Irritable, new law | 0.568 | 0.800 | 0.463 | 1.800 | 0.674 | 0.454 | 0.674 |
+
+(The old-law rows are recomputed from the same p, E and gain, which do not depend on the habituation law; they
+give the felt values the old runs recorded.)
+
+- Under the old law the reproach fell below the floor from about insult 20 (neutral agent at insult 30: felt
+  0.493, equal to its floor). There the felt response was the floor, and the whole irritation difference showed:
+  felt differences 0.016, 0.018, 0.029, 0.027 at insults 10, 20, 30, 50.
+- Under the new law the reproach stays above the floor for the whole run (neutral agent at insult 30: felt 0.651,
+  floor 0.493). Irritation reaches the felt response as gain only: differences 0.0105, 0.009, 0.009, 0.010.
+- At insult 10 the floor binds under neither law. The old difference there had a second part: the more irritated
+  agent habituated a little less, worth 0.007 when a repetition cost 10% of the reproach and 0.001 when it costs
+  1.7%.
+
+The test claimed "at least half of the irritation difference, voiced at the provocation" at all four insults.
+That size belongs to the floor regime. The test now asserts: the irritable agent feels more at each of the four
+insults; each agent feels at least its floor; and the half-size claim at an insult where the neutral agent's
+felt response equals its floor. In this run that is 0 of the 4 insults, so the size claim is not exercised.
+
+### What this stage does not establish
+
+- No real model was called. The scripted appraisal returns the same emotion at the same strength every time;
+  whether a model's own appraisals of a repeated event add or remove fading is not measured.
+- One a minute for 30 minutes still fades the response to 61.5%; people in that design showed no fall (B11).
+- The 30-minute recovery half-life has no source and was not touched.
+- The personality terms that set the rate were not touched; S4 shows only that they scale the share as they
+  scaled the rate.
+- With the floor regime not entered in the 50-insult run, nothing here tests the size of the floor's effect.
+
+### Test counts
+
+`cognition`: 2255 tests, 0 failures, 0 errors, 5 skipped (the 4 known joy cases of S2 and one unrelated test).
+`cognition-longitudinal`: 270 tests, 0 failures, 0 errors, 40 skipped. No test was re-run.

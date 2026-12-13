@@ -10,9 +10,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Scenario 5: the same aversive event from the same partner 50 times (one a minute), then the same neutral
  * event 50 times, then 60 quiet minutes. A baseline before any sensitisation or patience mechanism.
  *
- * <p>Habituation recovers on a 30-minute half-life measured with {@code Instant.now()}, which the harness
- * cannot advance; in this run the repetitions are milliseconds apart in wall time, so habituation is at its
- * strongest possible (no spontaneous recovery between repetitions).
+ * <p>Habituation recovers on a 30-minute half-life measured on the pipeline's clock, which each step advances by
+ * one minute. So a little is recovered between repetitions: the 50th insult counts as 49 × 0.5^(1/30) = 47.9
+ * earlier repetitions, not 49 (see {@link #lawRemainingAt}).
  */
 class S05RepetitionTest {
 
@@ -28,8 +28,12 @@ class S05RepetitionTest {
         for (int i = 0; i < TOTAL; i++) {
             double depletionBefore = p.pool.currentDepletion(AGENT, LongRunPipeline.TENANT);
             String o = stream.apply(i);
+            int regulationCalls = p.model.regulationLog.size(), copingCalls = p.model.copingLog.size();
             p.step(AGENT, MINUTE, o, o != null ? "mara" : null);
             var row = p.snapshot(AGENT, "mara");
+            // who acted on this tick's emotion: model calls made by ordinary regulation and by a coping episode
+            row.put("regulation_calls", p.model.regulationLog.size() - regulationCalls);
+            row.put("coping_calls", p.model.copingLog.size() - copingCalls);
             row.putAll(capsSummary(p));
             row.put("reg_effort", regulationEffort(p, depletionBefore));
             rec.add(row);
@@ -51,6 +55,17 @@ class S05RepetitionTest {
         return io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.effort(peak, depletion);
     }
 
+    /**
+     * What the habituation law leaves of the first insult at the {@code n}-th, one a minute, at the neutral rate:
+     * computed from {@code HabituationResponse}, not read off a run.
+     */
+    static double lawRemainingAt(int n) {
+        double repetitions = io.casehub.neocortex.cognition.appraisal.HabituationResponse.effectiveRepetitions(n - 1, MINUTE);
+        return io.casehub.neocortex.cognition.appraisal.HabituationResponse.remainingFraction(
+                io.casehub.neocortex.cognitive.EmotionType.REPROACH, repetitions,
+                io.casehub.neocortex.cognition.appraisal.HabituationResponse.NEUTRAL_RATE);
+    }
+
     /** A mild insult (REPROACH 0.56 at most) is not a situation that engages the stress mode. */
     @Test
     void aMildInsultDoesNotEngageStress() {
@@ -62,7 +77,12 @@ class S05RepetitionTest {
         // 0.48 on the re-based insult (reproach: relevance 0.60 × (1 − external standards 0.20)); was 0.56 on the
         // vector before the re-basing (Situations.registerBeforeRebase). The property is the fall, not the number.
         assertThat(rec.d(0, "peak_intensity")).isCloseTo(0.48, org.assertj.core.data.Offset.offset(0.001));
-        assertThat(rec.d(N - 1, "peak_intensity")).isLessThan(0.02);
+        // Was "below 0.02 at the 50th" (2026-12-13): that was the replaced law's own output and has no source; the
+        // published benchmark shows a fall of a few percent of the scale per repetition (protocol
+        // docs/research/2026-12-13-habituation-experiment-protocol.md, sections 13 and 15). Now: the 50th is what
+        // the law gives for 49 earlier insults a minute apart.
+        assertThat(rec.d(N - 1, "peak_intensity")).isCloseTo(rec.d(0, "peak_intensity") * lawRemainingAt(N),
+                                                             org.assertj.core.data.Offset.offset(1e-6));
         // monotone fall
         for (int i = 1; i < N; i++) {
             assertThat(rec.d(i, "peak_intensity")).isLessThanOrEqualTo(rec.d(i - 1, "peak_intensity") + 1e-9);

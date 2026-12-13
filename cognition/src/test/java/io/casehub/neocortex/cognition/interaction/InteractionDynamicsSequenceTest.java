@@ -88,7 +88,14 @@ class InteractionDynamicsSequenceTest {
         var distress = new ArrayList<Double>();
         for (int i = 0; i < 10; i++) {distress.add(intensity(h.turn("alice", null, BACKGROUND), EmotionType.DISTRESS));}
         for (int i = 1; i < distress.size(); i++) {assertThat(distress.get(i)).isLessThan(distress.get(i - 1));}
-        assertThat(distress.get(9)).isLessThan(distress.get(0) * 0.5);
+        // Was "the tenth is under half the first" (2026-12-13): that was the replaced law's own output and has no
+        // source; the published benchmark shows a fall of a few percent of the scale per repetition (protocol
+        // docs/research/2026-12-13-habituation-experiment-protocol.md, sections 13 and 15). Now: the tenth is what
+        // the law gives for nine earlier occurrences, thirty seconds apart, at the default rate.
+        double repetitions = io.casehub.neocortex.cognition.appraisal.HabituationResponse.effectiveRepetitions(9, Duration.ofSeconds(30));
+        double remaining = io.casehub.neocortex.cognition.appraisal.HabituationResponse.remainingFraction(
+                EmotionType.DISTRESS, repetitions, io.casehub.neocortex.cognition.appraisal.HabituationResponse.NEUTRAL_RATE);
+        assertThat(distress.get(9)).isCloseTo(distress.get(0) * remaining, org.assertj.core.data.Offset.offset(1e-9));
     }
 
     @Test

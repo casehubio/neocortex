@@ -76,9 +76,16 @@ class S05bRepetitionWithInteractionDynamicsTest {
         return rec;
     }
 
+    // Was unwiredBaselineStillHabituatesToNearZero, "below 0.02 at the 50th" (2026-12-13): that was the replaced
+    // law's own output and has no source (protocol docs/research/2026-12-13-habituation-experiment-protocol.md,
+    // sections 13 and 15). Now: the unwired response falls at every repetition and the 50th is what the law gives.
     @Test
-    void unwiredBaselineStillHabituatesToNearZero() {
-        assertThat(a.d(N - 1, "peak_intensity")).isLessThan(0.02);
+    void unwiredBaselineFallsWithEveryRepetitionAsTheLawGives() {
+        for (int i = 1; i < N; i++) {
+            assertThat(a.d(i, "peak_intensity")).as("row %d", i).isLessThan(a.d(i - 1, "peak_intensity"));
+        }
+        assertThat(a.d(N - 1, "peak_intensity")).isCloseTo(a.d(0, "peak_intensity") * S05RepetitionTest.lawRemainingAt(N),
+                                                           org.assertj.core.data.Offset.offset(1e-6));
     }
 
     // Was FINDING 23 (scripted vectors re-based on recorded real-model replies): the 50th insult was felt at 0.35

@@ -381,8 +381,9 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                   Map.of("applied", String.valueOf(assessment != null)));
         }
 
-        // Habituation: the same stimulus met again draws a weaker response, unless it is strong
-        // or enough time has passed. The count is kept here so it works for every strategy.
+        // Habituation: the same stimulus met again draws a weaker response, unless enough time has
+        // passed: each earlier occurrence that still counts takes a fixed share of each emotion, whatever
+        // its intensity (HabituationResponse). The count is kept here so it works for every strategy.
         // A provoking act from another agent recruits sensitisation instead (Groves & Thompson
         // 1970): the decrement is weakened in proportion to how provoking the act is.
         String stimulusText = situation.narrative() != null ? situation.narrative() : observation;
@@ -415,8 +416,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             }
         }
 
-        // Personality: how strongly this event is felt. Applied after habituation (whose decrement is
-        // computed from the appraisal's own intensity) and after provocation was read (whose irritation
+        // Personality: how strongly this event is felt. Applied after habituation (whose decrement is a
+        // share of the appraisal's own intensity, before this gain) and after provocation was read (whose irritation
         // increment carries the hostility / lability gain of interaction dynamics), so neither of those
         // quantities gets the trait a second time; the anger gain below is a function of irritation, not
         // of a facet. See ReactivityGain.
@@ -496,9 +497,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
     /**
      * A stimulus whose remaining repetitions have recovered below this carries no habituation:
-     * the response to it is at least 99% of the unhabituated response at any rate and intensity
-     * short of the extremes. Its entry is dropped. Design choice; the recovery itself is
-     * {@link HabituationResponse#RECOVERY_HALF_LIFE}.
+     * the response to it is at least 99.7% of the unhabituated response at any intensity and at
+     * any rate the derivation gives (at the largest, 1.0, a positive emotion loses a share of 0.2
+     * per repetition, and 0.8^0.01 = 0.9978). Its entry is dropped. Design choice; the recovery
+     * itself is {@link HabituationResponse#RECOVERY_HALF_LIFE}.
      */
     static final double RECOVERED_REPETITIONS = 0.01;
     /**

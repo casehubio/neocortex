@@ -101,6 +101,15 @@ as a "strong" stimulus is this document's reading.)
 The code keeps the existing habituation rule (`HabituationResponse`, `remaining = (1 − rate(1 −
 intensity))^repetitions`) and adds two things.
 
+**Note added 2026-12-13.** The habituation rule named above was replaced on 2026-12-13 by a fixed share per
+repetition with one constant per valence: `remaining = (1 − share)^repetitions`, `share = constant × rate / 0.2`,
+constant 0.017 for an emotion whose pleasure is negative and 0.04 for one whose pleasure is positive. The factor
+`(1 − intensity)` is gone: a strong emotion loses the same share as a weak one. Evidence and reasons:
+`2026-12-13-habituation-experiment-protocol.md`. The two additions below (the weakened repetition count for a
+provoking act, and the sensitisation state) are unchanged and act on the new rule as they did on the old. Every
+number in this document that follows from the old rule (traces, remaining fractions, "0.98·n·(1 − w)" arguments
+that assume its decrement) was measured or argued before the change and has not been re-measured here.
+
 1. **Weakened decrement for provoking acts.** For a partner turn, the effective repetition count
    is multiplied by `1 − w`, with the sensitising weight `w = 1 − (1 − p)(1 − σ·p)` and
    `σ = 1 − exp(−0.5·S)` the bounded sensitisation state below: a provoking act resists

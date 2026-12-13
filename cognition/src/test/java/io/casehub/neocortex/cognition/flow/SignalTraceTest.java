@@ -269,7 +269,8 @@ class SignalTraceTest {
         out.add(new Case("emotion->mood x once: habituation output = input x remaining fraction", r ->
                 stageOnce(r, "appraisal.habituation", (h, in, key) -> {
                     double reps = h.values().getOrDefault("repetitions", 0.0), rate = h.values().getOrDefault("rate", 0.0);
-                    return in * io.casehub.neocortex.cognition.appraisal.HabituationResponse.remainingFraction(in, reps, rate);
+                    var type = EmotionType.valueOf(key.replaceAll("#.*", ""));
+                    return in * io.casehub.neocortex.cognition.appraisal.HabituationResponse.remainingFraction(type, reps, rate);
                 })));
         out.add(new Case("emotion->mood x once: reactivity output = 1 - (1 - input)^gain", r ->
                 stageOnce(r, "appraisal.reactivity", (h, in, key) -> {
