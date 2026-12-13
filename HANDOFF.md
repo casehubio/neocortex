@@ -2,35 +2,39 @@
 
 ## Last Session
 
-Implemented #1362 (ConfidenceCalibrationPhase) and designed #1371 (QualityInspectionPhase). Code review caught case-sensitivity bug in mention cache — fixed.
+Implemented #1371 (QualityInspectionPhase) and #1372 (QualityRemediationPhase). Rebased entire branch stack onto canonical main (which had diverged with cognition fixes). Code review found one fix (unreachable PARTIALLY_RESOLVED branch — applied). Published canonical to origin and fork.
 
-### #1362 — ConfidenceCalibrationPhase (done, on branch)
+### #1371 — QualityInspectionPhase (done, on branch)
 
-Three-signal corroboration scoring (edges, memory mentions, source diversity) with origin-aware rules (STATED never lowered). Memory mention cache via paginated scan with case-insensitive matching. Factory method, GenerationPipeline wiring after enrichment, CDI @Priority(44). 13 tests.
+8-category structured inspection framework. Each finding carries an LLM-answerable question and context map. Categories: orphans, noise nodes, knowledge gaps, contradictions, weak edges, confidence clustering, missing references, structural anomalies. Delta comparison via sentinel node. ConsolidationPhase @Priority(50). 14 tests. ConsolidationArtifact.InspectionCompleted produced via artifacts().
 
-Branch: `issue-1376-pipeline-progress` → `issue-1371-quality-inspection` (stacked). 3 implementation commits + 1 review fix.
+### #1372 — QualityRemediationPhase (done, on branch)
 
-### #1371 — QualityInspectionPhase (design + plan done, implementation pending)
+LLM-driven remediation of inspection findings. Groups findings by category, builds prompts using finding question/context + graph neighbourhood, invokes MindMapExtractor.parse()→apply(). Heuristic outcome classification (RESOLVED/UNRESOLVABLE/REMOVAL_RECOMMENDED). Skips CONFIDENCE_CLUSTERING and STRUCTURAL_ANOMALY (structural observations, not LLM-answerable). ConsolidationPhase @Priority(51). 11 tests. ConsolidationArtifact.RemediationCompleted produced via artifacts().
 
-8-category structured inspection framework. Each finding carries an LLM-answerable question and context map. Categories: orphans, noise nodes, knowledge gaps, contradictions, weak edges, confidence clustering, missing references, structural anomalies. Delta comparison via sentinel node. ConsolidationPhase @Priority(50).
+Spec: `docs/specs/issue-1372-llm-quality-remediation/2026-12-13-quality-remediation-design.md`
+Plan: `wsp-casehub-neocortex/plans/2026-12-13-quality-remediation-phase.md`
+Decisions: `wsp-casehub-neocortex/specs/issue-1372-llm-quality-remediation/decisions.md`
 
-**Key ruling:** New `InspectionFinding`/`InspectionSeverity` types in `cognition-api` instead of extending `Finding`/`Severity` in `cognition` — dependency direction prevents the extension.
+### Rebase note
 
-Spec: `docs/specs/issue-1371-quality-inspection/2026-12-13-quality-inspection-design.md`
-Plan: `wsp-casehub-neocortex/plans/2026-12-13-quality-inspection-phase.md` (4 batches, 4 tasks, 34 steps)
-Decisions: `wsp-casehub-neocortex/specs/issue-1371-quality-inspection/decisions.md`
+Branch stack rebased onto canonical main (which had 7 cognition commits from another slot). Slot's 5 generation-pipeline commits rebased on top. All base refs updated. Canonical published to origin/fork.
 
 ## Immediate Next Step
 
-Invoke `executing-plans` with the plan at `wsp-casehub-neocortex/plans/2026-12-13-quality-inspection-phase.md`. IntelliJ MCP required.
+#1373 — Concern management. Consumes RemediationReport's unresolved findings. Needs brainstorming and design.
 
 ## Queue State
 
-Active: #1371 (QualityInspectionPhase). Done: #1376, #1362, #1361. Waiting: #1372, #1373, #1364, #1374, #1375, #1365.
+Active: #1373 (Concern_management). Done on branch: #1376, #1362, #1371, #1372, #1361. Waiting: #1364, #1374, #1375, #1365.
 
 ## References
 
-- `mindmap-intelligence/src/main/java/.../consolidation/ConfidenceCalibrationPhase.java` — implemented this session
-- `mindmap-intelligence/src/main/java/.../consolidation/ConfidenceCalibrationConfig.java` — config record
-- `docs/specs/issue-1371-quality-inspection/` — QualityInspectionPhase spec
-- `docs/blog/2026-12-13-mdp02-when-the-graph-grades-itself.md` — diary entry
+- `cognition-api/src/main/java/.../inspection/` — all inspection + remediation types
+- `mindmap-intelligence/src/main/java/.../consolidation/QualityInspectionPhase.java`
+- `mindmap-intelligence/src/main/java/.../consolidation/QualityRemediationPhase.java`
+- `mindmap-intelligence/src/main/java/.../consolidation/QualityInspectionConfig.java`
+- `mindmap-intelligence/src/main/java/.../consolidation/QualityRemediationConfig.java`
+- `docs/specs/issue-1371-quality-inspection/` — inspection spec
+- `docs/specs/issue-1372-llm-quality-remediation/` — remediation spec
+- `docs/blog/2026-12-13-mdp03-closing-the-remediation-loop.md` — diary entry
