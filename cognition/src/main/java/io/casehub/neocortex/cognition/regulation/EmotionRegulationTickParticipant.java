@@ -673,6 +673,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         context.regulationContext(), strategySource, clock.instant());
             }
             if (moodOrchestrator != null && dominantType != null) {
+                // PROVENANCE(regulation.suppressionShift.negative): contested — suppression of a negative emotion shifts
+                // mood like any other strategy; register entry in docs/research/provenance-register.yaml.
+                // PROVENANCE(regulation.suppressionShift.positive): contested — the same for a positive emotion; register
+                // entry in docs/research/provenance-register.yaml.
                 // The change regulation makes to the appraisal's own mood signal (the centre of
                 // its emotions), so that it is on the scale of what the appraisal added.
                 var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(

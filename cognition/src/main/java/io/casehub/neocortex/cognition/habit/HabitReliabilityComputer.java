@@ -56,6 +56,8 @@ public final class HabitReliabilityComputer {
         double experienceDepth = Math.min(1.0, sourceCount / (double) config.habitThreshold());
         double effectiveOnset = config.arousalOnset()
                                 - (1 - contextOutcomeEma) * config.maxOnsetReduction();
+        // PROVENANCE(habitReliability.arousalGate): unsourced — more felt arousal, less reliance on habit; register
+        // entry in docs/research/provenance-register.yaml.
         double arousalGate = 1.0 - smoothstep((arousal.delta() - effectiveOnset) / config.arousalWidth());
 
         return contextMatch * experienceDepth * strength * arousalGate;

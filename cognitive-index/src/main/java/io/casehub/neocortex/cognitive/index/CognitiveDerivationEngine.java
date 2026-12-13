@@ -368,6 +368,10 @@ public final class CognitiveDerivationEngine {
     static CognitiveCapacityConfig deriveCapacity(List<WeightedTerm> profile, List<PersonalityFacet> facets, Ctx ctx) {
         if (profile == null || profile.isEmpty()) {return null;}
         ctx.stageStart("deriveCapacity");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveCapacity.relationalComplexity.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCapacity.associativeReach.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCapacity.workingMemorySpan.functions): unsourced — register entry in docs/research/provenance-register.yaml
         double tiWeight = 0.0, teWeight = 0.0, neWeight = 0.0, niWeight = 0.0, siWeight = 0.0;
         for (WeightedTerm term : profile) {
             String fn = term.term().toLowerCase();
@@ -392,25 +396,31 @@ public final class CognitiveDerivationEngine {
             double wm0 = wmSpan, ar0 = associative;
             wmSpan -= (im - 0.5) * 0.2;
             associative -= (ax - 0.5) * 0.2;
+            // PROVENANCE(deriveCapacity.workingMemorySpan.impulsivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "workingMemorySpan", wm0, wmSpan);
+            // PROVENANCE(deriveCapacity.associativeReach.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "associativeReach", ar0, associative);
             // Depressivity — n-back working-memory deficit in depression (Nikolin et al. 2021 meta-analysis; effect sizes not checked)
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             wm0 = wmSpan; wmSpan -= (dp - 0.5) * 0.1;
+            // PROVENANCE(deriveCapacity.workingMemorySpan.depressivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "workingMemorySpan", wm0, wmSpan);
             // Distractibility — Martinussen et al. 2005 meta-analysis (children with ADHD): spatial working-memory deficits
             // larger than verbal (spatial storage d = 0.85). Mapping ADHD to this facet, and the size, are design choices.
             double dt = facetScore(facets, PersonalityFacet.DISTRACTIBILITY, 0.5);
             wm0 = wmSpan; wmSpan -= (dt - 0.5) * 0.2;
+            // PROVENANCE(deriveCapacity.workingMemorySpan.distractibility): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.DISTRACTIBILITY, dt, "workingMemorySpan", wm0, wmSpan);
             // Cognitive Perceptual Dysregulation — Siddi 2017 meta (67 studies)
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             wm0 = wmSpan; wmSpan -= (cd - 0.5) * 0.1;
+            // PROVENANCE(deriveCapacity.workingMemorySpan.cognitivePerceptualDysregulation): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "workingMemorySpan", wm0, wmSpan);
             // Perseveration — better set-shifting predicts more divergent thinking (Fischer et al. 2026, BMC Psychology
             // 14, doi:10.1186/s40359-026-04584-5; 344 adolescents); the size is a design choice.
             double pv = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
             ar0 = associative; associative -= (pv - 0.5) * 0.1;
+            // PROVENANCE(deriveCapacity.associativeReach.perseveration): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "associativeReach", ar0, associative);
         }
         // Facet terms can push a strong profile past 1.0, which CognitiveCapacityConfig rejects.
@@ -431,6 +441,8 @@ public final class CognitiveDerivationEngine {
 
 
     static PersonalityWeights derivePersonality(List<WeightedTerm> profile) {
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(derivePersonality.domainWeights.functions): unsourced — register entry in docs/research/provenance-register.yaml
         if (profile == null || profile.isEmpty()) {
             return null;
         }
@@ -474,6 +486,10 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveMoodBaseline");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveMoodBaseline.pleasure.riskAppetite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveMoodBaseline.arousal.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveMoodBaseline.dominance.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
         double pleasure  = RISK_PLEASURE.getOrDefault(lower(axes.riskAppetite()), 0.0);
         double arousal   = SOCIAL_AROUSAL.getOrDefault(lower(axes.socialOrient()), 0.0);
         double dominance = AUTONOMY_DOMINANCE.getOrDefault(lower(axes.autonomy()), 0.0);
@@ -490,37 +506,49 @@ public final class CognitiveDerivationEngine {
             arousal += (el - 0.5) * 0.4;
             double d0 = dominance;
             dominance -= (wd - 0.5) * 0.4;
+            // PROVENANCE(deriveMoodBaseline.pleasure.riskTaking): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "pleasure", p0, pleasure);
+            // PROVENANCE(deriveMoodBaseline.arousal.emotionalLability): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.EMOTIONAL_LABILITY, el, "arousal", a0, arousal);
+            // PROVENANCE(deriveMoodBaseline.dominance.withdrawal): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "dominance", d0, dominance);
             // Anhedonia — Meehl 1975; Germans & Kring 2000
             double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
             p0 = pleasure; pleasure -= (an - 0.5) * 0.4;
+            // PROVENANCE(deriveMoodBaseline.pleasure.anhedonia): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANHEDONIA, an, "pleasure", p0, pleasure);
             a0 = arousal; arousal -= (an - 0.5) * 0.3;
+            // PROVENANCE(deriveMoodBaseline.arousal.anhedonia): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANHEDONIA, an, "arousal", a0, arousal);
             // Depressivity — Mehrabian 1996; Seligman 1975
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             p0 = pleasure; pleasure -= (dp - 0.5) * 0.4;
+            // PROVENANCE(deriveMoodBaseline.pleasure.depressivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "pleasure", p0, pleasure);
             d0 = dominance; dominance -= (dp - 0.5) * 0.4;
+            // PROVENANCE(deriveMoodBaseline.dominance.depressivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "dominance", d0, dominance);
             // Separation Insecurity — Mikulincer & Shaver 2003
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             a0 = arousal; arousal += (si - 0.5) * 0.15;
+            // PROVENANCE(deriveMoodBaseline.arousal.separationInsecurity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "arousal", a0, arousal);
             // Attention Seeking — design choice. The one record found (King et al. 1988, abstract: histrionic traits went
             // with activity level, not heart rate, n=35 panic patients) does not support a felt-arousal term.
             double as = facetScore(facets, PersonalityFacet.ATTENTION_SEEKING, 0.5);
             a0 = arousal; arousal += (as - 0.5) * 0.1;
+            // PROVENANCE(deriveMoodBaseline.arousal.attentionSeeking): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ATTENTION_SEEKING, as, "arousal", a0, arousal);
             // Anxiousness — Mehrabian (1996): trait anxiety = -P +A -D
             double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
             p0 = pleasure; pleasure -= (ax - 0.5) * 0.3;
+            // PROVENANCE(deriveMoodBaseline.pleasure.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "pleasure", p0, pleasure);
             a0 = arousal; arousal += (ax - 0.5) * 0.3;
+            // PROVENANCE(deriveMoodBaseline.arousal.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "arousal", a0, arousal);
             d0 = dominance; dominance -= (ax - 0.5) * 0.3;
+            // PROVENANCE(deriveMoodBaseline.dominance.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "dominance", d0, dominance);
         }
         pleasure  = Math.clamp(pleasure, -1.0, 1.0);
@@ -542,6 +570,13 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveCuriosity");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveCuriosity.STRUCTURAL.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCuriosity.QUALITY.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCuriosity.CENTRALITY.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCuriosity.STRUCTURAL.anhedonia): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCuriosity.QUALITY.anhedonia): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCuriosity.CENTRALITY.anhedonia): unsourced — register entry in docs/research/provenance-register.yaml
         Map<String, Double> weights = new HashMap<>();
         weights.put("STRUCTURAL", AUTONOMY_STRUCTURAL.getOrDefault(lower(axes.autonomy()), 1.0));
         weights.put("QUALITY", RULE_QUALITY.getOrDefault(lower(axes.ruleFollowing()), 1.0));
@@ -566,8 +601,11 @@ public final class CognitiveDerivationEngine {
             weights.merge("STRUCTURAL", -(wd - 0.5) * 0.2, Double::sum);
             weights.merge("QUALITY", -(im - 0.5) * 0.2, Double::sum);
             weights.merge("CENTRALITY", (rt - 0.5) * 0.2, Double::sum);
+            // PROVENANCE(deriveCuriosity.STRUCTURAL.withdrawal): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "STRUCTURAL", s0, weights.get("STRUCTURAL"));
+            // PROVENANCE(deriveCuriosity.QUALITY.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "QUALITY", q0, weights.get("QUALITY"));
+            // PROVENANCE(deriveCuriosity.CENTRALITY.riskTaking): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "CENTRALITY", c0, weights.get("CENTRALITY"));
             // Anhedonia — Silvia 2006: reduced hedonic tone dampens curiosity uniformly
             double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
@@ -614,6 +652,13 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveCbrStrategy");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveCbrStrategy.minSimilarity.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCbrStrategy.temporalDecayDays.riskAppetite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCbrStrategy.retrievalMode.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCbrStrategy.temporalDecayDays.riskTaking): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCbrStrategy.temporalDecayDays.anhedonia): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCbrStrategy.temporalDecayDays.irresponsibility): unsourced — register entry in docs/research/provenance-register.yaml
         double        minSimilarity = RULE_MIN_SIMILARITY.getOrDefault(lower(axes.ruleFollowing()), 0.5);
         int           decayDays     = RISK_DECAY_DAYS.getOrDefault(lower(axes.riskAppetite()), 90);
         RetrievalMode mode          = RULE_RETRIEVAL_MODE.getOrDefault(lower(axes.ruleFollowing()), RetrievalMode.HYBRID);
@@ -628,6 +673,7 @@ public final class CognitiveDerivationEngine {
             minSimilarity = Math.max(0.1, Math.min(0.9, minSimilarity));
             decayDays += (int) Math.round((rt - 0.5) * 60); // design heuristic
             decayDays     = Math.max(30, decayDays);
+            // PROVENANCE(deriveCbrStrategy.minSimilarity.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "minSimilarity", ms0, minSimilarity);
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "decayDays", dd0, decayDays);
             // Anhedonia — steeper delay discounting in current depression, tracking hopelessness (Pulcu et al. 2014):
@@ -658,6 +704,10 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveSocialCognition");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveSocialCognition.trustFormationRate.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSocialCognition.trustFormationRate.suspiciousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSocialCognition.conflictInterpretation.conflictMode): unsourced — register entry in docs/research/provenance-register.yaml
         double trustRate = SOCIAL_TRUST_RATE.getOrDefault(lower(axes.socialOrient()), 0.5);
         ctx.base("trustRate", trustRate);
         if (facets != null && !facets.isEmpty()) {
@@ -680,6 +730,8 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabitDefaults");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveHabitDefaults.base): engineering choice — register entry in docs/research/provenance-register.yaml
         // All terms in this stage are design choices (no source). Their form (integer threshold, additive offsets) is not
         // the 1 + Σ c × (facet − 0.5) multiplier form; left as is and reported for the owner.
 
@@ -696,12 +748,14 @@ public final class CognitiveDerivationEngine {
             int    t0  = habitThreshold;
             habitThreshold = (int) Math.round(habitThreshold - (imp - 0.5) * 10);
             habitThreshold = Math.max(3, Math.min(20, habitThreshold));
+            // PROVENANCE(deriveHabitDefaults.habitThreshold.impulsivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, imp, "habitThreshold", t0, habitThreshold);
 
             double anx = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
             double ao0 = arousalOnset;
             arousalOnset += (anx - 0.5) * 0.4;
             arousalOnset = Math.max(0.1, Math.min(0.7, arousalOnset));
+            // PROVENANCE(deriveHabitDefaults.arousalOnset.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, anx, "arousalOnset", ao0, arousalOnset);
         }
 
@@ -885,6 +939,8 @@ public final class CognitiveDerivationEngine {
     static GraphStructureDefaults deriveGraphStructure(List<WeightedTerm> profile, List<PersonalityFacet> facets, Ctx ctx) {
         if (profile == null || profile.isEmpty()) {return null;}
         ctx.stageStart("deriveGraphStructure");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveGraphStructure.connectiveBias.functions): unsourced — register entry in docs/research/provenance-register.yaml
         double holisticWeight = 0.0, totalWeight = 0.0;
         for (WeightedTerm term : profile) {
             totalWeight += term.weight();
@@ -898,6 +954,7 @@ public final class CognitiveDerivationEngine {
             double cb0 = connectiveBias;
             connectiveBias -= (wd - 0.5) * 0.2;
             connectiveBias = Math.max(0.0, Math.min(1.0, connectiveBias));
+            // PROVENANCE(deriveGraphStructure.connectiveBias.withdrawal): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "connectiveBias", cb0, connectiveBias);
         }
         // PROVENANCE(deriveGraphStructure.inferenceStyle.connectiveBias): unsourced — the connective bias is given a
@@ -932,6 +989,9 @@ public final class CognitiveDerivationEngine {
     static ExtractionBiasDefaults deriveExtractionBias(List<WeightedTerm> profile, List<PersonalityFacet> facets, Ctx ctx) {
         if (profile == null || profile.isEmpty()) {return null;}
         ctx.stageStart("deriveExtractionBias");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveExtractionBias.relationshipBias.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveExtractionBias.affectSensitivity.functions): unsourced — register entry in docs/research/provenance-register.yaml
         double analyticalWeight = 0.0, empatheticWeight = 0.0, totalWeight = 0.0;
         for (WeightedTerm term : profile) {
             String fn = term.term().toLowerCase();
@@ -950,22 +1010,27 @@ public final class CognitiveDerivationEngine {
             double rb0 = relationshipBias, as0 = affectSensitivity;
             relationshipBias -= (ca - 0.5) * 0.2;
             affectSensitivity += (el - 0.5) * 0.2;
+            // PROVENANCE(deriveExtractionBias.relationshipBias.callousness): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.CALLOUSNESS, ca, "relationshipBias", rb0, relationshipBias);
+            // PROVENANCE(deriveExtractionBias.affectSensitivity.emotionalLability): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.EMOTIONAL_LABILITY, el, "affectSensitivity", as0, affectSensitivity);
             // Separation Insecurity — Mikulincer & Shaver 2003
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             rb0 = relationshipBias; relationshipBias += (si - 0.5) * 0.15;
+            // PROVENANCE(deriveExtractionBias.relationshipBias.separationInsecurity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "relationshipBias", rb0, relationshipBias);
             // Restricted Affectivity — alexithymia goes with lower interoceptive awareness (Trevisan et al. 2019
             // meta-analysis, 66 samples, r = -.162). Using it for this facet, and the size, are design choices.
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (ra - 0.5) * 0.2;
+            // PROVENANCE(deriveExtractionBias.affectSensitivity.restrictedAffectivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "affectSensitivity", as0, affectSensitivity);
             // Cognitive Perceptual Dysregulation — difficulty identifying feelings: Ozdemir, Xiao, Griffiths & MacBeth 2025
             // (J. Clinical Psychology 81(6)) report r = 0.32 with disorganized symptoms in schizophrenia samples, not
             // significant (k = 3, n = 2827). No schizotypy estimate is given. Direction and size are design choices.
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (cd - 0.5) * 0.1;
+            // PROVENANCE(deriveExtractionBias.affectSensitivity.cognitivePerceptualDysregulation): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "affectSensitivity", as0, affectSensitivity);
         }
         ctx.output("relationshipBias", relationshipBias);
@@ -1058,6 +1123,36 @@ public final class CognitiveDerivationEngine {
         boolean hasFacets  = facets != null && !facets.isEmpty();
         if (!hasProfile && !hasFacets && axes == null) {return null;}
         ctx.stageStart("deriveAppraisalWeights");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.urgencyWeight.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.relationshipWeight.functions): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.riskAppetite): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.selfStandardsStrictness.ruleFollowing): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.otherStandardsStrictness.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.relationshipWeight.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.otherStandardsStrictness.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.emotionalLability): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.depressivity): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.fearOnsetThreshold.riskTaking): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.urgencyWeight.emotionalLability): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.urgencyWeight.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.urgencyWeight.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.relationshipWeight.callousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.relationshipWeight.separationInsecurity): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.relationshipWeight.withdrawal): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.selfStandardsStrictness.rigidPerfectionism): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.selfStandardsStrictness.irresponsibility): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.otherStandardsStrictness.hostility): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.otherStandardsStrictness.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.otherStandardsStrictness.suspiciousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.negativeReactivity.anxiousness): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.negativeReactivity.emotionalLability): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.negativeReactivity.hostility): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.negativeReactivity.depressivity): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.positiveReactivity.anhedonia): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveAppraisalWeights.positiveReactivity.withdrawal): contested — register entry in docs/research/provenance-register.yaml
         double urgencyJ = 0.0, relJ = 0.0, fearJ = 0.0, totalWeight = 0.0;
         if (hasProfile) {
             for (WeightedTerm term : profile) {
@@ -1156,6 +1251,10 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabituationConfig");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveHabituationConfig.noveltyThreshold.riskAppetite): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveHabituationConfig.repetitionTolerance.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveHabituationConfig.repetitionTolerance.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
         double habRate = RISK_HABITUATION_RATE.getOrDefault(lower(axes.riskAppetite()), 0.2);
         double novelty = RISK_NOVELTY_THRESHOLD.getOrDefault(lower(axes.riskAppetite()), 0.3);
         double repTol  = RULE_REPETITION_TOLERANCE.getOrDefault(lower(axes.ruleFollowing()), 5.0)
@@ -1171,29 +1270,38 @@ public final class CognitiveDerivationEngine {
             habRate += (im - 0.5) * 0.2;
             novelty += (rt - 0.5) * 0.2;
             repTol -= (im - 0.5) * 2.0;
+            // PROVENANCE(deriveHabituationConfig.habituationRate.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "habituationRate", hr0, habRate);
+            // PROVENANCE(deriveHabituationConfig.noveltyThreshold.riskTaking): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "noveltyThreshold", nt0, novelty);
+            // PROVENANCE(deriveHabituationConfig.repetitionTolerance.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "repetitionTolerance", rt0, repTol);
             // Perseveration — design choice: slower habituation, more tolerance of repetition.
             double pv = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
             hr0 = habRate; habRate -= (pv - 0.5) * 0.1;
+            // PROVENANCE(deriveHabituationConfig.habituationRate.perseveration): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "habituationRate", hr0, habRate);
             rt0 = repTol; repTol += (pv - 0.5) * 1.0;
+            // PROVENANCE(deriveHabituationConfig.repetitionTolerance.perseveration): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "repetitionTolerance", rt0, repTol);
             // Rigid Perfectionism — perfectionism goes with altered error processing (Stahl et al. 2015, ERP). The link to
             // slower habituation and repetition tolerance is a design choice.
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             hr0 = habRate; habRate -= (rp - 0.5) * 0.1;
+            // PROVENANCE(deriveHabituationConfig.habituationRate.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "habituationRate", hr0, habRate);
             rt0 = repTol; repTol += (rp - 0.5) * 1.0;
+            // PROVENANCE(deriveHabituationConfig.repetitionTolerance.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "repetitionTolerance", rt0, repTol);
             // Anxiousness — inhibited temperament habituates more slowly to repeated novel stimuli
             // (Blackford et al. 2013; Avery & Blackford 2016): slower rate, novelty persists at a lower bar.
             double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
             // Magnitude is a design heuristic, kept small because it stacks with the risk axis.
             hr0 = habRate; habRate -= (ax - 0.5) * 0.1;
+            // PROVENANCE(deriveHabituationConfig.habituationRate.anxiousness): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "habituationRate", hr0, habRate);
             nt0 = novelty; novelty -= (ax - 0.5) * 0.1;
+            // PROVENANCE(deriveHabituationConfig.noveltyThreshold.anxiousness): contested — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "noveltyThreshold", nt0, novelty);
         }
         habRate = Math.clamp(habRate, 0.01, 1.0);
@@ -1236,6 +1344,25 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveRegulationDefaults");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.conflictMode): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.ruleFollowing): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.riskAppetite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.conflictMode): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.riskAppetite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.ruleFollowing): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.redirectTendency.conflictMode): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.redirectTendency.riskAppetite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.redirectTendency.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.redirectTendency.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.redirectTendency.ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.socialRegulationTendency.socialOrient): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.socialRegulationTendency.conflictMode): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRegulationDefaults.socialRegulationTendency.autonomy): unsourced — register entry in docs/research/provenance-register.yaml
         double reappraisal = 0.5 + REAPPRAISAL_CONFLICT.getOrDefault(lower(axes.conflictMode()), 0.0) + REAPPRAISAL_AUTONOMY.getOrDefault(lower(axes.autonomy()), 0.0) + REAPPRAISAL_RULES.getOrDefault(lower(axes.ruleFollowing()), 0.0) + REAPPRAISAL_RISK.getOrDefault(lower(axes.riskAppetite()), 0.0) + REAPPRAISAL_SOCIAL.getOrDefault(lower(axes.socialOrient()), 0.0);
         double suppression = 0.5 + SUPPRESSION_CONFLICT.getOrDefault(lower(axes.conflictMode()), 0.0) + SUPPRESSION_SOCIAL.getOrDefault(lower(axes.socialOrient()), 0.0) + SUPPRESSION_RISK.getOrDefault(lower(axes.riskAppetite()), 0.0) + SUPPRESSION_AUTONOMY.getOrDefault(lower(axes.autonomy()), 0.0) + SUPPRESSION_RULES.getOrDefault(lower(axes.ruleFollowing()), 0.0);
         double redirect    = 0.3 + REDIRECT_CONFLICT.getOrDefault(lower(axes.conflictMode()), 0.0) + REDIRECT_RISK.getOrDefault(lower(axes.riskAppetite()), 0.0) + REDIRECT_AUTONOMY.getOrDefault(lower(axes.autonomy()), 0.0) + REDIRECT_SOCIAL.getOrDefault(lower(axes.socialOrient()), 0.0) + REDIRECT_RULES.getOrDefault(lower(axes.ruleFollowing()), 0.0);
@@ -1251,32 +1378,40 @@ public final class CognitiveDerivationEngine {
             social -= (ca - 0.5) * 0.3;
             double s1 = social;
             social -= (wd - 0.5) * 0.2;
+            // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.emotionalLability): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.EMOTIONAL_LABILITY, el, "reappraisalCapacity", r0, reappraisal);
+            // PROVENANCE(deriveRegulationDefaults.socialRegulationTendency.callousness): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.CALLOUSNESS, ca, "socialRegulationTendency", s0, s1);
+            // PROVENANCE(deriveRegulationDefaults.socialRegulationTendency.withdrawal): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "socialRegulationTendency", s1, social);
             // Depressivity — Joormann & Gotlib 2010: reduced inhibition of negative material in depression goes with
             // more rumination and less use of reappraisal
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             r0 = reappraisal; reappraisal -= (dp - 0.5) * 0.1;
+            // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.depressivity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "reappraisalCapacity", r0, reappraisal);
             // Rigid Perfectionism — perfectionistic concerns and suppression are related over time at the group level in a
             // three-wave study (Vois, Damian & Negru-Subtirica 2026, J. Personality; no within-person effect was found).
             // The term acts on reappraisal; the study links reappraisal to strivings, not concerns: design choice.
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             r0 = reappraisal; reappraisal -= (rp - 0.5) * 0.1;
+            // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "reappraisalCapacity", r0, reappraisal);
             // Separation Insecurity — attachment anxiety goes with less reappraisal, which partly mediates its link to
             // social anxiety (Read et al. 2018, PLOS ONE); the size is a design choice.
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             r0 = reappraisal; reappraisal -= (si - 0.5) * 0.1;
+            // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.separationInsecurity): published finding — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "reappraisalCapacity", r0, reappraisal);
             // Restricted Affectivity — Preece et al. 2023 (N=501, cross-sectional): high alexithymia goes with less
             // reappraisal and more expressive suppression
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             r0 = reappraisal; reappraisal -= (ra - 0.5) * 0.15;
+            // PROVENANCE(deriveRegulationDefaults.reappraisalCapacity.restrictedAffectivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "reappraisalCapacity", r0, reappraisal);
             // Restricted Affectivity is reduced emotional expression; expressive suppression (Gross & John 2003)
             double sp0 = suppression; suppression += (ra - 0.5) * 0.2;
+            // PROVENANCE(deriveRegulationDefaults.suppressionCapacity.restrictedAffectivity): unsourced — register entry in docs/research/provenance-register.yaml
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "suppressionCapacity", sp0, suppression);
         }
         ctx.output("reappraisalCapacity", Math.max(0.0, Math.min(1.0, reappraisal)));
@@ -1295,6 +1430,15 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveCopingDefaults");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveCopingDefaults.planfulTendency.conscientiousnessComposite): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.reinterpretationTendency.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.avoidanceTendency.neuroticismComposite): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.supportSeekingTendency.agreeablenessComposite+extraversionComposite): contested — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.acceptanceTendency.neuroticismComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.confrontationTendency.extraversionComposite+conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.disengagementTendency.neuroticismComposite+conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveCopingDefaults.suppressionTendency.neuroticismComposite+ruleFollowing): unsourced — register entry in docs/research/provenance-register.yaml
 
         double impulsivity       = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
         double anxiousness       = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
@@ -1334,6 +1478,7 @@ public final class CognitiveDerivationEngine {
         double irresponsibility = facetScore(facets, PersonalityFacet.IRRESPONSIBILITY, 0.5);
         double dg0 = disengagement;
         disengagement += (irresponsibility - 0.5) * 0.2;
+        // PROVENANCE(deriveCopingDefaults.disengagementTendency.irresponsibility): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.IRRESPONSIBILITY, irresponsibility, "disengagementTendency", dg0, disengagement);
 
         planful          = clamp01(planful);
@@ -1367,6 +1512,14 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveRecurringThoughtConfig");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveRecurringThoughtConfig.fixationThreshold.emotionalLability): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.obsessionThreshold.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.ruminationThreshold.isolationComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.recurrenceWindow.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.symptomWeights.arousalTrajectory.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.symptomWeights.valence.emotionalLability): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveRecurringThoughtConfig.symptomWeights.attentionalCapture.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
 
         var defaults = RecurringThoughtConfig.defaults();
 
@@ -1387,6 +1540,7 @@ public final class CognitiveDerivationEngine {
         double fixation = fixation0
                           - (anxiousness - 0.5) * 0.2
                           - (emotionalLability - 0.5) * 0.1;
+        // PROVENANCE(deriveRecurringThoughtConfig.fixationThreshold.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ANXIOUSNESS, anxiousness, "fixationThreshold", fixation0, fixation);
 
         // Roberts et al. (2014): self-regulation buffers against loss of control
@@ -1407,21 +1561,25 @@ public final class CognitiveDerivationEngine {
         double depressivity = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
         double rum0 = rumination;
         rumination -= (depressivity - 0.5) * 0.1;
+        // PROVENANCE(deriveRecurringThoughtConfig.ruminationThreshold.depressivity): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DEPRESSIVITY, depressivity, "ruminationThreshold", rum0, rumination);
         // Perseveration — Davis & Nolen-Hoeksema 2000 (WCST perseverative errors)
         double perseveration = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
         double fix1 = fixation;
         fixation -= (perseveration - 0.5) * 0.15;
+        // PROVENANCE(deriveRecurringThoughtConfig.fixationThreshold.perseveration): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "fixationThreshold", fix1, fixation);
         // Rigid Perfectionism — Xie 2019 meta (k=12 not checked, rumination)
         double rigidPerf = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
         fix1 = fixation;
         fixation -= (rigidPerf - 0.5) * 0.1;
+        // PROVENANCE(deriveRecurringThoughtConfig.fixationThreshold.rigidPerfectionism): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "fixationThreshold", fix1, fixation);
         // Separation Insecurity — design choice: attachment anxiety taken to lower the fixation threshold.
         double sepInsec = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
         fix1 = fixation;
         fixation -= (sepInsec - 0.5) * 0.1;
+        // PROVENANCE(deriveRecurringThoughtConfig.fixationThreshold.separationInsecurity): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, sepInsec, "fixationThreshold", fix1, fixation);
 
         // DeYoung (2015): open individuals shift attention more fluidly
@@ -1658,6 +1816,39 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveSearchBudgetDefaults");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthSteepness.connectiveBias): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthMidpoint.connectiveBias): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityMidpoint.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthMidpoint.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceMidpoint.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.pathologicalThreshold.emotionalLability): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.extremePeak.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.extremePeak.emotionalLability): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthPeak.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergencePeak.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthPeak.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityPeak.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.amplificationThreshold.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthDecay.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceDecay.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthDecay.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceDecay.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthDecay.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityDecay.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityDecay.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthAmplification.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.depthAmplification.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthAmplification.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityAmplification.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceAmplification.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceAmplification.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueDepth.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueBreadth.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueLat.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueLat.impulsivity): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueConv.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveSearchBudgetDefaults.fatigueConv.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
 
         var defaults = SearchBudgetConfig.defaults();
 
@@ -1675,6 +1866,7 @@ public final class CognitiveDerivationEngine {
         double breadthSteepness0 = defaults.breadthSteepness();
         ctx.base("breadthSteepness", breadthSteepness0);
         double breadthSteepness = breadthSteepness0 + (connectiveBias - 0.5) * 4.0 + (riskTaking - 0.5) * 2.0;
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthSteepness.riskTaking): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.RISK_TAKING, riskTaking, "breadthSteepness", breadthSteepness0, breadthSteepness);
 
         double breadthMidpoint0 = defaults.breadthMidpoint();
@@ -1701,6 +1893,7 @@ public final class CognitiveDerivationEngine {
                                        - (anxiousness - 0.5) * 0.6
                                        - (emotionalLability - 0.5) * 0.4;
         pathologicalThreshold = Math.max(0.5, pathologicalThreshold);
+        // PROVENANCE(deriveSearchBudgetDefaults.pathologicalThreshold.anxiousness): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ANXIOUSNESS, anxiousness, "pathologicalThreshold", pathologicalThreshold0, pathologicalThreshold);
 
         // Each parameter is logistic in intensity, so a LOWER midpoint means MORE of that parameter.
@@ -1709,40 +1902,52 @@ public final class CognitiveDerivationEngine {
         // is its figure for major depression). Applying it to Anhedonia, and the size, are design choices.
         double anhedonia = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
         double dm0 = depthMidpoint; depthMidpoint += (anhedonia - 0.5) * 0.15;
+        // PROVENANCE(deriveSearchBudgetDefaults.depthMidpoint.anhedonia): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ANHEDONIA, anhedonia, "depthMidpoint", dm0, depthMidpoint);
         // Perseveration — Chamberlain 2006: set-shifting failure
         double perseveration = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
         double lm0 = lateralityMidpoint; lateralityMidpoint += (perseveration - 0.5) * 0.15;
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityMidpoint.perseveration): contested — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "lateralityMidpoint", lm0, lateralityMidpoint);
         double cm0 = convergenceMidpoint; convergenceMidpoint -= (perseveration - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceMidpoint.perseveration): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "convergenceMidpoint", cm0, convergenceMidpoint);
         // Rigid Perfectionism — design choice: perfectionism taken to lower cognitive flexibility.
         double rigidPerf = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
         cm0 = convergenceMidpoint; convergenceMidpoint -= (rigidPerf - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.convergenceMidpoint.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "convergenceMidpoint", cm0, convergenceMidpoint);
         lm0 = lateralityMidpoint; lateralityMidpoint += (rigidPerf - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityMidpoint.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "lateralityMidpoint", lm0, lateralityMidpoint);
         // Distractibility — Esterman 2014: sustained attention fluctuations
         double distractibility = facetScore(facets, PersonalityFacet.DISTRACTIBILITY, 0.5);
         dm0 = depthMidpoint; depthMidpoint += (distractibility - 0.5) * 0.15;
+        // PROVENANCE(deriveSearchBudgetDefaults.depthMidpoint.distractibility): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DISTRACTIBILITY, distractibility, "depthMidpoint", dm0, depthMidpoint);
         double bs0 = breadthSteepness; breadthSteepness += (distractibility - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthSteepness.distractibility): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DISTRACTIBILITY, distractibility, "breadthSteepness", bs0, breadthSteepness);
         // Eccentricity — Carson 2003 (latent inhibition); Wang 2018 (overinclusion)
         double eccentricity = facetScore(facets, PersonalityFacet.ECCENTRICITY, 0.5);
         lm0 = lateralityMidpoint; lateralityMidpoint -= (eccentricity - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityMidpoint.eccentricity): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ECCENTRICITY, eccentricity, "lateralityMidpoint", lm0, lateralityMidpoint);
         bs0 = breadthSteepness; breadthSteepness += (eccentricity - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.breadthSteepness.eccentricity): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ECCENTRICITY, eccentricity, "breadthSteepness", bs0, breadthSteepness);
         // Deceitfulness — Bereczkei 2014/2017 (Machiavellian cognitive flexibility)
         double deceitfulness = facetScore(facets, PersonalityFacet.DECEITFULNESS, 0.5);
         lm0 = lateralityMidpoint; lateralityMidpoint -= (deceitfulness - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.lateralityMidpoint.deceitfulness): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DECEITFULNESS, deceitfulness, "lateralityMidpoint", lm0, lateralityMidpoint);
         dm0 = depthMidpoint; depthMidpoint -= (deceitfulness - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.depthMidpoint.deceitfulness): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DECEITFULNESS, deceitfulness, "depthMidpoint", dm0, depthMidpoint);
         // Cognitive Perceptual Dysregulation — Guralnik 2000 (DPD attention deficits)
         double cogDys = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
         dm0 = depthMidpoint; depthMidpoint += (cogDys - 0.5) * 0.1;
+        // PROVENANCE(deriveSearchBudgetDefaults.depthMidpoint.cognitivePerceptualDysregulation): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cogDys, "depthMidpoint", dm0, depthMidpoint);
 
         var channelModulation = deriveChannelModulationDefaults(facets, axes);
@@ -1811,6 +2016,9 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("derivePoolConfig");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(derivePoolConfig.maxEffort.conscientiousnessComposite): published finding — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(derivePoolConfig.recoveryRate.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
         double impulsivity = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
         double ruleFollowingNumeric = axes != null
                                       ? RULE_FOLLOWING_NUMERIC.getOrDefault(lower(axes.ruleFollowing()), 0.5) : 0.5;
@@ -1824,22 +2032,27 @@ public final class CognitiveDerivationEngine {
         // Anhedonia — aberrant effort-based reward dynamics (Wen et al. 2024, Cerebral Cortex, nonclinical sample)
         double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
         double me0 = maxEffort; maxEffort -= (int) Math.round((an - 0.5) * 3.0);
+        // PROVENANCE(derivePoolConfig.maxEffort.anhedonia): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.ANHEDONIA, an, "maxEffort", me0, maxEffort);
         // Depressivity — less effort for reward in major depression (Pillny et al. 2026 meta-analysis, g = -0.28); size is a design choice
         double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
         me0 = maxEffort; maxEffort -= (int) Math.round((dp - 0.5) * 2.0);
+        // PROVENANCE(derivePoolConfig.maxEffort.depressivity): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "maxEffort", me0, maxEffort);
         // Rigid Perfectionism — Philp 2012: overcommitment mediation
         double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
         me0 = maxEffort; maxEffort += (int) Math.round((rp - 0.5) * 3.0);
+        // PROVENANCE(derivePoolConfig.maxEffort.rigidPerfectionism): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "maxEffort", me0, maxEffort);
         // Distractibility — Esterman & Rothlein 2019
         double dt = facetScore(facets, PersonalityFacet.DISTRACTIBILITY, 0.5);
         me0 = maxEffort; maxEffort -= (int) Math.round((dt - 0.5) * 2.0);
+        // PROVENANCE(derivePoolConfig.maxEffort.distractibility): unsourced — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.DISTRACTIBILITY, dt, "maxEffort", me0, maxEffort);
         // Irresponsibility — Crede 2017 meta (N=66,807)
         double ir = facetScore(facets, PersonalityFacet.IRRESPONSIBILITY, 0.5);
         me0 = maxEffort; maxEffort -= (int) Math.round((ir - 0.5) * 3.0);
+        // PROVENANCE(derivePoolConfig.maxEffort.irresponsibility): published finding — register entry in docs/research/provenance-register.yaml
         ctx.mod(PersonalityFacet.IRRESPONSIBILITY, ir, "maxEffort", me0, maxEffort);
         maxEffort = Math.max(3, maxEffort);
         ctx.output("maxEffort", maxEffort);
@@ -1853,6 +2066,15 @@ public final class CognitiveDerivationEngine {
     // channel modulation. Additive form, not the multiplier form; reported for the owner.
     private static ChannelModulationConfig deriveChannelModulationDefaults(
             List<PersonalityFacet> facets, DispositionAxes axes) {
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveChannelModulationDefaults.specificDepthBoost.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.specificBreadthPenalty.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.highComprehensionConvergenceBoost.conscientiousnessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.diversiveBreadthBoost.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.diversiveLateralityBoost.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.diversiveConvergencePenalty.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.lowComprehensionLateralityBoost.opennessComposite): unsourced — register entry in docs/research/provenance-register.yaml
+        // PROVENANCE(deriveChannelModulationDefaults.deprivationConvergenceBoost.anxiousness): contested — register entry in docs/research/provenance-register.yaml
         axes = canon(axes);
         double withdrawal = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
         double intimacyAvoidance = facetScore(facets, PersonalityFacet.INTIMACY_AVOIDANCE, 0.5);
@@ -1884,6 +2106,8 @@ public final class CognitiveDerivationEngine {
 
     static double deriveBeliefResistanceFactor(List<PersonalityFacet> facets, Ctx ctx) {
         ctx.stageStart("deriveBeliefResistanceFactor");
+        // Terms of this stage that are not on one line of their own below (axis maps, composites, function tables):
+        // PROVENANCE(deriveBeliefResistanceFactor.beliefResistanceFactor.base): engineering choice — register entry in docs/research/provenance-register.yaml
         // Rigid Perfectionism — published finding (direction only) for lower cognitive flexibility (Akkuş Çutuk 2020,
         //   abstract); mapping that to belief resistance is a design choice.
         // Perseveration — design choice.
@@ -1891,8 +2115,11 @@ public final class CognitiveDerivationEngine {
         //   (Bronstein et al. 2019, abstract). Magnitudes are design choices. The clamp [0.1, 0.6] is not the multiplier
         //   form (0.3 × [0.5, 1.5] = [0.15, 0.45]); reported for the owner, not changed.
         double value = 0.3;
+        // PROVENANCE(deriveBeliefResistanceFactor.beliefResistanceFactor.rigidPerfectionism): published finding — register entry in docs/research/provenance-register.yaml
         value = term(ctx, facets, PersonalityFacet.RIGID_PERFECTIONISM, +0.4, "beliefResistanceFactor", value);
+        // PROVENANCE(deriveBeliefResistanceFactor.beliefResistanceFactor.perseveration): unsourced — register entry in docs/research/provenance-register.yaml
         value = term(ctx, facets, PersonalityFacet.PERSEVERATION,       +0.3, "beliefResistanceFactor", value);
+        // PROVENANCE(deriveBeliefResistanceFactor.beliefResistanceFactor.suspiciousness): contested — register entry in docs/research/provenance-register.yaml
         value = term(ctx, facets, PersonalityFacet.SUSPICIOUSNESS,      +0.2, "beliefResistanceFactor", value);
         return Math.max(0.1, Math.min(0.6, value));
     }
