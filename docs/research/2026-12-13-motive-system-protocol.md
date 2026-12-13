@@ -1,0 +1,446 @@
+# A motive system for emergent characters: protocol
+
+Date: 2026-12-13. Status: **protocol**. Written before anything is built or run. No code was changed and no
+test was run to write it. Nothing in it was computed in advance, so there is no "already known" section; what
+was already read is the companion survey.
+
+Companion notes:
+
+- Literature and code survey: `2026-12-13-where-character-motives-come-from.md` ("the survey"). It is the only
+  source of citations here. Each source carries the mark the survey gives it: `FT` full text (sections as
+  named there), `ABS` abstract only, `REC` record only, `AUDIT` recorded as seen in an earlier citation audit.
+  Nothing is cited from memory. Where a claim is needed and the survey does not support it, this file says
+  "no source seen".
+- How a correlation becomes a coefficient: `2026-12-13-traits-as-process-parameters.md` ("the traits note").
+- House format: `2026-12-13-habituation-experiment-protocol.md`.
+
+The process is the six steps in `CLAUDE.md` (Provenance of Cognitive Rules and Constants).
+
+Decisions already made by the owner, taken as fixed:
+
+- Two kinds of character, never mixed. A *briefed* character gets its motives from an author. An *emergent*
+  character gets no brief. Its prompt text describes and never instructs, holds no authored prose, and names
+  no theory or author.
+- An aim the rules of a game give to every player (win, survive) is not briefing. The host registers it per
+  player or marks it public.
+- Each trait acts once per process. A personality term has the form `1 + Σ coefficient × (facet − 0.5)`,
+  clamped to [0.5, 1.5].
+- An unsourced value is an open TODO, never a silent choice. No number is tuned to pass a test. Our own runs
+  cannot show how people differ.
+- New per-agent state goes in the save point. Every node has an owning agent or is public and host-written.
+
+## 1. What the motive system must do, and the human measure for each part
+
+Target use: a hidden-role social game. Players must want to survive, belong, win, be trusted, dominate and
+protect an ally, in different amounts. Runs are incremental, with save state and what-ifs.
+
+A known enemy: a language model is patient without limit and content to repeat itself. The motive system must
+make a character keep at the right thing, and must make urgency rise the longer a want goes unmet.
+
+| Part | What it does in the model | Human measure it corresponds to | Source for the correspondence |
+|---|---|---|---|
+| P1 Lasting strength | One number per motive per character. Says how much this character wants this kind of thing in general. Slow or fixed | A subscale score of the chosen motive inventory (self-report) | Survey, testing order step 1. Which inventory: open (section 5) |
+| P2 Momentary level | How much the character wants it now. Rises with cues and with deprivation, falls after satisfaction | State desire, or effort on a task framed as earning the thing | DeWall, Baumeister & Vohs 2008 (`FT`: abstract, general discussion, limitations); Sheldon & Gunz 2009 (`ABS`) |
+| P3 Deprivation | Time or events since the want was last met. Feeds P2 | "thwarting the drive" (DeWall et al.); "felt deficits" (Sheldon & Gunz) | as above |
+| P4 Cue | A marked feature of the situation that bears on one motive. The same for every character | "a template for recognizing a particular class of relevant environmental threats or opportunities" (Kenrick et al. 2010, `FT`) | Kenrick et al. 2010 |
+| P5 Concern in appraisal | A live motive is a yardstick for relevance and conduciveness | "The determinant of goal conduciveness is the functionality or efficiency of a situation to satisfy needs, achieve goals, or confirm values" | Shuman, Sander & Scherer 2013 (`FT`) |
+| P6 What the character says it wants | The description that enters the prompt | A self-report item. It need not agree with P2 | Köllner & Schultheiss 2014 (`FT`) |
+| P7 Rule-given aim | An aim every player holds because of the rules | None. It is a scenario fact, not a trait | Owner's decision; all language-model game studies in survey B6 work this way |
+
+A source about a different measure counts neither for nor against a part. In particular:
+
+- **Not needs for well-being.** A list of what people require in order to thrive is not a list of what they
+  want or how strongly. Deci & Ryan 2000 (`ABS`) defines needs as "necessary conditions for psychological
+  growth, integrity, and well-being". Need *satisfaction* and want *strength* are different measures.
+- **Not values.** "values are more descriptive of what 'should' motivate one while motives are what 'does'"
+  (Talevich et al. 2017, `FT`).
+- **Not a brief.** No motive name, strength or description is written for one character. Anything set per
+  character must come from a rule that is the same for all characters.
+- **Not the game's objective.** P7 is held equally by all players. Motives decide how a character pursues it
+  and what it risks for it.
+
+## 2. What exists in code today, and what is missing
+
+From the survey (Part A) and four files read for this protocol.
+
+**Exists.**
+
+- Four momentary levels: curiosity, competence, affiliation, autonomy (`DriveAxis`, `DriveOrchestrator`).
+  Each rises when something is missing now. None stores a lasting difference between characters.
+- A personality term on those levels in `DriveComposer`, one disposition axis per drive axis.
+- Readers of `drive-intensity` nodes: appraisal concerns, the character-drives and needs-pyramid prompt
+  sections, the observation builder, `DriveAdaptationPhase` and five consolidation phases
+  (`CognitionCore`, `character-nodes` entry).
+- `MindMapDriveSource`: reads a per-axis `drive-intensity` node owned by the agent, else falls back to a
+  baseline from disposition labels (0.6 / 0.5 / 0.3 by word; curiosity fixed at 0.4). The default wiring does
+  not use it. The numbers carry no provenance comment.
+- Per-agent drive save and restore (`DriveOrchestrator.snapshot` / `restore`, `DriveSnapshot`).
+
+**Missing.**
+
+- **No writer of `drive-intensity` nodes.** The capability manifest lists them as host-supplied: "MindMap
+  cognitive nodes neocortex reads but never writes". The issue-923 design assumed consolidation wrote them. It
+  does not. So an emergent character has no lasting motives at all.
+- **No lasting strength, no deprivation clock per motive, no per-motive cue map** that is the same for all
+  characters. `DriveAdaptationPhase` needs a host-supplied event-to-drive map and existing nodes.
+- **No rule-given aim as a distinct thing.** Nothing marks an aim as held by every player.
+
+**The citation problem.** `DriveConfig` says the model "follows Self-Determination Theory's distinction
+between intrinsic drives (curiosity, competence, autonomy) and social drives (affiliation)" and cites Deci &
+Ryan 2000. The abstract seen (`ABS`) names three needs: competence, autonomy, relatedness. Curiosity is not
+among them. The needs are defined as requirements for well-being, not as wants. Labels that could be carried
+today: `unsourced` for curiosity as a fourth member; `published model` (abstract only) for the other three
+names; every formula a design choice. This protocol does not change that Javadoc. It records the mismatch as
+open item O9.
+
+**Roads by which a trait already reaches wanting** (survey A5). Any candidate that derives strength from
+personality must close all but one of these for the same wanting:
+
+| Road | Where |
+|---|---|
+| a | personality term on the momentary axis level (`DriveComposer`) |
+| b | disposition fallback in `MindMapDriveSource` |
+| c | goal seeds in `CognitiveGraphGenerator.deriveDriveIntensities` |
+| d | disposition weights on behaviour-network inputs that motive strength also feeds (`BehavioralSynthesisPhase.mergeDriveIntensities`) |
+| e | disposition passed to appraisal beside the motive-derived concern |
+
+## 3. Benchmark findings
+
+Step 3 of the process. Each row is exactly as the survey records it. "Numbers seen" is empty where the survey
+saw none.
+
+### 3.1 Seen in full text
+
+| # | Finding | Source and what was seen | Numbers seen | Kind |
+|---|---|---|---|---|
+| B1 | Thwarting a want raises it; meeting it lowers it for a time: "thwarting the drive intensifies it, whereas satiating it leads to temporary reduction in drive." Accepted participants put less effort into tasks framed as earning acceptance, and only those tasks | DeWall, Baumeister & Vohs 2008. `FT`: abstract, general discussion, limitations. Seven experiments. Methods and results sections are not listed as read | none (no n, no effect size) | human experiments; one motive (belonging) |
+| B2 | What people say they want and what story-based measures show barely agree | Köllner & Schultheiss 2014. `FT`: abstract, introduction, method. 49 papers, 56 samples, 6151 subjects | ρ = 0.130 overall; 0.116 affiliation; 0.139 achievement; 0.038 power, interval includes zero | human meta-analysis |
+| B3 | Motive strength is fairly stable over short spans and less so over long ones, and adapts to life circumstances: "the reviewed studies suggest that implicit motives adapt to life circumstances much like other personality traits". Direction of change "inconclusive" | Denzinger & Brandstätter 2018. `FT`: abstract, retest results, discussion | 0.71 at one day, 0.25 at ten years. **Second-hand** (a projection quoted from an earlier meta-analysis) | human review; implicit motives only |
+| B4 | Wanting "is a multiplicative function of the relevant Environment cues and Interoceptive cues"; motives "compete for activation"; behaviour feeds back ("hanging out with friends reduces loneliness") | Read, Brown, Wang & Miller 2018. `FT`: model, satiation, individual differences, conclusion | none | **published model, not a human finding**. Authors: "more akin to plausible computational models". No fit to human data seen |
+| B5 | Cue effects depend on the person and on recent deprivation: "goal activation is highly sensitive to immediate contextual cues"; cues "dynamically interact with a person's developmental phase and recent deprivation or satisfaction of different needs"; people differ in which motives are "chronically prioritized" | Kenrick, Griskevicius, Neuberg & Schaller 2010. `FT`: pyramid, proximate level, implications, discussion | none | theory paper. Authors: "much of what we have suggested remains in the realm of speculation" |
+| B6 | Randomly varied motive parameters across a simulated cast, run through many situations, gave "something like the Big Five structure" | Read, Smith, Droutman & Miller 2017. `FT`: overview, discussion | none | simulation result, not human data |
+
+**Count.** Six rows were seen in full. Three are human evidence (B1, B2, B3). Of those, one has first-hand
+numbers (B2), one has second-hand numbers (B3) and one has none (B1). B4, B5 and B6 are model or theory
+statements. So fewer than three human findings were seen in full with numbers. **That is a finding, and it
+limits what this experiment can decide:** it can check direction and shape. It cannot calibrate any size, and
+it cannot pick between two candidates that agree on direction.
+
+### 3.2 Abstract only (direction only; no magnitude may be used)
+
+| # | Finding | Source | Numbers seen in abstract |
+|---|---|---|---|
+| B7 | "felt deficits in autonomy, competence, and relatedness arouse corresponding desires to acquire the missing experiences" | Sheldon & Gunz 2009, three studies | none |
+| B8 | "a positive surfeit of felt-need satisfaction did not predict reduced desires for the corresponding needs" | Sheldon & Gunz 2009 | none |
+| B9 | While committed to an incentive, "an organism is especially responsive to incentive-related cues"; after frustration, "an incentive-disengagement cycle of invigoration, aggression, depression, and recovery" | Klinger 1975 | none |
+| B10 | Incidental cues do not reliably shift behaviour: for mating primes, "strong evidence of either publication bias or p-hacking (or both)"; "None of the studies ... was successful" | Shanks et al. 2015 | 8 studies, over 1,600 participants |
+| B11 | Life goals keep their rank order over four years while mean importance falls | Roberts, O'Donnell & Robins 2004 | N = 298 |
+| B12 | Traits explain part of motive strength, not most of it: "adjusted R2=.06 to .43" | Olson & Weber 2004 (sixteen desires against the NEO-PI-R) | 138 students |
+| B13 | Motives "have explanatory value beyond that of the Big Five personality traits" | Neel et al. 2016 | none |
+| B14 | Trait-to-motive directions for the fundamental social motives: negative affectivity with self-protection; detachment with independence and against mate retention and kin care; antagonism with status seeking and against kin care | Zeigler-Hill & Hobbs 2017 | 311 community members; no effect sizes |
+| B15 | "Machiavellianism and psychopathy were negatively associated with motivations that involved developing and maintaining good relationships with others" | Jonason & Zeigler-Hill 2018 | two studies, N = 942; no effect sizes |
+| B16 | Dominance, prestige and leadership motives behave differently (dominance with anger and verbal aggression; prestige with fear of losing reputation; leadership with emotional stability and helping) | Suessenbach et al. 2019 | none |
+| B17 | A dispositional motive shapes appraisal before an event; after it, "very few effects" | Griner & Smith 2000 | one motive, one task |
+
+Recorded as seen in an earlier audit (`AUDIT`, abstract): **B18** exclusion raises the wish to connect with
+new partners, not with those who excluded (Maner et al. 2007).
+
+Second-hand, through a full text: agreeableness with group affiliation and neuroticism with self-protection
+(Pick et al. 2022 `FT`, background, citing Neel et al.). No n or coefficient seen.
+
+### 3.3 What the benchmarks leave contested
+
+- **Satiation.** B1 (effort on a framed task falls) and B8 (stated desire does not fall) are on different
+  measures. Each counts only for its own measure. Any general satiation term is `contested`.
+- **No benchmark for the game.** The survey found no study of what players of a hidden-role game want, for
+  people or for language models. In every language-model study seen, the wish to win comes from the rules.
+
+## 4. Candidate designs
+
+Common to all candidates:
+
+- Rule-given aims (P7) are registered by the host per player, or marked public. They carry no personality
+  term.
+- Motive state is per agent, owned by the agent, and is part of the save point beside `DriveSnapshot`.
+- Cue templates are per motive and the same for every character. The host marks events with cues; it does not
+  mark them per character.
+- Prompt text states the character's present condition in the second person. It gives no instruction, no
+  number of ours, no theory name and no author name. Wording is open (O8).
+
+The personality form, where a candidate uses one:
+
+    strength(m) = base(m) × clamp(1 + Σ_j c(m,j) × (facet_j − 0.5), 0.5, 1.5) [ × residual(m) ]
+
+- `c = ρ × CV / σ_F` (traits note, 3.1). ρ is the trait-to-motive correlation on the matching measure, CV the
+  between-person spread of the motive strength over its mean, σ_F the spread of the facet among characters.
+  **For every trait-to-motive pair, ρ, CV and σ_F are all unseen.** Only directions were seen (B14, B15), and
+  those are for PID-5 domains and dark traits, not for the project's facets. So every `c` is `unsourced`.
+- A doubtful direction does not mean zero. The traits note's rule: include when `c < 2b(2p − 1)`, best size
+  `c* = b(2p − 1)`, where `b` is the true proportional effect and `p` the chance the direction is right. `b`
+  is unseen, so the rule cannot yet give a number. It does say the term should be small where `p` is near .5.
+- Centring: `(facet − 0.5)` is right only if 0.5 means the average character. The traits note (3.9, item 4)
+  shows that fails if a facet is a raw PID-5 level. How hosts assign facets is not determined (O6).
+- `base(m)`, the strength for an average character: `unsourced`.
+- `residual(m)`: the traits note (3.11) shows a deterministic term cannot give both the human slope and the
+  human spread. B12 and B13 say traits leave most motive variation unexplained. A per-character residual,
+  drawn once from a seed and kept in the save point, is the only form seen that reproduces that. Whether a
+  drawn residual counts as briefing is the owner's call (O7).
+
+| | C0 — null | C1 — fixed strengths | C2 — strength, cue, deprivation | C3 — C2 with slow adaptation | C4 — concerns from commitments |
+|---|---|---|---|---|---|
+| In one line | No lasting motives. Rule-given aims and the four existing momentary levels only | A fixed list. Each motive has a lasting strength set once | Two levels of one variable: lasting strength, and a momentary level made from strength, cue and deprivation. Motives compete | C2, and strength moves slowly with what happens | No list. A concern starts at a commitment and ends at consummation or disengagement |
+| Survey candidate | (iv) with (v-d) | (i) | (v-a) on (i) | (ii) on (v-a) | (iii) |
+| State | drive profile as today | strength per motive | strength; level; deprivation clock per motive | as C2; strength changes | set of live concerns, each with onset time |
+| Stored per agent (save point) | nothing new | strengths; residuals if used | strengths; residuals if used; per motive: last-met time and current level | as C2 | live concerns with onset, last-progress time |
+| Host supplies | rule-given aims | rule-given aims; the list; facets | as C1; cue marks on events; "met" marks on events | as C2; nothing per character | rule-given aims; nothing else |
+| Derived from personality | nothing new (road a stays) | strength, by the form above | strength only, by the form above. Cue and deprivation terms carry no personality term | initial strength only | nothing |
+| Enters the prompt | rule-given aims as facts | description of the stronger motives | description of the motives whose level is high now, and how long unmet | as C2 | the live concerns |
+| Where a trait could act twice | roads a–e as today, unchanged | strength and road a for the matching axis; roads b–e | as C1. Also: if a facet sets both strength and cue sensitivity, it acts twice in one process | as C2. Also one *event* acting twice: rejection raises the affiliation axis now and the lasting strength in the same tick | none new: traits do not set motives |
+| Labels available today | `first principles` | list `published model` if taken whole; directions `published finding` (direction only, `ABS`); sizes `unsourced` | shape `published model` (B4, B5); deprivation `published finding`, direction only (B1, B7); satiation `contested`; forms and rates `unsourced` | direction of change `published finding` (B3); update form and rate `unsourced` | unit `published model` (`ABS`: Klinger; Emmons; Little); what makes anything worth committing to: no source seen |
+| Published objection | People differ in which motives are "chronically prioritized" (B5). All characters would want the six things equally | Wanting does not rise with deprivation, so nothing counters patience | The authors call the shape plausible, not fitted | Nothing seen supports any update form | Talevich et al. 2017 (`FT`): self-generated motives are repetitive, context-bound and incomplete. With no prior source of value the language model's own tendencies choose, which is an unlabelled source |
+
+**Two forms of C2, both tested.** The survey's phrase "strength × cue × deprivation" is the survey's own
+reading. The quoted model has two factors (cue and internal state). Lasting strength enters, per Read et al.
+2010 (`ABS`), as "sensitivities of the motivational systems" or "baseline activation of specific motives".
+Those are different forms:
+
+- **C2a (gain):** `level = strength × cue × internal`, where `internal` rises with deprivation. With zero cue
+  there is no wanting, whatever the deprivation.
+- **C2b (baseline):** `level = cue × internal + strength-dependent baseline`. A strong motive wants something
+  with no cue present.
+
+Which was meant is not settled by what was seen (O4). The form of `internal` as a function of time unmet
+(linear, saturating) is `unsourced`; no source seen gives a curve.
+
+**The four existing axes under C2.** The affiliation axis would be the momentary side of an affiliation
+motive, not a separate drive. Then road a must go for that axis, or the trait acts twice.
+
+**Not a candidate here.** Survey (v-b), personality *as* motive parameters, reverses the repository's
+trait-first model and the fixed personality form. It is recorded as a rival not tested, not as rejected.
+
+## 5. Which motives
+
+The survey finds no agreed list: "little consensus exists concerning such a list" (Talevich et al. 2017,
+`FT`); "existing taxonomies disagree on both the number and content of goals" (Wilkowski et al. 2020, `ABS`).
+So no list is chosen here by taste. This section fixes how the choice will be made.
+
+### 5.1 Lists found, with what was seen
+
+| List | Items as seen | Seen | A list of wants? | The six wants covered by name |
+|---|---|---|---|---|
+| L1 Fundamental social motives | "Self-Protection, Disease Avoidance, Affiliation, Status, Mate Seeking, Mate Retention, and Kin Care"; 11 subscales; affiliation splits into group, exclusion concern, independence | Kenrick et al. 2010 `FT`; Pick et al. 2022 `FT`; Neel et al. 2016 `ABS` | yes | survive, belong, dominate (as Status); protect (kin only). Not: be trusted |
+| L2 Achievement, affiliation, power | three; power split into dominance, prestige, leadership | McClelland et al. 1989 `ABS`; Köllner & Schultheiss 2014 `FT`; Suessenbach et al. 2019 `ABS` | yes | belong, dominate; protect (leadership, nearest); be trusted (prestige, nearest). Not: survive |
+| L3 Basic psychological needs | competence, autonomy, relatedness | Deci & Ryan 2000 `ABS`; Sheldon et al. 2001 `ABS` | no: requirements for well-being | belong only |
+| L4 Sixteen basic desires | sixteen names (survey B1) | Reiss & Havercamp 1998 `ABS`; Reiss 2004 `ABS`; Olson & Weber 2004 `ABS` | yes | belong (Social Contact, Acceptance), dominate (Power, Status); be trusted (Honor, nearest). Fifteen factors in one abstract, sixteen desires in another; the step was not seen |
+| L5 Basic values | 19 values | Schwartz et al. 2012 `ABS`; list via Talevich 2017 `FT` | no: what "should" motivate | survive, dominate, protect by name, but on the wrong measure |
+| L6 Talevich taxonomy | 161 motives; clusters of 3, 9 and 44 | Talevich et al. 2017 `FT` | yes | not mapped in the survey. Own limits: U.S. only; "there are more motives to be added"; power fell under Communion |
+| L7 PSI needs | existential, sexuality, affiliation, certainty, competence | Güss, Burger & Dörner 2017 `FT` | yes | survive (pain avoidance), belong |
+| L8 Needs hierarchy | five groups, as described by Güss et al. | Maslow 1943 `REC` only | — | nothing may be claimed from a record |
+
+No single list covers all six by name. "Be trusted" is named by none.
+
+Win and survive are rule-given aims (P7) in this game. A list does not have to supply them. A list may still
+hold a self-protection motive; it then sets how much a character risks, not whether it wants to stay in.
+
+### 5.2 Criteria a list must meet for this use
+
+| # | Criterion | Why |
+|---|---|---|
+| K1 | It is a list of wants, not of well-being requirements or values | Section 1: a source on another measure does not count |
+| K2 | It is taken whole from one source. Any item dropped is argued one by one (for example: no object for it exists in this game), and the argument is recorded as `first principles` | Otherwise the remainder is taste |
+| K3 | Each kept motive has a published self-report subscale | P1 needs a human measure |
+| K4 | Each kept motive has a cue class that can be marked on game events without reference to a character | P4; the map must be the same for all |
+| K5 | Trait links to it were seen, in direction at least, on a trait scale that can be tied to the project's facets | The personality form needs a direction per term |
+| K6 | It separates the wants the game needs separated: belonging from status; dominance from being trusted; protecting an ally from both | The target use |
+
+### 5.3 Decision rule
+
+1. A list is eligible only if K1 and K3 hold on full text seen.
+2. Among eligible lists, take the one that meets K6 for the most of the four non-rule wants (belong, be
+   trusted, dominate, protect an ally). Ties go to the list with more trait directions seen (K5).
+3. Lists are not merged. If a second list's subscale is needed (for example a split of power), that is a
+   second decision and is recorded as such, with its own argument.
+4. A want that no eligible list names is not invented. It is recorded as not modelled, or carried as a
+   rule-given aim if the rules give it to everyone.
+
+### 5.4 Status: open
+
+On what was seen, L1 leads: it is the only list seen in full text with a published inventory (Pick et al.)
+and with trait directions for PID-5 domains (B14) and dark traits (B15). L3, L5 and L8 fail K1 or cannot be
+judged. But the rule cannot be completed, because K3 and K6 cannot be checked from what was seen:
+
+- The subscale definitions and items of L1 were not seen. So it is not known whether "exclusion concern" is
+  the want to be trusted, or whether Status is the want to dominate. B16 (`ABS`) says dominance and prestige
+  differ.
+- Kin Care is defined on family. Whether it can stand for protecting an ally was not seen.
+
+What reading would settle it: O1 and O2 in section 10. Until then the scripted stage (section 6) uses two
+neutral placeholder motives, named `A` and `B`, with no meaning attached. The scripted stage tests the
+mechanism. It cannot select a list.
+
+## 6. Predictions for the scripted pipeline
+
+Written before any run. No model calls.
+
+**Set-up.** The scripted pipeline harness (`PipelineFlowTest` path), a scripted appraisal, a clock advanced
+by hand. Two agents, P and Q, in one tenant. Two placeholder motives, A and B, each with one cue mark and one
+"met" mark. One rule-given aim G, registered for both. One facet differs between P and Q; it feeds A only.
+
+**Fixture numbers are not values.** `base`, `c`, the deprivation rate and the residual are test fixtures.
+Each prediction must hold at every point of the grid `c ∈ {0.1, 0.5, 1.0}`, deprivation rate ∈ {slow, fast}
+(a factor of ten apart), residual ∈ {off, on}. A prediction that holds at one point only is a failure.
+Predictions are about sign and order, never size.
+
+| # | Prediction | Applies to | If it fails |
+|---|---|---|---|
+| M1 | With a cue present and no "met" event, the level of A rises at every tick until the clamp, and never falls. (B1, B7) | C2a, C2b, C3 | the candidate does not counter patience |
+| M2 | A "met" event lowers the level of A on the next tick. Lasting strength does not change on that tick. The level then rises again if unmet. (B1: "temporary reduction") | C2a, C2b, C3 | — |
+| M3 | A "met" event for A leaves the level of B unchanged. (B1: only the tasks framed as earning acceptance) | C2a, C2b, C3 | satiation is not motive-specific |
+| M4 | Zero cue, long deprivation: C2a gives no wanting; C2b gives wanting. The two forms must differ here, or they are one candidate | C2a against C2b | the forms are not distinguishable in the pipeline |
+| M5 | A cue marked for B leaves the level of A unchanged, at any strength of A. (Guard, B10) | C2a, C2b, C3 | cues leak between motives |
+| M6 | Same cue script for P and Q. The agent with the higher strength of A adopts the A-linked goal first, or adopts it where the other adopts the B-linked goal. Reversing the facet reverses the order. (B5) | C1, C2a, C2b, C3. Under C0 and C4 P and Q must *not* differ | under C0, a difference means a hidden personality road |
+| M7 | The rule-given aim G has the same registered strength, the same prompt description and the same appraisal concern weight for P and Q, at every tick, whatever their facets | all | a trait reaches the rule-given aim |
+| M8 | A and B both cued: the one with the higher level wins the goal slot. Raising deprivation of the loser, with nothing else changed, flips the winner at some tick and it stays flipped until a "met" event. (B4: competition) | C2a, C2b, C3 | no urgency from deprivation |
+| M9 | Save at tick t, restore into a fresh core, run both to t+k: strengths, levels, deprivation clocks and residuals are equal at every tick | all with new state | state is missing from the save point |
+| M10 | Fork at tick t. Give one branch a "met" event. The branches differ from t+1 in the level of A only for that motive, and the parent's saved state is unchanged | all with new state | what-ifs are unsound |
+| M11 | Q's prompt, observation and appraisal inputs contain none of P's strengths, levels, clocks or descriptions. No query by Q's id returns a node owned by P. A public, host-written aim is visible to both | all | isolation is broken |
+| M12 | Trait census: changing the one facet changes wanting of A by exactly one road. With the strength term switched off the facet changes nothing about A; with it on, roads a–e for the matching axis contribute nothing more | C1, C2a, C2b, C3 | a trait acts twice. See rule R6 |
+| M13 | Generated cast (size fixed in the test, facets drawn from a seed): with the residual on, strength is not a function of the facets (R² < 1 across the cast); with it off, R² = 1. The value of R² is reported, not judged. (B12, B13, direction only) | C1, C2a, C2b, C3 | — |
+| M14 | Across the generated cast, rank order of strengths is unchanged over a short run in C2; in C3 the rank correlation after a long run is no higher than after a short one. (B3, B11, direction only) | C2, C3 | — |
+| M15 | One rejection event: in C3 it moves either the affiliation level this tick or the lasting strength at consolidation, not both in the same tick | C3 | one event acts twice |
+| M16 | With the system present and no motive nodes and no rule-given aim, the tick is identical to today's (same signal trace). Briefed characters with host-seeded nodes are untouched | all | the two kinds of character are mixed |
+
+Not predicted, only reported: which long-run scenario numbers move when road a is removed for an axis.
+
+## 7. Decision rules
+
+Fixed before the runs.
+
+**R1 — passing.** A candidate passes when every prediction that applies to it holds at every grid point.
+M7, M9, M10, M11 and M16 are safety predictions: a candidate that fails any of them is out, whatever else it
+does.
+
+**R2 — selection.** Among passing candidates, take the one that reproduces the most benchmark findings of
+section 3.1 and 3.2 in direction. If two tie, take the one with the fewest stored numbers per agent. If still
+tied, the one closest to the current code. C0 is selected if no other candidate reproduces a benchmark that C0
+misses. (Known when written: C0 has no variable for B1, B5 or B7, so it is expected to miss them. That is an
+expectation from reading, not a result.)
+
+**R3 — C2a against C2b.** No human finding seen separates them (M4 shows only that the pipeline can). If both
+pass, neither form is selected by this experiment. The choice waits on O4. Nothing is built on a coin toss.
+
+**R4 — rejecting all.** If no candidate other than C0 passes, nothing is built, C0 stands, and the reason is
+recorded as an open finding. If C0 fails a safety prediction, that is a defect in today's code and is reported
+separately.
+
+**R5 — a failed prediction.** It is recorded with the trace hop where the difference enters. No fixture, clamp
+or rate is changed to make it pass. A re-run with a changed design is a new, dated section with its own
+predictions written first.
+
+**R6 — a trait acting twice.** The repair is to remove one road, with the first-principles proof named in the
+commit and kept in the register. It is not to shrink both.
+
+**R7 — sizes.** This experiment sets no coefficient, no base strength and no rate. Each stays `unsourced`
+with what was searched, or `published finding (direction only)` where B14 or B15 gives the direction. A size
+is set only by `c = ρ × CV / σ_F` with all three quantities seen and the facet meaning settled (O3, O6). If
+the owner chooses to build before then, any number shipped carries the label `unsourced` and an open TODO; a
+neutral value is not a way round this.
+
+**R8 — satiation.** Stays `contested` whatever the pipeline shows. M2 and M3 test the effort-side reading
+(B1). The stated-desire reading (B8) belongs to the prompt description and is not tested here.
+
+**R9 — the list.** Chosen by section 5.3 after the reading in section 10, not by any run of ours.
+
+**R10 — our runs.** A result here is `own experiment` at most: it can show that a term has an effect and
+that the model reproduces a published direction. It cannot relabel a trait term as `published finding`.
+
+## 8. The later real-model run (outline only)
+
+Not started without the owner's go-ahead. Before it: sections 5 and 10 settled, the scripted stage passed, and
+a dated addendum to this file giving the exact design.
+
+- **Design.** Paired what-ifs: fork one save point; one branch runs the selected candidate, the other C0. Same
+  cast, same seed, same script of events up to the fork.
+- **Size.** Small. The exact n (games, characters, ticks, judges) and the model id are fixed in the addendum.
+  No number is proposed here.
+- **Judging.** Blind to branch. Judges see transcripts only.
+- **Measures, to be fixed in the addendum.** Share of turns that repeat the character's previous move; whether
+  the goal a character pursues matches its strongest live motive; whether judges can tell two characters apart
+  by what they want; whether a rule-given aim is pursued by all.
+- **Predictions.** Written before the run. All are `first principles`: no human finding links a motive
+  profile to play in a hidden-role game (survey B6).
+- **Reading the result.** `own experiment`, with exact n and model. Never "validated".
+
+## 9. What this protocol cannot establish
+
+- **How people differ in motives.** Only human data can.
+- **Any size.** No coefficient, base strength, rate or curve (section 3.1 count; R7).
+- **Which list is right.** The scripted stage uses placeholders.
+- **That the shape is true of people.** B4 and B5 are a model and a theory, by their authors' own account.
+- **Whether a language model acts on a motive description.** The scripted stage changes numbers the model
+  would read. Whether its words and choices then show urgency or persistence needs the run in section 8.
+- **Whether the patience problem is solved.** M1 and M8 show the numbers rise. They do not show the model
+  stops repeating itself.
+- **Anything about hidden-role play.** No benchmark exists in what was seen.
+- **The stated-against-operating gap** (B2). It is recorded, not modelled.
+
+## 10. Open items needing reading before the run
+
+Each is a question and the kind of source that would answer it. Reading is through a browser, full text, and
+is recorded with what was seen.
+
+| # | Question | Source type that would answer it | Blocks |
+|---|---|---|---|
+| O1 | What are the eleven subscales of the fundamental social motives inventory, item by item? Is "exclusion concern" the want to be trusted? Is Status the want to dominate? Can Kin Care stand for an ally? | Neel et al. 2016, full text and item list; the supplement of Pick et al. 2022 | section 5 (K3, K6) |
+| O2 | Do dominance, prestige and leadership have separate subscales with definitions, and how do they relate to Status? | Suessenbach et al. 2019, full text | section 5 (K6) |
+| O3 | For each kept motive: ρ with which trait scale, with n; the mean and SD of the subscale (for CV); reliabilities | The Big Five table in Neel et al. 2016; effect-size tables in Zeigler-Hill & Hobbs 2017 and Jonason & Zeigler-Hill 2018; descriptive tables in Pick et al. 2022 | R7; every `c` |
+| O4 | In the Virtual Personalities model, does lasting strength enter as a gain on cues or as a baseline? What is the form of the internal state over time unmet? | Read et al. 2010, full text; the model sections of Read et al. 2017 and 2018, re-read for the equations | C2a against C2b (R3) |
+| O5 | Is there any human curve of wanting against time deprived, for a social motive? | Methods and results of DeWall et al. 2008; primary studies they cite. No source seen | the deprivation form |
+| O6 | What does a facet value mean (percentile, centred score, raw level), and how are facets spread among characters (σ_F, mean)? Which facets stand for the PID-5 domains and dark traits in B14 and B15? | Host seeding code and the consumer guide (code question); a facet-to-domain table for the PID-5 (literature) | centring; every `c` |
+| O7 | Does a per-character residual, drawn once from a seed, count as briefing? | **Decided by the owner, 2026-12-13** (see the note below the table) | M13; C1–C3 |
+| O8 | What wording describes a motive state without instructing, and should the prompt show the operating level or a separate stated level (B2)? | No source seen for artificial characters; McClelland et al. 1989 full text for the human distinction | section 8 |
+| O9 | What does Deci & Ryan 2000 say in full about curiosity and about the strength of needs? Does unmet-need "motivational force" have later support? | Deci & Ryan 2000, full text; Vansteenkiste, Ryan & Soenens 2020 (`REC` today) | the `DriveConfig` Javadoc; road a |
+| O10 | Has any study measured or varied what players want in a hidden-role or social deduction game? | A targeted search (Google Scholar was not used in the survey) | section 8 predictions |
+| O11 | Is the strict needs order supported at all? | Wahba & Bridwell 1976, full text (`REC` today) | the needs-pyramid tiers, if any candidate keeps them |
+| O12 | Which register entries already cover roads a–e, and with what labels? | `docs/research/provenance-register.yaml` (not read for this protocol; the survey could not see it) | M12; R6 |
+
+**Owner's decision on O7, 2026-12-13.** A drawn residual is close to briefing. It is not accepted where
+behaviour is expected to be earned through living. It is accepted when a synthetic is generated from a personality
+profile alone, with no memories: the codex's **dispositional synthetic** (`docs/specs/codex/foundations.md` §2,
+"the personality is defined, not earned"), whose source phase is **profiling** (§4). The owner's analogy is
+character generation in a role-playing game: each character should feel unique, and underneath it is a seeded
+combinatorial draw. What follows for this protocol, in the codex's terms:
+
+- The residual belongs to profiling, not to the running model. It is drawn once from a recorded seed when a
+  dispositional synthetic's profile is generated, and it is part of that profile (the codex already lists drive
+  baselines among a profile's contents). Gestation seals it into the incepted connectome (`connectome-0`), so
+  every fork and every restore carries the same value. Nothing draws at run time.
+- This is not a new type of character and not a third stream. Type (how identity was sourced) and stream (what
+  the prompt may contain) are separate in the codex. A dispositional synthetic still runs in the emergent
+  stream: the residual is a number in its profile, never prose, and its prompt describes and does not instruct.
+- A synthetic whose identity is sourced from a life does not get a drawn residual. For the biographical types
+  motive strength comes from the engram; for a distilled synthetic it is what the lived connectome settled to;
+  and for any synthetic, what changes after inception has to come from what happens to it (candidate C3, slow
+  adaptation).
+- Reports say which it was. A difference between two characters that was drawn at profiling is reported as
+  defined; only a difference that opened after inception is reported as earned or emergent.
+- M13 (strength is not a function of the facets) applies to dispositional synthetics generated with a seed.
+  The matching question for earned differences is whether experience alone opens a gap between two forks of one
+  incepted connectome. That needs C3 and is a prediction to add before the run, not after.
+- Whether a drawn residual should fade as the synthetic lives is not decided, and no source was seen for it. It
+  is an open item.
+- In the codex's lineage terms the test for an earned difference is: two variants forked from one incepted
+  connectome (one verse) diverge in motive strength through what each lives, and the connectome series shows
+  each change following an experience (identity book §2.2: change is growth when it is earned and traceable;
+  editing weights or injecting experiences that were not lived is tampering). A draw after inception would be
+  tampering by that definition.
+- Motive state is part of the personality surface: it must be in the connectome, and distilling a lived
+  connectome must carry it (foundations §2 lists drive dynamics among what a distilled synthetic keeps).
+- Not answered by this protocol and needed before a candidate is built: how the motives here relate to the
+  codex's four drives (curiosity, competence, affiliation, autonomy; cognition book §4, still to be written).
+  The emergence book rests on those four being real ("if he sits and waits to be asked, the drives are
+  decoration"). A hidden-role game needs wants the four do not name. Whether the new motives extend the four,
+  sit under them, or replace them is an open item, and no source seen settles it.
+- Related existing designs to reconcile before building, not read for this note:
+  `docs/specs/issue-1305-synthetic-cognitive-graph-gen/` and `docs/specs/issue-1254-cold-start-seeding/`.
+
