@@ -471,6 +471,27 @@ taxonomy of `docs/specs/2026-10-11-goal-motivation-taxonomy-rnd.md`. Consequence
 4. `RewardProfile` (feedback speed, novelty demand, mastery satisfaction) is parsed and read by nothing
    (issue #1315 is open for it). Unfinished wiring, kept.
 
+The same line of work, three closed issues (the owner's list, 2026-12-13):
+
+| Issue | What it built | Read here |
+|---|---|---|
+| #499 | Behavioural template extraction: from a processed biography, keep how the person thinks (schemas, tier 2; disposition, tier 1) and drop the memories (tier 3). Schemas are owned nodes in a `cognitive-schema` subgraph (`CognitiveSchemaHandler`), revisable by `BeliefRevisionPhase` after `schemaMinContradictions` contradictions; a superseded schema sends disposition signals. | spec `docs/specs/issue-499-behavioural-template-ext/`, blog `2026-12-03-mdp02-instinct-without-autobiography.md`, code |
+| #543 | Affinity profile in the profile YAML | blog and code; spec `docs/specs/issue-543-affinity-profile-yaml/` not read |
+| #1254 | Cold-start seeding from the profile | spec, blog, code |
+
+One of the six schema types in #499 is the **drive narrative** ("my competence drive is fuelled by
+defiance"). That is a lasting motive, in prose, carried from a source person without their memories, and
+already revisable by lived contradiction. So for a synthetic made from a template the motive question is
+partly answered in code: its motives arrive as drive-narrative schemas plus drive baselines, and they can
+change only through the schema-revision path. The codex's later word "distilled" names the same move
+with a lived connectome as the source instead of a biography; nothing in code does that yet.
+
+This gives two existing stores a motive candidate can use, and it should use them rather than add a
+third: affinity strengths (numbers, dispositional path) and drive-narrative schemas (prose, template
+path). Open and not settled here: what a drive-narrative schema does at run time beyond being rendered
+and revised, and whether prose motives written by a model from a biography count as defined (they do,
+by the codex) or need the emergent lint (the lint's seed-text check is the nearest thing).
+
 Findings from the read, none settled here:
 
 - Fixed 2026-12-13: the seeder wrote each declared affinity as two goal nodes (the generator writes
@@ -488,4 +509,8 @@ Findings from the read, none settled here:
   timestamps. Relevant to the open issue on inception determinism (#1344) and to a recorded seed being
   reproducible.
 - `deriveDriveIntensities` reads three of the five disposition axes and no facet.
+- `CognitiveSchemaHandler.ensureSubgraph` returns the first `cognitive-schema` subgraph in the tenant,
+  whoever it was made for. With two template-made agents in one tenant the second agent's schemas go
+  into the first agent's subgraph. Each node still carries its own agent as owner. Not tested here;
+  `BeliefRevisionPhase` is already on the isolation open list as a tenant-level writer.
 
