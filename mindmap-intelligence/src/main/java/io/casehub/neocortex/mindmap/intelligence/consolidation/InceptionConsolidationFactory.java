@@ -95,5 +95,17 @@ public static SurfacingAggregationPhase surfacingAggregation(
                                                                         io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM));
     }
 
+    public static QualityRemediationPhase qualityRemediation(
+            QualityInspectionPhase inspection, MindMapStore store,
+            io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor,
+            ConcernWriter concernWriter) {
+        return new QualityRemediationPhase(inspection, store, extractor,
+                                           new QualityRemediationConfig(20,
+                                                                        io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM),
+                                           concernWriter);
+    }
+
+
+
 
 }

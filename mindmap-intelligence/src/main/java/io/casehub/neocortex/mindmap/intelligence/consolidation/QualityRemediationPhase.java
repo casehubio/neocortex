@@ -38,16 +38,27 @@ public class QualityRemediationPhase implements ConsolidationPhase {
     private final MindMapExtractor extractor;
     private final QualityRemediationConfig config;
     private final List<ConsolidationArtifact> pendingArtifacts = new ArrayList<>();
+    private final ConcernWriter               concernWriter;
+
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
 
     public QualityRemediationPhase(QualityInspectionPhase inspectionPhase,
                                     MindMapStore store,
                                     MindMapExtractor extractor,
                                     QualityRemediationConfig config) {
+        this(inspectionPhase, store, extractor, config, null);
+    }
+
+    public QualityRemediationPhase(QualityInspectionPhase inspectionPhase,
+                                    MindMapStore store,
+                                    MindMapExtractor extractor,
+                                    QualityRemediationConfig config,
+                                    ConcernWriter concernWriter) {
         this.inspectionPhase = inspectionPhase;
         this.store = store;
         this.extractor = extractor;
         this.config = config;
+        this.concernWriter = concernWriter;
     }
 
     @jakarta.inject.Inject
@@ -61,6 +72,7 @@ public class QualityRemediationPhase implements ConsolidationPhase {
         QualityRemediationConfig c = config.isResolvable() ? config.get() : null;
         this.config = c != null ? c : new QualityRemediationConfig(20,
                                                                    io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM);
+        this.concernWriter = null;
     }
 
 
@@ -152,6 +164,13 @@ public class QualityRemediationPhase implements ConsolidationPhase {
                 + summary.getOrDefault(RemediationOutcome.RESOLVED, 0) + " resolved, "
                 + summary.getOrDefault(RemediationOutcome.UNRESOLVABLE, 0) + " unresolvable "
                 + "[tenant=" + tenantId + "]");
+
+        if (concernWriter != null) {
+            var concernReport = concernWriter.writeConcerns(allResults, tenantId, remReport.remediatedAt());
+            pendingArtifacts.add(new ConsolidationArtifact.ConcernRaised(
+                    tenantId, concernReport.newConcerns(), concernReport.updatedConcerns(),
+                    concernReport.skippedConcerns(), remReport.remediatedAt()));
+        }
 
         return remReport;
     }
