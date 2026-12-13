@@ -1,12 +1,12 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognition.inspection.FindingCategory;
 import io.casehub.neocortex.cognition.inspection.InspectionFinding;
 import io.casehub.neocortex.cognition.inspection.InspectionReport;
 import io.casehub.neocortex.cognition.inspection.InspectionSeverity;
 import io.casehub.neocortex.cognition.inspection.RemediationOutcome;
 import io.casehub.neocortex.cognition.inspection.RemediationReport;
+import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -183,4 +183,13 @@ class QualityRemediationPhaseTest {
         assertThat(artifacts.getFirst()).isInstanceOf(
                 io.casehub.neocortex.mindmap.ConsolidationArtifact.RemediationCompleted.class);
     }
+
+    @Test
+    void factoryCreatesPhase() {
+        var phase = InceptionConsolidationFactory.qualityRemediation(
+                inspectionPhase, store, null);
+        assertThat(phase).isNotNull();
+        assertThat(phase.name()).isEqualTo("quality-remediation");
+    }
+
 }

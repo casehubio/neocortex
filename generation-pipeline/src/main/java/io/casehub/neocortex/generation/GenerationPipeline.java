@@ -150,6 +150,7 @@ public class GenerationPipeline {
         var enrichment      = InceptionConsolidationFactory.knowledgeEnrichment(mindMap, extractor);
         var calibration     = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory);
         var inspection      = InceptionConsolidationFactory.qualityInspection(mindMap, memory);
+        var remediation     = InceptionConsolidationFactory.qualityRemediation(inspection, mindMap, extractor);
         var goalResolution  = InceptionConsolidationFactory.goalResolution(mindMap);
         var goalAffect      = InceptionConsolidationFactory.goalAffect(mindMap);
         var goalPriority    = InceptionConsolidationFactory.goalPrioritization(mindMap);
@@ -157,7 +158,7 @@ public class GenerationPipeline {
         List<ConsolidationPhase> phases = List.of(
                 accessFrequency, surfacing, retokenise,
                 experience, subThought, behavioural,
-                merge, recurring, schema, contradiction, enrichment, calibration, inspection,
+                merge, recurring, schema, contradiction, enrichment, calibration, inspection, remediation,
                 goalResolution, goalAffect, goalPriority);
 
         for (int pass = 0; pass < config.consolidationPasses(); pass++) {

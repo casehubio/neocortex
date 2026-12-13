@@ -87,5 +87,13 @@ public static SurfacingAggregationPhase surfacingAggregation(
                                           new QualityInspectionConfig(0.2, 0.3, 0.5, 50, 0.5, 2, 100));
     }
 
+    public static QualityRemediationPhase qualityRemediation(
+            QualityInspectionPhase inspection, MindMapStore store,
+            io.casehub.neocortex.mindmap.intelligence.MindMapExtractor extractor) {
+        return new QualityRemediationPhase(inspection, store, extractor,
+                                           new QualityRemediationConfig(20,
+                                                                        io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM));
+    }
+
 
 }

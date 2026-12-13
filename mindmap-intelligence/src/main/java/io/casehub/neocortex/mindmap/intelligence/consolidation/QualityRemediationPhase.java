@@ -23,6 +23,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+@jakarta.enterprise.context.ApplicationScoped
+@jakarta.annotation.Priority(51)
 public class QualityRemediationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(
@@ -47,6 +49,20 @@ public class QualityRemediationPhase implements ConsolidationPhase {
         this.extractor = extractor;
         this.config = config;
     }
+
+    @jakarta.inject.Inject
+    public QualityRemediationPhase(QualityInspectionPhase inspectionPhase,
+                                   MindMapStore store,
+                                   jakarta.enterprise.inject.Instance<MindMapExtractor> extractor,
+                                   jakarta.enterprise.inject.Instance<QualityRemediationConfig> config) {
+        this.inspectionPhase = inspectionPhase;
+        this.store           = store;
+        this.extractor       = extractor.isResolvable() ? extractor.get() : null;
+        QualityRemediationConfig c = config.isResolvable() ? config.get() : null;
+        this.config = c != null ? c : new QualityRemediationConfig(20,
+                                                                   io.casehub.neocortex.cognition.inspection.InspectionSeverity.MEDIUM);
+    }
+
 
     @Override
     public String name() {

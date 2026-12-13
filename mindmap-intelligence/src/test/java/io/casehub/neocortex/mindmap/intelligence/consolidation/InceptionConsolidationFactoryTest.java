@@ -57,5 +57,15 @@ class InceptionConsolidationFactoryTest {
         assertEquals("quality-inspection", phase.name());
     }
 
+    @Test
+    void qualityRemediationFactory() {
+        var store      = new InMemoryMindMapStore();
+        var memory     = new InMemoryMemoryStore(principal);
+        var inspection = InceptionConsolidationFactory.qualityInspection(store, memory);
+        var phase      = InceptionConsolidationFactory.qualityRemediation(inspection, store, null);
+        assertNotNull(phase);
+        assertEquals("quality-remediation", phase.name());
+    }
+
 
 }
