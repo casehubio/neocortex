@@ -39,5 +39,8 @@ public sealed interface ConsolidationArtifact {
     record InspectionCompleted(String tenantId, int findingCount,
                                int categoryCount, Instant timestamp) implements ConsolidationArtifact {}
 
+    record RemediationCompleted(String tenantId, int resolved, int unresolvable,
+                                int removalRecommended, Instant timestamp) implements ConsolidationArtifact {}
+
 
 }
