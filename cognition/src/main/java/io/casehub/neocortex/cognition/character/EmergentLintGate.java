@@ -89,6 +89,15 @@ public final class EmergentLintGate {
         return text;
     }
 
+    /**
+     * Checks an emergent agent's character nodes for authored prose ({@link EmergentLint#checkCharacterNodes}):
+     * WARN logs each finding once, FAIL throws. Nothing is checked in BRIEFED mode or with the policy OFF.
+     */
+    public void checkCharacterNodes(java.util.Collection<io.casehub.neocortex.mindmap.MindMapNode> nodes) {
+        if (!active() || nodes.isEmpty()) {return;}
+        handle(EmergentLint.checkCharacterNodes(nodes).findings());
+    }
+
     private void handle(List<LintFinding> findings) {
         if (findings.isEmpty()) {return;}
         if (policy == LintPolicy.FAIL) {throw new EmergentLintException(LintReport.of(findings));}

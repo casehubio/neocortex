@@ -89,10 +89,6 @@ class SignalCensusTest {
                 "host-seeded character drives (consumer guide §What a host must call): read by MindMapDriveSource, AppraisalTickParticipant (concerns), CharacterDrivePromptSection, NeedsPyramidPromptSection, CognitionObservationBuilder, DriveAdaptationPhase (updates existing nodes only) and five mindmap-intelligence phases. Neocortex has no character-drive source; its four drive axes already reach appraisal through the drive profile and would count twice as nodes");
         ALLOW.put("kind-read-unwritten:relational-schema",
                 "read by OtherModelDerivationPhase and DriveDescriptionGenerationPhase; no deterministic writer — present only if an LLM extraction (MindMapExtractor) or seeding data names this kind. The core writes its relational schema as person-subgraph overlay nodes (RelationalSchemaWriter), which these readers do not read; both readers run only with host drive-intensity nodes. Host-seeded (consumer guide §What a host must call)");
-        ALLOW.put("kind-read-unwritten:personality-facet",
-                "read by DriveDescriptionGenerationPhase; no deterministic writer (only LLM extraction or seeding data). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
-        ALLOW.put("kind-read-unwritten:attachment-style",
-                "read by DriveDescriptionGenerationPhase; no deterministic writer (seeding writes the property personality-attachment-style, not this kind). Host-seeded (consumer guide §What a host must call); its only reader runs only with host drive-intensity nodes");
 
         // ── pipeline classes no main code constructs (B5, B6, B8); each is listed in the capability manifest ──
         ALLOW.put("unconstructed:MoodCongruentGoalAppraisal",

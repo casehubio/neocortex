@@ -707,7 +707,9 @@ class AgentSnapshotTest {
                 Map.entry("InnerLifeOrchestrator.agentStates", "host-driven (tick() does not call it); its event buffer holds arbitrary LevelEvent payloads"),
                 Map.entry("InnerLifeOrchestrator.lastTickTimes", "goes with the inner-life state above"),
                 Map.entry("InnerLifeOrchestrator.tickLocks", "locks"),
-                Map.entry("CognitionCore.coldStartChecked", "runtime-only dedup; re-checks on restore are idempotent"));
+                Map.entry("CognitionCore.coldStartChecked", "runtime-only dedup; re-checks on restore are idempotent"),
+                Map.entry("CognitionCore.characterNodesWritten",
+                          "runtime-only dedup of the character-node copy; a re-run after restore finds the agent's nodes in the MindMap and changes nothing"));
 
         var unaccounted = new TreeSet<String>();
         for (var type : classes) {

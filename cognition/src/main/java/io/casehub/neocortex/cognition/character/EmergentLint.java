@@ -252,6 +252,72 @@ public final class EmergentLint {
         return LintReport.of(out);
     }
 
+    /** Property keys of character nodes that hold author prose whatever their length. */
+    static final java.util.Set<String> CHARACTER_PROSE_KEYS =
+            java.util.Set.of("description", "rel.description", "schema", "body-location", "channel-emphasis");
+
+    /** A value of this many words or more, under any other key, is counted as prose. Design choice. */
+    public static final int PROSE_WORDS = 4;
+
+    /**
+     * Authored prose on the character nodes of an emergent agent.
+     *
+     * <p>The rule: an emergent character is given no brief. A host may seed <em>structured</em> values on its
+     * character nodes (a facet name and score, an attachment style and its two numbers, a drive type and
+     * intensity, a target id and a role label), but free text on them is a brief by another route: the
+     * {@code description} of a {@code drive-intensity} node is rendered into the character's own prompt
+     * (character-drives section, appraisal concerns) and {@code rel.description}, {@code body-location} and
+     * {@code channel-emphasis} into sub-model prompts that word what the character feels. So for an emergent
+     * agent each of these is a {@link Rule#CHARACTER_NODE_PROSE} finding.
+     *
+     * <p>What is checked, on nodes whose {@code cognitiveKind} is one of
+     * {@link CharacterNodeWriter#CHARACTER_KINDS} and that {@link CharacterNodeWriter} did not write: a
+     * non-blank value under one of the prose keys ({@code description}, {@code rel.description},
+     * {@code schema}, {@code body-location}, {@code channel-emphasis}); a value of {@value #PROSE_WORDS} or
+     * more words under any other key; a node name of {@value #PROSE_WORDS} or more words (two readers fall
+     * back to the name). Other nodes are ignored.
+     *
+     * <p>What it does not check: whether a {@code drive-intensity} node with no prose is itself a brief in
+     * numeric form (the demo's own plan calls named drives that; where emergent motives come from is
+     * undecided, docs/research/2026-12-13-where-character-motives-come-from.md); a role label or drive type
+     * that is a short authored phrase; text in a language whose words are not separated by spaces.
+     *
+     * <p>Provenance: engineering choice. This is the project's own rule that keeps the two kinds of character
+     * apart (see {@link CharacterSource}); it is not a claim about minds. The key list and the word count are
+     * heuristics.
+     */
+    public static LintReport checkCharacterNodes(java.util.Collection<io.casehub.neocortex.mindmap.MindMapNode> nodes) {
+        var out = new ArrayList<LintFinding>();
+        for (var node : nodes) {
+            String kind = node.properties().get(CharacterNodeWriter.KIND_PROPERTY);
+            if (kind == null || !CharacterNodeWriter.CHARACTER_KINDS.contains(kind) || CharacterNodeWriter.ours(node)) {continue;}
+            String owner = node.properties().getOrDefault(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, "?");
+            String where = kind + "[" + owner + "/" + node.name() + "]";
+            if (node.name() != null && proseWords(node.name()) >= PROSE_WORDS) {
+                out.add(new LintFinding(where + ".name", node.name(), Rule.CHARACTER_NODE_PROSE, Effect.REACHES_SUB_MODEL));
+            }
+            for (var e : new java.util.TreeMap<>(node.properties()).entrySet()) {
+                String value = e.getValue();
+                if (value == null || value.isBlank()) {continue;}
+                boolean prose = CHARACTER_PROSE_KEYS.contains(e.getKey()) || proseWords(value) >= PROSE_WORDS;
+                if (!prose) {continue;}
+                Effect effect = "drive-intensity".equals(kind) && "description".equals(e.getKey())
+                                ? Effect.REACHES_PROMPT : Effect.REACHES_SUB_MODEL;
+                out.add(new LintFinding(where + "." + e.getKey(), value, Rule.CHARACTER_NODE_PROSE, effect));
+            }
+        }
+        return LintReport.of(out);
+    }
+
+    /** Words as a reader sees them: runs separated by white space that hold a letter. An id such as {@code drive-self-preservation-ben} is one. */
+    private static int proseWords(String s) {
+        int n = 0;
+        for (String t : s.strip().split("\\s+")) {
+            if (t.codePoints().anyMatch(Character::isLetter)) {n++;}
+        }
+        return n;
+    }
+
     enum Mode {CHARACTER, SUB_MODEL}
 
     static List<LintFinding> outputFindings(String origin, @Nullable String text, @Nullable AgentDescriptor descriptor,

@@ -13,4 +13,9 @@ public final class CognitionConsolidationAccess {
         return new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(2),
                                                 new DefaultGraduationClassifier(), 0.3, 50, 2);
     }
+
+    /** The drive-description phase over a store only (no profile, no domain activation, no mental models). */
+    public static DriveDescriptionGenerationPhase driveDescription(MindMapStore mindMap) {
+        return new DriveDescriptionGenerationPhase(mindMap);
+    }
 }

@@ -496,6 +496,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         if (regulationCapsEngine != null && descriptor != null && descriptor.disposition() != null) {
             safeRun(() -> initialiseCapsIfAbsent(agentId, tenantId, descriptor));
         }
+        if (mindMapStore != null) {
+            boolean dispositionChanged = descriptor != null && descriptor.disposition() != null && previousDescriptor != null
+                                         && !descriptor.disposition().equals(previousDescriptor.disposition());
+            safeRun(() -> writeCharacterNodes(agentId, tenantId, dispositionChanged));
+        }
 
         // A step that carries an observation for appraisal ticks mood a second time, after appraisal has
         // pushed on it (below). Decided once here, so mood history is written after the step's last mood tick.
@@ -1148,11 +1153,20 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         out.add(CapabilityStatus.unflagged("caps-engine", regulationCapsEngine != null,
                 "CAPS engine: per-tick settlement, regulation cascade, CAPS learning; agents are initialised from their descriptor on first tick"));
         out.add(CapabilityStatus.hostSupplied("character-nodes",
-                "MindMap cognitive nodes neocortex reads but never writes: drive-intensity (character drives: appraisal concerns,"
+                "MindMap cognitive nodes neocortex reads and a host seeds: drive-intensity (character drives: appraisal concerns,"
                 + " character-drives and needs-pyramid sections, observation builder, DriveAdaptationPhase and five consolidation"
-                + " phases), relational-schema, personality-facet and attachment-style (drive-description and other-model"
-                + " derivation). Without them those readers do nothing; the four drive axes still reach appraisal through the"
-                + " drive profile. Seeded by the host (consumer guide, What a host must call)"));
+                + " phases) and relational-schema are written by no neocortex code; personality-facet and attachment-style"
+                + " (read by drive-description generation) are host-seeded or copied from what the agent already is (see"
+                + " character-facet-nodes; a host's node wins). Without drive-intensity nodes every one of those readers does"
+                + " nothing, the facet copy included; the four drive axes still reach appraisal through the drive profile."
+                + " In an EMERGENT pipeline authored prose on these nodes (description, rel.description, body-location,"
+                + " channel-emphasis) is reported as briefing by the emergent lint. Seeded by the host (consumer guide, What"
+                + " a host must call)"));
+        out.add(CapabilityStatus.unflagged("character-facet-nodes", mindMapStore != null && effectiveDefaults != null,
+                "on an agent's first tick (and when its descriptor's disposition changes) its personality facets, and its"
+                + " attachment profile when its cognitive defaults carry one, are copied into personality-facet /"
+                + " attachment-style nodes it owns in cognitive-<agentId>: a copy of existing values, no drive-intensity"
+                + " node, no prose; needs a MindMap store and effective cognitive defaults"));
         out.add(CapabilityStatus.unflagged("resource-pool", cognitiveResourcePool != null, "shared fatigue pool"));
         out.add(CapabilityStatus.unflagged("journal", cognitiveJournal != io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP, "per-tick cognitive journal"));
         out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null,
@@ -1791,6 +1805,43 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
      * the state exists it is never overwritten here. Without it per-tick settlement and the
      * regulation cascade skip the agent until a consolidation pass creates the state.
      */
+    private final java.util.Set<AgentKey> characterNodesWritten = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * Copies what the agent already is into its own character nodes, once per agent and again when its
+     * descriptor's disposition changes: its personality facets and, when its cognitive defaults carry one, its
+     * attachment profile ({@link io.casehub.neocortex.cognition.character.CharacterNodeWriter}; the same
+     * source {@link #writeRelationalSchema} reads). No {@code drive-intensity} node and no prose is written.
+     * The same step checks the agent's character nodes for authored prose when the pipeline is EMERGENT
+     * ({@link io.casehub.neocortex.cognition.character.EmergentLint#checkCharacterNodes}); under FAIL the tick
+     * is refused until the prose is removed. The set of agents done is a cache, not agent state: a run after
+     * a restore finds the nodes and changes nothing.
+     *
+     * <p>Provenance: engineering choice (a copy of existing values, and access control; no claim about minds).
+     */
+    private void writeCharacterNodes(String agentId, String tenantId, boolean dispositionChanged) {
+        var store = this.mindMapStore;
+        var key = new AgentKey(agentId, tenantId);
+        if (store == null || (!dispositionChanged && characterNodesWritten.contains(key))) {return;}
+        var defaults = this.effectiveDefaults;
+        if (defaults != null) {
+            var resting = defaults.restingFor(tenantId, agentId);
+            io.casehub.neocortex.cognition.character.CharacterNodeWriter.writeOwn(
+                    store, tenantId, agentId, resting.facets(), resting.attachment());
+        }
+        if (lintGate.active()) {
+            var nodes = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+            for (String kind : io.casehub.neocortex.cognition.character.CharacterNodeWriter.CHARACTER_KINDS) {
+                nodes.addAll(store.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 2000)
+                        .withType(io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE)
+                        .withPropertyFilter(io.casehub.neocortex.cognition.character.CharacterNodeWriter.KIND_PROPERTY, kind)
+                        .withPropertyFilter(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, agentId)));
+            }
+            lintGate.checkCharacterNodes(nodes);   // FAIL throws: the agent stays unchecked and the next tick fails too
+        }
+        characterNodesWritten.add(key);
+    }
+
     private void initialiseCapsIfAbsent(String agentId, String tenantId, AgentDescriptor descriptor) {
         var engine = regulationCapsEngine;
         if (engine == null || engine.loadState(tenantId, agentId) != null) {return;}

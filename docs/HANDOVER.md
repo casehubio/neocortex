@@ -494,3 +494,39 @@ to its `main`; merging it is the owner's call (ten of the app's fast tests fail,
    (temporal-dynamics rationale §9b, about 70 calls each), and the relationship-aware switch at n ≥ 30
    (cognitive-model rationale §10.4).
 5. Then the remaining threads in section 8.
+
+**Character nodes, the honest subset (2026-12-13, after the isolation pass).**
+- **Built.** `CharacterNodeWriter` (cognition, `character/`): on an agent's first tick, and when its descriptor's
+  disposition changes, the core copies the agent's own personality facets (`restingFor(...).facets()`, the
+  source `RelationalSchemaWriter` already reads) into `personality-facet` nodes (`facet`, `score` 0–100) and,
+  when its cognitive defaults carry an attachment profile, an `attachment-style` node. Owned by the agent
+  (`agent-id` + agent principal), in `cognitive-<agentId>`, marked `character-node-source=agent-descriptor`,
+  updated in place, a host's node for the same facet wins. Both assembly paths (it is called from
+  `CognitionCore.tick`). Manifest entry `character-facet-nodes`.
+- **Deliberately not built.** No `drive-intensity` nodes (emergent motives are undecided: see
+  `docs/research/2026-12-13-where-character-motives-come-from.md`; the four axes as nodes would reach appraisal
+  twice), no prose, no `relational-schema` nodes. The derivation engine derives no attachment profile, so by
+  default no attachment node is written: attachment stays host-supplied (explicit profile or seeded node).
+- **What it changes downstream: almost nothing yet.** The only reader of the two kinds is
+  `DriveDescriptionGenerationPhase`, which runs only for agents with host-seeded `drive-intensity` nodes. For a
+  character with drive nodes and no formation memories the phase now makes its model call (it skipped before)
+  and lists the facets; for an emergent character with no drive nodes the facet nodes are read by nothing.
+  No reader applies a facet node to a number the derivation engine derived from the same facet.
+- **Reader key audit.** One bug fixed: `OtherModelDerivationPhase` read the relationship prose from `schema`, a
+  key nothing wrote; it now reads `rel.description` like `DriveDescriptionGenerationPhase`
+  (`CharacterNodeKeyAuditTest`, mindmap-intelligence). The consumer-guide dossier row now lists every key the
+  readers read. Not fixed (other repo): wacky-manor seeds `rel.target-id` on `relational-schema` nodes; both
+  readers and the guide use `target-id`, so its schemas never match a target.
+- **Emergent lint for character nodes.** `EmergentLint.checkCharacterNodes` / `EmergentLintGate.checkCharacterNodes`
+  (rule `CHARACTER_NODE_PROSE`): for an EMERGENT pipeline, prose on a character node the host seeded
+  (`description`, `rel.description`, `schema`, `body-location`, `channel-emphasis`, any other value or a node
+  name of four or more words) is briefing. Checked on the agent's first tick (WARN logs, FAIL refuses the tick,
+  every tick until it is removed). The cognition suite runs with FAIL, so every emergent fixture is checked.
+  Not checked: prose a host adds after the first tick (until the disposition changes or the process restarts),
+  and whether prose-free `drive-intensity` nodes are themselves a brief in numeric form.
+- **Open.** (1) Lived drift of resting facets between copies is not written. (2) A host that seeds a facet node
+  after the agent's first tick leaves two nodes for that facet until it removes the core's
+  (`character-node-source`). (3) `CLAUDE.md` gotcha "Character drives are host-seeded" needs rewording in
+  `claude-md.yaml`'s source (outside this repo). (4) Reader defaults for a missing `intensity` differ
+  (0.5 appraisal and phases, 0.4 `MindMapDriveSource`, 0 prompt sections); left alone, they are cognitive values.
+

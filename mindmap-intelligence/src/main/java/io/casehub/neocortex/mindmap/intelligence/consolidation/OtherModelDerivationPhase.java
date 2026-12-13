@@ -234,7 +234,11 @@ public class OtherModelDerivationPhase implements ConsolidationPhase {
         if (!relationalSchemas.isEmpty()) {
             sb.append("\nRelationship with the other person:\n");
             for (var schema : relationalSchemas) {
-                var desc = schema.properties().get("schema");
+                // The host's relationship prose is rel.description, the key DriveDescriptionGenerationPhase reads
+                // and RelationalSchema writes. This phase used to read "schema", a key nothing wrote and no
+                // document named, so a host's description never reached this prompt. One form, nothing else read.
+                // Provenance: engineering choice (a data contract; no claim about minds).
+                var desc = schema.properties().get(io.casehub.neocortex.cognitive.index.RelationalSchema.PREFIX + "description");
                 sb.append("- ").append(desc != null ? desc : schema.name()).append("\n");
             }
         }

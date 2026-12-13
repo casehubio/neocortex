@@ -83,7 +83,9 @@ public record LintFinding(String where, String text, Rule rule, Effect effect) {
         BRIEFING_REUSE(Kind.BRIEFING, "a run of " + EmergentLint.REUSE_WORDS
                 + " or more words copied from the descriptor's briefing, voice, archetype or soft constraints"),
         STAGE_DIRECTION(Kind.SCRIPTING, "stage direction (*smiles*, [laughs], (sighing))"),
-        SECOND_PERSON_IMPERATIVE(Kind.INSTRUCTION, "second-person imperative in seeded text");
+        SECOND_PERSON_IMPERATIVE(Kind.INSTRUCTION, "second-person imperative in seeded text"),
+        CHARACTER_NODE_PROSE(Kind.BRIEFING, "authored prose on a character node (drive-intensity, personality-facet,"
+                + " attachment-style, relational-schema): tells the character what it wants or who someone is to it");
 
         private final Kind kind;
         private final String description;
