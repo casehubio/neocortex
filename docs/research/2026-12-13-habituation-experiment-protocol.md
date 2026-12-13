@@ -1,0 +1,259 @@
+# Habituation and personality: experiment protocol
+
+Date: 2026-12-13. Status: **protocol**. It was committed before any pipeline run on this question and before the
+closed-form results in section 9 were computed. Section 5 lists, without softening, what was already known and
+already computed when the rules below were written.
+
+Companion note (the literature this rests on): `2026-12-13-habituation-and-personality.md`.
+
+## 1. The question
+
+The owner's question: how do we settle what personality does to habituation without guessing — can literature and
+our own tests decide it together?
+
+Three things have to be decided, in this order, because each depends on the one before:
+
+1. **The law.** How much of its force does an emotion lose each time the very same event comes again?
+2. **Personality.** Which traits change that, in which direction, and by how much?
+3. **Recovery.** How fast does the force come back when the event stops?
+
+The process is the six steps in `CLAUDE.md` (Provenance of Cognitive Rules and Constants).
+
+## 2. What the model does today
+
+Code read on 2026-12-13 (`cognition/.../appraisal/HabituationResponse.java`,
+`AppraisalTickParticipant.java` lines 384–416, `cognitive-index/.../CognitiveDerivationEngine.deriveHabituationConfig`).
+
+- **Stimulus.** The same wording again (an order-free hash of the words; with interaction dynamics on, the same
+  wording from the same partner).
+- **Law.** Each emotion keeps the fraction `(1 − rate × (1 − intensity))^repetitions` of its fresh intensity.
+  So the share lost per repetition is `rate × (1 − intensity)`: a strong emotion loses less, and an emotion at
+  intensity 1 loses nothing. Its pleasure, arousal and dominance values are scaled by the same fraction.
+- **Rate.** One number per character, the same for every emotion. Neutral value 0.2.
+  `rate = base(risk appetite: conservative 0.1, measured 0.2, bold 0.3) + 0.2 × (Impulsivity − 0.5)
+  − 0.1 × (Perseveration − 0.5) − 0.1 × (Rigid Perfectionism − 0.5) − 0.1 × (Anxiousness − 0.5)`, kept in [0.01, 1].
+- **Recovery.** `repetitions = earlier count × 0.5^(time since last seen / 30 minutes)`. The 30 minutes is a design
+  value. Only the time since the last presentation counts; the stored count is never reduced.
+- **Provoking acts.** For a provoking act from a partner the repetitions are multiplied by `1 − sensitising weight`,
+  and a separate irritation store grows. Nothing of that kind exists for a repeated unpleasant event that is not a
+  partner's act.
+- **After habituation** the personality reactivity gain is applied (how strongly this character feels events at all).
+
+## 3. The human measure that matches
+
+Step 1 of the process: name what the term does and which human measure it corresponds to.
+
+- **Model variable:** the intensity of the emotion a character feels when exactly the same event happens again.
+- **Matching human measure:** the rated feeling to the same stimulus shown repeatedly ("affective habituation").
+- **Not matching, so counting neither for nor against:** startle blink, skin conductance, orienting responses,
+  amygdala or EEG responses, boredom-proneness questionnaires, adaptation to life events over months.
+
+Linking assumptions. They are assumptions, not findings, and each result below says which of them it depends on.
+
+| # | Assumption |
+|---|---|
+| LA1 | One presentation of a picture is one observation of the same stimulus by a character |
+| LA2 | The rating on the 0–30 scale divided by 30 is the model's emotion intensity (0–1). A law with no intensity term does not depend on this. A law with an intensity term is also evaluated with the top of the scale at 0.75, 0.5 and 0.3 of the model's range |
+| LA3 | Ten seconds pass between presentations (5 s of picture, up to 5 s for the rating). Also evaluated at 5 s and 15 s |
+| LA4 | In Study 1 each picture had been seen once, minutes earlier, when it was selected. Laws with an intensity term are evaluated with and without counting that viewing |
+| LA5 | The published slope is compared with the least-squares slope of the predicted ratings over presentations 1–10, at the published mean first rating. For laws with an intensity term the comparison is repeated over a spread of first ratings with the published mean and standard deviation |
+| LA6 | An emotion is negative or positive by the sign of its pleasure value in the model's emotion table, the classification the reactivity gain already uses |
+
+## 4. Benchmark findings
+
+Step 3 of the process. Everything here was seen in this session: full text, and for Yartsev et al. also the
+supplementary file. Slopes are changes in the rating per presentation; SE is |slope| / t.
+
+**Y — Yartsev, John & Ayduk (2026).** *Pers Soc Psychol Bull* 52(9):2966–2980. doi 10.1177/01461672251348486.
+PMC13392163. The same picture ten times in a row, 5 s each, a rating after each ("how this image makes you feel
+right now"), slider recorded from −30 to +30; ratings of negative pictures were multiplied by −1, so 0–30 is
+strength of feeling for both.
+
+| # | Finding | Numbers seen |
+|---|---|---|
+| B1 | Study 1, negative pictures | first rating M 24.8 (SD 6.09); slope −.45 (t 5.84; SE .077) |
+| B2 | Study 1, positive pictures | first rating M 19.98 (SD 7.49); slope −.63 (t 7.43; SE .085) |
+| B3 | Study 2, negative pictures | first rating M 18.42 (SD 7.77); slope −.25 (t 5.11; SE .049) |
+| B4 | Study 2, positive pictures | first rating M 10.21 (SD 8.46); slope −.37 (t 7.19; SE .051) |
+| B5 | Positive falls faster than negative | Study 1: difference −.19, p .03, and −.14, p .03 with the first rating controlled. Study 2: −.12, p .047; unchanged with interest controlled |
+| B6 | No such difference at low anxiety | −1 SD: Study 1 negative −.49, difference +.02 (p .87). Study 2 negative −.26, difference +.05 (p .55) |
+| B7 | Anxiety and the slope | Negative: Study 1 +.05 (p .58); Study 2 +.003 (p .90). Positive: Study 1 −.19 (p .05), slopes −.80 at +1 SD and −.47 at −1 SD; Study 2 −.09 (p .004), slopes −.52 and −.21 |
+| B8 | Strength of the first reaction (Study 1, supplement, exploratory, one outlier removed) | +1 SD first rating: positive −1.33 (t 12.42), negative −.54 (t 6.32). −1 SD: −.28 (t 2.73) for both, no difference (p .96). Study 2 supplement: the first rating does not change the positive–negative difference (p .60) |
+| B9 | Kind of emotion (Study 2, supplement) | fear against sadness: no difference in slope (p .22); love against excitement: none (p .52) |
+| B10 | Shape | A straight line was fitted ("declined linearly"). No test against another shape was seen |
+
+Study 1: 105 recruited, one excluded, 104 analysed; each person's own two most negative and two most positive
+pictures out of 20. Study 2: pre-registered, online, 239 analysed (the abstract says 211; the Method section says
+239); the same four negative and four positive pictures for everyone.
+
+In B7 "anxiety" is a composite of anxiety and stress symptoms over the past week (Study 1) and a rating of
+momentary anxiety after a stress task (Study 2). The authors call it symptomatology, as opposed to a personality
+trait. In Study 2 the experimental condition itself made no difference (p .66); the result is for people's rated
+anxiety, with anxiety at the start of the session controlled.
+
+**M — Mutschler et al. (2016).** *PLoS ONE* 11(8):e0161181. doi 10.1371/journal.pone.0161181. 102 women, in a
+scanner. The same video clip of a crying infant, 30 analysed presentations, one per minute (clip, 18 s of ratings,
+15 s rest). Ratings from −3 to 3, averaged in six blocks of five.
+
+| # | Finding | Numbers seen |
+|---|---|---|
+| B11 | Unpleasantness does not fall | valence b −0.003 per block (SE 0.018, p .868) |
+| B12 | Arousal falls slowly | b −0.083 per block (SE 0.020) |
+| B13 | Irritation rises | b +0.089 per block (SE 0.035, p .012) |
+| B14 | Neuroticism changes the level, not the slope | more irritation (b 0.460, SE 0.218) and more unpleasant (b −0.281, SE 0.121); "We did not detect any interaction effects between time and neuroticism" |
+
+**Not available as benchmarks.** No study on the matching measure was found for sensation seeking, risk taking,
+impulsivity, extraversion, perseveration or perfectionism (habituation note, Part C). Two earlier studies of
+repeated pictures (Leventhal et al. 2007; Mantua & Ready 2019) are known only from records and abstracts; their
+publishers' pages could not be read from this environment. They would be genuinely held-out tests (section 11).
+
+## 5. What was already known when these rules were written
+
+So that nobody mistakes this for a blind test:
+
+1. B1–B14 had all been read.
+2. Arithmetic had been done on B1–B4 (plain formulas, no pipeline run). It showed:
+   - the current law at its neutral rate predicts slopes of −0.75, −1.02, −1.05 and −0.80 for B1–B4. The human
+     slopes are −.45, −.63, −.25 and −.37. The predictions are 3.9 to 16 standard errors too steep;
+   - calibrating a law on one study and predicting the other, in both directions: the current law with one rate,
+     the current law with a rate for each valence, a fixed share lost per repetition with one rate, and a fixed
+     amount lost per repetition all miss; **a fixed share lost per repetition with one rate for negative and one
+     for positive emotion falls inside the ±2 SE band in all four cases** (shares 2.0% and 3.7% from Study 1,
+     1.4% and 4.3% from Study 2);
+   - with the current Anxiousness term, a more anxious character's slope is 0.83–0.90 of a less anxious one's,
+     for both valences (assuming one standard deviation is 0.22 on the facet's 0–1 range, which is itself an
+     assumption). For negative emotion that lies inside both published bands. For positive emotion the published
+     ratios are 1.7 and 2.5, the other direction;
+   - at one presentation a minute the current law leaves 1–17% of the emotion after 30 presentations, where B11
+     found no fall.
+3. Not yet computed when the rules were written: any candidate's prediction for B8; the effect of LA2–LA5; the
+   calibrated constants; every pipeline run.
+
+The rules below therefore do not test whether the current law fits B1–B4 — that is already known. They fix, in
+advance, what follows from it, which further checks can still overturn it, and what may not be concluded.
+
+## 6. Candidates
+
+**Law** (the share of an emotion lost at each repetition):
+
+| | Share lost per repetition | Free numbers |
+|---|---|---|
+| F0 | `rate × (1 − intensity)`, one rate — the current law | 1 |
+| F1 | `rate`, one rate, no intensity term | 1 |
+| F2 | one rate for negative emotions, one for positive, no intensity term | 2 |
+| F3 | `rate × (1 − intensity)` with a rate for each valence | 2 |
+| F4 | a fixed amount (not share) lost per repetition, for each valence | 2 |
+
+**Personality.** P0: the current terms. No alternative is proposed without human data on the matching measure
+(rule D3). For Anxiousness, the only term with nearby data, see rule D4.
+
+**Recovery.** R0: the current rule. Not varied here (rule D5).
+
+## 7. Decision rules
+
+Fixed before the runs.
+
+**D1 — the law.** A candidate reproduces a slope when its prediction lies within ±2 SE of the published slope.
+Each candidate is calibrated on one study's two slopes and must predict the other study's two, in both directions.
+It passes when all four predictions are inside. Among passing candidates the one with the fewest free numbers is
+taken; if two tie, the one closest to the current code. If none passes, nothing changes and the mismatch is
+recorded as an open finding. (Known when written: F2 alone passes.)
+
+Two checks that can still overturn that outcome:
+
+- **Direction check on B8.** The candidate must not predict that pictures with a strong first reaction lose less
+  per presentation than pictures with a weak one, for either valence. B8 is used for direction only: it is
+  exploratory, and the first rating is both the grouping variable and the first point of the slope, which steepens
+  the slope of the high group. That artefact is bounded: to produce −.54 from nothing it would need an error of
+  about 10 points in the first rating, more than the spread between pictures (SD 7.9).
+- **Robustness to the linking assumptions.** The outcome must be the same under every variant of LA2–LA5 listed in
+  section 3. If it is not, nothing changes and the dependence is reported.
+
+**D2 — the constants.** For each valence: the share that makes the law's slope equal the published slope at the
+published mean first rating, computed for each study; the constant is the geometric mean of the two, rounded to
+two significant figures. Both study values are recorded beside it as its range. No other route to a constant is
+allowed. Label: `published finding`, with LA1–LA3 named.
+
+**D3 — traits with no data on the matching measure** (risk appetite, Impulsivity, Perseveration, Rigid
+Perfectionism). They stay, with their present direction and their present size relative to the neutral rate: the
+derived rate keeps its derivation and is read as a multiple of its neutral value 0.2. Labels: `contested` for risk
+appetite (findings both ways, all on other measures), `unsourced` for the three facets, each with "no study on the
+matching measure found; searched with a browser, 2026-12-13". A model run of ours cannot relabel them: it cannot
+show how people differ.
+
+**D4 — Anxiousness.** A study counts for or against a trait term only when its moderator is a trait measure whose
+link to the facet is rated moderate or better in the mapping table of the habituation note (section D2 there).
+The moderator in B7 is recent symptoms and momentary state; that table rates it weak as a trait mapping. So B7
+does not decide the trait term, and the term is not changed by this experiment. What is recorded with it:
+
+- negative emotion: no effect detected in two studies; the term's own effect is inside both bands;
+- positive emotion: the published direction is the opposite one, in both studies;
+- label `contested`; what would settle it is a trait measure on the matching outcome (section 11).
+
+B7 does support something the model does not have: a character who is anxious at the moment loses positive emotion
+faster. That is a state effect, not a trait term. It is recorded as an open mechanism. It is not built here,
+because it needs a link between the model's mood and a rating of momentary anxiety, and none has been found.
+
+**D5 — recovery, and one presentation a minute.** Not decided here: no study of recovery on the matching measure
+has been read. Each candidate's prediction for the Mutschler design is reported against B11–B13. A miss is recorded
+against the recovery rule and against the missing rise of annoyance at a repeated unpleasant event, not against the
+per-repetition law, because the two studies differ in spacing, stimulus and duration at once and cannot separate
+them.
+
+**D6 — numbers.** No number is adjusted to make a test pass. If a pinned number in a long-run scenario moves, it
+is re-pinned only with a comment at the assertion giving the old value, the new value and this protocol as the
+cause.
+
+## 8. Predictions for the scripted pipeline stage
+
+Written before any pipeline run. The stage runs the real appraisal step with a scripted appraisal (no model
+calls) that returns the same single emotion at the published first-rating intensity on every presentation, a
+neutral personality, a clock advanced by hand, and reads the felt intensity from the signal trace.
+
+| # | Prediction |
+|---|---|
+| S1 | **Current code** reproduces the closed-form slopes of F0 (section 9, table R1) to within 0.01 rating points per presentation. If not, some other stage is changing the felt emotion; the trace hop where the difference enters is reported and nothing is changed to make it agree |
+| S2 | The same with the event coming from an interaction partner whose act is not provoking: the slopes are unchanged to within 0.01 |
+| S3 | **F2 at the D2 constants**: all four mean slopes (B1–B4) inside their ±2 SE bands; positive falls faster than negative (B5) |
+| S4 | Under F2 each personality term changes the share lost by the same factor by which it changes the derived rate today (bold against conservative: 3 to 1) |
+| S5 | **One a minute, 30 times** (a negative emotion at intensity 0.5): the current code leaves under 10% of the emotion; F2 leaves between 55% and 70%. Humans: no fall (B11). Neither shows rising irritation (B13), because the event is not a partner's act. Both miss; recorded under D5 |
+| S6 | Long-run scenarios that pin a habituated intensity move upward under F2 (repeated events keep more of their force); the list of moved numbers is reported, not predicted |
+
+## 9. Closed-form results
+
+*Added after this protocol was committed. See the dated section at the end of this file.*
+
+## 10. What these stages cannot show
+
+- **How people differ.** Only human data can. Rule D3 follows from that.
+- **Whether a character driven by a language model behaves differently.** The law changes numbers the model reads.
+  Whether its words and choices then show a reaction fading, the way a person's would, is a separate question and
+  needs a real-model run.
+- **The shape beyond ten repetitions.** The human data cover ten presentations seconds apart and thirty a minute
+  apart. Whether the fall levels off above zero is not known from them.
+
+## 11. What would add real evidence
+
+1. **The paper's own data.** Yartsev et al. state that materials, data and analysis code are available at a link;
+   the link is missing from the open-access record, and the journal page could not be opened from this environment.
+   The supplement lists what was collected with the ratings: the Big Five (BFI-44 in Study 1, BFI-2 in Study 2),
+   the behavioural inhibition and activation scales, emotion-regulation habits, and attachment. With those data,
+   trait × repetition × valence can be tested on exactly the matching measure for Neuroticism, Extraversion,
+   Conscientiousness and reward sensitivity — the nearest published scales to the facets in D3 and D4. That would
+   be an analysis of human data, which can show how people differ. Predictions would be written before it.
+2. **The two earlier picture studies** (Leventhal et al. 2007; Mantua & Ready 2019) as held-out tests of F2's
+   constants.
+3. **Spacing and recovery of rated emotion**, to settle D5: a focused literature search.
+4. **A real-model run** (needs the owner's go-ahead; small, exact n, blind judging, predictions first): the picture
+   paradigm re-created for a character, with a judge rating the strength of feeling in what the character says
+   after each repetition, blind to the law in use and to the repetition number. It would show whether the fading in
+   the numbers reaches the words, under the current law and under F2.
+
+## 12. What changes in the code, by outcome
+
+| Outcome | Change |
+|---|---|
+| D1 selects F2 and both checks hold | The law becomes a fixed share per repetition with one constant per valence (D2). The intensity term is removed as shown wrong on the matching measure (B1–B4 held-out, B8 direction), with the proof kept in the register; its published basis concerns the strength of a stimulus in reflex habituation, a different measure. Personality terms are untouched (D3, D4) |
+| D1 selects F2 but a check fails | No change. The failure is recorded |
+| S1 or S2 fails | No change to the law until the other stage that alters the felt emotion is understood |
+| S5 misses as predicted | Recorded as an open benchmark; follow-up 3 |
