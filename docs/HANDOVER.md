@@ -27,6 +27,11 @@ stay distinguishable by personality over time.
   full text. Publisher sites, Crossref and PubMed are blocked in this environment; only web search works.
 - **Label every rule and constant** in Javadoc and in the rationale documents as "published model",
   "published finding (direction only)" or "design choice". Most numbers are design choices; say so.
+  **Note added 2026-12-13:** superseded by the provenance rule in `CLAUDE.md` ("Provenance of Cognitive Rules and
+  Constants"): seven labels (`published model`, `published finding`, `first principles`, `own experiment`,
+  `contested`, `unsourced`, `engineering choice`), in the code and in `docs/research/provenance-register.yaml`.
+  An `unsourced` or `contested` term is kept and labelled, not deleted. The second citation audit is
+  `docs/research/2026-12-12-citation-audit-2.md`; the 2026-12-13 notes record full-text reading through a browser.
 - **Two kinds of character, never mixed.** *Emergent*: no briefing; character from memories, emotions and
   facets. *Briefed*: a brief plus echo supplies the character, the cognitive models still drive goals,
   motivation and learning, and emergent emotion is left out for its cost. Module `cognition` is the emergent
@@ -115,6 +120,12 @@ Read in this order:
 | `docs/research/2026-11-29-citation-audit.md` | What was checked, removed, corrected; what is still unchecked (about 545 author–year strings) |
 | `docs/research/2026-11-29-design-personality-dynamics.md` | Unimplemented design: personality in recovery speed, action tendencies, anticipation |
 | `docs/research/2026-11-28-hidden-role-inference-rationale.md`, `2026-12-01-social-inference-evidence.md` | Hidden-role inference: inventory of likelihoods with labels, evidence, fitting plan, unrepresented game events |
+| `docs/research/2026-12-12-citation-audit-2.md` | Second citation audit: what was actually seen for each cited source |
+| `docs/research/provenance-register.yaml` | One entry per personality derivation term and other labelled constants: label, sources, what was seen. Checked against the code by `ProvenanceRegisterTest` (cognitive-index) |
+| `docs/research/2026-12-13-habituation-experiment-protocol.md`, `2026-12-13-habituation-and-personality.md` | The habituation law: benchmark findings, candidates, predictions, results; what is published on habituation and personality |
+| `docs/research/2026-12-13-personality-terms-evidence-1.md`, `-2.md`, `2026-12-13-traits-as-process-parameters.md`, `2026-12-13-decision-literature.md`, `2026-12-13-suppression-and-felt-emotion.md` | Evidence and labels for the personality derivation terms; how a trait finding becomes a process parameter |
+| `docs/research/2026-12-13-agent-isolation-audit.md` | Where one character's private content could reach another in a shared tenant (the audit behind the isolation fixes) |
+| `docs/research/2026-12-13-where-character-motives-come-from.md`, `2026-12-13-motive-system-protocol.md` | Lasting motives for an emergent character: not built; measure, benchmarks, candidates and decision rules fixed before anything is built |
 | `docs/guides/simulation-harness-foundations.md` | Orientation for whoever designs the multi-agent test harness |
 | `docs/guides/consumer-guide.md` | Host-facing: time, saving/restoring/forking a world, two kinds of character and the lint |
 | `/home/user/examples/wacky-manor/docs/EMERGENT-PROFILE-PLAN.md` | Plan for a genuinely emergent wacky-manor profile; seven decisions for the owner |
@@ -210,7 +221,8 @@ Read in this order:
 7. **Citations:** about 545 author–year strings unchecked, mostly in older research documents and specs;
    a blog post and a few specs repeat items corrected elsewhere.
 8. **Smaller items.**
-   - Coping treats a sub-model reply that lists no remaining emotions as "emotion gone".
+   - Coping treats a sub-model reply that lists no remaining emotions as "emotion gone". (Fixed: section 9,
+     "Done in the final pass".)
    - No action tendency for a past loss (needs a new `ActionReadiness` value, an API change).
    - The role word still appears in two sub-model prompts (regulation's shame-context line;
      `DriveDescriptionGenerationPhase`).
@@ -222,7 +234,8 @@ Read in this order:
    - `MemoryHygieneOrchestratorImpl`'s older record-eviction path is unwired (it now has a reader rule, see the
      engineering fixes of 2026-12-13).
    - Records written before storage-by-kind have no identity; Qdrant gives such records colliding ids.
-   - A `: eidos` suffix prints after each facet in the appraisal prompt.
+   - A `: eidos` suffix prints after each facet in the appraisal prompt. (Fixed: section 9, "Done in the final
+     pass".)
    - 23 of 108 replayed real-model rows in `SustainedProvocationTraceTest` did not match its recomputation.
    - Agency `speech-ws` (`SpeechSession.perceiveUserMessage`) has never been compiled; it reads correctly.
 
@@ -526,7 +539,41 @@ to its `main`; merging it is the owner's call (ten of the app's fast tests fail,
   and whether prose-free `drive-intensity` nodes are themselves a brief in numeric form.
 - **Open.** (1) Lived drift of resting facets between copies is not written. (2) A host that seeds a facet node
   after the agent's first tick leaves two nodes for that facet until it removes the core's
-  (`character-node-source`). (3) `CLAUDE.md` gotcha "Character drives are host-seeded" needs rewording in
-  `claude-md.yaml`'s source (outside this repo). (4) Reader defaults for a missing `intensity` differ
+  (`character-node-source`). (3) ~~`CLAUDE.md` gotcha "Character drives are host-seeded" needs rewording~~ Done in
+  `b550651`: `CLAUDE.md` and `claude-md.yaml` (both in this repo) now read "Character drives are host-seeded;
+  facets are copied". (4) Reader defaults for a missing `intensity` differ
   (0.5 appraisal and phases, 0.4 `MindMapDriveSource`, 0 prompt sections); left alone, they are cognitive values.
 
+**Isolation between agents (2026-12-13; commits `fe684d1`, `c14e492`).**
+- **Rule.** A node belongs to the agent in its `agent-id` property, else to its `agent:<id>` principal; a memory
+  belongs to its principal. Content marked `visibility=public` (`AgentVisibility`) is visible to every agent of the
+  tenant and is written only by the host. Content with no owner and no marker is visible to nobody. The stores do
+  not enforce this; the readers that act for one agent do.
+- **Helpers and store methods.** `AgentVisibility` (cognitive-api), `NodeOwnership` and `AgentScopedMindMapStore`
+  (mindmap-api), `MemoryOwnership` (memory-api); default methods `MindMapStore.searchVisibleTo` / `ownerIds`,
+  `CaseMemoryStore.scanSubject`, `CbrRecordRetrieval.retrieveSimilarProducedBy`.
+- **Signature changes a host sees.** `GoalRelevanceModulationFactor(store, tenantId, agentId)` is the only
+  constructor. `MindMapExtractor.parse(text, tenantId, recentEntityNames, principalId)` reads the graph context
+  through the agent's view; the three-argument form is tenant-wide and for host callers. `AgentSnapshot` gained
+  `domainActivation`.
+- **Check.** `TwoAgentPrivacyFlowTest` (cognition, `flow/`), both assembly paths.
+- **Where it is written down.** Contributor guide §Isolation Between Agents (with the list of paths still open);
+  consumer guide §What a host must call ("Whose is it"); the audit
+  `docs/research/2026-12-13-agent-isolation-audit.md`.
+- **Not fixed (outside the reactor).** `examples/example-goal-cognition` does not compile (contributor guide,
+  same section).
+
+**Provenance register (2026-12-13; commit `74767ca`).** `docs/research/provenance-register.yaml` holds one entry per
+labelled term (247 entries at this commit; one has `status: removed`, kept with its proof). `ProvenanceRegisterTest`
+(cognitive-index) fails the build when a personality derivation term has no entry or an entry lacks what its label
+must record. The rule and the resolution process are in `CLAUDE.md`.
+
+**Motives (2026-12-13; research notes only, nothing built).** `docs/research/2026-12-13-motive-system-protocol.md`
+fixes the measure, benchmark findings, candidates, predictions and decision rules before any code. The owner's
+decision recorded there (O7): a drawn per-character residual is accepted only when a synthetic is generated from
+a personality profile alone (the codex's dispositional synthetic); it is drawn once at profiling and sealed into
+the incepted connectome, and is not accepted where behaviour is expected to be earned through living. The relation
+of lasting motives to the four momentary drives is left open.
+
+**Test counts at the branch head are not recorded in this document** for the commits after the restoration table
+above (`565753d` onward); the tables in this section are the last full runs written down.

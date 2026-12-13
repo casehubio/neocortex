@@ -162,7 +162,7 @@ critical_gotchas:
 - '**Memory backend exclusivity.** Do NOT combine `memory-inmem` with `memory-jpa` or `memory-sqlite` in the same scope —
   silent store split.'
 - '**`@ObservesAsync` delivery is unreliable in `@QuarkusTest`.** Use direct method calls for cognitive pipeline testing.'
-- '**CBR store isolation in tests.** `InMemoryCbrCaseMemoryStore` is `@ApplicationScoped` — cases persist across test classes.
+- '**CBR store isolation in tests.** `InMemoryCbrRecordStore` is `@ApplicationScoped` — cases persist across test classes.
   Call `eraseByScope()` at test start.'
 - '**The core never records experiences.** The host stores them (and fires `ExperienceRecorded` in CDI); without that,
   consolidation and memory hygiene have nothing to work on. See consumer-guide §What a host must call.'
@@ -173,7 +173,7 @@ critical_gotchas:
   as not wired. There is deliberately no keyword default. The classifier from `caps-llm-classifier` is a `@DefaultBean`:
   a host `SituationClassifier` bean replaces it.'
 - '**The capability manifest names what the core never builds.** `CognitionCore.capabilityManifest()` lists host-supplied
-  features (`character-nodes`, `group-narrative`, `corpus-knowledge-section`, `recurrence-expansion`) and classes left
+  features (`character-nodes`, `action-emotions`, `group-narrative`, `corpus-knowledge-section`, `recurrence-expansion`) and classes left
   unwired on purpose (`mood-congruent-goal-appraisal`, `heuristic-action-appraisal`, `cbr-record-hygiene`), each with the
   reason. `SignalCensusTest` fails when a pipeline class is neither constructed nor listed with its reason.'
 - '**Coping shifts mood from the next tick.** A coping episode''s regulated mood shift is recorded with

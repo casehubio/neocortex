@@ -61,7 +61,7 @@ Five related capabilities in one repo:
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
 | `memory-api` | `casehub-neocortex-memory-api` | `CaseMemoryStore`, `GraphCaseMemoryStore` SPIs, `DelegatingCaseMemoryStore` (forwarding base for decorators), `MemoryOrder` (CHRONOLOGICAL, RELEVANCE, SALIENCE), `MemoryInput` with confidence, `MemoryRetentionPolicy`, `MemoryScanRequest` — pure Java |
-| `memory` | `casehub-neocortex-memory` | CDI wiring, `MemoryEmitter` fire-and-forget wrapper, `CaseEnrichmentDecorator`, `MemoryRetentionScheduler` |
+| `memory` | `casehub-neocortex-memory` | CDI wiring (`MemoryBeans`): producers for `ExperienceRecorder`, `ReflectionOrchestrator`, `MemoryEmitterCore` (fire-and-forget wrapper, from `memory-core`), `CaseEnrichmentDecorator`, scheduled retention (`MemoryRetentionPurger`) |
 | `memory-inmem` | `casehub-neocortex-memory-inmem` | In-memory volatile backend — test + ephemeral |
 | `memory-jpa` | `casehub-neocortex-memory-jpa` | PostgreSQL + Flyway + FTS via `websearch_to_tsquery` |
 | `memory-sqlite` | `casehub-neocortex-memory-sqlite` | SQLite + HikariCP WAL + FTS5 |
@@ -75,8 +75,8 @@ Five related capabilities in one repo:
 
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
-| `memory-api` | `casehub-neocortex-memory-api` | `CbrRecordStore` SPI, typed feature values, field schema, similarity specs, `CbrCbrPlanAdapter`, `CbrCbrPlanEnsembleAnalyzer`, `AgentTrustProvider`, `CbrRetrievalTracker`, `PersonalityTransitionSchema` — pure Java |
-| `memory` | `casehub-neocortex-memory` | CBR CDI decorator chain — outcome weighting, trust-weighted retrieval, scope decay, temporal decay, trend enrichment, erasure notification. `CbrRetentionScheduler`, `TrustRetentionService`, `CbrOutcomeConsumer` |
+| `memory-api` | `casehub-neocortex-memory-api` | `CbrRecordStore` SPI, typed feature values, field schema, similarity specs, `CbrPlanAdapter`, `CbrPlanEnsembleAnalyzer`, `AgentTrustProvider`, `CbrRetrievalTracker`, `PersonalityTransitionSchema` — pure Java |
+| `memory` | `casehub-neocortex-memory` | CBR CDI decorator chain — outcome weighting, trust-weighted retrieval, scope decay, temporal decay, trend enrichment, erasure notification. Scheduled `CbrRetentionPurger` and `TrustRetentionPurger`, and the CBR-outcome CloudEvent observer (`CbrOutcomeProcessor`), all wired in `MemoryBeans` |
 | `memory-cbr-inmem` | `casehub-neocortex-memory-cbr-inmem` | In-memory CBR case store for tests |
 | `memory-cbr-jpa` | `casehub-neocortex-memory-cbr-jpa` | JPA/PostgreSQL CBR store with JSONB features, plan traces, outcome tracking |
 | `memory-qdrant` | `casehub-neocortex-memory-qdrant` | Qdrant vector store backend + multi-leg hybrid fusion + `CbrReconciliationService` |
@@ -261,11 +261,11 @@ Queryable, permission-aware, persistent memory. Key operations:
 
 `MemoryOrder.SALIENCE` — recency x confidence query-time scoring. Non-semantic adapters compute salience from `createdAt` and `confidence`; semantic adapters fall back to RELEVANCE.
 
-`MemoryRetentionScheduler` — scheduled confidence-based purge across discovered tenants. Config-driven: `casehub.memory.retention.enabled`, `casehub.memory.retention.min-confidence`, `casehub.memory.retention.max-age-days`.
+`MemoryRetentionPurger` (run on a schedule by `MemoryBeans`, `casehub.memory.retention.interval`, default 24h) — confidence-based purge across discovered tenants. Config-driven: `casehub.memory.retention.enabled`, `casehub.memory.retention.min-confidence`, `casehub.memory.retention.max-age-days`.
 
 ### CbrRecordStore (memory-api)
 
-Structured feature-vector similarity search over past cases. Open `CbrRecord` type hierarchy with `recordType()` discriminator: `CbrGuidanceRecord` (with optional `features` and structured `CbrCbrGuidanceStep` list), `CbrFeatureRecord`, `CbrPlanRecord`.
+Structured feature-vector similarity search over past cases. Open `CbrRecord` type hierarchy with `recordType()` discriminator: `CbrGuidanceRecord` (with optional `features` and structured `CbrGuidanceStep` list), `CbrFeatureRecord`, `CbrPlanRecord`.
 
 **Typed feature values:** `FeatureValue` sealed interface with seven value types: `StringVal`, `NumberVal`, `RangeVal`, `StringListVal`, `NumberListVal`, `StructVal`, `StructListVal`. Booleans coerced via `FeatureValue.of(Object)`.
 
@@ -289,15 +289,15 @@ Structured feature-vector similarity search over past cases. Open `CbrRecord` ty
 
 **Retrieval feedback:** `CbrRetrievalTracker.feedback(traceId, List<CbrRetrievalFeedback>)` — per-result relevance signals with `CbrFeedbackOutcome` (RELEVANT, NOT_RELEVANT, PARTIALLY_RELEVANT, HIGHLY_RELEVANT, OUTDATED). Independent of rag-api's `RetrievalOutcome`.
 
-**Retention:** `purge(CbrRetentionPolicy)` — age + count + trust-based purge. `CbrRetentionScheduler` for scheduled purging. `TrustRetentionService` — evaluates agent trust trajectories via `AgentTrustProvider` and purges cases below `minCurrentTrust`.
+**Retention:** `purge(CbrRetentionPolicy)` — age + count + trust-based purge. `CbrRetentionPurger` for scheduled purging. `TrustRetentionPurger` — evaluates agent trust trajectories via `AgentTrustProvider` and purges cases below `minCurrentTrust`.
 
 **Scan:** `scan(CbrScanRequest)` — paginated scan with tenant/domain/caseType filtering. Returns `List<CbrRecordSummary>` (caseId, entityId, caseType, producerAgentId, trustScore, storedAt).
 
 ### CbrPlanAdapter / CbrPlanEnsembleAnalyzer (memory-api)
 
-`CbrCbrPlanAdapter` SPI — transforms retrieved plans for new case contexts. `adapt(caseType, CbrMatch<PlanCbrRecord>, features)` returns `AdaptedPlan` with `AdaptedStep` entries tagged by `AdaptationAction` (RETAINED, SUBSTITUTED, BOOSTED, SUPPRESSED, ADDED, REMOVED). `CbrPlanStep` records audit data with optional `variantId`.
+`CbrPlanAdapter` SPI — transforms retrieved plans for new case contexts. `adapt(caseType, CbrMatch<CbrPlanRecord>, features)` returns `AdaptedPlan` with `AdaptedStep` entries tagged by `AdaptationAction` (RETAINED, SUBSTITUTED, BOOSTED, SUPPRESSED, ADDED, REMOVED). `CbrPlanStep` records audit data with optional `variantId`.
 
-`CbrCbrPlanEnsembleAnalyzer` SPI — cross-plan structural analysis. After per-plan adaptation, examines multiple adapted plans for consensus/divergence and synthesizes an `EnsemblePlan`. `StepConsensus` classifies agreement as UNANIMOUS, CONSENSUS, CONTESTED, MINORITY, or UNIQUE.
+`CbrPlanEnsembleAnalyzer` SPI — cross-plan structural analysis. After per-plan adaptation, examines multiple adapted plans for consensus/divergence and synthesizes an `EnsemblePlan`. `StepConsensus` classifies agreement as UNANIMOUS, CONSENSUS, CONTESTED, MINORITY, or UNIQUE.
 
 ### Trust-Weighted Retrieval (memory)
 
@@ -764,7 +764,7 @@ otherCore.restore(saved);
 otherCore.tick("ada", tenantId, descriptor, resolver, observation, partnerId, regulationContext);
 ```
 
-**What is saved.** `AgentSnapshot` (package `io.casehub.neocortex.cognition.snapshot`) holds everything the pipeline keeps in memory for one agent, one component per subsystem: mood (current mood, baseline, signals not yet applied, standing biases), drives (profile, last evaluations, smoothing baseline, pending appraisal modulations), the curiosity drive's last reading, appraisal (last appraisal, habituation counts, when each stimulus was last met, concern salience, channel weights, regulated wording, CAPS input activations), regulation (last outcome, pending strategy-failure signal, last coping episode, the effectiveness run, the agent's readings of others' distress), the resource pool, the mental models and theory-of-mind readings of others, the user model per person, strategy learning, goal proposals and the goals written to the graph, goal surfacing cooldowns, gut feeling, search budget, situational-personality detection, sub-thoughts, dissonance, anticipation, interaction dynamics and social beliefs, and what the composition root holds itself (the last mood delta, the mood last written to mood history, and which people the agent has read by direct observation). A component is null when that subsystem is not wired.
+**What is saved.** `AgentSnapshot` (package `io.casehub.neocortex.cognition.snapshot`) holds everything the pipeline keeps in memory for one agent, one component per subsystem: mood (current mood, baseline, signals not yet applied, standing biases), drives (profile, last evaluations, smoothing baseline, pending appraisal modulations), the curiosity drive's last reading, appraisal (last appraisal, habituation counts, when each stimulus was last met, concern salience, channel weights, regulated wording, CAPS input activations), regulation (last outcome, pending strategy-failure signal, last coping episode, the effectiveness run, the agent's readings of others' distress), the resource pool, the mental models and theory-of-mind readings of others, the user model per person, strategy learning, goal proposals and the goals written to the graph, goal surfacing cooldowns, gut feeling, search budget, situational-personality detection, sub-thoughts, dissonance, anticipation, interaction dynamics, social beliefs, the domain-activation picture and its gate (`domainActivation`), and what the composition root holds itself (the last mood delta, the mood last written to mood history, and which people the agent has read by direct observation). A component is null when that subsystem is not wired.
 
 **What the host saves itself.** (For in-memory stores, `CognitiveWorld` saves the stores and every agent in one save point; see the next section.) The stores belong to the host: the case memory store, the MindMap store, the CBR record store, and the CAPS engine's per-agent state. A full save of an agent is those stores plus the snapshot, taken at the same moment. Saved state refers to the stores by id (event nodes, goal nodes, tension nodes), so restore the snapshot over stores saved at the same moment; stores rebuilt by replaying the same inputs hold the same content under different ids. The snapshot does not include state the next tick rebuilds: the descriptor, attention briefing and consolidation artifacts the last tick left for prompt assembly, the narrative, temporal-focus and reflection caches, and the last readings of the affiliation, autonomy and competence drive sources. After a restore the agent has no prompt sections until its next tick, and that tick must carry the agent's descriptor. The inner-life orchestrator, which the host drives directly, is not saved; neither is anything held by host-side objects such as `CognitionObservationBuilder`.
 

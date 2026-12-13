@@ -38,9 +38,9 @@ public interface CaseMemoryStore {
      *
      * <p><b>Fire-and-forget:</b> for CDI observers ({@code @ObservesAsync}) and other
      * contexts where backend failures must not propagate, inject
-     * {@link io.casehub.memory.runtime.MemoryEmitter MemoryEmitter} instead — it wraps
+     * {@code io.casehub.memory.runtime.MemoryEmitterCore} (memory-core) instead — it wraps
      * this store with error isolation and structured logging. {@link SecurityException}
-     * from tenant assertion still propagates through {@code MemoryEmitter}.
+     * from tenant assertion still propagates through {@code MemoryEmitterCore}.
      *
      * <p><b>Text field guidance:</b> {@link MemoryInput#text()} must be human-readable
      * natural language when using semantic adapters (Mem0, Graphiti) — it is the field

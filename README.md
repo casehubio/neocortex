@@ -135,8 +135,8 @@ Semantic text fields use `EmbeddingTextSimilarity` (`memory-cbr-embedding`) for 
 | `corpus-api/` | `CorpusStore`, `CorpusReader`, `ChangeSource`, `CorpusIntegrity` SPIs. Zero deps. |
 | `corpus/` | Zip4j rolling archives, chain manifest, compaction |
 | **Memory — Agent** | |
-| `memory-api/` | `CaseMemoryStore`, `ReactiveCaseMemoryStore`, `CaseEnrichmentStep`, `MemoryCapability` |
-| `memory/` | `CaseEnrichmentDecorator`, reactive bridge |
+| `memory-api/` | `CaseMemoryStore`, `CaseEnrichmentStep`, `MemoryCapability` |
+| `memory/` | `CaseEnrichmentDecorator`, `MemoryBeans` (CDI producers, scheduled retention) |
 | `memory-inmem/` | Volatile ConcurrentHashMap. `discoverTenants` support. |
 | `memory-jpa/` | PostgreSQL + Flyway + FTS via `websearch_to_tsquery` |
 | `memory-sqlite/` | SQLite + HikariCP WAL + FTS5 |
@@ -144,7 +144,7 @@ Semantic text fields use `EmbeddingTextSimilarity` (`memory-cbr-embedding`) for 
 | `memory-graphiti/` | Graphiti REST temporal knowledge graph |
 | **Memory — CBR** | |
 | `memory-api/` | `CbrRecordStore`, `CbrRecord` hierarchy, `CbrQuery`, `CbrRecordSchema`, `FeatureField` (sealed), `SimilaritySpec` (sealed), `CbrSimilarityScorer`, `LocalSimilarityFunction` |
-| `memory/` | `NoOpCbrRecordStore` default, `BlockingToReactiveCbrBridge` |
+| `memory/` | `NoOpCbrRecordStore` default, CBR decorator chain |
 | `memory-cbr-inmem/` | In-memory stub — categorical exact match, scorer-based ranking |
 | `memory-cbr-embedding/` | `EmbeddingTextSimilarity` — cosine similarity for semantic text fields |
 | `memory-qdrant/` | Qdrant payload filters + dense vector + two-pass semantic text. Reconciliation service. |

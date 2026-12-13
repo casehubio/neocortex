@@ -1,5 +1,7 @@
 # Neocortex Cognitive Type Guide
 
+> **Note (2026-12-13).** `PersonalityWeightedRetrieval` and `MoodModulatedRetrieval`, named below, no longer exist. Re-ranking is now `RetrievalModulator` (`cognitive-api`) with the factors `ModulationFactors.domainWeight(PersonalityWeights)` and `ModulationFactors.moodCongruence(mood, influence)` (`cognitive-index`); see contributor guide §Internal Architecture (the paragraphs on `ModulationProfile` and pre-built factors). This guide has not been audited for the per-agent isolation rule (contributor guide §Isolation Between Agents).
+
 A comprehensive reference for every memory, cognitive, and affective type in neocortex — what each does, how they compose, and what emerges from their combination.
 
 ---
@@ -26,11 +28,11 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **What it is.** Typed agent actions modelled as a sealed hierarchy: `Observation` (what was perceived), `Action` (what the agent did), `Outcome` (what resulted). This gives the agent episodic memory — not just "what happened" but the role the agent played in it.
 
-**How it works.** `ExperienceStream.record(ExperienceEvent)` converts via `ExperienceEvents.toMemoryInput` (domain="experience") with standardised attribute keys (`event-type`, `turn-id`, `subject`, `capability`, `result`, `target-agent`, `source-channel`), stores the memory, and fires `ExperienceRecorded` as a CDI event. `ExperienceQuery` provides factory helpers for retrieval: `forAgent`, `forAgentInCase`, `search`, `salient`.
+**How it works.** `ExperienceRecorder.record(ExperienceEvent)` converts via `ExperienceEvents.toMemoryInput` (domain="experience") with standardised attribute keys (`event-type`, `turn-id`, `subject`, `capability`, `result`, `target-agent`, `source-channel`), stores the memory, and fires `ExperienceRecorded` as a CDI event. `ExperienceQuery` provides factory helpers for retrieval: `forAgent`, `forAgentInCase`, `search`, `salient`.
 
 **Why it matters.** Without typed experience, an agent can recall text but can't distinguish between things it observed, things it did, and things that resulted. This distinction is essential for learning from outcomes.
 
-**Composition.** Feeds into: Relationships (RelationshipObserver observes ExperienceRecorded to detect inter-agent interactions), Reflection (ReflectionService queries experiences as source material), CBR (experiences inform case features). Fed by: engine/blocks orchestrators that call `ExperienceStream.record()`.
+**Composition.** Feeds into: Relationships (RelationshipProcessor handles ExperienceRecorded to detect inter-agent interactions), Reflection (ReflectionOrchestrator queries experiences as source material), CBR (experiences inform case features). Fed by: engine/blocks orchestrators that call `ExperienceStream.record()`.
 
 **Cognitive parallel.** Procedural memory and action schemas — the distinction between observing, acting, and experiencing outcomes maps to the perception-action-outcome cycle in cognitive psychology and BDI (Belief-Desire-Intention) agent architectures.
 
@@ -44,7 +46,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **What it is.** Per-agent-pair interaction records that track the quality of inter-agent interactions. Each `RelationshipEvent` captures who interacted with whom, the source event type, and a `QualitySignal` (POSITIVE, NEGATIVE, NEUTRAL).
 
-**How it works.** `RelationshipObserver` observes `ExperienceRecorded` CDI events, detects `target-agent` metadata, creates a `RelationshipEvent`, converts it via `RelationshipEvents.toMemoryInput` (domain="relationship"), and fires `RelationshipRecorded`. Self-referential events are rejected.
+**How it works.** `RelationshipProcessor` (called from the `ExperienceRecorded` CDI observer in `MemoryBeans`) detects `target-agent` metadata, creates a `RelationshipEvent`, converts it via `RelationshipEvents.toMemoryInput` (domain="relationship"), and fires `RelationshipRecorded`. Self-referential events are rejected.
 
 **Why it matters.** Agents can answer "how has my relationship with Agent X been?" — not from a single interaction, but from the accumulated pattern of quality signals over time.
 
@@ -54,7 +56,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **Research tags:** social cognition, theory of mind, Premack & Woodruff 1978, social network analysis, multi-agent systems, trust formation, interpersonal perception
 
-**Key insight.** Relationship detection is fully automatic — no agent explicitly records relationships. The `RelationshipObserver` derives them from experience events that mention a `target-agent`. This means relationship tracking is zero-cost for the agent; it emerges from the experience stream.
+**Key insight.** Relationship detection is fully automatic — no agent explicitly records relationships. The `RelationshipProcessor` derives them from experience events that mention a `target-agent`. This means relationship tracking is zero-cost for the agent; it emerges from the experience stream.
 
 ---
 
@@ -62,7 +64,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **What it is.** Meta-cognitive insight synthesis. `ReflectionEvent` captures an insight (text), its hierarchical level (higher = more abstract), and source memory IDs for traceability. `ReflectionSynthesizer` is the SPI that produces reflections from raw experiences.
 
-**How it works.** `ReflectionService.reflect(agentId, tenantId, since)` queries recent experiences, passes them to `ReflectionSynthesizer.synthesize()`, stores each reflection with domain="reflection" and importance derived from level (`Math.min(0.3 + level*0.2, 1.0)`), and fires `ReflectionRecorded`. The `NoOpReflectionSynthesizer` @DefaultBean returns empty; a real LLM-backed implementation displaces it.
+**How it works.** `ReflectionOrchestrator.reflect(agentId, tenantId, since, maxSourceMemories)` queries recent experiences, passes them to `ReflectionSynthesizer.synthesize()`, stores each reflection with domain="reflection" and importance derived from level (`Math.min(0.3 + level*0.2, 1.0)`), and fires `ReflectionRecorded`. The `NoOpReflectionSynthesizer` @DefaultBean returns empty; a real LLM-backed implementation displaces it.
 
 **Why it matters.** Reflection transforms episodic memory into abstract knowledge. An agent that only records experiences accumulates data; an agent that reflects extracts patterns and principles.
 
@@ -98,7 +100,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **What it is.** Per-interaction social outcome measurement. `EngagementEvent` captures granular signals about how an interaction went: whether the other party responded, how quickly, how long the response was, sentiment shift, reaction count, and whether the conversation continued.
 
-**How it works.** `EngagementStream.record(EngagementEvent)` converts via `EngagementEvents.toMemoryInput` (domain="engagement") with attribute keys for each signal, fires `EngagementRecorded`. All signal fields are nullable — record what you can observe.
+**How it works.** `EngagementRecorderCore.record(EngagementEvent)` converts via `EngagementEvents.toMemoryInput` (domain="engagement") with attribute keys for each signal, fires `EngagementRecorded`. All signal fields are nullable — record what you can observe.
 
 **Why it matters.** Engagement is the quantitative counterpart to Relationships' qualitative signals. "Was my message well-received?" is answered by engagement metrics, not by the experience stream's action/outcome model.
 
@@ -138,7 +140,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 **Why it matters.** Text memory answers "what do I know about X?" CBR answers "what similar situations have I seen before, and what happened?" This is the foundation for learning from past cases — the agent doesn't just recall, it reasons by analogy.
 
-**Composition.** Feeds into: Plan Adaptation (retrieved PlanCbrRecords are adapted for the current context), Trust (trust scores modulate retrieval), Temporal (TemporalDecay applies recency bias). Fed by: blocks orchestrators that store domain-specific cases (mental models, strategies, user profiles, narratives).
+**Composition.** Feeds into: Plan Adaptation (retrieved CbrPlanRecords are adapted for the current context), Trust (trust scores modulate retrieval), Temporal (TemporalDecay applies recency bias). Fed by: blocks orchestrators that store domain-specific cases (mental models, strategies, user profiles, narratives).
 
 **Cognitive parallel.** Analogical reasoning and Schank's dynamic memory theory — retrieving and adapting past experiences to solve new problems. The three CBR paradigms (textual, feature-vector, plan-based) correspond to surface similarity, structural similarity, and procedural similarity in analogical reasoning research.
 
@@ -168,7 +170,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 ## 10. CBR — Plan Adaptation
 
-**What it is.** The Reuse step of the CBR cycle for plan-based cases. `CbrCbrPlanAdapter` transforms a retrieved `CbrPlanRecord` into an `AdaptedPlan` for the current context, marking each step with an `AdaptationAction` (RETAINED, SUBSTITUTED, BOOSTED, SUPPRESSED, ADDED, REMOVED). `CbrCbrPlanEnsembleAnalyzer` synthesises across multiple adapted plans, computing `StepConsensus` with agreement levels (UNANIMOUS through UNIQUE).
+**What it is.** The Reuse step of the CBR cycle for plan-based cases. `CbrPlanAdapter` transforms a retrieved `CbrPlanRecord` into an `AdaptedPlan` for the current context, marking each step with an `AdaptationAction` (RETAINED, SUBSTITUTED, BOOSTED, SUPPRESSED, ADDED, REMOVED). `CbrPlanEnsembleAnalyzer` synthesises across multiple adapted plans, computing `StepConsensus` with agreement levels (UNANIMOUS through UNIQUE).
 
 **How it works.** For each retrieved plan, `CbrPlanAdapter.adapt()` evaluates each step against the current features and decides what to change. `CbrPlanEnsembleAnalyzer.analyze()` then examines all adapted plans together, looking for consensus (steps that appear in most plans), divergence (steps that appear in few), and contested areas (different plans disagree). The `EnsemblePlan` synthesises a recommended plan from the consensus.
 
@@ -204,7 +206,7 @@ A comprehensive reference for every memory, cognitive, and affective type in neo
 
 ## 12. Traceability
 
-**What it is.** Audit infrastructure for compliance and debugging. `CbrRetrievalTrace` snapshots every retrieval event (query, scored cases, timestamp). `CbrCbrAdaptationTrace` records plan adaptation decisions. `EnsembleTrace` records ensemble analysis. `CbrRecordErased` and `MemoryEntityErased` fire CDI events after erasure operations for GDPR compliance.
+**What it is.** Audit infrastructure for compliance and debugging. `CbrRetrievalTrace` snapshots every retrieval event (query, scored cases, timestamp). `CbrAdaptationTrace` records plan adaptation decisions. `EnsembleTrace` records ensemble analysis. `CbrRecordErased` and `MemoryEntityErased` fire CDI events after erasure operations for GDPR compliance.
 
 **How it works.** Tracking decorators (@Priority(50) on CbrRecordStore, CbrPlanAdapter, CbrPlanEnsembleAnalyzer) fire CDI events after operations complete. `SqliteCbrRetrievalTracker` persists traces with retention-based purging (default 90 days, daily purge cycle). Domain filtering on `findTraces()` supports per-use-case audit.
 

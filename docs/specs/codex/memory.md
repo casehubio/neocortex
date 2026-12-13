@@ -22,6 +22,9 @@ origin (stated > inferred > speculated) and storage strength
 (frequently accessed memories decay slower). Stored value never
 overwritten — decay computed on read.
 
+*Pointer (2026-12-13):* implemented; see contributor guide §MindMap —
+Confidence Decay and `../../research/2026-11-28-cognitive-model-rationale.md` §9.
+
 ---
 
 ## 3. Memory Hygiene
@@ -30,6 +33,11 @@ overwritten — decay computed on read.
 importance and trust. Forgetting via supersession (not erasure —
 reinstatable, audit trail kept). Consolidation via summarisation.
 Experience retirement.
+
+*Pointer (2026-12-13):* implemented in `cognition`
+(`MemoryHygieneOrchestratorImpl`; `RetentionScore` in `cognition-api`); the path over CBR
+records is not wired (capability manifest entry `cbr-record-hygiene`).
+See the rationale §9.
 
 ---
 

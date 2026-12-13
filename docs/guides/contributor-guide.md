@@ -53,26 +53,26 @@
 |--------|-----------|------|---------|
 | `memory-api/` | `casehub-neocortex-memory-api` | Pure Java | `CaseMemoryStore` SPI (store, query, erase, eraseEntity, eraseById, eraseEntityAcrossTenants, scan, purge, discoverTenants, storeAll); `DelegatingCaseMemoryStore` (forwarding base class for CaseMemoryStore decorators — parallels `DelegatingCbrRecordStore`); `GraphCaseMemoryStore` SPI; `MemoryInput` (with `Confidence` field — origin + value [0.0-1.0]); `Memory`; `MemoryQuery`; `MemoryOrder` (CHRONOLOGICAL, RELEVANCE, SALIENCE); `MemoryRetentionPolicy` (tenantId + domain + maxAgeDays + minConfidence); `MemoryScanRequest`; `MemoryCapability` enum (incl. DISCOVER_TENANTS, SCAN, PURGE); `CaseEnrichmentStep` SPI; `MemoryDomain`; `MemoryAttributeKeys`; `EraseRequest`; `StoreAllResult`; `StoreFailure` |
 | `memory-core/` | `casehub-neocortex-memory-core` | Pure Java | Framework-neutral memory runtime POJOs — zero CDI. `EventRecorderCore<E, R, F, S>` (abstract base for typed event recording with shared `record()`/`recordAll()` batch logic); `ExperienceRecorderCore` (extends EventRecorderCore, implements ExperienceRecorder); `EngagementRecorderCore` (extends EventRecorderCore); `RelationshipProcessor`; `ReflectionOrchestratorCore`; `MemoryEmitterCore`; `CbrOutcomeProcessor` |
-| `memory/` | `casehub-neocortex-memory` | CDI module | `MemoryEmitter` (@ApplicationScoped fire-and-forget wrapper — error isolation, SecurityException propagates); `NoOpCaseMemoryStore` @DefaultBean; `CaseEnrichmentDecorator` (@Decorator); `ErasureNotificationCaseMemoryStore` (@Decorator @Priority(45) extends `DelegatingCaseMemoryStore`); `MemoryRetentionScheduler` (scheduled confidence-based purge across discovered tenants) |
+| `memory/` | `casehub-neocortex-memory` | CDI module | `MemoryBeans` (producers for the `memory-core` POJOs, e.g. `MemoryEmitterCore`: fire-and-forget wrapper — error isolation, SecurityException propagates; CDI observers; scheduled retention); `NoOpCaseMemoryStore` @DefaultBean; `CaseEnrichmentDecorator` (@Decorator); `ErasureNotificationCaseMemoryStore` (@Decorator @Priority(45) extends `DelegatingCaseMemoryStore`); scheduled `MemoryRetentionPurger` (confidence-based purge across discovered tenants) |
 | `memory-inmem/` | `casehub-neocortex-memory-inmem` | Backend | @Alternative @Priority(10) volatile ConcurrentHashMap — test + ephemeral + discoverTenants + scan + purge |
 | `memory-jpa/` | `casehub-neocortex-memory-jpa` | Backend | @ApplicationScoped JPA/PostgreSQL + Flyway + FTS via websearch_to_tsquery + discoverTenants |
 | `memory-sqlite/` | `casehub-neocortex-memory-sqlite` | Backend | @Alternative @Priority(1) SQLite + HikariCP WAL + FTS5 + discoverTenants |
 | `memory-mem0/` | `casehub-neocortex-memory-mem0` | Backend | @Alternative @Priority(1) Mem0 REST client adapter — blocking direct REST |
 | `memory-graphiti/` | `casehub-neocortex-memory-graphiti` | Backend | @Alternative @Priority(2) Graphiti REST GraphCaseMemoryStore — blocking direct REST, incl. graphQuery() |
-| `memory-testing/` | `casehub-neocortex-memory-testing` | Test library | `CbrRecordStoreContractTest` abstract base (164 tests); `CbrRetrievalTrackerContractTest` (10 tests); `CbrCbrPlanEnsembleAnalyzerContractTest` (7 tests); `InMemoryCbrRetrievalTracker`; test stubs for memory SPIs |
+| `memory-testing/` | `casehub-neocortex-memory-testing` | Test library | `CbrRecordStoreContractTest` abstract base (164 tests); `CbrRetrievalTrackerContractTest` (10 tests); `PlanEnsembleAnalyzerContractTest` (7 tests); `InMemoryCbrRetrievalTracker`; test stubs for memory SPIs |
 
 ### CBR Memory Modules
 
 | Module | artifactId | Type | Purpose |
 |--------|-----------|------|---------|
-| `memory-api/` | (same artifact) | Pure Java | `CbrRecordStore` SPI (composite extending CbrRecordOps + CbrRecordRetrieval + CbrRecordLifecycle + CbrRecordAdmin ISP sub-interfaces); `DelegatingCbrRecordStore` (forwarding base class for decorators); `CbrRecord` hierarchy (TextualCbrRecord, CbrFeatureRecord, PlanCbrRecord); `CbrGuidanceRecord` (with features `Map<String, FeatureValue>` + `List<CbrGuidanceStep>` structured steps); `CbrQuery` (CaseTypeScope sealed: Specific/AllInDomain for cross-type retrieval, weights, vectorWeight, RetrievalMode, FusionStrategy, filters, TemporalDecay, scope Path, ScopeDecay, withFeatures(), crossType() factory); `CbrFilter` sealed hierarchy (8 variants); `FeatureValue` sealed (7 types); `FeatureField` sealed (9 types); `SimilaritySpec` sealed (6 types); `CbrSimilarityScorer`; `CbrRecordValidator`; `CbrRecordSchema` (with optional learningRate); `DtwSimilarity` + `LbKeogh` (O(n) lower-bound pruning); `EditDistanceSimilarity`; `WarpingConstraint` sealed; `TrendAnalyzer`, `TrendSpec`, `TrendType`, `TrendProfile`, `TrendFieldNaming`; `TemporalDecay` sealed (3 types); `ScopeDecay` sealed (3 types); `CbrCbrPlanAdapter` SPI; `CbrCbrPlanEnsembleAnalyzer` SPI; `CbrOutcome`; `CbrRetentionPolicy` (with minTrustScore); `CbrScanRequest`; `CbrRecordSummary`; `SupersessionStatus`; `AgentTrustProvider` SPI; `TrustWeightingFunction` SPI; `OutcomeWeightingFunction` SPI; `ExplanationRenderer` SPI; `CbrRetrievalTracker` SPI (record, findTraces, purgeOlderThan, feedback with `CbrFeedbackOutcome` and `CbrRetrievalFeedback`); `PersonalityTransitionSchema`; `FeatureStatistics`; `CbrSuggestions`; CDI events: `CbrRetrievalRecorded`, `CbrAdaptationRecorded`, `CbrEnsembleRecorded`, `CbrRecordErased` (sealed: ByRequest, ByEntity, ByScope), `CbrRecordSuperseded` (sealed: ByCase, ByFilter, ByIds), `CbrRecordReinstated` (sealed: ByCase, ByFilter, ByIds) |
-| `memory/` | (same artifact) | CDI module | CBR decorator chain (all @Decorator on CbrRecordStore): `TrendEnrichmentCbrRecordStore` (@Priority(90) — enriches TimeSeries features with derived trend metrics on store/retrieve); `ScopeDecayCbrRecordStore` (@Priority(85) — scope-distance score decay); `TemporalDecayCbrRecordStore` (@Priority(80) — temporal decay post-scoring); `OutcomeWeightingCbrRecordStore` (@Priority(65) — confidence-based score modulation, @IfBuildProperty); `TrustWeightedCbrRecordStore` (@Priority(60) — trust authority + trajectory scoring, @IfBuildProperty); `TrackingCbrRecordStore` in memory-cbr-tracking (@Priority(50) — retrieval tracking); `ErasureNotificationCbrRecordStore` (@Priority(45) — fires CbrRecordErased CDI events). Plus: `NoOpCbrRecordStore` @DefaultBean; `CbrOutcomeConsumer` (@ObservesAsync @CloudEventType — bridges CloudEvent to recordOutcome); `CbrRetentionScheduler` (scheduled age+count+trust purge); `TrustRetentionService` (trust-trajectory-based purge via AgentTrustProvider); `DefaultOutcomeWeightingFunction` (linear interpolation); `DefaultTrustWeightingFunction` (authority + trajectory); `DefaultExplanationRenderer`; `NoOpCbrCbrPlanAdapter` @DefaultBean; `NoOpCbrCbrPlanEnsembleAnalyzer` @DefaultBean |
+| `memory-api/` | (same artifact) | Pure Java | `CbrRecordStore` SPI (composite extending CbrRecordOps + CbrRecordRetrieval + CbrRecordLifecycle + CbrRecordAdmin ISP sub-interfaces); `DelegatingCbrRecordStore` (forwarding base class for decorators); `CbrRecord` hierarchy (TextualCbrRecord, CbrFeatureRecord, CbrPlanRecord); `CbrGuidanceRecord` (with features `Map<String, FeatureValue>` + `List<CbrGuidanceStep>` structured steps); `CbrQuery` (CaseTypeScope sealed: Specific/AllInDomain for cross-type retrieval, weights, vectorWeight, RetrievalMode, FusionStrategy, filters, TemporalDecay, scope Path, ScopeDecay, withFeatures(), crossType() factory); `CbrFilter` sealed hierarchy (8 variants); `FeatureValue` sealed (7 types); `FeatureField` sealed (9 types); `SimilaritySpec` sealed (6 types); `CbrSimilarityScorer`; `CbrRecordValidator`; `CbrRecordSchema` (with optional learningRate); `DtwSimilarity` + `LbKeogh` (O(n) lower-bound pruning); `EditDistanceSimilarity`; `WarpingConstraint` sealed; `TrendAnalyzer`, `TrendSpec`, `TrendType`, `TrendProfile`, `TrendFieldNaming`; `TemporalDecay` sealed (3 types); `ScopeDecay` sealed (3 types); `CbrPlanAdapter` SPI; `CbrPlanEnsembleAnalyzer` SPI; `CbrOutcome`; `CbrRetentionPolicy` (with minTrustScore); `CbrScanRequest`; `CbrRecordSummary`; `SupersessionStatus`; `AgentTrustProvider` SPI; `TrustWeightingFunction` SPI; `OutcomeWeightingFunction` SPI; `ExplanationRenderer` SPI; `CbrRetrievalTracker` SPI (record, findTraces, purgeOlderThan, feedback with `CbrFeedbackOutcome` and `CbrRetrievalFeedback`); `PersonalityTransitionSchema`; `FeatureStatistics`; `CbrSuggestions`; CDI events: `CbrRetrievalRecorded`, `CbrAdaptationRecorded`, `CbrEnsembleRecorded`, `CbrRecordErased` (sealed: ByRequest, ByEntity, ByScope), `CbrRecordSuperseded` (sealed: ByCase, ByFilter, ByIds), `CbrRecordReinstated` (sealed: ByCase, ByFilter, ByIds) |
+| `memory/` | (same artifact) | CDI module | CBR decorator chain (all @Decorator on CbrRecordStore): `TrendEnrichmentCbrRecordStore` (@Priority(90) — enriches TimeSeries features with derived trend metrics on store/retrieve); `ScopeDecayCbrRecordStore` (@Priority(85) — scope-distance score decay); `TemporalDecayCbrRecordStore` (@Priority(80) — temporal decay post-scoring); `OutcomeWeightingCbrRecordStore` (@Priority(65) — confidence-based score modulation, @IfBuildProperty); `TrustWeightedCbrRecordStore` (@Priority(60) — trust authority + trajectory scoring, @IfBuildProperty); `TrackingCbrRecordStore` in memory-cbr-tracking (@Priority(50) — retrieval tracking); `ErasureNotificationCbrRecordStore` (@Priority(45) — fires CbrRecordErased CDI events). Plus: `NoOpCbrRecordStore` @DefaultBean; `MemoryBeans.onCbrOutcomeCloudEvent` (@ObservesAsync @CloudEventType — hands the CloudEvent to `CbrOutcomeProcessor`, which bridges to recordOutcome); `CbrRetentionPurger` (scheduled age+count+trust purge); `TrustRetentionPurger` (trust-trajectory-based purge via AgentTrustProvider); `DefaultOutcomeWeightingFunction` (linear interpolation); `DefaultTrustWeightingFunction` (authority + trajectory); `DefaultExplanationRenderer`; `NoOpCbrPlanAdapter` @DefaultBean; `NoOpCbrPlanEnsembleAnalyzer` @DefaultBean |
 | `memory-cbr-inmem/` | `casehub-neocortex-memory-cbr-inmem` | Backend | @Alternative @Priority(2) — in-memory stub for tests, clearCases() for isolation (clears cases, preserves schemas) |
 | `memory-cbr-jpa/` | `casehub-neocortex-memory-cbr-jpa` | Backend | @Alternative @Priority(3) JPA/PostgreSQL. `CbrRecordEntity` with JSONB features (`Map<String, FeatureValue>`), plan traces, outcome tracking, supersession metadata. Flyway migrations |
 | `memory-qdrant/` | `casehub-neocortex-memory-qdrant` | Backend | @ApplicationScoped gRPC client. `QdrantCbrRecordStore` — payload filters (categorical/numeric/text + structured: CategoricalList/NestedObject/ObjectList with dot-notation) + dense vector search + SPLADE sparse embeddings + BM25 server-side inference + dynamic 2-4 leg hybrid fusion (CC weight renormalization) + notBefore temporal filtering + per-inner-field payload indexes + dimension validation + collection schema evolution. `CbrReconciliationService` (three-phase: orphan cleanup + reindex + vector enrichment backfill, Micrometer metrics). `CbrPointBuilder` (structured value serialization). Two-pass retrieveSimilar() with batch precompute for semantic text fields |
 | `memory-cbr-embedding/` | `casehub-neocortex-memory-cbr-embedding` | Backend | `EmbeddingTextSimilarity` — `LocalSimilarityFunction` for semantic text field cosine similarity, batch `precompute()` via `embedAll()`, cache-backed `compute()`. Depends on memory-api + langchain4j-core only |
 | `memory-cbr-crossencoder/` | `casehub-neocortex-memory-cbr-crossencoder` | Backend | `RerankingCbrRecordStore` (@Decorator @Priority(75)). Sigmoid-normalized scores. Double-reranking guard via `CbrMatch.reranked()`. Config: `casehub.cbr.reranking.enabled` |
-| `memory-cbr-tracking/` | `casehub-neocortex-memory-cbr-tracking` | Backend | `TrackingCbrRecordStore` (@Decorator @Priority(50) — records retrieval via CbrRetrievalTracker). `SqliteCbrRetrievalTracker` (SQLite + HikariCP WAL + Flyway). `TrackingCbrCbrPlanAdapter` (@Decorator @Priority(50) — fires CbrAdaptationRecorded after adaptation, `casehub.cbr.adaptation-tracking.enabled`). `TrackingCbrCbrPlanEnsembleAnalyzer` (@Decorator @Priority(50) — fires CbrEnsembleRecorded, `casehub.cbr.ensemble-tracking.enabled`). @Scheduled retention purge. Config: `casehub.cbr.tracking.enabled=true` |
+| `memory-cbr-tracking/` | `casehub-neocortex-memory-cbr-tracking` | Backend | `TrackingCbrRecordStore` (@Decorator @Priority(50) — records retrieval via CbrRetrievalTracker). `SqliteCbrRetrievalTracker` (SQLite + HikariCP WAL + Flyway). `TrackingCbrPlanAdapter` (@Decorator @Priority(50) — fires CbrAdaptationRecorded after adaptation, `casehub.cbr.adaptation-tracking.enabled`). `TrackingCbrPlanEnsembleAnalyzer` (@Decorator @Priority(50) — fires CbrEnsembleRecorded, `casehub.cbr.ensemble-tracking.enabled`). @Scheduled retention purge. Config: `casehub.cbr.tracking.enabled=true` |
 
 ### Knowledge Pipeline Modules
 
@@ -98,6 +98,31 @@
 | `caps-testing/` | `casehub-neocortex-caps-testing` | Test library | `InMemoryCapsEngine` @Alternative, `CapsEngineContractTest` abstract base, `CognitiveEmergenceTest` (scenario builder for disposition seeding, experience application, CAPS settling, attractor assertions) |
 | `caps-llm-classifier/` | `casehub-neocortex-caps-llm-classifier` | JVM library | `LlmSituationClassifier` (LLM-backed SituationClassifier via SessionPipeline; topology-aware system prompt with node IDs and keywords), `LlmSituationClassifierProducer`, eval test suite |
 | `caps-situation-cbr/` | `casehub-neocortex-caps-situation-cbr` | JVM library | `CbrCachingSituationDecorator` (@Decorator @Priority(60) on SituationClassifier — checks CBR for cached classification via embedding similarity before delegating to LLM; SHA-256 deterministic caseId; model-version cache invalidation; PID-5 and appraisal metadata keyed through one categorical `personality-key` field so identical calls hit) |
+
+### Knowledge Graph and Cognition Modules
+
+| Module | artifactId | Type | Purpose |
+|--------|-----------|------|---------|
+| `thing-api/` | `casehub-neocortex-thing-api` | Pure Java, zero deps | `Thing` interface with `is()`/`as()` trait support |
+| `mindmap-api/` | `casehub-neocortex-mindmap-api` | Pure Java | `MindMapStore` SPI: typed knowledge graph with nodes, edges, vocabulary, aliases, subgraphs; `ActionEmotionSink` |
+| `mindmap-core/` | `casehub-neocortex-mindmap-core` | JVM library | Framework-neutral mindmap runtime classes (no CDI, no Spring) |
+| `mindmap/` | `casehub-neocortex-mindmap` | CDI module | No-op default store, vocabulary normalisation decorator, confidence decay decorator |
+| `mindmap-spring/` | `casehub-neocortex-mindmap-spring` | JVM library | Spring Boot auto-configuration for the mindmap core beans |
+| `mindmap-testing/` | `casehub-neocortex-mindmap-testing` | Test library | `MindMapStoreContractTest` abstract base |
+| `mindmap-inmem/` | `casehub-neocortex-mindmap-inmem` | Test library | In-memory `MindMapStore` for tests and dev |
+| `mindmap-sqlite/` | `casehub-neocortex-mindmap-sqlite` | JVM library | SQLite-backed `MindMapStore` (own DataSource, Flyway at startup; `casehub.mindmap.sqlite.path`) |
+| `mindmap-intelligence/` | `casehub-neocortex-mindmap-intelligence` | JVM library | Trait interfaces, extraction (`MindMapExtractor`), consolidation phases, theory of mind, curiosity and recurring-thought scoring |
+| `cognitive-api/` | `casehub-neocortex-cognitive-api` | Pure Java | Types shared by MindMap, Memory and CBR: modulation (`RetrievalModulator`, `ModulationProfile`), `AgentVisibility`, config records |
+| `cognitive-index/` | `casehub-neocortex-cognitive-index` | JVM library | Cross-store queries; `CognitiveDerivationEngine` (personality → cognitive defaults); `ModulationFactors`; `ProvenanceRegisterTest` |
+| `cognitive-eidos/` | `casehub-neocortex-cognitive-eidos` | JVM library | Bridges eidos identity descriptors to cognitive profiles through `CognitiveDerivationEngine` |
+| `cognitive-runtime/` | `casehub-neocortex-cognitive-runtime` | JVM library | Composable avatar runtime: capability SPI, composition root, briefing |
+| `cognitive-observability-api/` | `casehub-neocortex-cognitive-observability-api` | Pure Java | Graph mutation types and CDI event records |
+| `cognitive-observability-core/` | `casehub-neocortex-cognitive-observability-core` | JVM library | Framework-neutral classes for graph inspection, delta tracking and temporal observation |
+| `cognition-api/` | `casehub-neocortex-cognition-api` | Pure Java | Cognition SPIs and value types: tick types, state records, signals, config types, orchestrator SPIs |
+| `cognition/` | `casehub-neocortex-cognition` | JVM library | `CognitionCore` tick scheduler, orchestrators, appraisal, regulation and coping, habituation, character nodes and emergent lint, save and restore (`CognitiveWorld`, `Connectome`, `InceptionPipeline`) |
+| `cognition-longitudinal/` | `casehub-neocortex-cognition-longitudinal` | Test-only | Deterministic long-run harness and scenario tests (200 to 1,000 ticks); scenarios whose expected property does not hold are kept disabled with the measured numbers |
+| `social-inference/` | `casehub-neocortex-social-inference` | Pure Java | Observer-relative Bayesian inference over hidden roles for social-deduction play; no CDI, no LLM |
+| `memory-seeding/` | `casehub-neocortex-memory-seeding` | JVM library | Backstory seeding (catalogue-driven formative experiences); packages `biography` (profile import), `engram` (`EngramImporter`, import quality gate), `synthetic` (`CognitiveGraphGenerator`: graph from a disposition profile) |
 
 ### Examples and Evaluation
 
@@ -199,7 +224,7 @@ SQLite-backed retrieval tracking: plain classes in `rag-tracking-core/` (`Tracki
 
 `MemoryRetentionPolicy` — record with `tenantId`, `domain`, `maxAgeDays`, `minConfidence` (at least one of the latter two required). `CaseMemoryStore.purge(MemoryRetentionPolicy)` deletes memories below confidence or older than threshold.
 
-`MemoryRetentionScheduler` — @ApplicationScoped scheduled purge. Iterates `discoverTenants()`, creates per-tenant `MemoryRetentionPolicy`, calls `purge()`. Capability-gated: requires both DISCOVER_TENANTS and PURGE. Config-driven.
+`MemoryRetentionPurger` (memory-core POJO, produced and scheduled by `MemoryBeans` in `memory`) — scheduled purge. Iterates `discoverTenants()`, creates per-tenant `MemoryRetentionPolicy`, calls `purge()`. Capability-gated: requires both DISCOVER_TENANTS and PURGE. Config-driven.
 
 ### CBR Typed Feature Values and Similarity
 
@@ -239,17 +264,17 @@ SQLite-backed retrieval tracking: plain classes in `rag-tracking-core/` (`Tracki
 
 ### CBR Plan Adaptation
 
-`CbrCbrPlanAdapter` SPI — `adapt(caseType, CbrMatch<PlanCbrRecord>, features)` returns `AdaptedPlan` (wrapping `List<AdaptedStep>`). `caseType` is a first-class parameter for type-specific adaptation rules. `AdaptedStep` carries `bindingName`, nullable `capabilityName`, `workerName`, `stepOutcome`, `priority`, `parameters`, `AdaptationAction`, `reason`. `CbrCbrAdaptationTrace` for audit with `retrievalTraceId` link. `CbrPlanStep` record with optional `variantId` for variant tracking.
+`CbrPlanAdapter` SPI — `adapt(caseType, CbrMatch<CbrPlanRecord>, features)` returns `AdaptedPlan` (wrapping `List<AdaptedStep>`). `caseType` is a first-class parameter for type-specific adaptation rules. `AdaptedStep` carries `bindingName`, nullable `capabilityName`, `workerName`, `stepOutcome`, `priority`, `parameters`, `AdaptationAction`, `reason`. `CbrAdaptationTrace` for audit with `retrievalTraceId` link. `CbrPlanStep` record with optional `variantId` for variant tracking.
 
-`NoOpCbrCbrPlanAdapter` @DefaultBean — returns all steps RETAINED, zero behavioral change.
+`NoOpCbrPlanAdapter` @DefaultBean — returns all steps RETAINED, zero behavioral change.
 
 ### CBR Plan Ensemble Analysis
 
-`CbrCbrPlanEnsembleAnalyzer` SPI — operates after per-plan `CbrCbrPlanAdapter` adaptation. `analyze(caseType, List<CbrMatch<PlanCbrRecord>>, List<AdaptedPlan>, features)` examines multiple adapted plans for consensus/divergence and synthesizes an `EnsemblePlan`. `StepConsensus` classifies per-step agreement as UNANIMOUS, CONSENSUS, CONTESTED, MINORITY, or UNIQUE — with worker/outcome/priority distributions. `EnsemblePlan` carries `ensembleConfidence` [0,1] and `inputPlanCount`.
+`CbrPlanEnsembleAnalyzer` SPI — operates after per-plan `CbrPlanAdapter` adaptation. `analyze(caseType, List<CbrMatch<CbrPlanRecord>>, List<AdaptedPlan>, features)` examines multiple adapted plans for consensus/divergence and synthesizes an `EnsemblePlan`. `StepConsensus` classifies per-step agreement as UNANIMOUS, CONSENSUS, CONTESTED, MINORITY, or UNIQUE — with worker/outcome/priority distributions. `EnsemblePlan` carries `ensembleConfidence` [0,1] and `inputPlanCount`.
 
-`NoOpCbrCbrPlanEnsembleAnalyzer` @DefaultBean — picks best-scoring plan, reports inputPlanCount=1 with UNANIMOUS agreement.
+`NoOpCbrPlanEnsembleAnalyzer` @DefaultBean — picks best-scoring plan, reports inputPlanCount=1 with UNANIMOUS agreement.
 
-`CbrCbrPlanEnsembleAnalyzerContractTest` abstract base (7 tests) in `memory-testing`.
+`PlanEnsembleAnalyzerContractTest` abstract base (7 tests) in `memory-testing`.
 
 ### CBR Outcome Feedback and Weighting
 
@@ -257,7 +282,7 @@ SQLite-backed retrieval tracking: plain classes in `rag-tracking-core/` (`Tracki
 
 `OutcomeWeightingCbrRecordStore` (@Decorator @Priority(65)) modulates retrieval scores by case confidence. `DefaultOutcomeWeightingFunction` — linear interpolation `score*(1-alpha+alpha*confidence)`. Config: `casehub.cbr.outcome-weighting.enabled`, `casehub.cbr.outcome-weighting.influence` (default 0.3).
 
-`CbrOutcomeConsumer` — @ObservesAsync @CloudEventType(CbrEventTypes.CBR_OUTCOME). Deserializes CloudEvent data to `CbrOutcomeData`, bridges to `CbrRecordStore.recordOutcome()`. Depends on casehub-desiredstate-api.
+`MemoryBeans.onCbrOutcomeCloudEvent` — @ObservesAsync @CloudEventType(CbrEventTypes.CBR_OUTCOME). Deserializes CloudEvent data to `CbrOutcomeData` and hands it to `CbrOutcomeProcessor` (memory-core), which bridges to `CbrRecordStore.recordOutcome()`. Depends on casehub-desiredstate-api.
 
 ### CBR Trust-Weighted Retrieval
 
@@ -271,9 +296,9 @@ SQLite-backed retrieval tracking: plain classes in `rag-tracking-core/` (`Tracki
 
 `CbrRetentionPolicy` — record with `tenantId`, `domain`, `caseType`, `maxAgeDays`, `maxCasesPerType`, `minTrustScore`. `CbrRecordStore.purge(CbrRetentionPolicy)`.
 
-`CbrRetentionScheduler` — @ApplicationScoped scheduled purge across discovered tenants and configured caseTypes.
+`CbrRetentionPurger` (memory-core; scheduled by `MemoryBeans`) — purge across discovered tenants and configured caseTypes.
 
-`TrustRetentionService` — evaluates agent trust trajectories via `AgentTrustProvider`. Paginated scan (`CbrScanRequest` / `CbrRecordSummary`) identifies cases from agents below `minCurrentTrust`, erases them. Config: `casehub.cbr.trust-retention.enabled`, `casehub.cbr.trust-retention.min-current-trust`.
+`TrustRetentionPurger` (memory-core; scheduled by `MemoryBeans`) — evaluates agent trust trajectories via `AgentTrustProvider`. Paginated scan (`CbrScanRequest` / `CbrRecordSummary`) identifies cases from agents below `minCurrentTrust`, erases them. Config: `casehub.cbr.trust-retention.enabled`, `casehub.cbr.trust-retention.min-current-trust`.
 
 ### CBR Active Memory Management
 
@@ -653,9 +678,9 @@ Static utility in `mindmap/` — pure Java graph analysis. All methods require `
 `@Singleton` CDI bean in `mindmap-intelligence/`. LLM-driven entity and relationship extraction from conversation text. Depends on `MindMapStore` and `Instance<AgentProvider>` (graceful degradation — returns empty/null when no LLM available).
 
 **Public API — three entry points:**
-- `parse(text, tenantId, recentEntityNames)` → `ParsedExtraction` (nullable) — LLM extraction without persistence. Returns null on blank input, unavailable LLM, or malformed response.
+- `parse(text, tenantId, recentEntityNames)` / `parse(text, tenantId, recentEntityNames, principalId)` → `ParsedExtraction` (nullable) — LLM extraction without persistence. Returns null on blank input, unavailable LLM, or malformed response. With an agent principal the graph context sent to the model is read through that agent's view (`AgentScopedMindMapStore`); the three-argument form, or a null or non-agent principal, reads tenant-wide context and is for host or tenant-level callers (see [Isolation Between Agents](#isolation-between-agents)).
 - `apply(parsed, tenantId)` / `apply(parsed, tenantId, principalId)` → `ExtractionResult` — persists a `ParsedExtraction` to the store. Optional `PrincipalId` scopes created nodes/edges to a specific agent.
-- `extract(text, tenantId, recentEntityNames)` → `ExtractionResult` — convenience composition of `parse()` + `apply()`. Returns `ExtractionResult.EMPTY` on failure.
+- `extract(text, tenantId, recentEntityNames)` → `ExtractionResult` — convenience composition of the three-argument `parse()` + two-argument `apply()` (tenant-wide context, no principal). Returns `ExtractionResult.EMPTY` on failure.
 
 `ParsedExtraction`, `ParsedEntity`, `ParsedRelationship`, `ParsedContradiction` are public records — callers of `parse()` work with these directly.
 
@@ -679,7 +704,7 @@ Static utility in `mindmap/` — pure Java graph analysis. All methods require `
 1. `process(cleanedText, tenantId, recentEntityNames, principalId, confidenceOrigin)` — segments text by paragraph boundaries (`\n\n+`). Each segment → one MindMapNode in the GENERAL subgraph with caller-specified confidence (`ConfidenceOrigin` param, defaults to STATED when null) and `"conversation-bridge"` provenance. `PrincipalId` (nullable) scopes created nodes to a specific agent.
 2. Records access for created nodes via `RetrievalAccessTracker` (if available via `Instance<>`)
 3. Fires `ExtractionRequested` CDI event asynchronously (`fireAsync`) — carries `principalId` for downstream propagation
-4. `ExtractionRequestedObserver` (`@ApplicationScoped`, `@ObservesAsync`) receives the event, calls `MindMapExtractor.parse()` + `apply(principalId)` for agent-scoped extraction, records access for extracted entities, then supersedes each segment node with the first extracted entity — replacing raw text with structured knowledge
+4. `ExtractionRequestedObserver` (`@ApplicationScoped`, `@ObservesAsync`) receives the event, calls `MindMapExtractor.parse(..., principalId)` + `apply(..., principalId)` for agent-scoped extraction, records access for extracted entities, then supersedes each segment node with the first extracted entity — replacing raw text with structured knowledge
 
 **Design:** ConversationBridge is fast (rule-based, no LLM). LLM enrichment is async — nodes are available immediately for retrieval, then upgraded when extraction completes.
 
@@ -1054,7 +1079,7 @@ Scans recent experience memories for goal-like content. Queries `CaseMemoryStore
 - 3 edges: 0.4
 - 4+ edges: 0.0
 
-Active goals cached, refreshed via `refreshGoals()` (called from `@Observes ConsolidationCompleted`). Finds entity nodes by name lookup across non-GOAL subgraphs. Returns 1.0 (neutral) when no active goals exist or entity has no MindMap node.
+Constructor: `GoalRelevanceModulationFactor(store, tenantId, agentId)` only; `agentId` is required and every read goes through that agent's view (`AgentScopedMindMapStore.forAgent`). Active goals are cached; `refreshGoals()` clears the cache (no caller in the main sources). Finds entity nodes by name lookup across non-GOAL subgraphs. Returns 1.0 (neutral) when no active goals exist or entity has no MindMap node.
 
 #### RetrievalAccessTracker
 
@@ -1136,27 +1161,27 @@ The experience-to-behaviour catalogue is a set of YAML data files at `docs/specs
 
 Five domain-specific event streams layer typed agent experience on top of `CaseMemoryStore`. Each converts typed events into `MemoryInput` with a domain tag, stores them, and fires CDI events.
 
-#### ExperienceStream and ExperienceEvent
+#### ExperienceRecorder and ExperienceEvent
 
 `ExperienceEvent` — sealed interface with three permits: `Observation` (required `subject`), `Action` (optional `capability`), `Outcome` (required `result`, optional `capability`). All share: `agentId`, `tenantId`, `caseId`, `turnId`, `timestamp`, `description`, `confidence`, `metadata`.
 
 `ExperienceEvents` — static converter. `toMemoryInput(ExperienceEvent)` → `MemoryInput` with `domain="experience"`, `Subject.of("agent", agentId)`. Maps event-type-specific fields to attributes via `ExperienceAttributeKeys`. Reserved key collision throws `IllegalArgumentException`.
 
-`ExperienceStream` — `@ApplicationScoped`. `record(ExperienceEvent)` → converts, stores, fires `ExperienceRecorded` CDI event synchronously, returns memoryId. `recordAll(List)` → batch via `store.storeAll()`, fires event per success, returns `ExperienceStoreResult` with index-correlated failures.
+`ExperienceRecorder` — interface in `memory-api`; the implementation is `ExperienceRecorderCore` (memory-core POJO), produced `@ApplicationScoped` by `MemoryBeans`. `record(ExperienceEvent)` → converts, stores, fires `ExperienceRecorded` CDI event synchronously, returns memoryId. `recordAll(List)` → batch via `store.storeAll()`, fires event per success, returns `ExperienceStoreResult` with index-correlated failures.
 
 `ExperienceQuery` — factory helpers: `forAgent` (CHRONOLOGICAL, limit 50), `forAgentInCase`, `forAgents`, `search` (RELEVANCE, limit 20), `salient` (SALIENCE, limit 20).
 
-#### RelationshipObserver
+#### RelationshipProcessor
 
-`@ApplicationScoped`. Observes `@Observes ExperienceRecorded` (synchronous). Checks `metadata.get("target-agent")` — if present and not self-referential, creates `RelationshipEvent` with `QualitySignal.NEUTRAL`, stores with `domain="relationship"`, fires `RelationshipRecorded`.
+POJO in `memory-core`, produced by `MemoryBeans`, whose `@Observes ExperienceRecorded` method (synchronous) calls `onExperienceRecorded`. Checks `metadata.get("target-agent")` — if present and not self-referential, creates `RelationshipEvent` with `QualitySignal.NEUTRAL`, stores with `domain="relationship"`, fires `RelationshipRecorded`.
 
 **Error isolation:** `SecurityException` propagates. All other store failures caught and logged — observer failure must not break the experience recording chain.
 
 `RelationshipEvent` — record with `agentId`, `otherAgentId` (must differ — validates at construction), `sourceEventType`, `QualitySignal` (POSITIVE/NEGATIVE/NEUTRAL).
 
-#### ReflectionService and ReflectionSynthesizer SPI
+#### ReflectionOrchestrator and ReflectionSynthesizer SPI
 
-`ReflectionService` — `@ApplicationScoped`. `reflect(agentId, tenantId, since, maxSourceMemories)` → queries experiences, passes to `ReflectionSynthesizer.synthesize()` (level 1 only in v1), stores each `ReflectionEvent` with `domain="reflection"`, fires `ReflectionRecorded` per reflection.
+`ReflectionOrchestrator` — interface in `memory-api`; the implementation is `ReflectionOrchestratorCore` (memory-core), produced `@ApplicationScoped` by `MemoryBeans`. `reflect(agentId, tenantId, since, maxSourceMemories)` → queries experiences, passes to `ReflectionSynthesizer.synthesize()` (level 1 only in v1), stores each `ReflectionEvent` with `domain="reflection"`, fires `ReflectionRecorded` per reflection.
 
 `ReflectionSynthesizer` — `@FunctionalInterface` SPI: `synthesize(agentId, tenantId, sources, targetLevel) → List<ReflectionEvent>`. `NoOpReflectionSynthesizer` `@DefaultBean` returns empty — displaced by `@Alternative` LLM-backed implementation.
 
@@ -1170,15 +1195,15 @@ Five domain-specific event streams layer typed agent experience on top of `CaseM
 
 `MoodDecay` — pure static utility. `decay(current, baseline, elapsed, timeConstant)` → new `MoodState`. Formula: `current + (baseline − current) × (1 − e^(-elapsed/τ))`. Returns current unchanged when elapsed=0 or τ=0. Preserves `activeContextIds` from input.
 
-#### EngagementStream and EngagementEvent
+#### EngagementRecorderCore and EngagementEvent
 
 `EngagementEvent` — per-interaction social outcome measurement: `agentId`, `otherAgentId` (must differ), `turnId` linking to evaluated action, nullable signals: `responded`, `responseTimeMs`, `responseLength`, `affectShift` ([-1,1]), `reactionCount`, `continued`. Self-referential rejection at construction.
 
-`EngagementStream` — `@ApplicationScoped`. Same pattern as ExperienceStream: `record()`/`recordAll()`, converts via `EngagementEvents.toMemoryInput()` with `domain="engagement"`, fires `EngagementRecorded`. Only non-null signal fields added as attributes.
+`EngagementRecorderCore` — memory-core POJO, produced `@ApplicationScoped` by `MemoryBeans`. Same pattern as `ExperienceRecorderCore`: `record()`/`recordAll()`, converts via `EngagementEvents.toMemoryInput()` with `domain="engagement"`, fires `EngagementRecorded`. Only non-null signal fields added as attributes.
 
-#### MemoryEmitter
+#### MemoryEmitterCore
 
-`@ApplicationScoped`. Fire-and-forget `CaseMemoryStore` wrapper. `emit(MemoryInput)` catches all exceptions except `SecurityException` (tenant mismatch is a hard error), logs at WARN. `emitAll(List)` uses `store.storeAll()`, logs partial-failure count. This error isolation pattern is shared across MemoryEmitter, RelationshipObserver, and CDI observers that store memories.
+POJO in `memory-core` (package `io.casehub.memory.runtime`), produced `@ApplicationScoped` by `MemoryBeans`. Fire-and-forget `CaseMemoryStore` wrapper. `emit(MemoryInput)` catches all exceptions except `SecurityException` (tenant mismatch is a hard error), logs at WARN. `emitAll(List)` uses `store.storeAll()`, logs partial-failure count. This error isolation pattern is shared across MemoryEmitterCore, RelationshipProcessor, and CDI observers that store memories.
 
 #### CaseEnrichmentStep SPI
 
@@ -1193,19 +1218,19 @@ Five domain-specific event streams layer typed agent experience on top of `CaseM
 #### Event Flow
 
 ```
-ExperienceStream.record(event)
+ExperienceRecorder.record(event)
   → store.store(MemoryInput)  →  fire ExperienceRecorded
                                        ↓ @Observes (sync)
-                                  RelationshipObserver
+                                  RelationshipProcessor
                                     → if target-agent && != self
                                       → store relationship  →  fire RelationshipRecorded
 
-ReflectionService.reflect(agentId, since)
+ReflectionOrchestrator.reflect(agentId, tenantId, since, maxSourceMemories)
   → query experiences  →  synthesizer.synthesize() [SPI]
   → store each reflection  →  fire ReflectionRecorded
 
-EngagementStream.record(event)  →  store  →  fire EngagementRecorded
-MemoryEmitter.emit(input)       →  store (fire-and-forget, swallow errors)
+EngagementRecorderCore.record(event)  →  store  →  fire EngagementRecorded
+MemoryEmitterCore.emit(input)   →  store (fire-and-forget, swallow errors)
 ```
 
 ### Inference and Fusion Internals
@@ -1892,7 +1917,7 @@ The same properties drive the Quarkus and Spring Boot modules.
 1. **Pattern-based threshold.** A schema requires `schemaMinContradictions` (default 3) contradicting evidence pieces before supersession, compared to the single-contradiction confidence decay used for beliefs.
 2. **Disposition signal emission.** When a schema is superseded, `BeliefRevisionPhase` emits disposition signals via `DispositionSignalWriter.enqueue()`. Terms are extracted from schema properties: `driveAxis`, `distortionType`, and `secBias.*` keys.
 
-**D7 asymmetry:** schema-originated disposition signals bypass the authored-profile filter in `PersonalityEvolutionOrchestrator`. This is intentional — schema revision can introduce personality dimensions not present in the original authored profile.
+**D7 asymmetry:** schema-originated disposition signals bypass the authored-profile filter (the class this sentence named, `PersonalityEvolutionOrchestrator`, no longer exists; disposition evolution is now `DispositionEvolutionPhase`, and this claim has not been re-checked against it). This is intentional — schema revision can introduce personality dimensions not present in the original authored profile.
 
 ### Entity Tokenisation (entity-token-cdi)
 
@@ -1936,7 +1961,7 @@ The same properties drive the Quarkus and Spring Boot modules.
 | Repo / Library | Module | How |
 |---|---|---|
 | `casehub-platform-api` | `rag`, `memory-api` | `CurrentPrincipal`, `TenancyConstants` (tenant isolation), `Path` (CBR hierarchical scoping) |
-| `casehub-desiredstate-api` | `memory` | `@CloudEventType` for `CbrOutcomeConsumer` |
+| `casehub-desiredstate-api` | `memory` | `@CloudEventType` for the CBR-outcome observer in `MemoryBeans` |
 | LangChain4j | `rag`, `memory-cbr-embedding` | RAG pipeline, `OnnxEmbeddingModel`, Qdrant `EmbeddingStore`, `EmbeddingModel` for CBR semantic text similarity |
 | `io.qdrant:client` | `rag`, `memory-qdrant` | Qdrant gRPC client for hybrid search + CBR reconciliation |
 | `quarkus-scheduler` | `rag`, `rag-tracking`, `memory-cbr-tracking` | `@Scheduled` polling and retention scheduling |
@@ -1966,7 +1991,7 @@ All inference, RAG, CBR, agent memory, MindMap, and cognitive subsystem modules 
 | Inference Foundation | `InferenceModel` SPI with sealed `InferenceInput` (Text + Tensor), ONNX runtime, task adapters (NLI, classification, tensor classification, regression, reranking), SPLADE sparse embeddings, BGE-M3 multi-modal embeddings, Quarkus CDI extension |
 | RAG Pipeline | Three-leg hybrid search (dense + sparse + BM25) with configurable fusion (RRF/DBSF/CC); `FusionWeightsConfig` with per-leg weights; per-query weight multipliers + effectiveWeight(); `PayloadBoostCaseRetriever` quality rescore; `MatryoshkaEmbeddingModel`; `DenseQuantization`; ColBERT multi-vector scalar quantization; per-leg embedding separation; corrective RAG + cross-encoder reranking; query expansion (HyDE, template, step-back) with drift detection; retrieval tracking; pre-ingestion dedup gate; `RetrievalAnalyzer` (document stats, query clusters with MinHash, correlation graph, document impact); `CorpusIngestionService` with event-driven + polling modes |
 | CBR | Typed feature values (9 field types, 7 value types); `SimilaritySpec` sealed (6 similarity functions incl. DTW + edit distance); weighted per-field scoring; plan adaptation SPI (caseType-aware, variantId tracking); plan ensemble analysis SPI; temporal decay (3 strategies); hierarchical scoping with ScopeDecay; supersession + reinstate + audit; trend detection + enrichment; cross-encoder reranking; embedding-based text similarity; trust-weighted retrieval; outcome-weighted retrieval + CloudEvent feedback; CBR retention (age + count + trust purge); trust trajectory purge; reconciliation with Qdrant; JPA/PostgreSQL backend; retrieval tracking (retrieval + adaptation + ensemble); erasure notification; personality transition schema; scan/discoverTenants admin operations; CbrSuggestions/FeatureStatistics |
-| Agent Memory | Five backends (in-memory, JPA, SQLite, Mem0, Graphiti); `MemoryEmitter` fire-and-forget wrapper; `MemoryOrder.SALIENCE` (recency x confidence); unified `Confidence` record (origin + value); confidence-based retention purge; five event streams (experience, relationship, reflection, mood, engagement); `CaseEnrichmentStep` SPI; erasure notification |
+| Agent Memory | Five backends (in-memory, JPA, SQLite, Mem0, Graphiti); `MemoryEmitterCore` fire-and-forget wrapper; `MemoryOrder.SALIENCE` (recency x confidence); unified `Confidence` record (origin + value); confidence-based retention purge; five event streams (experience, relationship, reflection, mood, engagement); `CaseEnrichmentStep` SPI; erasure notification |
 | MindMap | Thing/MindMapNode hierarchy; TypeRegistry with lazy per-tenant bootstrap; trait system (programmatic + declarative rules); 5-deep CDI decorator chain (DerivedEdge @80, TraitApplication @70, AffectTrajectory @65, ConfidenceDecay @55, IdleTracker @30); graph analysis (MindMapAnalyzer — orphans, centrality, k-cores, contradictions); merge with conflict reporting; supersession/reinstatement; capability-gated operations |
 | MindMap Intelligence | MindMapExtractor (LLM entity/relationship extraction — parse/apply decomposition, public ParsedExtraction types, optional PrincipalId); ConversationBridge (fast segmentation + async enrichment pipeline, PrincipalId + ConfidenceOrigin params); CognitiveLoader (vocabulary from YAML profiles); CuriositySignalGenerator (5-category signals with affect dampening); RecurrenceRule/Generator |
 | Cognitive Index | TemporalIndex (cross-store chronological aggregation); AffectTrajectoryAnalyzer (3-axis slope + volatility); TemporalFocus (proximity/recency + affect modifiers); CognitiveProfile (cross-store entity resolution + perspective-aware resolve + multi-agent compare); SocialComparison (PAD distance matrix, signed pairwise differences, 3D trajectory alignment); DomainActivation (cross-domain DTW correlation with time-bucketed 3D PAD); PerspectivalMerge (public static utility) + PerspectivalResolver (package-private, internalized in CognitiveProfile); CognitiveDefaults/Registry (YAML per-agent config); CognitiveDerivationEngine (9 derivation pathways from eidos identity); DeclarativeRuleRegistry; Modulation framework (profiles + factors + retrieval modulator) |

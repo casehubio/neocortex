@@ -30,6 +30,12 @@ review. Multi-step extraction.
 gestation → formed → sparked. No conception — the dispositional
 synthetic was never anyone.
 
+*Pointer (2026-12-13):* derivation is `CognitiveDerivationEngine`
+(`cognitive-index`); each personality derivation term is labelled in
+`../../research/provenance-register.yaml`. Open research note on motives
+for a dispositional synthetic:
+`../../research/2026-12-13-motive-system-protocol.md`.
+
 ---
 
 ## 4. Distilled Commissioning
@@ -60,6 +66,10 @@ Field registry. Verification agents.
 *To be written.* Populating stores from profiles as if the agent had
 lived through formative experiences. Disposition-driven CAPS settling.
 Synthetic experience generation.
+
+*Pointer (2026-12-13):* existing classes: `CognitiveGraphGenerator`
+(`memory-seeding`, package `synthetic`), `InceptionPipeline` and
+`Connectome` (`cognition`, package `world`).
 
 ---
 

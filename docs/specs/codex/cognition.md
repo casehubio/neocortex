@@ -70,6 +70,10 @@ turn. 8 SEC dimensions plus optional agency checks. OCC emotion
 mapping via pattern matching. PAD mood through intensity-weighted
 averaging. Frijda action tendencies.
 
+*Pointer (2026-12-13):* implemented in `cognition` (`AppraisalTickParticipant`,
+`LlmAppraisalStrategy`, `EmotionMapper`). Current rules and their
+provenance labels: `../../research/2026-11-28-cognitive-model-rationale.md` §2.
+
 ---
 
 ## 3. The CAPS Personality Engine
@@ -80,6 +84,10 @@ Delta-rule weight learning with Pearce-Hall precision. Disposition
 modulation via 5 resolution types. Behavioural attractor
 crystallisation through experience.
 
+*Pointer (2026-12-13):* implemented in `caps-api` (`CapsEngine`,
+`CapsTopology`) and `caps-engine` (`VolatileCapsEngine`). See contributor guide §CAPS Engine Internals and the
+rationale §4.
+
 ---
 
 ## 4. Drives
@@ -89,13 +97,26 @@ autonomy. Four-channel curiosity (Berlyne specific/diversive, Litman
 I-type/D-type, Silvia comprehension, Loewenstein gap proximity).
 Information-gap-based intensity. Drive-to-goal formation.
 
+*Pointer (2026-12-13):* the four momentary drives are implemented in
+`cognition` (`DriveOrchestrator`, `CuriosityDrive`). Lasting motives for
+an emergent character are not built; the open research note is
+`../../research/2026-12-13-motive-system-protocol.md` (its relation to
+the four drives is left open there).
+
 ---
 
 ## 5. Habituation and Sensitisation
 
-*To be written.* Noisy-OR habituation with 30-minute recovery
-half-life. Sensitisation through irritation with spill-over and
+*To be written.* Habituation by a fixed share per repetition
+(`remaining = (1 − share)^repetitions`, one constant per valence;
+`HabituationResponse`) with 30-minute recovery half-life. Sensitisation through irritation with spill-over and
 recovery. Interaction dynamics: patience, tangents, boredom.
+
+*Pointer (2026-12-13):* the law in code changed on 2026-12-13 from
+`(1 − rate × (1 − intensity))^repetitions`; see
+`../../research/2026-12-13-habituation-experiment-protocol.md`.
+Sensitisation and interaction dynamics (`InteractionDynamics`):
+`../../research/2026-11-28-temporal-dynamics-rationale.md`.
 
 ---
 
@@ -105,6 +126,11 @@ recovery. Interaction dynamics: patience, tangents, boredom.
 high intensity. Coping loop for moderate emotions. Situational
 personality integration.
 
+*Pointer (2026-12-13):* implemented in `cognition`
+(`EmotionRegulationTickParticipant`, `CopingMicroLoop`). See contributor
+guide §Cognition Pipeline Internals (Regulation and coping) and the
+rationale §5.
+
 ---
 
 ## 7. Theory of Mind
@@ -112,6 +138,11 @@ personality integration.
 *To be written.* BDI mental models per subject. Trust formation with
 asymmetric loss/gain. Relationship stages. User model with familiarity
 and acquaintance distinction.
+
+*Pointer (2026-12-13):* implemented in `cognition`
+(`MentalModelOrchestrator`, `UserModelOrchestrator`) and
+`mindmap-intelligence` (`TheoryOfMindEngine`). See the rationale §8. What one agent may see of another's
+content: contributor guide §Isolation Between Agents.
 
 ---
 

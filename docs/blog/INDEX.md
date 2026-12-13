@@ -7,6 +7,7 @@
 | [2026-11-29-mdp02-query-knows-what-it-wants.md](2026-11-29-mdp02-query-knows-what-it-wants.md) | 2026-11-29 | MindMapQuery gains property filtering — two predicates push 17 search-then-filter sites into the store, eliminating silent data loss |
 | [2026-11-30-mdp01-the-pipeline-that-wasnt.md](2026-11-30-mdp01-the-pipeline-that-wasnt.md) | 2026-11-30 | JPAF disposition pipeline was verified but inert — fixed with two real signal sources |
 | [2026-11-30-mdp02-settle-once-feel-everything.md](2026-11-30-mdp02-settle-once-feel-everything.md) | 2026-11-30 | CAPS settlement consolidation (3-7 SQLite reads to 1) and PAD extraction on all entity types |
+| [2026-11-30-the-query-knows-what-it-wants.md](2026-11-30-the-query-knows-what-it-wants.md) | 2026-11-30 | The query knows what it wants (series issue-597-habit-deliberation-dual-process; title as in the file's front matter) |
 | [2026-12-01-mdp01-transcript-provenance-links.md](2026-12-01-mdp01-transcript-provenance-links.md) | 2026-12-01 | Transcript provenance backlinks from memories and graduated nodes to source ZIP entries |
 | [2026-12-01-mdp02-habits-that-know-their-owner.md](2026-12-01-mdp02-habits-that-know-their-owner.md) | 2026-12-01 | Per-agent habit configuration via PID-5 derivation, integration testing of the accessor chain, and S15 longitudinal validation |
 | [2026-12-01-mdp03-when-the-pull-meets-the-plan.md](2026-12-01-mdp03-when-the-pull-meets-the-plan.md) | 2026-12-01 | Implementation intentions — goal-directed habit overrides in BehavioralPromptSection |

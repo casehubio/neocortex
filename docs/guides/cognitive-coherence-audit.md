@@ -34,7 +34,7 @@ For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitiv
 | One confidence model | Present | `Confidence(origin, value, decayReference)` in `cognitive-api`, used by the graph, text memory and CBR |
 | Mood and personality modulation of retrieval | Present for memories, graph nodes and corpus results | `RetrievalModulator` applies composable `ModulationFactor<T>`s; profiles `MEMORY`, `NODE`, `CORPUS` in `ModulationProfiles`; factors for recency, confidence, mood congruence, domain weight and goal relevance |
 | Cross-store query for one entity | Present | `CognitiveProfile.resolve` returns the node, its edges, memories across six domains, the affect trajectory and followed references as one `EntityKnowledge` |
-| Event cascade without coupling | Present | `ExperienceRecorded` → `RelationshipObserver` → `RelationshipRecorded` |
+| Event cascade without coupling | Present | `ExperienceRecorded` → `RelationshipProcessor` → `RelationshipRecorded` |
 
 The original audit said `MindMapQuery` had a nine-argument constructor and no builders, that three confidence models coexisted, that modulation worked on memories only through `PersonalityWeightedRetrieval` and `MoodModulatedRetrieval`, and that no cross-store query existed. None of that is true of the present code. The two retrieval classes no longer exist; `RetrievalModulator` replaced them.
 
