@@ -137,6 +137,21 @@ Found in CDE: associative reach −0.1 (`deriveCapacity`); habituationRate −0.
 - The javadoc sentence citing Gross 1998 for "mood must follow whichever path produced it" overstates the source for response modulation.
 - Magnitudes: design choices. The only numbers seen are Webb's pooled d values and the correlations above; none is an experiential effect of suppression.
 
+**Superseded on 2026-12-13 (later the same day)** by `2026-12-13-suppression-and-felt-emotion.md`, which read 29
+papers in full where this section had abstracts only. On that fuller reading:
+
+- Suppressing a **negative** emotion shifts mood toward baseline: `contested`, not "contradicted". Ten reports find
+  no reliable change in felt emotion, six find a fall (five read in full), and the one outcome-specific pooled
+  estimate seen is close to zero.
+- Suppressing a **positive** emotion: `contested`, not "published finding (direction only)". Four reports find a
+  fall, ten find no change.
+- The sentence above that "the code's leak and resource-pool charge already model the cost" is wrong about the
+  code. The pool charge is the same for every strategy. The leak applies to suppression only, and only when
+  interaction dynamics are wired and irritation is above zero; it models suppression working less well when
+  irritated, not a cost of suppressing.
+
+The term stays as it is, labelled `contested`, until it goes through the process in `CLAUDE.md`.
+
 ---
 
 ## Q4. Timing of reappraisal, suppression and coping
