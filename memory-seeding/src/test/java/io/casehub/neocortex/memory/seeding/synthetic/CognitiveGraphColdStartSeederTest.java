@@ -73,6 +73,33 @@ class CognitiveGraphColdStartSeederTest {
         assertTrue(result.alreadySeeded());
     }
 
+    @Test
+    void eachDeclaredAffinityBecomesOneGoal() {
+        var descriptor = new DescriptorView("agent-1",
+                new DispositionAxes("collaborative", "principled",
+                        "bold", "autonomous", "competing"),
+                null, null, null, null);
+        var affinities = new io.casehub.neocortex.cognitive.index.AffinityProfile(java.util.List.of(
+                new io.casehub.neocortex.cognitive.index.SeededAffinity("art", "painting", 0.7, null)), null);
+        var defaults = CognitiveDefaults.empty("agent-1")
+                .withDescriptor(descriptor)
+                .withBehavioralDefaults(new io.casehub.neocortex.cognitive.index.BehavioralDefaults(
+                        null, null, null, null, null, affinities, null));
+        var mindMapStore = new InMemoryMindMapStore();
+        var seeder = new CognitiveGraphColdStartSeeder(
+                EffectiveCognitiveDefaults.forTesting(defaults), mindMapStore,
+                new InMemoryMemoryStore(principal), new InMemoryCapsEngine(), null);
+
+        seeder.seed("agent-1", TENANT);
+
+        long affinityGoals = mindMapStore.search(
+                        io.casehub.neocortex.mindmap.MindMapQuery.of(TENANT, 500))
+                .stream()
+                .filter(n -> "art".equals(n.properties().get("source-affinity")))
+                .count();
+        assertEquals(1, affinityGoals);
+    }
+
     private EffectiveCognitiveDefaults createDefaults(String agentId) {
         var descriptor = new DescriptorView(agentId,
                 new DispositionAxes("collaborative", "principled",

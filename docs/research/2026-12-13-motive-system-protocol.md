@@ -441,6 +441,51 @@ combinatorial draw. What follows for this protocol, in the codex's terms:
   The emergence book rests on those four being real ("if he sits and waits to be asked, the drives are
   decoration"). A hidden-role game needs wants the four do not name. Whether the new motives extend the four,
   sit under them, or replace them is an open item, and no source seen settles it.
-- Related existing designs to reconcile before building, not read for this note:
-  `docs/specs/issue-1305-synthetic-cognitive-graph-gen/` and `docs/specs/issue-1254-cold-start-seeding/`.
+- The existing implementation this lands in (read 2026-12-13, after the owner pointed to it): issue #1254,
+  cold-start seeding. Spec `docs/specs/issue-1254-cold-start-seeding/`, blog
+  `docs/blog/2026-12-07-mdp02-the-agent-that-arrives-ready.md`, generator spec
+  `docs/specs/issue-1305-synthetic-cognitive-graph-gen/`. See the next section.
+
+## Where this lands: cold-start seeding (#1254)
+
+`CognitiveGraphColdStartSeeder` (`memory-seeding`, package `synthetic`) is the dispositional path in code.
+On an agent's first tick, if the agent has no experience memories, `CognitionCore` calls it; it reads the
+agent's cognitive defaults and runs `CognitiveGraphGenerator`. Read in the code:
+
+| What it writes | From what | Owner |
+|---|---|---|
+| Up to 24 seed memories and belief nodes, text from fixed first-person templates (`TemplateTextGenerator`) | Behaviour network settled on two input nodes per category | agent (`agent-id`) |
+| Four goal nodes, one per drive at or above 0.3, fixed text | Three disposition axes through `deriveDriveIntensities` (road c above) | agent |
+| One goal node per declared affinity at or above 0.3 | `AffinityProfile` in the profile YAML: domain, subdomain, strength, optional text (#543) | agent |
+| An affect trajectory | Mood baseline and the settled states | agent |
+
+So a dispositional synthetic already has lasting wants: the declared affinities, named in the goal
+taxonomy of `docs/specs/2026-10-11-goal-motivation-taxonomy-rnd.md`. Consequences for this protocol:
+
+1. A motive strength for a dispositional synthetic is an affinity strength. The candidates in section 4
+   differ in what the strength does at run time, not in where it is stored. No second store.
+2. The owner's residual (O7) is a draw on affinity strengths at profiling, written into the profile the
+   seeder reads. The seeder and generator draw nothing; they stay a pure function of the profile.
+3. Road c is a second road from disposition to wanting. Any candidate that derives strength from
+   personality has to account for it (section 2).
+4. `RewardProfile` (feedback speed, novelty demand, mastery satisfaction) is parsed and read by nothing
+   (issue #1315 is open for it). Unfinished wiring, kept.
+
+Findings from the read, none settled here:
+
+- Fixed 2026-12-13: the seeder wrote each declared affinity as two goal nodes (the generator writes
+  them, and the seeder wrote them again). Test `eachDeclaredAffinityBecomesOneGoal`.
+- Not labelled: the constants in `deriveDriveIntensities` (0.7 / 0.5 / 0.3 and the rest), the situation
+  intensity 0.7, the thresholds 0.15 and 0.3, the cap of 24, the goal threshold 0.3, and the template
+  wording. `ProvenanceRegisterTest` does not read `memory-seeding`. These shape what a character wants
+  and remembers, so they belong in the register; expected label for most is `unsourced`.
+- Two characters whose networks settle the same way get word-for-word the same seed memories and the
+  same four goal texts. That is sameness between characters built in at commissioning. Whether it shows
+  in behaviour is a question for a run, not for this note.
+- An affinity's optional `content` is authored text that becomes a goal. In an emergent pipeline that is
+  host prose on a goal; `EmergentLint` does not look at it.
+- The writer stamps `Instant.now()` (six places), so two inceptions from one profile differ in
+  timestamps. Relevant to the open issue on inception determinism (#1344) and to a recorded seed being
+  reproducible.
+- `deriveDriveIntensities` reads three of the five disposition axes and no facet.
 

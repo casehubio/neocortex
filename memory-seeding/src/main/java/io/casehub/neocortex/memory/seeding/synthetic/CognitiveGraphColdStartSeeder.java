@@ -74,15 +74,10 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
 
         var result = new CognitiveGraphGenerator().generate(request);
 
-        int affinityGoals = 0;
-        var affinityProfile = defaults.affinityProfile();
-        if (affinityProfile != null) {
-            affinityGoals = SyntheticGraphWriter.writeAffinityGoals(
-                    agentId, tenantId, affinityProfile, mindMapStore);
-        }
-
+        // The generator writes the affinity goals itself; writing them here as well gave every
+        // declared affinity two goal nodes.
         int totalNodes = result.cognitiveNodesCreated()
-                + result.behaviouralNodesCreated() + affinityGoals;
+                + result.behaviouralNodesCreated() + result.affinityGoalsCreated();
 
         return new SeedResult(
                 result.memoriesCreated() + result.affectPointsCreated(),
