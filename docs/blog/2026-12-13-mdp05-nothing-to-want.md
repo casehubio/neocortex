@@ -53,7 +53,7 @@ Keeping only the four axes cannot give characters different wants. Deriving a fu
 
 What survives is a shape, and it is a published one. A lasting strength per motive, and a momentary level produced by that strength together with cues and deprivation. On that reading our four axes and the briefed "character drives" stop being two kinds of thing. They are the momentary side and the lasting side of one variable.
 
-It also sharpens a question only I can answer. If "win" and "survive" come from the rules of the game, as they do in every study seen, are they briefing? One reading is that they are not: rules are scenario facts that every player holds, the same for all, and a character's own motives then decide how it pursues the rule-given aim and what it will risk for it. That would keep the two streams apart. I have not decided.
+It also sharpens a question only I can answer. If "win" and "survive" come from the rules of the game, as they do in every study seen, are they briefing? One reading is that they are not: rules are scenario facts that every player holds, the same for all, and a character's own motives then decide how it pursues the rule-given aim and what it will risk for it. That keeps the two streams apart, and it is the reading I have settled on: rule-given aims are not briefing.
 
 ## What is not known
 

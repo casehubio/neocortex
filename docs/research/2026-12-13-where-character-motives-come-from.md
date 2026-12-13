@@ -536,6 +536,9 @@ scenario facts every player holds, and the character's own motives (status, belo
 decide how it pursues them and what it risks for them. Whether rule-given objectives count as briefing is
 the owner's call, not a literature question.
 
+*Owner's decision, 2026-12-13:* rule-given aims are not briefing. Aims that the rules give every player alike
+(win, survive) are scenario facts; a character's own motives decide how it pursues them.
+
 **(v-e) Wants and oughts.** Values come with a tested conflict structure (compatible values move together,
 conflicting ones apart) that motive lists lack. `DriveCompetitionDetector` currently infers competition
 from overlapping situation inputs; the values circle is a `published model` of which aims oppose each
