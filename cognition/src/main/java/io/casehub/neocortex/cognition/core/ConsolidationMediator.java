@@ -49,13 +49,21 @@ public class ConsolidationMediator {
         return snapshot != null ? snapshot.timestamp() : null;
     }
 
+    /**
+     * Whether the artifact is this agent's. An artifact that names an agent goes to that agent only.
+     * The four kinds that name nodes but no agent (merge performed, merge flagged, curiosity question,
+     * community summary) are nobody's and go to no agent: delivered to all they told every agent about
+     * nodes it may not see. No pipeline code produces them today; a producer that wants them delivered
+     * must first give the artifact an agent.
+     * Provenance: engineering choice — access control (fail safe), not a claim about minds.
+     */
     private static boolean isRelevant(ConsolidationArtifact a, String agentId) {
         return switch (a) {
             case ConsolidationArtifact.GraduatedExperience e -> e.agentId().equals(agentId);
-            case ConsolidationArtifact.MergePerformed m -> true;
-            case ConsolidationArtifact.MergeFlagged m -> true;
-            case ConsolidationArtifact.CuriosityQuestion q -> true;
-            case ConsolidationArtifact.CommunitySummaryCreated c -> true;
+            case ConsolidationArtifact.MergePerformed m -> false;
+            case ConsolidationArtifact.MergeFlagged m -> false;
+            case ConsolidationArtifact.CuriosityQuestion q -> false;
+            case ConsolidationArtifact.CommunitySummaryCreated c -> false;
             case ConsolidationArtifact.RecurringThoughtDetected r -> r.agentId().equals(agentId);
             case ConsolidationArtifact.GoalOutcomeDetected g -> g.agentId().equals(agentId);
             case ConsolidationArtifact.InspectionCompleted i -> true;

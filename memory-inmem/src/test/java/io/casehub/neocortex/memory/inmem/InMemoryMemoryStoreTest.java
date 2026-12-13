@@ -136,4 +136,37 @@ class InMemoryMemoryStoreTest extends CaseMemoryStoreContractTest {
         var result = sut.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
         assertEquals(2, result.size());
     }
+
+    /** A scan for one subject counts its limit after the subject rule, in the store and in the SPI default. */
+    @Test
+    void scanSubject_countsItsLimitAfterTheSubjectRule_soAnotherSubjectsVolumeHidesNothing() {
+        sut.store(new MemoryInput(Subject.of("agent", "ava"), new MemoryDomain("experience"),
+                                  TENANT, null, "ava old", Map.of(), null, null, null, null, null, null));
+        for (int i = 0; i < 450; i++) {
+            sut.store(new MemoryInput(Subject.of("agent", "ben"), new MemoryDomain("experience"),
+                                      TENANT, null, "ben " + i, Map.of(), null, null, null, null, null, null));
+        }
+        sut.store(new MemoryInput(Subject.of("agent", "ava"), new MemoryDomain("experience"),
+                                  TENANT, null, "ava new", Map.of(), null, null, null, null, null, null));
+        var newest = new MemoryScanRequest(TENANT, "experience", null, null, 2, null, null,
+                                           MemoryScanRequest.Order.NEWEST_FIRST);
+        // A backend with only the plain scan: the SPI default pages through it.
+        io.casehub.neocortex.memory.CaseMemoryStore plain = new io.casehub.neocortex.memory.CaseMemoryStore() {
+            @Override public String store(MemoryInput input) { return sut.store(input); }
+            @Override public java.util.List<io.casehub.neocortex.memory.Memory> query(io.casehub.neocortex.memory.MemoryQuery q) { return sut.query(q); }
+            @Override public int erase(io.casehub.neocortex.memory.EraseRequest r) { return sut.erase(r); }
+            @Override public java.util.List<io.casehub.neocortex.memory.Memory> scan(MemoryScanRequest r) { return sut.scan(r); }
+        };
+
+        for (var store : java.util.List.of(sut, plain)) {
+            assertEquals(java.util.List.of("ava new", "ava old"),
+                         store.scanSubject(newest, "ava").stream().map(io.casehub.neocortex.memory.Memory::text).toList());
+            assertEquals(java.util.List.of("ava old"),
+                         store.scanSubject(newest.withOrder(MemoryScanRequest.Order.OLDEST_FIRST).withCursor(null), "ava")
+                              .stream().limit(1).map(io.casehub.neocortex.memory.Memory::text).toList());
+        }
+        assertEquals(2, sut.scan(newest).size());
+        assertEquals("ava new", sut.scan(newest).get(0).text());
+        assertTrue(sut.scan(newest).get(1).text().startsWith("ben"), "the plain scan is unchanged");
+    }
 }

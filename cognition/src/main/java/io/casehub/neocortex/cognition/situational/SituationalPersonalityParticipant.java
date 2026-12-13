@@ -243,26 +243,11 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
 
         var nodes = store.nodesIn(peopleSg.get().id(), tenantId);
 
-        String targetNodeId = null;
-        for (var node : nodes) {
-            if (node.traits().contains("overlay")) {continue;}
-            if (targetAgentId.equals(node.property("agentId").orElse(null))) {
-                targetNodeId = node.id();
-                break;
-            }
-        }
-        if (targetNodeId == null) {return 0.0;}
-
-        for (var overlay : nodes) {
-            if (!overlay.traits().contains("overlay")) {continue;}
-            if (!agentId.equals(overlay.property(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID).orElse(null))) {
-                continue;
-            }
-            var sharedId = io.casehub.neocortex.mindmap.OverlayRef.sharedNodeId(overlay).orElse(null);
-            if (targetNodeId.equals(sharedId)) {
-                var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
-                return schema != null ? schema.powerAsymmetry() : 0.0;
-            }
+        // Found from the observer's side: several nodes may stand for one target (one per observer).
+        var overlay = io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver.overlayOf(nodes, agentId, targetAgentId);
+        if (overlay != null) {
+            var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
+            return schema != null ? schema.powerAsymmetry() : 0.0;
         }
         return 0.0;
     }

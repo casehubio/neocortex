@@ -21,8 +21,16 @@ public class GoalRelevanceModulationFactor implements ModulationFactor<Memory> {
     private final String tenantId;
     private volatile List<MindMapNode> activeGoals;
 
-    public GoalRelevanceModulationFactor(MindMapStore store, String tenantId) {
-        this.store = store;
+    /**
+     * Weights one agent's retrieval by the distance to that agent's active goals. Every read goes
+     * through the agent's view of the graph: its own goals and nodes, those shared with it, and those
+     * the host marked public. There is no form without an agent: over the whole tenant this factor
+     * would let every agent's goals weight every other agent's retrieval.
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    public GoalRelevanceModulationFactor(MindMapStore store, String tenantId, String agentId) {
+        java.util.Objects.requireNonNull(agentId, "agentId: goal relevance is one agent's; there is no tenant-wide form");
+        this.store = io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(store, agentId);
         this.tenantId = tenantId;
     }
 

@@ -56,7 +56,8 @@ public record AgentSnapshot(int formatVersion, String agentId, String tenantId, 
                             @Nullable DissonanceSnapshot dissonance,
                             @Nullable AnticipationSnapshot anticipation,
                             @Nullable InteractionSnapshot interaction,
-                            SocialBeliefs.@Nullable Saved social) {
+                            SocialBeliefs.@Nullable Saved social,
+                            @Nullable DomainActivationStateSnapshot domainActivation) {
 
     /** The format this code writes and the newest it can restore. */
     public static final int FORMAT_VERSION = 1;

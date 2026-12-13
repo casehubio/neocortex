@@ -116,7 +116,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
         String goalSgId = findGoalSubgraph(tenantId);
         if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         List<MindMapNode> activeGoals = goalNodes.stream()
                                                  .filter(n -> "active".equals(n.property("status").orElse(null)))
                                                  .toList();
@@ -279,5 +279,17 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
             }
         }
         return null;
+    }
+
+    /**
+     * The goal nodes this phase may write. A node marked {@code visibility=public} is read by all
+     * agents and written only by the host, so it is left out: this phase never expands, prunes,
+     * revises, re-prioritises or re-scores it.
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    private List<MindMapNode> writableGoals(String goalSgId, String tenantId) {
+        return store.nodesIn(goalSgId, tenantId).stream()
+                    .filter(n -> !io.casehub.neocortex.mindmap.NodeOwnership.isPublic(n))
+                    .toList();
     }
 }

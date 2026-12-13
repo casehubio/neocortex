@@ -45,15 +45,36 @@ class GoalRelevanceModulationFactorTest {
                 null, null, null, null, Set.of());
     }
 
+    /** Retrieval for one agent is weighted by that agent's goals (and public ones), never another's. */
+    @Test
+    void anotherAgentsGoal_doesNotWeightThisAgentsRetrieval() {
+        String bensGoal = store.addNode(NodeInput.of("Learn ML", goalSgId)
+                .withProperties(Map.of("status", "active", "agent-id", "ben")), TENANT);
+        String avasGoal = store.addNode(NodeInput.of("Learn to sail", goalSgId)
+                .withProperties(Map.of("status", "active", "agent-id", "ava")), TENANT);
+        String ml = store.addNode(NodeInput.of("ML-entity", conceptSgId)
+                .withProperties(Map.of("visibility", "public")), TENANT);
+        store.addEdge(EdgeInput.of(ml, bensGoal, "contributes-to"), TENANT);
+
+        // ava has a goal, and the entity is not within reach of it: ben's goal next to it does not count
+        assertThat(new GoalRelevanceModulationFactor(store, TENANT, "ava").apply(memory("ML-entity"), PROFILE))
+                .isEqualTo(0.0);
+        assertThat(new GoalRelevanceModulationFactor(store, TENANT, "ben").apply(memory("ML-entity"), PROFILE))
+                .isEqualTo(1.0);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> new GoalRelevanceModulationFactor(store, TENANT, null))
+                .isInstanceOf(NullPointerException.class);
+        assertThat(avasGoal).isNotNull();
+    }
+
     @Test
     void directEdge_returnsFullWeight() {
         String goalId = store.addNode(NodeInput.of("Learn ML", goalSgId)
-                .withProperties(Map.of("description", "learn ML", "status", "active")), TENANT);
+                .withProperties(Map.of("description", "learn ML", "status", "active", "agent-id", "ava")), TENANT);
         String entityId = store.addNode(NodeInput.of("ML-entity", conceptSgId)
-                .withProperties(Map.of()), TENANT);
+                .withProperties(Map.of("agent-id", "ava")), TENANT);
         store.addEdge(EdgeInput.of(entityId, goalId, "contributes-to"), TENANT);
 
-        var factor = new GoalRelevanceModulationFactor(store, TENANT);
+        var factor = new GoalRelevanceModulationFactor(store, TENANT, "ava");
         double weight = factor.apply(memory("ML-entity"), PROFILE);
         assertThat(weight).isEqualTo(1.0);
     }
@@ -61,15 +82,15 @@ class GoalRelevanceModulationFactorTest {
     @Test
     void twoEdgeProximity_returnsDecayedWeight() {
         String goalId = store.addNode(NodeInput.of("Learn ML", goalSgId)
-                .withProperties(Map.of("description", "learn ML", "status", "active")), TENANT);
+                .withProperties(Map.of("description", "learn ML", "status", "active", "agent-id", "ava")), TENANT);
         String bridgeId = store.addNode(NodeInput.of("Bridge", conceptSgId)
-                .withProperties(Map.of()), TENANT);
+                .withProperties(Map.of("agent-id", "ava")), TENANT);
         String entityId = store.addNode(NodeInput.of("Entity", conceptSgId)
-                .withProperties(Map.of()), TENANT);
+                .withProperties(Map.of("agent-id", "ava")), TENANT);
         store.addEdge(EdgeInput.of(bridgeId, goalId, "contributes-to"), TENANT);
         store.addEdge(EdgeInput.of(entityId, bridgeId, "enables"), TENANT);
 
-        var factor = new GoalRelevanceModulationFactor(store, TENANT);
+        var factor = new GoalRelevanceModulationFactor(store, TENANT, "ava");
         double weight = factor.apply(memory("Entity"), PROFILE);
         assertThat(weight).isEqualTo(0.7);
     }
@@ -77,9 +98,9 @@ class GoalRelevanceModulationFactorTest {
     @Test
     void noEntityNode_returnsNeutral() {
         store.addNode(NodeInput.of("Learn ML", goalSgId)
-                .withProperties(Map.of("description", "learn ML", "status", "active")), TENANT);
+                .withProperties(Map.of("description", "learn ML", "status", "active", "agent-id", "ava")), TENANT);
 
-        var factor = new GoalRelevanceModulationFactor(store, TENANT);
+        var factor = new GoalRelevanceModulationFactor(store, TENANT, "ava");
         double weight = factor.apply(memory("nonexistent"), PROFILE);
         assertThat(weight).isEqualTo(1.0);
     }
@@ -87,9 +108,9 @@ class GoalRelevanceModulationFactorTest {
     @Test
     void noActiveGoals_returnsNeutral() {
         store.addNode(NodeInput.of("Done goal", goalSgId)
-                .withProperties(Map.of("description", "done", "status", "completed")), TENANT);
+                .withProperties(Map.of("description", "done", "status", "completed", "agent-id", "ava")), TENANT);
 
-        var factor = new GoalRelevanceModulationFactor(store, TENANT);
+        var factor = new GoalRelevanceModulationFactor(store, TENANT, "ava");
         double weight = factor.apply(memory("some-entity"), PROFILE);
         assertThat(weight).isEqualTo(1.0);
     }
@@ -97,17 +118,17 @@ class GoalRelevanceModulationFactorTest {
     @Test
     void fourPlusEdges_returnsZero() {
         String goalId = store.addNode(NodeInput.of("Goal", goalSgId)
-                .withProperties(Map.of("description", "goal", "status", "active")), TENANT);
-        String n1 = store.addNode(NodeInput.of("N1", conceptSgId).withProperties(Map.of()), TENANT);
-        String n2 = store.addNode(NodeInput.of("N2", conceptSgId).withProperties(Map.of()), TENANT);
-        String n3 = store.addNode(NodeInput.of("N3", conceptSgId).withProperties(Map.of()), TENANT);
-        String entity = store.addNode(NodeInput.of("Far", conceptSgId).withProperties(Map.of()), TENANT);
+                .withProperties(Map.of("description", "goal", "status", "active", "agent-id", "ava")), TENANT);
+        String n1 = store.addNode(NodeInput.of("N1", conceptSgId).withProperties(Map.of("agent-id", "ava")), TENANT);
+        String n2 = store.addNode(NodeInput.of("N2", conceptSgId).withProperties(Map.of("agent-id", "ava")), TENANT);
+        String n3 = store.addNode(NodeInput.of("N3", conceptSgId).withProperties(Map.of("agent-id", "ava")), TENANT);
+        String entity = store.addNode(NodeInput.of("Far", conceptSgId).withProperties(Map.of("agent-id", "ava")), TENANT);
         store.addEdge(EdgeInput.of(n1, goalId, "enables"), TENANT);
         store.addEdge(EdgeInput.of(n2, n1, "enables"), TENANT);
         store.addEdge(EdgeInput.of(n3, n2, "enables"), TENANT);
         store.addEdge(EdgeInput.of(entity, n3, "enables"), TENANT);
 
-        var factor = new GoalRelevanceModulationFactor(store, TENANT);
+        var factor = new GoalRelevanceModulationFactor(store, TENANT, "ava");
         double weight = factor.apply(memory("Far"), PROFILE);
         assertThat(weight).isEqualTo(0.0);
     }

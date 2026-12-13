@@ -51,6 +51,41 @@ class CommunitySummaryPhaseTest {
         assertThat(summaryNodes.getFirst().property("memberCount")).hasValue("3");
     }
 
+    private void triangle(String subgraph, String[] names, String[] owners) {
+        String[] ids = new String[3];
+        for (int i = 0; i < 3; i++) {
+            ids[i] = store.addNode(NodeInput.of(names[i], subgraph)
+                .withProperties(java.util.Map.of("agent-id", owners[i])), "t1");
+        }
+        store.addEdge(EdgeInput.of(ids[0], ids[1], "knows"), "t1");
+        store.addEdge(EdgeInput.of(ids[1], ids[2], "knows"), "t1");
+        store.addEdge(EdgeInput.of(ids[0], ids[2], "knows"), "t1");
+    }
+
+    /**
+     * A summary names its members. It belongs to the agent whose nodes they all are; a summary of
+     * several agents' nodes has no owner (so no agent sees it), and none is ever public.
+     */
+    @Test
+    void aSummaryBelongsToTheAgentWhoseNodesItSummarises_andAMixedOneIsNobodys() {
+        String mixedSg = store.createSubgraph(new SubgraphInput("Mixed", SubgraphTypes.PERSON, null), "t1");
+        triangle(subgraphId, new String[]{"Alice", "Bob", "Carol"}, new String[]{"ava", "ava", "ava"});
+        triangle(mixedSg, new String[]{"Dan", "Eve", "Finn"}, new String[]{"ava", "ben", "ben"});
+
+        phase.run("t1", List.of());
+
+        var avas = store.nodesIn(subgraphId, "t1").stream().filter(n -> n.traits().contains("Summary")).toList();
+        var mixed = store.nodesIn(mixedSg, "t1").stream().filter(n -> n.traits().contains("Summary")).toList();
+        assertThat(avas).hasSize(1);
+        assertThat(mixed).hasSize(1);
+        assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(avas.getFirst(), "ava")).isTrue();
+        assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(avas.getFirst(), "ben")).isFalse();
+        for (String agent : List.of("ava", "ben")) {
+            assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(mixed.getFirst(), agent)).isFalse();
+        }
+        assertThat(io.casehub.neocortex.mindmap.NodeOwnership.isPublic(avas.getFirst())).isFalse();
+    }
+
     @Test
     void run_unchangedCluster_skipsSummary() {
         createTriangle("Alice", "Bob", "Carol");

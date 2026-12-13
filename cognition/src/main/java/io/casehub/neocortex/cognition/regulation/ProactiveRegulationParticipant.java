@@ -67,8 +67,11 @@ public final class ProactiveRegulationParticipant implements CognitionTickPartic
         var now = clock.instant();
 
         var nodes = mindMapStore.search(
+                // kind and owner are part of the query: the limit counts this agent's episodes only
                 MindMapQuery.of(context.tenantId(), 200)
-                            .withType(SubgraphTypes.COGNITIVE));
+                            .withType(SubgraphTypes.COGNITIVE)
+                            .withPropertyFilter("cognitiveKind", EmotionRegulationMindMapAdapter.COGNITIVE_KIND)
+                            .withPropertyFilter("agent-id", context.agentId()));
 
         List<DriveGoalProposal> avoidanceGoals = new ArrayList<>();
 

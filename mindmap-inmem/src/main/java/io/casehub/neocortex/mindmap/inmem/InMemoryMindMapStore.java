@@ -376,6 +376,27 @@ public class InMemoryMindMapStore implements MindMapStore,
 
     @Override
     public List<MindMapNode> search(MindMapQuery query) {
+        return search(query, n -> true);
+    }
+
+    /** The agent rule is applied with the other filters, before the limit. */
+    @Override
+    public List<MindMapNode> searchVisibleTo(MindMapQuery query, String agentId) {
+        java.util.Objects.requireNonNull(agentId, "agentId");
+        return search(query, n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId));
+    }
+
+    @Override
+    public Set<String> ownerIds(MindMapQuery query) {
+        var owners = new java.util.TreeSet<String>();
+        for (MindMapNode n : search(query.withLimit(Integer.MAX_VALUE), x -> true)) {
+            String owner = io.casehub.neocortex.mindmap.NodeOwnership.owner(n);
+            if (owner != null) {owners.add(owner);}
+        }
+        return owners;
+    }
+
+    private List<MindMapNode> search(MindMapQuery query, java.util.function.Predicate<MindMapNode> also) {
         Set<String> connectedByEdgeType = null;
         if (query.edgeType() != null) {
             String resolved = canonicalEdgeTypes.getOrDefault(query.edgeType().toLowerCase(), query.edgeType());
@@ -409,8 +430,9 @@ public class InMemoryMindMapStore implements MindMapStore,
                         return v != null && e.getValue().contains(v);
                     }))
                     .filter(n -> query.requiredProperties() == null || query.requiredProperties().stream().allMatch(k -> n.properties.containsKey(k)))
-                    .limit(query.limit())
                     .map(n -> (MindMapNode) n)
+                    .filter(also)
+                    .limit(query.limit())
                     .toList();
     }
 

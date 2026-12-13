@@ -71,7 +71,7 @@ public final class AgentScopedMindMapStore extends AbstractForwardingMindMapStor
         MindMapQuery byText = MindMapQuery.of(tenantId, 200).withText(nameOrAlias);
         if (subgraphId != null) byText = byText.withSubgraphId(subgraphId);
         MindMapNode shared = null;
-        for (MindMapNode candidate : delegate().search(byText)) {
+        for (MindMapNode candidate : search(byText)) {
             if (!nameOrAlias.equalsIgnoreCase(candidate.name()) || !visible(candidate)) continue;
             if (agentId != null && NodeOwnership.ownedBy(candidate, agentId)) return candidate;
             if (shared == null) shared = candidate;
@@ -108,6 +108,33 @@ public final class AgentScopedMindMapStore extends AbstractForwardingMindMapStor
 
     @Override
     public List<MindMapNode> search(MindMapQuery query) {
-        return delegate().search(query).stream().filter(this::visible).toList();
+        // For an agent the limit counts after the agent rule (the store's owner-aware query).
+        if (agentId != null) {return delegate().searchVisibleTo(query, agentId);}
+        return publicMatches(query, query.limit());
+    }
+
+    @Override
+    public List<MindMapNode> searchVisibleTo(MindMapQuery query, String otherAgentId) {
+        // What both this view's agent and the named agent may see.
+        return search(query.withLimit(Integer.MAX_VALUE)).stream()
+                .filter(n -> NodeOwnership.visibleTo(n, otherAgentId)).limit(query.limit()).toList();
+    }
+
+    @Override
+    public java.util.Set<String> ownerIds(MindMapQuery query) {
+        var owners = new java.util.TreeSet<String>();
+        for (MindMapNode n : search(query.withLimit(Integer.MAX_VALUE))) {
+            String owner = NodeOwnership.owner(n);
+            if (owner != null) {owners.add(owner);}
+        }
+        return owners;
+    }
+
+    /** Public nodes matching the query, the limit counted after the public rule. */
+    private List<MindMapNode> publicMatches(MindMapQuery query, int want) {
+        return delegate().search(query.withPropertyFilter(
+                io.casehub.neocortex.cognitive.AgentVisibility.PROPERTY,
+                io.casehub.neocortex.cognitive.AgentVisibility.PUBLIC).withLimit(want)).stream()
+                .filter(this::visible).toList();
     }
 }

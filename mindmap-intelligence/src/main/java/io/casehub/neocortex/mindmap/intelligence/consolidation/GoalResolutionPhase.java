@@ -107,7 +107,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         String goalSgId = findGoalSubgraph(tenantId);
         if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         if (goalNodes.isEmpty()) {return PhaseOutcome.ZERO;}
 
         prune(goalNodes, tenantId);
@@ -157,7 +157,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     private void expand(String tenantId, String goalSgId) {
         if (decomposer == null) {return;}
 
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         for (MindMapNode node : goalNodes) {
             String resolution = node.property("resolution").orElse("low");
             if ("high".equals(resolution)) {continue;}
@@ -224,7 +224,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     }
 
     private void merge(String tenantId, String goalSgId) {
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         if (goalNodes.size() <= 1) {return;}
 
         Map<String, List<String>> parentsByChild = new HashMap<>();
@@ -314,7 +314,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
 
 
     private void revise(String tenantId, String goalSgId) {
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
 
         for (MindMapNode node : goalNodes) {
             if (!"blocked".equals(node.property("status").orElse(null))) continue;
@@ -348,7 +348,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     }
 
     private void detectAndBreakCycles(String tenantId, String goalSgId) {
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
         Map<String, List<MindMapEdge>> outgoingBySource = new HashMap<>();
 
         for (MindMapNode node : goalNodes) {
@@ -389,7 +389,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
     private void sync(String tenantId, String goalSgId) {
         if (lifecycleProvider == null) return;
 
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
 
         Map<String, List<MindMapNode>> byAgent = new HashMap<>();
         for (MindMapNode node : goalNodes) {
@@ -434,7 +434,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
 
 
     private void computeProgress(String tenantId, String goalSgId) {
-        List<MindMapNode> goalNodes = store.nodesIn(goalSgId, tenantId);
+        List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
 
         Map<String, MindMapNode>  nodeMap     = new HashMap<>();
         Map<String, List<String>> childrenMap = new HashMap<>();
@@ -506,5 +506,17 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             }
         }
         return null;
+    }
+
+    /**
+     * The goal nodes this phase may write. A node marked {@code visibility=public} is read by all
+     * agents and written only by the host, so it is left out: this phase never expands, prunes,
+     * revises, re-prioritises or re-scores it.
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    private List<MindMapNode> writableGoals(String goalSgId, String tenantId) {
+        return store.nodesIn(goalSgId, tenantId).stream()
+                    .filter(n -> !io.casehub.neocortex.mindmap.NodeOwnership.isPublic(n))
+                    .toList();
     }
 }

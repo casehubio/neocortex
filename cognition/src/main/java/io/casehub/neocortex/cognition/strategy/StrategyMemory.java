@@ -60,7 +60,7 @@ public class StrategyMemory {
         var query = CbrQuery.of(tenantId, domain, Path.root(), engagementCaseType,
                         Map.of("subjectId", FeatureValue.string(subjectId)), 50)
                 .withMinSimilarity(0.0);
-        var results = cbrStore.retrieveSimilar(query, CbrRecord.class);
+        var results = cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId);
         var insights = new ArrayList<String>();
         for (var scored : results) {
             if (!agentId.equals(scored.cbrRecord().producerAgentId())) continue;
@@ -127,7 +127,7 @@ public class StrategyMemory {
                                 Map.of(), io.casehub.neocortex.cognition.memory.StateRecords.READ_BOUND)
                             .withMinSimilarity(0.0);
         int erased = 0;
-        for (var s : cbrStore.retrieveSimilar(query, CbrRecord.class)) {
+        for (var s : cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId)) {
             // A record without a caseId cannot be erased on its own (a null caseId erases all of the agent's).
             if (s.caseId() == null || !agentId.equals(s.cbrRecord().producerAgentId())) {continue;}
             double ts = numberVal(s.cbrRecord().features(), "conversationTimestamp", Double.NaN);
@@ -153,7 +153,7 @@ public class StrategyMemory {
         var query = CbrQuery.of(tenantId, domain, Path.root(), engagementCaseType,
                                 Map.of(), 1000)
                             .withMinSimilarity(0.0);
-        return (int) cbrStore.retrieveSimilar(query, CbrRecord.class).stream()
+        return (int) cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId).stream()
                              .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                              .count();
     }
@@ -162,7 +162,7 @@ public class StrategyMemory {
         var query = CbrQuery.of(tenantId, domain, Path.root(), engagementCaseType,
                                 Map.of(), limit)
                             .withMinSimilarity(0.0);
-        var results = cbrStore.retrieveSimilar(query, CbrRecord.class);
+        var results = cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId);
         return results.stream()
                       .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                       .map(s -> toEvidence(s.cbrRecord(), agentId, tenantId))
@@ -189,7 +189,7 @@ public class StrategyMemory {
                                 Map.of(), Math.max(limit, limit * AGENT_FILTER_OVERFETCH))
                             .withMinSimilarity(0.0);
         var cutoff = horizon != null ? now.minus(horizon) : null;
-        return cbrStore.retrieveSimilar(query, CbrRecord.class).stream()
+        return cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId).stream()
                        .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                        .map(s -> toEvidence(s.cbrRecord(), agentId, tenantId))
                        .filter(e -> cutoff == null || e.recordedAt() == null
@@ -251,7 +251,7 @@ public class StrategyMemory {
         var query = CbrQuery.of(tenantId, domain, Path.root(), caseType,
                         Map.of(), io.casehub.neocortex.cognition.memory.StateRecords.READ_BOUND)
                 .withMinSimilarity(0.0);
-        var results = cbrStore.retrieveSimilar(query, CbrRecord.class);
+        var results = cbrStore.retrieveSimilarProducedBy(query, CbrRecord.class, agentId);
         for (var scored : results) {
             if (agentId.equals(scored.cbrRecord().producerAgentId())) {
                 cbrStore.erase(new EraseRequest(agentId, domain, tenantId,

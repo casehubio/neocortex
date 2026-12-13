@@ -45,6 +45,12 @@ public record MindMapQuery(
                                 null, null, false, null, null, null, limit, null, null, null, null);
     }
 
+    public MindMapQuery withLimit(int limit) {
+        return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
+                                minConfidence, confidenceOrigin, includeSuperseded,
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
+    }
+
     public MindMapQuery withSubgraphId(String subgraphId) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,

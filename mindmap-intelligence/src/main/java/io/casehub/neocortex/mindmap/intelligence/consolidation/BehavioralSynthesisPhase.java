@@ -465,15 +465,22 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
     }
 
+    /**
+     * Graduated nodes still to learn from, read agent by agent: the read limit and the pass budget
+     * ({@code maxPerPass}) each count per agent, so one agent's backlog does not hold up another's.
+     */
     private List<MindMapNode> findUnprocessedGraduated(String tenantId) {
-        return store.search(
-                MindMapQuery.of(tenantId, 2000)
-                            .withType(SubgraphTypes.COGNITIVE)
-                            .withRequiredProperty("source-memory-id"))
-                        .stream()
-                        .filter(n -> unlearnedObservations(n) > 0)
-                        .limit(maxPerPass)
-                        .toList();
+        MindMapQuery query = MindMapQuery.of(tenantId, 2000)
+                                         .withType(SubgraphTypes.COGNITIVE)
+                                         .withRequiredProperty("source-memory-id");
+        List<MindMapNode> result = new ArrayList<>();
+        for (String agentId : store.ownerIds(query.withRequiredProperty("agent-id"))) {
+            store.search(query.withPropertyFilter("agent-id", agentId)).stream()
+                 .filter(n -> unlearnedObservations(n) > 0)
+                 .limit(maxPerPass)
+                 .forEach(result::add);
+        }
+        return result;
     }
 
     private void createOrStrengthenAttractor(String tenantId,

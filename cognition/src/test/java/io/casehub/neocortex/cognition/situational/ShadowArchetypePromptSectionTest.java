@@ -151,4 +151,31 @@ class ShadowArchetypePromptSectionTest {
         assertThat(result).contains("current reality");
     }
 
+
+    /** Two agents: the node another agent keeps about this one never supplies this agent's archetype. */
+    @Test
+    void anotherAgentsPrivateNodeAboutThisAgent_neverSuppliesItsArchetype() {
+        var snapshot = new PipelineTrace.SituationalPersonalitySnapshot(
+                Map.of("STRESS", 0.72), "STRESS", null,
+                Map.of("anxiousness", 0.15, "emotional-lability", 0.12), 3);
+        var bare = new InMemoryMindMapStore();
+        bare.createSubgraph(new SubgraphInput("Person", SubgraphTypes.PERSON, null), "t1");
+        var withBens = new InMemoryMindMapStore();
+        var sg = withBens.createSubgraph(new SubgraphInput("Person", SubgraphTypes.PERSON, null), "t1");
+        withBens.addNode(NodeInput.of("agent-1", sg).withProperties(
+                Map.of("agentId", "agent-1", "agent-id", "ben", "archetype-1-family", "creator")), "t1");
+        var withOwn = new InMemoryMindMapStore();
+        var sg2 = withOwn.createSubgraph(new SubgraphInput("Person", SubgraphTypes.PERSON, null), "t1");
+        withOwn.addNode(NodeInput.of("agent-1", sg2).withProperties(
+                Map.of("agent-id", "agent-1", "archetype-1-family", "creator")), "t1");
+
+        var ctx = new CognitionRenderContext("agent-1", "t1", null, List.of());
+        java.util.function.Function<InMemoryMindMapStore, String> render = store -> new ShadowArchetypePromptSection(
+                (a, t) -> Optional.of(snapshot), store, ShadowFrameConfig.defaults(),
+                (agentId, tenantId, mode) -> Set.of("anxiousness")).render(ctx);
+
+        assertThat(render.apply(withOwn)).as("the fixture: an archetype changes the text")
+                .isNotEqualTo(render.apply(bare));
+        assertThat(render.apply(withBens)).isEqualTo(render.apply(bare));
+    }
 }

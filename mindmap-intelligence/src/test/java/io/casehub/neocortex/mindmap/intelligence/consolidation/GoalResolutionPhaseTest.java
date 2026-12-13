@@ -278,6 +278,21 @@ class GoalResolutionPhaseTest {
     }
 
     @Test
+    void aPublicGoal_isNeverExpandedOrRewritten_onlyTheHostWritesPublicContent() {
+        Map<String, String> props = Map.of("description", "ship the MVP", "status", "active",
+                "urgency", "0.9", "resolution", "low", "visibility", "public");
+        String parentId = store.addNode(NodeInput.of("Ship MVP", goalSubgraphId).withProperties(props), TENANT);
+        CognitiveGoalDecomposer decomposer = (desc, ctx, tid) -> new GoalDecompositionResult(
+                List.of(new GoalDecompositionResult.SubGoal("write tests", "short", Map.of())),
+                List.of(new GoalDecompositionResult.GoalRelationship("ship the MVP", "write tests", "decomposes-into")));
+
+        phase(decomposer, (agentId, tid) -> Map.of()).run(TENANT, List.of());
+
+        assertThat(store.getNode(parentId, TENANT).properties()).isEqualTo(props);
+        assertThat(store.nodesIn(goalSubgraphId, TENANT)).hasSize(1);
+    }
+
+    @Test
     void expand_decomposesApproachingGoal() {
         String parentId = store.addNode(NodeInput.of("Ship MVP", goalSubgraphId)
                                                  .withProperties(Map.of("description", "ship the MVP",

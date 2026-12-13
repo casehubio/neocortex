@@ -114,7 +114,10 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
     private String resolveDominantAttractor(String agentId, String tenantId) {
         var nodes = store.search(
                 io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
-                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.BEHAVIORAL));
+                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.BEHAVIORAL)
+                                                         // the owner is part of the query: the limit counts this agent's nodes only
+                                                         .withTraits(java.util.Set.of("CapsGenerated"))
+                                                         .withPropertyFilter("agent-id", agentId));
         return nodes.stream()
                     .filter(n -> n.traits().contains("CapsGenerated"))
                     .filter(n -> agentId.equals(n.properties().get("agent-id")))

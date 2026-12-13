@@ -52,6 +52,21 @@ class BehavioralPromptSectionTest {
     }
 
     @Test
+    void anotherAgentsVolumeOfAttractors_doesNotHideThisAgentsOwn() {
+        var sgId = store.createSubgraph(new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("completionism", sgId).withTraits(Set.of("CapsGenerated"))
+            .withProperties(Map.of("caps-node-id", "completionism", "category", "achievement", "strength", "0.9",
+                                   "agent-id", "agent1", "source-count", "3")), "t1");
+        for (int i = 0; i < 3000; i++) {
+            store.addNode(NodeInput.of("other-" + i, sgId).withTraits(Set.of("CapsGenerated"))
+                .withProperties(Map.of("caps-node-id", "other", "category", "achievement", "strength", "0.9",
+                                       "agent-id", "agent2", "source-count", "3")), "t1");
+        }
+
+        assertThat(section.render(context)).isNotNull().containsIgnoringCase("completionism");
+    }
+
+    @Test
     void returnsNullWhenNoAttractors() {
         assertThat(section.render(context)).isNull();
     }

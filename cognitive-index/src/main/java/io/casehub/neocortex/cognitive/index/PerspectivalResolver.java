@@ -40,8 +40,18 @@ class PerspectivalResolver {
         return mindMapStore.search(query);
     }
 
+    /**
+     * One observer's overlays. The observer is part of the query (both stored forms of the id), so the
+     * limit counts this observer's overlays only: another observer's volume cannot hide them.
+     */
+    List<MindMapNode> loadOverlaysOf(String tenantId, String observer) {
+        return mindMapStore.search(MindMapQuery.of(tenantId, 1000)
+                .withTraits(Set.of("overlay"))
+                .withPropertyIn(OverlayRef.AGENT_ID, Set.of(observer, "agent:" + observer)));
+    }
+
     private Map<String, MindMapNode> loadOverlays(String tenantId, PrincipalId principal) {
-        List<MindMapNode> allOverlays = loadAllOverlays(tenantId);
+        List<MindMapNode> allOverlays = loadOverlaysOf(tenantId, observerKey(principal));
 
         Map<String, MindMapNode> map = new HashMap<>();
         for (MindMapNode node : allOverlays) {

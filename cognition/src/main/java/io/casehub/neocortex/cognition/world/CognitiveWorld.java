@@ -212,6 +212,6 @@ public final class CognitiveWorld {
     private AgentSnapshot emptyAgent(String agentId, WorldSnapshot snapshot) {
         return new AgentSnapshot(AgentSnapshot.FORMAT_VERSION, agentId, tenantId, snapshot.takenAt(),
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null);
+                null, null, null, null, null, null);
     }
 }

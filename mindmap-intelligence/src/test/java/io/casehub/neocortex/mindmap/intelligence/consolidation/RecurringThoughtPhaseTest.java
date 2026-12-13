@@ -86,6 +86,49 @@ class RecurringThoughtPhaseTest {
         assertThat(phase.signals()).isEmpty();
     }
 
+    private void experiences(String agentId, String topicName, int count) {
+        for (int i = 0; i < count; i++) {
+            memoryStore.store(MemoryInput.of(Subject.of("agent", agentId), ExperienceEvents.DOMAIN, TENANT, "Observation about " + topicName + " iteration " + i).withAttributes(Map.of("event-type", "observation", "subject", topicName)));
+        }
+    }
+
+    private String darkThought(String sgId, String name, String agentId) {
+        return mindMapStore.addNode(NodeInput.of(name, sgId).withConfidence(Confidence.stated(0.3, Instant.now())).withPleasure(-0.7).withArousal(0.8).withProperty("agent-id", agentId), TENANT);
+    }
+
+    /** Two agents each brood on a node of the same name: each is assessed on its own node. */
+    @Test
+    void twoAgentsWithASameNamedTopic_areEachAssessedOnTheirOwnNode() {
+        String sgId = mindMapStore.createSubgraph(new SubgraphInput("cognitive", SubgraphTypes.CONCEPT, null), TENANT);
+        String bens = darkThought(sgId, "dark-thought", "ben");
+        String avas = darkThought(sgId, "dark-thought", "ava");
+        experiences("ben", "dark-thought", 8);
+        experiences("ava", "dark-thought", 8);
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.getAssessments("ava", TENANT)).extracting(a -> a.topicNodeId()).containsExactly(avas);
+        assertThat(phase.getAssessments("ben", TENANT)).extracting(a -> a.topicNodeId()).containsExactly(bens);
+    }
+
+    /** Another agent's volume of matching nodes and of experiences does not hide the agent's own topic. */
+    @Test
+    void anotherAgentsVolume_doesNotHideTheAgentsOwnTopic() {
+        String sgId = mindMapStore.createSubgraph(new SubgraphInput("cognitive", SubgraphTypes.CONCEPT, null), TENANT);
+        String avas = darkThought(sgId, "dark-thought", "ava");
+        experiences("ava", "dark-thought", 8);
+        // more same-text nodes of ben's than the topic lookup reads, more of ben's nodes than agent
+        // discovery reads, and more later experiences of ben's than the experience read
+        for (int i = 0; i < 12000; i++) {darkThought(sgId, "dark-thought " + i, "ben");}
+        experiences("ben", "something else", 450);
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.getAssessments("ava", TENANT)).extracting(a -> a.topicNodeId()).containsExactly(avas);
+    }
+
     private void addExperienceMemories(String topicName, int count) {
         for (int i = 0; i < count; i++) {
             memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-1"), ExperienceEvents.DOMAIN, TENANT, "Observation about " + topicName + " iteration " + i).withAttributes(Map.of("event-type", "observation", "subject", topicName)));

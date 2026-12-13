@@ -246,8 +246,11 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     @Override
     public @Nullable String render(CognitionRenderContext context) {
         var tendencyNodes = mindMapStore.search(
+                                             // the owner is part of the query: the limit counts this agent's nodes only
                                              MindMapQuery.of(context.tenantId(), 100)
-                                                         .withType(SubgraphTypes.BEHAVIORAL))
+                                                         .withType(SubgraphTypes.BEHAVIORAL)
+                                                         .withTraits(java.util.Set.of("CapsGenerated"))
+                                                         .withPropertyFilter("agent-id", context.agentId()))
                                      .stream()
                                      .filter(n -> n.traits().contains("CapsGenerated"))
                                      .filter(n -> context.agentId().equals(n.property("agent-id").orElse(null)))

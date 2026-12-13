@@ -100,6 +100,17 @@ public class InMemoryCbrRecordStore implements CbrRecordStore,
         return store(cbrRecord, caseType, subject.id(), domain, tenantId, caseId, scope);
     }
 
+    /** One pass: every match is scored, the producer rule applied, then {@code topK}. */
+    @Override
+    public <C extends CbrRecord> List<CbrMatch<C>> retrieveSimilarProducedBy(
+            CbrQuery query, Class<C> caseClass, String producerAgentId) {
+        java.util.Objects.requireNonNull(producerAgentId, "producerAgentId");
+        return retrieveSimilar(query.withTopK(Integer.MAX_VALUE), caseClass).stream()
+                .filter(m -> producerAgentId.equals(m.cbrRecord().producerAgentId()))
+                .limit(query.topK())
+                .toList();
+    }
+
     @Override
     @SuppressWarnings("unchecked")
     public <C extends CbrRecord> List<CbrMatch<C>> retrieveSimilar(CbrQuery query, Class<C> caseClass) {

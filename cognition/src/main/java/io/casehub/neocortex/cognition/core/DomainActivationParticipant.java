@@ -52,8 +52,9 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
     /**
      * When each agent's picture was last computed, and the picture itself, by agent and tenant. The picture
      * is one agent's own (which of its domains move together), so nothing here is shared between agents.
-     * Neither map is in the agent save point: a restored agent recomputes its picture from the stores on
-     * its first tick after the restore (the gate below starts empty).
+     * Both are in the agent save point ({@link #snapshot} / {@link #restore}): the picture is computed
+     * only after a consolidation, over a window ending at that moment, so it cannot be recomputed
+     * identically later.
      */
     private final Map<String, Instant> lastComputedAt = new ConcurrentHashMap<>();
     private final Map<String, DomainActivationSnapshot> snapshots = new ConcurrentHashMap<>();
@@ -107,6 +108,29 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
     /** The cross-domain picture last computed for this agent in this tenant, or null. */
     public @Nullable DomainActivationSnapshot lastSnapshot(String agentId, String tenantId) {
         return snapshots.get(key(agentId, tenantId));
+    }
+
+    /** What is held for this agent in this tenant, for the agent save point; null when nothing is. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable DomainActivationStateSnapshot snapshot(
+            String agentId, String tenantId) {
+        String key = key(agentId, tenantId);
+        Instant computedAt = lastComputedAt.get(key);
+        DomainActivationSnapshot picture = snapshots.get(key);
+        if (computedAt == null && picture == null) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.DomainActivationStateSnapshot(computedAt,
+                io.casehub.neocortex.cognition.snapshot.DomainActivationStateSnapshot.pictureOf(picture));
+    }
+
+    /** Replaces what is held for this agent in this tenant; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable DomainActivationStateSnapshot saved) {
+        String key = key(agentId, tenantId);
+        lastComputedAt.remove(key);
+        snapshots.remove(key);
+        if (saved == null) {return;}
+        if (saved.lastComputedAt() != null) {lastComputedAt.put(key, saved.lastComputedAt());}
+        DomainActivationSnapshot picture = saved.livePicture();
+        if (picture != null) {snapshots.put(key, picture);}
     }
 
     private DomainActivationSnapshot computeCascade(CognitionTickContext context,

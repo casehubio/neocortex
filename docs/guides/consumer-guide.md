@@ -698,14 +698,27 @@ What this means for what you write:
 |---|---|
 | A goal for one character (a rule-given aim, a goal you adopt for it) | `agent-id` = that agent. `core.goals().registerGoals(...)` plus the drive-goal bridge does this for you. |
 | A goal or aim every character has (the rules of the game) | `visibility=public` on the goal node. |
-| The cast: one person node per character, places, organisations, dated events everyone knows about | `visibility=public`. A dated event for one character only: `agent-id`. `RelationalSchemaWriter` (called by `recordInteraction`) marks the person nodes it creates public. |
+| The cast: one person node per character, places, organisations, dated events everyone knows about | `visibility=public`. A dated event for one character only: `agent-id`. Seed the cast yourself: `RelationalSchemaWriter` (called by `recordInteraction`) refers to a public person node when you seeded one and otherwise creates the observing agent's own private node for that person; it never creates public content. |
 | What one character thinks of another | nothing: the core writes it as an overlay keyed by the observing agent's bare id (`OverlayRef.AGENT_ID`); if you write overlays yourself, use the bare id, not `agent:<id>`. |
 | A character's own nodes (beliefs, drive nodes, anything in `cognitive-<agentId>`) | `agent-id` = that agent. Name each agent's cognitive subgraph `cognitive-<agentId>`. |
 | A memory of an experience, a relationship event, a mood | the agent's principal. `RelationshipEvents.toMemoryInput` and `AffectEvents.toMemoryInput(..., principal)` set it; for `ExperienceEvents` store the memory under the agent's own subject (`Subject.of("agent", id)`) and add `.withPrincipalId(PrincipalId.agent(id))`. |
 | A relationship memory | the attribute `other-agent` = the other party. Only the observer's own memories that name the target move its trust, intimacy, role and familiarity toward that target. |
 | A fact every character may be told | a memory with the attribute `visibility=public`. |
 | Imported backstory (`memory-seeding`) | nothing for memories and goals: the importers own them by the agent the import is for. The entity nodes an import creates (people, places, organisations) have no owner: mark the ones the character should know as `visibility=public`, or give them `agent-id`, after the import. |
-| Extraction (`MindMapExtractor.apply(parsed, tenantId, principal)`) | pass the agent's principal. The extraction then reads and updates only that agent's nodes, creates the agent's own node when a same-named node belongs to someone else, and refers to public nodes without rewriting them. With no principal it is a tenant-level extraction over the whole graph. |
+| Extraction (`MindMapExtractor.parse(text, tenantId, recentEntityNames, principal)` then `apply(parsed, tenantId, principal)`) | pass the agent's principal to both. The context given to the extraction model is then only what that agent may see; the three-argument `parse` is for host or tenant-level extraction and puts the whole tenant's graph in the prompt. The extraction then reads and updates only that agent's nodes, creates the agent's own node when a same-named node belongs to someone else, and refers to public nodes without rewriting them. With no principal it is a tenant-level extraction over the whole graph. |
+
+**Public content is read by all agents and written only by you.** No agent path enriches, rewrites, re-prioritises, expands, merges or retires a public node:
+
+- The drive-goal bridge matches a public goal for reference only. Whether an agent has adopted or abandoned it is kept in that agent's own bridge state (in the save point); the node stays as you wrote it and stays active for everyone else. To retire a public goal, change the node yourself.
+- Goal resolution, goal prioritisation and merge detection skip public nodes. Give a public goal the `priority`, `importance` and sub-goals you want it to have.
+- A community summary belongs to the agent whose nodes it summarises; a summary of nodes of more than one owner has no owner and is seen by nobody. Summaries are never public.
+- Edge inference runs agent by agent over that agent's own experiences and visible nodes (one model call per agent) and adds an edge only when the agent owns at least one end.
+- Consolidation artifacts that name no agent (merge performed, merge flagged, curiosity question, community summary created) are delivered to no agent.
+- `GoalRelevanceModulationFactor` needs an agent: `new GoalRelevanceModulationFactor(store, tenantId, agentId)`. The factory builds it per agent and leaves it out for a context with no agent.
+
+**Store backends.** `MindMapStore.searchVisibleTo(query, agentId)` and `ownerIds(query)`, `CaseMemoryStore.scanSubject(request, subjectId)` and `CbrRecordRetrieval.retrieveSimilarProducedBy(query, type, agentId)` count their limit after the owner rule, so another agent's volume cannot hide an agent's own content. They have default implementations that are correct on any backend (they re-query or page through the plain methods); the in-memory stores override them. A custom backend should override them with a native owner filter for speed. `search`, `scan` and `retrieveSimilar` are unchanged for tenant-level callers.
+
+**Save point.** `AgentSnapshot` now carries the domain-activation picture and its gate (`domainActivation`, null when the participant is off or has not computed yet). Snapshots written before this field restore with it null.
 
 `TwoAgentPrivacyFlowTest` (same folder as `PipelineFlowTest`) is the worked example: two characters in one tenant, private and ownerless content on one side, and a check that none of it appears in the other's prompt.
 

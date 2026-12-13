@@ -46,7 +46,7 @@ public class ExtractionRequestedObserver {
         }
         try {
             var parsed = extractor.parse(
-                    event.cleanedText(), event.tenantId(), event.recentEntityNames());
+                    event.cleanedText(), event.tenantId(), event.recentEntityNames(), event.principalId());
 
             if (parsed == null) {return;}
 

@@ -244,6 +244,22 @@ class RecurringThoughtScorerTest {
         assertThat(scorer.scoreActionTendency("agent-2", TENANT)).isEqualTo(0.0);
     }
 
+    @Test
+    void actionTendency_isNotHiddenByAnotherAgentsVolumeOfAttractors() {
+        String behavioral = mindMapStore.createSubgraph(
+                new SubgraphInput("behavioral", SubgraphTypes.BEHAVIORAL, null), TENANT);
+        mindMapStore.addNode(NodeInput.of("withdraw-social_threat", behavioral)
+                .withTraits(java.util.Set.of("CapsGenerated"))
+                .withProperties(Map.of("caps-node-id", "withdraw", "strength", "0.8", "agent-id", "agent-1")), TENANT);
+        for (int i = 0; i < 4000; i++) {
+            mindMapStore.addNode(NodeInput.of("approach-" + i, behavioral)
+                    .withTraits(java.util.Set.of("CapsGenerated"))
+                    .withProperties(Map.of("caps-node-id", "approach", "strength", "0.9", "agent-id", "agent-2")), TENANT);
+        }
+
+        assertThat(scorer.scoreActionTendency("agent-1", TENANT)).isEqualTo(1.0);
+    }
+
     private void addExperienceMemories(String agentId, String topicName, int count) {
         for (int i = 0; i < count; i++) {
             memoryStore.store(MemoryInput.of(

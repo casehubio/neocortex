@@ -540,7 +540,7 @@ class AgentSnapshotTest {
                 s.core(), s.mood(), s.drives(), s.curiosity(), s.appraisal(), s.regulation(), s.pool(),
                 s.mentalModel(), s.userModel(), s.strategy(), s.goals(), s.goalBridge(), s.cognitiveGoals(),
                 s.gutFeeling(), s.searchBudget(), s.situational(), s.subThoughts(), s.dissonance(),
-                s.anticipation(), s.interaction(), s.social());
+                s.anticipation(), s.interaction(), s.social(), s.domainActivation());
         assertThatThrownBy(() -> new Rig().core.restore(newer))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("format version " + (AgentSnapshot.FORMAT_VERSION + 1))
@@ -662,6 +662,7 @@ class AgentSnapshotTest {
                 "StrategyLearningOrchestrator.states", "StrategyLearningOrchestrator.lastTickTimes",
                 "GoalProposalOrchestrator.states", "GoalProposalOrchestrator.lastTickTimes",
                 "DriveGoalBridgeParticipant.states",
+                "DomainActivationParticipant.lastComputedAt", "DomainActivationParticipant.snapshots",
                 "CognitiveGoalOrchestrator.lastSurfacedTimestamps",
                 "GutFeelingParticipant.results", "GutFeelingParticipant.lastTickTimes",
                 "SearchBudgetTickParticipant.results", "SearchBudgetTickParticipant.lastTickTimes",
@@ -706,8 +707,6 @@ class AgentSnapshotTest {
                 Map.entry("InnerLifeOrchestrator.agentStates", "host-driven (tick() does not call it); its event buffer holds arbitrary LevelEvent payloads"),
                 Map.entry("InnerLifeOrchestrator.lastTickTimes", "goes with the inner-life state above"),
                 Map.entry("InnerLifeOrchestrator.tickLocks", "locks"),
-                Map.entry("DomainActivationParticipant.lastComputedAt", "per agent and tenant; starts empty after a restore, so the picture below is recomputed on the first tick"),
-                Map.entry("DomainActivationParticipant.snapshots", "each agent's cross-domain picture; recomputed from the stores on the first tick after a restore (window ends at that tick, not at the last consolidation)"),
                 Map.entry("CognitionCore.coldStartChecked", "runtime-only dedup; re-checks on restore are idempotent"));
 
         var unaccounted = new TreeSet<String>();

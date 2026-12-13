@@ -157,18 +157,23 @@ public class CognitiveProfile {
             return Map.of();
         }
 
-        MindMapNode sharedNode = resolveNode(query);
+        String viewerId = viewerAgentId(viewer);
+        MindMapNode sharedNode = resolveNode(query, viewerId);
         if (sharedNode == null) {
             return Map.of();
         }
-        String viewerId = viewerAgentId(viewer);
         if (viewerId != null && !NodeOwnership.visibleTo(sharedNode, viewerId)) {
             return Map.of();
         }
 
-        List<MindMapNode> allOverlays = perspectivalResolver != null
-                                        ? perspectivalResolver.loadAllOverlays(query.tenantId())
-                                        : List.of();
+        // Read observer by observer: one observer's volume of overlays cannot hide another's.
+        List<MindMapNode> allOverlays = new java.util.ArrayList<>();
+        if (perspectivalResolver != null) {
+            for (PrincipalId agent : agents) {
+                allOverlays.addAll(perspectivalResolver.loadOverlaysOf(
+                        query.tenantId(), PerspectivalResolver.observerKey(agent)));
+            }
+        }
 
         Map<String, MindMapNode> overlaysByAgent = new HashMap<>();
         for (MindMapNode overlay : allOverlays) {
@@ -259,12 +264,23 @@ public class CognitiveProfile {
     }
 
     private MindMapNode resolveNode(CognitiveProfileQuery query) {
+        return resolveNode(query, viewerAgentId(query.asSeenBy()));
+    }
+
+    /**
+     * Resolves the queried node. With a viewer, a name is resolved among the nodes that agent may see
+     * (its own before a public one): two agents may each hold a node of the same name, and the store's
+     * own name lookup would return whichever was stored first.
+     */
+    private MindMapNode resolveNode(CognitiveProfileQuery query, String viewer) {
         try {
             if (query.nodeId() != null) {
                 return mindMapStore.getNode(query.nodeId(), query.tenantId());
-            } else {
-                return mindMapStore.resolveNode(query.entityName(), query.subgraphId(), query.tenantId());
             }
+            MindMapStore lookup = viewer != null
+                    ? io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(mindMapStore, viewer)
+                    : mindMapStore;
+            return lookup.resolveNode(query.entityName(), query.subgraphId(), query.tenantId());
         } catch (RuntimeException e) {
             return null;
         }

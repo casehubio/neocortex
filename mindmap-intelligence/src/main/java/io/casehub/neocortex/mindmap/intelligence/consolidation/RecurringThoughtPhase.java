@@ -96,10 +96,7 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
 
         RecurringThoughtConfig defaultConfig = RecurringThoughtConfig.defaults();
 
-        Map<String, List<MindMapNode>> byAgent = discoverAgents(mindMapStore, tenantId);
-
-        for (var entry : byAgent.entrySet()) {
-            String agentId = entry.getKey();
+        for (String agentId : discoverAgents(mindMapStore, tenantId)) {
             RecurringThoughtConfig config = resolveConfig(registry, tenantId, agentId, defaultConfig);
 
             Set<String> topicNodeIds = resolveTopics(memoryStore, mindMapStore, agentId, tenantId, config);
@@ -139,22 +136,21 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
         return cache.getOrDefault(agentId + ":" + tenantId, List.of());
     }
 
-    private Map<String, List<MindMapNode>> discoverAgents(MindMapStore store, String tenantId) {
-        return store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 2000)
-                        .withRequiredProperty("agent-id"))
-                .stream()
-                .collect(Collectors.groupingBy(n -> n.property("agent-id").orElseThrow()));
+    /** Every agent that owns a node, however many nodes the others hold (the store's owner query). */
+    private Set<String> discoverAgents(MindMapStore store, String tenantId) {
+        return store.ownerIds(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 2000)
+                                                                       .withRequiredProperty("agent-id"));
     }
 
     private Set<String> resolveTopics(CaseMemoryStore memoryStore, MindMapStore mindMapStore,
                                        String agentId, String tenantId,
                                        RecurringThoughtConfig config) {
         // The agent's most recent experiences: a scan without a cursor is oldest-first.
-        var memories = memoryStore.scan(new MemoryScanRequest(
+        // Filed under the agent: the limit counts the agent's own records only.
+        var memories = memoryStore.scanSubject(new MemoryScanRequest(
                 tenantId, ExperienceEvents.DOMAIN.name(), null, null, 200, null,
                 io.casehub.platform.api.identity.PrincipalId.agent(agentId),
-                MemoryScanRequest.Order.NEWEST_FIRST));
+                MemoryScanRequest.Order.NEWEST_FIRST), agentId);
 
         Set<String> topicNames = new HashSet<>();
         for (var memory : memories) {
@@ -169,9 +165,9 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
         for (String name : topicNames) {
             // The first matching node this agent may see: a text match over the whole tenant could
             // return another agent's private node, whose id then seeds this agent's entity knowledge.
-            mindMapStore.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 50).withText(name))
+            // The owner-aware query: other agents' matching nodes do not use up the limit.
+            mindMapStore.searchVisibleTo(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 1).withText(name), agentId)
                         .stream()
-                        .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId))
                         .findFirst()
                         .ifPresent(n -> nodeIds.add(n.id()));
         }

@@ -69,7 +69,7 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
             bridgeProposal(proposal, subgraphId, tenantId, agentId, state);
         }
 
-        syncAbandonments(state, currentNames, tenantId);
+        syncAbandonments(state, currentNames, tenantId, agentId);
     }
 
     private String ensureGoalSubgraph(String tenantId) {
@@ -86,7 +86,11 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
 
         MindMapNode match = findMatch(canonical, existingGoals, agentId);
         if (match != null) {
-            enrichExistingNode(match, proposal, tenantId);
+            // Only the agent's own node is written. A public node is the host's: it is matched so the agent
+            // does not get a duplicate, and which agents hold it is kept in each agent's BridgeState.
+            if (NodeOwnership.ownedBy(match, agentId)) {
+                enrichExistingNode(match, proposal, tenantId);
+            }
             state.persistedNames.add(proposal.goalName());
             state.nameToNodeId.put(proposal.goalName(), match.id());
         } else {
@@ -101,7 +105,8 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
      * {@code agent-id} is that agent's goal and is never a match, however alike the names: the tenant's goal
      * subgraph holds every agent's goals, and a match is enriched now and marked dormant when this agent
      * abandons the goal. A node with no owner is nobody's goal and is not a match either; a node the host
-     * marked {@code visibility=public} is every agent's goal and can match (the rule
+     * marked {@code visibility=public} is every agent's goal and can match, for reference only: public
+     * nodes are read by all agents and written by none (the rule
      * {@code CognitiveGoalOrchestrator} reads goal nodes by, {@link NodeOwnership#visibleTo}).
      */
     private MindMapNode findMatch(String canonical, List<MindMapNode> all, String agentId) {
@@ -150,12 +155,17 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
         store.updateNode(node.id(), NodeUpdate.empty().withPropertiesToSet(updates), tenantId);
     }
 
-    private void syncAbandonments(BridgeState state, Set<String> currentNames, String tenantId) {
+    /**
+     * Marks the agent's own node dormant when the goal has left its list. A node the agent does not own (a
+     * public goal it referred to) is never written: the agent only stops holding it, in its own state.
+     */
+    private void syncAbandonments(BridgeState state, Set<String> currentNames, String tenantId, String agentId) {
         var abandoned = new ArrayList<String>();
         for (String name : state.persistedNames) {
             if (!currentNames.contains(name)) {
                 String nodeId = state.nameToNodeId.get(name);
-                if (nodeId != null) {
+                MindMapNode node = nodeId != null ? store.getNode(nodeId, tenantId) : null;
+                if (node != null && NodeOwnership.ownedBy(node, agentId)) {
                     Map<String, String> updates = new LinkedHashMap<>();
                     updates.put("status", "dormant");
                     updates.put("abandonment-reason", "drive-intensity-below-threshold");

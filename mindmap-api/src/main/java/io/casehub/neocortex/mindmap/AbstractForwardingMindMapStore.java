@@ -50,6 +50,8 @@ public abstract class AbstractForwardingMindMapStore implements MindMapStore {
     @Override public List<MindMapEdge> neighbors(String nodeId, String tenantId, PrincipalId callerPrincipal) { return delegate.neighbors(nodeId, tenantId, callerPrincipal); }
     @Override public List<MindMapEdge> neighbors(String nodeId, String edgeType, String tenantId, PrincipalId callerPrincipal) { return delegate.neighbors(nodeId, edgeType, tenantId, callerPrincipal); }
     @Override public List<MindMapNode> search(MindMapQuery query) { return delegate.search(query); }
+    @Override public List<MindMapNode> searchVisibleTo(MindMapQuery query, String agentId) { return delegate.searchVisibleTo(query, agentId); }
+    @Override public java.util.Set<String> ownerIds(MindMapQuery query) { return delegate.ownerIds(query); }
     @Override public void supersede(String targetId, String supersedingId, String reason, String tenantId) { delegate.supersede(targetId, supersedingId, reason, tenantId); }
     @Override public void reinstate(String targetId, String tenantId) { delegate.reinstate(targetId, tenantId); }
     @Override public SupersessionStatus getSupersessionStatus(String targetId, String tenantId) { return delegate.getSupersessionStatus(targetId, tenantId); }

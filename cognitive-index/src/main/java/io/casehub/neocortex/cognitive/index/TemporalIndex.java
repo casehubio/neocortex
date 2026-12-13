@@ -91,10 +91,13 @@ public class TemporalIndex {
                     .withCallerPrincipal(query.callerPrincipal());
             }
 
-            List<MindMapNode> nodes = mindMapStore.search(mmQuery);
             // The store lets a node with no principal through to every caller, and most pipeline writers
-            // set only agent-id. For an agent caller keep its own, shared-with-it and public nodes only.
+            // set only agent-id. For an agent caller keep its own, shared-with-it and public nodes only,
+            // with the limit counted after that rule (the store's owner-aware query).
             String viewer = io.casehub.neocortex.memory.MemoryOwnership.agentIdOf(query.callerPrincipal());
+            List<MindMapNode> nodes = viewer != null
+                    ? mindMapStore.searchVisibleTo(mmQuery, viewer)
+                    : mindMapStore.search(mmQuery);
             for (MindMapNode node : nodes) {
                 if (viewer != null && !io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(node, viewer)) continue;
                 Instant timestamp = query.upcoming() ? node.validFrom() : node.updatedAt();

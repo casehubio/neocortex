@@ -60,6 +60,24 @@ class PerspectivalResolverTest {
     }
 
     @Test
+    void anotherObserversVolumeOfOverlays_doesNotHideThisObserversOverlay() {
+        String sharedId = addSharedNode("Grandma");
+        addOverlay(sharedId, "alice", 0.9, 0.3, 0.5);
+        for (int i = 0; i < 8000; i++) {
+            addOverlay(addSharedNodeId(i), "bob", 0.1, 0.1, 0.1);
+        }
+        MindMapNode shared = mindMapStore.getNode(sharedId, TENANT);
+
+        var result = resolver.resolve(List.of(shared), PrincipalId.agent("alice"), TENANT);
+
+        assertThat(result.getFirst().pleasure()).isEqualTo(0.9);
+    }
+
+    private static String addSharedNodeId(int i) {
+        return "somebody-" + i;
+    }
+
+    @Test
     void noOverlayReturnsSharedNodeAsIs() {
         String      sharedId = addSharedNode("Uncle Bob");
         MindMapNode shared   = mindMapStore.getNode(sharedId, TENANT);

@@ -94,4 +94,28 @@ class SubgraphUtilsTest {
                 .withProperties(java.util.Map.of("archetype-1-family", "sage")), "t");
         assertThat(SubgraphUtils.personNodeOf(store, "ann", "t")).map(io.casehub.neocortex.mindmap.MindMapNode::id).contains(ann);
     }
+
+    /**
+     * What another agent keeps about Ann (its own private node that stands for her in its view) is never
+     * Ann's person node: her archetype is not read from another agent's notes, and theirs do not hide hers.
+     */
+    @org.junit.jupiter.api.Test
+    void personNodeOf_isNeverAnotherAgentsPrivateNodeAboutThatAgent() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        String people = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "people", io.casehub.neocortex.mindmap.SubgraphTypes.PERSON, null), "t");
+        for (int i = 0; i < 40; i++) {
+            store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("ann", people)
+                    .withProperties(java.util.Map.of("agentId", "ann", "agent-id", "ben" + i,
+                            "archetype-1-family", "outlaw")), "t");
+        }
+        assertThat(SubgraphUtils.personNodeOf(store, "ann", "t")).isEmpty();
+
+        String own = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("ann", people)
+                .withProperties(java.util.Map.of("agent-id", "ann", "archetype-1-family", "sage")), "t");
+        String shared = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("ann", people)
+                .withProperties(java.util.Map.of("visibility", "public", "archetype-1-family", "sage")), "t");
+        assertThat(SubgraphUtils.personNodeOf(store, "ann", "t")).map(io.casehub.neocortex.mindmap.MindMapNode::id)
+                .get().isIn(own, shared);
+    }
 }

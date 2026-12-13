@@ -63,6 +63,22 @@ class MergeDetectionPhaseTest {
     }
 
     @Test
+    void publicNodes_areNeverMergedOrFlagged_onlyTheHostWritesPublicContent() {
+        String one = store.addNode(NodeInput.of("The will", subgraphId)
+            .withProperties(Map.of("visibility", "public", "note", "first")), "t1");
+        String two = store.addNode(NodeInput.of("The will", subgraphId)
+            .withProperties(Map.of("visibility", "public", "note", "second")), "t1");
+
+        assertThat(phase.detectCandidates(subgraphId, "t1")).isEmpty();
+        phase.beginTick();
+        phase.run("t1", List.of());
+
+        assertThat(store.getNode(one, "t1").properties()).isEqualTo(Map.of("visibility", "public", "note", "first"));
+        assertThat(store.getNode(two, "t1").properties()).isEqualTo(Map.of("visibility", "public", "note", "second"));
+        assertThat(phase.signals()).isEmpty();
+    }
+
+    @Test
     void mergeOfOneAgentsOwnDuplicates_isAnnouncedToThatAgentOnly() {
         store.addNode(NodeInput.of("The will", subgraphId).withProperties(Map.of("agent-id", "ava")), "t1");
         store.addNode(NodeInput.of("The will", subgraphId).withProperties(Map.of("agent-id", "ava")), "t1");

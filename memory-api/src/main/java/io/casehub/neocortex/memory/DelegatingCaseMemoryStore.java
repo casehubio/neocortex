@@ -36,6 +36,7 @@ public abstract class DelegatingCaseMemoryStore implements CaseMemoryStore {
 
     @Override public Set<MemoryCapability> capabilities() { return delegate.capabilities(); }
     @Override public List<Memory> scan(MemoryScanRequest request) { return delegate.scan(request); }
+    @Override public List<Memory> scanSubject(MemoryScanRequest request, String subjectId) { return delegate.scanSubject(request, subjectId); }
     @Override public int purge(MemoryRetentionPolicy policy) { return delegate.purge(policy); }
     @Override public Set<String> discoverTenants(String attributeKey, String attributeValue) { return delegate.discoverTenants(attributeKey, attributeValue); }
 }

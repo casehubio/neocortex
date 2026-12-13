@@ -229,9 +229,7 @@ public class RecurringThoughtScorer {
      * non-existent {@code attractor-strength} property, and mixed all agents together.
      */
     double scoreActionTendency(@Nullable String agentId, String tenantId) {
-        var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
-                .withTraits(Set.of("CapsGenerated"));
-        var attractors = mindMapStore.search(query);
+        var attractors = mindMapStore.search(attractorsOf(agentId, tenantId));
 
         if (attractors.isEmpty()) return 0.0;
 
@@ -300,10 +298,18 @@ public class RecurringThoughtScorer {
     }
 
     private boolean hasAttractors(@Nullable String agentId, String tenantId) {
-        return mindMapStore.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
-                                                                           .withTraits(Set.of("CapsGenerated")))
+        return mindMapStore.search(attractorsOf(agentId, tenantId))
                            .stream()
                            .anyMatch(a -> agentId == null || agentId.equals(a.property("agent-id").orElse(null)));
+    }
+
+    /**
+     * The attractor query. For one agent the owner is part of the query, so the limit counts that
+     * agent's attractors only; with no agent (a tenant-level caller) the query is tenant-wide as before.
+     */
+    private static io.casehub.neocortex.mindmap.MindMapQuery attractorsOf(@Nullable String agentId, String tenantId) {
+        var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200).withTraits(Set.of("CapsGenerated"));
+        return agentId != null ? query.withPropertyFilter("agent-id", agentId) : query;
     }
 
     static ContinuumPosition classify(double composite, RecurringThoughtConfig config) {

@@ -274,6 +274,34 @@ class MindMapExtractorTest {
         assertThat(store.search(MindMapQuery.of(TENANT, 100))).isEmpty();
     }
 
+    /** The graph context sent to the model for one agent's extraction holds only what that agent may see. */
+    @Test
+    void parseForAnAgent_putsOnlyThatAgentsVisibleNodesInThePrompt() {
+        String people = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("person", "person", null), TENANT);
+        String bens = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Alice forged the will", people)
+                .withProperties(Map.of("agent-id", "ben")), TENANT);
+        String bensOther = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Ben's hiding place", people)
+                .withProperties(Map.of("agent-id", "ben")), TENANT);
+        store.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(bens, bensOther, "related-to"), TENANT);
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Alice nobody's note", people), TENANT);
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Alice the gardener", people)
+                .withProperties(Map.of("agent-id", "ava")), TENANT);
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Alice of the manor", people)
+                .withProperties(Map.of("visibility", "public")), TENANT);
+        var agent = new TestAgentProvider("{\"entities\": [], \"relationships\": [], \"contradictions\": []}");
+        var extractor = new MindMapExtractor(store, stubInstance(agent));
+
+        extractor.parse("Alice is here", TENANT, List.of("Alice forged the will"),
+                        io.casehub.platform.api.identity.PrincipalId.agent("ava"));
+
+        assertThat(agent.lastUserPrompt).contains("Alice the gardener").contains("Alice of the manor")
+                .doesNotContain("- Alice forged the will").doesNotContain("hiding place").doesNotContain("nobody's note");
+
+        // a host or tenant-level caller (no agent) still gets the tenant-wide context
+        extractor.parse("Alice is here", TENANT, List.of());
+        assertThat(agent.lastUserPrompt).contains("Alice forged the will");
+    }
+
     @Test
     void parse_blankInput_returnsNull() {
         var extractor = createExtractor("{}");

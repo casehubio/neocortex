@@ -59,6 +59,23 @@ class GoalPrioritizationPhaseTest {
     }
 
     @Test
+    void aPublicGoal_isNeverRePrioritised_evenWhenAnAgentsGoalPointsAtIt() {
+        Map<String, String> props = Map.of("description", "host goal", "status", "active",
+                "urgency", "0.5", "feasibility", "0.5", "visibility", "public");
+        String shared = store.addNode(NodeInput.of("host goal", goalSubgraphId).withProperties(props), TENANT);
+        String avas = store.addNode(NodeInput.of("ava helper", goalSubgraphId)
+                .withProperties(Map.of("description", "h", "status", "active",
+                        "urgency", "0.5", "feasibility", "0.5", "agent-id", "ava")), TENANT);
+        store.addEdge(EdgeInput.of(avas, shared, "contributes-to"), TENANT);
+
+        var phase = new GoalPrioritizationPhase(store);
+        phase.run(TENANT, List.of());
+
+        assertThat(store.getNode(shared, TENANT).properties()).isEqualTo(props);
+        assertThat(store.getNode(avas, TENANT).property("priority")).isPresent();
+    }
+
+    @Test
     void computesPriorityFromFormula() {
         String goalId = store.addNode(NodeInput.of("Prioritized goal", goalSubgraphId)
                 .withProperties(Map.of("description", "test",

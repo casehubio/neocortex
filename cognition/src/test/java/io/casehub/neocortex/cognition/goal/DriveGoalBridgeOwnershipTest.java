@@ -217,19 +217,36 @@ class DriveGoalBridgeOwnershipTest {
         assertThat(store.getNode(ownerless, T).properties()).containsEntry("status", "active");
     }
 
-    /** A goal the host marked public is every agent's: a proposal of the same name is that goal. */
+    /**
+     * A goal the host marked public is read by every agent and written by none. A proposal of the same name
+     * is that goal (no duplicate node), but the agent does not enrich it, and abandoning it changes only the
+     * agent's own bridge state: the node stays as the host wrote it and the other agent still holds it.
+     */
     @Test
-    void aGoalNodeMarkedPublicIsAMatch() {
+    void aPublicGoalIsMatchedForReference_andNeverWrittenByAnAgent() {
         String sg = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("goals", SubgraphTypes.GOAL, null), T);
+        var asHostWroteIt = Map.of("status", "active", "visibility", "public");
         String shared = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Learn Spanish", sg)
-                .withProperties(Map.of("status", "active", "visibility", "public")), T);
+                .withProperties(asHostWroteIt), T);
         orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        orchestrator.registerGoals(A2, T, List.of(spanish(DriveAxis.COMPETENCE)));
+        bridge.tick(context(A1));
+        bridge.tick(context(A2));
+
+        assertThat(goalNodes()).as("no duplicate: both agents refer to the public node").singleElement()
+                .satisfies(n -> assertThat(n.id()).isEqualTo(shared));
+        assertThat(store.getNode(shared, T).properties()).as("not enriched by either agent").isEqualTo(asHostWroteIt);
+        assertThat(bridge.snapshot(A1, T).nameToNodeId()).containsExactly(Map.entry("Learn Spanish", shared));
+        assertThat(bridge.snapshot(A2, T).nameToNodeId()).containsExactly(Map.entry("Learn Spanish", shared));
+
+        orchestrator.registerGoals(A2, T, List.of());
+        bridge.tick(context(A2));
         bridge.tick(context(A1));
 
-        assertThat(goalNodes()).singleElement().satisfies(n -> {
-            assertThat(n.id()).isEqualTo(shared);
-            assertThat(n.properties()).containsEntry("origin-drive", "CURIOSITY");
-        });
+        assertThat(store.getNode(shared, T).properties()).as("unchanged after one agent abandoned it").isEqualTo(asHostWroteIt);
+        assertThat(bridge.snapshot(A2, T).nameToNodeId()).as("the abandonment is in the abandoning agent's own state").isEmpty();
+        assertThat(bridge.snapshot(A1, T).nameToNodeId()).as("the other agent still holds the goal")
+                .containsExactly(Map.entry("Learn Spanish", shared));
     }
 
     // ---- save point ----

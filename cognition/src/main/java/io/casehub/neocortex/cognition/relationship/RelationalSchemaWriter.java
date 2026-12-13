@@ -48,21 +48,30 @@ public final class RelationalSchemaWriter {
                              RelationalTrust trust, @Nullable List<PersonalityFacet> facets) {
         String sgId = personSubgraph(store, tenantId);
         var nodes = store.nodesIn(sgId, tenantId);
+        // The person node this observer may see: its own anchor first, else a host-seeded public one.
         String sharedId = null;
         for (var n : nodes) {
-            if (!n.traits().contains("overlay") && targetId.equals(n.property("agentId").orElse(null))) {
+            if (n.traits().contains("overlay") || !targetId.equals(n.property("agentId").orElse(null))) {continue;}
+            if (io.casehub.neocortex.mindmap.NodeOwnership.ownedBy(n, observerId)) {
                 sharedId = n.id();
                 break;
             }
+            if (sharedId == null && io.casehub.neocortex.mindmap.NodeOwnership.isPublic(n)) {
+                sharedId = n.id();
+            }
         }
         if (sharedId == null) {
-            // The shared person node says only who the person is; every agent may see it (it is marked
-            // public). What one agent thinks of the person is in that agent's overlay, keyed by the bare
-            // agent id, the form CognitiveProfile and RelationalSchemaResolver read.
-            sharedId = store.addNode(NodeInput.of(targetId, sgId).withProperties(Map.of(
+            // No person node this observer may see: create the observer's own anchor, which says only
+            // who the person is. It is owned by the observer and NOT marked public: only the host writes
+            // public content. A host that wants every agent to see the person seeds the person node
+            // itself with visibility=public, and this writer then refers to it without rewriting it.
+            // What the observer thinks of the person is in its overlay, keyed by the bare agent id, the
+            // form CognitiveProfile and RelationalSchemaResolver read.
+            sharedId = store.addNode(NodeInput.of(targetId, sgId)
+                    .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(observerId))
+                    .withProperties(Map.of(
                     "agentId", targetId,
-                    io.casehub.neocortex.cognitive.AgentVisibility.PROPERTY,
-                    io.casehub.neocortex.cognitive.AgentVisibility.PUBLIC)), tenantId);
+                    io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, observerId)), tenantId);
         }
         MindMapNode overlay = null;
         for (var n : nodes) {

@@ -145,6 +145,9 @@ public class MergeDetectionPhase implements ConsolidationPhase {
 
     List<MergeCandidate> detectCandidates(String subgraphId, String tenantId) {
         List<MindMapNode> nodes = store.nodesIn(subgraphId, tenantId).stream()
+                                       // Public nodes are read by all agents and written only by the host:
+                                       // consolidation never merges or flags them.
+                                       .filter(n -> !io.casehub.neocortex.mindmap.NodeOwnership.isPublic(n))
                                        .filter(n -> !n.traits().contains(ConsolidationTraits.SUMMARY))
                                        .filter(n -> !n.traits().contains("CapsGenerated"))
                                        .toList();

@@ -191,14 +191,34 @@ public class MindMapExtractor {
     private static final Set<String> AFFECTIVE_KINDS = Set.of("fear", "desire");
 
 
+    /**
+     * Parses for a <b>host or tenant-level caller</b> (no agent): the graph context sent to the model
+     * is tenant-wide. When the extraction is for one agent, use
+     * {@link #parse(String, String, List, PrincipalId)} so the context holds only what that agent may see.
+     */
     public ParsedExtraction parse(String conversationText, String tenantId,
                                   List<String> recentEntityNames) {
+        return parse(conversationText, tenantId, recentEntityNames, null);
+    }
+
+    /**
+     * Parses on behalf of {@code principalId}. For an agent principal the graph context sent to the
+     * model is read through that agent's view (its own nodes, those shared with it, and those the host
+     * marked public), so another agent's private nodes and edges never reach this agent's extraction.
+     * With a null or non-agent principal the context is tenant-wide (host and tenant-level callers).
+     */
+    public ParsedExtraction parse(String conversationText, String tenantId,
+                                  List<String> recentEntityNames, PrincipalId principalId) {
         if (conversationText == null || conversationText.isBlank()) {return null;}
         if (agentProviderInstance.isUnsatisfied()) {return null;}
 
+        String agentId = agentIdOf(principalId);
+        MindMapStore view = agentId != null
+                ? io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(store, agentId)
+                : store;
         Map<String, List<MindMapEdge>> context =
-                retrieveContext(conversationText, tenantId, recentEntityNames);
-        String userPrompt  = buildUserPrompt(conversationText, context, recentEntityNames, tenantId);
+                retrieveContext(view, conversationText, tenantId, recentEntityNames);
+        String userPrompt  = buildUserPrompt(view, conversationText, context, recentEntityNames, tenantId);
         String llmResponse = invokeLlm(SYSTEM_PROMPT, userPrompt);
         if (llmResponse == null) {return null;}
 
@@ -235,7 +255,8 @@ public class MindMapExtractor {
         return apply(parsed, tenantId);
     }
 
-    private Map<String, List<MindMapEdge>> retrieveContext(String conversationText,
+    private Map<String, List<MindMapEdge>> retrieveContext(MindMapStore store,
+                                                            String conversationText,
                                                             String tenantId,
                                                             List<String> recentEntityNames) {
         Map<String, List<MindMapEdge>> context = new LinkedHashMap<>();
@@ -279,7 +300,7 @@ public class MindMapExtractor {
         return terms;
     }
 
-    private String buildUserPrompt(String conversationText,
+    private String buildUserPrompt(MindMapStore store, String conversationText,
                                     Map<String, List<MindMapEdge>> context,
                                     List<String> recentEntityNames,
                                     String tenantId) {

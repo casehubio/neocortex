@@ -164,6 +164,43 @@ class CognitivePipelineBuilderTest {
         assertThat(core.promptSections()).isNotNull();
     }
 
+    /** The agent's cross-domain picture is part of the agent save point and comes back on restore. */
+    @Test
+    void theDomainActivationPicture_isInTheAgentSavePoint_andIsRestored() {
+        var mindMapStore = new InMemoryMindMapStore();
+        for (String name : java.util.List.of("cognitive-ava", "work-ava")) {
+            String sg = mindMapStore.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                    name, io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t");
+            mindMapStore.addNode(io.casehub.neocortex.mindmap.NodeInput.of("a node in " + name, sg)
+                    .withProperties(java.util.Map.of("agent-id", "ava")), "t");
+        }
+        var everyPairMovesTogether = new DomainActivation(mindMapStore, createMemoryStore()) {
+            @Override
+            public java.util.Optional<io.casehub.neocortex.cognitive.index.DomainActivationResult> correlate(
+                    io.casehub.neocortex.cognitive.index.DomainActivationQuery q) {
+                var ids = new java.util.ArrayList<>(q.subgraphIds());
+                return java.util.Optional.of(new io.casehub.neocortex.cognitive.index.DomainActivationResult(
+                        java.util.Map.of(),
+                        java.util.Map.of(new io.casehub.neocortex.cognitive.index.DomainPair(ids.get(0), ids.get(1)),
+                                new io.casehub.neocortex.cognitive.index.DomainCorrelation(0.9, java.util.List.of(), 5,
+                                        io.casehub.neocortex.cognitive.index.CorrelationStrength.STRONG, 0.01, 0, 0)),
+                        java.util.Map.of(), java.util.Map.of(), q.principal(), "t", null, null));
+            }
+        };
+        var core = CognitivePipelineBuilder.create(mood, drives).mindMapStore(mindMapStore)
+                                           .domainActivation(everyPairMovesTogether).build();
+        core.tick("ava", "t", null, (a, t) -> java.util.Set.of());
+        var saved = core.snapshot("ava", "t");
+        assertThat(saved.domainActivation()).isNotNull();
+        assertThat(saved.domainActivation().picture().pairwiseCorrelations()).hasSize(1);
+
+        var other = CognitivePipelineBuilder.create(mood, drives).mindMapStore(mindMapStore)
+                                            .domainActivation(everyPairMovesTogether).build();
+        assertThat(other.snapshot("ava", "t").domainActivation()).isNull();
+        other.restore(saved);
+        assertThat(other.snapshot("ava", "t").domainActivation()).isEqualTo(saved.domainActivation());
+    }
+
     @Test
     void buildWithDomainActivationButNoMindMapStoreIsNoOp() {
         var mindMapStore     = new InMemoryMindMapStore();

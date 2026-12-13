@@ -195,16 +195,51 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             LOG.fine("Edge inference skipped: no SessionPipeline or CaseMemoryStore");
             return;
         }
-        var scope = progressScope != null ? progressScope
+        runPerAgent(tenantId);
+    }
+
+    /**
+     * Runs the inference agent by agent. For each agent that owns a node: the nodes are those the agent
+     * may see (its own and public ones), the co-occurrences are read from the agent's own experiences,
+     * the model is called once with that agent's candidates only, and a candidate or an inferred edge
+     * always has at least one end the agent owns. An edge between two public nodes would be public
+     * content, which only the host writes, and nodes with no owner are nobody's.
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    void runPerAgent(String tenantId) {
+        for (String agentId : mindMapStore.ownerIds(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 2000))) {
+            runFor(new Scope(io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(mindMapStore, agentId),
+                             agentId), tenantId);
+        }
+    }
+
+    /** Whose inference this is: the graph as that agent sees it. The tenant-wide scope has no agent. */
+    private record Scope(MindMapStore graph, @org.jspecify.annotations.Nullable String agentId) {
+        /** A pair is a candidate only when the agent owns one of its ends (always, with no agent). */
+        boolean mayLink(MindMapNode a, MindMapNode b) {
+            return agentId == null
+                   || io.casehub.neocortex.mindmap.NodeOwnership.ownedBy(a, agentId)
+                   || io.casehub.neocortex.mindmap.NodeOwnership.ownedBy(b, agentId);
+        }
+    }
+
+    private Scope tenantWide() {
+        return new Scope(mindMapStore, null);
+    }
+
+    private void runFor(Scope scope, String tenantId) {
+        var progress = progressScope != null ? progressScope
                 : io.casehub.neocortex.cognition.progress.ProgressScope.NOOP;
 
         List<MindMapNode> underConnected;
         List<CandidatePair> candidates;
-        try (var discover = scope.beginSubStage("discover", "Finding candidate pairs", 0)) {
-            underConnected = findUnderConnectedNodes(tenantId);
+        int coOccurrenceCount;
+        try (var discover = progress.beginSubStage("discover", "Finding candidate pairs", 0)) {
+            underConnected = findUnderConnectedNodes(scope, tenantId);
             if (underConnected.isEmpty()) return;
 
-            List<CandidatePair> coOccurrenceCandidates = buildCandidates(underConnected, tenantId);
+            List<CandidatePair> coOccurrenceCandidates = buildCandidates(scope, underConnected, tenantId);
+            coOccurrenceCount = coOccurrenceCandidates.size();
 
             Set<String> existingPairKeys = new HashSet<>();
             for (CandidatePair cp : coOccurrenceCandidates) {
@@ -213,7 +248,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
             int remaining = maxCandidates - coOccurrenceCandidates.size();
             List<CandidatePair> embeddingCandidates = remaining > 0
-                ? buildEmbeddingCandidates(underConnected, existingPairKeys, tenantId)
+                ? buildEmbeddingCandidates(scope, underConnected, existingPairKeys, tenantId)
                 : List.of();
 
             candidates = new ArrayList<>(coOccurrenceCandidates);
@@ -225,18 +260,20 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             discover.item(1, candidates.size(), 0, candidates.size() + " pairs from " + underConnected.size() + " nodes");
         }
 
-        LOG.info("Edge inference: " + candidates.size() + " candidate pairs from "
+        LOG.info("Edge inference: " + candidates.size() + " candidate pairs ("
+                 + coOccurrenceCount + " co-occurrence, "
+                 + (candidates.size() - coOccurrenceCount) + " embedding) from "
                  + underConnected.size() + " under-connected nodes");
 
         List<ParsedRelationship> inferred;
-        try (var infer = scope.beginSubStage("infer", "Inferring edges via LLM", candidates.size())) {
+        try (var infer = progress.beginSubStage("infer", "Inferring edges via LLM", candidates.size())) {
             inferred = invokeEdgeInference(candidates);
             infer.item(1, inferred.size(), 0, inferred.size() + " relationships inferred");
         }
 
         if (!inferred.isEmpty()) {
-            try (var persist = scope.beginSubStage("persist", "Persisting inferred edges", inferred.size())) {
-                persistEdges(inferred, tenantId);
+            try (var persist = progress.beginSubStage("persist", "Persisting inferred edges", inferred.size())) {
+                persistEdges(scope, inferred, tenantId);
                 persist.item(1, inferred.size(), 0, inferred.size() + " edges persisted");
             }
         }
@@ -246,7 +283,13 @@ public class EdgeInferencePhase implements ConsolidationPhase {
                          String nodeIdB, String nameB,
                          int coOccurrenceCount, List<String> sharedContexts) {}
 
+    /** Tenant-wide form, kept for unit tests of the thresholds; {@link #run} works agent by agent. */
     List<MindMapNode> findUnderConnectedNodes(String tenantId) {
+        return findUnderConnectedNodes(tenantWide(), tenantId);
+    }
+
+    private List<MindMapNode> findUnderConnectedNodes(Scope scope, String tenantId) {
+        MindMapStore mindMapStore = scope.graph();
         List<MindMapNode> result = new ArrayList<>();
         int threshold = effectiveDegreeThreshold(connectiveBias(tenantId));
         for (MindMapSubgraph sg : mindMapStore.listSubgraphs(tenantId)) {
@@ -261,7 +304,15 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         return result;
     }
 
+    /** Tenant-wide form, kept for unit tests of the thresholds; {@link #run} works agent by agent. */
     List<CandidatePair> buildCandidates(List<MindMapNode> underConnected, String tenantId) {
+        return buildCandidates(tenantWide(), underConnected, tenantId);
+    }
+
+    private List<CandidatePair> buildCandidates(Scope scope, List<MindMapNode> underConnected, String tenantId) {
+        MindMapStore mindMapStore = scope.graph();
+        Map<String, MindMapNode> lowerToNode = new HashMap<>();
+        for (MindMapNode n : underConnected) {lowerToNode.put(n.name().toLowerCase(), n);}
         Set<String> nodeNamesLower = new HashSet<>();
         Map<String, String> lowerToId = new HashMap<>();
         Map<String, String> lowerToName = new HashMap<>();
@@ -275,10 +326,12 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         Map<String, Integer> pairCounts = new HashMap<>();
         Map<String, List<String>> pairContexts = new HashMap<>();
 
-        List<Memory> memories = memoryStore.scan(
-            // Most recent co-occurrences: a scan without a cursor is oldest-first and would freeze
-            // inference on the first 500 experiences ever recorded.
-            MemoryScanRequest.newest(tenantId, "experience", 500));
+        // Most recent co-occurrences: a scan without a cursor is oldest-first and would freeze
+        // inference on the first 500 experiences ever recorded. For an agent: its own experiences only.
+        var newest = MemoryScanRequest.newest(tenantId, "experience", 500);
+        List<Memory> memories = scope.agentId() != null
+            ? memoryStore.scanSubject(newest, scope.agentId())
+            : memoryStore.scan(newest);
 
         for (Memory mem : memories) {
             String subject = mem.attributes().getOrDefault("subject", "").toLowerCase();
@@ -315,6 +368,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             String idA = lowerToId.get(parts[0]);
             String idB = lowerToId.get(parts[1]);
             if (idA == null || idB == null) continue;
+            if (!scope.mayLink(lowerToNode.get(parts[0]), lowerToNode.get(parts[1]))) continue;
 
             boolean hasEdge = mindMapStore.neighbors(idA, tenantId).stream()
                 .anyMatch(e -> e.targetNodeId().equals(idB) || e.sourceNodeId().equals(idB));
@@ -331,9 +385,17 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         return candidates.subList(0, Math.min(maxCandidates, candidates.size()));
     }
 
+    /** Tenant-wide form, kept for unit tests of the thresholds; {@link #run} works agent by agent. */
     List<CandidatePair> buildEmbeddingCandidates(List<MindMapNode> underConnected,
                                                    Set<String> existingPairKeys,
                                                    String tenantId) {
+        return buildEmbeddingCandidates(tenantWide(), underConnected, existingPairKeys, tenantId);
+    }
+
+    private List<CandidatePair> buildEmbeddingCandidates(Scope scope, List<MindMapNode> underConnected,
+                                                   Set<String> existingPairKeys,
+                                                   String tenantId) {
+        MindMapStore mindMapStore = scope.graph();
         if (denseEmbedder == null || !embeddingEnabled || underConnected.size() < 2) {
             return List.of();
         }
@@ -354,6 +416,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
                 MindMapNode b = underConnected.get(j);
 
                 if (existingPairKeys.contains(pairKey(a.id(), b.id()))) continue;
+                if (!scope.mayLink(a, b)) continue;
 
                 boolean hasEdge = mindMapStore.neighbors(a.id(), tenantId).stream()
                     .anyMatch(e -> e.targetNodeId().equals(b.id()) || e.sourceNodeId().equals(b.id()));
@@ -459,7 +522,14 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         return sb.toString();
     }
 
+    /** Tenant-wide form, kept for unit tests; {@link #run} works agent by agent. */
     void persistEdges(List<ParsedRelationship> relationships, String tenantId) {
+        persistEdges(tenantWide(), relationships, tenantId);
+    }
+
+    private void persistEdges(Scope scope, List<ParsedRelationship> relationships, String tenantId) {
+        // Names are resolved in the agent's view: its own node of that name before a public one.
+        MindMapStore mindMapStore = scope.graph();
         List<EdgeInput> edgeInputs = new ArrayList<>();
         for (ParsedRelationship pr : relationships) {
             MindMapNode source = mindMapStore.resolveNode(pr.source(), null, tenantId);
@@ -468,6 +538,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
                 LOG.fine("Skipping unresolvable edge: " + pr.source() + " -> " + pr.target());
                 continue;
             }
+            if (!scope.mayLink(source, target)) {continue;}
 
             boolean exists = mindMapStore.neighbors(source.id(), tenantId).stream()
                 .anyMatch(e -> (e.targetNodeId().equals(target.id()) || e.sourceNodeId().equals(target.id()))

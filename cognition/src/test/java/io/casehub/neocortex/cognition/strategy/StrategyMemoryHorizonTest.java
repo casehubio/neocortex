@@ -58,4 +58,23 @@ class StrategyMemoryHorizonTest {
         }
         assertThat(memory.evidenceCount("alice", "tenant")).isEqualTo(5);
     }
+
+    /** Another agent's volume of evidence does not use up the limit of this agent's reads. */
+    @Test
+    void anotherAgentsVolumeOfEvidence_doesNotHideThisAgentsOwn() {
+        var memory = new StrategyMemory(new InMemoryCbrRecordStore(), StrategyLearningConfig.defaults());
+        memory.storeEvidence(evidence("alice", "one", Duration.ofDays(3)));
+        memory.storeEvidence(evidence("alice", "two", Duration.ofDays(2)));
+        for (int i = 0; i < 1500; i++) {
+            memory.storeEvidence(evidence("carol", "carol " + i, Duration.ofMinutes(i)));
+        }
+        memory.storeEvidence(evidence("alice", "three", Duration.ofDays(1)));
+
+        assertThat(memory.evidenceCount("alice", "tenant")).isEqualTo(3);
+        assertThat(memory.recentEvidence("alice", "tenant", 5, null, NOW))
+                .extracting(EngagementEvidence::conversationSummary).containsExactly("three", "two", "one");
+        assertThat(memory.recentEvidence("alice", "tenant", 5))
+                .extracting(EngagementEvidence::conversationSummary).containsExactlyInAnyOrder("three", "two", "one");
+        assertThat(memory.subjectInsights("alice", "bob", "tenant")).hasSize(3);
+    }
 }

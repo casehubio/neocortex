@@ -867,7 +867,20 @@ What follows from it when you write code:
 
 `TwoAgentPrivacyFlowTest` (cognition, `flow/`) fails when private or ownerless content of one agent reaches another's rendered prompt on either assembly path. The audit that listed the paths is `docs/research/2026-12-13-agent-isolation-audit.md`.
 
-Open (not yet per agent): `EdgeInferencePhase` (one prompt over the tenant's recent experiences), `CommunitySummaryPhase` (ownerless summary nodes, so now visible to nobody), `HygieneAdaptationPhase` (one retention threshold per tenant), `ConsolidationMediator` (merge, curiosity-question and community-summary artifacts go to every agent; nothing produces them today), `GoalRelevanceModulationFactor` (constructed per tenant, no agent), the context `MindMapExtractor.parse` gives the extraction model (tenant-wide), and query limits that are applied before the agent filter.
+- **Public nodes are written only by the host.** A per-agent path may match a public node and refer to it; it never updates it. What an agent does with a public node (adopting or abandoning a public goal) is kept in that agent's own state. Tenant-level phases that rewrite goals or merge nodes (`GoalResolutionPhase`, `GoalPrioritizationPhase`, `MergeDetectionPhase`) skip public nodes; `RelationalSchemaWriter` creates the observer's own person node, never a public one; `CommunitySummaryPhase` gives a summary the common owner of its members, else none.
+- **A limit counts after the owner rule.** Put the owner in the query (`withPropertyFilter("agent-id", id)`), or use `MindMapStore.searchVisibleTo` / `ownerIds`, `CaseMemoryStore.scanSubject`, `CbrRecordRetrieval.retrieveSimilarProducedBy`, `SubgraphUtils.perAgent` (a tenant-level phase's read, one query per owner). Filtering a limited result in Java lets another agent's volume hide this agent's content.
+- **Several nodes may stand for one person** (each observer's own private node, or one the host seeded public). Find an observer's overlay from the observer's side with `RelationalSchemaResolver.overlayOf(personNodes, observer, target)`; never take the first node whose `agentId` is the target.
+- **An artifact or factor with no agent reaches no agent.** `ConsolidationMediator` delivers only artifacts that name an agent; `GoalRelevanceModulationFactor` cannot be constructed without one; `EdgeInferencePhase` runs per owner.
+
+Open (not yet per agent):
+
+- `HygieneAdaptationPhase`: one retention threshold per tenant, adapted on the sum over agents. It shows nothing of one agent to another, but one agent's volume moves the threshold applied to all. A per-agent threshold needs a design decision (per-agent `RetentionConfigSupplier`, the CBR record key).
+- `EdgeInferencePhase`: runs per agent, but its `connectiveBias` is still the tenant mean (a cognitive value, left unchanged).
+- Tenant-level writers not yet checked against "only the host writes public content": `BeliefRevisionPhase`, `DissonanceDetectionPhase`, `GoalAffectPhase`, `AccessFrequencyPhase`, `ContradictionResolutionPhase`, `ExperienceConsolidationPhase`, `BehavioralSynthesisPhase`.
+- `SubgraphUtils.personNodeOf` still accepts a host-seeded person node with no owner and no public marker as the agent's own (it is read only for the agent it stands for; never one another agent owns).
+- `StrategyMemory.eraseSubject` is a tenant-level erase. `ConsolidationMediator`'s per-agent "last seen" times are not in the save point.
+- Store backends other than the in-memory ones use the default (re-query / paging) forms of the owner-aware queries.
+- `examples/example-goal-cognition` (outside the reactor) does not compile: `GoalCognitionWalkthroughTest` line 181 (before this work) and line 357 (the two-argument `GoalRelevanceModulationFactor` constructor is gone).
 
 ### Consolidation Pipeline
 

@@ -79,7 +79,8 @@ class ExtractionRequestedObserverTest {
         var extractor = new MindMapExtractor(store, null) {
             @Override
             public ParsedExtraction parse(String text, String tenantId,
-                                          List<String> recentEntityNames) {
+                                          List<String> recentEntityNames,
+                                          io.casehub.platform.api.identity.PrincipalId principalId) {
                 capturedAgentId.set(io.casehub.neocortex.mindmap.MutationContext.agentId());
                 return null;
             }
@@ -99,7 +100,8 @@ class ExtractionRequestedObserverTest {
         var extractor = new MindMapExtractor(store, null) {
             @Override
             public ParsedExtraction parse(String text, String tenantId,
-                                          List<String> recentEntityNames) {
+                                          List<String> recentEntityNames,
+                                          io.casehub.platform.api.identity.PrincipalId principalId) {
                 capturedAgentId.set(io.casehub.neocortex.mindmap.MutationContext.agentId());
                 return null;
             }
@@ -117,7 +119,8 @@ class ExtractionRequestedObserverTest {
         return new MindMapExtractor(store, null) {
             @Override
             public ParsedExtraction parse(String text, String tenantId,
-                                          List<String> recentEntityNames) {
+                                          List<String> recentEntityNames,
+                                          io.casehub.platform.api.identity.PrincipalId principalId) {
                 if (result == ExtractionResult.EMPTY) {return null;}
                 return new ParsedExtraction(List.of(), List.of(), List.of());
             }

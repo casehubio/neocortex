@@ -462,9 +462,8 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                                          MAX_EVIDENCE, null,
                                          io.casehub.platform.api.identity.PrincipalId.agent(key.agentId()),
                                          MemoryScanRequest.Order.NEWEST_FIRST);
-        return memoryStore.scan(scan).stream()
-                          .filter(m -> m.subject() != null && key.agentId().equals(m.subject().id()))
-                          .toList();
+        // Filed under the agent: the limit counts the agent's own records only.
+        return memoryStore.scanSubject(scan, key.agentId());
     }
 
     /** True when the memory fails only for lack of corroboration (so new evidence can change it). */

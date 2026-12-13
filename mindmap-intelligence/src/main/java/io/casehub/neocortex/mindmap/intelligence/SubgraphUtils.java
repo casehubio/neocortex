@@ -60,14 +60,44 @@ public final class SubgraphUtils {
      * The person node that stands for this agent: a node in a {@code person} subgraph, not an overlay,
      * whose name is the agent id or whose {@code agentId} property is the agent id. A text search for the
      * agent id also returns nodes that merely mention it (a longer id, another agent's overlay about this
-     * agent); those are never the agent's node.
+     * agent); those are never the agent's node. Nor is a node that another agent owns.
      */
     public static java.util.Optional<io.casehub.neocortex.mindmap.MindMapNode> personNodeOf(
             MindMapStore store, String agentId, String tenantId) {
-        return store.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
-                        .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON).withText(agentId)).stream()
-                .filter(n -> !n.traits().contains("overlay"))
-                .filter(n -> agentId.equals(n.name()) || agentId.equals(n.properties().get("agentId")))
+        var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
+                .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON).withText(agentId);
+        java.util.function.Predicate<io.casehub.neocortex.mindmap.MindMapNode> standsForAgent =
+                n -> !n.traits().contains("overlay")
+                        && (agentId.equals(n.name()) || agentId.equals(n.properties().get("agentId")));
+        // The agent's own node or one the host marked public first (the owner-aware query: what other
+        // agents keep about this agent does not use up the limit) ...
+        var visible = store.searchVisibleTo(query, agentId).stream().filter(standsForAgent).findFirst();
+        if (visible.isPresent()) { return visible; }
+        // ... else a host-seeded node with no owner at all. Never a node another agent owns: the private
+        // node an observer keeps for this agent in its own view is that observer's, not this agent's self.
+        // Provenance: engineering choice — access control, not a claim about minds.
+        return store.search(query).stream()
+                .filter(standsForAgent)
+                .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.owner(n) == null)
                 .findFirst();
+    }
+
+    /**
+     * A tenant-level phase's read of every agent's nodes: the query is run once per owning agent
+     * ({@code agent-id}), so its limit counts per agent and no agent is left out because others hold
+     * more nodes. Matching nodes with no {@code agent-id} are added from one plain query (they are
+     * nobody's, so their cap hides nothing of any agent's).
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    public static java.util.List<io.casehub.neocortex.mindmap.MindMapNode> perAgent(
+            io.casehub.neocortex.mindmap.MindMapStore store, io.casehub.neocortex.mindmap.MindMapQuery query) {
+        var result = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+        for (String agentId : store.ownerIds(query.withRequiredProperty("agent-id"))) {
+            result.addAll(store.search(query.withPropertyFilter("agent-id", agentId)));
+        }
+        for (var n : store.search(query)) {
+            if (n.property("agent-id").isEmpty()) {result.add(n);}
+        }
+        return result;
     }
 }

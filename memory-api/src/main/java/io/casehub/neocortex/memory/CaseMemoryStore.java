@@ -154,6 +154,38 @@ public interface CaseMemoryStore {
         throw new MemoryCapabilityException(MemoryCapability.SCAN, getClass());
     }
 
+    /**
+     * {@link #scan} restricted to the memories filed under one subject id (for an agent's own records:
+     * the agent's id), with the request's limit counted <b>after</b> that restriction. A plain
+     * {@code scan} followed by a subject filter lets other subjects' volume use up the limit and hide
+     * the subject's own records.
+     *
+     * <p>This default is correct on any backend with {@link MemoryCapability#SCAN}: it pages through
+     * the scan with the keyset cursor until it has enough matches or the scan is exhausted. A backend
+     * should override it to apply the restriction inside its query. {@link #scan} itself is unchanged.
+     * Provenance: engineering choice — access control; the page size only bounds round trips.
+     */
+    default List<Memory> scanSubject(MemoryScanRequest request, String subjectId) {
+        java.util.Objects.requireNonNull(subjectId, "subjectId");
+        int want = request.limit();
+        int pageSize = Math.max(want, 200);
+        var matches = new java.util.ArrayList<Memory>();
+        String cursor = request.afterMemoryId();
+        while (true) {
+            List<Memory> page = scan(new MemoryScanRequest(request.tenantId(), request.domain(),
+                    request.attributeKey(), request.attributeValue(), pageSize, cursor,
+                    request.callerPrincipalId(), request.order(), request.includeSuperseded()));
+            for (Memory m : page) {
+                if (m.subject() != null && subjectId.equals(m.subject().id())) {
+                    matches.add(m);
+                    if (matches.size() >= want) {return List.copyOf(matches);}
+                }
+            }
+            if (page.size() < pageSize) {return List.copyOf(matches);}
+            cursor = page.get(page.size() - 1).memoryId();
+        }
+    }
+
 
     default int purge(MemoryRetentionPolicy policy) {
         throw new MemoryCapabilityException(MemoryCapability.PURGE, getClass());

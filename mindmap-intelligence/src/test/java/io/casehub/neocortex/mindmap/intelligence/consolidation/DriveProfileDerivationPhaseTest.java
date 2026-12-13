@@ -88,6 +88,22 @@ class DriveProfileDerivationPhaseTest {
         assertThat(inputs).contains("acceptance");
     }
 
+    /** Another agent's volume of cognitive nodes does not leave this agent out of the derivation. */
+    @Test
+    void anotherAgentsVolumeOfCognitiveNodes_doesNotHideThisAgentsDrives() {
+        seedDriveNode("gallantry", 0.9);
+        seedFormationMemory("Your father knelt to help the stranger", "gallantry", "other_safety");
+        for (int i = 0; i < 12000; i++) {
+            store.addNode(NodeInput.of("ben note " + i, cognitiveSubgraphId)
+                    .withProperties(Map.of("cognitiveKind", "note", "agent-id", "ben")), TENANT);
+        }
+
+        phase.run(TENANT, List.of());
+
+        assertThat(store.search(MindMapQuery.of(TENANT, 100).withTraits(java.util.Set.of("DriveProfileInferred"))
+                .withPropertyFilter("agent-id", AGENT))).hasSize(1);
+    }
+
     @Test
     void skipsPinnedDrivesButDerivesOthers() {
         seedDriveNode("gallantry", 0.9);

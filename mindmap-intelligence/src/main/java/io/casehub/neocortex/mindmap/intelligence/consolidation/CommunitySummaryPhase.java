@@ -143,14 +143,21 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
                     generated++;
                 } else {
                     String title = generateTitle(core.nodeIds(), tenantId);
-                    newSummaryInputs.add(
-                            NodeInput.of(title, sgId)
-                                     .withTraits(Set.of(ConsolidationTraits.SUMMARY))
-                                     .withProperties(Map.of(
-                                             "coreHash", coreHash,
-                                             "memberHash", memberHash,
-                                             "memberCount", String.valueOf(core.nodeIds().size()),
-                                             "generatedAt", clock.instant().toString())));
+                    // A summary names its members, so it belongs to the agent whose nodes they all are.
+                    // A summary of several agents' nodes (or of nobody's) gets no owner: no agent sees
+                    // it. It is never marked public; only the host writes public content.
+                    var summaryProps = new java.util.HashMap<String, String>(Map.of(
+                            "coreHash", coreHash,
+                            "memberHash", memberHash,
+                            "memberCount", String.valueOf(core.nodeIds().size()),
+                            "generatedAt", clock.instant().toString()));
+                    NodeInput summaryInput = NodeInput.of(title, sgId).withTraits(Set.of(ConsolidationTraits.SUMMARY));
+                    String owner = commonOwner(core.nodeIds(), tenantId);
+                    if (owner != null) {
+                        summaryProps.put(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, owner);
+                        summaryInput = summaryInput.withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(owner));
+                    }
+                    newSummaryInputs.add(summaryInput.withProperties(summaryProps));
                     newSummaryMemberIds.add(new ArrayList<>(core.nodeIds()));
                     generated++;
                 }
@@ -189,6 +196,23 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
             .filter(n -> n.traits().contains(ConsolidationTraits.SUMMARY))
             .filter(n -> coreHash.equals(n.property("coreHash").orElse("")))
             .findFirst();
+    }
+
+    /** The agent that owns every one of these nodes, or null when they are not all one agent's. */
+    private @org.jspecify.annotations.Nullable String commonOwner(Set<String> nodeIds, String tenantId) {
+        String owner = null;
+        for (String id : nodeIds) {
+            MindMapNode node;
+            try {
+                node = store.getNode(id, tenantId);
+            } catch (Exception e) {
+                return null;
+            }
+            String nodeOwner = node == null ? null : io.casehub.neocortex.mindmap.NodeOwnership.owner(node);
+            if (nodeOwner == null || (owner != null && !owner.equals(nodeOwner))) {return null;}
+            owner = nodeOwner;
+        }
+        return owner;
     }
 
     private String generateTitle(Set<String> nodeIds, String tenantId) {

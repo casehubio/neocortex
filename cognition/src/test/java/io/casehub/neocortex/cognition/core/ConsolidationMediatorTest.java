@@ -18,8 +18,8 @@ class ConsolidationMediatorTest {
     @Test
     void drainReturnsArtifactsAfterConsolidation() {
         var mediator = new ConsolidationMediator();
-        var artifact = new ConsolidationArtifact.MergeFlagged(
-            "t1", "n1", "n2", 0.8, "test", Instant.now());
+        var artifact = new ConsolidationArtifact.GraduatedExperience(
+            "t1", "n1", "learned X", "episodic", 0.8, "agent-1", "event", Instant.now());
         mediator.onConsolidation(new ConsolidationCompleted(
             "t1", List.of(), List.of(artifact)));
         var result = mediator.drainForAgent("agent-1", "t1");
@@ -37,15 +37,21 @@ class ConsolidationMediatorTest {
         assertThat(mediator.drainForAgent("agent-1", "t1")).isEmpty();
     }
 
+    /**
+     * Four artifact kinds (merge performed, merge flagged, curiosity question, community summary) name
+     * nodes but no agent. They used to go to every agent; an artifact that is nobody's goes to nobody.
+     * (Was {@code differentAgentSeesSameConsolidation}, which asserted the leak.)
+     */
     @Test
-    void differentAgentSeesSameConsolidation() {
+    void anArtifactThatNamesNoAgent_isDeliveredToNoAgent() {
         var mediator = new ConsolidationMediator();
-        var artifact = new ConsolidationArtifact.MergeFlagged(
-            "t1", "n1", "n2", 0.8, "test", Instant.now());
-        mediator.onConsolidation(new ConsolidationCompleted(
-            "t1", List.of(), List.of(artifact)));
-        mediator.drainForAgent("agent-1", "t1");
-        assertThat(mediator.drainForAgent("agent-2", "t1")).containsExactly(artifact);
+        var now = Instant.now();
+        var mine = new ConsolidationArtifact.GraduatedExperience(
+            "t1", "n0", "learned X", "episodic", 0.8, "agent-1", "event", now);
+        mediator.onConsolidation(new ConsolidationCompleted("t1", List.of(), List.of(mine,
+            new ConsolidationArtifact.MergeFlagged("t1", "n1", "n2", 0.8, "test", now))));
+        assertThat(mediator.drainForAgent("agent-1", "t1")).containsExactly(mine);
+        assertThat(mediator.drainForAgent("agent-2", "t1")).isEmpty();
     }
 
     @Test
@@ -60,7 +66,7 @@ class ConsolidationMediatorTest {
         mediator.onConsolidation(new ConsolidationCompleted(
             "t1", List.of(), List.of(agentA, agentB, merge)));
         var resultA = mediator.drainForAgent("agent-a", "t1");
-        assertThat(resultA).containsExactly(agentA, merge);
+        assertThat(resultA).containsExactly(agentA);
     }
 
     @Test
@@ -68,8 +74,8 @@ class ConsolidationMediatorTest {
         var mediator = new ConsolidationMediator();
         var art1 = new ConsolidationArtifact.MergeFlagged(
             "t1", "n1", "n2", 0.8, "test", Instant.now());
-        var art2 = new ConsolidationArtifact.MergeFlagged(
-            "t2", "n3", "n4", 0.9, "test", Instant.now());
+        var art2 = new ConsolidationArtifact.GraduatedExperience(
+            "t2", "n3", "learned Y", "episodic", 0.9, "agent-1", "event", Instant.now());
         mediator.onConsolidation(new ConsolidationCompleted("t1", List.of(), List.of(art1)));
         mediator.onConsolidation(new ConsolidationCompleted("t2", List.of(), List.of(art2)));
         mediator.drainForAgent("agent-1", "t1");

@@ -103,7 +103,7 @@ public class DriveProfileDerivationPhase implements ConsolidationPhase {
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
-        List<MindMapNode> allCognitive = store.search(
+        List<MindMapNode> allCognitive = io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.perAgent(store,
                 MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE));
 
         Map<String, List<MindMapNode>> drivesByAgent = allCognitive.stream()

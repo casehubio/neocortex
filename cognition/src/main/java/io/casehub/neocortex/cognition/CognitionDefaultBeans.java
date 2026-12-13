@@ -346,7 +346,10 @@ public class CognitionDefaultBeans {
         }
         if (config.goalRelevanceEnabled() && mindMapStore.isResolvable()) {
             var ms = mindMapStore.get();
-            contextualFactories.add(ctx -> new io.casehub.neocortex.cognitive.index.GoalRelevanceModulationFactor(ms, ctx.tenantId()));
+            // Goal relevance is one agent's: its own goals (and public ones) weight its retrieval. With no
+            // agent in the context there is no factor (a tenant-wide one would mix every agent's goals).
+            contextualFactories.add(ctx -> ctx.agentId() == null ? null
+                    : new io.casehub.neocortex.cognitive.index.GoalRelevanceModulationFactor(ms, ctx.tenantId(), ctx.agentId()));
         }
         if (config.domainEnabled()) {
             contextualFactories.add(ctx -> {

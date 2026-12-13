@@ -255,6 +255,16 @@ public class InMemoryMemoryStore implements CaseMemoryStore,
     @Timed(value = "casehub.memory.inmem", histogram = true, extraTags = {"operation", "scan"})
     @Override
     public java.util.List<Memory> scan(MemoryScanRequest request) {
+        return scan(request, null);
+    }
+
+    /** The subject restriction is applied with the other filters, before the limit. */
+    @Override
+    public java.util.List<Memory> scanSubject(MemoryScanRequest request, String subjectId) {
+        return scan(request, java.util.Objects.requireNonNull(subjectId, "subjectId"));
+    }
+
+    private java.util.List<Memory> scan(MemoryScanRequest request, String subjectId) {
         requireCapability(MemoryCapability.SCAN);
         MemoryPermissions.assertTenant(request.tenantId(), principal, requestContextActive());
         var all = new java.util.ArrayList<Memory>();
@@ -263,6 +273,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore,
             if (request.domain() != null && !entry.getKey().domain().name().equals(request.domain())) {continue;}
             for (Memory m : entry.getValue()) {
                 if (!request.includeSuperseded() && isSuperseded(m)) {continue;}
+                if (subjectId != null && (m.subject() == null || !subjectId.equals(m.subject().id()))) {continue;}
                 if (request.attributeKey() != null
                     && !request.attributeValue().equals(m.attributes().get(request.attributeKey()))) {continue;}
                 if (request.callerPrincipalId() != null

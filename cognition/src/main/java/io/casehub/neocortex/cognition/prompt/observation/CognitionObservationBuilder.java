@@ -461,25 +461,12 @@ public class CognitionObservationBuilder {
                                    .findFirst();
         if (peopleSg.isPresent()) {
             var                 nodes         = mindMapStore.nodesIn(peopleSg.get().id(), tenantId);
-            Map<String, String> agentToNodeId = new HashMap<>();
-            for (var node : nodes) {
-                if (node.traits().contains("overlay")) {continue;}
-                node.property("agentId").ifPresent(aid -> {
-                    if (nearbyAgentIds.contains(aid)) {agentToNodeId.put(aid, node.id());}
-                });
-            }
-            for (var overlay : nodes) {
-                if (!overlay.traits().contains("overlay")) {continue;}
-                if (!agentId.equals(overlay.property(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID).orElse(null))) {
-                    continue;
-                }
-                var sharedId = io.casehub.neocortex.mindmap.OverlayRef.sharedNodeId(overlay).orElse(null);
-                for (var entry : agentToNodeId.entrySet()) {
-                    if (entry.getValue().equals(sharedId)) {
-                        var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
-                        if (schema != null) {nearbySchemas.put(entry.getKey(), schema);}
-                    }
-                }
+            // Found from this agent's side: several nodes may stand for one person (one per observer).
+            for (String nearby : nearbyAgentIds) {
+                var overlay = io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver.overlayOf(nodes, agentId, nearby);
+                if (overlay == null) {continue;}
+                var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
+                if (schema != null) {nearbySchemas.put(nearby, schema);}
             }
         }
 

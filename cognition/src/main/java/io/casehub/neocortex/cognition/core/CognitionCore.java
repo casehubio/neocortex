@@ -1163,7 +1163,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 + " registerGoals / appendGoals, a goal a coping episode creates, a restored list) and marks the node dormant"
                 + " when the goal leaves the list. A proposal that was formed and never registered is not written. A goal"
                 + " node belongs to the agent in its agent-id: another agent's node is never matched, nor is a node with no"
-                + " owner; a node marked visibility=public can be. Not defaulted: it needs a TermNormalizer and the core has no default one"
+                + " owner; a node marked visibility=public is matched for reference only (no duplicate, never"
+                + " enriched or marked dormant by an agent). Not defaulted: it needs a TermNormalizer and the core has no default one"
                 + " (a casehub-neocortex-knowledge-pipeline bean on the factory path, builder driveGoalBridge(store,"
                 + " normalizer))").needingHost());
         out.add(CapabilityStatus.optIn("mood-congruent-goal-appraisal", false,
@@ -2604,7 +2605,9 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 dissonance != null ? dissonance.snapshot(agentId, tenantId) : null,
                 anticipation != null ? anticipation.snapshot(agentId, tenantId) : null,
                 dynamics != null ? dynamics.snapshot(agentId, tenantId) : null,
-                social != null ? social.snapshot(agentId) : null);
+                social != null ? social.snapshot(agentId) : null,
+                participant(DomainActivationParticipant.class) != null
+                        ? participant(DomainActivationParticipant.class).snapshot(agentId, tenantId) : null);
     }
 
     /**
@@ -2654,6 +2657,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         if (goals != null) {goals.restore(agentId, tenantId, snapshot.goals());}
         var bridge = participant(DriveGoalBridgeParticipant.class);
         if (bridge != null) {bridge.restore(agentId, tenantId, snapshot.goalBridge());}
+        var domainActivation = participant(DomainActivationParticipant.class);
+        if (domainActivation != null) {domainActivation.restore(agentId, tenantId, snapshot.domainActivation());}
         var cognitiveGoals = participant(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator.class);
         if (cognitiveGoals != null) {cognitiveGoals.restore(agentId, tenantId, snapshot.cognitiveGoals());}
         var gut = gutFeelingParticipant;

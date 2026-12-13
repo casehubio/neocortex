@@ -106,4 +106,79 @@ class DomainActivationParticipantTest {
         assertThat(participant.lastSnapshot("ava", T)).isNotNull();
         assertThat(participant.lastSnapshot("ava", "another-tenant")).isNull();
     }
+
+    /**
+     * The picture is saved, not recomputed: it is computed only after a consolidation, over a window
+     * ending at that moment. A restored agent holds the same picture as the one that was never saved,
+     * and its next tick does the same (nothing, until the next consolidation).
+     */
+    @Test
+    void thePictureAndItsGate_roundTripThroughTheSavePointAsJson_andTheRestoredAgentCarriesOnAsTheOriginal()
+            throws Exception {
+        subgraph("cognitive-ava", "ava", false);
+        subgraph("work-ava", "ava", false);
+        var t1 = java.time.Instant.parse("2026-12-01T10:00:00Z");
+        var mediator = new ConsolidationMediator();
+        mediator.setClock(java.time.Clock.fixed(t1.minusSeconds(60), java.time.ZoneOffset.UTC));
+        mediator.onConsolidation(new io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationCompleted(
+                T, List.of(), List.of(new io.casehub.neocortex.mindmap.ConsolidationArtifact.MergeFlagged(
+                        T, "n1", "n2", 0.8, "test", t1))));
+        var original = new DomainActivationParticipant(richPictures, store, mediator, CognitionConfig.all());
+        original.setClock(java.time.Clock.fixed(t1, java.time.ZoneOffset.UTC));
+        original.tick(tick("ava"));
+        var picture = original.lastSnapshot("ava", T);
+        assertThat(picture).isNotNull();
+        assertThat(picture.moodCorrelations()).isNotEmpty();
+        assertThat(picture.experienceImpacts()).isNotEmpty();
+
+        var mapper = io.casehub.neocortex.cognition.world.WorldJson.mapper();
+        var saved = mapper.readValue(mapper.writeValueAsString(original.snapshot("ava", T)),
+                io.casehub.neocortex.cognition.snapshot.DomainActivationStateSnapshot.class);
+        assertThat(saved).isEqualTo(original.snapshot("ava", T));
+
+        // an hour later, in another pipeline that has seen the same consolidation
+        var later = java.time.Clock.fixed(t1.plusSeconds(3600), java.time.ZoneOffset.UTC);
+        var restored = new DomainActivationParticipant(richPictures, store, mediator, CognitionConfig.all());
+        restored.setClock(later);
+        original.setClock(later);
+        restored.restore("ava", T, saved);
+        assertThat(restored.lastSnapshot("ava", T)).isEqualTo(picture);
+        assertThat(restored.lastSnapshot("ben", T)).isNull();
+
+        int askedBefore = asked.size();
+        restored.tick(tick("ava"));
+        original.tick(tick("ava"));
+        assertThat(asked).as("no consolidation since: neither recomputes").hasSize(askedBefore);
+        assertThat(restored.lastSnapshot("ava", T)).isEqualTo(original.lastSnapshot("ava", T));
+        assertThat(restored.snapshot("ava", T)).isEqualTo(original.snapshot("ava", T));
+
+        restored.restore("ava", T, null);
+        assertThat(restored.snapshot("ava", T)).isNull();
+    }
+
+    /** As {@link #everyPairMovesTogether}, with the per-pair detail (mood, experience impact, signals). */
+    private final DomainActivation richPictures =
+            new DomainActivation((MindMapStore) null, (CaseMemoryStore) null) {
+                @Override
+                public Optional<DomainActivationResult> correlate(DomainActivationQuery q) {
+                    asked.add(q);
+                    var ids = new ArrayList<>(q.subgraphIds());
+                    var corr = new DomainCorrelation(0.9, List.of(new io.casehub.neocortex.cognitive.index.DtwAlignment(0, 1)),
+                            5, CorrelationStrength.STRONG, Double.NaN, 1, 2);
+                    var impact = new io.casehub.neocortex.cognitive.index.EventImpact(
+                            Map.of(io.casehub.neocortex.cognitive.index.PadDimension.PLEASURE, -0.25),
+                            Map.of(io.casehub.neocortex.cognitive.index.PadDimension.PLEASURE,
+                                    new io.casehub.neocortex.cognitive.index.ConfidenceInterval(-0.5, 0.0)),
+                            2, 3, Map.of("insult", new io.casehub.neocortex.cognitive.index.EventTypeImpact(
+                                    Map.of(io.casehub.neocortex.cognitive.index.PadDimension.AROUSAL, 0.5), Map.of(), 2)));
+                    var signal = new io.casehub.neocortex.cognitive.index.DomainSignal(ids.get(0),
+                            new io.casehub.neocortex.cognitive.index.AffectTrajectory(0.1, 0.2, 0.3, 0.4,
+                                    io.casehub.neocortex.cognitive.index.TrendDirection.values()[0], 0.5, 6), 1, 2, 3);
+                    return Optional.of(new DomainActivationResult(Map.of(ids.get(0), signal),
+                            Map.of(new DomainPair(ids.get(0), ids.get(1)), corr),
+                            Map.of(io.casehub.neocortex.memory.mood.MoodEvents.DOMAIN, Map.of("pleasure", corr)),
+                            Map.of(io.casehub.neocortex.memory.experience.ExperienceEvents.DOMAIN, Map.of("insult", impact)),
+                            q.principal(), T, null, null));
+                }
+            };
 }

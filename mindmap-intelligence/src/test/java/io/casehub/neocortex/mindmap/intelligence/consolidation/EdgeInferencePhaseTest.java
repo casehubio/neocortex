@@ -206,6 +206,68 @@ class EdgeInferencePhaseTest {
         assertThat(candidates).isEmpty();
     }
 
+    /**
+     * Edge inference runs agent by agent: one model call per agent, holding only that agent's nodes
+     * (and public ones) and its own experiences; an inferred edge always has an end the agent owns.
+     */
+    @Test
+    void edgeInference_runsAgentByAgent_andNeverMixesTwoAgentsNodesOrExperiences() {
+        String sgId = mindMapStore.createSubgraph(
+            new SubgraphInput(SubgraphTypes.PERSON, SubgraphTypes.PERSON, null), TENANT);
+        java.util.function.BiFunction<String, String, String> node = (name, owner) -> mindMapStore.addNode(
+            NodeInput.of(name, sgId).withProperties(owner == null ? Map.of("visibility", "public") : Map.of("agent-id", owner)), TENANT);
+        String avaAlice = node.apply("Alice", "ava");
+        String avaBob = node.apply("Bob", "ava");
+        String benAlice = node.apply("Alice", "ben");
+        String benCarol = node.apply("Carol", "ben");
+        String manor = node.apply("Manor", null);
+        String chapel = node.apply("Chapel", null);
+        mindMapStore.addNode(NodeInput.of("Nobody", sgId), TENANT);
+        java.util.function.BiConsumer<String, String[]> experience = (agent, about) -> {
+            for (int i = 0; i < 3; i++) {
+                memoryStore.store(new MemoryInput(Subject.of("agent", agent), new MemoryDomain("experience"), TENANT, null,
+                    agent + " saw " + about[0] + " with " + about[1],
+                    Map.of("subject", about[0], "related_entities", about[1],
+                           ExperienceAttributeKeys.EVENT_TYPE, "observation"), null, null, null, null, null, null));
+            }
+        };
+        experience.accept("ava", new String[]{"Alice", "Bob"});
+        experience.accept("ava", new String[]{"Manor", "Chapel"});
+        experience.accept("ava", new String[]{"Alice", "Manor"});
+        experience.accept("ben", new String[]{"Alice", "Carol"});
+        experience.accept("ben", new String[]{"Bob", "Carol"});
+        experience.accept("ben", new String[]{"Nobody", "Carol"});
+
+        var calls = new java.util.ArrayList<List<EdgeInferencePhase.CandidatePair>>();
+        var phase = new EdgeInferencePhase(mindMapStore, memoryStore, 1, 30) {
+            @Override
+            List<ParsedRelationship> invokeEdgeInference(List<CandidatePair> candidates) {
+                calls.add(candidates);
+                return candidates.stream().map(c -> new ParsedRelationship(
+                    c.nameA(), c.nameB(), "related-to", ConfidenceOrigin.INFERRED)).toList();
+            }
+        };
+        phase.runPerAgent(TENANT);
+
+        assertThat(calls).as("one call per agent").hasSize(2);
+        for (var call : calls) {
+            var contexts = call.stream().flatMap(c -> c.sharedContexts().stream()).toList();
+            assertThat(contexts.stream().anyMatch(t -> t.startsWith("ava")) && contexts.stream().anyMatch(t -> t.startsWith("ben")))
+                .as("one agent's experiences per call").isFalse();
+        }
+        java.util.function.Function<String, java.util.Set<String>> linked = id -> {
+            var out = new java.util.HashSet<String>();
+            for (var e : mindMapStore.neighbors(id, TENANT)) {out.add(e.sourceNodeId().equals(id) ? e.targetNodeId() : e.sourceNodeId());}
+            return out;
+        };
+        assertThat(linked.apply(avaAlice)).containsExactlyInAnyOrder(avaBob, manor);
+        assertThat(linked.apply(benAlice)).containsExactly(benCarol);
+        assertThat(linked.apply(benCarol)).as("ben has no Bob: ava's is not his to link").containsExactly(benAlice);
+        assertThat(linked.apply(manor)).as("no edge between two public nodes: only the host writes public content")
+            .containsExactly(avaAlice);
+        assertThat(linked.apply(chapel)).isEmpty();
+    }
+
     @Test
     void persistsInferredEdges() {
         var phase = testablePhase(1, 30, List.of(

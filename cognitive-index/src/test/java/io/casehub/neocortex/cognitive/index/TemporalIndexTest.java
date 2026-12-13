@@ -192,6 +192,22 @@ class TemporalIndexTest {
     }
 
     @Test
+    void callerPrincipal_limitCountsAfterTheAgentRule_soOthersVolumeHidesNothing() {
+        for (int i = 0; i < 300; i++) {
+            mindMapStore.addNode(node("alice " + i).withProperties(Map.of("agent-id", "alice")), TENANT);
+            mindMapStore.addNode(node("ownerless " + i), TENANT);
+        }
+        mindMapStore.addNode(node("bob graduated experience").withProperties(Map.of("agent-id", "bob")), TENANT);
+
+        var results = index.query(TemporalQuery.since(List.of(TENANT), HOUR_AGO, 5)
+            .withSources(java.util.Set.of(TemporalQuery.StoreKind.MINDMAP))
+            .withCallerPrincipal(PrincipalId.agent("bob")));
+
+        assertThat(results).extracting(e -> ((TemporalSource.FromMindMap) e.source()).node().name())
+            .containsExactly("bob graduated experience");
+    }
+
+    @Test
     void callerPrincipal_nullReturnsAll() {
         PrincipalId alice = PrincipalId.agent("alice");
         Subject entity = Subject.of("entity", "e1");
