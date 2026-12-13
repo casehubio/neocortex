@@ -42,5 +42,13 @@ public sealed interface ConsolidationArtifact {
     record RemediationCompleted(String tenantId, int resolved, int unresolvable,
                                 int removalRecommended, Instant timestamp) implements ConsolidationArtifact {}
 
+    record ConcernRaised(String tenantId, int newConcerns, int updatedConcerns,
+                         int skippedConcerns, Instant timestamp)
+            implements ConsolidationArtifact {}
+
+    record ConcernApplied(String tenantId, int applied, int skipped,
+                          Instant timestamp)
+            implements ConsolidationArtifact {}
+
 
 }
