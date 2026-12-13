@@ -134,7 +134,8 @@ class CognitiveGraphGeneratorTest {
         var axes    = new DispositionAxes("bold", "collaborative", "autonomous", "flexible", "compromising");
         var affinityProfile = new io.casehub.neocortex.cognitive.index.AffinityProfile(List.of(
                 new io.casehub.neocortex.cognitive.index.SeededAffinity("strategic-analysis", null, 0.8, null),
-                new io.casehub.neocortex.cognitive.index.SeededAffinity("innovation", null, 0.7, "Find unconventional approaches")));
+                new io.casehub.neocortex.cognitive.index.SeededAffinity("innovation", null, 0.7, "Find unconventional approaches")),
+                                                                                       null);
         var derived = CognitiveDerivationEngine.derive(
                 DescriptorView.of("agent-1", axes, null, List.of()));
         var bd = derived.behavioralDefaults();

@@ -141,6 +141,19 @@ class DerivationDivergenceTest {
     }
 
     @Test
+    void expressionStylesDiverge() {
+        var open = DivergenceFixtures.openDefaults().expressionStyles();
+        var cautious = DivergenceFixtures.cautiousDefaults().expressionStyles();
+
+        assertThat(open).isNotNull();
+        assertThat(cautious).isNotNull();
+
+        assertThat(open.driveExpressions())
+                .as("expression style drive labels should differ between personalities")
+                .isNotEqualTo(cautious.driveExpressions());
+    }
+
+    @Test
     void recurringThoughtConfigDiverges() {
         var open = DivergenceFixtures.openDefaults().recurringThoughtConfig();
         var cautious = DivergenceFixtures.cautiousDefaults().recurringThoughtConfig();

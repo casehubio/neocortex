@@ -94,6 +94,14 @@ public final class LearningProfile {
     public CognitiveCapacityConfig capacityConfig() { return delegate.capacityConfig(); }
     public SearchBudgetConfig searchBudgetConfig() { return delegate.searchBudgetConfig(); }
     public CognitiveResourcePoolConfig cognitiveResourcePoolConfig() { return delegate.cognitiveResourcePoolConfig(); }
+    /**
+     * The derived per-drive expression styles, or null.
+     *
+     * <p><b>Provenance:</b> unsourced — see {@link ExpressionStyleDefaults}; not yet searched with a browser
+     * (2026-12-13). Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance).
+     * Removed on 2026-12-12 (B7), restored on 2026-12-13.
+     */
+    public ExpressionStyleDefaults expressionStyles() { return delegate.expressionStyles(); }
     public PersonalityWeights personality() { return delegate.personality(); }
     public Double personalityDominance() { return delegate.personalityDominance(); }
     public CuriosityConfig curiosity() { return delegate.curiosity(); }

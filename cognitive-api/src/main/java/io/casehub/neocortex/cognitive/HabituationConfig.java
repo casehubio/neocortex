@@ -1,15 +1,37 @@
 package io.casehub.neocortex.cognitive;
 
+import java.util.Map;
+
 /**
- * Per-agent habituation parameters. (A per-domain modulation map was removed on 2026-12-12, B7: it was derived from
- * goal keywords, read by nothing, and had no source.)
+ * Per-agent habituation parameters.
+ *
+ * <p><b>Provenance:</b> unsourced — {@code domainModulation}: the design calls the values "per-drive domain patience
+ * multipliers" and says "repetition within an active drive's domain habituates slower"
+ * (docs/specs/issue-428-cognitive-appraisal-arch/2026-10-04-cognitive-appraisal-architecture-design.md, section 4.5).
+ * The code keys the map differently from that design: {@code CognitiveDerivationEngine.deriveHabituationConfig}
+ * derives it from goal keywords, 0.5 for each subgraph type a goal names, not from drives. No source is recorded for
+ * the direction or for 0.5 in the citation audits (docs/research/2026-11-29-citation-audit.md,
+ * docs/research/2026-12-12-citation-audit-2.md) or in docs/research/2026-12-13-decision-literature.md; not yet
+ * searched with a browser (2026-12-13).
+ *
+ * <p>Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance). Because nothing
+ * reads it, no code yet fixes how a factor is applied to the rate. It was removed on 2026-12-12 (B7) for having no
+ * reader and no source, and restored on 2026-12-13: neither is a reason to delete under the provenance rule.
+ *
+ * @param domainModulation per-domain factor on habituation, keyed by subgraph type (PROJECT, PERSON, RESEARCH_AREA,
+ *                         ORGANISATION); empty when the agent's goals name no domain. Null reads as empty.
  */
 public record HabituationConfig(
         double habituationRate,
         double noveltyThreshold,
-        double repetitionTolerance) {
+        double repetitionTolerance,
+        Map<String, Double> domainModulation) {
+    public HabituationConfig {
+        if (domainModulation == null) domainModulation = Map.of();
+        else domainModulation = Map.copyOf(domainModulation);
+    }
 
     public static HabituationConfig defaults() {
-        return new HabituationConfig(0.2, 0.3, 5.0);
+        return new HabituationConfig(0.2, 0.3, 5.0, Map.of());
     }
 }

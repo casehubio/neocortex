@@ -119,13 +119,16 @@ class EdgeInferencePhaseTest {
         assertThat(candidates.getFirst().coOccurrenceCount()).isGreaterThanOrEqualTo(1);
     }
 
-    // --- GraphStructureDefaults.connectiveBias (tenant mean) ---
+    // --- GraphStructureDefaults.inferenceStyle (tenant mean connectiveBias) ---
 
     private static io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults agentsWithBias(double... biases) {
         var profiles = new io.casehub.neocortex.cognitive.index.CognitiveDefaults[biases.length];
         for (int i = 0; i < biases.length; i++) {
+            var style = biases[i] > 0.6 ? io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.CONNECTIVE
+                    : biases[i] < 0.4 ? io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.CATEGORICAL
+                    : io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.BALANCED;
             profiles[i] = io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("a" + i)
-                    .withGraphStructure(new io.casehub.neocortex.cognitive.index.GraphStructureDefaults(biases[i]));
+                    .withGraphStructure(new io.casehub.neocortex.cognitive.index.GraphStructureDefaults(style, biases[i]));
         }
         return io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(profiles);
     }

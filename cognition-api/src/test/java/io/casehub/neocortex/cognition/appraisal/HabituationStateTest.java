@@ -45,6 +45,9 @@ class HabituationStateTest {
         assertThat(config.habituationRate()).isCloseTo(0.2, within(0.001));
         assertThat(config.noveltyThreshold()).isCloseTo(0.3, within(0.001));
         assertThat(config.repetitionTolerance()).isCloseTo(5.0, within(0.001));
+        // domainModulation: removed 2026-12-12 (B7), restored 2026-12-13 under the provenance rule. The assertion
+        // is the pre-removal one.
+        assertThat(config.domainModulation()).isEmpty();
     }
 
     /** A6: an observation whose appraisal gave no novelty is counted, and writes no novelty score. */

@@ -8,7 +8,8 @@ class PersonalityProfileTest {
 
     @Test
     void compositeRecord_holdsAllFields() {
-        var profile = new PersonalityProfile(null, null,
+        var profile = new PersonalityProfile(
+                null, null, null,
                 new AttachmentProfile("dismissive-avoidant", 0.1, 0.8),
                 List.of(new PersonalityFacet("Callousness", 0.9, null)));
         assertThat(profile.attachment()).isNotNull();
@@ -19,14 +20,14 @@ class PersonalityProfileTest {
 
     @Test
     void nullAttachmentAndEmptyFacets_areAllowed() {
-        var profile = new PersonalityProfile(null, null, null, List.of());
+        var profile = new PersonalityProfile(null, null, null, null, List.of());
         assertThat(profile.attachment()).isNull();
         assertThat(profile.facets()).isEmpty();
     }
 
     @Test
     void nullFacetsList_normalizesToEmpty() {
-        var profile = new PersonalityProfile(null, null, null, null);
+        var profile = new PersonalityProfile(null, null, null, null, null);
         assertThat(profile.facets()).isEmpty();
     }
 }

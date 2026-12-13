@@ -122,10 +122,34 @@ public final class CognitiveDerivationEngine {
         "measured", 90,
         "bold", 120
     );
-    // Habituation rate: the risk axis does not set it. Direct tests found no difference in habituation rate between
-    // high and low sensation seekers (Neary & Zuckerman 1976; Ridgeway & Hare 1981; abstracts seen, citation audit 2),
-    // so the former "sensation seeking habituates faster" term was removed. Base rate 0.2 = HabituationConfig default.
-    private static final double BASE_HABITUATION_RATE = 0.2;
+    // PROVENANCE(deriveHabituationConfig.habituationRate.riskAppetite): contested — the risk axis sets the base
+    //   habituation rate: a bolder agent habituates faster (conservative 0.1, measured 0.2, bold 0.3).
+    //   For: LaRowe, Patrick, Curtin & Kline (2006). Biol. Psychol. 72(3), 257–264; 10.1016/j.biopsycho.2005.11.008;
+    //     PMID 16406215 — abstract seen: "Higher EPQ Extraversion and higher SSS scores were associated with faster,
+    //     more rapid startle habituation"; lower Constraint likewise, "within the initial study sample" only.
+    //   Against: Neary & Zuckerman (1976). Psychophysiology 13(3), 205–211; 10.1111/j.1469-8986.1976.tb00098.x —
+    //     abstract seen: high sensation seekers "not differing in habituation on subsequent trials".
+    //     Ridgeway & Hare (1981). Psychophysiology 18(6), 613–618; 10.1111/j.1469-8986.1981.tb01833.x — abstract
+    //     seen: "no significant differences between groups ... in the rate at which these responses habituated"
+    //     (n = 16, 15).
+    //     Blanch, Balada & Aluja (2014). Int. J. Psychophysiol. 91(3), 232–239; 10.1016/j.ijpsycho.2014.01.001;
+    //     PMID 24412342 — abstract seen: "Extraversion and Sensation Seeking did not relate with habituation in ASR".
+    //     Jiang, Mei, Yi & Zheng (2019). Neuropsychologia 129, 133–140; 10.1016/j.neuropsychologia.2019.03.011;
+    //     PMID 30922831 — abstract seen, reversed on the novelty P3: it "decreased from the first to the second half
+    //     for LSS but not for HSS" (n = 20 + 20).
+    //   No full text was read for any of the five (docs/research/2026-12-13-decision-literature.md Q1 and Q2e;
+    //   docs/research/2026-12-12-citation-audit-2.md §16). Before the removal this map cited Zuckerman 1994: the
+    //   book's record is confirmed, the claim "habituates faster" remains unsupported (citation audit 2, §3).
+    //   Open question: these sources measure physiological habituation; whether that is the right human measure for
+    //   this model variable is not yet settled. Resolution: habituation experiment (provenance process step 1–4).
+    //   Magnitudes (0.1 / 0.2 / 0.3): unsourced — no effect size is visible in any abstract seen (metadata and
+    //   abstract search only, 2026-12-13); not yet searched with a browser (2026-12-13).
+    //   History: removed on 2026-12-12 (B9, flat 0.2 for every risk position) and restored on 2026-12-13: a contested
+    //   term stays until it is shown wrong, and a neutral value is also a claim (CLAUDE.md, Provenance).
+    private static final Map<String, Double>  RISK_HABITUATION_RATE = Map.of(
+            "conservative", 0.1,
+            "measured", 0.2,
+            "bold", 0.3);
     // Novelty threshold by risk axis — design choice. High sensation seekers give a larger initial orienting response to
     // novel stimuli (Neary & Zuckerman 1976, abstract), which does not by itself determine a novelty threshold.
     private static final Map<String, Double>  RISK_NOVELTY_THRESHOLD = Map.of(
@@ -299,6 +323,7 @@ public final class CognitiveDerivationEngine {
         RegulationDefaults      regulation      = deriveRegulationDefaults(axes, facets, ctx);
         CopingDefaults          coping          = deriveCopingDefaults(axes, facets, ctx);
         HabitDefaults           habitDefaults   = deriveHabitDefaults(axes, facets, ctx);
+        RewardProfile           rewardProfile   = deriveRewardProfile(axes, facets, ctx);
 
         if (graphStructure != null) {
             ctx.flow("deriveGraphStructure", "connectiveBias", "deriveSearchBudgetDefaults", "connectiveBias", graphStructure.connectiveBias());
@@ -308,14 +333,17 @@ public final class CognitiveDerivationEngine {
         RecurringThoughtConfig      recurringThought = deriveRecurringThoughtConfig(facets, axes, ctx);
         CognitiveCapacityConfig     capacity         = deriveCapacity(descriptor.dispositionProfile(), facets, ctx);
         double                      personalityDom   = derivePersonalityDominance(descriptor.formationPadSummary());
-        PersonalityProfile          personalityProf  = new PersonalityProfile(personality, personalityDom, null, facets);
+        ExpressionStyleDefaults     expressionStyles = deriveExpressionStyles(facets, ctx);
+        PersonalityProfile          personalityProf  = new PersonalityProfile(personality, personalityDom, expressionStyles, null, facets);
 
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
         double beliefResistance = deriveBeliefResistanceFactor(facets, ctx);
         var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults,
-                null, beliefResistance);   // affinities are seeded by the host (B7: the derived reward profile had no reader)
+                // The derived affinity profile carries the derived reward profile and no seeded affinities: those are
+                // seeded by the host. (Set to null on 2026-12-12, B7; restored on 2026-12-13.)
+                rewardProfile != null ? new AffinityProfile(List.of(), rewardProfile) : null, beliefResistance);
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -684,17 +712,167 @@ public final class CognitiveDerivationEngine {
         return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth, null);
     }
 
+    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets) {
+        return deriveRewardProfile(axes, facets, Ctx.NOOP);
+    }
+
+    /**
+     * Derives the reward profile: a feedback-speed, a novelty-demand and a mastery-satisfaction label, each a
+     * three-way reading of a score computed from the risk and rule-following axes and from facets.
+     *
+     * <p><b>Provenance:</b> unsourced — every term in this stage; each carries its own PROVENANCE comment. The code
+     * carried no citation before the removal (docs/research/2026-12-12-citation-audit-2.md, section 5: "no citation at
+     * all"). The design (docs/specs/issue-543-affinity-profile-yaml/2026-12-07-affinity-profile-design.md, section 1)
+     * states a direction for each term and calls the coefficients design choices; the sources it names are not
+     * recorded as seen for these claims in the citation audits or in docs/research/2026-12-13-decision-literature.md,
+     * so none is cited here. Not yet searched with a browser (2026-12-13). The terms are additive on a score in
+     * [0, 1], not in the 1 + Σ c × (facet − 0.5) multiplier form (noted in citation audit 2, section 5); they are
+     * restored in the form they had.
+     *
+     * <p>Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance). Removed on
+     * 2026-12-12 (B7) for having no reader and no source, restored on 2026-12-13.
+     */
+    static RewardProfile deriveRewardProfile(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
+        if (axes == null) {return null;}
+        ctx.stageStart("deriveRewardProfile");
+
+        // feedbackSpeed (axis terms: RISK_FEEDBACK_SPEED and RULE_FEEDBACK_SPEED, labelled at the maps)
+        double fs = RISK_FEEDBACK_SPEED.getOrDefault(lower(axes.riskAppetite()), 0.5)
+                    + RULE_FEEDBACK_SPEED.getOrDefault(lower(axes.ruleFollowing()), 0.0);
+        ctx.base("feedbackSpeed", fs);
+        if (facets != null && !facets.isEmpty()) {
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
+            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+            double fs0 = fs;
+            // PROVENANCE(deriveRewardProfile.feedbackSpeed.impulsivity): unsourced — higher Impulsivity, feedback
+            //   wanted sooner (+0.3 × (facet − 0.5)). No source recorded in the citation audits; not yet searched
+            //   with a browser (2026-12-13).
+            fs += (im - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "feedbackSpeed", fs0, fs);
+            fs0 = fs;
+            // PROVENANCE(deriveRewardProfile.feedbackSpeed.rigidPerfectionism): unsourced — higher Rigid
+            //   Perfectionism, slower feedback accepted (−0.2 × (facet − 0.5)). No source recorded in the citation
+            //   audits; not yet searched with a browser (2026-12-13).
+            fs -= (rp - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "feedbackSpeed", fs0, fs);
+            fs0 = fs;
+            // PROVENANCE(deriveRewardProfile.feedbackSpeed.riskTaking): unsourced — higher Risk Taking, feedback
+            //   wanted sooner (+0.2 × (facet − 0.5)). No source recorded in the citation audits; not yet searched
+            //   with a browser (2026-12-13).
+            fs += (rt - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "feedbackSpeed", fs0, fs);
+        }
+        fs = clamp01(fs);
+        ctx.output("feedbackSpeed", fs);
+
+        // noveltyDemand (axis term: RISK_NOVELTY_DEMAND, labelled at the map)
+        double nd = RISK_NOVELTY_DEMAND.getOrDefault(lower(axes.riskAppetite()), 0.5);
+        ctx.base("noveltyDemand", nd);
+        if (facets != null && !facets.isEmpty()) {
+            double rt  = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double wd  = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
+            double ax  = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            double nd0 = nd;
+            // PROVENANCE(deriveRewardProfile.noveltyDemand.riskTaking): unsourced — higher Risk Taking, more novelty
+            //   demanded (+0.3 × (facet − 0.5)). No source recorded in the citation audits; not yet searched with a
+            //   browser (2026-12-13).
+            nd += (rt - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            // PROVENANCE(deriveRewardProfile.noveltyDemand.impulsivity): unsourced — higher Impulsivity, more novelty
+            //   demanded (+0.2 × (facet − 0.5)). No source recorded in the citation audits; not yet searched with a
+            //   browser (2026-12-13).
+            nd += (im - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            // PROVENANCE(deriveRewardProfile.noveltyDemand.withdrawal): unsourced — higher Withdrawal, less novelty
+            //   demanded (−0.3 × (facet − 0.5)). No source recorded in the citation audits; not yet searched with a
+            //   browser (2026-12-13).
+            nd -= (wd - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "noveltyDemand", nd0, nd);
+            nd0 = nd;
+            // PROVENANCE(deriveRewardProfile.noveltyDemand.anxiousness): unsourced — higher Anxiousness, less novelty
+            //   demanded (−0.2 × (facet − 0.5)). No source recorded in the citation audits; not yet searched with a
+            //   browser (2026-12-13).
+            nd -= (ax - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "noveltyDemand", nd0, nd);
+        }
+        nd = clamp01(nd);
+        ctx.output("noveltyDemand", nd);
+
+        // masterySatisfaction (axis term: RULE_MASTERY_SATISFACTION, labelled at the map)
+        double ms = RULE_MASTERY_SATISFACTION.getOrDefault(lower(axes.ruleFollowing()), 0.5);
+        ctx.base("masterySatisfaction", ms);
+        if (facets != null && !facets.isEmpty()) {
+            double rp  = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
+            double pe  = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
+            double im  = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            double ms0 = ms;
+            // PROVENANCE(deriveRewardProfile.masterySatisfaction.rigidPerfectionism): unsourced — higher Rigid
+            //   Perfectionism, more satisfaction from mastery (+0.3 × (facet − 0.5)). No source recorded in the
+            //   citation audits; not yet searched with a browser (2026-12-13).
+            ms += (rp - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "masterySatisfaction", ms0, ms);
+            ms0 = ms;
+            // PROVENANCE(deriveRewardProfile.masterySatisfaction.perseveration): unsourced — higher Perseveration,
+            //   more satisfaction from mastery (+0.2 × (facet − 0.5)). No source recorded in the citation audits or
+            //   in docs/research/2026-12-13-decision-literature.md, Q2(f), which lists the term without a status; not
+            //   yet searched with a browser (2026-12-13).
+            ms += (pe - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.PERSEVERATION, pe, "masterySatisfaction", ms0, ms);
+            ms0 = ms;
+            // PROVENANCE(deriveRewardProfile.masterySatisfaction.impulsivity): unsourced — higher Impulsivity, less
+            //   satisfaction from mastery (−0.2 × (facet − 0.5)). No source recorded in the citation audits; not yet
+            //   searched with a browser (2026-12-13).
+            ms -= (im - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "masterySatisfaction", ms0, ms);
+        }
+        ms = clamp01(ms);
+        ctx.output("masterySatisfaction", ms);
+
+        ctx.stageEnd();
+
+        return new RewardProfile(
+                // PROVENANCE(deriveRewardProfile.feedbackSpeed.score): unsourced — the score is labelled FAST above
+                //   0.67, SLOW below 0.33, otherwise MODERATE. No source recorded for the cut points; not yet searched
+                //   with a browser (2026-12-13).
+                fs > 0.67 ? FeedbackSpeed.FAST : fs < 0.33 ? FeedbackSpeed.SLOW : FeedbackSpeed.MODERATE,
+                // PROVENANCE(deriveRewardProfile.noveltyDemand.score): unsourced — the score is labelled HIGH above
+                //   0.67, LOW below 0.33, otherwise MODERATE. No source recorded for the cut points; not yet searched
+                //   with a browser (2026-12-13).
+                nd > 0.67 ? NoveltyDemand.HIGH : nd < 0.33 ? NoveltyDemand.LOW : NoveltyDemand.MODERATE,
+                // PROVENANCE(deriveRewardProfile.masterySatisfaction.score): unsourced — the score is labelled HIGH
+                //   above 0.67, LOW below 0.33, otherwise MODERATE. No source recorded for the cut points; not yet
+                //   searched with a browser (2026-12-13).
+                ms > 0.67 ? MasterySatisfaction.HIGH : ms < 0.33 ? MasterySatisfaction.LOW : MasterySatisfaction.MODERATE);
+    }
 
 
+    // PROVENANCE(deriveRewardProfile.feedbackSpeed.riskAppetite): unsourced — a bolder agent wants feedback sooner
+    //   (conservative 0.2, measured 0.5, bold 0.8). No source recorded in the citation audits; not yet searched with
+    //   a browser (2026-12-13).
     private static final Map<String, Double> RISK_FEEDBACK_SPEED = Map.of(
             "bold", 0.8, "measured", 0.5, "conservative", 0.2);
 
+    // PROVENANCE(deriveRewardProfile.feedbackSpeed.ruleFollowing): unsourced — a flexible agent wants feedback sooner,
+    //   a strict one accepts it later (flexible +0.15, principled 0, strict −0.15). No source recorded in the citation
+    //   audits; not yet searched with a browser (2026-12-13).
     private static final Map<String, Double> RULE_FEEDBACK_SPEED = Map.of(
             "flexible", 0.15, "principled", 0.0, "strict", -0.15);
 
+    // PROVENANCE(deriveRewardProfile.noveltyDemand.riskAppetite): unsourced — a bolder agent demands more novelty
+    //   (conservative 0.2, measured 0.5, bold 0.8). No source recorded in the citation audits; not yet searched with
+    //   a browser (2026-12-13).
     private static final Map<String, Double> RISK_NOVELTY_DEMAND = Map.of(
             "bold", 0.8, "measured", 0.5, "conservative", 0.2);
 
+    // PROVENANCE(deriveRewardProfile.masterySatisfaction.ruleFollowing): unsourced — a stricter agent gets more
+    //   satisfaction from mastery (flexible 0.35, principled 0.6, strict 0.8). The design gives 0.3 for flexible; the
+    //   code has had 0.35 since the derivation was added (commit d70360d), and it is restored as it was. No source
+    //   recorded in the citation audits; not yet searched with a browser (2026-12-13).
     private static final Map<String, Double> RULE_MASTERY_SATISFACTION = Map.of(
             "strict", 0.8, "principled", 0.6, "flexible", 0.35);
     private static final Set<String> HOLISTIC_FUNCTIONS = Set.of("ni", "fe", "ne", "fi");
@@ -722,9 +900,23 @@ public final class CognitiveDerivationEngine {
             connectiveBias = Math.max(0.0, Math.min(1.0, connectiveBias));
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "connectiveBias", cb0, connectiveBias);
         }
+        // PROVENANCE(deriveGraphStructure.inferenceStyle.connectiveBias): unsourced — the connective bias is given a
+        //   three-way label: above 0.6 CONNECTIVE, below 0.4 CATEGORICAL, otherwise BALANCED. The label is named as a
+        //   derived output in the design (docs/specs/issue-758-pipeline-wiring-and-corpus/
+        //   2026-11-02-cognitive-eidos-bridge-design.md, derivation pathway 7); no source is recorded for the
+        //   three-way split or for the cut points 0.6 and 0.4 in the citation audits or in
+        //   docs/research/2026-12-13-decision-literature.md; not yet searched with a browser (2026-12-13).
+        //   Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance).
+        //   Removed on 2026-12-12 (B7), restored on 2026-12-13.
+        GraphStructureDefaults.InferenceStyle style;
+        if (connectiveBias > 0.6) {
+            style = GraphStructureDefaults.InferenceStyle.CONNECTIVE;
+        } else if (connectiveBias < 0.4) {style = GraphStructureDefaults.InferenceStyle.CATEGORICAL;} else {
+            style = GraphStructureDefaults.InferenceStyle.BALANCED;
+        }
         ctx.output("connectiveBias", connectiveBias);
         ctx.stageEnd();
-        return new GraphStructureDefaults(connectiveBias);
+        return new GraphStructureDefaults(style, connectiveBias);
     }
 
 
@@ -964,7 +1156,7 @@ public final class CognitiveDerivationEngine {
         axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabituationConfig");
-        double habRate = BASE_HABITUATION_RATE;
+        double habRate = RISK_HABITUATION_RATE.getOrDefault(lower(axes.riskAppetite()), 0.2);
         double novelty = RISK_NOVELTY_THRESHOLD.getOrDefault(lower(axes.riskAppetite()), 0.3);
         double repTol  = RULE_REPETITION_TOLERANCE.getOrDefault(lower(axes.ruleFollowing()), 5.0)
                          + AUTONOMY_REPETITION_TOLERANCE.getOrDefault(lower(axes.autonomy()), 0.0);
@@ -1009,8 +1201,26 @@ public final class CognitiveDerivationEngine {
         ctx.output("habituationRate", habRate);
         ctx.output("noveltyThreshold", novelty);
         ctx.output("repetitionTolerance", Math.max(2.0, repTol));
+        // PROVENANCE(deriveHabituationConfig.domainModulation.goals): unsourced — each subgraph type a goal names
+        //   (GOAL_SUBGRAPH_MAPPING keywords) gets the factor 0.5. Design intent only: "repetition within an active
+        //   drive's domain habituates slower" (docs/specs/issue-428-cognitive-appraisal-arch, section 4.5); the design
+        //   keys the factor by drive, this code by the subgraph types the goals name. No source is recorded for the
+        //   direction or for 0.5 in the citation audits or in docs/research/2026-12-13-decision-literature.md; not yet
+        //   searched with a browser (2026-12-13).
+        //   Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance).
+        //   Removed on 2026-12-12 (B7), restored on 2026-12-13.
+        Map<String, Double> domainMod = new HashMap<>();
+        if (goals != null) {
+            for (String goal : goals) {
+                if (goal == null) {continue;}
+                String lowerGoal = goal.toLowerCase();
+                for (var entry : GOAL_SUBGRAPH_MAPPING.entrySet()) {
+                    if (lowerGoal.contains(entry.getKey())) {domainMod.put(entry.getValue(), 0.5);}
+                }
+            }
+        }
         ctx.stageEnd();
-        return new HabituationConfig(habRate, novelty, Math.max(2.0, repTol));
+        return new HabituationConfig(habRate, novelty, Math.max(2.0, repTol), domainMod);
     }
 
 
@@ -1255,7 +1465,171 @@ public final class CognitiveDerivationEngine {
         return Math.clamp((ratio + 1.0) / 2.0, 0.0, 1.0);
     }
 
-    // (deriveExpressionStyles was removed on 2026-12-12, B7: its per-drive expression map had no reader.)
+    static ExpressionStyleDefaults deriveExpressionStyles(List<PersonalityFacet> facets) {
+        return deriveExpressionStyles(facets, Ctx.NOOP);
+    }
+
+    /**
+     * Derives how the agent shows each character drive: one phrase per drive category, picked from combinations of
+     * high and low facet scores.
+     *
+     * <p><b>Provenance:</b> unsourced — every rule in this stage; each carries its own PROVENANCE comment. The sources
+     * the rules' comments cited before the removal are confirmed as bibliographic records only
+     * (docs/research/2026-12-12-citation-audit-2.md, section 3); none of the claims made for them here was compared
+     * with a text, so each is quoted as it stood, with that status. The cases per drive and their wording are this
+     * code's own. Not yet searched with a browser (2026-12-13).
+     *
+     * <p>Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance). Removed on
+     * 2026-12-12 (B7) because the per-drive expression map had no reader, restored on 2026-12-13.
+     */
+    static ExpressionStyleDefaults deriveExpressionStyles(List<PersonalityFacet> facets, Ctx ctx) {
+        if (facets == null || facets.isEmpty()) {return null;}
+        ctx.stageStart("deriveExpressionStyles");
+
+        double grandiosity      = facetScore(facets, PersonalityFacet.GRANDIOSITY, 0.5);
+        double callousness      = facetScore(facets, PersonalityFacet.CALLOUSNESS, 0.5);
+        double manipulativeness = facetScore(facets, PersonalityFacet.MANIPULATIVENESS, 0.5);
+        double suspiciousness   = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);
+        double hostility        = facetScore(facets, PersonalityFacet.HOSTILITY, 0.5);
+        double riskTaking       = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+
+        ctx.base(PersonalityFacet.GRANDIOSITY, grandiosity);
+        ctx.base(PersonalityFacet.CALLOUSNESS, callousness);
+        ctx.base(PersonalityFacet.MANIPULATIVENESS, manipulativeness);
+        ctx.base(PersonalityFacet.SUSPICIOUSNESS, suspiciousness);
+        ctx.base(PersonalityFacet.HOSTILITY, hostility);
+        ctx.base(PersonalityFacet.RISK_TAKING, riskTaking);
+
+        var styles = new HashMap<String, String>();
+        // Thresholds are symmetric about the 0.5 midpoint: high = score >= 0.7, low = score <= 0.3
+        // (PersonalityFacet.isHigh/isLow); anything in between takes the "else" (moderate) branch.
+        // Keys are character-drive categories (triumph, gloating, scheming, ...), not CAPS output categories.
+
+        // PROVENANCE(deriveExpressionStyles.triumph.grandiosity+callousness): unsourced — how triumph is shown: high
+        //   Grandiosity with high Callousness theatrical, with low Callousness expansive; low Grandiosity quiet.
+        //   Cited before the removal: McAdams (2001), "Level 2 characteristic adaptations: same trait produces
+        //   different behavioral signatures depending on co-occurring traits" — bibliographic record only (RGP 5(2)),
+        //   claim not checked against the text (citation audit 2, section 3). Not yet searched with a browser
+        //   (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.CALLOUSNESS)) {
+            styles.put("triumph", "public, theatrical, needs audience to witness");
+        } else if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isLow(facets, PersonalityFacet.CALLOUSNESS)) {
+            styles.put("triumph", "expansive, generous, wants to share the glory");
+        } else if (isLow(facets, PersonalityFacet.GRANDIOSITY)) {
+            styles.put("triumph", "private, quiet satisfaction, deflects credit");
+        } else {
+            styles.put("triumph", "measured acknowledgment, neither deflecting nor amplifying");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.gloating.grandiosity+callousness+manipulativeness): unsourced — how
+        //   gloating is shown: all three high savouring; high Callousness without high Grandiosity cold; low
+        //   Callousness suppressed.
+        //   Cited before the removal: Paulhus & Williams (2002), "Dark Triad: convergence of narcissism, psychopathy,
+        //   Machiavellianism predicts schadenfreude and dominance displays" — bibliographic record only (JRP 36(6)),
+        //   claim not checked against the text (citation audit 2, section 3). Not yet searched with a browser
+        //   (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.CALLOUSNESS)
+            && isHigh(facets, PersonalityFacet.MANIPULATIVENESS)) {
+            styles.put("gloating", "savoring, deliberate, wants the other to know");
+        } else if (isHigh(facets, PersonalityFacet.CALLOUSNESS) && !isHigh(facets, PersonalityFacet.GRANDIOSITY)) {
+            styles.put("gloating", "cold satisfaction, indifferent rather than triumphant");
+        } else if (isLow(facets, PersonalityFacet.CALLOUSNESS)) {
+            styles.put("gloating", "uncomfortable with others' misfortune, suppresses it");
+        } else {
+            styles.put("gloating", "notices but does not dwell, moves on quickly");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.scheming.manipulativeness+suspiciousness): unsourced — how scheming is
+        //   shown: high Manipulativeness with high Suspiciousness elaborate, with low Suspiciousness opportunistic;
+        //   low Manipulativeness transparent.
+        //   Cited before the removal: Mischel & Shoda (1995), "CAPS: if-then profiles predict situation-specific
+        //   strategy selection" — the record is confirmed (Psych. Rev. 102(2), 246–268) and the 2026-11-29 audit has
+        //   CAPS "supported as a model"; that the model gives this mapping was not checked. Not yet searched with a
+        //   browser (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.MANIPULATIVENESS) && isHigh(facets, PersonalityFacet.SUSPICIOUSNESS)) {
+            styles.put("scheming", "elaborate, multi-step, assumes others are doing the same");
+        } else if (isHigh(facets, PersonalityFacet.MANIPULATIVENESS) && isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
+            styles.put("scheming", "opportunistic, charm-based, reads openings not threats");
+        } else if (isLow(facets, PersonalityFacet.MANIPULATIVENESS)) {
+            styles.put("scheming", "transparent, prefers direct negotiation");
+        } else {
+            styles.put("scheming", "pragmatic, considers angles but prefers straightforward approaches");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.proving-worth.grandiosity+hostility): unsourced — how proving one's worth
+        //   is shown: high Grandiosity with high Hostility combative, with low Hostility demonstrative; low
+        //   Grandiosity quiet competence.
+        //   Cited before the removal: Krueger et al. (2012), "AMPD: Grandiosity facet reflects both compensatory and
+        //   genuine self-enhancement depending on co-occurring Negative Affectivity" — bibliographic record only
+        //   (Psychol. Med. 42(9), 1879–1890, online 2011), claim not checked against the text (citation audit 2,
+        //   section 3). Not yet searched with a browser (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isHigh(facets, PersonalityFacet.HOSTILITY)) {
+            styles.put("proving-worth", "combative, proving through dominance and comparison");
+        } else if (isHigh(facets, PersonalityFacet.GRANDIOSITY) && isLow(facets, PersonalityFacet.HOSTILITY)) {
+            styles.put("proving-worth", "demonstrative, seeking admiration through competence display");
+        } else if (isLow(facets, PersonalityFacet.GRANDIOSITY)) {
+            styles.put("proving-worth", "quiet competence, lets work speak, uncomfortable with praise");
+        } else {
+            styles.put("proving-worth", "balanced, acknowledges contributions without seeking spotlight");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.gallantry.callousness+suspiciousness): unsourced — how gallantry is shown:
+        //   low Callousness with low Suspiciousness genuine, with high Suspiciousness cautious; high Callousness
+        //   instrumental.
+        //   Cited before the removal: Costa & McCrae (1992), "FFM: high Agreeableness (low AMPD Antagonism) predicts
+        //   prosocial helping motivated by empathic concern vs. reciprocity expectations" — bibliographic record only
+        //   (OpenAlex book record "Revised NEO Personality Inventory (NEO PI-R) and NEO Five-Factor Inventory
+        //   (NEO-FFI)", 1992), claim not checked against the text (citation audit 2, sections 3 and 9). Not yet
+        //   searched with a browser (2026-12-13).
+        if (isLow(facets, PersonalityFacet.CALLOUSNESS) && isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
+            styles.put("gallantry", "genuine, protective, feels others' vulnerability");
+        } else if (isLow(facets, PersonalityFacet.CALLOUSNESS) && isHigh(facets, PersonalityFacet.SUSPICIOUSNESS)) {
+            styles.put("gallantry", "cautious protectiveness, helps but watches for betrayal");
+        } else if (isHigh(facets, PersonalityFacet.CALLOUSNESS)) {
+            styles.put("gallantry", "instrumental, helps when it serves a purpose");
+        } else {
+            styles.put("gallantry", "willing to help when asked, neither driven nor reluctant");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.distrust.suspiciousness+hostility): unsourced — how distrust is shown: high
+        //   Suspiciousness with high Hostility aggressive vigilance, with low Hostility watchful withdrawal; low
+        //   Suspiciousness trusting.
+        //   Cited before the removal: Krueger et al. (2012), "Suspiciousness loads on both Detachment and
+        //   Psychoticism, co-occurring Hostility shifts from avoidant vigilance to aggressive preemption" —
+        //   bibliographic record only (Psychol. Med. 42(9), 1879–1890, online 2011), claim not checked against the
+        //   text (citation audit 2, section 3). Not yet searched with a browser (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.SUSPICIOUSNESS) && isHigh(facets, PersonalityFacet.HOSTILITY)) {
+            styles.put("distrust", "aggressive vigilance, reads threats into neutral behavior");
+        } else if (isHigh(facets, PersonalityFacet.SUSPICIOUSNESS) && isLow(facets, PersonalityFacet.HOSTILITY)) {
+            styles.put("distrust", "watchful withdrawal, avoids rather than confronts");
+        } else if (isLow(facets, PersonalityFacet.SUSPICIOUSNESS)) {
+            styles.put("distrust", "trusts by default, slow to suspect");
+        } else {
+            styles.put("distrust", "measured caution, verifies then trusts");
+        }
+
+        // PROVENANCE(deriveExpressionStyles.territorial.hostility+riskTaking): unsourced — how territory is defended:
+        //   high Hostility with high Risk Taking pre-emptive, with low Risk Taking reactive; low Hostility shares
+        //   space.
+        //   Cited before the removal: Patrick et al. (2009), "Triarchic: boldness + meanness interaction determines
+        //   whether resource defense is proactive or reactive" — bibliographic record only (Patrick, Fowles &
+        //   Krueger 2009, Dev. Psychopathol. 21(3)), claim not checked against the text (citation audit 2,
+        //   section 3). Not yet searched with a browser (2026-12-13).
+        if (isHigh(facets, PersonalityFacet.HOSTILITY) && isHigh(facets, PersonalityFacet.RISK_TAKING)) {
+            styles.put("territorial", "aggressive, preemptive, expands boundaries");
+        } else if (isHigh(facets, PersonalityFacet.HOSTILITY) && isLow(facets, PersonalityFacet.RISK_TAKING)) {
+            styles.put("territorial", "defensive, reactive, guards existing ground");
+        } else if (isLow(facets, PersonalityFacet.HOSTILITY)) {
+            styles.put("territorial", "shares space easily, low boundary sensitivity");
+        } else {
+            styles.put("territorial", "maintains clear boundaries without rigidity");
+        }
+
+        ctx.output("stylesResolved", styles.size());
+        ctx.stageEnd();
+
+        return styles.isEmpty() ? null : new ExpressionStyleDefaults(styles);
+    }
 
 
     private static final Map<String, Double> RULE_FOLLOWING_NUMERIC = Map.of(

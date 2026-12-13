@@ -63,7 +63,7 @@ final class InteractionHarness {
     final EffectiveCognitiveDefaults defaults;
 
     static PersonalityProfile profile(double hostility, double lability) {
-        return new PersonalityProfile(null, null, null, List.of(
+        return new PersonalityProfile(null, null, null, null, List.of(
                 new PersonalityFacet(PersonalityFacet.HOSTILITY, hostility, "test"),
                 new PersonalityFacet(PersonalityFacet.EMOTIONAL_LABILITY, lability, "test")));
     }

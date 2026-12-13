@@ -18,3 +18,7 @@ behavioralDefaults:
       - domain: creative-expression
         strength: 0.6
         content: "Express ideas through unconventional formats"
+    rewardProfile:
+      feedbackSpeed: FAST
+      noveltyDemand: HIGH
+      masterySatisfaction: HIGH

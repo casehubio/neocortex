@@ -65,6 +65,17 @@ public record CognitiveDefaults(
         return personalityProfile != null ? personalityProfile.personalityDominance() : null;
     }
 
+    /**
+     * The derived per-drive expression styles, or null.
+     *
+     * <p><b>Provenance:</b> unsourced — see {@link ExpressionStyleDefaults}; not yet searched with a browser
+     * (2026-12-13). Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance).
+     * Removed on 2026-12-12 (B7), restored on 2026-12-13.
+     */
+    public ExpressionStyleDefaults expressionStyles() {
+        return personalityProfile != null ? personalityProfile.expressionStyles() : null;
+    }
+
     public MoodBaseline moodBaseline() { return emotionDefaults.moodBaseline(); }
     public AppraisalWeights appraisalWeights() { return emotionDefaults.appraisalWeights(); }
     public RegulationDefaults regulationDefaults() { return emotionDefaults.regulationDefaults(); }
@@ -132,15 +143,26 @@ public record CognitiveDefaults(
     // --- Leaf-level withX() methods (delegates through groups) ---
 
     public CognitiveDefaults withPersonality(PersonalityWeights personality) {
-        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, List.of());
-        return withPersonalityProfile(new PersonalityProfile(personality, pp.personalityDominance(), pp.attachment(), pp.facets()));
+        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
+        return withPersonalityProfile(new PersonalityProfile(personality, pp.personalityDominance(), pp.expressionStyles(), pp.attachment(), pp.facets()));
     }
 
     public CognitiveDefaults withPersonalityDominance(Double personalityDominance) {
-        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, List.of());
-        return withPersonalityProfile(new PersonalityProfile(pp.personality(), personalityDominance, pp.attachment(), pp.facets()));
+        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
+        return withPersonalityProfile(new PersonalityProfile(pp.personality(), personalityDominance, pp.expressionStyles(), pp.attachment(), pp.facets()));
     }
 
+    /**
+     * A copy with the given expression styles. In a merge, explicitly set styles win over derived ones.
+     *
+     * <p><b>Provenance:</b> unsourced — see {@link ExpressionStyleDefaults}; not yet searched with a browser
+     * (2026-12-13). Derived, no reader yet — unfinished wiring to track, not dead code (see CLAUDE.md, Provenance).
+     * Removed on 2026-12-12 (B7), restored on 2026-12-13.
+     */
+    public CognitiveDefaults withExpressionStyles(ExpressionStyleDefaults expressionStyles) {
+        var pp = personalityProfile != null ? personalityProfile : new PersonalityProfile(null, null, null, null, List.of());
+        return withPersonalityProfile(new PersonalityProfile(pp.personality(), pp.personalityDominance(), expressionStyles, pp.attachment(), pp.facets()));
+    }
 
     public CognitiveDefaults withMoodBaseline(MoodBaseline moodBaseline) {
         var e = emotionDefaults;

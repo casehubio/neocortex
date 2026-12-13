@@ -284,6 +284,9 @@ public class EffectiveCognitiveDefaults
                 explicit.personality() != null ? explicit.personality() : derived.personality(),
                 explicit.personalityDominance() != null
                         ? explicit.personalityDominance() : derived.personalityDominance(),
+                // expression styles: derived, no reader yet (see ExpressionStyleDefaults); restored on 2026-12-13
+                explicit.expressionStyles() != null
+                        ? explicit.expressionStyles() : derived.expressionStyles(),
                 explicit.attachment() != null ? explicit.attachment() : derived.attachment(),
                 !explicit.facets().isEmpty() ? explicit.facets() : derived.facets()
         );

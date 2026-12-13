@@ -45,8 +45,17 @@ class SignalCensusTest {
 
     static {
         // ── derived defaults (CognitiveDerivationEngine output) with no production reader ──
-        // (B7, 2026-12-12: inferenceStyle, driveExpressions, rewardProfile and domainModulation had no reader and no
-        //  confirmed source; their derivations and record components were removed.)
+        // (B7, 2026-12-12, removed inferenceStyle, driveExpressions, rewardProfile and domainModulation because they had
+        //  no reader and no confirmed source. They were restored on 2026-12-13 under the provenance rule in CLAUDE.md:
+        //  a derived value that nothing reads yet is unfinished wiring to track, not dead code to delete.)
+        String unread = "derived, no reader yet — unfinished wiring, tracked in the provenance register";
+        ALLOW.put("derived:GraphStructureDefaults.inferenceStyle", unread);
+        ALLOW.put("derived:ExpressionStyleDefaults.driveExpressions", unread);
+        ALLOW.put("derived:AffinityProfile.rewardProfile", unread);
+        ALLOW.put("derived:RewardProfile.feedbackSpeed", unread);
+        ALLOW.put("derived:RewardProfile.noveltyDemand", unread);
+        ALLOW.put("derived:RewardProfile.masterySatisfaction", unread);
+        ALLOW.put("derived:HabituationConfig.domainModulation", unread);
 
         // ── memory domains ──
         ALLOW.put("domain-written-unread:disposition-transition",

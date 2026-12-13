@@ -168,6 +168,14 @@ Read in this order:
    so the base rate is 0.2 for every risk position and only the Impulsivity term, a design choice, remains), and the neutral agent's appraisal worsens across the arc while the hostile agent's does
    not (drive lines in the appraisal prompt change most; the affiliation drive jumps after the first
    insult). See the "Open" section in the temporal-dynamics rationale.
+   **Note added 2026-12-13.** The boldness (risk-axis) term was restored under the provenance rule in
+   `CLAUDE.md`: the base rate is again 0.1 / 0.2 / 0.3 for conservative / measured / bold, so the rate is again
+   derived from boldness and Impulsivity. The term's label is `contested`: for it, LaRowe et al. 2006 (startle
+   habituation); against it, Neary & Zuckerman 1976, Ridgeway & Hare 1981 and Blanch et al. 2014 (no difference)
+   and Jiang et al. 2019 (reversed on the novelty P3); abstracts seen only. Its magnitudes are `unsourced`. A
+   contested term stays until it is shown wrong. Open question: these sources measure physiological habituation;
+   whether that is the right human measure for this model variable is not yet settled (resolution: the
+   habituation experiment, provenance process steps 1–4).
 3. **The relationship-aware default is on by a thin margin** (repair gain per exchange 0.0278 against
    formation 0.029, n = 15, about one standard error). Neither flag setting matches the intended single
    discount (≈ 0.0226; on 0.0278, off 0.0144). Re-sample at n ≥ 30 per setting; consider whether wariness
@@ -254,6 +262,45 @@ no `@Disabled` remains in neocortex). The A3/A8 character-node question is now a
 No `@Disabled` test remains in neocortex. `corpus-management` cannot resolve `rag-scoring` offline here (not
 built). `DarwinEngramIntegrationTest.darwinNodeHasPad` was flaky (text search hit a node that only mentions
 Darwin; random ids) and now selects the node by name.
+
+**Note added 2026-12-13: restoration under the provenance rule, state after the last edit.** The fix batch above
+removed five things: the risk-axis habituation term, because two sources reported no difference in habituation rate
+(B9), and four derived values, because nothing read them and no source was confirmed for them (B7). Under the
+provenance rule in `CLAUDE.md` a term with published findings on both sides is `contested` and stays, a term with no
+source is an open TODO to label, and a derived value nothing reads yet is unfinished wiring to track. So all five were
+restored from the commit before the removal (`07b914e^`), test-first, each with a provenance label in the code:
+
+| Restored | Label |
+|---|---|
+| Risk-axis habituation rate (`RISK_HABITUATION_RATE`: conservative 0.1, measured 0.2, bold 0.3) | `contested`; magnitudes `unsourced` |
+| `HabituationConfig.domainModulation` and its derivation from goal keywords | `unsourced`; derived, no reader yet |
+| `GraphStructureDefaults.inferenceStyle` (`InferenceStyle`; cut points 0.6 and 0.4) | `unsourced`; derived, no reader yet |
+| Reward profile: `deriveRewardProfile`, `RewardProfile`, `FeedbackSpeed`, `NoveltyDemand`, `MasterySatisfaction`, `AffinityProfile.rewardProfile` | `unsourced`, every term; derived, no reader yet |
+| Expression styles: `deriveExpressionStyles`, `ExpressionStyleDefaults`, `PersonalityProfile.expressionStyles` and its accessors | `unsourced`, every rule (the sources its comments name are bibliographic records only); derived, no reader yet |
+
+The restored main code is the pre-removal code (identical once comments are stripped); every other change of the
+fix batch is kept. `SignalCensusTest` lists the seven unread components again, with the reason "derived, no reader
+yet — unfinished wiring, tracked in the provenance register". The table above is left as written. After the
+restoration each module below ran in full after the last Java edit (scripted model only):
+
+| Module | Tests | Failed | Skipped |
+|---|---|---|---|
+| cognitive-api | 228 | 0 | 0 |
+| cognitive-index | 698 | 0 | 0 |
+| cognitive-eidos | 40 | 0 | 0 |
+| mindmap-intelligence | 879 | 0 | 0 |
+| memory-seeding | 300 | 0 | 0 |
+| cognition-api | 205 | 0 | 0 |
+| cognition | 2209 | 0 | 1 |
+| caps-llm-classifier | 82 | 0 | 0 |
+| cognition-longitudinal | 270 | 0 | 40 |
+| cognitive-runtime | 144 | 0 | 0 |
+| cognitive-observability-core | 81 | 0 | 0 |
+| agency (`agency` module) | 1875 | 0 | 0 |
+
+The counts differ from the table above by the tests added in `c10bc1b` (cognitive-index 1, mindmap-intelligence 8,
+memory-seeding 2, cognition-api 2, cognition 21) and by the 23 tests the restoration brought back (cognitive-index 22,
+cognition 1).
 
 **A1–A19 fix batch (earlier the same day), for history:**
 

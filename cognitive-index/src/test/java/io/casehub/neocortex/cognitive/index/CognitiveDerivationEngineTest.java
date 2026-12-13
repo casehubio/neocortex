@@ -367,6 +367,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.graphStructure()).isNotNull();
+        assertThat(result.graphStructure().inferenceStyle()).isEqualTo(GraphStructureDefaults.InferenceStyle.CONNECTIVE);
         assertThat(result.graphStructure().connectiveBias()).isGreaterThan(0.6);
     }
 
@@ -379,6 +380,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.graphStructure()).isNotNull();
+        assertThat(result.graphStructure().inferenceStyle()).isEqualTo(GraphStructureDefaults.InferenceStyle.CATEGORICAL);
         assertThat(result.graphStructure().connectiveBias()).isLessThan(0.4);
     }
 
@@ -434,6 +436,8 @@ class CognitiveDerivationEngineTest {
 
         assertThat(result.graphStructure()).isNotNull();
         assertThat(result.graphStructure().connectiveBias()).isCloseTo(0.5, within(0.01));
+        assertThat(result.graphStructure().inferenceStyle())
+            .isEqualTo(GraphStructureDefaults.InferenceStyle.BALANCED);
     }
 
     @Test
@@ -443,6 +447,9 @@ class CognitiveDerivationEngineTest {
             List.of());
 
         var result = CognitiveDerivationEngine.derive(descriptor);
+
+        assertThat(result.graphStructure().inferenceStyle())
+            .isEqualTo(GraphStructureDefaults.InferenceStyle.CONNECTIVE);
     }
 
     @Test
@@ -452,6 +459,9 @@ class CognitiveDerivationEngineTest {
             List.of());
 
         var result = CognitiveDerivationEngine.derive(descriptor);
+
+        assertThat(result.graphStructure().inferenceStyle())
+            .isEqualTo(GraphStructureDefaults.InferenceStyle.CATEGORICAL);
     }
 
     @Test
@@ -499,7 +509,7 @@ class CognitiveDerivationEngineTest {
     @Test
     void deriveAndMerge_explicitGraphStructureWins() {
         var axes = new DispositionAxes("collaborative", "strict", "bold", "autonomous", "collaborating");
-        var explicitGraph = new GraphStructureDefaults(0.2);
+        var explicitGraph = new GraphStructureDefaults(GraphStructureDefaults.InferenceStyle.CATEGORICAL, 0.2);
         var explicit = CognitiveDefaults.empty("agent-m3")
                 .withTenantId("t1")
                 .withGraphStructure(explicitGraph)
@@ -507,6 +517,9 @@ class CognitiveDerivationEngineTest {
                     List.of(new WeightedTerm("ni", 0.8), new WeightedTerm("fe", 0.2)), List.of()));
 
         var result = EffectiveCognitiveDefaults.merge(explicit, CognitiveDerivationEngine.derive(explicit.descriptor()));
+
+        assertThat(result.graphStructure().inferenceStyle())
+            .isEqualTo(GraphStructureDefaults.InferenceStyle.CATEGORICAL);
         assertThat(result.graphStructure().connectiveBias()).isCloseTo(0.2, within(0.01));
     }
 

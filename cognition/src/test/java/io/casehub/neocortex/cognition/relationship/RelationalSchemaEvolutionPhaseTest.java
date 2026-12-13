@@ -169,7 +169,7 @@ void callousnessDampensPositiveTrustGain() {
 
     var callous = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null, null,
             List.of(new PersonalityFacet("Callousness", 0.8, "high callousness"))));
     phase = createPhase(callous);
     phase.run(TENANT, List.of());
@@ -212,7 +212,7 @@ void avoidanceCapsMaxTrust() {
 
     var avoidant = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null,
             new AttachmentProfile("dismissive-avoidant", 0.1, 0.8), List.of()));
     phase = createPhase(avoidant);
     phase.run(TENANT, List.of());
@@ -227,7 +227,7 @@ void anxietyAmplifiesIntimacyGain() {
 
     var anxious = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null,
             new AttachmentProfile("anxious", 0.9, 0.1), List.of()));
     phase = createPhase(anxious);
     phase.run(TENANT, List.of());
@@ -236,7 +236,7 @@ void anxietyAmplifiesIntimacyGain() {
     resetOverlay("alice", "bob", 0.0, 0.0, "stranger");
     var secure = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null,
             new AttachmentProfile("secure", 0.1, 0.1), List.of()));
     phase = createPhase(secure);
     phase.run(TENANT, List.of());
@@ -283,7 +283,7 @@ void manipulativeStrangerBecomesAffiliateAtHighTrust() {
 
     var manipulative = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null, null,
             List.of(new PersonalityFacet("Manipulativeness", 0.8, "high manipulativeness"))));
     phase = createPhase(manipulative);
     phase.run(TENANT, List.of());
@@ -311,7 +311,7 @@ void preyRecoversToStrangerBeforeAffiliate() {
 
     var manipulative = CognitiveDefaults.empty("alice")
         .withSocialCognition(SocialCognitionDefaults.defaults())
-        .withPersonalityProfile(new PersonalityProfile(null, null, null,
+        .withPersonalityProfile(new PersonalityProfile(null, null, null, null,
             List.of(new PersonalityFacet("Manipulativeness", 0.6, "moderate manipulativeness"))));
     phase = createPhase(manipulative);
     phase.run(TENANT, List.of());

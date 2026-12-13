@@ -37,7 +37,7 @@ class AffinityProfileTest {
     void affinityProfileDefensiveCopiesSeeded() {
         var list = new ArrayList<SeededAffinity>();
         list.add(new SeededAffinity("test", null, 0.5, null));
-        var profile = new AffinityProfile(list);
+        var profile = new AffinityProfile(list, null);
         assertEquals(1, profile.seeded().size());
         list.clear();
         assertEquals(1, profile.seeded().size());
@@ -46,12 +46,21 @@ class AffinityProfileTest {
     @Test
     void affinityProfileEmptyConstant() {
         assertEquals(0, AffinityProfile.EMPTY.seeded().size());
+        assertNull(AffinityProfile.EMPTY.rewardProfile());
+    }
+
+    @Test
+    void rewardProfileUsesEnums() {
+        var rp = new RewardProfile(FeedbackSpeed.FAST,
+                NoveltyDemand.HIGH, MasterySatisfaction.HIGH);
+        assertEquals(FeedbackSpeed.FAST, rp.feedbackSpeed());
     }
 
     @Test
     void behavioralDefaultsCarriesAffinityProfile() {
         var affinity = new AffinityProfile(
-                List.of(new SeededAffinity("test", null, 0.5, null)));
+                List.of(new SeededAffinity("test", null, 0.5, null)),
+                null);
         var bd = new BehavioralDefaults(null, null, null, null, null, affinity, null);
         assertEquals(affinity, bd.affinityProfile());
     }
@@ -60,10 +69,10 @@ class AffinityProfileTest {
     void behavioralDefaultsMergePreservesExplicitAffinity() {
         var explicit = new BehavioralDefaults(null, null, null, null, null,
                 new AffinityProfile(List.of(
-                        new SeededAffinity("art", null, 0.9, null))), null);
+                        new SeededAffinity("art", null, 0.9, null)), null), null);
         var derived = new BehavioralDefaults(null, null, null, null, null,
                 new AffinityProfile(List.of(
-                        new SeededAffinity("science", null, 0.5, null))), null);
+                        new SeededAffinity("science", null, 0.5, null)), null), null);
         var merged = explicit.mergeWith(derived);
         assertEquals("art", merged.affinityProfile().seeded().get(0).domain());
     }
@@ -76,7 +85,7 @@ class AffinityProfileTest {
     @Test
     void cognitiveDefaultsLeafAccessor() {
         var affinity = new AffinityProfile(
-                List.of(new SeededAffinity("test", null, 0.5, null)));
+                List.of(new SeededAffinity("test", null, 0.5, null)), null);
         var defaults = CognitiveDefaults.empty("agent1")
                 .withBehavioralDefaults(new BehavioralDefaults(
                         null, null, null, null, null, affinity, null));

@@ -484,3 +484,26 @@ was read in the abstract; no full text was read for any entry.
 | Bronstein, M. V., Everaert, J., Castro, A., Joormann, J., & Cannon, T. D. (2019). *Behaviour Research and Therapy* 113, 18–24. doi:10.1016/j.brat.2018.12.006 | Semantic Scholar | abstract: n = 231; impaired belief revision partially mediated the link between analytic reasoning and persecutory ideation | B9: Suspiciousness → belief resistance, direction only |
 | Akkuş Çutuk, Z. (2020). *Journal of Human Sciences* 17(4). doi:10.14687/jhs.v17i4.6090 | Crossref | abstract: n = 375; perfectionism related to lower cognitive flexibility | B9: Rigid Perfectionism → belief resistance, direction only for flexibility |
 | Forgas, J. P. (1995). Mood and judgment: the affect infusion model (AIM). *Psychological Bulletin* 117(1), 39–66. doi:10.1037/0033-2909.117.1.39 | OpenAlex | abstract: affect infusion into judgments depends on processing strategy (multiprocess model) | B5: MoodCongruentGoalAppraisal left unwired; javadoc |
+
+**Note added 2026-12-13: restored under the provenance rule.** The table above records the risk-axis habituation term
+as removed (B9). It was restored on 2026-12-13. `CLAUDE.md` ("Provenance of Cognitive Rules and Constants") says a term
+is removed only when it is shown wrong, and that when published findings point both ways the term is `contested` and
+stays. `RISK_HABITUATION_RATE` in `CognitiveDerivationEngine` is again conservative 0.1, measured 0.2, bold 0.3, with
+the label `contested`:
+
+- For: LaRowe, Patrick, Curtin & Kline (2006), startle habituation (abstract seen).
+- Against: Neary & Zuckerman (1976), Ridgeway & Hare (1981) and Blanch, Balada & Aluja (2014), no difference
+  (abstracts seen); Jiang, Mei, Yi & Zheng (2019), reversed on the novelty P3 (abstract seen).
+- The records for LaRowe 2006, Blanch 2014 and Jiang 2019 are in `2026-12-13-decision-literature.md` (Q1, Q2e); the
+  other two are in the table above. No full text was read for any of the five.
+- Magnitudes (0.1 / 0.2 / 0.3): `unsourced`.
+- Open question: these sources measure physiological habituation; whether that is the right human measure for this
+  model variable is not yet settled. Resolution: habituation experiment (provenance process step 1–4).
+
+The rows above are left as written. Four derived values that B7 had removed, because nothing read them and no source
+was confirmed for them, were restored in the same change, each labelled `unsourced` (not yet searched with a browser,
+2026-12-13) and each marked "derived, no reader yet": `HabituationConfig.domainModulation`;
+`GraphStructureDefaults.inferenceStyle`; the reward profile (`deriveRewardProfile`, `RewardProfile`,
+`AffinityProfile.rewardProfile`; §5 above lists the derivation as having no citation at all); and the per-drive
+expression styles (`deriveExpressionStyles`, `ExpressionStyleDefaults`; the sources its comments name are bibliographic
+records only, §3 and §9 above, and none of the claims was compared with a text).
