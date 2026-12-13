@@ -105,7 +105,10 @@ public static SurfacingAggregationPhase surfacingAggregation(
                                            concernWriter);
     }
 
-
+    public static ConcernApplicationPhase concernApplication(
+            MindMapStore store, ConcernWriter concernWriter) {
+        return new ConcernApplicationPhase(store, concernWriter);
+    }
 
 
 }
