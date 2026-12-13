@@ -257,3 +257,141 @@ neutral personality, a clock advanced by hand, and reads the felt intensity from
 | D1 selects F2 but a check fails | No change. The failure is recorded |
 | S1 or S2 fails | No change to the law until the other stage that alters the felt emotion is understood |
 | S5 misses as predicted | Recorded as an open benchmark; follow-up 3 |
+
+## 13. Closed-form results
+
+Added 2026-12-13, after sections 1–12 were committed (`9cff36c`). Arithmetic only: each candidate's formula
+evaluated on the published numbers. No pipeline run, no model call. The script is
+`2026-12-13-habituation-closed-form.py`, beside this file; every number below is its output. Base settings:
+LA2 top of scale = intensity 1, LA3 gap 10 s, LA4 earlier viewing not counted, LA5 at the mean first rating.
+
+### R1 — the current law against the four mean slopes
+
+| | Current law, rate 0.2 | Human | Distance |
+|---|---|---|---|
+| Study 1 negative | −0.746 | −.45 | 3.8 SE |
+| Study 1 positive | −1.021 | −.63 | 4.6 SE |
+| Study 2 negative | −1.045 | −.25 | 16.2 SE |
+| Study 2 positive | −0.801 | −.37 | 8.4 SE |
+
+Under the variants: a gap of 5 s or 15 s changes the third decimal only. With the top of the scale at intensity
+0.75, 0.5 or 0.3 the predicted slopes are steeper still (Study 1 negative −1.39, −1.83, −2.07). With the earlier
+viewing counted, Study 1 gives −0.662 and −0.935 (2.8 and 3.6 SE).
+
+One variant matters. Over a spread of first ratings with the published mean and SD (a Beta distribution; its
+shape is an assumption, the paper gives none) the current law gives −0.501 and −0.705 for Study 1 — 0.7 and 0.9 SE
+from the human slopes — and −0.731 and −0.564 for Study 2, still 9.8 and 3.8 SE away. It comes close in Study 1
+because that spread puts many first ratings at the top of the scale, where the current law predicts no fading at
+all. B8 estimated the opposite for exactly those reactions: the strongest first reactions faded most. So the near
+match in Study 1 comes from the part of the law that B8 contradicts, and it does not carry to Study 2.
+
+### R2 — calibrate on one study, predict the other
+
+Pass = all four predictions within ±2 SE of the published slope.
+
+| Candidate | Study 1 → Study 2 negative (−.25) | → positive (−.37) | Study 2 → Study 1 negative (−.45) | → positive (−.63) | Result |
+|---|---|---|---|---|---|
+| F0 current law | −0.663 | −0.557 | −0.201 | −0.302 | fail, 0 of 4 |
+| F1 one fixed share | −0.430 | −0.238 | −0.466 | −0.376 | fail, 1 of 4 |
+| **F2 fixed share per valence** | −0.334 | −0.322 | −0.337 | −0.724 | **pass, 4 of 4** |
+| F3 current form per valence | −0.676 | −0.553 | −0.156 | −0.399 | fail, 0 of 4 |
+| F4 fixed amount per valence | −0.450 | −0.630 | −0.250 | −0.370 | fail, 0 of 4 |
+
+F2's four predictions lie 1.7, 0.9, 1.5 and 1.1 SE from the human slopes. The pass is not a wide one on the
+negative rows: the first is 0.014 rating points (0.3 SE) inside its band. The calibrated shares are 0.0197 and
+0.0366 from Study 1 and 0.0144 and 0.0432 from Study 2: the two studies disagree by a factor of 1.37 for negative
+emotion and 1.18 for positive.
+
+F1's misses are 3.7, 2.6 and 3.0 SE. F1 also gets a published direction wrong: with one share for both, the
+pictures with the lower first rating (the positive ones) must fall more slowly in rating points; B5 found them
+falling faster, in both studies, and still with the first rating controlled.
+
+### R3 — the same test under each variant of the linking assumptions
+
+How many of the four predictions fall inside:
+
+| Variant | F0 | F1 | F2 | F3 | F4 |
+|---|---|---|---|---|---|
+| gap 5 s | 0 | 1 | **4** | 0 | 0 |
+| gap 15 s | 0 | 1 | **4** | 0 | 0 |
+| earlier viewing counted (Study 1) | 0 | 1 | **4** | 0 | 0 |
+| top of scale at intensity 0.75 | 2 | 1 | **4** | 2 | – |
+| top of scale at intensity 0.5 | 2 | 1 | **4** | 2 | – |
+| top of scale at intensity 0.3 | 2 | 1 | **4** | 3 | – |
+| spread of first ratings, Beta with the published mean and SD | 0 | not run | **4** | 0 | not run |
+| spread of first ratings, normal curve cut to 1–30 (first computation) | 0 | 2 | 3 | 0 | 0 |
+
+The last row is reported because it was computed first and showed a miss. It did not do what LA5 says. A normal
+curve cut off at the ends of the scale no longer has the published mean: 22.72 instead of 24.80 for Study 1
+negative, 18.77 for 19.98, 17.59 for 18.42, and 12.13 for 10.21. With those shifted means F2's Study 1 → Study 2
+negative prediction is −0.3484 against a band edge of −0.3478: outside by 0.0006. For a law with no intensity term
+the mean slope over any spread equals the slope at the mean first rating, so a spread that keeps the published
+mean cannot change F2's result; the Beta row confirms it (−0.337, −0.324, −0.334, −0.720). What the first
+computation does show is how close that one row sits to its band: assuming a mean first rating two points lower in
+Study 1 is enough to push it over.
+
+### R4 — direction check on B8
+
+Study 1, first rating one SD above the mean (30.3, capped at the top of the scale, 30) and one SD below (14.47).
+
+| | Negative: strong / weak | Positive: strong / weak | Direction |
+|---|---|---|---|
+| Human (B8) | −.54 / −.28 | −1.33 / −.28 | strong falls more |
+| F0, F3 | 0.000 / −0.66 | 0.000 / −0.66 | strong falls **less** — against B8 |
+| F1 | −0.700 / −0.338 | −0.700 / −0.338 | strong falls more |
+| F2 | −0.544 / −0.263 | −0.946 / −0.456 | strong falls more |
+| F4 | equal | equal | no difference |
+
+With the top of the scale at intensity 0.75 the current form still has strong falling slightly less (−0.44 against
+−0.49); at 0.5 and 0.3 it turns to the human direction (−0.58 against −0.41; −0.65 against −0.37). So the current
+form contradicts B8 unless the whole 0–30 scale covers only the lower half of the model's range.
+
+Rule D1 uses B8 for direction only. For the record: F2's negative values, which were not fitted to B8, are close to
+the published ones; for positive pictures people's strong reactions fell more than in proportion (−1.33 against
+F2's −0.95). Nothing is built on that.
+
+### R5 — the constants (rule D2)
+
+| | Study 1 | Study 2 | Geometric mean | Constant |
+|---|---|---|---|---|
+| Negative emotion: share lost per repetition | 0.0197 | 0.0144 | 0.0169 | **0.017** |
+| Positive emotion | 0.0366 | 0.0432 | 0.0397 | **0.04** |
+
+At gaps of 5 s and 15 s the geometric means are the same to three decimals. F2 at these two constants gives
+−0.393, −0.679, −0.292 and −0.347 for B1–B4: 0.75, 0.58, 0.85 and 0.44 SE from the human slopes.
+
+What that means for a character: a negative emotion at its tenth identical occurrence in quick succession keeps
+86% of its force and a positive one 69%. Under the current law an emotion of intensity 0.5 keeps 39% and one of
+intensity 0.3 keeps 26%. The two laws give the same share for strong emotions — the current law's share equals 0.04
+at intensity 0.8 and 0.017 at intensity 0.915 — and part company for moderate and weak ones, where the current law
+is 2.5 to 8 times faster.
+
+### R6 — one presentation a minute, thirty times
+
+| | Left at the 30th presentation | Block means (six blocks of five), share of the first response |
+|---|---|---|
+| Human (B11) | no fall in rated unpleasantness | flat; irritation rises (B13) |
+| Current law, intensity 0.3 / 0.5 / 0.7 | 1.4% / 5.1% / 17.3% | 0.82, 0.49, 0.29, 0.18, 0.10, 0.06 (at 0.5) |
+| F2, negative | 61.5% | 0.97, 0.89, 0.82, 0.75, 0.69, 0.64 |
+
+Both miss, F2 by much less. Recorded under D5: it is evidence about spacing, recovery and the missing rise of
+annoyance, which this experiment does not decide.
+
+### Outcome under the rules
+
+- **D1.** F2 is the only candidate that passes. The B8 direction check holds for it. The outcome is the same under
+  every variant of LA2–LA5 as the protocol states them; the one computation that showed a miss did not keep the
+  published mean (R3). By section 12 the law becomes a fixed share per repetition with one constant per valence —
+  after the scripted pipeline stage has confirmed that the running code computes what these formulas say (S1, S2).
+- **D2.** Negative 0.017 (studies: 0.0144, 0.0197). Positive 0.04 (studies: 0.0366, 0.0432).
+- **D3, D4.** No personality term changes. Read as multiples of the neutral rate, the present terms give a
+  conservative character 0.0085 and 0.02, and a bold one 0.0255 and 0.06.
+- **D5.** Open, as predicted.
+
+### What this does not establish
+
+- Two studies from one laboratory, one picture paradigm, ten presentations seconds apart. The constants are those
+  studies' numbers under LA1–LA3, not a law of human emotion.
+- The two studies differ by a factor of 1.37 on the negative share. A third study on the same measure could move
+  the constant by that much, or show that the share depends on something neither study varied.
+- Nothing here says a character driven by a language model will show the fading in what it says and does.
