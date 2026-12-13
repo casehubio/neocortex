@@ -274,12 +274,10 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         var store = this.mindMapStore;
         if (store == null) {return Map.of();}
 
-        var personNodes = store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10)
-                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON)
-                                                         .withText(agentId));
-        if (personNodes.isEmpty()) {return Map.of();}
-        var personNode = personNodes.getFirst();
+        // The agent's own person node, never the first node that mentions the agent id.
+        var personNodeOpt = io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.personNodeOf(store, agentId, tenantId);
+        if (personNodeOpt.isEmpty()) {return Map.of();}
+        var personNode = personNodeOpt.get();
 
         String phase         = io.casehub.neocortex.mindmap.DevelopmentalPhaseResolver.resolvePhase(personNode, now);
         String primaryFamily = personNode.properties().get("archetype-1-family");

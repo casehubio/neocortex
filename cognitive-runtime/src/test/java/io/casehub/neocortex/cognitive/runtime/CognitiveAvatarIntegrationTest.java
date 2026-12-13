@@ -72,7 +72,7 @@ class CognitiveAvatarIntegrationTest {
         var profile = loadProfile("stoic-mentor");
         var store = new InMemoryMindMapStore();
         store.addNode(NodeInput.of("Learn philosophy", goalSubgraph(store))
-            .withProperties(Map.of("priority", "0.8")), TENANT);
+            .withProperties(Map.of("visibility", "public", "priority", "0.8")), TENANT);
 
         var capabilities = List.<CognitiveCapability>of(
             new BriefingCapability(profile.briefing()),
@@ -115,7 +115,7 @@ class CognitiveAvatarIntegrationTest {
     void sortOrderMatchesBlockTagOrdinals() throws IOException {
         var profile = loadProfile("stoic-mentor");
         var store = new InMemoryMindMapStore();
-        store.addNode(NodeInput.of("Goal A", goalSubgraph(store)), TENANT);
+        store.addNode(NodeInput.of("Goal A", goalSubgraph(store)).withProperties(Map.of("visibility", "public")), TENANT);
 
         var capabilities = List.<CognitiveCapability>of(
             new GoalCapability(store),

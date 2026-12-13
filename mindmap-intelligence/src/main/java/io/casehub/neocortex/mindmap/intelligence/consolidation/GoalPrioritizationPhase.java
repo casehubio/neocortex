@@ -143,10 +143,11 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
 
     private int prioritize(List<MindMapNode> activeGoals, String tenantId) {
         Instant now        = clock.instant();
-        int     maxInbound = 1;
+        // Importance is a goal's share of the busiest goal among the same agent's goals. Scaling by the
+        // busiest goal in the tenant let one agent's goal edges shrink every other agent's importance.
+        Map<String, Integer> maxInboundByOwner = new java.util.HashMap<>();
         for (MindMapNode node : activeGoals) {
-            int inbound = countImportanceEdges(node, tenantId);
-            if (inbound > maxInbound) {maxInbound = inbound;}
+            maxInboundByOwner.merge(ownershipKey(node), Math.max(1, countImportanceEdges(node, tenantId)), Math::max);
         }
 
         for (MindMapNode node : activeGoals) {
@@ -157,7 +158,8 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
             double dominance        = node.dominance() != null ? node.dominance() : 0.0;
             double affectiveValence = (pleasure + dominance + 2.0) / 4.0;
 
-            double importance = (double) countImportanceEdges(node, tenantId) / maxInbound;
+            double importance = (double) countImportanceEdges(node, tenantId)
+                                / maxInboundByOwner.getOrDefault(ownershipKey(node), 1);
 
             double priority = urgencyWeight() * urgency
                               + feasibilityWeight() * feasibility
@@ -166,7 +168,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
 
             priority = Math.max(0.0, Math.min(1.0, priority));
 
-            String principalId = node.property("agent-id").orElse(null);
+            String principalId = io.casehub.neocortex.mindmap.NodeOwnership.addressee(node);
 
             String urgencyKey = node.id() + ":URGENCY_SPIKE";
             if (urgency > urgencySpikeThreshold() && newlyTrue(tenantId, urgencyKey)) {
@@ -203,7 +205,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
             if (conf == null || conf.value() >= dormantConfidenceThreshold()) {continue;}
 
             boolean isLinked    = node.property("eidos-goal-name").isPresent();
-            String  principalId = node.property("agent-id").orElse(null);
+            String  principalId = io.casehub.neocortex.mindmap.NodeOwnership.addressee(node);
 
             String decayKey = node.id() + ":DECAY_DETECTED";
             if (conf.value() < abandonConfidenceThreshold()) {
@@ -252,7 +254,14 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
         return updated;
     }
 
-    private int countImportanceEdges(MindMapNode node, String tenantId) {
+    /** Goals are ranked against goals in the same ownership: one agent's, the public ones, the ownerless. */
+    private static String ownershipKey(MindMapNode node) {
+        String owner = io.casehub.neocortex.mindmap.NodeOwnership.owner(node);
+        if (owner != null) {return "agent:" + owner;}
+        return io.casehub.neocortex.mindmap.NodeOwnership.isPublic(node) ? "public" : "none";
+    }
+
+        private int countImportanceEdges(MindMapNode node, String tenantId) {
         int count = 0;
         for (String edgeType : IMPORTANCE_EDGE_TYPES) {
             List<MindMapEdge> edges = store.neighbors(node.id(), edgeType, tenantId);

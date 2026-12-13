@@ -173,7 +173,8 @@ public class EntityEnrichmentHandler implements BiographyHandler {
 
                 memoryStore.store(MemoryInput.of(
                                                      Subject.of("agent", agentId), RelationshipEvents.DOMAIN, tenantId, text)
-                                             .withAttributes(attrs));
+                                             .withAttributes(attrs)
+                .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId)));
             }
         }
     }

@@ -8,6 +8,7 @@ import io.casehub.neocortex.cognition.need.NeedTier;
 import io.casehub.neocortex.knowledge.TermNormalizer;
 import io.casehub.neocortex.mindmap.GoalTier;
 import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -99,14 +100,12 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
      * The goal node this agent's proposal is the same goal as, or null. A node that carries another agent's
      * {@code agent-id} is that agent's goal and is never a match, however alike the names: the tenant's goal
      * subgraph holds every agent's goals, and a match is enriched now and marked dormant when this agent
-     * abandons the goal. A node with no {@code agent-id} (a goal recognised by another path that does not mark
-     * an owner) can still match, the rule {@code CognitiveGoalOrchestrator} reads goal nodes by.
+     * abandons the goal. A node with no owner is nobody's goal and is not a match either; a node the host
+     * marked {@code visibility=public} is every agent's goal and can match (the rule
+     * {@code CognitiveGoalOrchestrator} reads goal nodes by, {@link NodeOwnership#visibleTo}).
      */
     private MindMapNode findMatch(String canonical, List<MindMapNode> all, String agentId) {
-        List<MindMapNode> existing = all.stream().filter(node -> {
-            String owner = node.properties().get("agent-id");
-            return owner == null || owner.equals(agentId);
-        }).toList();
+        List<MindMapNode> existing = all.stream().filter(node -> NodeOwnership.visibleTo(node, agentId)).toList();
         for (MindMapNode node : existing) {
             if (canonical.equalsIgnoreCase(node.name())) return node;
             String desc = node.properties().get("description");

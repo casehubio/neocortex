@@ -597,6 +597,9 @@ public class CognitionObservationBuilder {
         var nodes = mindMapStore.nodesIn(beliefSg.get().id(), tenantId);
         var beliefNodes = nodes.stream()
                 .filter(n -> n.traits().contains("Belieflike"))
+                // "Your Beliefs" are this agent's own (or ones the host marked public), whoever else
+                // writes belief-like nodes into the named subgraph.
+                .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId))
                 .toList();
         if (beliefNodes.isEmpty()) { return List.of(); }
 

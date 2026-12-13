@@ -91,7 +91,7 @@ class S12AnticipationTest {
         p.initialiseCaps(AGENT);
         if (anticipation) {
             var sg = p.mindMap.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), LongRunPipeline.TENANT);
-            p.mindMap.addNode(NodeInput.of("final exam", sg).withValidFrom(EXAM).withPleasure(-0.8)
+            p.mindMap.addNode(NodeInput.of("final exam", sg).withProperties(java.util.Map.of("visibility", "public")).withValidFrom(EXAM).withPleasure(-0.8)
                                        .withConfidence(Confidence.stated(1.0, LongRunPipeline.START)), LongRunPipeline.TENANT);
             p.core.configureAnticipation(new StandingProspects(p.mindMap, p.memory, p.clock, AnticipationConfig.defaults()),
                                          p.clock);

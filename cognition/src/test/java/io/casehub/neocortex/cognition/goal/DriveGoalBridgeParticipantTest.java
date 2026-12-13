@@ -91,7 +91,7 @@ class DriveGoalBridgeParticipantTest {
                 new SubgraphInput(SubgraphTypes.GOAL, SubgraphTypes.GOAL, null),
                 "tenant1");
         store.addNode(NodeInput.of("Improve coding skills", sgId)
-                .withProperties(Map.of("status", "active", "recognitionSource", "recognized")), "tenant1");
+                .withProperties(Map.of("status", "active", "recognitionSource", "recognized", "agent-id", "agent1")), "tenant1");
 
         var proposal = new DriveGoalProposal(
                 DriveAxis.CURIOSITY, "Improve coding skill",
@@ -116,7 +116,7 @@ class DriveGoalBridgeParticipantTest {
                 new SubgraphInput(SubgraphTypes.GOAL, SubgraphTypes.GOAL, null),
                 "tenant1");
         store.addNode(NodeInput.of("Explore AI and machine learning technologies", sgId)
-                .withProperties(Map.of("description", "Learn AI", "status", "active")), "tenant1");
+                .withProperties(Map.of("description", "Learn AI", "status", "active", "agent-id", "agent1")), "tenant1");
 
         var proposal = new DriveGoalProposal(
                 DriveAxis.COMPETENCE, "Learn AI",

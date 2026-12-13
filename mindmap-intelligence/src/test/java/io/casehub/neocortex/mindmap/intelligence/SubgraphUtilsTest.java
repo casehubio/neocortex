@@ -47,4 +47,51 @@ class SubgraphUtilsTest {
         var sg = store.listSubgraphs("t1").get(0);
         assertThat(sg.type()).isEqualTo(SubgraphTypes.COGNITIVE);
     }
+
+    // --- whose subgraph, whose person node (isolation audit U16, U18) ---
+
+    @org.junit.jupiter.api.Test
+    void cognitiveSubgraphOf_isTheAgentsOwn_notOneWhoseNameMerelyContainsTheAgentId() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        String joannas = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "cognitive-joanna", io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t");
+        assertThat(SubgraphUtils.cognitiveSubgraphOf(store, "t", "ann")).isNull();
+
+        String anns = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "cognitive-ann", io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t");
+        assertThat(SubgraphUtils.cognitiveSubgraphOf(store, "t", "ann")).isEqualTo(anns);
+        assertThat(SubgraphUtils.cognitiveSubgraphOf(store, "t", "joanna")).isEqualTo(joannas);
+    }
+
+    @org.junit.jupiter.api.Test
+    void cognitiveSubgraphOf_fallsBackToTheSubgraphWhereTheAgentOwnsNodes() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        String bens = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "beliefs-of-ben", io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t");
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("x", bens).withProperties(java.util.Map.of("agent-id", "ben")), "t");
+        String minds = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "minds", io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), "t");
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("y", minds).withProperties(java.util.Map.of("agent-id", "be")), "t");
+
+        assertThat(SubgraphUtils.cognitiveSubgraphOf(store, "t", "be")).isEqualTo(minds);
+        assertThat(SubgraphUtils.cognitiveSubgraphOf(store, "t", "ben")).isEqualTo(bens);
+    }
+
+    @org.junit.jupiter.api.Test
+    void personNodeOf_isTheNodeOfThatAgent_notTheFirstNodeThatMentionsIt() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        String people = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
+                "people", io.casehub.neocortex.mindmap.SubgraphTypes.PERSON, null), "t");
+        // Nodes that mention "ann" and are not Ann: a longer id, and another agent's overlay about her.
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("joanna", people)
+                .withProperties(java.util.Map.of("agentId", "joanna", "archetype-1-family", "ruler")), "t");
+        store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("overlay-ben-ann", people)
+                .withTraits(java.util.Set.of("overlay"))
+                .withProperties(java.util.Map.of("agentId", "ben", "archetype-1-family", "outlaw")), "t");
+        assertThat(SubgraphUtils.personNodeOf(store, "ann", "t")).isEmpty();
+
+        String ann = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("ann", people)
+                .withProperties(java.util.Map.of("archetype-1-family", "sage")), "t");
+        assertThat(SubgraphUtils.personNodeOf(store, "ann", "t")).map(io.casehub.neocortex.mindmap.MindMapNode::id).contains(ann);
+    }
 }

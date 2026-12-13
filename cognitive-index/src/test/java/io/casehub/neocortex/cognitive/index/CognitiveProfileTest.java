@@ -52,7 +52,7 @@ class CognitiveProfileTest {
 
     @Test
     void resolveWithAsSeenByAppliesOverlayBeforeTrajectory() {
-        String nodeId = mindMapStore.addNode(node("Grandma"), TENANT);
+        String nodeId = mindMapStore.addNode(publicNode("Grandma"), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         addOverlay(nodeId, "alice", 0.9, 0.3, 0.5);
@@ -83,7 +83,7 @@ class CognitiveProfileTest {
 
     @Test
     void resolveWithAsSeenByNoOverlayReturnsSharedNodeWithPerceiverSet() {
-        String nodeId = mindMapStore.addNode(node("Grandma"), TENANT);
+        String nodeId = mindMapStore.addNode(publicNode("Grandma"), TENANT);
 
         PrincipalId bob = PrincipalId.agent("bob");
         var query = CognitiveProfileQuery.byId(nodeId, TENANT)
@@ -173,7 +173,8 @@ class CognitiveProfileTest {
 
     private void addOverlay(String sharedNodeId, String agentId,
                             double p, double a, double d) {
-        String principalValue = PrincipalId.agent(agentId).value();
+        // the bare observer id, the form RelationalSchemaWriter writes (OverlayRef.AGENT_ID)
+        String principalValue = agentId;
         mindMapStore.addNode(new NodeInput(
                 "overlay-" + sharedNodeId + "-" + agentId, SUBGRAPH, null, null,
                 Set.of("overlay"), Set.of(OverlayRef.of(sharedNodeId)),
@@ -437,6 +438,109 @@ class CognitiveProfileTest {
         var personaOfEdges = result.get().edges().stream()
                 .filter(e -> "persona-of".equals(e.edgeType())).toList();
         assertThat(personaOfEdges).hasSize(1);
+    }
+
+    // --- isolation between agents (docs/research/2026-12-13-agent-isolation-audit.md U2, U4, U12) ---
+
+    private static NodeInput publicNode(String name) {
+        return node(name).withProperties(Map.of("visibility", "public"));
+    }
+
+    private static NodeInput ownedNode(String name, String agentId) {
+        return node(name).withProperties(Map.of("agent-id", agentId));
+    }
+
+    @Test
+    void entityKnowledge_skipsNodeOwnedByAnotherAgent() {
+        String bens = mindMapStore.addNode(ownedNode("ben suspects ava", "ben"), TENANT);
+        String other = mindMapStore.addNode(publicNode("The library"), TENANT);
+        mindMapStore.addEdge(EdgeInput.of(bens, other, "about"), TENANT);
+
+        assertThat(profile.resolve(CognitiveProfileQuery.byId(bens, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")))).isEmpty();
+        assertThat(profile.resolve(CognitiveProfileQuery.byName("ben suspects ava", TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")))).isEmpty();
+        assertThat(profile.resolve(CognitiveProfileQuery.byId(bens, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ben")))).isPresent();
+    }
+
+    @Test
+    void entityKnowledge_skipsNodeWithNoOwner_unlessMarkedPublic() {
+        String unowned = mindMapStore.addNode(node("Somebody's thought"), TENANT);
+        String shared = mindMapStore.addNode(publicNode("The library"), TENANT);
+
+        assertThat(profile.resolve(CognitiveProfileQuery.byId(unowned, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")))).isEmpty();
+        assertThat(profile.resolve(CognitiveProfileQuery.byId(shared, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")))).isPresent();
+        // no perspective: a tenant-level reader, not an agent
+        assertThat(profile.resolve(CognitiveProfileQuery.byId(unowned, TENANT))).isPresent();
+    }
+
+    @Test
+    void entityKnowledge_dropsEdgesToNodesTheViewerMayNotSee() {
+        String shared = mindMapStore.addNode(publicNode("The library"), TENANT);
+        String bens = mindMapStore.addNode(ownedNode("ben's hiding place", "ben"), TENANT);
+        String avas = mindMapStore.addNode(ownedNode("ava's reading chair", "ava"), TENANT);
+        mindMapStore.addEdge(EdgeInput.of(shared, bens, "contains"), TENANT);
+        mindMapStore.addEdge(EdgeInput.of(shared, avas, "contains"), TENANT);
+
+        var ek = profile.resolve(CognitiveProfileQuery.byId(shared, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")));
+
+        assertThat(ek).isPresent();
+        assertThat(ek.get().edges()).extracting(e -> e.targetNodeId()).containsExactly(avas);
+    }
+
+    @Test
+    void entityKnowledge_ofAnotherAgent_doesNotListMemoriesWithNoOwner() {
+        mindMapStore.addNode(publicNode("ben"), TENANT);
+        Subject ben = Subject.of("agent", "ben");
+        memoryStore.storeAtDomain(ben, EXPERIENCE, TENANT, "Ben stole the will in 1987", Map.of(),
+                NOW, null, null, null, null);
+        memoryStore.storeAtDomain(ben, EXPERIENCE, TENANT, "Ben's own secret", Map.of(),
+                NOW, null, null, null, PrincipalId.agent("ben"));
+        memoryStore.storeAtDomain(ben, EXPERIENCE, TENANT, "Ava saw Ben in the hall", Map.of(),
+                NOW, null, null, null, PrincipalId.agent("ava"));
+        memoryStore.storeAtDomain(ben, EXPERIENCE, TENANT, "Ben is the butler", Map.of("visibility", "public"),
+                NOW, null, null, null, null);
+
+        var ek = profile.resolve(CognitiveProfileQuery.byName("ben", TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")));
+
+        assertThat(ek).isPresent();
+        assertThat(ek.get().memories().get(EXPERIENCE)).extracting(Memory::text)
+                .containsExactlyInAnyOrder("Ava saw Ben in the hall", "Ben is the butler");
+    }
+
+    @Test
+    void entityKnowledge_trajectoryIgnoresAffectRecordsWithNoOwner() {
+        String nodeId = mindMapStore.addNode(publicNode("The library"), TENANT);
+        memoryStore.storeAt(nodeId, -0.9, 0.9, 0.0, NOW, TENANT);
+
+        var ek = profile.resolve(CognitiveProfileQuery.byId(nodeId, TENANT)
+                .withAsSeenBy(PrincipalId.agent("ava")));
+
+        assertThat(ek).isPresent();
+        assertThat(ek.get().trajectory()).isNull();
+    }
+
+    @Test
+    void compareForViewer_doesNotReadRecordsOwnedByOtherAgents() {
+        String nodeId = mindMapStore.addNode(publicNode("The will"), TENANT);
+        addOverlay(nodeId, "ben", -0.8, 0.9, 0.1);
+        addOverlay(nodeId, "cat", 0.8, 0.1, 0.9);
+        memoryStore.storeAtDomain(Subject.of("unknown", nodeId), EXPERIENCE, TENANT, "Ben forged it", Map.of(),
+                NOW, null, null, null, PrincipalId.agent("ben"));
+
+        var result = profile.compare(CognitiveProfileQuery.byId(nodeId, TENANT),
+                Set.of(PrincipalId.agent("ben"), PrincipalId.agent("cat")), PrincipalId.agent("ava"));
+
+        assertThat(result.values()).allSatisfy(ek -> {
+            assertThat(ek.node().pleasure()).isNull();
+            assertThat(ek.memories()).isEmpty();
+            assertThat(ek.trajectory()).isNull();
+        });
     }
 
     // --- helpers ---

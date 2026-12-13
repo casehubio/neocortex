@@ -49,7 +49,13 @@ public class AffectTrajectoryDecorator extends AbstractForwardingMindMapStore {
             double d = newD != null ? newD : 0.0;
 
             io.casehub.platform.api.identity.PrincipalId principalId = null;
-            String                                       agentId     = before.properties().get(io.casehub.neocortex.mindmap.OverlayRef.AGENT_ID);
+            // Whose feeling is this: the node's owner (agent-id or agent principal); for an overlay, the
+            // observer whose view it holds. A shared person node also carries camelCase agentId, but
+            // there it names the person the node is about, not who feels — such a record has no owner.
+            String agentId = io.casehub.neocortex.mindmap.NodeOwnership.owner(before);
+            if (agentId == null && before.traits().contains("overlay")) {
+                agentId = io.casehub.neocortex.mindmap.OverlayRef.observerOf(before);
+            }
             if (agentId != null) {
                 principalId = io.casehub.platform.api.identity.PrincipalId.agent(agentId);
             }

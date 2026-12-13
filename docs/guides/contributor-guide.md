@@ -845,6 +845,30 @@ Pure static utility. Derives `CognitiveDefaults` from `DescriptorView` (agentId,
 
 `ModulationContext` — convenience record: `MoodState` + `PersonalityWeights` + `Instant now`. Factory `of(now)` + wither methods.
 
+### Isolation Between Agents
+
+Several agents share one tenant and one set of stores. The rule every reader that acts for one agent follows:
+
+- A node belongs to the agent in its `agent-id` property, else to its `agent:<id>` principal. A memory belongs to its principal.
+- A node or memory marked `visibility=public` is visible to every agent.
+- A node or memory with **no owner is visible to nobody**. It is not "shared".
+- A reader with no agent (a null `asSeenBy`, a non-agent principal, a tenant-wide consolidation pass) is a tenant-level reader and is not filtered. Nothing tenant-level may be rendered into one agent's prompt or written into one agent's state.
+
+The stores do not enforce this (`PrincipalVisibility` returns ownerless content to every caller). Use the helpers rather than re-deriving the rule: `AgentVisibility` (cognitive-api; the constants and the rule), `NodeOwnership` (mindmap-api: `owner`, `visibleTo`, `ownedBy`, `sameOwnership`, `addressee`), `MemoryOwnership` (memory-api), `AgentScopedMindMapStore.forAgent(store, agentId)` (a read view for graph-wide computations done for one agent), `SubgraphUtils.cognitiveSubgraphOf` and `SubgraphUtils.personNodeOf` (mindmap-intelligence; never pick an agent's subgraph or person node by substring).
+
+What follows from it when you write code:
+
+- **State is keyed by agent and tenant.** A participant never keeps "the last result" in a plain field: the next agent's tick overwrites it and the first agent's prompt renders the second's content. A section customizer reads the agent from `view()`, not from whoever ticked last.
+- **A writer that acts for an agent sets the owner** (`agent-id` and the agent principal) on what it creates, and files cognitive nodes in `cognitive-<agentId>`. Consolidation phases group experiences by agent (`ExperienceOwner`) and make one model call per agent, never one for the tenant.
+- **Signals are addressed.** `AttentionSignal.principalId` is the agent, or `AttentionSignal.PUBLIC`; null is delivered to nobody. `NodeOwnership.addressee(node)` gives the right value for a signal about a node.
+- **Nodes of different owners are never merged, compared or normalised together** (merge detection, goal resolution, goal prioritisation).
+- **Overlays** carry the observing agent's bare id in `OverlayRef.AGENT_ID`; read it with `OverlayRef.observerOf`.
+- **One agent's view of another** uses only the observer's own records: its overlay, and its relationship memories whose `other-agent` is the target (`RelationshipQuery.forAgent` + `isAbout`; `forPair` is tenant-level).
+
+`TwoAgentPrivacyFlowTest` (cognition, `flow/`) fails when private or ownerless content of one agent reaches another's rendered prompt on either assembly path. The audit that listed the paths is `docs/research/2026-12-13-agent-isolation-audit.md`.
+
+Open (not yet per agent): `EdgeInferencePhase` (one prompt over the tenant's recent experiences), `CommunitySummaryPhase` (ownerless summary nodes, so now visible to nobody), `HygieneAdaptationPhase` (one retention threshold per tenant), `ConsolidationMediator` (merge, curiosity-question and community-summary artifacts go to every agent; nothing produces them today), `GoalRelevanceModulationFactor` (constructed per tenant, no agent), the context `MindMapExtractor.parse` gives the extraction model (tenant-wide), and query limits that are applied before the agent filter.
+
 ### Consolidation Pipeline
 
 Background knowledge graph maintenance in `mindmap-intelligence/consolidation/`. Runs phases sequentially per tenant on a scheduled interval, gated by idle detection and concurrency control.
@@ -977,7 +1001,7 @@ Delegates scoring to `ActionAppraisal` SPI. The default bean is `NoOpActionAppra
 
 **Where the emotions go:** each appraisal that returns at least one emotion is handed once to every `ActionEmotionSink` (mindmap-api), for `context.apprasingAgentId()` — the outcome's agent in both paths: the other-appraisal is that agent's appraisal of the target's action. The cognition module's sink, `ActionEmotionMoodBridge` (default bean on the factory path), records them as one mood signal by the appraisal bridge's mapping, cause `action-emotions`. They are not added to the felt emotions and are not regulated (manifest `action-emotions`).
 
-**Goal relevance:** matched against active nodes of the tenant's first GOAL subgraph that carry the acting agent's `agent-id` or none; a goal marked with another agent's `agent-id` is skipped.
+**Goal relevance:** matched against active nodes of the tenant's first GOAL subgraph that the acting agent may see: its own (`agent-id`) or marked `visibility=public`. Another agent's goal, or a goal with no owner, is skipped.
 
 #### GoalPrioritizationPhase (Priority 38)
 
@@ -1003,7 +1027,7 @@ Static utility used by both GoalAffectPhase and GoalPrioritizationPhase. When `t
 
 #### CuriosityRefreshPhase (Priority 40)
 
-Computes one signal set per profiled agent with `CuriositySignalGenerator.computeSignals(tenantId, agentId, emptySet)`, ranked by that agent's derived curiosity category weights and temporal-focus subgraph weights and addressed to that agent. Without cognitive profiles it falls back to tenant-wide signals addressed to every agent. The full signal generation pipeline (structural, quality, temporal, centrality, proximity + category weights + affect dampening + topical distance dampening) runs inside the generator — see [CuriositySignalGenerator](#curiositysignalgenerator) above.
+Computes one signal set per profiled agent with `CuriositySignalGenerator.computeSignals(tenantId, agentId, emptySet)`, ranked by that agent's derived curiosity category weights and temporal-focus subgraph weights and addressed to that agent. Each agent's signals are computed over the nodes that agent may see (its own and the public ones), so a question never names another agent's node. Without cognitive profiles it falls back to signals about public nodes only, addressed to `AttentionSignal.PUBLIC`. The full signal generation pipeline (structural, quality, temporal, centrality, proximity + category weights + affect dampening + topical distance dampening) runs inside the generator — see [CuriositySignalGenerator](#curiositysignalgenerator) above.
 
 #### GoalRecognitionPhase (Priority 45)
 

@@ -143,7 +143,7 @@ class AgentSnapshotTest {
                           : new InMemoryMemoryStore(principal, clock);
             // A dated event two days ahead of the start, for anticipation.
             var sg = mindMap.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
-            mindMap.addNode(NodeInput.of("project review", sg).withValidFrom(START.plus(Duration.ofDays(2)))
+            mindMap.addNode(NodeInput.of("project review", sg).withProperties(java.util.Map.of("visibility", "public")).withValidFrom(START.plus(Duration.ofDays(2)))
                                      .withPleasure(-0.7).withConfidence(Confidence.stated(1.0, START)), TENANT);
         }
     }
@@ -692,8 +692,7 @@ class AgentSnapshotTest {
                 Map.entry("CognitiveGoalOrchestrator.standing", "whether a goal stands, recomputed from the MindMap store every tick (A7)"),
                 Map.entry("PersonalityStateService.stateCache", "written to the MindMap store on every transition and read back from it"),
                 Map.entry("PersonalityStateService.subgraphIds", "per-tenant lookup of a subgraph id in the MindMap store"),
-                Map.entry("CognitiveProfileParticipant.lastComparisons", "one value for all agents, recomputed every tick"),
-                Map.entry("CognitiveProfileParticipant.lastSocialComparisons", "one value for all agents, recomputed every tick"),
+                Map.entry("CognitiveProfileParticipant.resolvedByAgent", "what each agent knows of the things in front of it; recomputed from the stores on every tick"),
                 Map.entry("SocialBeliefs.positions", "read afresh from the inference engine at the start of every tick"),
                 Map.entry("DefaultTemporalFocusOrchestrator.focusByAgent", "recomputed from the stores and the clock at the start of every tick"),
                 Map.entry("DefaultReflectionRetrievalOrchestrator.byAgent", "re-read from the memory store at the start of every tick"),
@@ -707,7 +706,8 @@ class AgentSnapshotTest {
                 Map.entry("InnerLifeOrchestrator.agentStates", "host-driven (tick() does not call it); its event buffer holds arbitrary LevelEvent payloads"),
                 Map.entry("InnerLifeOrchestrator.lastTickTimes", "goes with the inner-life state above"),
                 Map.entry("InnerLifeOrchestrator.tickLocks", "locks"),
-                Map.entry("DomainActivationParticipant.lastComputedAt", "gates one snapshot shared by all agents; not separable per agent"),
+                Map.entry("DomainActivationParticipant.lastComputedAt", "per agent and tenant; starts empty after a restore, so the picture below is recomputed on the first tick"),
+                Map.entry("DomainActivationParticipant.snapshots", "each agent's cross-domain picture; recomputed from the stores on the first tick after a restore (window ends at that tick, not at the last consolidation)"),
                 Map.entry("CognitionCore.coldStartChecked", "runtime-only dedup; re-checks on restore are idempotent"));
 
         var unaccounted = new TreeSet<String>();

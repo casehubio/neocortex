@@ -46,7 +46,8 @@ class ImportRepeatabilityTest {
         }
         var store = mock(CaseMemoryStore.class);
 
-        MemoryImportPhase.execute(memories, store, "t1", ctx, Subject.of("agent", "agent-1"));
+        MemoryImportPhase.execute(memories, store, "t1", ctx, Subject.of("agent", "agent-1"),
+                io.casehub.platform.api.identity.PrincipalId.agent("agent-1"));
 
         var stored = ArgumentCaptor.forClass(MemoryInput.class);
         verify(store).store(stored.capture());

@@ -112,6 +112,60 @@ class SubThoughtConsolidationPhaseTest {
         assertThat(graduatedCount).isEqualTo(3);
     }
 
+    // --- isolation between agents (audit U5) ---
+
+    private void storeFor(String agentId, String type, String text, String entity) {
+        memoryStore.store(new MemoryInput(
+            Subject.of("agent", agentId), ExperienceEvents.DOMAIN, TENANT,
+            null, "Experience about " + entity, subThoughtAttrs(type, text, entity),
+            null, null, null, null, io.casehub.platform.api.identity.PrincipalId.agent(agentId), null));
+    }
+
+    @Test
+    void concernsOfTwoAgents_areNotCountedTogether() {
+        // threshold is 3: two from ava and one from ben must not add up
+        storeFor("ava", SubThoughtTypes.CONCERN, "worry 1", "carol");
+        storeFor("ava", SubThoughtTypes.CONCERN, "worry 2", "carol");
+        storeFor("ben", SubThoughtTypes.CONCERN, "worry 3", "carol");
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.signals()).isEmpty();
+        assertThat(mindMapStore.search(
+            MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)))).isEmpty();
+    }
+
+    @Test
+    void escalationSignalAndGraduatedNode_belongToTheAgentWhoseSubThoughtsTheyAre() {
+        for (int i = 0; i < 3; i++) storeFor("ava", SubThoughtTypes.CONCERN, "worry " + i, "carol");
+        storeFor("ben", SubThoughtTypes.CONCERN, "ben's worry", "carol");
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        var signals = phase.signals();
+        assertThat(signals).isNotEmpty().allSatisfy(s -> assertThat(s.principalId()).isEqualTo("ava"));
+        var nodes = mindMapStore.search(
+            MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)));
+        assertThat(nodes).hasSize(1);
+        assertThat(nodes.getFirst().properties()).containsEntry("agent-id", "ava").containsEntry("source-count", "3");
+        assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(nodes.getFirst(), "ben")).isFalse();
+    }
+
+    @Test
+    void unresolvedIntentions_areKeptPerAgent() {
+        storeFor("ava", SubThoughtTypes.INTENTION, "I will confront him", "Penelope");
+        storeFor("ava", SubThoughtTypes.INTENTION, "I will confront him again", "Penelope");
+        storeFor("ben", SubThoughtTypes.INTENTION, "maybe", "Penelope");
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        assertThat(phase.unresolvedIntentionsOf("ava")).containsExactly("Penelope");
+        assertThat(phase.unresolvedIntentionsOf("ben")).isEmpty();
+    }
+
     private void storeMemoryWithSubThought(String type, String text, String entity) {
         storeMemoryWithAttrs("Experience about " + entity, subThoughtAttrs(type, text, entity));
     }

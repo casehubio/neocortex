@@ -92,7 +92,8 @@ public class RelationshipHandler implements BiographyHandler {
                 memoryStore.store(MemoryInput.of(
                     Subject.of("agent", agentId), ExperienceEvents.DOMAIN, tenantId,
                     "Relationship with " + entry.name())
-                    .withAttributes(attrs));
+                    .withAttributes(attrs)
+                .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId)));
             }
         }
     }

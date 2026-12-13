@@ -72,7 +72,7 @@ class AnticipationSequenceTest {
         clock = new TestClock();
         var store = new InMemoryMindMapStore();
         var sg = store.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
-        store.addNode(NodeInput.of("final exam", sg).withValidFrom(EXAM).withPleasure(-0.8)
+        store.addNode(NodeInput.of("final exam", sg).withProperties(java.util.Map.of("visibility", "public")).withValidFrom(EXAM).withPleasure(-0.8)
                                .withConfidence(Confidence.stated(1.0, START)), TENANT);
 
         var drives = mock(DriveOrchestrator.class);

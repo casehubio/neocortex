@@ -9,6 +9,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.platform.api.identity.PrincipalId;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -25,7 +26,7 @@ final class EntityEnrichmentPhase {
 
     static void execute(JsonNode enrichments, MindMapStore store, CaseMemoryStore memoryStore,
                         CapsEngine capsEngine, String tenantId, String agentId,
-                        ImportContext ctx, Subject subject) {
+                        ImportContext ctx, Subject subject, PrincipalId owner) {
         if (enrichments == null || !enrichments.isObject()) return;
 
         var fields = enrichments.fields();
@@ -42,11 +43,11 @@ final class EntityEnrichmentPhase {
             count += importBehaviouralAttractors(data, store, ctx, tenantId);
             count += importCognitiveSchemas(data, store, ctx, tenantId);
             count += importEntityIdentity(data, store, nodeId, tenantId);
-            count += importGoalCoherence(data, store, ctx, tenantId, entityName, subject);
-            count += importRelationshipStages(data, memoryStore, tenantId, entityName, subject);
-            count += importRelationshipBdi(data, memoryStore, tenantId, entityName, subject);
-            count += importTheoryOfMind(data, memoryStore, tenantId, entityName, subject);
-            count += importRelationshipCognitiveState(data, memoryStore, tenantId, entityName, subject);
+            count += importGoalCoherence(data, store, ctx, tenantId, entityName, subject, owner);
+            count += importRelationshipStages(data, memoryStore, tenantId, entityName, subject, owner);
+            count += importRelationshipBdi(data, memoryStore, tenantId, entityName, subject, owner);
+            count += importTheoryOfMind(data, memoryStore, tenantId, entityName, subject, owner);
+            count += importRelationshipCognitiveState(data, memoryStore, tenantId, entityName, subject, owner);
             count += importMotivationTaxonomy(data, store, ctx, tenantId);
             count += importCapsPatterns(data, capsEngine, tenantId, agentId, entityName, ctx);
         }
@@ -164,7 +165,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importGoalCoherence(JsonNode data, MindMapStore store, ImportContext ctx,
-                                            String tenantId, String entityName, Subject subject) {
+                                            String tenantId, String entityName, Subject subject, PrincipalId owner) {
         JsonNode gc = data.get("goal_coherence");
         if (gc == null || !gc.isObject()) return 0;
         String goalSgId = ctx.getSubgraphId("goal");
@@ -232,7 +233,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importRelationshipStages(JsonNode data, CaseMemoryStore store,
-                                                 String tenantId, String entityName, Subject subject) {
+                                                 String tenantId, String entityName, Subject subject, PrincipalId owner) {
         JsonNode stages = data.get("relationship_stages");
         if (stages == null || !stages.isArray()) return 0;
         int count = 0;
@@ -253,7 +254,7 @@ final class EntityEnrichmentPhase {
                         otherAgent,
                         t.path("from_stage").asText("unknown"),
                         t.path("to_stage").asText("unknown"));
-                store.store(MemoryInput.of(subject, new MemoryDomain("relationship"), tenantId, text)
+                store.store(EngramOwner.input(owner, subject, new MemoryDomain("relationship"), tenantId, text)
                         .withAttributes(attrs));
                 count++;
             }
@@ -262,7 +263,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importRelationshipBdi(JsonNode data, CaseMemoryStore store,
-                                              String tenantId, String entityName, Subject subject) {
+                                              String tenantId, String entityName, Subject subject, PrincipalId owner) {
         JsonNode bdiList = data.get("relationship_bdi");
         if (bdiList == null || !bdiList.isArray()) return 0;
         int count = 0;
@@ -276,7 +277,7 @@ final class EntityEnrichmentPhase {
             if (bdi.has("bdi_desires")) attrs.put("bdi-desires", bdi.get("bdi_desires").toString());
             if (bdi.has("bdi_intentions")) attrs.put("bdi-intentions", bdi.get("bdi_intentions").toString());
             String text = String.format("%s's beliefs, desires and intentions regarding %s", entityName, otherAgent);
-            store.store(MemoryInput.of(subject, new MemoryDomain("reflection"), tenantId, text)
+            store.store(EngramOwner.input(owner, subject, new MemoryDomain("reflection"), tenantId, text)
                     .withAttributes(attrs));
             count++;
         }
@@ -284,7 +285,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importTheoryOfMind(JsonNode data, CaseMemoryStore store,
-                                           String tenantId, String entityName, Subject subject) {
+                                           String tenantId, String entityName, Subject subject, PrincipalId owner) {
         JsonNode tomList = data.get("theory_of_mind");
         if (tomList == null || !tomList.isArray()) return 0;
         int count = 0;
@@ -299,7 +300,7 @@ final class EntityEnrichmentPhase {
             if (tom.has("tom_knowledge")) attrs.put("tom-knowledge", tom.get("tom_knowledge").toString());
             if (tom.has("tom_accuracy")) attrs.put("tom-accuracy", String.format("%.2f", tom.get("tom_accuracy").asDouble()));
             String text = String.format("%s's theory of mind model of %s", entityName, otherAgent);
-            store.store(MemoryInput.of(subject, new MemoryDomain("reflection"), tenantId, text)
+            store.store(EngramOwner.input(owner, subject, new MemoryDomain("reflection"), tenantId, text)
                     .withAttributes(attrs));
             count++;
         }
@@ -307,7 +308,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importRelationshipCognitiveState(JsonNode data, CaseMemoryStore store,
-                                                         String tenantId, String entityName, Subject subject) {
+                                                         String tenantId, String entityName, Subject subject, PrincipalId owner) {
         JsonNode stateList = data.get("relationship_cognitive_state");
         if (stateList == null || !stateList.isArray()) return 0;
         int count = 0;
@@ -324,7 +325,7 @@ final class EntityEnrichmentPhase {
                 }
             }
             String text = String.format("Cognitive state of %s's relationship with %s", entityName, otherAgent);
-            store.store(MemoryInput.of(subject, new MemoryDomain("relationship"), tenantId, text)
+            store.store(EngramOwner.input(owner, subject, new MemoryDomain("relationship"), tenantId, text)
                     .withAttributes(attrs));
             count++;
         }

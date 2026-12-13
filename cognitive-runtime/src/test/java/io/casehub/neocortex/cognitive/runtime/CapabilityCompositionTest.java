@@ -113,15 +113,15 @@ class CapabilityCompositionTest {
         var activities = subgraph(SubgraphTypes.ACTIVITY);
         var people = subgraph(SubgraphTypes.PERSON);
         mindMapStore.addNode(NodeInput.of("Master Bayesian inference", goals)
-            .withProperties(Map.of("priority", "0.9", "horizon", "medium")), TENANT);
+            .withProperties(Map.of("visibility", "public", "priority", "0.9", "horizon", "medium")), TENANT);
         mindMapStore.addNode(NodeInput.of("Publish research paper", goals)
-            .withProperties(Map.of("priority", "0.6")), TENANT);
+            .withProperties(Map.of("visibility", "public", "priority", "0.6")), TENANT);
 
-        mindMapStore.addNode(NodeInput.of("Weekly review", activities)
+        mindMapStore.addNode(NodeInput.of("Weekly review", activities).withProperties(Map.of("visibility", "public"))
             .withValidFrom(Instant.now().minusSeconds(3600)), TENANT);
 
         mindMapStore.addNode(NodeInput.of("Alice", people)
-            .withProperties(Map.of("description", "Research collaborator")), TENANT);
+            .withProperties(Map.of("visibility", "public", "description", "Research collaborator")), TENANT);
 
         for (var agent : List.of("stoic-mentor", "bold-strategist")) {
             memoryStore.store(MemoryInput.of(

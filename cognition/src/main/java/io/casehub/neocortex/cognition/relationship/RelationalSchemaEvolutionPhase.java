@@ -120,9 +120,13 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
 
     private void updateSchema(MindMapNode overlay, String observerId,
                                String targetAgentId, String tenantId) {
+        // Only what the observer lived with the target: the observer's own relationship memories that name
+        // the target. The target's own memories, and the observer's with third parties, are not evidence here.
         var memories = memoryStore.query(
-            RelationshipQuery.forPair(observerId, targetAgentId, tenantId)
-                .withLimit(500));
+            RelationshipQuery.forAgent(observerId, tenantId)
+                .withLimit(500)).stream()
+            .filter(m -> RelationshipQuery.isAbout(m, targetAgentId))
+            .toList();
 
         int positive = 0, negative = 0, neutral = 0;
         for (var memory : memories) {

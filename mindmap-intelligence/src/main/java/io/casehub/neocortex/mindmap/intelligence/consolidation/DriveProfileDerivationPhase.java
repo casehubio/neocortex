@@ -467,17 +467,9 @@ public class DriveProfileDerivationPhase implements ConsolidationPhase {
             .forEach(n -> store.eraseNode(n.id(), tenantId));
     }
 
+    /** The agent's own cognitive subgraph; see {@link io.casehub.neocortex.mindmap.intelligence.SubgraphUtils#cognitiveSubgraphOf}. */
     private String findCognitiveSubgraph(String tenantId, String agentId) {
-        return store.listSubgraphs(tenantId).stream()
-            .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
-            .filter(sg -> sg.id().contains(agentId) || sg.name().contains(agentId))
-            .map(sg -> sg.id())
-            .findFirst()
-            .orElse(store.listSubgraphs(tenantId).stream()
-                .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
-                .map(sg -> sg.id())
-                .findFirst()
-                .orElse(null));
+        return io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.cognitiveSubgraphOf(store, tenantId, agentId);
     }
 
     private static String excerpt(String text) {

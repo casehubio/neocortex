@@ -16,6 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class CognitiveProfileParticipant implements CognitionTickParticipant {
 
@@ -23,9 +24,22 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
     private final @Nullable TemporalFocusOrchestrator temporalFocus;
     private final CognitionConfig config;
 
-    private List<EntityKnowledge> lastEntityKnowledge = List.of();
-    private Map<String, Map<PrincipalId, EntityKnowledge>> lastComparisons = Map.of();
-    private Map<String, PerspectivalComparison> lastSocialComparisons = Map.of();
+    /**
+     * What one agent knows about the things in front of it, as resolved on that agent's last tick. Kept by
+     * agent and tenant: it holds the agent's own memories and feelings, so it is never another agent's.
+     * Recomputed on every tick, so it is not in the save point.
+     */
+    private record Resolved(List<EntityKnowledge> entityKnowledge,
+                            Map<String, Map<PrincipalId, EntityKnowledge>> comparisons,
+                            Map<String, PerspectivalComparison> socialComparisons) {
+        static final Resolved NONE = new Resolved(List.of(), Map.of(), Map.of());
+    }
+
+    private final Map<String, Resolved> resolvedByAgent = new ConcurrentHashMap<>();
+
+    private static String key(String agentId, String tenantId) {
+        return tenantId + "\u0000" + agentId;
+    }
 
     public CognitiveProfileParticipant(CognitiveProfile profile,
                                        @Nullable TemporalFocusOrchestrator temporalFocus,
@@ -37,10 +51,9 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
 
     @Override
     public void tick(CognitionTickContext context) {
+        String key = key(context.agentId(), context.tenantId());
         if (!config.entityKnowledgeEnabled()) {
-            lastEntityKnowledge = List.of();
-            lastComparisons = Map.of();
-            lastSocialComparisons = Map.of();
+            resolvedByAgent.remove(key);
             return;
         }
 
@@ -60,7 +73,8 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
                     if (!subjects.isEmpty()) {
                         var agents = new LinkedHashSet<PrincipalId>();
                         for (var s : subjects) agents.add(PrincipalId.agent(s));
-                        var cmp = profile.compare(withPerspective, agents);
+                        // What this agent may see of the others' views: never their private records.
+                        var cmp = profile.compare(withPerspective, agents, agentPrincipal);
                         if (!cmp.isEmpty()) {
                             comparisons.put(ek.node().id(), cmp);
                             socialComparisons.put(ek.node().id(),
@@ -71,9 +85,8 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
             });
         }
 
-        lastEntityKnowledge = List.copyOf(resolved);
-        lastComparisons = Map.copyOf(comparisons);
-        lastSocialComparisons = Map.copyOf(socialComparisons);
+        resolvedByAgent.put(key, new Resolved(List.copyOf(resolved), Map.copyOf(comparisons),
+                Map.copyOf(socialComparisons)));
     }
 
     private List<CognitiveProfileQuery> collectSeeds(CognitionTickContext context) {
@@ -98,7 +111,7 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
         }
 
         if (temporalFocus != null) {
-            for (var item : temporalFocus.lastFocus()) {
+            for (var item : temporalFocus.lastFocus(context.agentId(), tenantId)) {
                 if (item.entry().source() instanceof TemporalSource.FromMindMap fromMM) {
                     var nodeId = fromMM.node().id();
                     if (seen.add("id:" + nodeId)) {
@@ -111,15 +124,19 @@ public class CognitiveProfileParticipant implements CognitionTickParticipant {
         return seeds;
     }
 
-    public List<EntityKnowledge> lastEntityKnowledge() {
-        return lastEntityKnowledge;
+    private Resolved resolved(String agentId, String tenantId) {
+        return resolvedByAgent.getOrDefault(key(agentId, tenantId), Resolved.NONE);
     }
 
-    public Map<String, Map<PrincipalId, EntityKnowledge>> lastComparisons() {
-        return lastComparisons;
+    public List<EntityKnowledge> lastEntityKnowledge(String agentId, String tenantId) {
+        return resolved(agentId, tenantId).entityKnowledge();
     }
 
-    public Map<String, PerspectivalComparison> lastSocialComparisons() {
-        return lastSocialComparisons;
+    public Map<String, Map<PrincipalId, EntityKnowledge>> lastComparisons(String agentId, String tenantId) {
+        return resolved(agentId, tenantId).comparisons();
+    }
+
+    public Map<String, PerspectivalComparison> lastSocialComparisons(String agentId, String tenantId) {
+        return resolved(agentId, tenantId).socialComparisons();
     }
 }

@@ -42,6 +42,38 @@ class MergeDetectionPhaseTest {
         assertThat(candidates.getFirst().reason()).isEqualTo("name+neighbors");
     }
 
+    // --- isolation between agents (audit U9) ---
+
+    @Test
+    void sameNamedNodesOfTwoAgents_areNotMerged() {
+        String avas = store.addNode(NodeInput.of("The will", subgraphId)
+            .withProperties(Map.of("agent-id", "ava", "note", "ava hid it")), "t1");
+        String bens = store.addNode(NodeInput.of("The will", subgraphId)
+            .withProperties(Map.of("agent-id", "ben", "note", "ben forged it")), "t1");
+        String unowned = store.addNode(NodeInput.of("The will", subgraphId), "t1");
+
+        assertThat(phase.detectCandidates(subgraphId, "t1")).isEmpty();
+        phase.beginTick();
+        phase.run("t1", List.of());
+
+        assertThat(store.getNode(avas, "t1").properties()).containsEntry("note", "ava hid it");
+        assertThat(store.getNode(bens, "t1").properties()).containsEntry("note", "ben forged it");
+        assertThat(store.getNode(unowned, "t1")).isNotNull();
+        assertThat(phase.signals()).isEmpty();
+    }
+
+    @Test
+    void mergeOfOneAgentsOwnDuplicates_isAnnouncedToThatAgentOnly() {
+        store.addNode(NodeInput.of("The will", subgraphId).withProperties(Map.of("agent-id", "ava")), "t1");
+        store.addNode(NodeInput.of("The will", subgraphId).withProperties(Map.of("agent-id", "ava")), "t1");
+
+        phase.beginTick();
+        phase.run("t1", List.of());
+
+        assertThat(store.nodesIn(subgraphId, "t1")).hasSize(1);
+        assertThat(phase.signals()).isNotEmpty().allSatisfy(s -> assertThat(s.principalId()).isEqualTo("ava"));
+    }
+
     @Test
     void detectCandidates_differentNames_noCandidates() {
         store.addNode(NodeInput.of("Alice Smith", subgraphId), "t1");

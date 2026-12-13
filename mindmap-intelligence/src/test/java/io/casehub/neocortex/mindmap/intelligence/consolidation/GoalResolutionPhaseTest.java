@@ -228,6 +228,55 @@ class GoalResolutionPhaseTest {
 
 // --- Expand step ---
 
+    // --- isolation between agents (audit U10) ---
+
+    @Test
+    void expand_passesOnlyTheOwnersGoalsAsContext_andOwnsTheSubGoals() {
+        store.addNode(NodeInput.of("Unmask the heir", goalSubgraphId)
+                .withProperties(Map.of("description", "unmask the heir", "status", "active",
+                        "urgency", "0.9", "resolution", "low", "agent-id", "ava")), TENANT);
+        store.addNode(NodeInput.of("ava's other goal", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ava")), TENANT);
+        store.addNode(NodeInput.of("ben is the heir and must hide it", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ben")), TENANT);
+        store.addNode(NodeInput.of("somebody's ownerless goal", goalSubgraphId)
+                .withProperties(Map.of("status", "active")), TENANT);
+
+        var contexts = new java.util.ArrayList<List<String>>();
+        CognitiveGoalDecomposer decomposer = (desc, ctx, tid) -> {
+            contexts.add(ctx.stream().map(MindMapNode::name).toList());
+            return new GoalDecompositionResult(
+                    List.of(new GoalDecompositionResult.SubGoal("search the study", "short", Map.of())),
+                    List.of(new GoalDecompositionResult.GoalRelationship("unmask the heir", "search the study", "decomposes-into")));
+        };
+
+        phase(decomposer, (a, t) -> Map.of()).run(TENANT, List.of());
+
+        assertThat(contexts).containsExactly(List.of("ava's other goal"));
+        MindMapNode sub = store.nodesIn(goalSubgraphId, TENANT).stream()
+                .filter(n -> n.name().equals("search the study")).findFirst().orElseThrow();
+        assertThat(sub.properties()).containsEntry("agent-id", "ava");
+        assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(sub, "ben")).isFalse();
+    }
+
+    @Test
+    void merge_doesNotMergeSubGoalsOfDifferentOwners() {
+        String parent1 = store.addNode(NodeInput.of("Learn AI", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ava")), TENANT);
+        String parent2 = store.addNode(NodeInput.of("Research ML", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ben")), TENANT);
+        String sub1 = store.addNode(NodeInput.of("study linear algebra", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ava")), TENANT);
+        String sub2 = store.addNode(NodeInput.of("study linear algebra basics", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "agent-id", "ben")), TENANT);
+        store.addEdge(EdgeInput.of(parent1, sub1, "decomposes-into"), TENANT);
+        store.addEdge(EdgeInput.of(parent2, sub2, "decomposes-into"), TENANT);
+
+        noOpPhase().run(TENANT, List.of());
+
+        assertThat(store.nodesIn(goalSubgraphId, TENANT)).hasSize(4);
+    }
+
     @Test
     void expand_decomposesApproachingGoal() {
         String parentId = store.addNode(NodeInput.of("Ship MVP", goalSubgraphId)

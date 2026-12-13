@@ -13,6 +13,7 @@ import io.casehub.neocortex.memory.reflection.ReflectionEvents;
 import io.casehub.neocortex.memory.relationship.RelationshipEvents;
 import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeRef;
 import io.casehub.neocortex.mindmap.OverlayRef;
@@ -71,6 +72,14 @@ public class CognitiveProfile {
             return Optional.empty();
         }
 
+        // Isolation between agents: an agent is told only about nodes it owns, nodes shared with it and
+        // nodes the host marked public. A node with no owner is nobody's (AgentVisibility). Without a
+        // perspective the caller is a tenant-level reader and sees the node as stored.
+        String viewer = viewerAgentId(query.asSeenBy());
+        if (viewer != null && !NodeOwnership.visibleTo(node, viewer)) {
+            return Optional.empty();
+        }
+
         PrincipalId asSeenBy = query.asSeenBy();
         if (asSeenBy != null && perspectivalResolver != null) {
             List<MindMapNode> resolved = perspectivalResolver.resolve(
@@ -85,10 +94,18 @@ public class CognitiveProfile {
                                   ? new java.util.ArrayList<>(mindMapStore.neighbors(node.id(), query.tenantId()))
                                   : new java.util.ArrayList<>();
 
+        if (viewer != null) {
+            String resolvedId = node.id();
+            edges.removeIf(e -> !otherEndVisible(e, resolvedId, viewer, query.tenantId()));
+        }
+
         List<String> personaNodeIds = new java.util.ArrayList<>();
         for (MindMapEdge edge : mindMapStore.neighbors(node.id(), query.tenantId())) {
             if ("persona-of".equals(edge.edgeType()) && edge.targetNodeId().equals(node.id())) {
                 String personaId = edge.sourceNodeId();
+                if (viewer != null && !nodeVisible(personaId, viewer, query.tenantId())) {
+                    continue;
+                }
                 if (!entityIds.contains(personaId)) {
                     entityIds.add(personaId);
                 }
@@ -99,7 +116,8 @@ public class CognitiveProfile {
         if (query.includeEdges()) {
             for (String personaId : personaNodeIds) {
                 for (MindMapEdge personaEdge : mindMapStore.neighbors(personaId, query.tenantId())) {
-                    if (!"persona-of".equals(personaEdge.edgeType())) {
+                    if (!"persona-of".equals(personaEdge.edgeType())
+                        && (viewer == null || otherEndVisible(personaEdge, personaId, viewer, query.tenantId()))) {
                         edges.add(personaEdge);
                     }
                 }
@@ -109,21 +127,42 @@ public class CognitiveProfile {
         Set<MemoryDomain> domains = query.domains().isEmpty()
                                     ? DEFAULT_DOMAINS : query.domains();
 
-        Map<MemoryDomain, List<Memory>> memories = queryMemories(entityIds, domains, query);
+        Map<MemoryDomain, List<Memory>> memories = queryMemories(entityIds, domains, query, null);
 
-        AffectTrajectory trajectory = computeTrajectory(entityIds, memories, query);
+        AffectTrajectory trajectory = computeTrajectory(entityIds, memories, query, null);
 
         return Optional.of(new EntityKnowledge(node, edges, memories, trajectory, unresolvedRefs, query.tenantId(), asSeenBy));
     }
 
+    /**
+     * How each of {@code agents} sees an entity, from each agent's <b>own</b> overlay and records. This reads
+     * every listed agent's private view: it is for a tenant-level reader (a diagnostic, a director), never
+     * for building one agent's prompt. For that use {@link #compare(CognitiveProfileQuery, Set, PrincipalId)}.
+     */
     public Map<PrincipalId, EntityKnowledge> compare(
             CognitiveProfileQuery query, Set<PrincipalId> agents) {
+        return compare(query, agents, null);
+    }
+
+    /**
+     * As {@link #compare(CognitiveProfileQuery, Set)}, restricted to what {@code viewer} may see. Another
+     * agent's overlay is used only when it is shared with the viewer or marked public, and another agent's
+     * memories and affect records only when shared with the viewer or marked public; the viewer's own
+     * entry uses its own records. With nothing visible the other agents all get the shared node and no
+     * records, so the comparison shows no difference between them.
+     */
+    public Map<PrincipalId, EntityKnowledge> compare(
+            CognitiveProfileQuery query, Set<PrincipalId> agents, PrincipalId viewer) {
         if (mindMapStore == null || agents.isEmpty()) {
             return Map.of();
         }
 
         MindMapNode sharedNode = resolveNode(query);
         if (sharedNode == null) {
+            return Map.of();
+        }
+        String viewerId = viewerAgentId(viewer);
+        if (viewerId != null && !NodeOwnership.visibleTo(sharedNode, viewerId)) {
             return Map.of();
         }
 
@@ -133,7 +172,12 @@ public class CognitiveProfile {
 
         Map<String, MindMapNode> overlaysByAgent = new HashMap<>();
         for (MindMapNode overlay : allOverlays) {
-            String agentId = overlay.properties().get(OverlayRef.AGENT_ID);
+            String agentId = OverlayRef.observerOf(overlay);
+            if (agentId != null && viewerId != null && !agentId.equals(viewerId)
+                && !NodeOwnership.isPublic(overlay)
+                && !overlay.sharedWith().contains(io.casehub.neocortex.cognitive.AgentVisibility.principalOf(viewerId))) {
+                continue;
+            }
             if (agentId != null) {
                 OverlayRef.sharedNodeId(overlay).ifPresent(sid -> {
                     if (sid.equals(sharedNode.id())) {
@@ -148,8 +192,9 @@ public class CognitiveProfile {
 
         Map<PrincipalId, EntityKnowledge> result = new LinkedHashMap<>();
         for (PrincipalId agent : agents) {
-            MindMapNode agentNode = overlaysByAgent.containsKey(agent.value())
-                                    ? PerspectivalMerge.merge(sharedNode, overlaysByAgent.get(agent.value()))
+            String observerKey = PerspectivalResolver.observerKey(agent);
+            MindMapNode agentNode = overlaysByAgent.containsKey(observerKey)
+                                    ? PerspectivalMerge.merge(sharedNode, overlaysByAgent.get(observerKey))
                                     : sharedNode;
 
             List<String> entityIds      = collectEntityIds(agentNode);
@@ -160,8 +205,10 @@ public class CognitiveProfile {
                                       : List.of();
 
             CognitiveProfileQuery           agentQuery = query.withAsSeenBy(agent);
-            Map<MemoryDomain, List<Memory>> memories   = queryMemories(entityIds, domains, agentQuery);
-            AffectTrajectory                trajectory = computeTrajectory(entityIds, memories, agentQuery);
+            // With a viewer, only records the viewer itself may see count toward another agent's entry.
+            String                          alsoVisibleTo = viewerId != null && !agent.equals(viewer) ? viewerId : null;
+            Map<MemoryDomain, List<Memory>> memories   = queryMemories(entityIds, domains, agentQuery, alsoVisibleTo);
+            AffectTrajectory                trajectory = computeTrajectory(entityIds, memories, agentQuery, alsoVisibleTo);
 
             result.put(agent, new EntityKnowledge(
                     agentNode, edges, memories, trajectory, unresolvedRefs,
@@ -170,6 +217,46 @@ public class CognitiveProfile {
         return result;
     }
 
+
+    /** The bare agent id when the perspective is an agent's, else null (no agent rule applies). */
+    private static String viewerAgentId(PrincipalId principal) {
+        if (principal == null) return null;
+        String value = principal.value();
+        return value.startsWith("agent:") ? value.substring("agent:".length()) : null;
+    }
+
+    private boolean nodeVisible(String nodeId, String viewer, String tenantId) {
+        try {
+            MindMapNode n = mindMapStore.getNode(nodeId, tenantId);
+            return n != null && NodeOwnership.visibleTo(n, viewer);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private boolean otherEndVisible(MindMapEdge edge, String thisNodeId, String viewer, String tenantId) {
+        String other = edge.sourceNodeId().equals(thisNodeId) ? edge.targetNodeId() : edge.sourceNodeId();
+        return nodeVisible(other, viewer, tenantId);
+    }
+
+    /**
+     * The store's own rule lets a record with no owner through to every caller. For an agent's view a
+     * memory counts only when the agent owns it, it is shared with the agent, or it carries the public
+     * marker; {@code alsoVisibleTo} narrows it further to what a second agent may see as well.
+     */
+    private static List<Memory> visibleMemories(List<Memory> memories, PrincipalId asSeenBy, String alsoVisibleTo) {
+        String viewer = viewerAgentId(asSeenBy);
+        if (viewer == null) return memories;
+        return memories.stream()
+                       .filter(m -> memoryVisible(m, viewer))
+                       .filter(m -> alsoVisibleTo == null || memoryVisible(m, alsoVisibleTo))
+                       .toList();
+    }
+
+    private static boolean memoryVisible(Memory m, String agentId) {
+        return io.casehub.neocortex.cognitive.AgentVisibility.memoryVisibleTo(
+                agentId, m.principalId() != null ? m.principalId().value() : null, m.sharedWith(), m.attributes());
+    }
 
     private MindMapNode resolveNode(CognitiveProfileQuery query) {
         try {
@@ -207,7 +294,7 @@ public class CognitiveProfile {
 
     private Map<MemoryDomain, List<Memory>> queryMemories(
             List<String> entityIds, Set<MemoryDomain> domains,
-            CognitiveProfileQuery query) {
+            CognitiveProfileQuery query, String alsoVisibleTo) {
         if (memoryStore == null) {
             return Map.of();
         }
@@ -223,7 +310,7 @@ public class CognitiveProfile {
                 memQuery = memQuery.withCallerPrincipalId(query.asSeenBy());
             }
 
-            List<Memory> memories = memoryStore.query(memQuery);
+            List<Memory> memories = visibleMemories(memoryStore.query(memQuery), query.asSeenBy(), alsoVisibleTo);
             if (!memories.isEmpty()) {
                 result.put(domain, memories);
             }
@@ -234,7 +321,7 @@ public class CognitiveProfile {
     private AffectTrajectory computeTrajectory(
             List<String> entityIds,
             Map<MemoryDomain, List<Memory>> memories,
-            CognitiveProfileQuery query) {
+            CognitiveProfileQuery query, String alsoVisibleTo) {
         if (memoryStore == null) {
             return null;
         }
@@ -251,7 +338,7 @@ public class CognitiveProfile {
                 memQuery = memQuery.withCallerPrincipalId(query.asSeenBy());
             }
 
-            affectMemories = memoryStore.query(memQuery);
+            affectMemories = visibleMemories(memoryStore.query(memQuery), query.asSeenBy(), alsoVisibleTo);
         }
 
         if (affectMemories.isEmpty()) {

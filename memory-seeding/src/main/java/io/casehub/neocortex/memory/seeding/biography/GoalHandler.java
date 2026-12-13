@@ -1,9 +1,11 @@
 package io.casehub.neocortex.memory.seeding.biography;
 
+import io.casehub.neocortex.cognitive.AgentVisibility;
 import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.platform.api.identity.PrincipalId;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.GoalVocabulary;
-import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -39,8 +41,11 @@ public class GoalHandler implements BiographyHandler {
         String subgraphId = BiographyUtils.ensureSubgraph(store, SubgraphTypes.GOAL, tenantId);
 
         for (var entry : profile.goals()) {
-            MindMapNode existing = store.resolveNode(entry.name(), subgraphId, tenantId);
-            if (existing != null) continue;
+            // The tenant's one goal subgraph holds every agent's goals: only this agent's own node with
+            // the same name counts as "already imported". Another agent's same-named goal is that agent's.
+            boolean alreadyImported = store.nodesIn(subgraphId, tenantId).stream()
+                .anyMatch(n -> entry.name().equalsIgnoreCase(n.name()) && NodeOwnership.ownedBy(n, agentId));
+            if (alreadyImported) continue;
 
             var props = new HashMap<String, String>();
             props.put("provenance", "biographical-import");
@@ -77,11 +82,14 @@ public class GoalHandler implements BiographyHandler {
             if (entry.clarity() != null) props.put("clarity", String.valueOf(entry.clarity()));
             if (entry.evidenceBasis() != null) props.put("evidenceBasis", entry.evidenceBasis());
             props.put("recognitionSource", "biographical-import");
+            // An imported goal belongs to the agent it is imported for; without an owner nobody sees it.
+            props.put(AgentVisibility.AGENT_ID, agentId);
 
             var origin = PlaceHandler.resolveOrigin(entry.confidenceOrigin());
             var input = NodeInput.of(entry.name(), subgraphId)
                 .withConfidence(new Confidence(origin, 0.8, clock.instant()))
                 .withProvenance("biographical-import")
+                .withPrincipalId(PrincipalId.agent(agentId))
                 .withProperties(props);
 
             if (entry.pad() != null) {
@@ -95,10 +103,12 @@ public class GoalHandler implements BiographyHandler {
                     var subProps = new HashMap<String, String>();
                     subProps.put("provenance", "biographical-import");
                     if (sub.tier() != null) subProps.put("tier", sub.tier());
+                    subProps.put(AgentVisibility.AGENT_ID, agentId);
                     String subGoalId = store.addNode(
                         NodeInput.of(sub.description(), subgraphId)
                             .withConfidence(Confidence.stated(0.7, clock.instant()))
                             .withProvenance("biographical-import")
+                            .withPrincipalId(PrincipalId.agent(agentId))
                             .withProperties(subProps),
                         tenantId);
                     store.addEdge(EdgeInput.of(goalId, subGoalId, "decomposes-into")

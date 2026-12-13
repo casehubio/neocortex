@@ -72,7 +72,7 @@ public final class WorldScenario {
         var p = w.p;
         for (var agent : AGENTS) {p.initialiseCaps(agent);}
         var sg = p.mindMap.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), LongRunPipeline.TENANT);
-        p.mindMap.addNode(NodeInput.of("the council vote", sg)
+        p.mindMap.addNode(NodeInput.of("the council vote", sg).withProperties(java.util.Map.of("visibility", "public"))
                                    .withValidFrom(LongRunPipeline.START.plus(Duration.ofDays(2)))
                                    .withPleasure(-0.7).withConfidence(Confidence.stated(1.0, LongRunPipeline.START)),
                           LongRunPipeline.TENANT);

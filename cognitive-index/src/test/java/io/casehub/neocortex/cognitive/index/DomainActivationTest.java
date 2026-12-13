@@ -46,17 +46,17 @@ class DomainActivationTest {
         String familySg = mindMapStore.createSubgraph(new SubgraphInput("family", "person", null), TENANT);
 
         String workEntity = mindMapStore.addNode(
-            new NodeInput("Project", workSg, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("Project", workSg, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String familyEntity = mindMapStore.addNode(
-            new NodeInput("Spouse", familySg, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("Spouse", familySg, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
 
         for (int day = 0; day < 10; day++) {
             double pleasure = 0.1 * day;
-            memoryStore.storeAt(workEntity, pleasure, pleasure * 0.5, pleasure * 0.3,
+            storeAffect(workEntity, pleasure, pleasure * 0.5, pleasure * 0.3,
                 BASE.plus(Duration.ofDays(day)), TENANT);
-            memoryStore.storeAt(familyEntity, pleasure * 0.8, pleasure * 0.4, pleasure * 0.2,
+            storeAffect(familyEntity, pleasure * 0.8, pleasure * 0.4, pleasure * 0.2,
                 BASE.plus(Duration.ofDays(day)), TENANT);
         }
 
@@ -76,17 +76,17 @@ class DomainActivationTest {
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
 
         String entityA = mindMapStore.addNode(
-                new NodeInput("EntityA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("EntityA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String entityB = mindMapStore.addNode(
-                new NodeInput("EntityB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("EntityB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
 
         for (int day = 0; day < 10; day++) {
             double v = 0.1 * day;
-            memoryStore.storeAt(entityA, v, v, v,
+            storeAffect(entityA, v, v, v,
                                 BASE.plus(Duration.ofDays(day)), TENANT);
-            memoryStore.storeAt(entityB, -v, -v, -v,
+            storeAffect(entityB, -v, -v, -v,
                                 BASE.plus(Duration.ofDays(day)), TENANT);
         }
 
@@ -121,9 +121,9 @@ class DomainActivationTest {
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
 
         mindMapStore.addNode(
-            new NodeInput("EntityA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("EntityA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         mindMapStore.addNode(
-            new NodeInput("EntityB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("EntityB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         var query = DomainActivationQuery.between(alice, TENANT, sgA, sgB);
@@ -156,19 +156,19 @@ class DomainActivationTest {
         String sgC = mindMapStore.createSubgraph(new SubgraphInput("sgC", "general", null), TENANT);
 
         String entityA = mindMapStore.addNode(
-            new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String entityB = mindMapStore.addNode(
-            new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String entityC = mindMapStore.addNode(
-            new NodeInput("C", sgC, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("C", sgC, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         for (int day = 0; day < 5; day++) {
             double v = 0.1 * day;
             Instant t = BASE.plus(Duration.ofDays(day));
-            memoryStore.storeAt(entityA, v, v * 0.5, v * 0.3, t, TENANT);
-            memoryStore.storeAt(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
-            memoryStore.storeAt(entityC, v * 0.7, v * 0.3, v * 0.1, t, TENANT);
+            storeAffect(entityA, v, v * 0.5, v * 0.3, t, TENANT);
+            storeAffect(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
+            storeAffect(entityC, v * 0.7, v * 0.3, v * 0.1, t, TENANT);
         }
 
         var query = new DomainActivationQuery(alice, Set.of(sgA, sgB, sgC),
@@ -186,18 +186,18 @@ class DomainActivationTest {
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
 
         String e1 = mindMapStore.addNode(
-            new NodeInput("E1", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("E1", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String e2 = mindMapStore.addNode(
-            new NodeInput("E2", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("E2", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String e3 = mindMapStore.addNode(
-            new NodeInput("E3", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("E3", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         for (int day = 0; day < 5; day++) {
             Instant t = BASE.plus(Duration.ofDays(day));
-            memoryStore.storeAt(e1, 0.1 * day, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(e2, 0.2 * day, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(e3, 0.15 * day, 0.0, 0.0, t, TENANT);
+            storeAffect(e1, 0.1 * day, 0.0, 0.0, t, TENANT);
+            storeAffect(e2, 0.2 * day, 0.0, 0.0, t, TENANT);
+            storeAffect(e3, 0.15 * day, 0.0, 0.0, t, TENANT);
         }
 
         var query = DomainActivationQuery.between(alice, TENANT, sgA, sgB)
@@ -220,13 +220,13 @@ class DomainActivationTest {
         String sgA = mindMapStore.createSubgraph(new SubgraphInput("sgA", "general", null), TENANT);
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
         String nodeA = mindMapStore.addNode(
-            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String nodeB = mindMapStore.addNode(
-            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         for (int d = 0; d < 10; d++) {
             Instant t = BASE.plus(Duration.ofDays(d));
-            memoryStore.storeAt(nodeA, d * 0.1, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(nodeB, d * 0.05, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeA, d * 0.1, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeB, d * 0.05, 0.0, 0.0, t, TENANT);
         }
 
         var query = DomainActivationQuery.between(alice, TENANT, sgA, sgB)
@@ -244,15 +244,15 @@ class DomainActivationTest {
         String sgA = mindMapStore.createSubgraph(new SubgraphInput("sgA", "general", null), TENANT);
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
         String nodeA = mindMapStore.addNode(
-            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String nodeB = mindMapStore.addNode(
-            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         for (int d = 0; d < 10; d++) {
             Instant t = BASE.plus(Duration.ofDays(d));
             double v = d * 0.1;
-            memoryStore.storeAt(nodeA, v, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(nodeB, -v, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeA, v, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeB, -v, 0.0, 0.0, t, TENANT);
             storeMoodAt(alice, v, 0.0, 0.0, t, Set.of(sgA));
         }
 
@@ -275,14 +275,14 @@ class DomainActivationTest {
         String sgA = mindMapStore.createSubgraph(new SubgraphInput("sgA", "general", null), TENANT);
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
         String nodeA = mindMapStore.addNode(
-            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String nodeB = mindMapStore.addNode(
-            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         for (int d = 0; d < 10; d++) {
             Instant t = BASE.plus(Duration.ofDays(d));
-            memoryStore.storeAt(nodeA, d * 0.1, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(nodeB, d * 0.1, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeA, d * 0.1, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeB, d * 0.1, 0.0, 0.0, t, TENANT);
             storeMoodAt(alice, d * 0.1, 0.0, 0.0, t, null);
         }
 
@@ -304,15 +304,15 @@ class DomainActivationTest {
         String sgA = mindMapStore.createSubgraph(new SubgraphInput("sgA", "general", null), TENANT);
         String sgB = mindMapStore.createSubgraph(new SubgraphInput("sgB", "general", null), TENANT);
         String nodeA = mindMapStore.addNode(
-            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String nodeB = mindMapStore.addNode(
-            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eB", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         for (int d = 0; d < 20; d++) {
             Instant t = BASE.plus(Duration.ofDays(d));
             double v = d < 10 ? -0.3 : 0.5;
-            memoryStore.storeAt(nodeA, v, 0.0, 0.0, t, TENANT);
-            memoryStore.storeAt(nodeB, 0.0, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeA, v, 0.0, 0.0, t, TENANT);
+            storeAffect(nodeB, 0.0, 0.0, 0.0, t, TENANT);
         }
         storeExperienceAt(alice, BASE.plus(Duration.ofDays(10)), "outcome");
 
@@ -334,7 +334,7 @@ class DomainActivationTest {
         PrincipalId alice = PrincipalId.agent("alice");
         String sgA = mindMapStore.createSubgraph(new SubgraphInput("sgA", "general", null), TENANT);
         mindMapStore.addNode(
-            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+            new NodeInput("eA", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         var query = new DomainActivationQuery(alice, Set.of(sgA), TENANT,
                         null, null, null, Set.of(MoodEvents.DOMAIN), null);
@@ -357,16 +357,16 @@ class DomainActivationTest {
         String sgEmpty = mindMapStore.createSubgraph(new SubgraphInput("sgEmpty", "general", null), TENANT);
 
         String entityA = mindMapStore.addNode(
-                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String entityB = mindMapStore.addNode(
-                new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         for (int day = 0; day < 5; day++) {
             Instant t = BASE.plus(Duration.ofDays(day));
             double  v = 0.1 * day;
-            memoryStore.storeAt(entityA, v, v * 0.5, v * 0.3, t, TENANT);
-            memoryStore.storeAt(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
+            storeAffect(entityA, v, v * 0.5, v * 0.3, t, TENANT);
+            storeAffect(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
         }
 
         var query = new DomainActivationQuery(alice, Set.of(sgA, sgB, sgEmpty),
@@ -388,18 +388,18 @@ class DomainActivationTest {
         String sgNoMem = mindMapStore.createSubgraph(new SubgraphInput("sgNoMem", "general", null), TENANT);
 
         String entityA = mindMapStore.addNode(
-                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         String entityB = mindMapStore.addNode(
-                new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("B", sgB, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
         mindMapStore.addNode(
-                new NodeInput("NoMem", sgNoMem, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("NoMem", sgNoMem, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         for (int day = 0; day < 5; day++) {
             Instant t = BASE.plus(Duration.ofDays(day));
             double  v = 0.1 * day;
-            memoryStore.storeAt(entityA, v, v * 0.5, v * 0.3, t, TENANT);
-            memoryStore.storeAt(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
+            storeAffect(entityA, v, v * 0.5, v * 0.3, t, TENANT);
+            storeAffect(entityB, v * 0.9, v * 0.4, v * 0.2, t, TENANT);
         }
 
         var query = new DomainActivationQuery(alice, Set.of(sgA, sgB, sgNoMem),
@@ -419,11 +419,11 @@ class DomainActivationTest {
         String sgC = mindMapStore.createSubgraph(new SubgraphInput("sgC", "general", null), TENANT);
 
         String entityA = mindMapStore.addNode(
-                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, Map.of()), TENANT);
+                new NodeInput("A", sgA, CONF, null, null, null, null, null, null, null, null, ALICES), TENANT);
 
         PrincipalId alice = PrincipalId.agent("alice");
         for (int day = 0; day < 5; day++) {
-            memoryStore.storeAt(entityA, 0.1 * day, 0.0, 0.0,
+            storeAffect(entityA, 0.1 * day, 0.0, 0.0,
                                 BASE.plus(Duration.ofDays(day)), TENANT);
         }
 
@@ -453,5 +453,48 @@ class DomainActivationTest {
         attrs.put(ExperienceAttributeKeys.TIMESTAMP, t.toString());
         memoryStore.storeAtDomain(Subject.of("agent", agent.id()), ExperienceEvents.DOMAIN, TENANT,
                 "experience event", attrs, t, null, null, null, agent);
+    }
+
+    /** Nodes and affect records in these tests belong to alice, who asks; content with no owner is read by nobody. */
+    private static final Map<String, String> ALICES = Map.of("agent-id", "alice");
+
+    private void storeAffect(String entityId, double pleasure, double arousal, double dominance, Instant at, String tenantId) {
+        memoryStore.storeAtDomain(Subject.of("unknown", entityId), new io.casehub.neocortex.memory.MemoryDomain("affect"),
+                tenantId, "PAD update", Map.of(), at, pleasure, arousal, dominance, PrincipalId.agent("alice"));
+    }
+
+    // --- isolation between agents (docs/research/2026-12-13-agent-isolation-audit.md) ---
+
+    private void affectOwnedBy(String owner, String entityId, double v, Instant at) {
+        memoryStore.storeAtDomain(Subject.of("unknown", entityId), new io.casehub.neocortex.memory.MemoryDomain("affect"),
+                TENANT, "PAD update", Map.of(), at, v, v, v, owner == null ? null : PrincipalId.agent(owner));
+    }
+
+    @Test
+    void correlate_countsOnlyNodesAndAffectRecordsTheCallerMaySee() {
+        String sgA = mindMapStore.createSubgraph(new SubgraphInput("work", "cognitive", null), TENANT);
+        String sgB = mindMapStore.createSubgraph(new SubgraphInput("home", "cognitive", null), TENANT);
+        for (String sg : new String[]{sgA, sgB}) {
+            String mine = mindMapStore.addNode(NodeInput.of("alice's " + sg, sg).withProperties(Map.of("agent-id", "alice")), TENANT);
+            String bens = mindMapStore.addNode(NodeInput.of("ben's " + sg, sg).withProperties(Map.of("agent-id", "ben")), TENANT);
+            String nobodys = mindMapStore.addNode(NodeInput.of("nobody's " + sg, sg), TENANT);
+            for (int day = 0; day < 10; day++) {
+                Instant at = BASE.plus(Duration.ofDays(day));
+                affectOwnedBy("alice", mine, 0.1 * day, at);
+                affectOwnedBy("ben", mine, -0.9, at);      // Ben's feeling about Alice's node
+                affectOwnedBy(null, mine, -0.9, at);       // a record with no owner
+                affectOwnedBy("ben", bens, -0.9, at);
+                affectOwnedBy(null, nobodys, -0.9, at);
+            }
+        }
+
+        var result = domainActivation.correlate(DomainActivationQuery.between(PrincipalId.agent("alice"), TENANT, sgA, sgB)
+                .withFrom(BASE).withTo(BASE.plus(Duration.ofDays(10))));
+
+        assertThat(result).isPresent();
+        assertThat(result.get().domains().values()).allSatisfy(signal -> {
+            assertThat(signal.entityCount()).isEqualTo(1);
+            assertThat(signal.memoryCount()).isEqualTo(10);
+        });
     }
 }

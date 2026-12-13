@@ -7,6 +7,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.platform.api.identity.PrincipalId;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 
 import java.util.ArrayList;
@@ -20,7 +21,7 @@ final class MemoryImportPhase {
     private MemoryImportPhase() {}
 
     static void execute(JsonNode memoriesArray, CaseMemoryStore store, String tenantId,
-                        ImportContext ctx, Subject subject) {
+                        ImportContext ctx, Subject subject, PrincipalId owner) {
         if (memoriesArray == null || !memoriesArray.isArray()) return;
 
         var nodeNames = new ArrayList<>(ctx.nodeIds().keySet());
@@ -53,7 +54,7 @@ final class MemoryImportPhase {
             var mentioned = detectMentionedEntities(text, attrs, nodeNames);
             if (!mentioned.isEmpty()) attrs.put("mentioned-entities", String.join(",", mentioned));
 
-            var input = MemoryInput.of(subject, new MemoryDomain(domain), tenantId, text)
+            var input = EngramOwner.input(owner, subject, new MemoryDomain(domain), tenantId, text)
                     .withAttributes(attrs);
 
             JsonNode cogNode = mem.get("cognitive");

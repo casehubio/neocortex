@@ -1162,8 +1162,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 "writes a goal node into the tenant's goal subgraph for each goal on an agent's registered list (the host's"
                 + " registerGoals / appendGoals, a goal a coping episode creates, a restored list) and marks the node dormant"
                 + " when the goal leaves the list. A proposal that was formed and never registered is not written. A goal"
-                + " node belongs to the agent in its agent-id: another agent's node is never matched, a node with no agent-id"
-                + " can be. Not defaulted: it needs a TermNormalizer and the core has no default one"
+                + " node belongs to the agent in its agent-id: another agent's node is never matched, nor is a node with no"
+                + " owner; a node marked visibility=public can be. Not defaulted: it needs a TermNormalizer and the core has no default one"
                 + " (a casehub-neocortex-knowledge-pipeline bean on the factory path, builder driveGoalBridge(store,"
                 + " normalizer))").needingHost());
         out.add(CapabilityStatus.optIn("mood-congruent-goal-appraisal", false,
@@ -2048,12 +2048,15 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         var participant = new CognitiveProfileParticipant(profile, temporalFocus, config);
         addParticipant(CognitionPhase.TERMINAL, participant);
         chainSectionCustomizer(sections -> {
+            // What the agent these sections are assembled for knows: never the agent that ticked last.
+            var agentView = view();
+            if (agentView == null) {return sections;}
             var result    = new ArrayList<>(sections);
-            var knowledge = participant.lastEntityKnowledge();
+            var knowledge = participant.lastEntityKnowledge(agentView.agentId(), agentView.tenantId());
             if (!knowledge.isEmpty()) {
                 result.add(new io.casehub.neocortex.cognition.prompt.EntityKnowledgePromptSection(knowledge));
             }
-            var socialComparisons = participant.lastSocialComparisons();
+            var socialComparisons = participant.lastSocialComparisons(agentView.agentId(), agentView.tenantId());
             if (!socialComparisons.isEmpty()) {
                 result.add(new io.casehub.neocortex.cognition.prompt.SocialComparisonPromptSection(socialComparisons));
             }
@@ -2070,8 +2073,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         this.domainActivationParticipant = participant;
         addParticipant(CognitionPhase.TERMINAL, participant);
         chainSectionCustomizer(sections -> {
+            var agentView = view();
+            if (agentView == null) {return sections;}
             var result   = new ArrayList<>(sections);
-            var snapshot = participant.lastSnapshot();
+            var snapshot = participant.lastSnapshot(agentView.agentId(), agentView.tenantId());
             if (snapshot != null && snapshot.hasRenderableCorrelations()) {
                 result.add(new io.casehub.neocortex.cognition.prompt.DomainActivationPromptSection(snapshot));
             }

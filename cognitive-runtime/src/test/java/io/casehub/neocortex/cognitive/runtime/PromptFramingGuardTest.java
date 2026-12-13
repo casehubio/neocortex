@@ -222,27 +222,27 @@ class PromptFramingGuardTest {
         var people = mindMap.createSubgraph(new SubgraphInput("people", SubgraphTypes.PERSON, null), TENANT);
         var cognitive = mindMap.createSubgraph(new SubgraphInput("cog", SubgraphTypes.COGNITIVE, null), TENANT);
 
-        mindMap.addNode(NodeInput.of("Master Bayesian inference", goals).withProperties(Map.of(
+        mindMap.addNode(NodeInput.of("Master Bayesian inference", goals).withProperties(Map.of("visibility", "public", 
             "priority", "0.9", "horizon", "medium", "description", "Understand junction trees")), TENANT);
         mindMap.addNode(NodeInput.of("Publish research paper", goals)
             .withValidFrom(Instant.now().plus(3, ChronoUnit.DAYS))
-            .withProperties(Map.of("priority", "0.6")), TENANT);
-        mindMap.addNode(NodeInput.of("Weekly review", activities)
+            .withProperties(Map.of("visibility", "public", "priority", "0.6")), TENANT);
+        mindMap.addNode(NodeInput.of("Weekly review", activities).withProperties(Map.of("visibility", "public"))
             .withValidFrom(Instant.now().minus(1, ChronoUnit.HOURS)), TENANT);
-        mindMap.addNode(NodeInput.of("Conference talk", activities)
+        mindMap.addNode(NodeInput.of("Conference talk", activities).withProperties(Map.of("visibility", "public"))
             .withValidFrom(Instant.now().minus(2, ChronoUnit.DAYS)), TENANT);
         mindMap.addNode(NodeInput.of("Alice", people)
-            .withProperties(Map.of("description", "Research collaborator")), TENANT);
+            .withProperties(Map.of("visibility", "public", "description", "Research collaborator")), TENANT);
 
-        mindMap.addNode(NodeInput.of("safety-need", cognitive).withProperties(Map.of(
+        mindMap.addNode(NodeInput.of("safety-need", cognitive).withProperties(Map.of("visibility", "public", 
             "cognitiveKind", "need-satisfaction", "tier", "SAFETY", "satisfaction", "0.8")), TENANT);
-        mindMap.addNode(NodeInput.of("social-need", cognitive).withProperties(Map.of(
+        mindMap.addNode(NodeInput.of("social-need", cognitive).withProperties(Map.of("visibility", "public", 
             "cognitiveKind", "need-satisfaction", "tier", "SOCIAL", "satisfaction", "0.2")), TENANT);
-        mindMap.addNode(NodeInput.of("Patterns repeat across projects", cognitive)
+        mindMap.addNode(NodeInput.of("Patterns repeat across projects", cognitive).withProperties(Map.of("visibility", "public"))
             .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)), TENANT);
-        mindMap.addNode(NodeInput.of("The research group works closely", cognitive)
+        mindMap.addNode(NodeInput.of("The research group works closely", cognitive).withProperties(Map.of("visibility", "public"))
             .withTraits(Set.of(ConsolidationTraits.SUMMARY)), TENANT);
-        mindMap.addNode(NodeInput.of("How the topology fits together is unclear", cognitive)
+        mindMap.addNode(NodeInput.of("How the topology fits together is unclear", cognitive).withProperties(Map.of("visibility", "public"))
             .withTraits(Set.of(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED)), TENANT);
 
         var me = Subject.of("agent", AGENT);

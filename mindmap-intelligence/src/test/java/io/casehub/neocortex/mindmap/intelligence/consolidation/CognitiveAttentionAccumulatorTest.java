@@ -134,16 +134,23 @@ class CognitiveAttentionAccumulatorTest {
     }
 
     @Test
-    void null_principal_broadcasts_to_all_registered_agents() {
+    void null_principal_reaches_nobody_public_marker_reaches_all_registered_agents() {
         var fired = new ArrayList<CognitiveAttentionRequired>();
         var registry = EffectiveCognitiveDefaults.forTesting(
             CognitiveDefaults.empty("a"), CognitiveDefaults.empty("b"));
         var acc = new CognitiveAttentionAccumulator(
             registry, null, fired::add, Clock.systemUTC(), 5.0, 0);
 
+        // No addressee: the source did not know whose content this is. Nobody is told.
         acc.addSignals(List.of(
             new AttentionSignal(null, "t", SignalCategory.MERGE_CANDIDATE,
-                "n1", "Dup entity", 6.0, "r")));
+                "n1", "Somebody's entity", 6.0, "r")));
+        assertEquals(0, fired.size());
+
+        // Explicitly public: every registered agent of the tenant is told.
+        acc.addSignals(List.of(
+            new AttentionSignal(AttentionSignal.PUBLIC, "t", SignalCategory.MERGE_CANDIDATE,
+                "n2", "Public entity", 6.0, "r")));
         assertEquals(2, fired.size());
     }
 
@@ -156,9 +163,9 @@ class CognitiveAttentionAccumulatorTest {
                 registry, null, fired::add, Clock.systemUTC(), 1.0, 0);
 
         acc.addSignals(List.of(
-                new AttentionSignal(null, "t1", SignalCategory.MERGE_CANDIDATE,
+                new AttentionSignal(AttentionSignal.PUBLIC, "t1", SignalCategory.MERGE_CANDIDATE,
                                     "n1", "Dup A", 2.0, "r1"),
-                new AttentionSignal(null, "t2", SignalCategory.MERGE_CANDIDATE,
+                new AttentionSignal(AttentionSignal.PUBLIC, "t2", SignalCategory.MERGE_CANDIDATE,
                                     "n2", "Dup B", 2.0, "r2")));
 
         assertEquals(2, fired.size(), "one fire per tenant");

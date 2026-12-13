@@ -14,6 +14,8 @@ import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.NodeOwnership;
+import io.casehub.neocortex.mindmap.AgentScopedMindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeActivity;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -431,12 +433,21 @@ public class MindMapExtractor {
         List<Integer>   newEntityIndices = new ArrayList<>();
         ExtractionBiasDefaults bias      = extractionBiasFor(tenantId, principalId);
         Instant                now       = clock.instant();
+        // Extraction for one agent reads and writes that agent's graph: it resolves names among the nodes
+        // the agent may see (its own and the public ones) and updates only its own. A same-named node of
+        // another agent, or one with no owner, is not found; the agent gets its own node instead. A public
+        // node is referred to (edges can end at it) but not rewritten with one agent's properties or
+        // feelings. With no agent principal this is a tenant-level extraction over the whole graph.
+        String       agentId = agentIdOf(principalId);
+        MindMapStore view    = agentId != null ? AgentScopedMindMapStore.forAgent(store, agentId) : store;
 
         for (int i = 0; i < parsed.entities().size(); i++) {
             ParsedEntity pe             = parsed.entities().get(i);
             String       normalizedType = normalizeType(pe.type());
             String       sgType         = resolveSubgraphType(normalizedType);
-            String       sgId           = findOrCreateSubgraph(sgType, tenantId);
+            String       sgId           = agentId != null && SubgraphTypes.COGNITIVE.equals(sgType)
+                                          ? SubgraphUtils.ensureNamedSubgraph(store, "cognitive-" + agentId, sgType, tenantId)
+                                          : findOrCreateSubgraph(sgType, tenantId);
 
             Map<String, String> nodeProps = pe.properties() != null
                                             ? new HashMap<>(pe.properties()) : new HashMap<>();
@@ -444,12 +455,15 @@ public class MindMapExtractor {
                 nodeProps.put("cognitiveKind", normalizedType);
             }
 
-            MindMapNode existing = store.resolveNode(pe.name(), null, tenantId);
+            MindMapNode existing = view.resolveNode(pe.name(), null, tenantId);
 
             if (existing != null) {
                 nameToNodeId.put(pe.name(), existing.id());
                 entityNames.add(pe.name());
                 entities.add(new ExtractedEntity(existing.id(), pe.name(), false, sgType, nodeProps));
+                if (agentId != null && !NodeOwnership.ownedBy(existing, agentId)) {
+                    continue;   // a public node: referred to, not rewritten
+                }
                 // A re-mention is a re-observation: it refreshes the node's decay reference and
                 // adds to its storage strength (see NodeActivity / UseDependentConfidenceDecay).
                 Map<String, String> updateProps = new HashMap<>(nodeProps);
@@ -490,8 +504,8 @@ public class MindMapExtractor {
         List<EdgeInput>          edgeInputs         = new ArrayList<>();
         List<ParsedRelationship> validRelationships = new ArrayList<>();
         for (ParsedRelationship pr : parsed.relationships()) {
-            String sourceId = resolveNodeId(pr.source(), nameToNodeId, tenantId);
-            String targetId = resolveNodeId(pr.target(), nameToNodeId, tenantId);
+            String sourceId = resolveNodeId(view, pr.source(), nameToNodeId, tenantId);
+            String targetId = resolveNodeId(view, pr.target(), nameToNodeId, tenantId);
             if (sourceId != null && targetId != null) {
                 edgeInputs.add(new EdgeInput(
                         sourceId, targetId, pr.type(),
@@ -517,7 +531,13 @@ public class MindMapExtractor {
         return new ExtractionResult(entities, relationships, contradictions, entityNames);
     }
 
-    private String resolveNodeId(String name, Map<String, String> nameToNodeId, String tenantId) {
+    private static String agentIdOf(PrincipalId principalId) {
+        if (principalId == null) {return null;}
+        String value = principalId.value();
+        return value.startsWith("agent:") ? value.substring("agent:".length()) : null;
+    }
+
+    private String resolveNodeId(MindMapStore store, String name, Map<String, String> nameToNodeId, String tenantId) {
         String id = nameToNodeId.get(name);
         if (id != null) {return id;}
 

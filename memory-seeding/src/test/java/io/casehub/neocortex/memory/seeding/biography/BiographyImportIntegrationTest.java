@@ -31,6 +31,36 @@ class BiographyImportIntegrationTest {
     };
 
     @Test
+    void everyImportedMemoryAndGoal_isOwnedByTheImportingAgent() {
+        var mindMapStore = new InMemoryMindMapStore();
+        var memoryStore = new InMemoryMemoryStore(principal);
+        var handlers = List.<BiographyHandler>of(
+            new PlaceHandler(mindMapStore),
+            new OrganisationHandler(mindMapStore, true),
+            new RelationshipHandler(mindMapStore, memoryStore),
+            new GoalHandler(mindMapStore),
+            new LifeEventHandler(memoryStore),
+            new CurrentStateHandler(memoryStore, mindMapStore),
+            new EntityEnrichmentHandler(mindMapStore, memoryStore, new InMemoryCapsEngine(), true));
+        var profile = new BiographyLoader().loadAll(Path.of("src/test/resources/biography-test"), AGENT, TENANT);
+        new BiographyImportRunner(handlers).run(profile, AGENT, TENANT);
+
+        var owner = io.casehub.platform.api.identity.PrincipalId.agent(AGENT);
+        int seen = 0;
+        for (String domain : List.of("experience", "mood", "relationship", "reflection")) {
+            var memories = memoryStore.scan(
+                new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, domain, null, null, 1000, null));
+            seen += memories.size();
+            assertThat(memories).as("imported %s memories", domain)
+                .allSatisfy(m -> assertThat(m.principalId()).isEqualTo(owner));
+        }
+        assertThat(seen).isPositive();
+        assertThat(mindMapStore.search(MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.GOAL)))
+            .isNotEmpty()
+            .allSatisfy(n -> assertThat(n.properties()).containsEntry("agent-id", AGENT));
+    }
+
+    @Test
     void fullRoundTrip() {
         var mindMapStore = new InMemoryMindMapStore();
         var memoryStore = new InMemoryMemoryStore(principal);

@@ -5,6 +5,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.platform.api.identity.PrincipalId;
 
 import java.util.LinkedHashMap;
 
@@ -15,15 +16,15 @@ final class TrajectoryImportPhase {
     private TrajectoryImportPhase() {}
 
     static void execute(JsonNode trajectories, CaseMemoryStore store,
-                        String tenantId, ImportContext ctx, Subject subject) {
+                        String tenantId, ImportContext ctx, Subject subject, PrincipalId owner) {
         if (trajectories == null || !trajectories.isObject()) return;
         int count = 0;
 
-        count += importArrayTrajectory(trajectories, "habituation", store, tenantId, subject);
-        count += importArrayTrajectory(trajectories, "defense_patterns", store, tenantId, subject);
-        count += importArrayTrajectory(trajectories, "belief_evolution", store, tenantId, subject);
-        count += importArrayTrajectory(trajectories, "relationship_trajectories", store, tenantId, subject);
-        count += importArrayTrajectory(trajectories, "theory_of_mind", store, tenantId, subject);
+        count += importArrayTrajectory(trajectories, "habituation", store, tenantId, subject, owner);
+        count += importArrayTrajectory(trajectories, "defense_patterns", store, tenantId, subject, owner);
+        count += importArrayTrajectory(trajectories, "belief_evolution", store, tenantId, subject, owner);
+        count += importArrayTrajectory(trajectories, "relationship_trajectories", store, tenantId, subject, owner);
+        count += importArrayTrajectory(trajectories, "theory_of_mind", store, tenantId, subject, owner);
 
         JsonNode summary = trajectories.get("summary");
         if (summary != null && summary.isObject()) {
@@ -36,7 +37,7 @@ final class TrajectoryImportPhase {
                     attrs.put("summary." + f.getKey().replace('_', '-'), f.getValue().asText());
                 }
             }
-            store.store(MemoryInput.of(subject, new MemoryDomain("reflection"), tenantId,
+            store.store(EngramOwner.input(owner, subject, new MemoryDomain("reflection"), tenantId,
                     "Trajectory summary: " + summary.toString().substring(0, Math.min(200, summary.toString().length())))
                     .withAttributes(attrs));
             count++;
@@ -47,7 +48,7 @@ final class TrajectoryImportPhase {
 
     private static int importArrayTrajectory(JsonNode trajectories, String type,
                                               CaseMemoryStore store, String tenantId,
-                                              Subject subject) {
+                                              Subject subject, PrincipalId owner) {
         JsonNode array = trajectories.get(type);
         if (array == null || !array.isArray()) return 0;
         int count = 0;
@@ -74,7 +75,7 @@ final class TrajectoryImportPhase {
                 }
             }
             if (text == null) text = normalizedType + " entry";
-            store.store(MemoryInput.of(subject, TRAJECTORY_DOMAIN, tenantId, text)
+            store.store(EngramOwner.input(owner, subject, TRAJECTORY_DOMAIN, tenantId, text)
                     .withAttributes(attrs));
             count++;
         }

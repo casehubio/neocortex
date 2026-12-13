@@ -269,16 +269,8 @@ public class SelfStandardDerivationPhase implements ConsolidationPhase {
         return Arrays.asList(situationTypes.split(",")).contains(driveType);
     }
 
+    /** The agent's own cognitive subgraph; see {@link io.casehub.neocortex.mindmap.intelligence.SubgraphUtils#cognitiveSubgraphOf}. */
     private String findCognitiveSubgraph(String tenantId, String agentId) {
-        return store.listSubgraphs(tenantId).stream()
-            .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
-            .filter(sg -> sg.id().contains(agentId) || sg.name().contains(agentId))
-            .map(sg -> sg.id())
-            .findFirst()
-            .orElse(store.listSubgraphs(tenantId).stream()
-                .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
-                .map(sg -> sg.id())
-                .findFirst()
-                .orElse(null));
+        return io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.cognitiveSubgraphOf(store, tenantId, agentId);
     }
 }

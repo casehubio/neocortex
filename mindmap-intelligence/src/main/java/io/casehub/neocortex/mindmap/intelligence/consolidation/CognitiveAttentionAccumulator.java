@@ -183,7 +183,12 @@ public class CognitiveAttentionAccumulator
         var byKey             = new HashMap<String, List<AttentionSignal>>();
         var broadcastByTenant = new HashMap<String, List<AttentionSignal>>();
         for (var signal : signals) {
-            if (signal.principalId() != null) {
+            if (signal.principalId() == null) {
+                // No addressee: the source did not know whose content this is. It is told to nobody
+                // (it used to be told to every agent, with a node name or free text of one of them).
+                continue;
+            }
+            if (!signal.isPublic()) {
                 String key = compositeKey(signal.principalId(), signal.tenantId());
                 byKey.computeIfAbsent(key, k -> new ArrayList<>()).add(signal);
             } else {
@@ -244,7 +249,15 @@ public class CognitiveAttentionAccumulator
                 + Math.pow(current[2] - previous.pad()[2], 2));
 
         if (delta > 0.3) {
-            String principalId = node.property("agent-id").orElse(null);
+            // Whose node is it: its owner; for an overlay, its observer; a public node is everyone's.
+            // A node with no owner and no public marker is announced to nobody.
+            String principalId = io.casehub.neocortex.mindmap.NodeOwnership.owner(node);
+            if (principalId == null && node.traits().contains("overlay")) {
+                principalId = io.casehub.neocortex.mindmap.OverlayRef.observerOf(node);
+            }
+            if (principalId == null && io.casehub.neocortex.mindmap.NodeOwnership.isPublic(node)) {
+                principalId = AttentionSignal.PUBLIC;
+            }
             addSignals(List.of(new AttentionSignal(
                     principalId, event.tenantId(), SignalCategory.AFFECT_CHANGE,
                     event.nodeId(), node.name(), delta,

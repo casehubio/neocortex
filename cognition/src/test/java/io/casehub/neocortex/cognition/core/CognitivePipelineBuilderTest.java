@@ -186,7 +186,7 @@ class CognitivePipelineBuilderTest {
 
         var sgId = mindMapStore.createSubgraph(
                 new SubgraphInput("people", SubgraphTypes.PERSON, null), tenantId);
-        mindMapStore.addNode(NodeInput.of("Alice", sgId), tenantId);
+        mindMapStore.addNode(NodeInput.of("Alice", sgId).withProperties(java.util.Map.of("visibility", "public")), tenantId);
 
         var profile = new CognitiveProfile(mindMapStore, memoryStore);
 

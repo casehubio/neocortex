@@ -98,7 +98,11 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
         }
     }
 
-    /** Tenant-wide signals with the configured (or default) weights. */
+    /**
+     * Tenant-wide signals with the configured (or default) weights, over every node of the tenant whoever
+     * owns it. For tenant-level bookkeeping only (the consolidation scheduler's subgraph priority); never
+     * hand these to an agent — use the per-agent overload or {@link #computePublicSignals}.
+     */
     @Override
     public List<CuriositySignal> computeSignals(String tenantId, Set<String> recentEntityIds) {
         return compute(tenantId, recentEntityIds, config, temporalFocusConfig);
@@ -122,7 +126,24 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
                 // fall back to the configured weights
             }
         }
-        return compute(tenantId, recentEntityIds, c, tf);
+        // Asked on behalf of one agent: look only at what that agent may see. Every question names a node,
+        // and a node of another agent (or one with no owner) must not be named to this one.
+        return scopedTo(agentId).compute(tenantId, recentEntityIds, c, tf);
+    }
+
+    /**
+     * Signals built only from nodes marked public ({@code visibility=public}): the questions that may be
+     * put to every agent of the tenant.
+     */
+    public List<CuriositySignal> computePublicSignals(String tenantId, Set<String> recentEntityIds) {
+        return scopedTo(null).compute(tenantId, recentEntityIds, config, temporalFocusConfig);
+    }
+
+    /** This generator over the view of the graph one agent may see (null: public nodes only). */
+    private CuriositySignalGenerator scopedTo(String agentId) {
+        return new CuriositySignalGenerator(
+                io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(store, agentId),
+                memoryStore, config, temporalFocusConfig, effectiveDefaults, clock);
     }
 
     private List<CuriositySignal> compute(String tenantId, Set<String> recentEntityIds,

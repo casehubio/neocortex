@@ -59,7 +59,8 @@ public class CurrentStateHandler implements BiographyHandler {
                 memoryStore.store(MemoryInput.of(
                     Subject.of("agent", agentId), MoodEvents.DOMAIN, tenantId,
                     entry.recentContext())
-                    .withAttributes(attrs));
+                    .withAttributes(attrs)
+                .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId)));
             }
 
             if (entry.activeGoals() != null) {

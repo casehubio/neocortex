@@ -50,7 +50,7 @@ class TemporalCapabilityTest {
 
     @Test
     void rendersTemporalEntries() {
-        var input = NodeInput.of("Project deadline", goalSubgraph)
+        var input = NodeInput.of("Project deadline", goalSubgraph).withProperties(Map.of("visibility", "public"))
             .withValidFrom(Instant.now().minus(1, ChronoUnit.DAYS));
         store.addNode(input, TENANT);
 
@@ -69,7 +69,7 @@ class TemporalCapabilityTest {
 
     @Test
     void skipsNodesWithoutValidFrom() {
-        var input = NodeInput.of("No temporal data", goalSubgraph);
+        var input = NodeInput.of("No temporal data", goalSubgraph).withProperties(Map.of("visibility", "public"));
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -78,18 +78,20 @@ class TemporalCapabilityTest {
     }
 
     @Test
-    void rendersOnlyOwnAndUnownedEntries() {
+    void rendersOnlyOwnAndPublicEntries_notOwnerless() {
         var when = Instant.now().minus(1, ChronoUnit.DAYS);
         store.addNode(NodeInput.of("Mine", goalSubgraph).withValidFrom(when)
             .withProperties(Map.of("agent-id", "agent-1")), TENANT);
         store.addNode(NodeInput.of("Theirs", goalSubgraph).withValidFrom(when)
             .withProperties(Map.of("agent-id", "agent-2")), TENANT);
-        store.addNode(NodeInput.of("Shared", goalSubgraph).withValidFrom(when), TENANT);
+        store.addNode(NodeInput.of("Shared", goalSubgraph).withValidFrom(when)
+            .withProperties(Map.of("visibility", "public")), TENANT);
+        store.addNode(NodeInput.of("Ownerless", goalSubgraph).withValidFrom(when), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
         assertNotNull(content);
-        // reasons carry no node names: own + un-owned = 2 entries, agent-2's node is excluded
+        // reasons carry no node names: own + public = 2 entries; agent-2's node and the ownerless node are excluded
         assertEquals(2, content.lines().filter(l -> l.startsWith("- ")).count(), content);
     }
 

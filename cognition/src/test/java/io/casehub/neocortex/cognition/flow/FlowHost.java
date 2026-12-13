@@ -221,7 +221,7 @@ public final class FlowHost {
 
     public void datedEvent() {
         var sg = mindMap.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
-        mindMap.addNode(NodeInput.of("the council vote", sg)
+        mindMap.addNode(NodeInput.of("the council vote", sg).withProperties(java.util.Map.of("visibility", "public"))
                                  .withValidFrom(START.plus(Duration.ofDays(2)))
                                  .withPleasure(-0.7).withConfidence(Confidence.stated(1.0, START)), TENANT);
     }

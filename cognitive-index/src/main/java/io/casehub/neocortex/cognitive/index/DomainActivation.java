@@ -4,6 +4,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryOrder;
+import io.casehub.neocortex.memory.MemoryOwnership;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.cbr.WarpingConstraint;
@@ -14,6 +15,7 @@ import io.casehub.neocortex.memory.mood.MoodEvents;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
@@ -47,6 +49,24 @@ public class DomainActivation {
         this.memoryStore  = memoryStore;
     }
 
+    /**
+     * The nodes of a subgraph the asking agent may see: its own and the public ones. A subgraph can hold
+     * nodes of several agents, and a node with no owner is visible to nobody
+     * ({@link io.casehub.neocortex.cognitive.AgentVisibility}). A caller that is not an agent sees all.
+     */
+    private List<MindMapNode> visibleEntities(DomainActivationQuery query, String sgId) {
+        List<MindMapNode> entities = mindMapStore.search(
+                MindMapQuery.of(query.tenantId(), 1000).withSubgraphId(sgId));
+        String agentId = MemoryOwnership.agentIdOf(query.principal());
+        if (agentId == null) return entities;
+        return entities.stream().filter(n -> NodeOwnership.visibleTo(n, agentId)).toList();
+    }
+
+    /**
+     * Correlates how the asking agent's feelings moved in the given subgraphs. Only the agent's own (or
+     * public) nodes and its own (or public) affect records are read: another agent's feelings about the
+     * same node, and records with no owner, are left out.
+     */
     public Optional<DomainActivationResult> correlate(DomainActivationQuery query) {
         if (mindMapStore == null || memoryStore == null) {
             return Optional.empty();
@@ -56,8 +76,7 @@ public class DomainActivation {
         Map<String, double[][]>   padSeries = new LinkedHashMap<>();
 
         for (String sgId : query.subgraphIds()) {
-            List<MindMapNode> entities = mindMapStore.search(
-                    MindMapQuery.of(query.tenantId(), 1000).withSubgraphId(sgId));
+            List<MindMapNode> entities = visibleEntities(query, sgId);
             if (entities.isEmpty()) {
                 continue;
             }
@@ -74,7 +93,7 @@ public class DomainActivation {
                 if (query.from() != null) {
                     memQuery = memQuery.withSince(query.from());
                 }
-                allMemories.addAll(memoryStore.query(memQuery));
+                allMemories.addAll(MemoryOwnership.visibleTo(memoryStore.query(memQuery), query.principal()));
             }
 
             if (query.to() != null) {
@@ -237,8 +256,7 @@ public class DomainActivation {
 
         Map<String, EventImpact> results = new LinkedHashMap<>();
         for (String sgId : sgIds) {
-            List<MindMapNode> entities = mindMapStore.search(
-                    MindMapQuery.of(query.tenantId(), 1000).withSubgraphId(sgId));
+            List<MindMapNode> entities = visibleEntities(query, sgId);
 
             List<Memory> affectForSubgraph = new ArrayList<>();
             for (MindMapNode entity : entities) {
@@ -252,7 +270,7 @@ public class DomainActivation {
                 if (query.from() != null) {
                     memQuery = memQuery.withSince(query.from());
                 }
-                affectForSubgraph.addAll(memoryStore.query(memQuery));
+                affectForSubgraph.addAll(MemoryOwnership.visibleTo(memoryStore.query(memQuery), query.principal()));
             }
             if (query.to() != null) {
                 affectForSubgraph.removeIf(m -> m.createdAt() != null

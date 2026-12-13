@@ -108,7 +108,7 @@ class NeedsCapabilityTest {
     }
 
     @Test
-    void rendersOwnAndUnownedButNotOtherAgentsNeeds() {
+    void rendersOwnAndPublicNeeds_notOtherAgentsNorOwnerless() {
         mindMapStore.addNode(NodeInput.of("mine", cognitiveSubgraph)
             .withProperties(Map.of("cognitiveKind", "need-satisfaction",
                 "tier", "SAFETY", "satisfaction", "0.8", "agent-id", "agent-1")), TENANT);
@@ -117,7 +117,10 @@ class NeedsCapabilityTest {
                 "tier", "ESTEEM", "satisfaction", "0.8", "agent-id", "agent-2")), TENANT);
         mindMapStore.addNode(NodeInput.of("shared", cognitiveSubgraph)
             .withProperties(Map.of("cognitiveKind", "need-satisfaction",
-                "tier", "SOCIAL", "satisfaction", "0.8")), TENANT);
+                "tier", "SOCIAL", "satisfaction", "0.8", "visibility", "public")), TENANT);
+        mindMapStore.addNode(NodeInput.of("ownerless", cognitiveSubgraph)
+            .withProperties(Map.of("cognitiveKind", "need-satisfaction",
+                "tier", "PHYSIOLOGICAL", "satisfaction", "0.8")), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
@@ -125,6 +128,7 @@ class NeedsCapabilityTest {
         assertTrue(content.contains("safety"));
         assertTrue(content.contains("social"));
         assertFalse(content.contains("esteem"));
+        assertFalse(content.contains("physiological"));
     }
 
     @Test

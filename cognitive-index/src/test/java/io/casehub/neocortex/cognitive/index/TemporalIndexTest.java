@@ -160,7 +160,9 @@ class TemporalIndexTest {
         PrincipalId bob = PrincipalId.agent("bob");
         Subject entity = Subject.of("entity", "e1");
 
-        memoryStore.store(MemoryInput.of(entity, EXPERIENCE, TENANT, "public memory"));
+        memoryStore.store(MemoryInput.of(entity, EXPERIENCE, TENANT, "ownerless memory"));
+        memoryStore.store(MemoryInput.of(entity, EXPERIENCE, TENANT, "public memory")
+            .withAttribute("visibility", "public"));
         memoryStore.store(MemoryInput.of(entity, EXPERIENCE, TENANT, "alice private")
             .withPrincipalId(alice));
 
@@ -168,9 +170,25 @@ class TemporalIndexTest {
             .withEntityIds(List.of("e1"))
             .withCallerPrincipal(bob));
 
+        // a memory with no owner is nobody's; only the public-marked one reaches another agent
         assertThat(results).hasSize(1);
         assertThat(((TemporalSource.FromMemory) results.getFirst().source()).memory().text())
             .isEqualTo("public memory");
+    }
+
+    @Test
+    void callerPrincipal_filtersMindMapNodesByOwnership() {
+        mindMapStore.addNode(node("ownerless thought"), TENANT);
+        mindMapStore.addNode(node("alice graduated experience").withProperties(Map.of("agent-id", "alice")), TENANT);
+        mindMapStore.addNode(node("bob graduated experience").withProperties(Map.of("agent-id", "bob")), TENANT);
+        mindMapStore.addNode(node("the manor").withProperties(Map.of("visibility", "public")), TENANT);
+
+        var results = index.query(TemporalQuery.since(List.of(TENANT), HOUR_AGO, 100)
+            .withSources(java.util.Set.of(TemporalQuery.StoreKind.MINDMAP))
+            .withCallerPrincipal(PrincipalId.agent("bob")));
+
+        assertThat(results).extracting(e -> ((TemporalSource.FromMindMap) e.source()).node().name())
+            .containsExactlyInAnyOrder("bob graduated experience", "the manor");
     }
 
     @Test

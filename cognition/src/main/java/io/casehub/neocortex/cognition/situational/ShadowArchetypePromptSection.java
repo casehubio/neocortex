@@ -126,12 +126,9 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
     }
 
     private java.util.Optional<String> resolveArchetypeFamily(String agentId, String tenantId) {
-        var nodes = store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
-                                                         .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON)
-                                                         .withText(agentId));
-        if (nodes.isEmpty()) {return java.util.Optional.empty();}
-        return java.util.Optional.ofNullable(nodes.getFirst().properties().get("archetype-1-family"));
+        // The agent's own person node, never the first node that mentions the agent id.
+        return io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.personNodeOf(store, agentId, tenantId)
+                .map(n -> n.properties().get("archetype-1-family"));
     }
 
     private static String modeName(String raw) {

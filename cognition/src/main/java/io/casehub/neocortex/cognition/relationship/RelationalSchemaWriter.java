@@ -56,7 +56,13 @@ public final class RelationalSchemaWriter {
             }
         }
         if (sharedId == null) {
-            sharedId = store.addNode(NodeInput.of(targetId, sgId).withProperties(Map.of("agentId", targetId)), tenantId);
+            // The shared person node says only who the person is; every agent may see it (it is marked
+            // public). What one agent thinks of the person is in that agent's overlay, keyed by the bare
+            // agent id, the form CognitiveProfile and RelationalSchemaResolver read.
+            sharedId = store.addNode(NodeInput.of(targetId, sgId).withProperties(Map.of(
+                    "agentId", targetId,
+                    io.casehub.neocortex.cognitive.AgentVisibility.PROPERTY,
+                    io.casehub.neocortex.cognitive.AgentVisibility.PUBLIC)), tenantId);
         }
         MindMapNode overlay = null;
         for (var n : nodes) {

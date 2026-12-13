@@ -708,6 +708,48 @@ class BehavioralPromptSectionTest {
     }
 
     @Test
+    void intentionOfAnotherAgent_orWithNoOwner_doesNotReplaceThisAgentsBehaviour() {
+        var behavioralSgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("withdraw-social_evaluation", behavioralSgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "withdraw", "category", "approach_avoidance",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "15", "dominant-input", "social_evaluation",
+                                       "situation-fingerprint", "social_evaluation:0.80|rejection:0.40")),
+                      "t1");
+
+        var goalSgId = store.createSubgraph(
+                new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
+        store.addNode(NodeInput.of("be-more-assertive", goalSgId)
+                               .withProperties(Map.of(
+                                       "status", "active", "agent-id", "agent2",
+                                       "intention-trigger", "social_evaluation",
+                                       "intention-suppress", "withdraw",
+                                       "intention-replace", "address the concern directly")),
+                      "t1");
+
+        store.addNode(NodeInput.of("be-bolder", goalSgId)
+                               .withProperties(Map.of(
+                                       "status", "active",
+                                       "intention-trigger", "social_evaluation",
+                                       "intention-suppress", "withdraw",
+                                       "intention-replace", "address the concern directly")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("social_evaluation", 0.80, "rejection", 0.45)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
+
+        var rendered = habitSection.render(context);
+        assertThat(rendered).isNotNull();
+        assertThat(rendered).doesNotContainIgnoringCase("address the concern directly");
+    }
+
+    @Test
     void intentionOverride_automaticBand_replacesHabitFraming() {
         var behavioralSgId = store.createSubgraph(
                 new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
@@ -724,7 +766,7 @@ class BehavioralPromptSectionTest {
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
         store.addNode(NodeInput.of("be-more-assertive", goalSgId)
                                .withProperties(Map.of(
-                                       "status", "active",
+                                       "status", "active", "agent-id", "agent1",
                                        "intention-trigger", "social_evaluation",
                                        "intention-suppress", "withdraw",
                                        "intention-replace", "address the concern directly")),
@@ -762,7 +804,7 @@ class BehavioralPromptSectionTest {
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
         store.addNode(NodeInput.of("be-more-assertive", goalSgId)
                                .withProperties(Map.of(
-                                       "status", "active",
+                                       "status", "active", "agent-id", "agent1",
                                        "intention-trigger", "social_evaluation",
                                        "intention-suppress", "withdraw",
                                        "intention-replace", "address the concern directly")),
@@ -869,7 +911,7 @@ class BehavioralPromptSectionTest {
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
         store.addNode(NodeInput.of("incomplete-goal", goalSgId)
                                .withProperties(Map.of(
-                                       "status", "active",
+                                       "status", "active", "agent-id", "agent1",
                                        "intention-trigger", "social_evaluation",
                                        "intention-suppress", "withdraw")),
                       "t1");
@@ -903,7 +945,7 @@ class BehavioralPromptSectionTest {
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
         store.addNode(NodeInput.of("stay-engaged", goalSgId)
                                .withProperties(Map.of(
-                                       "status", "active",
+                                       "status", "active", "agent-id", "agent1",
                                        "intention-trigger", "social_evaluation|rejection|criticism",
                                        "intention-suppress", "withdraw",
                                        "intention-replace", "stay present and listen")),
@@ -936,7 +978,7 @@ class BehavioralPromptSectionTest {
         var goalSgId = store.createSubgraph(
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
         var goalNodeId = store.addNode(NodeInput.of("respond constructively to criticism", goalSgId)
-                                                .withProperties(Map.of("status", "active")),
+                                                .withProperties(Map.of("status", "active", "agent-id", "agent1")),
                                        "t1");
 
         store.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(goalNodeId, behavioralNodeId, "blocks"), "t1");
@@ -972,14 +1014,14 @@ class BehavioralPromptSectionTest {
 
         store.addNode(NodeInput.of("explicit-goal", goalSgId)
                                .withProperties(Map.of(
-                                       "status", "active",
+                                       "status", "active", "agent-id", "agent1",
                                        "intention-trigger", "social_evaluation",
                                        "intention-suppress", "withdraw",
                                        "intention-replace", "speak up clearly")),
                       "t1");
 
         var blockerGoalId = store.addNode(NodeInput.of("graph-derived goal description", goalSgId)
-                                                   .withProperties(Map.of("status", "active")),
+                                                   .withProperties(Map.of("status", "active", "agent-id", "agent1")),
                                           "t1");
         store.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(blockerGoalId, behavioralNodeId, "blocks"), "t1");
 

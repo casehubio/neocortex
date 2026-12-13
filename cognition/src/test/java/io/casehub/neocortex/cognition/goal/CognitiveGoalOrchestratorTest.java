@@ -105,7 +105,7 @@ class CognitiveGoalOrchestratorTest {
     void tick_nullPriority_fallsThroughToSurfacing() {
         mindMapStore.addNode(
                 NodeInput.of("New goal", goalSubgraphId)
-                        .withProperties(Map.of("description", "just created", "status", "active")),
+                        .withProperties(Map.of("description", "just created", "status", "active", "agent-id", AGENT)),
                 TENANT);
 
         orchestrator.tick(tickContext());
@@ -156,11 +156,17 @@ class CognitiveGoalOrchestratorTest {
     }
 
     @Test
-    void queryGoals_includesSharedGoalsWithoutAgentId() {
-        // Shared goal (no agent-id)
+    void queryGoals_excludesGoalsWithoutOwner_includesPublicMarkedGoals() {
+        // No owner and no public marker: nobody's goal
         mindMapStore.addNode(
-                NodeInput.of("Shared goal", goalSubgraphId)
+                NodeInput.of("Ownerless goal", goalSubgraphId)
                          .withProperties(Map.of("status", "active", "priority", "0.7")),
+                TENANT);
+        // Host-shared goal, marked public
+        mindMapStore.addNode(
+                NodeInput.of("Public goal", goalSubgraphId)
+                         .withProperties(Map.of("status", "active", "priority", "0.7",
+                                                "visibility", "public")),
                 TENANT);
         // Agent-specific goal
         mindMapStore.addNode(
@@ -173,7 +179,8 @@ class CognitiveGoalOrchestratorTest {
 
         var state = orchestrator.currentState(AGENT, TENANT);
         assertThat(state).isPresent();
-        assertThat(state.get().goals()).hasSize(2);
+        assertThat(state.get().goals()).extracting(g -> g.goal().name())
+                .containsExactlyInAnyOrder("Public goal", "My goal");
     }
 
     @Test
@@ -195,6 +202,7 @@ class CognitiveGoalOrchestratorTest {
                          .withProperties(Map.of(
                                  "description", "test",
                                  "status", status,
+                                 "agent-id", AGENT,
                                  "priority", String.valueOf(priority),
                                  "drive-intensity", String.valueOf(priority),
                                  "urgency", String.valueOf(urgency),

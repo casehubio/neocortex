@@ -56,7 +56,8 @@ public class LifeEventHandler implements BiographyHandler {
             var input = MemoryInput.of(
                 Subject.of("agent", agentId), domain, tenantId,
                 entry.description())
-                .withAttributes(attrs);
+                .withAttributes(attrs)
+                .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId));
 
             if (entry.pad() != null) {
                 input = input.withPad(entry.pad().pleasure(), entry.pad().arousal(), entry.pad().dominance());

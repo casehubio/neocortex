@@ -119,7 +119,8 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                         store.mergeNodes(keepId, removeId, tenantId);
                         MindMapNode kept = store.getNode(keepId, tenantId);
                         pendingSignals.add(new AttentionSignal(
-                                null, tenantId, SignalCategory.MERGE_CANDIDATE,
+                                io.casehub.neocortex.mindmap.NodeOwnership.addressee(kept), tenantId,
+                                SignalCategory.MERGE_CANDIDATE,
                                 keepId, kept != null ? kept.name() : keepId,
                                 candidate.score(),
                                 "auto-merged (score " + String.format("%.2f", candidate.score()) + ")"));
@@ -130,7 +131,9 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                 } else if (candidate.score() >= reviewThreshold()) {
                     flagCandidate(candidate, tenantId);
                     pendingSignals.add(new AttentionSignal(
-                            null, tenantId, SignalCategory.MERGE_CANDIDATE,
+                            io.casehub.neocortex.mindmap.NodeOwnership.addressee(
+                                    store.getNode(candidate.nodeId1(), tenantId)), tenantId,
+                            SignalCategory.MERGE_CANDIDATE,
                             candidate.nodeId1(), candidate.nodeId1(),
                             candidate.score(),
                             "flagged for review (score " + String.format("%.2f", candidate.score()) + ")"));
@@ -166,6 +169,9 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                     String pairKey = a.id().compareTo(b.id()) < 0
                                      ? a.id() + "|" + b.id() : b.id() + "|" + a.id();
                     if (!seenPairs.add(pairKey)) {continue;}
+                    // Two agents may each hold a node with the same name; they are two nodes. A merge
+                    // deletes one and rewrites the other's properties, owner included.
+                    if (!io.casehub.neocortex.mindmap.NodeOwnership.sameOwnership(a, b)) {continue;}
 
                     Set<String> aliasesA = aliasSets.getOrDefault(a.id(), Set.of());
                     Set<String> aliasesB = aliasSets.getOrDefault(b.id(), Set.of());

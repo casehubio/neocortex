@@ -47,6 +47,7 @@ class StandingProspectsTest {
         store = new InMemoryMindMapStore();
         var sg = store.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
         store.addNode(NodeInput.of("final exam", sg)
+                               .withProperties(java.util.Map.of("visibility", "public"))
                                .withValidFrom(EXAM)
                                .withPleasure(-0.8)
                                .withConfidence(Confidence.stated(1.0, START)), TENANT);
@@ -106,5 +107,24 @@ class StandingProspectsTest {
         prospects.currentAndRecord("bob", TENANT);
 
         assertThat(memory.scan(new MemoryScanRequest(TENANT, "affect", null, null, 50, null, null))).hasSize(2);
+    }
+
+    /** An upcoming event is a prospect for the agents who may see it: its owner, or everyone when public. */
+    @Test
+    void anEventWithNoOwnerIsNobodysProspect_anOwnedEventIsItsOwnersOnly() {
+        store = new InMemoryMindMapStore();
+        var sg = store.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
+        store.addNode(NodeInput.of("nobody's hearing", sg).withValidFrom(EXAM).withPleasure(-0.8)
+                               .withConfidence(Confidence.stated(1.0, START)), TENANT);
+        store.addNode(NodeInput.of("alice's interview", sg).withValidFrom(EXAM).withPleasure(-0.8)
+                               .withProperties(java.util.Map.of("agent-id", "alice"))
+                               .withConfidence(Confidence.stated(1.0, START)), TENANT);
+        store.addNode(NodeInput.of("the town fair", sg).withValidFrom(EXAM).withPleasure(0.8)
+                               .withProperties(java.util.Map.of("visibility", "public"))
+                               .withConfidence(Confidence.stated(1.0, START)), TENANT);
+        var prospects = new StandingProspects(store, null, clock, AnticipationConfig.defaults());
+
+        assertThat(prospects.current("alice", TENANT)).hasSize(2);
+        assertThat(prospects.current("bob", TENANT)).hasSize(1);
     }
 }

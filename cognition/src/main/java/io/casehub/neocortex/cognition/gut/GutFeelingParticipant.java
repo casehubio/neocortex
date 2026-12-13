@@ -120,7 +120,8 @@ public class GutFeelingParticipant implements CognitionTickParticipant {
             new MemoryScanRequest(tenantId, "affect", null, null, 50, null, self)
                     .withOrder(MemoryScanRequest.Order.NEWEST_FIRST))
             .stream()
-            .filter(m -> m.principalId() == null || self.equals(m.principalId()))
+            // Its own (or public) records only: a record with no owner is nobody's feeling.
+            .filter(m -> io.casehub.neocortex.memory.MemoryOwnership.visibleTo(m, agentId))
             .toList();
         var affectWithPad = affectMemories.stream()
             .filter(m -> m.pleasure() != null && m.arousal() != null && m.dominance() != null)

@@ -299,6 +299,49 @@ class MindMapExtractorTest {
         assertThat(node.principalId()).isEqualTo(pid);
     }
 
+    /** Isolation audit U19: what is extracted for one agent is written to that agent's nodes only. */
+    @Test
+    void extractionForOneAgent_doesNotUpdateAnotherAgentsSameNamedNode() {
+        String people = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("person", "person", null), TENANT);
+        String bens = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("The will", people)
+                .withProperties(Map.of("agent-id", "ben", "note", "ben's")), TENANT);
+        String nobodys = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("The cellar", people)
+                .withProperties(Map.of("note", "nobody's")), TENANT);
+        String shared = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("The manor", people)
+                .withProperties(Map.of("visibility", "public", "note", "everyone's")), TENANT);
+        var extractor = new MindMapExtractor(store, null);
+        var parsed = new ParsedExtraction(
+                List.of(new ParsedEntity("The will", "PERSON", Map.of("note", "ava's"), ConfidenceOrigin.STATED, -0.8, 0.9, 0.1),
+                        new ParsedEntity("The cellar", "PERSON", Map.of("note", "ava's"), ConfidenceOrigin.STATED, -0.8, 0.9, 0.1),
+                        new ParsedEntity("The manor", "PERSON", Map.of("note", "ava's"), ConfidenceOrigin.STATED, -0.8, 0.9, 0.1)),
+                List.of(new ParsedRelationship("The will", "The manor", "kept-in", ConfidenceOrigin.STATED)),
+                List.of());
+
+        ExtractionResult result = extractor.apply(parsed, TENANT, PrincipalId.agent("ava"));
+
+        // Ben's node, the ownerless node and the public node are untouched: no property, no feeling of Ava's.
+        for (String id : List.of(bens, nobodys, shared)) {
+            MindMapNode untouched = store.getNode(id, TENANT);
+            assertThat(untouched.properties().get("note")).isNotEqualTo("ava's");
+            assertThat(untouched.pleasure()).isNull();
+        }
+        // Ava got her own nodes for the two she could not see, and refers to the public one.
+        var byName = new java.util.HashMap<String, String>();
+        result.entities().forEach(e -> byName.put(e.name(), e.nodeId()));
+        assertThat(byName.get("The will")).isNotEqualTo(bens);
+        assertThat(byName.get("The cellar")).isNotEqualTo(nobodys);
+        assertThat(byName.get("The manor")).isEqualTo(shared);
+        assertThat(store.getNode(byName.get("The will"), TENANT).principalId()).isEqualTo(PrincipalId.agent("ava"));
+        // Her edge starts at her own node, not Ben's.
+        assertThat(store.neighbors(bens, TENANT)).isEmpty();
+        assertThat(store.neighbors(byName.get("The will"), TENANT)).hasSize(1);
+
+        // A second mention finds her own node again instead of adding another.
+        ExtractionResult again = extractor.apply(parsed, TENANT, PrincipalId.agent("ava"));
+        assertThat(again.entities()).filteredOn(e -> e.name().equals("The will")).singleElement()
+                .satisfies(e -> assertThat(e.nodeId()).isEqualTo(byName.get("The will")));
+    }
+
     @Test
     void extract_compositionPreservesBehavior() {
         String response = """

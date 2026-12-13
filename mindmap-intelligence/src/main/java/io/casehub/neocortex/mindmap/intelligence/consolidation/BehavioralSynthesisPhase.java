@@ -749,10 +749,8 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     }
 
     private Optional<String> resolveArchetypeFamily(String agentId, String tenantId) {
-        var nodes = store.search(
-                MindMapQuery.of(tenantId, 10).withType(SubgraphTypes.PERSON).withText(agentId));
-        if (nodes.isEmpty()) {return Optional.empty();}
-        return Optional.ofNullable(nodes.getFirst().properties().get("archetype-1-family"));
+        return io.casehub.neocortex.mindmap.intelligence.SubgraphUtils.personNodeOf(store, agentId, tenantId)
+                .map(n -> n.properties().get("archetype-1-family"));
     }
 
     static Map<String, Double> computeFingerprintVector(String dominantInput,

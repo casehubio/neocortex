@@ -166,8 +166,11 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             if (urgency <= 0.7) {continue;}
 
             String description = node.property("description").orElse(node.name());
+            // Context for the decomposer: the other goals in the same ownership as this one (the same
+            // agent's, or the public ones for a public goal). Never another agent's goals.
             List<MindMapNode> contextNodes = goalNodes.stream()
                                                       .filter(n -> !n.id().equals(node.id()))
+                                                      .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.sameOwnership(n, node))
                                                       .toList();
 
             GoalDecompositionResult result = decomposer.decompose(description, contextNodes, tenantId);
@@ -187,8 +190,18 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 node.property("contentDomain").ifPresent(d -> props.putIfAbsent("contentDomain", d));
                 node.property("motivationOrigin").ifPresent(o -> props.putIfAbsent("motivationOrigin", o));
 
-                String subId = store.addNode(NodeInput.of(subGoal.description(), goalSgId)
-                                                      .withProperties(props), tenantId);
+                // A sub-goal belongs to whoever the goal belongs to (and is public only if the goal is).
+                String owner = io.casehub.neocortex.mindmap.NodeOwnership.owner(node);
+                NodeInput subInput = NodeInput.of(subGoal.description(), goalSgId);
+                if (owner != null) {
+                    props.put(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, owner);
+                    subInput = subInput.withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(owner));
+                }
+                if (io.casehub.neocortex.mindmap.NodeOwnership.isPublic(node)) {
+                    props.put(io.casehub.neocortex.cognitive.AgentVisibility.PROPERTY,
+                              io.casehub.neocortex.cognitive.AgentVisibility.PUBLIC);
+                }
+                String subId = store.addNode(subInput.withProperties(props), tenantId);
                 _nodesAdded++;
                 nameToId.put(subGoal.description(), subId);
             }
@@ -238,6 +251,9 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             for (int j = i + 1; j < childNodes.size(); j++) {
                 MindMapNode b = childNodes.get(j);
                 if (merged.contains(b.id())) {continue;}
+
+                // Sub-goals of two different agents are never merged, however alike their names.
+                if (!io.casehub.neocortex.mindmap.NodeOwnership.sameOwnership(a, b)) continue;
 
                 double similarity = JaroWinkler.similarity(a.name(), b.name());
                 if (similarity < 0.90) continue;

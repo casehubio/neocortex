@@ -45,10 +45,19 @@ class PerspectivalResolver {
 
         Map<String, MindMapNode> map = new HashMap<>();
         for (MindMapNode node : allOverlays) {
-            if (principal.value().equals(node.properties().get(OverlayRef.AGENT_ID))) {
+            if (observerKey(principal).equals(OverlayRef.observerOf(node))) {
                 OverlayRef.sharedNodeId(node).ifPresent(sharedId -> map.put(sharedId, node));
             }
         }
         return map;
+    }
+
+    /**
+     * What an overlay's observer id is compared with: the bare agent id for an agent principal (the form
+     * {@link OverlayRef#AGENT_ID} is stored in), the principal value for any other kind of principal.
+     */
+    static String observerKey(PrincipalId principal) {
+        String value = principal.value();
+        return value.startsWith("agent:") ? value.substring("agent:".length()) : value;
     }
 }

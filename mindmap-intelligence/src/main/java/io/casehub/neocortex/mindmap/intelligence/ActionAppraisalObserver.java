@@ -127,11 +127,10 @@ public class ActionAppraisalObserver {
         for (MindMapNode node : store.nodesIn(goalSgId, tenantId)) {
             String status = node.property("status").orElse("active");
             if (!"active".equals(status)) continue;
-            // A tenant holds many agents' goals in one subgraph. A goal marked with another agent's
-            // agent-id is not the acting agent's; an unmarked goal counts for every agent, the rule
+            // A tenant holds many agents' goals in one subgraph. Only the acting agent's own goals and
+            // goals marked public count; a goal with no owner is nobody's (NodeOwnership), the rule
             // CognitiveGoalOrchestrator applies to the same subgraph.
-            String owner = node.property("agent-id").orElse(null);
-            if (owner != null && !owner.equals(outcome.agentId())) continue;
+            if (!io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(node, outcome.agentId())) continue;
 
             boolean matches = false;
             if (capability != null) {

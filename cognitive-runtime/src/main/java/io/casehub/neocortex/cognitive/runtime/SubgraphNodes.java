@@ -45,10 +45,11 @@ final class SubgraphNodes {
     }
 
     /**
-     * A node is visible to an agent when its {@code agent-id} property equals the agent,
-     * or when it has no {@code agent-id} property at all (shared knowledge).
+     * A node is visible to an agent when the agent owns it ({@code agent-id}, or an {@code agent:}
+     * principal), when it is shared with the agent, or when the host marked it {@code visibility=public}.
+     * A node with no owner is visible to nobody ({@link io.casehub.neocortex.mindmap.NodeOwnership}).
      */
     static boolean visibleTo(MindMapNode node, String agentId) {
-        return node.property(AGENT_ID_PROPERTY).map(owner -> owner.equals(agentId)).orElse(true);
+        return io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(node, agentId);
     }
 }

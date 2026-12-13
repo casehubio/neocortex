@@ -51,6 +51,25 @@ class TrajectoryImportTest {
             """;
 
     @Test
+    void importedMemories_areOwnedByTheAgentTheEngramIsImportedFor() {
+        var memory = new InMemoryMemoryStore(PRINCIPAL);
+        var importer = new EngramImporter(new InMemoryMindMapStore(), memory,
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importer.importEngram(
+                new ByteArrayInputStream(ENGRAM_WITH_TRAJECTORIES.getBytes(StandardCharsets.UTF_8)), CONFIG);
+
+        var owner = io.casehub.platform.api.identity.PrincipalId.agent(CONFIG.agentId());
+        int seen = 0;
+        for (String domain : java.util.List.of("trajectory", "reflection", "relationship", "experience")) {
+            var memories = memory.scan(
+                    new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, domain, null, null, 1000, null));
+            seen += memories.size();
+            assertThat(memories).allSatisfy(m -> assertThat(m.principalId()).isEqualTo(owner));
+        }
+        assertThat(seen).isPositive();
+    }
+
+    @Test
     void habituation_storedWithAttributes() {
         var memory = new InMemoryMemoryStore(PRINCIPAL);
         var importer = new EngramImporter(new InMemoryMindMapStore(), memory,

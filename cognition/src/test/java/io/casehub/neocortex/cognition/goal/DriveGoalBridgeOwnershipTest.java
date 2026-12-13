@@ -198,6 +198,40 @@ class DriveGoalBridgeOwnershipTest {
         assertThat(goalNodes()).as("the agent's own node is matched, not duplicated").hasSize(1);
     }
 
+    /** A node with no owner is nobody's: the bridge does not adopt, enrich or later mark it dormant. */
+    @Test
+    void aGoalNodeWithNoOwnerIsNotAMatch_theAgentGetsItsOwnNode() {
+        String sg = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("goals", SubgraphTypes.GOAL, null), T);
+        String ownerless = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Learn Spanish", sg)
+                .withProperties(Map.of("status", "active")), T);
+        orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        bridge.tick(context(A1));
+
+        assertThat(goalNodes()).hasSize(2);
+        assertThat(nodeOf(A1).id()).isNotEqualTo(ownerless);
+        assertThat(store.getNode(ownerless, T).properties()).as("the ownerless node is left alone")
+                .isEqualTo(Map.of("status", "active"));
+
+        orchestrator.registerGoals(A1, T, List.of());
+        bridge.tick(context(A1));
+        assertThat(store.getNode(ownerless, T).properties()).containsEntry("status", "active");
+    }
+
+    /** A goal the host marked public is every agent's: a proposal of the same name is that goal. */
+    @Test
+    void aGoalNodeMarkedPublicIsAMatch() {
+        String sg = store.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput("goals", SubgraphTypes.GOAL, null), T);
+        String shared = store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Learn Spanish", sg)
+                .withProperties(Map.of("status", "active", "visibility", "public")), T);
+        orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        bridge.tick(context(A1));
+
+        assertThat(goalNodes()).singleElement().satisfies(n -> {
+            assertThat(n.id()).isEqualTo(shared);
+            assertThat(n.properties()).containsEntry("origin-drive", "CURIOSITY");
+        });
+    }
+
     // ---- save point ----
 
     @Test

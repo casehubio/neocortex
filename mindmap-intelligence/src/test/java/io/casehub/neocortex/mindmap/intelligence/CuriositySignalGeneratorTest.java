@@ -390,7 +390,8 @@ class CuriositySignalGeneratorTest {
         String sgId = store.createSubgraph(new SubgraphInput("People", SubgraphTypes.PERSON, null), TENANT);
         Instant tomorrow = Instant.now().plus(1, ChronoUnit.DAYS);
         store.addNode(new NodeInput("Meeting", sgId, null, "test",
-            null, null, tomorrow, null, null, null, null, Map.of()), TENANT);
+            null, null, tomorrow, null, null, null, null,
+            Map.of("agent-id", "planner")), TENANT); // the planner's own node: an ownerless one is nobody's
 
         double planner = gen.computeSignals(TENANT, "planner", Set.of()).stream()
                 .filter(s -> s.category() == SignalCategory.PROXIMITY).findFirst().orElseThrow().score();

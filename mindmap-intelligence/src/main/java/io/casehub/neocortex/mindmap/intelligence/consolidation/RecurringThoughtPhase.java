@@ -167,11 +167,13 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
 
         Set<String> nodeIds = new HashSet<>();
         for (String name : topicNames) {
-            var found = mindMapStore.search(
-                    io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 5).withText(name));
-            if (!found.isEmpty()) {
-                nodeIds.add(found.getFirst().id());
-            }
+            // The first matching node this agent may see: a text match over the whole tenant could
+            // return another agent's private node, whose id then seeds this agent's entity knowledge.
+            mindMapStore.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 50).withText(name))
+                        .stream()
+                        .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId))
+                        .findFirst()
+                        .ifPresent(n -> nodeIds.add(n.id()));
         }
 
         return nodeIds;

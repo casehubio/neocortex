@@ -48,7 +48,7 @@ class GoalCapabilityTest {
 
     @Test
     void rendersActiveGoals() {
-        var input = NodeInput.of("Learn Spanish", goalSubgraph);
+        var input = NodeInput.of("Learn Spanish", goalSubgraph).withProperties(Map.of("visibility", "public"));
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -61,7 +61,7 @@ class GoalCapabilityTest {
     @Test
     void excludesAbandonedGoals() {
         var input = NodeInput.of("Old goal", goalSubgraph)
-            .withProperties(Map.of("status", "abandoned"));
+            .withProperties(Map.of("visibility", "public", "status", "abandoned"));
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -72,7 +72,7 @@ class GoalCapabilityTest {
     @Test
     void excludesDormantGoals() {
         var input = NodeInput.of("Dormant goal", goalSubgraph)
-            .withProperties(Map.of("status", "dormant"));
+            .withProperties(Map.of("visibility", "public", "status", "dormant"));
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -83,7 +83,7 @@ class GoalCapabilityTest {
     @Test
     void rendersPriorityAndHorizon() {
         var input = NodeInput.of("Ship v2", goalSubgraph)
-            .withProperties(Map.of("priority", "0.9", "horizon", "short"));
+            .withProperties(Map.of("visibility", "public", "priority", "0.9", "horizon", "short"));
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -100,12 +100,14 @@ class GoalCapabilityTest {
     }
 
     @Test
-    void rendersOnlyOwnAndUnownedGoals() {
+    void rendersOnlyOwnAndPublicGoals_notGoalsWithNoOwner() {
         store.addNode(NodeInput.of("Mine", goalSubgraph)
             .withProperties(Map.of("agent-id", "agent-1")), TENANT);
         store.addNode(NodeInput.of("Theirs", goalSubgraph)
             .withProperties(Map.of("agent-id", "agent-2")), TENANT);
-        store.addNode(NodeInput.of("Shared", goalSubgraph), TENANT);
+        store.addNode(NodeInput.of("Shared", goalSubgraph)
+            .withProperties(Map.of("visibility", "public")), TENANT);
+        store.addNode(NodeInput.of("Ownerless", goalSubgraph), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
@@ -113,6 +115,7 @@ class GoalCapabilityTest {
         assertTrue(content.contains("Mine"));
         assertTrue(content.contains("Shared"));
         assertFalse(content.contains("Theirs"));
+        assertFalse(content.contains("Ownerless"));
     }
 
     @Test

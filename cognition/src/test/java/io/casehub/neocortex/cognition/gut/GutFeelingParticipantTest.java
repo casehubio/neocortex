@@ -284,4 +284,17 @@ class GutFeelingParticipantTest {
                 .isEqualTo(GutValence.APPROACH);
     }
 
+    /** An affect record with no owner is nobody's feeling: it does not shape any agent's gut feeling. */
+    @Test
+    void layer2IgnoresAffectRecordsWithNoOwner() {
+        var store = createStore();
+        store.store(MemoryInput.of(Subject.of("node", "n1"), new MemoryDomain("affect"), "t1",
+                                   "PAD update").withPad(-0.8, 0.7, -0.5));
+
+        var moodOrchestrator = stubMoodReturning("a1", "t1", 0.5, 0.0, 0.3);
+        var participant      = new GutFeelingParticipant(store, moodOrchestrator);
+        participant.tick(new CognitionTickContext("a1", "t1", null, (a, t) -> Set.of()));
+
+        assertThat(participant.currentResult("a1", "t1")).isEmpty();
+    }
 }

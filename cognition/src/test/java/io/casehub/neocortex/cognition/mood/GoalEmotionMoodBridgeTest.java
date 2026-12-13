@@ -62,7 +62,7 @@ class GoalEmotionMoodBridgeTest {
     private CognitiveGoalOrchestrator goalOrchestrator;
 
     private void goal(String name) {
-        store.addNode(NodeInput.of(name, goals).withProperties(Map.of("status", "active", "priority", "0.7")), TENANT);
+        store.addNode(NodeInput.of(name, goals).withProperties(Map.of("status", "active", "priority", "0.7", "agent-id", AGENT)), TENANT);
     }
 
     private void tick(GoalEmotionMoodBridge bridge) {

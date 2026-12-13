@@ -35,6 +35,29 @@ class GoalPrioritizationPhaseTest {
         assertThat(phase.name()).isEqualTo("goal-prioritization");
     }
 
+    // --- isolation between agents (audit U15) ---
+
+    @Test
+    void importance_isNormalisedWithinOneAgentsGoals() {
+        java.util.function.BiFunction<String, String, String> goal = (name, agent) ->
+            store.addNode(NodeInput.of(name, goalSubgraphId)
+                .withProperties(Map.of("description", name, "status", "active",
+                        "urgency", "0.5", "feasibility", "0.5", "agent-id", agent)), TENANT);
+        // ben's goal has one supporter: the busiest of ben's goals, so importance 1.0
+        String bens = goal.apply("ben main", "ben");
+        store.addEdge(EdgeInput.of(goal.apply("ben helper", "ben"), bens, "contributes-to"), TENANT);
+        // ava's goal has four supporters; that must not shrink ben's importance to 0.25
+        String avas = goal.apply("ava main", "ava");
+        for (int i = 0; i < 4; i++) {
+            store.addEdge(EdgeInput.of(goal.apply("ava helper " + i, "ava"), avas, "contributes-to"), TENANT);
+        }
+
+        new GoalPrioritizationPhase(store).run(TENANT, List.of());
+
+        assertThat(store.getNode(bens, TENANT).property("importance")).contains("1.0");
+        assertThat(store.getNode(avas, TENANT).property("importance")).contains("1.0");
+    }
+
     @Test
     void computesPriorityFromFormula() {
         String goalId = store.addNode(NodeInput.of("Prioritized goal", goalSubgraphId)

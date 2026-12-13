@@ -37,7 +37,7 @@ class ActionAppraisalObserverTest {
     void outcomeEvent_selfAppraisal_buildsContextCorrectly() {
         store.addNode(NodeInput.of("planning", goalSubgraphId)
                 .withProperties(Map.of("status", "active", "priority", "0.8",
-                        "capability", "planning")), TENANT);
+                        "capability", "planning", "agent-id", "agent-a")), TENANT);
 
         var outcome = new Outcome("agent-a", TENANT, "case-1", "turn-1",
                 Instant.now(), "completed planning", 0.9,
@@ -66,7 +66,7 @@ class ActionAppraisalObserverTest {
     void targetAgent_triggersOtherAppraisal() {
         store.addNode(NodeInput.of("research", goalSubgraphId)
                 .withProperties(Map.of("status", "active", "priority", "0.6",
-                        "capability", "research")), TENANT);
+                        "capability", "research", "agent-id", "agent-a")), TENANT);
 
         var outcome = new Outcome("agent-a", TENANT, "case-1", "turn-1",
                 Instant.now(), "agent-b helped with research", 0.8,
@@ -170,7 +170,7 @@ class ActionAppraisalObserverTest {
     void failureOutcome_negativeGoalRelevance() {
         store.addNode(NodeInput.of("planning", goalSubgraphId)
                 .withProperties(Map.of("status", "active", "priority", "0.7",
-                        "capability", "planning")), TENANT);
+                        "capability", "planning", "agent-id", "agent-a")), TENANT);
 
         var outcome = new Outcome("agent-a", TENANT, "case-1", "turn-1",
                 Instant.now(), "planning failed", 0.1,
@@ -251,6 +251,20 @@ class ActionAppraisalObserverTest {
     }
 
     // ------------------------------------------------------------------ goal relevance is the acting agent's
+
+    @Test
+    void aGoalWithNoOwnerGivesNoGoalRelevance_aPublicGoalDoes() {
+        String ownerless = store.addNode(NodeInput.of("research", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "priority", "0.7", "capability", "research")), TENANT);
+
+        observer.onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", Map.of()), "mem-1"));
+        assertThat(appraisal.contexts.getLast().goalRelevance()).isZero();
+
+        store.updateNode(ownerless, io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                .withPropertiesToSet(Map.of("visibility", "public")), TENANT);
+        observer.onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", Map.of()), "mem-2"));
+        assertThat(appraisal.contexts.getLast().goalRelevance()).isGreaterThan(0.0);
+    }
 
     @Test
     void anotherAgentsGoalGivesAnOutcomeNoGoalRelevance() {

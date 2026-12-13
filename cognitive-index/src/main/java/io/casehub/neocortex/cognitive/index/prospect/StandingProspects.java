@@ -55,7 +55,10 @@ public final class StandingProspects {
         var upcoming = store.search(MindMapQuery.of(tenantId, QUERY_LIMIT)
                                                 .withValidAfter(now.minus(config.awaitingOutcome()))
                                                 .withValidBefore(now.plus(config.horizon()))
-                                                .withCallerPrincipal(PrincipalId.agent(agentId)));
+                                                .withCallerPrincipal(PrincipalId.agent(agentId)))
+                            // The agent's own events and the public ones: an event with no owner is
+                            // nobody's prospect (io.casehub.neocortex.cognitive.AgentVisibility).
+                            .stream().filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId)).toList();
         var settledHere = settled.getOrDefault(agentId + "\u0000" + tenantId, Set.of());
         return Anticipation.anticipate(upcoming, now, config).stream()
                            .filter(p -> !settledHere.contains(p.nodeId())).toList();

@@ -11,6 +11,7 @@ import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.mood.MoodEvents;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.platform.api.identity.PrincipalId;
 import org.jspecify.annotations.Nullable;
@@ -48,8 +49,18 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
     private final @Nullable ConsolidationMediator consolidationMediator;
     private final CognitionConfig config;
 
+    /**
+     * When each agent's picture was last computed, and the picture itself, by agent and tenant. The picture
+     * is one agent's own (which of its domains move together), so nothing here is shared between agents.
+     * Neither map is in the agent save point: a restored agent recomputes its picture from the stores on
+     * its first tick after the restore (the gate below starts empty).
+     */
     private final Map<String, Instant> lastComputedAt = new ConcurrentHashMap<>();
-    private volatile @Nullable DomainActivationSnapshot lastSnapshot;
+    private final Map<String, DomainActivationSnapshot> snapshots = new ConcurrentHashMap<>();
+
+    private static String key(String agentId, String tenantId) {
+        return tenantId + "\u0000" + agentId;
+    }
 
     public DomainActivationParticipant(DomainActivation domainActivation,
                                        MindMapStore mindMapStore,
@@ -63,34 +74,39 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
 
     @Override
     public void tick(CognitionTickContext context) {
+        String key = key(context.agentId(), context.tenantId());
         if (!config.domainActivationEnabled()) {
-            lastSnapshot = null;
+            snapshots.remove(key);
             return;
         }
 
         if (consolidationMediator != null) {
             var ts = consolidationMediator.lastConsolidationTimestamp(context.tenantId());
-            if (ts == null || !ts.isAfter(lastComputedAt.getOrDefault(context.agentId(), Instant.EPOCH))) {
+            if (ts == null || !ts.isAfter(lastComputedAt.getOrDefault(key, Instant.EPOCH))) {
                 return;
             }
         }
 
+        // Only the domains this agent has something in: subgraphs holding at least one node that is its
+        // own or public. Another agent's subgraphs, and nodes with no owner, are not its domains.
         var cognitiveSubgraphs = mindMapStore.listSubgraphs(context.tenantId()).stream()
                 .filter(sg -> SubgraphTypes.COGNITIVE.equals(sg.type()))
-                .filter(sg -> !mindMapStore.nodesIn(sg.id(), context.tenantId()).isEmpty())
+                .filter(sg -> mindMapStore.nodesIn(sg.id(), context.tenantId()).stream()
+                        .anyMatch(n -> NodeOwnership.visibleTo(n, context.agentId())))
                 .toList();
 
         if (cognitiveSubgraphs.size() < 2) {
-            lastSnapshot = null;
+            snapshots.remove(key);
             return;
         }
 
-        lastSnapshot = computeCascade(context, cognitiveSubgraphs);
-        lastComputedAt.put(context.agentId(), clock.instant());
+        snapshots.put(key, computeCascade(context, cognitiveSubgraphs));
+        lastComputedAt.put(key, clock.instant());
     }
 
-    public @Nullable DomainActivationSnapshot lastSnapshot() {
-        return lastSnapshot;
+    /** The cross-domain picture last computed for this agent in this tenant, or null. */
+    public @Nullable DomainActivationSnapshot lastSnapshot(String agentId, String tenantId) {
+        return snapshots.get(key(agentId, tenantId));
     }
 
     private DomainActivationSnapshot computeCascade(CognitionTickContext context,

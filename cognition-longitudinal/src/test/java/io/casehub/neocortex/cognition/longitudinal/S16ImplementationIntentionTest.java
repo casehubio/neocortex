@@ -126,7 +126,7 @@ class S16ImplementationIntentionTest {
             p.mindMap.addNode(
                     NodeInput.of("stay calm and assess the situation", goalSgId)
                             .withProperties(Map.of(
-                                    "status", "active",
+                                    "status", "active", "agent-id", AGENT,
                                     "intention-trigger", "physical_threat",
                                     "intention-suppress", cid,
                                     "intention-replace", "stay calm and assess the situation")),
@@ -238,7 +238,7 @@ class S16ImplementationIntentionTest {
         String goalSgId = existingGoals.get(0).subgraphId();
         var blockerGoalId = p.mindMap.addNode(
                 NodeInput.of("respond with measured composure", goalSgId)
-                        .withProperties(Map.of("status", "active")),
+                        .withProperties(Map.of("status", "active", "agent-id", AGENT)),
                 LongRunPipeline.TENANT);
 
         for (var node : threatNodes) {

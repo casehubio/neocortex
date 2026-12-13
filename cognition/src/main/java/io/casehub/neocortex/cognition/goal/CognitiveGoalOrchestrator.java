@@ -152,10 +152,9 @@ public class CognitiveGoalOrchestrator implements CognitionTickParticipant {
         for (MindMapSubgraph sg : mindMapStore.listSubgraphs(tenantId)) {
             if (SubgraphTypes.GOAL.equals(sg.type())) {
                 return mindMapStore.nodesIn(sg.id(), tenantId).stream()
-                                   .filter(node -> {
-                                       var nodeAgentId = node.property("agent-id").orElse(null);
-                                       return nodeAgentId == null || agentId.equals(nodeAgentId);
-                                   })
+                                   // Own goals and goals the host marked public. A goal node with no
+                                   // owner is nobody's (NodeOwnership): it is never listed as "your goal".
+                                   .filter(node -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(node, agentId))
                                    .toList();
             }
         }

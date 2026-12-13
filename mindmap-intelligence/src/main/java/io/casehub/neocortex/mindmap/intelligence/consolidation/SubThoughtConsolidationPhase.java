@@ -56,6 +56,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     private final int concernThreshold;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     private final List<String> unresolvedIntentions = new ArrayList<>();
+    private final Map<String, List<String>> unresolvedIntentionsByAgent = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String, Boolean> lastAffectPolarity = new HashMap<>();
     private int lastNodesAdded, lastEdgesAdded;
 
@@ -92,6 +93,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     public void beginTick() {
         pendingSignals.clear();
         unresolvedIntentions.clear();
+        unresolvedIntentionsByAgent.clear();
         lastNodesAdded = lastEdgesAdded = 0;
     }
 
@@ -109,6 +111,11 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     }
 
     public List<String> unresolvedIntentions() { return List.copyOf(unresolvedIntentions); }
+
+    /** Entities one agent holds an unresolved intention about. Never read another agent's. */
+    public List<String> unresolvedIntentionsOf(String agentId) {
+        return List.copyOf(unresolvedIntentionsByAgent.getOrDefault(agentId, List.of()));
+    }
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -153,18 +160,24 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                 String type = memory.attributes().get(SubThoughtAttributeKeys.type(i));
                 if (entity == null || type == null) continue;
 
-                var key = new EntityTypePair(entity, type);
+                // Sub-thoughts are counted per agent: two agents' concerns about one entity are two
+                // separate, smaller concerns, and what graduates from them belongs to that agent.
+                String owner = ExperienceOwner.of(memory);
+                if (owner == null) continue;
+                var key = new EntityTypePair(owner, entity, type);
                 accumulation.computeIfAbsent(key, k -> new ArrayList<>())
                     .add(new SubThoughtSource(memory.memoryId(), i));
             }
             lastProcessedId = memory.memoryId();
         }
 
-        var entityTypes = buildEntityTypeIndex(accumulation);
         detectConcernEscalation(accumulation, tenantId);
-        detectContradictions(entityTypes, tenantId);
         detectUnresolvedIntentions(accumulation);
-        detectAffectPolarityShifts(entityTypes, tenantId);
+        for (String agent : accumulation.keySet().stream().map(EntityTypePair::agent).distinct().sorted().toList()) {
+            var entityTypes = buildEntityTypeIndex(accumulation, agent);
+            detectContradictions(entityTypes, tenantId, agent);
+            detectAffectPolarityShifts(entityTypes, tenantId, agent);
+        }
 
         var graduated = new ArrayList<EntityTypePair>();
         var graduatedNodeIds = new HashMap<EntityTypePair, String>();
@@ -189,7 +202,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
             if (!"concern".equals(entry.getKey().type())) continue;
             if (entry.getValue().size() >= concernThreshold) {
                 pendingSignals.add(new AttentionSignal(
-                    null, tenantId, SignalCategory.URGENCY_SPIKE,
+                    entry.getKey().agent(), tenantId, SignalCategory.URGENCY_SPIKE,
                     null, entry.getKey().entity(),
                     Math.min(1.0, entry.getValue().size() * 0.2),
                     "Concern about " + entry.getKey().entity() + " escalating (" + entry.getValue().size() + " instances)"));
@@ -197,21 +210,23 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         }
     }
 
-    private Map<String, Set<String>> buildEntityTypeIndex(Map<EntityTypePair, List<SubThoughtSource>> accumulation) {
+    private Map<String, Set<String>> buildEntityTypeIndex(Map<EntityTypePair, List<SubThoughtSource>> accumulation,
+                                                           String agent) {
         var index = new HashMap<String, Set<String>>();
         for (var key : accumulation.keySet()) {
+            if (!agent.equals(key.agent())) continue;
             index.computeIfAbsent(key.entity(), k -> new HashSet<>()).add(key.type());
         }
         return index;
     }
 
-    private void detectContradictions(Map<String, Set<String>> entityTypes, String tenantId) {
+    private void detectContradictions(Map<String, Set<String>> entityTypes, String tenantId, String agent) {
         for (var entry : entityTypes.entrySet()) {
             boolean hasPositive = entry.getValue().stream().anyMatch(POSITIVE_TYPES::contains);
             boolean hasNegative = entry.getValue().stream().anyMatch(NEGATIVE_TYPES::contains);
             if (hasPositive && hasNegative) {
                 pendingSignals.add(new AttentionSignal(
-                    null, tenantId, SignalCategory.MERGE_CANDIDATE,
+                    agent, tenantId, SignalCategory.MERGE_CANDIDATE,
                     null, entry.getKey(), 0.6,
                     "Contradictory sub-thoughts about " + entry.getKey() + " — positive and negative signals coexist"));
             }
@@ -222,24 +237,26 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         for (var entry : accumulation.entrySet()) {
             if ("intention".equals(entry.getKey().type()) && entry.getValue().size() >= 2) {
                 unresolvedIntentions.add(entry.getKey().entity());
+                unresolvedIntentionsByAgent.computeIfAbsent(entry.getKey().agent(), k -> new ArrayList<>())
+                                           .add(entry.getKey().entity());
             }
         }
     }
 
-    private void detectAffectPolarityShifts(Map<String, Set<String>> entityTypes, String tenantId) {
+    private void detectAffectPolarityShifts(Map<String, Set<String>> entityTypes, String tenantId, String agent) {
         for (var entry : entityTypes.entrySet()) {
             boolean hasPositive = entry.getValue().stream().anyMatch(POSITIVE_TYPES::contains);
             boolean hasNegative = entry.getValue().stream().anyMatch(NEGATIVE_TYPES::contains);
             if (!hasPositive && !hasNegative) continue;
 
             boolean currentPolarity = hasPositive && !hasNegative;
-            String polarityKey = tenantId + ":" + entry.getKey();
+            String polarityKey = tenantId + ":" + agent + ":" + entry.getKey();
             Boolean previousPolarity = lastAffectPolarity.get(polarityKey);
 
             if (previousPolarity != null && previousPolarity != currentPolarity) {
                 String direction = currentPolarity ? "negative → positive" : "positive → negative";
                 pendingSignals.add(new AttentionSignal(
-                    null, tenantId, SignalCategory.AFFECT_CHANGE,
+                    agent, tenantId, SignalCategory.AFFECT_CHANGE,
                     null, entry.getKey(), 0.7,
                     "Affect polarity shift for " + entry.getKey() + ": " + direction));
             }
@@ -249,8 +266,9 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
 
     private String graduateSubThought(EntityTypePair pair, List<SubThoughtSource> sources,
                                       String tenantId, Map<String, String> transcriptRefs) {
-        String subgraphId = SubgraphUtils.ensureSubgraph(
-                mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
+        // The agent's own cognitive subgraph, the one ExperienceConsolidationPhase graduates into.
+        String subgraphId = SubgraphUtils.ensureNamedSubgraph(
+                mindMapStore, "cognitive-" + pair.agent(), SubgraphTypes.COGNITIVE, tenantId);
 
         // Sources restored from the persisted accumulation carry only a count, not a memory id.
         Set<NodeRef> refs = new HashSet<>();
@@ -274,8 +292,10 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                          .withProvenance("sub-thought-graduation")
                          .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))
                          .withRefs(refs)
+                         .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(pair.agent()))
                          .withProperties(Map.of(
                                  "cognitiveKind", pair.type(),
+                                 io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, pair.agent(),
                                  "source-count", String.valueOf(sources.size()))),
                 tenantId);
         lastNodesAdded++;
@@ -305,17 +325,19 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     }
 
     private void linkCausalChains(Map<EntityTypePair, String> graduatedNodeIds, String tenantId) {
-        var causalEntries = graduatedNodeIds.entrySet().stream()
-            .filter(e -> "causal-inference".equals(e.getKey().type()))
-            .toList();
-        if (causalEntries.size() < 2) return;
-
-        for (int i = 0; i < causalEntries.size() - 1; i++) {
-            mindMapStore.addEdge(
-                EdgeInput.of(causalEntries.get(i).getValue(), causalEntries.get(i + 1).getValue(), "causal-link")
-                    .withProvenance("sub-thought-graduation"),
-                tenantId);
-            lastEdgesAdded++;
+        // Only one agent's own causal inferences are chained; never an edge between two agents' nodes.
+        for (String agent : graduatedNodeIds.keySet().stream().map(EntityTypePair::agent).distinct().sorted().toList()) {
+            var causalEntries = graduatedNodeIds.entrySet().stream()
+                .filter(e -> agent.equals(e.getKey().agent()))
+                .filter(e -> "causal-inference".equals(e.getKey().type()))
+                .toList();
+            for (int i = 0; i < causalEntries.size() - 1; i++) {
+                mindMapStore.addEdge(
+                    EdgeInput.of(causalEntries.get(i).getValue(), causalEntries.get(i + 1).getValue(), "causal-link")
+                        .withProvenance("sub-thought-graduation"),
+                    tenantId);
+                lastEdgesAdded++;
+            }
         }
     }
 
@@ -360,10 +382,16 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         findSentinelNode(tenantId).ifPresent(sentinel ->
             sentinel.properties().forEach((key, value) -> {
                 if (!key.startsWith(ACCUM_PREFIX)) return;
-                String pairKey = key.substring(ACCUM_PREFIX.length());
+                // "<agent>|<entity>:<type>". A count saved before counts were kept per agent has no
+                // agent part and is dropped: nobody can say whose sub-thoughts it counted.
+                String rest = key.substring(ACCUM_PREFIX.length());
+                int bar = rest.indexOf(AGENT_SEPARATOR);
+                if (bar <= 0) return;
+                String agent = rest.substring(0, bar);
+                String pairKey = rest.substring(bar + 1);
                 int sep = pairKey.indexOf(':');
                 if (sep <= 0) return;
-                var pair = new EntityTypePair(pairKey.substring(0, sep), pairKey.substring(sep + 1));
+                var pair = new EntityTypePair(agent, pairKey.substring(0, sep), pairKey.substring(sep + 1));
                 int count;
                 try { count = Integer.parseInt(value); } catch (NumberFormatException e) { return; }
                 var sources = new ArrayList<SubThoughtSource>();
@@ -383,7 +411,8 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         var currentKeys = new HashSet<String>();
         var props = new HashMap<String, String>();
         for (var entry : accumulation.entrySet()) {
-            String key = ACCUM_PREFIX + entry.getKey().entity() + ":" + entry.getKey().type();
+            String key = ACCUM_PREFIX + entry.getKey().agent() + AGENT_SEPARATOR
+                         + entry.getKey().entity() + ":" + entry.getKey().type();
             props.put(key, String.valueOf(entry.getValue().size()));
             currentKeys.add(key);
         }
@@ -412,6 +441,10 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
             .findFirst();
     }
 
-    record EntityTypePair(String entity, String type) {}
+    /** Engineering choice: separates the agent id from the entity in a persisted accumulation key. */
+    private static final char AGENT_SEPARATOR = '|';
+
+    /** One agent's sub-thoughts of one type about one entity. */
+    record EntityTypePair(String agent, String entity, String type) {}
     record SubThoughtSource(String memoryId, int subThoughtIndex) {}
 }

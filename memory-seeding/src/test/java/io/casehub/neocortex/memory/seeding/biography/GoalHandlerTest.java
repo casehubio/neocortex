@@ -38,6 +38,46 @@ class GoalHandlerTest {
     }
 
     @Test
+    void importedGoal_isOwnedByTheImportingAgent_andSubGoalsToo() {
+        var store = new InMemoryMindMapStore();
+        var handler = new GoalHandler(store);
+        var subGoal = new GoalEntry.SubGoal("s1", "STRATEGIC", "Search the east wing");
+        var entry = new GoalEntry("g1", null, null,
+            "Find the heir", "OPERATIONAL", "short",
+            null, null, null, null, null,
+            null, null, null, null, null,
+            List.of(), null, List.of(subGoal), null);
+
+        handler.handle(profileWith(List.of(entry)), "ava", "tenant-1");
+
+        var nodes = store.search(MindMapQuery.of("tenant-1", 10).withType(SubgraphTypes.GOAL));
+        assertThat(nodes).hasSize(2);
+        assertThat(nodes).allSatisfy(n -> {
+            assertThat(n.properties()).containsEntry("agent-id", "ava");
+            assertThat(n.principalId()).isEqualTo(io.casehub.platform.api.identity.PrincipalId.agent("ava"));
+            assertThat(io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, "ben")).isFalse();
+        });
+    }
+
+    @Test
+    void secondAgentImportingASameNamedGoal_getsItsOwnNode() {
+        var store = new InMemoryMindMapStore();
+        var handler = new GoalHandler(store);
+        var entry = new GoalEntry("g1", null, null,
+            "Find the heir", "OPERATIONAL", "short",
+            null, null, null, null, null,
+            null, null, null, null, null,
+            List.of(), null, List.of(), null);
+
+        handler.handle(profileWith(List.of(entry)), "ava", "tenant-1");
+        handler.handle(profileWith(List.of(entry)), "ben", "tenant-1");
+
+        var nodes = store.search(MindMapQuery.of("tenant-1", 10).withType(SubgraphTypes.GOAL));
+        assertThat(nodes).extracting(n -> n.properties().get("agent-id"))
+            .containsExactlyInAnyOrder("ava", "ben");
+    }
+
+    @Test
     void skipsExistingGoal() {
         var store = new InMemoryMindMapStore();
         var handler = new GoalHandler(store);

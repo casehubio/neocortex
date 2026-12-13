@@ -380,6 +380,9 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                             .withPropertyFilter("intention-suppress", capsNodeId));
 
         for (MindMapNode goal : goals) {
+            // An intention is the agent's own commitment (or one the host marked public for everyone):
+            // another agent's goal, or one with no owner, never replaces this agent's behaviour.
+            if (!io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(goal, context.agentId())) {continue;}
             if (!isActiveGoal(goal)) {continue;}
             String trigger = goal.property("intention-trigger").orElse(null);
             String replace = goal.property("intention-replace").orElse(null);
@@ -395,6 +398,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
             var sourceNode = mindMapStore.getNode(edge.sourceNodeId(), context.tenantId());
             if (sourceNode == null) {continue;}
             if (!SubgraphTypes.GOAL.equals(sourceNode.subgraphType())) {continue;}
+            if (!io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(sourceNode, context.agentId())) {continue;}
             if (!isActiveGoal(sourceNode)) {continue;}
             String replace = sourceNode.name();
             if (replace == null || replace.isBlank()) {continue;}

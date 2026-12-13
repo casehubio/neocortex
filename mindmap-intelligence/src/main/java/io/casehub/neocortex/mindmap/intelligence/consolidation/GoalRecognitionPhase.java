@@ -101,7 +101,31 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
                 new MemoryScanRequest(tenantId, "experience", null, null, 100, cursor));
         if (experiences.isEmpty()) {return;}
 
-        List<MindMapNode> existingGoals = mindMapStore.nodesIn(goalSgId, tenantId);
+        // One recogniser call per agent, over that agent's own experiences and with that agent's own
+        // goals as context. Pooling every agent's text into one call made one agent's private aims
+        // into goals (and a broadcast) for all of them. An experience whose owner cannot be told is
+        // left out.
+        Map<String, List<Memory>> byAgent = new java.util.TreeMap<>();
+        for (Memory mem : experiences) {
+            String owner = ExperienceOwner.of(mem);
+            if (owner != null) {byAgent.computeIfAbsent(owner, k -> new java.util.ArrayList<>()).add(mem);}
+        }
+        java.util.Set<String> agents = new java.util.TreeSet<>(byAgent.keySet());
+
+        for (String agentId : agents) {
+            recognizeFor(agentId, byAgent.getOrDefault(agentId, List.of()), goalSgId, tenantId);
+        }
+
+        if (!experiences.isEmpty()) {
+            saveCursor(tenantId, experiences.getLast().memoryId());
+        }
+    }
+
+
+    private void recognizeFor(String agentId, List<Memory> experiences, String goalSgId, String tenantId) {
+        List<MindMapNode> existingGoals = mindMapStore.nodesIn(goalSgId, tenantId).stream()
+                .filter(n -> io.casehub.neocortex.mindmap.NodeOwnership.visibleTo(n, agentId))
+                .toList();
 
         StringBuilder combinedText = new StringBuilder();
         for (Memory mem : experiences) {
@@ -110,7 +134,7 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
             }
         }
         if (subThoughtPhase != null) {
-            for (String entity : subThoughtPhase.unresolvedIntentions()) {
+            for (String entity : subThoughtPhase.unresolvedIntentionsOf(agentId)) {
                 combinedText.append("Unresolved intention regarding ").append(entity).append("\n");
             }
         }
@@ -135,21 +159,19 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
             if (goal.origin() != null) {props.put("recognitionSource", goal.origin());}
             if (goal.suggestedHorizon() != null) {props.put("horizon", goal.suggestedHorizon());}
             props.put("goal-tier", GoalTier.fromHorizon(goal.suggestedHorizon()).name());
+            props.put(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, agentId);
 
-            String newNodeId = mindMapStore.addNode(NodeInput.of(goal.description(), goalSgId)
-                                                             .withProperties(props), tenantId);
+            String newNodeId = mindMapStore.addNode(
+                    NodeInput.of(goal.description(), goalSgId)
+                             .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId))
+                             .withProperties(props), tenantId);
             pendingSignals.add(new AttentionSignal(
-                    null, tenantId, SignalCategory.GOAL_RECOGNIZED,
+                    agentId, tenantId, SignalCategory.GOAL_RECOGNIZED,
                     newNodeId, goal.description(), goal.confidence(),
                     "recognized from experience — origin: " + goal.origin()));
             LOG.fine("Created recognized goal: " + goal.description());
         }
-
-        if (!experiences.isEmpty()) {
-            saveCursor(tenantId, experiences.getLast().memoryId());
-        }
     }
-
 
     private MindMapNode findMatch(String description, List<MindMapNode> existing) {
         for (MindMapNode node : existing) {

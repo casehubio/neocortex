@@ -245,6 +245,32 @@ void anxietyAmplifiesIntimacyGain() {
     assertThat(schemaAnxious.intimacy()).isGreaterThan(schemaSecure.intimacy());
 }
 
+/** Isolation audit U11: only what the observer lived with the target moves the observer's view of the target. */
+@Test
+void targetsOwnRelationshipMemories_doNotChangeObserversSchema() {
+    setupOverlayWithSchema("alice", "bob", 0.3, 0.2, "ally");
+    // Bob's own relationship events, with Alice and with a third party: Bob's memories, not Alice's.
+    storePositiveMemories("bob", "alice", 6);
+    storeNegativeMemories("bob", "carol", 6);
+    phase.run(TENANT, List.of());
+
+    var schema = readSchema("alice");
+    assertThat(schema.trust()).isEqualTo(0.3);
+    assertThat(schema.intimacy()).isEqualTo(0.2);
+    assertThat(schema.role()).isEqualTo("ally");
+}
+
+@Test
+void observersMemoriesAboutAThirdParty_doNotChangeItsSchemaTowardTheTarget() {
+    setupOverlayWithSchema("alice", "bob", 0.3, 0.2, "ally");
+    storeNegativeMemories("alice", "carol", 6);
+    phase.run(TENANT, List.of());
+
+    var schema = readSchema("alice");
+    assertThat(schema.trust()).isEqualTo(0.3);
+    assertThat(schema.intimacy()).isEqualTo(0.2);
+}
+
 @Test
 void noMemoriesNoUpdate() {
     setupOverlayWithSchema("alice", "bob", 0.3, 0.2, "ally");
