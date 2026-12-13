@@ -46,6 +46,7 @@ public class QualityInspectionPhase implements ConsolidationPhase {
     private final QualityInspectionConfig config;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
     private final    List<ConsolidationArtifact>                           pendingArtifacts = new ArrayList<>();
+    private volatile ConcernWriter                                         concernWriter;
 
 
     public QualityInspectionPhase(MindMapStore store, CaseMemoryStore memoryStore,
@@ -74,6 +75,11 @@ public class QualityInspectionPhase implements ConsolidationPhase {
     public void setProgressScope(io.casehub.neocortex.cognition.progress.ProgressScope scope) {
         this.progressScope = scope;
     }
+
+    public void setConcernWriter(ConcernWriter concernWriter) {
+        this.concernWriter = concernWriter;
+    }
+
 
     @Override
     public void beginTick() {
@@ -129,6 +135,16 @@ public class QualityInspectionPhase implements ConsolidationPhase {
 
             allFindings.addAll(detectStructuralAnomalies(subgraphs, tenantId));
             detect.item(8, 8, 0, "structural-anomalies");
+        }
+
+        if (concernWriter != null) {
+            var rejected = concernWriter.loadExistingConcerns(tenantId).values().stream()
+                    .filter(c -> c.status() == io.casehub.neocortex.cognition.inspection.ConcernStatus.REJECTED)
+                    .map(c -> ConcernWriter.identityFor(new InspectionFinding(
+                            c.category(), InspectionSeverity.MEDIUM,
+                            c.description(), c.affectedEntityIds(), c.question(), c.context())))
+                    .collect(java.util.stream.Collectors.toSet());
+            allFindings.removeIf(f -> rejected.contains(ConcernWriter.identityFor(f)));
         }
 
         Map<FindingCategory, CategorySummary> summaries = buildSummaries(allFindings);

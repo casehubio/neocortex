@@ -255,4 +255,47 @@ class QualityInspectionPhaseTest {
     }
 
 
+    @Test
+    void suppressesRejectedConcernFindings() {
+        String sgId = store.createSubgraph(
+                new SubgraphInput("persons", "person", null), TENANT);
+        String nodeId = store.addNode(NodeInput.of("NoiseEntity", sgId)
+                                               .withConfidence(Confidence.inferred(0.1, Instant.now())), TENANT);
+
+        var config        = new ConcernSnapshotConfig(ConcernSnapshotDepth.CURRENT_ONLY, 10);
+        var concernWriter = new ConcernWriter(store, config);
+
+        var finding = new io.casehub.neocortex.cognition.inspection.InspectionFinding(
+                io.casehub.neocortex.cognition.inspection.FindingCategory.NOISE_NODE,
+                io.casehub.neocortex.cognition.inspection.InspectionSeverity.LOW,
+                "Node 'NoiseEntity' has low confidence (0.10), no corroboration",
+                List.of(nodeId), "Is NoiseEntity a distinct entity or a reference to another entity?",
+                java.util.Map.of("entityName", "NoiseEntity", "confidence", "0.10",
+                                 "mentionCount", "0", "edgeCount", "0"));
+        var result = new io.casehub.neocortex.cognition.inspection.RemediationResult(finding,
+                                                                                     io.casehub.neocortex.cognition.inspection.RemediationOutcome.REMOVAL_RECOMMENDED,
+                                                                                     0, 0, "Flagged");
+        concernWriter.writeConcerns(List.of(result), TENANT, Instant.now());
+
+        var concerns  = concernWriter.loadExistingConcerns(TENANT);
+        var concernId = concerns.values().iterator().next().concernId();
+        var allNodes = store.search(io.casehub.neocortex.mindmap.MindMapQuery.of(TENANT, 100)
+                                                                             .withType(io.casehub.neocortex.mindmap.SubgraphTypes.CONCERN_REGISTRY));
+        for (var n : allNodes) {
+            if (n.name().equals("concern:" + concernId)) {
+                store.updateNode(n.id(),
+                                 io.casehub.neocortex.mindmap.NodeUpdate.empty().withPropertiesToSet(
+                                         java.util.Map.of("status", "REJECTED")),
+                                 TENANT);
+            }
+        }
+
+        phase.setConcernWriter(concernWriter);
+        var report = phase.inspect(TENANT);
+        var noiseFindings = report.findings().stream()
+                                  .filter(f -> f.category() == FindingCategory.NOISE_NODE)
+                                  .filter(f -> f.affectedEntities().contains(nodeId))
+                                  .toList();
+        assertThat(noiseFindings).isEmpty();
+    }
 }
