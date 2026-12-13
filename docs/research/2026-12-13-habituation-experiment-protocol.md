@@ -395,3 +395,57 @@ annoyance, which this experiment does not decide.
 - The two studies differ by a factor of 1.37 on the negative share. A third study on the same measure could move
   the constant by that much, or show that the share depends on something neither study varied.
 - Nothing here says a character driven by a language model will show the fading in what it says and does.
+
+## 14. Scripted pipeline, stage 1: the current code
+
+Added 2026-12-13. The real appraisal step inside the real pipeline, a scripted appraisal, no model calls, no
+production change. Test: `cognition/src/test/.../flow/HabituationBenchmarkTest.java`, on both assembly paths
+(factory and builder; the numbers are identical). To reproduce the stage as it ran, check out the commit that adds
+that test and run it.
+
+**S1 holds.** The pipeline computes what the formula says.
+
+| Condition | Pipeline slope | Closed form (R1) |
+|---|---|---|
+| Study 1 negative (DISTRESS, first rating 24.8) | −0.7464 | −0.746 |
+| Study 1 positive (JOY, 19.98) | −1.0211 | −1.021 |
+| Study 2 negative (DISTRESS, 18.42) | −1.0445 | −1.045 |
+| Study 2 positive (JOY, 10.21) | −0.8008 | −0.801 |
+
+On every presentation the felt intensity equals the closed form to nine decimals and equals the output of the
+habituation stage. FEAR gives exactly the numbers of DISTRESS and LOVE exactly those of JOY.
+
+**S2 does not hold for joy. The prediction was wrong.** With interaction dynamics on and the event coming from a
+partner whose act is not provoking, the negative slopes are unchanged (−0.7464, −1.0445) and the JOY slopes are
+steeper: −1.3200 against −1.0211, and −0.8768 against −0.8008.
+
+The stage that changes the felt emotion is `appraisal.interaction-amplify` (`InteractionModulation.amplify`).
+It lowers INTEREST and JOY by half of the character's boredom with the partner, and boredom grows when the partner
+says the same thing again. The habituation stage's own output is still the closed form to nine decimals, so this
+is the only departure. Boredom is 0 at the first two presentations and 0.46 at the tenth, where joy is at 0.77 of
+its habituated value. LOVE is not touched by it, so under interaction dynamics the two pleasant emotions differ.
+
+What follows from it:
+
+- The cause is identified and lies outside the law, so by section 12 the law change may proceed.
+- With interaction dynamics on, one repetition of a pleasant act by a partner lowers joy twice: once through
+  habituation and once through boredom. The human benchmark already contains whatever boredom contributes: the
+  ratings fell by the published slopes in total, and the positive–negative difference was unchanged with interest
+  controlled (B5). A positive constant calibrated on those slopes, with boredom damping on top, will therefore make
+  joy at a partner's repeated act fade faster than the benchmark. That is recorded as an open finding against the
+  boredom damping (a design value in interaction dynamics), not against the law. No human data on a partner's
+  repeated act were found, so nothing is changed.
+- A picture is not a partner. The benchmark conditions are the ones without a partner (S1, S3).
+
+Other things the stage showed, recorded as found:
+
+- A script that returns only an emotion skips two stages (prospect emotions and the interaction shift return early
+  when the appraisal carries no check values). With an aversive check vector, repeated FEAR adds a
+  fears-confirmed emotion from the second presentation on (0.21 falling to 0.04 over ten presentations in the
+  Study 1 condition); FEAR's own ratings are unchanged.
+- An unpleasant event from a partner with no information on who caused it is read as fully caused by the partner:
+  provocation 1.0 and 0.80 in the two negative conditions. Sensitisation then cancels habituation (slopes +0.0075
+  and −0.0397) and anger appears from the second presentation. S2 was therefore run with the appraisal stating
+  that the partner did not cause the event.
+- The host's side counts too: a character that gives the same reply every time adds to its own boredom (JOY slopes
+  −1.4335 and −0.9014).
