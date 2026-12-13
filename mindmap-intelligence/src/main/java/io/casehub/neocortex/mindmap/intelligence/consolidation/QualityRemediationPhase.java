@@ -276,10 +276,7 @@ public class QualityRemediationPhase implements ConsolidationPhase {
         if (entityCount == 0 && relationshipCount == 0) {
             return RemediationOutcome.UNRESOLVABLE;
         }
-        if (entityCount > 0 || relationshipCount > 0) {
-            return RemediationOutcome.RESOLVED;
-        }
-        return RemediationOutcome.PARTIALLY_RESOLVED;
+        return RemediationOutcome.RESOLVED;
     }
 
     private static String describeOutcome(RemediationOutcome outcome,
