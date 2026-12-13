@@ -106,4 +106,18 @@ class ConsolidationMediatorTest {
         var second = mediator.lastConsolidationTimestamp("t1");
         assertThat(second).isAfter(first);
     }
+
+    @Test
+    void tenantWideReportsReachEveryAgent() {
+        var mediator = new ConsolidationMediator();
+        var now = Instant.now();
+        List<ConsolidationArtifact> reports = List.of(
+            new ConsolidationArtifact.InspectionCompleted("t1", 3, 2, now),
+            new ConsolidationArtifact.RemediationCompleted("t1", 1, 1, 0, now),
+            new ConsolidationArtifact.ConcernRaised("t1", 2, 0, 1, now),
+            new ConsolidationArtifact.ConcernApplied("t1", 1, 0, now));
+        mediator.onConsolidation(new ConsolidationCompleted("t1", List.of(), reports));
+        assertThat(mediator.drainForAgent("agent-1", "t1")).containsExactlyElementsOf(reports);
+        assertThat(mediator.drainForAgent("agent-2", "t1")).containsExactlyElementsOf(reports);
+    }
 }
