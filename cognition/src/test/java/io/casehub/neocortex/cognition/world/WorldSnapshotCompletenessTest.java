@@ -92,7 +92,8 @@ class WorldSnapshotCompletenessTest {
             Map.entry("BehavioralSynthesisPhase.outcomeFeedbackEnabled", "CBR outcome feedback toggle, from BehavioralSynthesisConfig"),
             Map.entry("ConsolidationScheduler.phases", "the phases it runs"),
             Map.entry("EffectiveCognitiveDefaults.derivationObserverFactory", "an observability hook"),
-            Map.entry("MemoryHygieneOrchestratorImpl.caseTypes", "the case types it maintains, from configuration"));
+            Map.entry("MemoryHygieneOrchestratorImpl.caseTypes", "the case types it maintains, from configuration"),
+            Map.entry("MemoryHygieneOrchestratorImpl.cbrReaders", "the readers of CBR records it respects, given at construction"));
 
     /** Fields that are configuration, collaborators, clocks or locks: not state. */
     static boolean wiring(Field f) {

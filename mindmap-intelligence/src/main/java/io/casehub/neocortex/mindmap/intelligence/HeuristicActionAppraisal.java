@@ -20,9 +20,12 @@ import java.util.List;
  * {@code appraisal.selfStandardsStrictness} and {@code appraisal.otherStandardsStrictness} into the metadata of
  * every graduated experience node that {@code BehavioralSynthesisPhase} (and {@code DriveProfileDerivationPhase})
  * classifies, and the LLM classifier's prompt renders them ({@code PersonalityPromptBuilder.appraisalSuffix}); an
- * outcome experience appraised here would, once graduated, be evaluated with the same two values again. Separately,
- * {@link ActionAppraisalObserver} calls {@code appraise} and discards the emotions it returns, so wiring this
- * class alone would change nothing.
+ * outcome experience appraised here would, once graduated, be evaluated with the same two values again.
+ *
+ * <p>{@link ActionAppraisalObserver} no longer discards what an {@code ActionAppraisal} returns: it hands the
+ * emotions to an {@code ActionEmotionSink}, and the cognition module's sink pushes them on the mood of the agent
+ * who appraised (manifest {@code action-emotions}). So wiring this class would now move mood, which is one more
+ * reason it stays unwired until the double use of strictness above is resolved.
  */
 public class HeuristicActionAppraisal implements ActionAppraisal {
 

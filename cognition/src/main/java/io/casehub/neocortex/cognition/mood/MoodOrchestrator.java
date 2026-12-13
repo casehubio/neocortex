@@ -70,9 +70,20 @@ public class MoodOrchestrator {
     /**
      * Records a signal that is applied from the next mood tick on, not the one that follows this call.
      * Coping's change to an emotion felt on this tick goes here: the felt response registers on its own tick
-     * and coping changes what follows. Basis: published finding (direction only): Folkman &amp; Lazarus (1985,
-     * 1988) assess the emotion experienced at each stage of an encounter and find coping associated with
-     * changes in emotion between stages (abstracts seen); a tick is one stage (design choice).
+     * and coping changes what follows.
+     *
+     * <p><b>Provenance:</b> unsourced — that coping's change reaches mood exactly one tick after the felt
+     * emotion. Searched 2026-12-13 (abstracts and bibliographic records fetched from OpenAlex, PubMed, Crossref
+     * and Semantic Scholar; no browser, no full text; {@code docs/research/2026-12-13-decision-literature.md},
+     * Q4). Found: coping goes with changes in emotion between the stages of an encounter (Folkman &amp; Lazarus
+     * 1985, <i>JPSP</i> 48(1), 150–170; 1988, <i>JPSP</i> 54(3), 466–475; abstracts seen, direction only);
+     * next-day effects of coping in two diary studies (Keefe et al. 1997; Weiss et al. 2019; abstracts seen), a
+     * same-day association in one (Stone et al. 1995; abstract seen) and no effect of coping on mood change at
+     * the hour scale in one (Marco et al. 1999; abstract seen). None establishes a delay relative to the felt
+     * emotion, and none says a tick is a stage. The engineering reason the delay exists: the felt emotion
+     * registers on mood before coping acts on it, so a coping episode cannot cancel on its own tick the response
+     * it is coping with. Ordinary regulation is not deferred
+     * ({@code EmotionRegulationTickParticipant.handleRegulationResult}).
      */
     public void recordForNextTick(MoodSignal signal, String agentId, String tenantId) {
         var state = states.computeIfAbsent(stateKey(agentId, tenantId),

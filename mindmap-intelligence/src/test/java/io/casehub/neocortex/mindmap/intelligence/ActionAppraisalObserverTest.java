@@ -183,6 +183,103 @@ class ActionAppraisalObserverTest {
         assertThat(appraisal.contexts.get(0).goalRelevance()).isLessThan(0.0);
     }
 
+    // ------------------------------------------------------------------ the emotions an appraisal returns
+
+    private record Delivery(ActionContext context, List<CognitiveEmotion> emotions) {}
+
+    private static CognitiveEmotion emotion(io.casehub.neocortex.cognitive.EmotionType type, double intensity, String subject) {
+        return new CognitiveEmotion(type, intensity, subject, Instant.parse("2026-03-02T09:00:00Z"),
+                io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                io.casehub.neocortex.cognitive.AlmaPadTable.project(type, intensity));
+    }
+
+    private static Outcome outcomeOf(String agent, Map<String, String> metadata) {
+        return new Outcome(agent, TENANT, "case-1", "turn-1", Instant.now(), "finished the research", 0.9,
+                metadata, "success", "research");
+    }
+
+    @Test
+    void theEmotionsAnAppraisalReturnsReachTheSinkOnceForTheAgentWhoAppraised() {
+        var pride = emotion(io.casehub.neocortex.cognitive.EmotionType.PRIDE, 0.6, "agent-a");
+        var deliveries = new ArrayList<Delivery>();
+        var obs = new ActionAppraisalObserver(store, ctx -> List.of(pride), null,
+                (ctx, emotions) -> deliveries.add(new Delivery(ctx, emotions)));
+
+        obs.onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", Map.of()), "mem-1"));
+
+        assertThat(deliveries).as("one appraisal, one delivery").hasSize(1);
+        assertThat(deliveries.get(0).context().apprasingAgentId()).isEqualTo("agent-a");
+        assertThat(deliveries.get(0).context().isSelfAction()).isTrue();
+        assertThat(deliveries.get(0).emotions()).containsExactly(pride);
+    }
+
+    /**
+     * The second context is the recording agent's appraisal of the target agent's action
+     * ({@code actingAgentId} = the target, {@code apprasingAgentId} = the agent whose outcome it is), so its
+     * emotions belong to the recording agent too.
+     */
+    @Test
+    void theEmotionsOfTheAppraisalOfAnotherAgentsActionReachTheSinkForTheAgentWhoAppraised() {
+        var pride = emotion(io.casehub.neocortex.cognitive.EmotionType.PRIDE, 0.6, "agent-a");
+        var admiration = emotion(io.casehub.neocortex.cognitive.EmotionType.ADMIRATION, 0.4, "agent-b");
+        var deliveries = new ArrayList<Delivery>();
+        var obs = new ActionAppraisalObserver(store, ctx -> List.of(ctx.isSelfAction() ? pride : admiration), null,
+                (ctx, emotions) -> deliveries.add(new Delivery(ctx, emotions)));
+
+        obs.onExperienceRecorded(new ExperienceRecorded(
+                outcomeOf("agent-a", Map.of(ExperienceAttributeKeys.TARGET_AGENT, "agent-b")), "mem-1"));
+
+        assertThat(deliveries).as("two appraisals, one delivery each").hasSize(2);
+        assertThat(deliveries).allSatisfy(d -> assertThat(d.context().apprasingAgentId()).isEqualTo("agent-a"));
+        assertThat(deliveries.get(0).emotions()).containsExactly(pride);
+        assertThat(deliveries.get(1).context().actingAgentId()).isEqualTo("agent-b");
+        assertThat(deliveries.get(1).emotions()).containsExactly(admiration);
+    }
+
+    @Test
+    void anAppraisalThatReturnsNothingGivesTheSinkNothing() {
+        var deliveries = new ArrayList<Delivery>();
+        ActionEmotionSink sink = (ctx, emotions) -> deliveries.add(new Delivery(ctx, emotions));
+        var target = Map.of(ExperienceAttributeKeys.TARGET_AGENT, "agent-b");
+
+        new ActionAppraisalObserver(store, new NoOpActionAppraisal(), null, sink)
+                .onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", target), "mem-1"));
+        new ActionAppraisalObserver(store, ctx -> null, null, sink)
+                .onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", target), "mem-2"));
+
+        assertThat(deliveries).as("the default no-op appraisal, and one that returns null").isEmpty();
+    }
+
+    // ------------------------------------------------------------------ goal relevance is the acting agent's
+
+    @Test
+    void anotherAgentsGoalGivesAnOutcomeNoGoalRelevance() {
+        store.addNode(NodeInput.of("research", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "priority", "0.9", "capability", "research",
+                        "agent-id", "agent-b")), TENANT);
+
+        observer.onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", Map.of()), "mem-1"));
+
+        assertThat(appraisal.contexts).hasSize(1);
+        assertThat(appraisal.contexts.get(0).goalRelevance())
+                .as("agent-a holds no goal about research; the only such goal is agent-b's").isEqualTo(0.0);
+    }
+
+    @Test
+    void theActingAgentsOwnGoalGivesItsOutcomeGoalRelevanceWhateverOtherAgentsHold() {
+        store.addNode(NodeInput.of("research", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "priority", "0.9", "capability", "research",
+                        "agent-id", "agent-b")), TENANT);
+        store.addNode(NodeInput.of("research for the review", goalSubgraphId)
+                .withProperties(Map.of("status", "active", "priority", "0.4", "capability", "research",
+                        "agent-id", "agent-a")), TENANT);
+
+        observer.onExperienceRecorded(new ExperienceRecorded(outcomeOf("agent-a", Map.of()), "mem-1"));
+
+        assertThat(appraisal.contexts.get(0).goalRelevance())
+                .as("agent-a's own goal (priority 0.4), not agent-b's (0.9)").isEqualTo(0.4);
+    }
+
     static class RecordingActionAppraisal implements ActionAppraisal {
         final List<ActionContext> contexts = new ArrayList<>();
 

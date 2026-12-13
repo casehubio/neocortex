@@ -201,7 +201,8 @@ Read in this order:
      the relationship block no longer shows.
    - Scripted vectors carry no `still-to-come` check; THREAT has no recorded real reply and is not re-based.
    - Existing scenarios S01–S14 run on random ids; only `WorldScenario` and `S09Replay` are deterministic.
-   - `MemoryHygieneOrchestratorImpl`'s older record-eviction path has no reader-window rule and is unwired.
+   - `MemoryHygieneOrchestratorImpl`'s older record-eviction path is unwired (it now has a reader rule, see the
+     engineering fixes of 2026-12-13).
    - Records written before storage-by-kind have no identity; Qdrant gives such records colliding ids.
    - A `: eidos` suffix prints after each facet in the appraisal prompt.
    - 23 of 108 replayed real-model rows in `SustainedProvocationTraceTest` did not match its recomputation.
@@ -214,16 +215,51 @@ S02, S03, S10 and S10b host-path FINDINGs (B11 and B2: restated as the documente
 no `@Disabled` remains in neocortex). The A3/A8 character-node question is now answered in the manifest
 (`character-nodes`, host-supplied).
 
+**Closed by the engineering fixes of 2026-12-13:**
+
+- **Mood history under a steady provoked stream.** A step now writes at most one mood to history: the mood after
+  the step's last mood tick, when it has moved ≥ 0.02 from the last mood written (`CognitionCore.recordMoodHistory`;
+  `MoodHistoryOncePerStepTest`, both assembly paths). Mood, both mood ticks and both `MoodShifted` journal entries
+  are unchanged. The S02 host run holds at 12 memories through the 300-tick stream (it wrote two a step: 597 at
+  tick 300) and ends at 39 (was 624). The first observed step of an agent writes one mood (the mood it ended on),
+  not two (the resting mood, then the appraised one), so every scenario's memory count is lower by at least one.
+- **`ActionAppraisalObserver` no longer drops the emotions it asks for.** Each appraisal that returns an emotion is
+  handed once to an `ActionEmotionSink` (mindmap-api); cognition's `ActionEmotionMoodBridge` (the default sink bean
+  on the factory path; constructed by the host in code) pushes them on the mood of the agent who appraised, by the
+  appraisal bridge's mapping, under the cause `action-emotions` (`ActionEmotionTraceTest`, both paths). With the
+  default `NoOpActionAppraisal` nothing changes. **Still open (manifest `action-emotions`):** these emotions are
+  not in the felt-emotion list, are not regulated, and the bridge does not read the mood switch. The emotions of
+  the appraisal of a `TARGET_AGENT`'s action go to the appraising agent (the outcome's agent), as the
+  `ActionContext` says, not to the target. Goal relevance of an outcome no longer counts another agent's goal
+  (`agent-id`); a goal with no `agent-id` still counts for every agent.
+- **CBR-record hygiene has a reader rule.** `MemoryHygieneOrchestratorImpl` over a `CbrRecordStore`, constructed
+  with `CbrRecordReader`s, neither evicts nor merges away a record a registered reader can still retrieve
+  (`CbrRecordRetentionTest`). `CbrRecordReaders` lists every reader of CBR records in the cognitive modules: each
+  is a similarity or feature query with no age bound, so each can still retrieve every record of its case type,
+  and over the pipeline's own records the path would retire nothing. The path stays unwired (manifest
+  `cbr-record-hygiene`): it is for a host's own record types, whose readers the host registers. The constructor
+  without readers is kept and protects nothing.
+- **Drive-goal bridge: what it writes, and whose node.** The manifest said the bridge "adopts proposals without
+  the host's registerGoals step"; it does the opposite. It writes only the goals on the registered list
+  (`registerGoals` / `appendGoals` by the host, a coping-created goal the pipeline appends, a restored list); a
+  proposal formed and never registered produces no node (`DriveGoalBridgeOwnershipTest`). It is opt-in because
+  it needs a `TermNormalizer` the core does not supply. Fixed: matching ignored the owner, so a second agent who
+  registered a goal of the same (or a nearly equal) name got the first agent's node, rewrote its origin drive
+  and reason, and marked it dormant on abandoning its own goal. A node that carries another agent's `agent-id`
+  is no longer a match. A node with no `agent-id` can still be matched, and so can still be marked dormant by
+  one agent's abandonment.
+- **Labels on the order of regulation and felt emotion (comments only).** Ordinary regulation on the felt tick:
+  `published model` for reappraisal early and suppression late (Gross 1998 *RGP*; Gross 2002; abstracts seen).
+  Coping's one-tick delay: `unsourced` (searched 2026-12-13), with its engineering reason
+  (`MoodOrchestrator.recordForNextTick`). `MoodCongruentGoalAppraisal` stays unwired on a `first principles`
+  argument, recorded in its Javadoc. No behaviour changed; suppression's mood shift is untouched.
+
 **Open after the B1–B11 fix batch, each with the question or experiment that settles it:**
 
 - **Ordinary regulation's mood order.** Coping's shift now applies from the next tick; ordinary regulation still
   shifts mood on the felt tick. No confirmed source settles whether the two should share one order.
 - **Suppression and mood.** Gross (1998, JPSP, abstract) found suppression did not reduce felt disgust; whether a
   RESPONSE_MODULATION regulation should shift mood at all is for the owner.
-- **Mood history under a steady provoked stream.** The core persists mood at both mood ticks of a step when it
-  moved by ≥ 0.02; with coping deferred, a steady aversive stream moves mood within each step (relief, then the
-  next insult) and the S02 host run now writes two mood memories per step (39 → 622 memories over 400 ticks; the
-  end-of-step mood is constant). Question: persist only the end-of-step mood?
 - **Unsupported personality terms (B9), relabelled design choice and kept:** novelty threshold axis map,
   Impulsivity / Risk Taking habituation terms, Attention Seeking → arousal, `deriveHabitDefaults`,
   `deriveChannelModulationDefaults` (not in the multiplier form), the belief-resistance clamp, Perseveration →
@@ -231,10 +267,23 @@ no `@Disabled` remains in neocortex). The A3/A8 character-node question is now a
   affect sensitivity. Owner decides keep, re-form or drop.
 - **Not wired, by decision (B5/B6/B8; manifest entries with reasons):** `MoodCongruentGoalAppraisal`
   (closed loop bounded, gain ≤ 0.11 per cycle, but a second mood-on-appraisal path), `HeuristicActionAppraisal`
-  (would double-count standards strictness; `ActionAppraisalObserver` discards its result), CBR-record hygiene
-  (no reader-window rule), `drive-goal-bridge` (opt-in; adopts proposals without the host's `registerGoals`).
-- **PLANNING has no active-cue CAPS connections**, so direct coping by PLANNING teaches an output node no
-  situation feeds (topology question).
+  (would double-count standards strictness; what an `ActionAppraisal` returns now reaches mood, see the
+  engineering fixes of 2026-12-13), CBR-record hygiene
+  (the reader rule now exists; opt-in because over the pipeline's own records it would retire nothing, and a
+  host's readers cannot be enumerated by the core), `drive-goal-bridge` (opt-in because it needs a `TermNormalizer`
+  the core does not supply; it writes only goals on the registered list, see the engineering fixes of 2026-12-13).
+- **PLANNING learns nothing under a social threat (topology question; investigated 2026-12-13, no connection
+  added).** The learning step is handed every settled node activation, built by one method for regulation and
+  coping alike (`CapsTaughtNodesTest`, both assembly paths). `planning`'s only incoming connections come from
+  `self_efficacy` (fed by mastery, observed_success, agency_granted, submission and self_worth) and
+  `BAS_activation` (fed by reward, goal_obstruction, choice_available, dominance, competence_recognition,
+  competition, abundance, aversive_removal, power_asymmetry). Under the S02 insult stream the situation inputs
+  are social_threat, social_isolation, punishment, monotony and perceived_responsiveness (power_asymmetry and
+  target_distress at 0), both sources settle at exactly 0, and the delta rule credits only active sources. Whether
+  a threat input should reach `planning` needs literature. A learning step that credits nothing still advances
+  the CAPS generation. Seven secondary coping nodes (seek_information, suppress_information,
+  shift_responsibility, wishful_thinking, denial, procrastination, resignation) have no incoming connection by
+  decision (#1051) and can never learn; the guard lists them with that reason.
 - **Citation:** Bereczkei 2014 vs 2017 left for the owner (citation-fixes-for-java §E).
 
 ## 9. State at handover

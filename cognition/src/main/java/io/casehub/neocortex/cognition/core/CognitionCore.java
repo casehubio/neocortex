@@ -16,7 +16,6 @@ import io.casehub.neocortex.cognition.mentalmodel.MentalModelOrchestrator;
 import io.casehub.neocortex.cognition.mentalmodel.MentalStateSignal;
 import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
 import io.casehub.neocortex.cognition.mood.MoodSignal;
-import io.casehub.neocortex.cognition.mood.MoodTick;
 import io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator;
 import io.casehub.neocortex.cognition.need.NeedTier;
 import io.casehub.neocortex.cognition.prompt.AppraisalPromptSection;
@@ -239,8 +238,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
      * Mood history records a mood only when it has moved at least this far (Euclidean distance
      * in PAD) from the last mood recorded. Exponential decay never lands exactly on the
      * baseline, so recording every changed tick wrote one memory a tick for ever after a single
-     * event while the mood itself had long since recovered. Design choice: 0.02 is one per cent
-     * of an axis's full range, below anything a prompt or a consumer distinguishes.
+     * event while the mood itself had long since recovered.
+     *
+     * <p><b>Provenance:</b> engineering choice — how finely mood history is sampled, not a claim
+     * about minds: mood itself is unaffected. 0.02 is one per cent of an axis's full range, below
+     * anything a prompt or a consumer distinguishes.
      */
     static final double MOOD_HISTORY_STEP = 0.02;
 
@@ -495,8 +497,14 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             safeRun(() -> initialiseCapsIfAbsent(agentId, tenantId, descriptor));
         }
 
+        // A step that carries an observation for appraisal ticks mood a second time, after appraisal has
+        // pushed on it (below). Decided once here, so mood history is written after the step's last mood tick.
+        final boolean appraisesObservation = config.appraisalEnabled() && appraisalParticipant != null && observation != null;
         if (config.moodEnabled()) {
             safeRun(() -> tickMood(agentId, tenantId));
+            if (!appraisesObservation) {
+                safeRun(() -> recordMoodHistory(agentId, tenantId));
+            }
             mood.currentMood(agentId, tenantId).ifPresent(m -> cognitiveJournal.record(
                     new io.casehub.neocortex.cognition.journal.CognitiveEntry.MoodShifted(
                             tenantId, agentId, tickEventRef, clock.instant(),
@@ -609,7 +617,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                             tenantId, agentId, tickEventRef, clock.instant(), regResult)));
         }
 
-        if (config.appraisalEnabled() && appraisalParticipant != null && observation != null) {
+        if (appraisesObservation) {
             appraisalParticipant.currentResult(agentId, tenantId).ifPresent(r -> {
                 if (config.moodEnabled()) {
                     bridgeAppraisalToMood(r, agentId, tenantId);
@@ -622,6 +630,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             });
             if (config.moodEnabled()) {
                 safeRun(() -> tickMood(agentId, tenantId));
+                safeRun(() -> recordMoodHistory(agentId, tenantId));
                 mood.currentMood(agentId, tenantId).ifPresent(m -> cognitiveJournal.record(
                         new io.casehub.neocortex.cognition.journal.CognitiveEntry.MoodShifted(
                                 tenantId, agentId, tickEventRef, clock.instant(),
@@ -1150,9 +1159,13 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 "per-tick pipeline snapshots; no default store (a default would keep every tick's trace with no bound): the host"
                 + " passes one (configurePipelineSnapshotStore, or a PipelineSnapshotStore bean on the factory path)").needingHost());
         out.add(CapabilityStatus.optIn("drive-goal-bridge", participant(DriveGoalBridgeParticipant.class) != null,
-                "writes drive goal proposals into the goal subgraph; needs a TermNormalizer (casehub-neocortex-knowledge-pipeline"
-                + " bean on the factory path, builder driveGoalBridge(store, normalizer)). Not defaulted: it adopts proposals"
-                + " without the host's registerGoals step").needingHost());
+                "writes a goal node into the tenant's goal subgraph for each goal on an agent's registered list (the host's"
+                + " registerGoals / appendGoals, a goal a coping episode creates, a restored list) and marks the node dormant"
+                + " when the goal leaves the list. A proposal that was formed and never registered is not written. A goal"
+                + " node belongs to the agent in its agent-id: another agent's node is never matched, a node with no agent-id"
+                + " can be. Not defaulted: it needs a TermNormalizer and the core has no default one"
+                + " (a casehub-neocortex-knowledge-pipeline bean on the factory path, builder driveGoalBridge(store,"
+                + " normalizer))").needingHost());
         out.add(CapabilityStatus.optIn("mood-congruent-goal-appraisal", false,
                 "MoodCongruentGoalAppraisal is not wired: the mapping from mood displacement to fear threshold and urgency weight"
                 + " is a design choice with no confirmed source (affect infusion, Forgas 1995, is general); mood already reaches"
@@ -1162,12 +1175,27 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         out.add(CapabilityStatus.optIn("heuristic-action-appraisal", false,
                 "HeuristicActionAppraisal is not wired: it would apply self/other standards strictness to an outcome"
                 + " experience that the situation classifier already reads with the same two values"
-                + " (PersonalityMetadataEnricher -> appraisal.* metadata), and ActionAppraisalObserver discards the emotions it"
-                + " returns; the default ActionAppraisal is NoOpActionAppraisal"));
+                + " (PersonalityMetadataEnricher -> appraisal.* metadata), so strictness would act twice; the default"
+                + " ActionAppraisal is NoOpActionAppraisal. What an ActionAppraisal returns is no longer discarded"
+                + " (action-emotions)"));
+        out.add(CapabilityStatus.hostSupplied("action-emotions",
+                "the emotions a host's ActionAppraisal returns for a recorded outcome are pushed once on the mood of the"
+                + " agent who appraised (ActionAppraisalObserver -> ActionEmotionSink -> ActionEmotionMoodBridge: the"
+                + " appraisal bridge's mapping under the cause action-emotions, trace hop mood.push.action). Nothing"
+                + " happens with the default NoOpActionAppraisal. The host supplies the ActionAppraisal and delivers"
+                + " ExperienceRecorded to the observer (factory path: the CDI event, the bridge is the default"
+                + " ActionEmotionSink bean; in code: it constructs the observer with a bridge over its mood orchestrator)."
+                + " Not done yet: the emotions are not in the felt emotions the prompt shows and are not regulated; the"
+                + " bridge does not read the mood switch"));
         out.add(CapabilityStatus.optIn("cbr-record-hygiene", false,
-                "MemoryHygieneOrchestratorImpl over a CbrRecordStore, and MemoryHygieneScheduler, are not wired: eviction of"
-                + " CBR records has no reader-window rule (experience hygiene retires only what no reader can still read),"
-                + " so it could retire records a reader still retrieves. Experience hygiene is wired (memory-hygiene)"));
+                "MemoryHygieneOrchestratorImpl over a CbrRecordStore, and MemoryHygieneScheduler, are not wired. The reader"
+                + " rule exists: constructed with CbrRecordReaders, the path neither evicts nor merges away a record a"
+                + " registered reader can still retrieve (CbrRecordReaders.pipeline lists the pipeline's own readers)."
+                + " It stays opt-in because every reader of the pipeline's own records can still retrieve all of them,"
+                + " so over those records it would retire nothing; it is for a host's own record types, and the host"
+                + " chooses the domain and case types, supplies the summariser and registers the readers of those"
+                + " records, which the core cannot enumerate. The constructor without readers protects nothing."
+                + " Experience hygiene is wired (memory-hygiene)"));
         out.add(CapabilityStatus.hostSupplied("group-narrative",
                 "GroupNarrativeOrchestrator: the host names the group and its members and calls tick(groupId, tenantId);"
                 + " the core keeps per-agent narratives only"));
@@ -2817,17 +2845,32 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
     private void bridgeAppraisalToMood(io.casehub.neocortex.cognition.appraisal.AppraisalResult result,
                                        String agentId, String tenantId) {
-        var centre = io.casehub.neocortex.cognition.mood.EmotionCentre.signal(result.emotions());
+        pushEmotionsOnMood(mood, result.emotions(), agentId, tenantId, "appraisal-emotions", "mood.push", Map.of());
+    }
+
+    /**
+     * The emotion-to-mood mapping, in one place for its two callers: the appraisal of an observed event
+     * ({@link #bridgeAppraisalToMood}, source {@code appraisal-emotions}, hop {@code mood.push}) and the emotions
+     * a host's {@code ActionAppraisal} returned for a recorded outcome ({@link ActionEmotionMoodBridge}). Records
+     * one {@code DirectShift} at {@link io.casehub.neocortex.cognition.mood.EmotionCentre#signal} of the
+     * emotions, each axis held in [-2, 2], and traces it as {@code hop}; records nothing when the emotions
+     * carry no intensity. The arithmetic is what {@code bridgeAppraisalToMood} did before the second caller
+     * existed; nothing in it changed.
+     */
+    static void pushEmotionsOnMood(MoodOrchestrator mood, List<io.casehub.neocortex.cognitive.CognitiveEmotion> emotions,
+                                   String agentId, String tenantId, String source, String hop, Map<String, String> notes) {
+        var centre = io.casehub.neocortex.cognition.mood.EmotionCentre.signal(emotions);
         if (centre == null) {return;}
         double p = centre[0], a = centre[1], d = centre[2];
         var shift = new MoodSignal.DirectShift(
                 Math.max(-2.0, Math.min(2.0, p)),
                 Math.max(-2.0, Math.min(2.0, a)),
                 Math.max(-2.0, Math.min(2.0, d)),
-                "appraisal-emotions");
+                source);
         if (SignalTracer.tracing()) {
-            SignalTracer.hop(tenantId, agentId, "mood.push", SignalTracer.with(SignalTracer.emotions(result.emotions()),
-                    Map.of("push.p", shift.pleasureDelta(), "push.a", shift.arousalDelta(), "push.d", shift.dominanceDelta())));
+            SignalTracer.hop(tenantId, agentId, hop, SignalTracer.with(SignalTracer.emotions(emotions),
+                    Map.of("push.p", shift.pleasureDelta(), "push.a", shift.arousalDelta(), "push.d", shift.dominanceDelta())),
+                    notes);
         }
         mood.record(shift, agentId, tenantId);
     }
@@ -2837,15 +2880,31 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             mood.record(new MoodSignal.InteractionAppraisal(0, 0, 0, "init"),
                         agentId, tenantId);
         }
-        var result = mood.tick(agentId, tenantId);
-        if (result instanceof MoodTick.Updated updated && moodPersister != null) {
-            var m = updated.moodState();
-            String key = moodDeltaKey(agentId, tenantId);
-            double[] last = lastPersistedMood.get(key);
-            if (movedEnough(last, m)) {
-                moodPersister.accept(m);
-                lastPersistedMood.put(key, new double[]{m.pleasure(), m.arousal(), m.dominance()});
-            }
+        mood.tick(agentId, tenantId);
+    }
+
+    /**
+     * Writes mood history for a step: hands the mood to the mood persister when it has moved at
+     * least {@link #MOOD_HISTORY_STEP} from the last mood handed over. Called once a step, after
+     * the step's last mood tick, so a step adds at most one mood to history and it is the mood
+     * the step ended on. A step with an observation ticks mood twice (before appraisal, where a
+     * coping shift waiting from the step before applies, and after it, where this step's emotions
+     * push); recording after each tick wrote two memories a step under a steady provoked stream
+     * while the mood each step ended on did not move at all.
+     *
+     * <p><b>Provenance:</b> engineering choice — how often mood history is sampled (once a step,
+     * at its end), not a claim about minds: mood, both mood ticks and both journal entries are
+     * unchanged.
+     */
+    private void recordMoodHistory(String agentId, String tenantId) {
+        var persister = moodPersister;
+        if (persister == null) {return;}
+        var m = mood.currentMood(agentId, tenantId).orElse(null);
+        if (m == null) {return;}
+        String key = moodDeltaKey(agentId, tenantId);
+        if (movedEnough(lastPersistedMood.get(key), m)) {
+            persister.accept(m);
+            lastPersistedMood.put(key, new double[]{m.pleasure(), m.arousal(), m.dominance()});
         }
     }
 

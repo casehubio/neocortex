@@ -127,6 +127,9 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
     private final double crossLinkSimilarityThreshold;
     private final Consumer<HygieneEvent> eventSink;
 
+    /** The registered readers of CBR records; none unless the constructor that takes them was used. */
+    private List<CbrRecordReader> cbrReaders = List.of();
+
     private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, KnowledgeGapSummary> gapStates = new ConcurrentHashMap<>();
 
@@ -154,6 +157,30 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
         this.crossLinkSimilarityThreshold = crossLinkSimilarityThreshold;
         this.eventSink = eventSink;
         this.experiences = null;
+    }
+
+    /**
+     * CBR-record hygiene that respects the readers of the records: a record any of {@code readers} can still
+     * retrieve is neither evicted nor merged away ({@link CbrRecordReader}; the pipeline's own readers are
+     * {@link CbrRecordReaders#pipeline}). The constructor without readers registers none, so it protects
+     * nothing.
+     */
+    public MemoryHygieneOrchestratorImpl(
+            CbrRecordStore store,
+            ConfidenceScorer confidenceScorer,
+            TemporalDecay temporalDecay,
+            ScopeDecay scopeDecay,
+            ConsolidationSummariser summariser,
+            MemoryDomain domain,
+            List<String> caseTypes,
+            RetentionConfigSupplier configSupplier,
+            int consolidationBatchSize,
+            double crossLinkSimilarityThreshold,
+            Consumer<HygieneEvent> eventSink,
+            List<? extends CbrRecordReader> readers) {
+        this(store, confidenceScorer, temporalDecay, scopeDecay, summariser, domain, caseTypes, configSupplier,
+             consolidationBatchSize, crossLinkSimilarityThreshold, eventSink);
+        this.cbrReaders = List.copyOf(readers);
     }
 
     /** The store of experience memories and how to retire them. */
@@ -273,8 +300,13 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
 
             allScores.addAll(scored);
 
+            // A record a registered reader can still retrieve is scored (it counts in the knowledge
+            // gaps) and is neither evicted nor merged away: the rule experience hygiene applies.
+            var held = heldByAReader(agentMemories, caseType, tenantId, now);
+
             var toEvict = scored.stream()
                     .filter(s -> s.composite() < retentionConfig.retentionThreshold())
+                    .filter(s -> !held.contains(s.caseId()))
                     .toList();
 
             for (var eviction : toEvict) {
@@ -292,6 +324,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
                     .collect(java.util.stream.Collectors.toSet());
             var survivors = agentMemories.stream()
                     .filter(m -> survivorIds.contains(m.caseId()))
+                    .filter(m -> !held.contains(m.caseId()))
                     .toList();
 
             totalConsolidated += consolidate(survivors, tenantId, caseType);
@@ -308,6 +341,21 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
                 new KnowledgeGapSummary(lowRetention, totalConsolidated, allScores.size()));
 
         return new HygieneTick.Completed(totalConsolidated, totalEvicted, allScores.size(), allScores);
+    }
+
+    /** The case ids, among {@code records} of {@code caseType}, that a registered reader can still retrieve. */
+    private java.util.Set<String> heldByAReader(List<CbrMatch<CbrRecord>> records, String caseType,
+                                                String tenantId, Instant now) {
+        var reading = cbrReaders.stream()
+                                .filter(r -> r.reads(domain, caseType))
+                                .map(r -> r.canStillRetrieve(tenantId, now))
+                                .toList();
+        if (reading.isEmpty()) {return java.util.Set.of();}
+        var held = new java.util.HashSet<String>();
+        for (var m : records) {
+            if (reading.stream().anyMatch(p -> p.test(m))) {held.add(m.caseId());}
+        }
+        return held;
     }
 
     /**

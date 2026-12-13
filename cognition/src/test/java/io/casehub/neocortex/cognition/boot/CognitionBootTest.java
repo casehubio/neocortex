@@ -109,6 +109,29 @@ public class CognitionBootTest {
                                 io.casehub.neocortex.caps.CapsEngine.class)) {
             if (!beans.select(type).isResolvable()) {out.add("no single bean for " + type.getSimpleName());}
         }
+        // The action-emotion path (manifest action-emotions): the observer bean and the default sink bean exist,
+        // and the sink records into the mood orchestrator the factory's core ticks.
+        if (!beans.select(io.casehub.neocortex.mindmap.intelligence.ActionAppraisalObserver.class).isResolvable()) {
+            out.add("no single bean for ActionAppraisalObserver");
+        }
+        var actionSink = beans.select(io.casehub.neocortex.mindmap.ActionEmotionSink.class);
+        if (!actionSink.isResolvable()) {
+            out.add("no single bean for ActionEmotionSink");
+        } else {
+            var now = java.time.Instant.now();
+            var pride = io.casehub.neocortex.cognitive.EmotionType.PRIDE;
+            boolean before = core.mood().currentMood("action-probe", TENANT).isPresent();
+            actionSink.get().onActionEmotions(
+                    new io.casehub.neocortex.mindmap.ActionContext("action-probe", "action-probe", TENANT, "turn-1", "probe",
+                            null, io.casehub.neocortex.mindmap.ActionOutcome.SUCCESS, 0.5,
+                            io.casehub.neocortex.cognitive.PadProjection.NEUTRAL, null, now),
+                    List.of(new io.casehub.neocortex.cognitive.CognitiveEmotion(pride, 0.5, "action-probe", now,
+                            io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                            io.casehub.neocortex.cognitive.AlmaPadTable.project(pride, 0.5))));
+            if (before || core.mood().currentMood("action-probe", TENANT).isEmpty()) {
+                out.add("the ActionEmotionSink bean does not record into the core's mood orchestrator");
+            }
+        }
         // Social inference is not a bean: the factory falls back to exact in-memory inference.
         if (core.socialBeliefs() == null) {out.add("social inference not wired by the factory");}
         // A build-time switch adds or removes its bean.

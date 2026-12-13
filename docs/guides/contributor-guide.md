@@ -973,7 +973,11 @@ Not a consolidation phase — fires in real-time via `@Observes ExperienceRecord
 
 **Compound detection (inline):** When base emotion + `|goalRelevance| > 0.3`, the compound is inferred from the same inputs without cross-phase coordination.
 
-Delegates scoring to `ActionAppraisal` SPI (`HeuristicActionAppraisal` implementation). `NoOpActionAppraisal` `@DefaultBean` when no implementation on classpath. Graceful degradation via `Instance<T>` for MindMapStore, ActionAppraisal, CognitiveDefaultsRegistry.
+Delegates scoring to `ActionAppraisal` SPI. The default bean is `NoOpActionAppraisal` (returns nothing); `HeuristicActionAppraisal` is an implementation that is not wired (manifest `heuristic-action-appraisal`). Graceful degradation via `Instance<T>` for MindMapStore, ActionAppraisal, EffectiveCognitiveDefaults.
+
+**Where the emotions go:** each appraisal that returns at least one emotion is handed once to every `ActionEmotionSink` (mindmap-api), for `context.apprasingAgentId()` — the outcome's agent in both paths: the other-appraisal is that agent's appraisal of the target's action. The cognition module's sink, `ActionEmotionMoodBridge` (default bean on the factory path), records them as one mood signal by the appraisal bridge's mapping, cause `action-emotions`. They are not added to the felt emotions and are not regulated (manifest `action-emotions`).
+
+**Goal relevance:** matched against active nodes of the tenant's first GOAL subgraph that carry the acting agent's `agent-id` or none; a goal marked with another agent's `agent-id` is skipped.
 
 #### GoalPrioritizationPhase (Priority 38)
 
@@ -1307,7 +1311,7 @@ One outcome handler serves regulation and coping: it records the outcome, replac
 
 #### Memory, reflection and strategy
 
-- `RetentionScore.compute`: `base ^ (1 − 0.9 × importance) × trust`, where `base` is the weighted recency/use score. Importance slows the fade and no longer gates retention. `MemoryHygieneOrchestratorImpl` supersedes forgotten memories instead of erasing them, and consolidation supersedes its sources (the arguments were swapped before, so sources were re-merged every pass). Nothing in production constructs the orchestrator yet.
+- `RetentionScore.compute`: `base ^ (1 − 0.9 × importance) × trust`, where `base` is the weighted recency/use score. Importance slows the fade and no longer gates retention. `MemoryHygieneOrchestratorImpl` supersedes forgotten memories instead of erasing them, and consolidation supersedes its sources (the arguments were swapped before, so sources were re-merged every pass). The pipeline constructs the orchestrator over experience memories (`memory-hygiene`); nothing in production constructs the CBR-record form (`cbr-record-hygiene`). Given a list of `CbrRecordReader` (`CbrRecordReaders`), the CBR-record form neither evicts nor merges away a record a registered reader can still retrieve; `CbrRecordReaders` lists every reader of CBR records in the cognitive modules and what each can still retrieve.
 - `DefaultReflectionRetrievalOrchestrator` returns up to 5 of the agent's stored reflections by salience.
 - `StrategyLearningOrchestrator` reflects on the agent's own evidence, newest first, within three of its derived CBR decay half-lives.
 - `GutFeelingParticipant`'s fallback layer reads the agent's own most recent affect records (`MemoryScanRequest.Order.NEWEST_FIRST`).

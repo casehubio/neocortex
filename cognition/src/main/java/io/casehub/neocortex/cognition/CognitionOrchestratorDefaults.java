@@ -244,6 +244,18 @@ public class CognitionOrchestratorDefaults {
         return orchestrator == null ? null : new io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge(orchestrator, mood);
     }
 
+    /**
+     * Where the emotions a host's {@code ActionAppraisal} returns go: to the mood of the agent who appraised
+     * ({@link io.casehub.neocortex.cognition.core.ActionEmotionMoodBridge}). {@code ActionAppraisalObserver}
+     * resolves it by this interface; a host {@code ActionEmotionSink} bean replaces it.
+     */
+    @Produces @DefaultBean @ApplicationScoped
+    io.casehub.neocortex.mindmap.ActionEmotionSink actionEmotionSink(
+            MoodOrchestrator mood, Instance<io.casehub.neocortex.cognition.journal.CognitiveJournal> journal, Clock clock) {
+        return new io.casehub.neocortex.cognition.core.ActionEmotionMoodBridge(
+                mood, journal.isResolvable() ? journal.get() : null, clock);
+    }
+
     private io.casehub.neocortex.cognitive.PadProjection restingMood(String agentId, String tenantId) {
         if (effectiveDefaults.isResolvable()) {
             var b = effectiveDefaults.get().forAgentOrDefaults(tenantId, agentId).moodBaseline();

@@ -117,10 +117,13 @@ class CapabilityManifestTest {
             assertThat(manifest.get(off).note()).as(off).contains("not wired");
         }
         for (String host : List.of("group-narrative", "corpus-knowledge-section", "recurrence-expansion", "snapshot-store",
-                                   "drive-goal-bridge")) {
+                                   "drive-goal-bridge", "action-emotions")) {
             assertThat(manifest.get(host)).as(host).isNotNull();
             assertThat(manifest.get(host).hostSupplied()).as(host).isTrue();
         }
+        // The action-emotion path says what it does not do yet, so the gap is tracked where a host reads it.
+        assertThat(manifest.get("action-emotions").note()).contains("Not done yet", "not regulated");
+        assertThat(manifest.get("heuristic-action-appraisal").note()).doesNotContain("discards the emotions");
         var core = CognitivePipelineBuilder.create(mood, drives).build();
         assertThat(core.enabledButUnwired()).doesNotContain("mood-congruent-goal-appraisal", "heuristic-action-appraisal",
                                                            "cbr-record-hygiene");

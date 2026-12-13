@@ -190,6 +190,9 @@ public final class FlowBeans {
                     instance(get(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator.class)),
                     get(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class)));
         }
+        putIfAbsent(io.casehub.neocortex.mindmap.ActionEmotionSink.class, produce(o, "actionEmotionSink",
+                get(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class),
+                instance(get(io.casehub.neocortex.cognition.journal.CognitiveJournal.class)), clock));
         putIfAbsent(io.casehub.neocortex.caps.CapsEngine.class, produce(d, "capsEngine"));
         putIfAbsent(io.casehub.neocortex.social.inference.SocialInference.class, null);
         putIfAbsent(io.casehub.neocortex.cognition.core.ConsolidationMediator.class, consolidationMediator(clock));

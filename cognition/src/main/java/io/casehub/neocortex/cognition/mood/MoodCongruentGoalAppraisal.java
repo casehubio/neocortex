@@ -29,6 +29,17 @@ import java.util.List;
  * state): bounded for every case; gain per cycle 0.009–0.105 (worst: urgency 0.9, feasibility 0.8, surfaced); the
  * fixed point moves the goal bias by at most 0.03 (urgency 0.9, feasibility 0.2, surfaced: pleasure −0.295 → −0.324,
  * arousal 0.281 → 0.308).
+ *
+ * <p><b>Provenance:</b> first principles — why the class stays unwired. The argument: (1) the agent's mood is
+ * already given to the appraisal that produces its emotions (the appraisal prompt's mood line), so mood already
+ * acts on appraisal; (2) this class would make mood act on appraisal a second time, by moving the fear threshold
+ * and the urgency weight; (3) a factor that enters one process by two paths acts twice in it. So wiring the class
+ * would make mood act twice in one process, and it stays unwired until one path is chosen. No source decides this:
+ * that mood infuses judgement in the congruent direction is a published model (Forgas 1995, <i>Psychol. Bull.</i>
+ * 117(1), 39–66, abstract seen), and none of the sources seen says where in a pipeline mood must act
+ * ({@code docs/research/2026-12-13-decision-literature.md}, Q6). The class is kept: it is unfinished wiring, not
+ * dead code. The mapping and its factors ({@link MoodCongruenceConfig}) are not relabelled by this paragraph; the
+ * list above says what they are.
  */
 public class MoodCongruentGoalAppraisal implements GoalAppraisal {
 

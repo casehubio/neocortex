@@ -599,9 +599,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         // episode: the rationale's CAPS-learning table says regulation and coping both teach the output
         // node of the strategy used, at its effectiveness (cognitive-model rationale §4.4).
         if (capsEngine != null && outcome != null && settlement != null) {
-            String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
-                                ? "coping_acceptance" : copingStrategy.name();
-            learnAndSave(context, settlement.inputs(), copingNode, outcome);
+            learnAndSave(context, settlement.inputs(), copingActionName(copingStrategy), outcome);
         }
 
         // Dispatch accumulated effects from CopingState
@@ -682,10 +680,24 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 if (shift[0] != 0.0 || shift[1] != 0.0 || shift[2] != 0.0) {
                     var moodShift = new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
                             shift[0], shift[1], shift[2], result.strategy().name(), dominantType);
-                    // A coping episode's change applies from the next tick, after the felt response has
-                    // registered (B2: Folkman & Lazarus 1985, 1988). Ordinary regulation is unchanged: whether
-                    // its change belongs on the same tick is not settled by a confirmed source (see the
-                    // cognitive-model rationale §5.4).
+                    // PROVENANCE(regulation order: ordinary regulation shifts mood on the tick the emotion is
+                    // felt): published model — reappraisal acts early in the emotion-generative process and
+                    // suppression late. Gross (1998), Rev. Gen. Psychol. 2(3), 271-299,
+                    // doi 10.1037/1089-2680.2.3.271, abstract seen: emotion "may be regulated at five points in
+                    // the emotion generative process: ... (d) change of cognitions, and (e) modulation of
+                    // responses". Gross (2002), Psychophysiology 39(3), 281-291,
+                    // doi 10.1017/S0048577201393198, abstract seen: "reappraisal, comes early in the
+                    // emotion-generative process... suppression, comes later in the emotion-generative process".
+                    // No full text read (docs/research/2026-12-13-decision-literature.md, Q4). For reappraisal
+                    // the same tick follows from the model: it acts early, so the felt emotion that reaches mood
+                    // is already the regulated one. The model does not say that a late-acting strategy
+                    // (RESPONSE_MODULATION) should shift mood on the same tick, or at all (same file, Q3):
+                    // that question is on hold and the code is unchanged.
+                    //
+                    // PROVENANCE(regulation order: a coping episode's shift applies from the next tick):
+                    // unsourced — searched 2026-12-13, abstracts and records only; what was found and the
+                    // engineering reason (the felt emotion registers before coping acts) are on
+                    // MoodOrchestrator.recordForNextTick.
                     if (strategySource.startsWith("COPING:")) {
                         moodOrchestrator.recordForNextTick(moodShift, context.agentId(), context.tenantId());
                     } else {
@@ -929,8 +941,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(
                 appraisal.emotions(), peakEmotion.type(), after);
         if (shift[0] == 0.0 && shift[1] == 0.0 && shift[2] == 0.0) {return;}
-        // The felt response registers on this tick; coping's change applies from the next (B2; see
-        // MoodOrchestrator.recordForNextTick).
+        // PROVENANCE(regulation order: a coping episode's shift applies from the next tick): unsourced —
+        // searched 2026-12-13, abstracts and records only (docs/research/2026-12-13-decision-literature.md,
+        // Q4); the engineering reason is that the felt response registers on this tick before coping acts.
+        // What was found is on MoodOrchestrator.recordForNextTick.
         moodOrchestrator.recordForNextTick(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
                 shift[0], shift[1], shift[2], strategyName, peakEmotion.type()),
                                 context.agentId(), context.tenantId());
@@ -1090,7 +1104,24 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         return capsEngine.updateWeights(capsState, WeightUpdateContext.forTargets(
                 settled,
                 TeachingSignals.forActionOutcome(
-                        actionName.toLowerCase(Locale.ROOT), result.effectiveness()),
+                        taughtNode(actionName), result.effectiveness()),
                 outcomeIntensity, result.peakOriginalIntensity(), "variable_ratio", 1.0));
+    }
+
+    /**
+     * The action name a coping episode teaches CAPS under: the strategy's own name, except that
+     * acceptance's output node is {@code coping_acceptance}.
+     */
+    static String copingActionName(io.casehub.neocortex.cognition.coping.CopingStrategy strategy) {
+        return strategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
+               ? "coping_acceptance" : strategy.name();
+    }
+
+    /**
+     * The CAPS output node taught for an action name (a regulation strategy's name, or
+     * {@link #copingActionName} for a coping strategy).
+     */
+    static String taughtNode(String actionName) {
+        return actionName.toLowerCase(Locale.ROOT);
     }
 }

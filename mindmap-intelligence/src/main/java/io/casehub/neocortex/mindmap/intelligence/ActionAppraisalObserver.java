@@ -22,21 +22,38 @@ public class ActionAppraisalObserver {
     private final MindMapStore store;
     private final ActionAppraisal appraisal;
     private final EffectiveCognitiveDefaults registry;
+    /** Where the emotions an appraisal returns go; resolved when used, so no sink is built before it is needed. */
+    private final Iterable<ActionEmotionSink> sinks;
 
     @Inject
     public ActionAppraisalObserver(Instance<MindMapStore> store,
                                     Instance<ActionAppraisal> appraisal,
-                                    Instance<EffectiveCognitiveDefaults> registry) {
+                                    Instance<EffectiveCognitiveDefaults> registry,
+                                    Instance<ActionEmotionSink> sinks) {
         this.store     = store.isResolvable() ? store.get() : null;
         this.appraisal = appraisal.isResolvable() ? appraisal.get() : null;
         this.registry  = registry.isResolvable() ? registry.get() : null;
+        this.sinks     = sinks;
     }
 
     ActionAppraisalObserver(MindMapStore store, ActionAppraisal appraisal,
                              EffectiveCognitiveDefaults registry) {
+        this(store, appraisal, registry, null);
+    }
+
+    /**
+     * For a host that assembles the pipeline in code: it constructs the observer and calls
+     * {@link #onExperienceRecorded} for each experience it records.
+     *
+     * @param sink where the emotions the appraisal returns go (the cognition module's
+     *             {@code ActionEmotionMoodBridge}), or null to appraise without passing them on
+     */
+    public ActionAppraisalObserver(MindMapStore store, ActionAppraisal appraisal,
+                                    EffectiveCognitiveDefaults registry, ActionEmotionSink sink) {
         this.store     = store;
         this.appraisal = appraisal;
         this.registry  = registry;
+        this.sinks     = sink != null ? java.util.List.of(sink) : java.util.List.of();
     }
 
     public void onExperienceRecorded(@Observes ExperienceRecorded event) {
@@ -55,7 +72,7 @@ public class ActionAppraisalObserver {
                     agentId, agentId, tenantId, outcome.turnId(),
                     outcome.description(), outcome.capability(), actionOutcome,
                     goalRelevance, PadProjection.NEUTRAL, weights, outcome.timestamp());
-            appraisal.appraise(selfContext);
+            deliver(selfContext, appraisal.appraise(selfContext));
 
             String targetAgent = outcome.metadata().get(ExperienceAttributeKeys.TARGET_AGENT);
             if (targetAgent != null && !targetAgent.equals(agentId)) {
@@ -63,10 +80,23 @@ public class ActionAppraisalObserver {
                         targetAgent, agentId, tenantId, outcome.turnId(),
                         outcome.description(), outcome.capability(), actionOutcome,
                         goalRelevance, PadProjection.NEUTRAL, weights, outcome.timestamp());
-                appraisal.appraise(otherContext);
+                deliver(otherContext, appraisal.appraise(otherContext));
             }
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Action appraisal failed for event " + event.memoryId(), e);
+        }
+    }
+
+    /**
+     * Hands the emotions one appraisal returned to every sink, once. In both contexts they belong to
+     * {@code context.apprasingAgentId()}, the agent whose outcome was recorded: the second context is that
+     * agent's appraisal of the target agent's action, not the target's own. An empty result is not delivered.
+     */
+    private void deliver(ActionContext context, java.util.List<io.casehub.neocortex.cognitive.CognitiveEmotion> emotions) {
+        if (emotions == null || emotions.isEmpty() || sinks == null) return;
+        var delivered = java.util.List.copyOf(emotions);
+        for (ActionEmotionSink sink : sinks) {
+            sink.onActionEmotions(context, delivered);
         }
     }
 
@@ -97,6 +127,11 @@ public class ActionAppraisalObserver {
         for (MindMapNode node : store.nodesIn(goalSgId, tenantId)) {
             String status = node.property("status").orElse("active");
             if (!"active".equals(status)) continue;
+            // A tenant holds many agents' goals in one subgraph. A goal marked with another agent's
+            // agent-id is not the acting agent's; an unmarked goal counts for every agent, the rule
+            // CognitiveGoalOrchestrator applies to the same subgraph.
+            String owner = node.property("agent-id").orElse(null);
+            if (owner != null && !owner.equals(outcome.agentId())) continue;
 
             boolean matches = false;
             if (capability != null) {

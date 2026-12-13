@@ -98,9 +98,10 @@ class SignalCensusTest {
         ALLOW.put("unconstructed:MoodCongruentGoalAppraisal",
                 "B5 not wired: weight mapping is a design choice with no confirmed source, mood already reaches appraisal through the prompt, agency passes current mood as baseline (inert); loop bounded, gain <= 0.11/cycle (MoodCongruentGoalAppraisalLoopTest). Manifest: mood-congruent-goal-appraisal");
         ALLOW.put("unconstructed:HeuristicActionAppraisal",
-                "B6 not wired: strictness would act twice on one outcome experience (PersonalityMetadataEnricher already gives the classifier appraisal.self/otherStandardsStrictness) and ActionAppraisalObserver discards the result. Manifest: heuristic-action-appraisal");
+                "B6 not wired: strictness would act twice on one outcome experience (PersonalityMetadataEnricher already gives the classifier appraisal.self/otherStandardsStrictness). What it returned would reach mood (manifest: action-emotions). Manifest: heuristic-action-appraisal");
         ALLOW.put("unconstructed:MemoryHygieneScheduler",
-                "B8 not wired: drives the CBR-record hygiene path, which has no reader-window rule. Manifest: cbr-record-hygiene");
+                "B8 not wired: drives the CBR-record hygiene path, which is opt-in for a host's own record types (the reader"
+                + " rule exists; over the pipeline's own records it would retire nothing). Manifest: cbr-record-hygiene");
         ALLOW.put("unconstructed:GroupNarrativeOrchestrator",
                 "B8 host-constructed: the host names the group and members. Manifest: group-narrative");
         ALLOW.put("unconstructed:CorpusKnowledgePromptSection",

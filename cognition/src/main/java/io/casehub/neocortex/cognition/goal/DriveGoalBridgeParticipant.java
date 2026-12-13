@@ -83,7 +83,7 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
         String canonical = normalizer.normalize(proposal.goalName(), "general").canonical();
         List<MindMapNode> existingGoals = store.nodesIn(subgraphId, tenantId);
 
-        MindMapNode match = findMatch(canonical, existingGoals);
+        MindMapNode match = findMatch(canonical, existingGoals, agentId);
         if (match != null) {
             enrichExistingNode(match, proposal, tenantId);
             state.persistedNames.add(proposal.goalName());
@@ -95,7 +95,18 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
         }
     }
 
-    private MindMapNode findMatch(String canonical, List<MindMapNode> existing) {
+    /**
+     * The goal node this agent's proposal is the same goal as, or null. A node that carries another agent's
+     * {@code agent-id} is that agent's goal and is never a match, however alike the names: the tenant's goal
+     * subgraph holds every agent's goals, and a match is enriched now and marked dormant when this agent
+     * abandons the goal. A node with no {@code agent-id} (a goal recognised by another path that does not mark
+     * an owner) can still match, the rule {@code CognitiveGoalOrchestrator} reads goal nodes by.
+     */
+    private MindMapNode findMatch(String canonical, List<MindMapNode> all, String agentId) {
+        List<MindMapNode> existing = all.stream().filter(node -> {
+            String owner = node.properties().get("agent-id");
+            return owner == null || owner.equals(agentId);
+        }).toList();
         for (MindMapNode node : existing) {
             if (canonical.equalsIgnoreCase(node.name())) return node;
             String desc = node.properties().get("description");

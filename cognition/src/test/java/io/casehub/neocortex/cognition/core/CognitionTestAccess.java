@@ -12,6 +12,11 @@ import io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant;
 
 public class CognitionTestAccess {
 
+    /** How far mood must move from the last mood written to history before it is written again. */
+    public static double moodHistoryStep() {
+        return CognitionCore.MOOD_HISTORY_STEP;
+    }
+
     public static void pushConsolidationArtifacts(
             ConsolidationMediator mediator, ConsolidationCompleted event) {
         mediator.onConsolidation(event);
