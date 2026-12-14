@@ -106,6 +106,14 @@ public class DriveComposer {
         return delta;
     }
 
+    // One of two roads from a disposition word to a want; the other is the cold-start seeder
+    // (CognitiveGraphGenerator#deriveDriveIntensities). This one adds a constant every tick: it does not
+    // change with what happens. See docs/research/2026-12-13-motive-system-protocol.md section 17.
+    // PROVENANCE(drive.personalityDelta.curiosity.riskAppetite): unsourced
+    // PROVENANCE(drive.personalityDelta.competence.ruleFollowing): unsourced
+    // PROVENANCE(drive.personalityDelta.affiliation.socialOrient): unsourced
+    // PROVENANCE(drive.personalityDelta.autonomy.autonomy): unsourced
+    // PROVENANCE(drive.personalityModulationStrength): unsourced
     private double personalityDelta(DriveAxis axis,
                                     AgentDisposition disposition,
                                     DriveConfig config) {
