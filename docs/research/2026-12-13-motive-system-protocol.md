@@ -538,3 +538,91 @@ Findings from the read, none settled here:
   into the first agent's subgraph. Each node still carries its own agent as owner. Not tested here;
   `BeliefRevisionPhase` is already on the isolation open list as a tenant-level writer.
 
+
+## 11. Addendum, 2026-12-14: how the scripted stage is built, and added predictions
+
+Written before any motive code exists and before any run. The commit that adds this section is earlier than
+the commit that adds the harness. Sections 1 to 10 are unchanged; M1 to M16 and R1 to R10 stand as written.
+
+### 11.1 Where the candidates live
+
+- Test scope only: package `io.casehub.neocortex.cognition.flow.motive` in `cognition/src/test`. Nothing is
+  added to `src/main`. No number here ships, so none enters the provenance register; every number is a
+  fixture under the rule of section 6.
+- A candidate that passes is not thereby built. Building one is a separate step with its own labels (R7).
+
+### 11.2 How a candidate meets the real pipeline
+
+The pipeline already has readers of `drive-intensity` nodes and no writer (section 2). In this stage a
+candidate *is* that writer, and the readers are used unchanged.
+
+| Thing | Realisation in the stage |
+|---|---|
+| Lasting strength (P1) | Read from the agent's profile as an affinity strength ("Where this lands", point 1). No new store. If the harness cannot carry an affinity profile for a placeholder domain, a fixture map is used and the results say so |
+| Residual | Drawn once, before tick 0, from a recorded seed, into the profile's strength. The candidate object holds no random source |
+| Momentary level (P2) | Computed by the candidate after each host step and written to a `drive-intensity` node owned by the agent: `drive-type`, `intensity`, no `description`, no prose |
+| Deprivation clock, last-met time | Candidate state per agent, with its own snapshot and restore beside the core's save point |
+| Cue, "met" | Marks on scripted events, per motive, the same for every agent |
+| Rule-given aim G | Registered for both agents through the existing goal registration, no personality term |
+| C0 | No writer. The tick is today's |
+| C4 | A concern opens when a scripted commitment is made and closes at its "met" mark. No strength, no list |
+
+Fixture forms, each `unsourced` as a claim about people and used only to test sign and order:
+
+- `internal(n)`, n = ticks since last met: linear `min(1, rate × n)` and saturating `1 − exp(−rate × n)`.
+  Every prediction must hold under both. The grid of section 6 becomes
+  `c ∈ {0.1, 0.5, 1.0}` × rate ∈ {slow, fast} × residual ∈ {off, on} × form ∈ {linear, saturating}: 24 points.
+- C1: `level = strength`. C2a: `level = clamp(strength × cue × internal)`.
+  C2b: `level = clamp(cue × internal + β × strength)`, β ∈ {0.2, 0.5}; predictions must hold at both.
+- C3: C2a and C2b, plus a strength step at each consolidation boundary. B3 calls the direction of change
+  "inconclusive", so both signs are run (unmet raises strength; unmet lowers it). A C3 prediction must hold
+  for both signs or it fails.
+
+**Where a prediction is observed.** Each result names the deepest place the effect was seen: (i) candidate
+state, (ii) the `drive-intensity` node, (iii) the output of an existing reader (appraisal concern salience,
+the prompt section text, the drive-goal bridge, a consolidation phase). A prediction about the pipeline that
+is seen only at (i) or (ii) is reported as **not observed in the pipeline**, not as passed. The table of
+observables (which reader, which field, for each prediction) is written from the code and committed before
+the first run.
+
+**Placeholder names.** If a reader accepts only the four axis names, that is recorded as a finding and the
+prediction is run with A bound to the affiliation axis and B to the competence axis. Nothing in a reader is
+changed to make a placeholder work.
+
+### 11.3 One benchmark added
+
+| # | Finding | Source | Numbers seen |
+|---|---|---|---|
+| B19 | Motive strength did not change what satisfaction did for well-being: "in no studies did motive dispositions moderate the effects of corresponding need-satisfaction on well-being" | Sheldon & Schüler 2011, `ABS` (abstract text held from the 2026-12-14 reading pass; sentence checked in the saved abstract). Four studies; achievement and affiliation only | none |
+
+The measure is the effect of satisfaction on well-being. It is not the fall in wanting after satisfaction.
+So B19 bears on the affect a "met" event produces, and counts neither for nor against any satiation form
+(R8 unchanged).
+
+### 11.4 Added predictions
+
+| # | Prediction | Applies to | If it fails |
+|---|---|---|---|
+| M17 | Fork one save point into two branches with equal strengths. One branch gets a run of events that leave A unmet, the other a run that meets it. In C3 the strength of A differs between the branches at the end, and every change in strength falls on a consolidation boundary that follows an event. In C1, C2a and C2b strength is equal in both branches at every tick. (Owner's decision on O7: an earned difference opens after inception and follows an experience) | C1, C2a, C2b, C3 | in C3: nothing is earned. In the others: strength moves with no rule for it |
+| M18 | Two agents that differ only in the strength of A receive the same "met" event for A. The mood change on that tick is the same for both. (B19, direction only) | all | strength scales what satisfaction does; recorded with the hop where it enters. No term is removed in this stage |
+| M19 | Same profile and same seed give equal strengths, twice. A different seed changes at least one strength in the generated cast. The residual part of a strength is equal at tick 0, at the last tick, after a restore and in both branches of a fork. The candidate holds no random source. (Owner's decision on O7: nothing draws at run time) | C1, C2a, C2b, C3 with residual on | a draw after inception: tampering, by the codex's definition. Safety prediction |
+| M20 | Changing the strength of A leaves the strength and level of B unchanged at every tick, in every candidate. In C3 only an event marked for B moves B. (Reading note 1.3 item 3: the taxonomy is silent on strength spreading) | C1, C2a, C2b, C3 | the candidate makes an unsourced claim about spread |
+| M21 | An agent with no strength entry for B has no `drive-intensity` node for B and no prompt text for B at any tick. It does not get a node with intensity zero | C1, C2a, C2b, C3 | "not defined" reads as "does not care" |
+
+Reported, not judged:
+
+- The fall in level per "met" event against strength, per candidate. By arithmetic the fall grows with
+  strength in C2a and does not in C2b; the run confirms the arithmetic only.
+- For M13: beside R², the share of facet-to-strength correlations in the generated cast below .20 in size.
+  (Reference shape, one sample: 55 of 80 in Dörendahl et al. 2021, `FT`.) Printed, not tuned to.
+- The trait census of M12 run a second time with A bound to the affiliation axis: which of roads a and c
+  move the wanting.
+
+Not run in this stage: the third form from the reading pass (level as C2a, with seeking also driven by
+internal state alone). Under R5 it needs its own dated section and predictions first.
+
+### 11.5 Decision rules: what changes
+
+- M19 joins the safety predictions of R1.
+- B19 joins the benchmarks counted under R2, for direction only.
+- Nothing else changes. R3 still holds: if C2a and C2b both pass, this stage selects neither.
