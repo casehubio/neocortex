@@ -19,6 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * level (iii) is the {@code Drives:} block of the agent's next appraisal prompt (two decimals). Each check runs at
  * all 24 grid points on the factory path, and at one corner on the builder path.
  */
+// An experiment, not a regression test: the grid takes minutes, more than the build's 300 s fork limit
+// leaves room for. Run one class at a time: mvn -o test -pl cognition -Dmotive.experiment=true -Dtest=MotiveLevelPredictionsTest
+@org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "motive.experiment", matches = "true")
 class MotiveLevelPredictionsTest {
 
     static final List<Grid> GRID = Grid.all();

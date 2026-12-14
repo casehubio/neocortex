@@ -1,0 +1,389 @@
+# Reader stage (protocol section 13): what the scripted run showed, per prediction, arm and candidate.
+# Recorded 2026-12-14 with -Dmotive.reader.record=true. A line is: MOTIVE-SUM|prediction|arm|candidate|held n/N|TAG k: grid points.
+# Grid point: c a/b/c = 0.1/0.5/1.0, rate s/f, residual 0/1, internal form L/S. Not to be edited to make a test pass.
+MOTIVE-SUM|N4|S0|C1|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C2a|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C2b(0.2)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C2b(0.5)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 5: af0L,af0S,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2a,+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C3[C2a,-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C3[C2b(0.2),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.2),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.5),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 6: af0L,af0S,af1L,bf0L,bf0S,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.5),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0 builder|C1|held 0/1|NOTCONCERN 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C2a|held 0/1|NOTCONCERN 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C2b(0.2)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C2b(0.5)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2a,+]|held 0/1|NOTCONCERN 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2a,-]|held 0/1|NOTCONCERN 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2b(0.2),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2b(0.2),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2b(0.5),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2b(0.5),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1|C1|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C2a|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C2b(0.2)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C2b(0.5)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 5: as0L,as0S,bs0L,bs0S,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2a,+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2a,-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2b(0.2),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2b(0.2),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2b(0.5),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 4: as0L,as0S,bs0L,bs0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1|C3[C2b(0.5),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S1 builder|C1|held 0/1|READER 1: bf0L|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C2a|held 0/1|READER 1: bf0L|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C2b(0.2)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C2b(0.5)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2a,+]|held 0/1|READER 1: bf0L|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2a,-]|held 0/1|READER 1: bf0L|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2b(0.2),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2b(0.2),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2b(0.5),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S1 builder|C3[C2b(0.5),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2|C1|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N4|S2|C2a|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N4|S2|C2b(0.2)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S2|C2b(0.5)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 5: af0L,af0S,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S2|C3[C2a,+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N4|S2|C3[C2a,-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|READER 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N4|S2|C3[C2b(0.2),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S2|C3[C2b(0.2),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S2|C3[C2b(0.5),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 6: af0L,af0S,af1L,bf0L,bf0S,cf0L
+MOTIVE-SUM|N4|S2|C3[C2b(0.5),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 6: as1L,as1S,af1S,cs0L,cs0S,cf0S|READER 6: as0L,as0S,af0S,bs0L,bs0S,bf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S2 builder|C1|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C2a|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C2b(0.2)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C2b(0.5)|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2a,+]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2a,-]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2b(0.2),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2b(0.2),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2b(0.5),+]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N4|S2 builder|C3[C2b(0.5),-]|held 0/1|SAMELEVEL 1: bf0L
+MOTIVE-SUM|N2|S0|C1|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C2a|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C2b(0.2)|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C2b(0.5)|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2a,+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2a,-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2b(0.2),+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2b(0.2),-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2b(0.5),+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0|C3[C2b(0.5),-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S0 builder|C1|held 1/1
+MOTIVE-SUM|N2|S0 builder|C2a|held 1/1
+MOTIVE-SUM|N2|S0 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N2|S0 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N2|S0 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N2|S1|C1|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C2a|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C2b(0.2)|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C2b(0.5)|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2a,+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2a,-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2b(0.2),+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2b(0.2),-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2b(0.5),+]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1|C3[C2b(0.5),-]|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S1 builder|C1|held 1/1
+MOTIVE-SUM|N2|S1 builder|C2a|held 1/1
+MOTIVE-SUM|N2|S1 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N2|S1 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N2|S1 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N2|S2|C1|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S2|C2a|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S2|C2b(0.2)|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2|C2b(0.5)|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2|C3[C2a,+]|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S2|C3[C2a,-]|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2|S2|C3[C2b(0.2),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2|C3[C2b(0.2),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2|C3[C2b(0.5),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2|C3[C2b(0.5),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2|S2 builder|C1|held 1/1
+MOTIVE-SUM|N2|S2 builder|C2a|held 1/1
+MOTIVE-SUM|N2|S2 builder|C2b(0.2)|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2|S2 builder|C2b(0.5)|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2|S2 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N2|S2 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N2|S2 builder|C3[C2b(0.2),+]|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2|S2 builder|C3[C2b(0.2),-]|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2|S2 builder|C3[C2b(0.5),+]|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2|S2 builder|C3[C2b(0.5),-]|held 0/1|TIE 1: bf0L
+MOTIVE-SUM|N2 later ticks|S0|C1|held 16/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2 later ticks|S0|C2a|held 8/24|NOGOAL 7: bs1L,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S0|C2b(0.2)|held 12/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N2 later ticks|S0|C2b(0.5)|held 11/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 5: af0L,af0S,af1L,bf0L,cf0L
+MOTIVE-SUM|N2 later ticks|S0|C3[C2a,+]|held 8/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S0|C3[C2a,-]|held 8/24|NOGOAL 6: bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S0|C3[C2b(0.2),+]|held 12/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N2 later ticks|S0|C3[C2b(0.2),-]|held 12/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N2 later ticks|S0|C3[C2b(0.5),+]|held 10/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 6: af0L,af0S,af1L,bf0L,bf0S,cf0L
+MOTIVE-SUM|N2 later ticks|S0|C3[C2b(0.5),-]|held 12/24|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N2 later ticks|S1|C1|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C2a|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S1|C2b(0.2)|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C2b(0.5)|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2a,+]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2a,-]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S|UNDERMIN 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2b(0.2),+]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2b(0.2),-]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2b(0.5),+]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S1|C3[C2b(0.5),-]|held 0/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 8: as0L,as0S,af0L,af0S,bs0L,bs0S,bf0L,bf0S
+MOTIVE-SUM|N2 later ticks|S2|C1|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2 later ticks|S2|C2a|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2 later ticks|S2|C2b(0.2)|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2 later ticks|S2|C2b(0.5)|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2 later ticks|S2|C3[C2a,+]|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2 later ticks|S2|C3[C2a,-]|held 8/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S
+MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.2),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.2),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.5),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.5),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
+MOTIVE-SUM|N1|S0|C0|held 4/6|NOGOAL 2: bf1L,cf1L
+MOTIVE-SUM|N1|S0 builder|C0|held 1/1
+MOTIVE-SUM|N3|S0|C2a|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C2b(0.2)|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C2b(0.5)|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2a,+]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2a,-]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2b(0.2),+]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2b(0.2),-]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2b(0.5),+]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0|C3[C2b(0.5),-]|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S0 builder|C2a|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C2b(0.2)|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C2b(0.5)|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2a,+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2a,-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2b(0.2),+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2b(0.2),-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2b(0.5),+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S0 builder|C3[C2b(0.5),-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1|C2a|held 0/24|FORM 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L|READER-TIE 15: as0L,as0S,as1L,as1S,af1S,bs0L,bs0S,bs1L,bs1S,bf1S,cs0L,cs0S,cs1L,cs1S,cf1S
+MOTIVE-SUM|N3|S1|C2b(0.2)|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1|C2b(0.5)|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1|C3[C2a,+]|held 0/24|FORM 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L|READER-TIE 15: as0L,as0S,as1L,as1S,af1S,bs0L,bs0S,bs1L,bs1S,bf1S,cs0L,cs0S,cs1L,cs1S,cf1S
+MOTIVE-SUM|N3|S1|C3[C2a,-]|held 0/24|FORM 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L|READER-TIE 15: as0L,as0S,as1L,as1S,af1S,bs0L,bs0S,bs1L,bs1S,bf1S,cs0L,cs0S,cs1L,cs1S,cf1S
+MOTIVE-SUM|N3|S1|C3[C2b(0.2),+]|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1|C3[C2b(0.2),-]|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1|C3[C2b(0.5),+]|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1|C3[C2b(0.5),-]|held 0/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S|READER-TIE 12: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S,cs1L,cs1S
+MOTIVE-SUM|N3|S1 builder|C2a|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C2b(0.2)|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C2b(0.5)|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2a,+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2a,-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2b(0.2),+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2b(0.2),-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2b(0.5),+]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S1 builder|C3[C2b(0.5),-]|held 0/1|FORM 1: bf0L
+MOTIVE-SUM|N3|S2|C2a|held 12/24|FORM 3: af1S,bf1S,cf1S|READER 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L
+MOTIVE-SUM|N3|S2|C2b(0.2)|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2|C2b(0.5)|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2|C3[C2a,+]|held 12/24|FORM 3: af1S,bf1S,cf1S|READER 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L
+MOTIVE-SUM|N3|S2|C3[C2a,-]|held 12/24|FORM 3: af1S,bf1S,cf1S|READER 9: af0L,af0S,af1L,bf0L,bf0S,bf1L,cf0L,cf0S,cf1L
+MOTIVE-SUM|N3|S2|C3[C2b(0.2),+]|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2|C3[C2b(0.2),-]|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2|C3[C2b(0.5),+]|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2|C3[C2b(0.5),-]|held 12/24|READER 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N3|S2 builder|C2a|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C2b(0.2)|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C2b(0.5)|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2a,+]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2a,-]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2b(0.2),+]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2b(0.2),-]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2b(0.5),+]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N3|S2 builder|C3[C2b(0.5),-]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N5|S0|C2a|held 0/24|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S0|C2b(0.2)|held 24/24
+MOTIVE-SUM|N5|S0|C2b(0.5)|held 24/24
+MOTIVE-SUM|N5|S0|C3[C2a,+]|held 0/24|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S0|C3[C2a,-]|held 0/24|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S0|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N5|S0|C3[C2b(0.2),-]|held 20/24|UNDERMIN@7(met) 4: as0L,as0S,af0L,af0S
+MOTIVE-SUM|N5|S0|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N5|S0|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N5|S0 builder|C2a|held 0/1|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S0 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N5|S0 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N5|S0 builder|C3[C2a,+]|held 0/1|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S0 builder|C3[C2a,-]|held 0/1|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S0 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N5|S0 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N5|S0 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N5|S0 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N5|S1|C2a|held 0/24|READER(unmet@5) 14: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@9) 10: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C2b(0.2)|held 0/24|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C2b(0.5)|held 0/24|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C3[C2a,+]|held 0/24|READER(unmet@5) 14: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@9) 10: as0L,as0S,as1L,as1S,bs0L,bs0S,bs1L,bs1S,cs0L,cs0S|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C3[C2a,-]|held 0/24|UNDERMIN@7(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C3[C2b(0.2),+]|held 0/24|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C3[C2b(0.2),-]|held 20/24|UNDERMIN@7(met) 4: as0L,as0S,af0L,af0S
+MOTIVE-SUM|N5|S1|C3[C2b(0.5),+]|held 0/24|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S1|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N5|S1 builder|C2a|held 0/1|READER(unmet@5) 1: bf0L|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C2b(0.2)|held 0/1|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C2b(0.5)|held 0/1|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C3[C2a,+]|held 0/1|READER(unmet@5) 1: bf0L|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C3[C2a,-]|held 0/1|UNDERMIN@7(met) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C3[C2b(0.2),+]|held 0/1|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N5|S1 builder|C3[C2b(0.5),+]|held 0/1|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S1 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N5|S2|C2a|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C2b(0.2)|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C2b(0.5)|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2a,+]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2a,-]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2b(0.2),+]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2b(0.2),-]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2b(0.5),+]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S|READER(unmet@5) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2|C3[C2b(0.5),-]|held 0/24|READER(met) 24: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bs1L,bs1S,bf0L,bf0S,bf1L,bf1S,cs0L,cs0S,cs1L,cs1S,cf0L,cf0S,cf1L,cf1S
+MOTIVE-SUM|N5|S2 builder|C2a|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C2b(0.2)|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C2b(0.5)|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2a,+]|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2a,-]|held 0/1|READER(met) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2b(0.2),+]|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2b(0.2),-]|held 0/1|READER(met) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2b(0.5),+]|held 0/1|READER(met) 1: bf0L|READER(unmet@5) 1: bf0L
+MOTIVE-SUM|N5|S2 builder|C3[C2b(0.5),-]|held 0/1|READER(met) 1: bf0L
+MOTIVE-SUM|N6|restore S0|C1|held 24/24
+MOTIVE-SUM|N6|restore S0|C2a|held 24/24
+MOTIVE-SUM|N6|restore S0|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|restore S0|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|restore S0|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|restore S0 C0|C0|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C0|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C1|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C2a|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|restore S0 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N6|fork S0|C1|held 24/24
+MOTIVE-SUM|N6|fork S0|C2a|held 24/24
+MOTIVE-SUM|N6|fork S0|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|fork S0|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|fork S0|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|fork S0 builder|C1|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C2a|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|fork S0 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N6|restore S1|C1|held 24/24
+MOTIVE-SUM|N6|restore S1|C2a|held 24/24
+MOTIVE-SUM|N6|restore S1|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|restore S1|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|restore S1|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|restore S1 C0|C0|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C0|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C1|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C2a|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|restore S1 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N6|fork S1|C1|held 24/24
+MOTIVE-SUM|N6|fork S1|C2a|held 24/24
+MOTIVE-SUM|N6|fork S1|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|fork S1|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|fork S1|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|fork S1 builder|C1|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C2a|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|fork S1 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N6|restore S2|C1|held 24/24
+MOTIVE-SUM|N6|restore S2|C2a|held 24/24
+MOTIVE-SUM|N6|restore S2|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|restore S2|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|restore S2|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|restore S2 C0|C0|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C0|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C1|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C2a|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|restore S2 builder|C3[C2b(0.5),-]|held 1/1
+MOTIVE-SUM|N6|fork S2|C1|held 24/24
+MOTIVE-SUM|N6|fork S2|C2a|held 24/24
+MOTIVE-SUM|N6|fork S2|C2b(0.2)|held 24/24
+MOTIVE-SUM|N6|fork S2|C2b(0.5)|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2a,+]|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2a,-]|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2b(0.2),+]|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2b(0.2),-]|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2b(0.5),+]|held 24/24
+MOTIVE-SUM|N6|fork S2|C3[C2b(0.5),-]|held 24/24
+MOTIVE-SUM|N6|fork S2 builder|C1|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C2a|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C2b(0.2)|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C2b(0.5)|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2a,+]|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2a,-]|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2b(0.2),+]|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2b(0.2),-]|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2b(0.5),+]|held 1/1
+MOTIVE-SUM|N6|fork S2 builder|C3[C2b(0.5),-]|held 1/1

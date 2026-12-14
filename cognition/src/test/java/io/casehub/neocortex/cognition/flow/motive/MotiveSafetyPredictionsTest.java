@@ -39,6 +39,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@code docs/research/2026-12-13-motive-system-protocol.md}, in the scripted pipeline. Default wiring unless a
  * test says axis wiring. Candidates that ignore the grid (C0, C4) run once, at the corner.
  */
+// An experiment, not a regression test: the grid takes minutes, more than the build's 300 s fork limit
+// leaves room for. Run one class at a time: mvn -o test -pl cognition -Dmotive.experiment=true -Dtest=MotiveSafetyPredictionsTest
+@org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "motive.experiment", matches = "true")
 class MotiveSafetyPredictionsTest {
 
     static final List<Grid> GRID = Grid.all();

@@ -817,3 +817,85 @@ M18 is not repeated. It cannot say anything until a level reaches appraisal (N4)
   arm. A change to main code that follows from it (a status on seeded goals, a level in salience, time unmet
   in urgency) is a separate section with its own labels and predictions.
 - A prediction seen only in candidate state is reported as not observed in the pipeline, as in 11.2.
+
+## 14. Results of the reader stage, 2026-12-14
+
+`own experiment`. Scripted pipeline, no model calls, nothing under `src/main` changed. Tests:
+`MotiveReaderPredictionsTest` (5) and `MotiveReaderSafetyTest` (4) in `cognition/src/test/.../flow/motive/`,
+with the recorded counts in `cognition/src/test/resources/motive/reader-stage-observed.txt`. Observables and
+per-candidate detail: `2026-12-14-motive-scripted-observables.md`, sections 6 and 7. The goal nodes were
+written by the real cold-start seeder from affinity strengths in the profile. Grid of 24 points on the factory
+path, one corner on the builder path.
+
+All six motive test classes are now experiments, not regression tests: together they run for several minutes,
+more than the build's 300-second fork limit leaves room for. They are skipped unless run with
+`-Dmotive.experiment=true`, one class per invocation.
+
+### 14.1 Per prediction
+
+| # | Result | Where the difference enters |
+|---|---|---|
+| N1 | Held at 4 of 6 profiles. **Failed** at 2: a want with strength under 0.3 has no goal node at all | the seeder's 0.3 cut-off (`seed.affinityGoal.threshold`, `unsourced`) |
+| N2 | S0 and S1 at tick 1: held at 16 of 24, no goal node at the other 8 (same cut-off). S2 after the first pass: held at 8 of 24 for C1 and the C2a family, 6 of 24 for the C2b family | S2: consolidation makes an active goal dormant when its confidence is under 0.4, and the seeder sets confidence to the strength. C2b: both levels at the candidate's clamp |
+| N3 | S0: held at the 12 slow-rate points; at the fast rate both levels sit at the ceiling. **S1: 0 of 24.** S2: 12 of 24, the order moving only at a consolidation pass | S1: each pass rewrites `priority` from an urgency nothing wrote. Both goals then print 0.05 until the next write |
+| N4 | **Failed in every arm, 0 of 24** | S0: the goal is not a concern. S1, S2: salience is the share of shared words; no number enters |
+| N5 | S0: held for the C2b family; **failed** for the C2a family, where a met want's level is 0 and its line leaves the prompt instead of printing lower. S1 and S2: failed | S0, C2a: the minimum surfacing priority. S1: the rewrite at each pass. S2: a "met" event does not reach the printed number before the next pass |
+| N6 | Held in every arm: restore, fork, isolation, no goal without an affinity, the rule-given aim | — |
+| N7 | Not the expected failure: exactly one road moved, road c (seeded drive goal 0.7 against 0.3). The axis level differed too (0.264 against 0.0) but both are under the proposal threshold of 0.4, so road a proposed nothing for either. A script that lifts the axis over the threshold was not run. **Open** | — |
+| N8 | Held without `content`: two characters with one domain get the same goal text. Failed with `content`, as recorded before | — |
+
+The expectations from reading in 13.4 were right for N4, N8 and S1 of N3 and N5; wrong in part for N1 and N2
+(the 0.3 cut-off was not foreseen) and for N7.
+
+### 14.2 What it shows
+
+1. **In arm S0 a written level reaches the prompt.** The goal list is ordered by it, the printed number rises
+   while the want is unmet, and a "met" event lowers it. This is the first place in either stage where a
+   candidate's number reaches something the model reads. It holds only because a goal with no `status` is
+   outside consolidation.
+2. **A weak want does not exist.** Under 0.3 there is no goal node. "Wants it less" and "does not have the
+   want" are the same thing to the pipeline.
+3. **Making the goal active hands it to a phase that has no place for the want.** `GoalPrioritizationPhase`
+   rewrites `priority` from urgency, feasibility, affect and importance. With none of those set a seeded goal
+   becomes 0.1, whatever its strength. An active goal with confidence under 0.4 goes dormant, and the seeder
+   writes confidence equal to strength: a weak want that is made active is switched off.
+4. **No number reaches appraisal (P5).** Salience is word overlap between the goal's name and the
+   observation. A stronger or more deprived want is exactly as salient as a weak, sated one.
+5. **Urgency has no clock for a standing want.** Written as `urgency` (S2), the level acts only at
+   consolidation passes, and a "met" event waits for the next pass.
+6. **Goal state is in the save point.** `priority`, `urgency` and `status` survive save, restore and fork.
+
+Printed numbers, corner point, for the record. S1, C2a, no "met" event, passes after ticks 4 and 8: the A goal
+prints 0.29 0.14 0.29 0.29 **0.05** 0.29 0.29 0.29 **0.05**. N7, tick 1: collaborative character, affiliation
+axis 0.264, seeded drive goal priority 0.7, printed 0.35; independent, 0.0, 0.3, 0.15.
+
+### 14.3 Scripts changed after a red result (R5)
+
+- The helper expected the printed number to be 0.3 × priority, a misreading of the config; the code uses 0.5.
+  With 0.3, N1 was red at 6 of 6. With the value read from the config, 4 of 6.
+- The prompt was read after the same step's level write, one tick early. Read straight after the tick, N3 in S0
+  went from 0 of 24 to 12 of 24 and N5 in S0 from 0 of 24 to 24 of 24 for the C2b family.
+
+Both are faults of the test scripts and both results are kept. No fixture, rate, clamp or threshold was changed.
+
+### 14.4 Under the rules
+
+No candidate passes and this stage selects none (13.5). What it settles is which gaps are real when run:
+
+| Gap | Seen | What a change would have to decide, with its own section, labels and predictions |
+|---|---|---|
+| A want under 0.3 has no goal | N1, N2 | whether a weak want is a goal with a low number or no goal. The cut-off is `unsourced` and not searched |
+| Three readers, three rules for a missing `status` | N1, N4 | one rule. Plain inconsistency; which rule is a design choice |
+| Consolidation's priority has no strength term and no time-unmet term | N3, N5 | whether lasting strength and deprivation enter the priority, and how. The existing four weights are themselves `unsourced` |
+| Dormancy reads confidence, and the seeder writes confidence = strength | N2 | whether "how sure" and "how much" should be one number. First principles says they are different things |
+| Salience ignores every number | N4 | whether a level scales relevance (P5; the appraisal source is a statement of theory, with no size) |
+| A met want's line vanishes | N5 | whether a sated want is absent from the prompt or present and low (B8, `ABS`: a surfeit "did not predict reduced desires") |
+| Road a against road c | N7 | not yet shown either way |
+
+### 14.5 What this does not establish
+
+- Nothing about people; no size.
+- That arm S0 is a design. It works by an accident of a missing property.
+- That any candidate form is right. C2a and C2b still differ only where no human finding seen separates them.
+- N7. The two roads were not both exercised.
+- The results rest on one fixture grid in which the weaker of two wants is often under 0.3.

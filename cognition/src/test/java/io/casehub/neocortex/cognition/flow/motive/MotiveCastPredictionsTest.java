@@ -22,6 +22,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@value #CAST}; facets drawn from {@code Random(20261214)}, residuals from {@code Random(20261215)}, each
  * member's event script from {@code Random(20261216)}. Also the numbers section 11.4 asks to be reported, not judged.
  */
+// An experiment, not a regression test: the grid takes minutes, more than the build's 300 s fork limit
+// leaves room for. Run one class at a time: mvn -o test -pl cognition -Dmotive.experiment=true -Dtest=MotiveCastPredictionsTest
+@org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "motive.experiment", matches = "true")
 class MotiveCastPredictionsTest {
 
     static final int CAST = 200, FACETS = 4;

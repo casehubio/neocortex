@@ -30,6 +30,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@code MindMapDriveSource}); with default wiring no node reaches the goal machinery at all. Steps are 61 minutes,
  * so every tick is outside the goal cooldown.
  */
+// An experiment, not a regression test: the grid takes minutes, more than the build's 300 s fork limit
+// leaves room for. Run one class at a time: mvn -o test -pl cognition -Dmotive.experiment=true -Dtest=MotiveGoalPredictionsTest
+@org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "motive.experiment", matches = "true")
 class MotiveGoalPredictionsTest {
 
     static final List<Grid> GRID = Grid.all();

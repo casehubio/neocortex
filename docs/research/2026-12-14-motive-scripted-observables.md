@@ -195,3 +195,136 @@ M1's strict per-tick rise is seen at the node (level ii); the prompt line has tw
   0.1364; C1 node 0.5, tick 8: 0.7677 vs 0.2364; C2a node 0.5: 0.7636 vs 0.2364; C2b(0.2) node 1.0: 1.0000 vs
   0.7364. Road b: with no node, COMPETENCE profile 0.5200 and `goal-b` proposed at 0.52. Road c: 0 goal
   nodes after the first tick of an agent with no profile (the cold-start seeder is not exercised here).
+
+## 6. Reader stage: observables
+
+Added 2026-12-14 for protocol section 13, from reading code only, before any code of this stage was compiled or
+run. Sections 1–5 above are unchanged. A prediction seen only in candidate state is "not observed in the
+pipeline".
+
+### 6.1 Where the tests live, and how the real seeder is reached
+
+- `cognition`'s own classpath has `memory-seeding` (`cognition/pom.xml`, compile dependency
+  `casehub-neocortex-memory-seeding`), so the tests stay in `cognition/src/test/.../flow/motive/`.
+- The harness's `EffectiveCognitiveDefaults.forTesting(clock)` has no profiles. `CognitionCore.tick` calls the
+  seeder before it passes the tick's descriptor to `updateBase`, and `CognitiveGraphColdStartSeeder.seed` returns
+  `NOTHING_TO_SEED` when the defaults carry no descriptor. So this stage registers a host bean
+  `EffectiveCognitiveDefaults.forTesting(clock, profiles…)` with one explicit `CognitiveDefaults` per agent: its
+  descriptor view (`EidosCognitiveProfileBridge.toDescriptorView`) and
+  `BehavioralDefaults.affinityProfile = AffinityProfile(seeded, null)`. Strength is read back from that profile
+  (`forAgentOrDefaults(...).affinityProfile().seeded()`); there is no fixture map.
+- The seeder is the real `CognitiveGraphColdStartSeeder` (five-argument constructor over the host's defaults,
+  stores and `CapsEngine`), registered as the host's `ColdStartSeeder` bean behind a delegate that builds it on
+  first use (the `CapsEngine` bean does not exist yet when host beans are registered). On the factory path the
+  factory's `coldStartEnabledConfig` field (a container sets it from `casehub.cognition.cold-start.enabled`,
+  default `true`; without a container it is `false`) is set to `true` by a test-scope accessor in the core
+  package. On the builder path the harness's builder call passes no seeder; the same accessor calls the core's
+  package-private `configureColdStart`. Nothing under `src/main` changes.
+- Two placeholder domains, `alpha` (motive A) and `bravo` (motive B): the seeder's text for an affinity with no
+  `content` and no `subdomain` is `"Explore and grow in " + domain`. Single letters would not survive the
+  salience tokeniser (words of four letters or more), which would decide N4 by construction.
+- Strengths: `hi = min(1, strength(0.5, c, 0.8) × r0)`, `lo = min(1, strength(0.5, c, 0.2) × r1)` with the
+  stage-one form and residual draws (`MotiveFixtures.strength`, `residuals(SEED, 1, 2)`; `r = 1` with the
+  residual off). P declares alpha = hi, bravo = lo; Q declares them swapped. P and Q have the same disposition
+  words and neutral facets, so only the declared strengths differ. C3's strength steps live in candidate state
+  (the profile is not rewritten).
+- One step = `FlowHost.step` with a 2-hour advance (`CognitiveGoalConfig.defaults()` has a one-hour surfacing
+  cooldown; a shorter step would leave the goal out of the prompt on most ticks by the cooldown, not by any
+  candidate), observation `"note: talk of alpha and bravo"` on every step for every agent, partner `mara`.
+  Cue and "met" are marks, as in stage one.
+- The goal carrier (`GoalCarrier`): after each step the candidate updates its state and the level of each
+  motive is written to the agent's own goal node with `source-affinity` = the domain and `agent-id` = the
+  agent: property `priority` (S0, S1) or `urgency` (S2). A motive with no such node gets no write. In S1 and S2
+  the host sets `status` = `active` on the agent's affinity goals right after the agent's first step (the nodes
+  do not exist before the first tick). **Tick 1 is therefore the seeder alone in every arm and for every
+  candidate; tick k ≥ 2 reads what was written after step k−1.**
+- A consolidation pass = the candidate's `atBoundary`, then one real
+  `GoalPrioritizationPhase(mindMap, clock)` (`beginTick`, `run`) per host. Only this phase is run, not the whole
+  consolidation pipeline.
+- Grid: the 24 points on the factory path; the builder path at the corner (c 0.5, fast, residual off, linear).
+
+### 6.2 What is read
+
+| Name | Class and member |
+|---|---|
+| concern list | the `SalienceContext.activeConcerns()` that `AppraisalTickParticipant.tick` passes to the `SalienceStrategy` (built by the private `buildActiveConcerns`). Read through a recording host `SalienceStrategy` bean that delegates to `EntityAwareSalienceStrategy(ConcernBasedSalienceStrategy)`, the composition `CognitionDefaultBeans.salienceStrategy` makes when a MindMap store is present |
+| salience map | `core.appraisalParticipant().currentConcernSalience(agent, tenant)`; key = the goal's name |
+| surfaced goals | `CognitiveGoalOrchestrator.currentState(agent, tenant).goals()` (the bean the core ticks): node name, node id, owner |
+| prompt goal list | the `Your current goals:` block of `EmergentGoalPromptSection`, from `MotiveAccess.render`: per line the text, the printed `[priority: n.nn]`, the `drive:` tag if any; order = line order |
+| goal node | properties `priority`, `urgency`, `status`, `importance` of the node found by `MindMapQuery … withType(GOAL).withPropertyFilter("agent-id", agent)` and `source-affinity` |
+| proposals (N7) | `core.goals().currentProposals(agent, tenant)`; `core.drives().currentDrives(agent, tenant).drives().get(AFFILIATION).intensity()` |
+| candidate state | `MotiveState` (clocks, levels, strength) |
+
+### 6.3 Observable per prediction and arm
+
+| # | Arm | Script | Required observation (asserted) | Level |
+|---|---|---|---|---|
+| N1 | S0, C0 | P alone, 6 steps, a consolidation pass after step 3; the 6 distinct (c, residual) profiles | every tick: both affinity goals are among the surfaced goals and in the prompt goal list, alpha's line above bravo's (alpha is P's stronger), printed number = `%.2f` of 0.3 × strength; no tick's concern list or salience map holds either goal text; node `priority` after the pass = the seeded string, and no `status` | reader outputs |
+| N2 | S0, S1 | P and Q, both cued every step, 4 steps, a pass after step 2 | tick 1: P's prompt lists alpha above bravo, Q's lists bravo above alpha. (Tick 1 is the seeder alone, see 6.1; ticks 2–4 are checked the same way and reported as "N2 later ticks", not as the prediction) | prompt goal list |
+| N2 | S2 | same | tick 3 (first tick after the first pass): same order requirement | prompt goal list |
+| N3 | S0, S1, S2 | one agent R: alpha = strength(0.5, c, 0.5) × r (the lower), bravo = 0.7 (stage one's M8 base). Two runs that differ only in alpha's starting clock: 0 (control) and 40 steps (raised). Both cued every step; passes after steps 4 and 8; "met" alpha on step 10; 12 steps | raised run: there is a tick t in 2..10 with alpha's line above bravo's, and alpha stays above on every tick from t to 10 (ticks 5 and 9 follow a pass); control run: alpha is not above bravo at t. Each miss is tagged: `FORM` when the candidate's own levels do not have the order, `READER` when the levels have it and the prompt does not, `ABSENT` when a line is missing | prompt goal list; candidate levels for the tag only |
+| N4 | S1, S2 | the N2 run | at ticks 3 and 4 (4 follows the pass), when the node of P's alpha goal carries a higher level (`priority` in S1, `urgency` in S2) than Q's: both are in the concern list and salience(P, alpha goal) > salience(Q, alpha goal). S0: reported only (whether the goal is a concern at all) | concern list, salience map |
+| N5 | S0, S1, S2 | P alone, both cued every step, passes after steps 4 and 8, 12 steps. Two runs: "met" alpha on step 6; no "met" | met run: alpha's printed number at tick 7 < at tick 6, and bravo's printed number at tick 7 equals bravo's at tick 7 of the no-met run. No-met run: alpha's printed number never falls from one tick to the next for ticks 2..12 (not required of C3 with the lowering sign). The change from tick 1 (seeded strength) to tick 2 (first candidate level) is reported, not judged. A missing line is tagged `ABSENT`, not counted as a lower number | prompt goal list |
+| N6 | S0, S1, S2 | P and Q, P also declares a third domain `zulu` (0.6); the aim `aim-g` registered for both by `registerGoals` (as M7). Steps 1–6, a pass after 4; `WorldJson` save and candidate snapshot; fresh host, restore; both continue to step 12 with passes after 8 and 12. Fork: two fresh hosts from the save, one with "met" alpha on step 7, steps 7–10 | restore: at every step 7..12 the goal nodes' `priority`, `urgency`, `status` (every goal node of P and Q), candidate state, prompt goal list, surfaced goals and salience map are equal in the two hosts; the number of goal nodes is equal right after the restore's first tick (the seeder must not seed again). Fork: bravo's and zulu's node properties and candidate clocks equal at every step; alpha's node differs after step 7 for levelled candidates and never for C1. Isolation, every step: no node among Q's surfaced goals is owned by P; `zulu` is in none of Q's concern texts, surfaced goal names, prompt; P's prompt shows zulu on some tick. Aim: the `aim-g` prompt line is equal for P and Q on every tick and present on some tick. No affinity (C0 and C1, S0 and S1): an agent with an empty affinity profile has no node with `source-affinity`, and no prompt line with "Explore and grow" | node properties, reader outputs, candidate state |
+| N7 | today's code | no declared affinity; two hosts, one disposition word changed (`socialOrient` collaborative → independent), a host `DriveGoalMapper` (stage one's `MAPPER`; without a mapper nothing is proposed, also reported), 3 steps | road a: the AFFILIATION intensity and the `goal-a` proposal and its prompt line; road c: `priority` of the seeded goal node with `source-drive` = affiliation and its prompt line. Required: exactly one of the two roads differs between the hosts | proposals, node, prompt |
+| N8 | today's code | two agents with different disposition words and facets, both declaring alpha at the same strength, no `content` | the two goal node names are equal, equal `"Explore and grow in alpha"`, and the two prompt lines are equal. Deliberate exception, marked in the test: a third agent with a `content` string — its line differs (expected to fail by construction) | node name, prompt |
+
+Expectations from 13.4 are not asserted. After the first run each test asserts what was seen; a prediction
+that did not hold is marked `// PREDICTION Nx FAILED: <required> / <seen>`.
+
+Known from reading, to be confirmed by the run: `GoalPrioritizationPhase.decay` sets an `active` goal whose
+node confidence is under 0.4 to `dormant`; the seeder gives an affinity goal confidence = strength, so a
+declared strength in [0.3, 0.4) made active (S1, S2) should leave the surfaced goals at the first pass.
+`CognitiveGoalOrchestrator.selectForSurfacing` skips a goal whose `priority` is under 0.1, so a level under 0.1
+written to `priority` removes the line.
+
+## 7. Reader stage: after the runs (added 2026-12-14, after section 6; nothing above was changed)
+
+### 7.1 Corrections to section 6 and changes to the scripts after a red result
+
+1. **Printed number.** Section 6.3 gives the printed number of a seeded goal as 0.3 × strength. That was a
+   misreading of the field order of `CognitiveGoalConfig`: the default `driveWeight` is 0.5, so the printed
+   number is `priority × 0.5`. The first run of N1 was red at 6 of 6 profiles for that reason alone (expected
+   0.15, printed 0.26 and the like). The helper now takes the factor from `CognitiveGoalConfig.defaults()`.
+   With the factor corrected N1 is 4 of 6 (7.2).
+2. **When the prompt is read.** In the first two runs `GoalCarrier.step` read the prompt after the candidate had
+   written the level of the same step, so the prompt recorded for tick k was the one a tick k+1 would print. The
+   prompt, the surfaced goals and the salience map are now read straight after the tick, before any write. Both
+   results are kept: before the change N3 in S0 was 0 of 24 for every candidate and N5 in S0 was 0 of 24 for
+   every candidate; after it N3 in S0 is 12 of 24 and N5 in S0 is 24 of 24 for C2b (7.2). N1, N4 and N6 gave the
+   same counts before and after; N2 at tick 1 gave the same counts.
+3. **One fork per class.** The two classes are run in separate invocations: together, with red assertions and
+   the two reruns, they passed the 300 s fork limit of the parent POM.
+
+No fixture, rate, clamp or threshold was changed.
+
+### 7.2 What was seen
+
+Grid: 24 points; candidates C1, C2a, C2b (β 0.2, 0.5) and C3 over each with both signs. The counts are in
+`cognition/src/test/resources/motive/reader-stage-observed.txt`, which the tests compare against.
+
+| | Arm | Seen |
+|---|---|---|
+| N1 | S0, C0 | Held at 4 of 6 profiles and at the builder corner. At 2 (residual on, c 0.5 and 1.0) the lower strength is under 0.3 and the seeder writes no goal node. Where it holds: printed in order of strength, not a concern, unchanged by a pass. |
+| N2 | S0, S1, tick 1 | 16 of 24 for every candidate; 8 have no goal node for the lower want. Tick 1 prints the seeded strength: no candidate value has been read yet. |
+| N2 | S2, after the first pass | 8 of 24 (C1, C2a, C3 over C2a); 6 of 24 (C2b, C3 over C2b: two clamp ties). 8: the lower goal is dormant after the pass. 8: no goal node. |
+| N3 | S0 | 12 of 24 for every candidate (all slow-rate points); at the fast rate both levels sit at the ceiling. |
+| N3 | S1 | 0 of 24. The tick after a pass prints both goals with one number: the phase rewrote `priority` from an `urgency` nothing wrote. |
+| N3 | S2 | 12 of 24; the order moves only at a pass. |
+| N4 | S0, S1, S2 | 0 of 24 for every candidate. S0: not a concern. S1, S2: equal salience at two levels, or the goal dormant or absent. |
+| N5 | S0 | C2b and C3 over it: 24 of 24 (C3[C2b(0.2),-]: 20). C2a and C3 over it: 0 of 24, the line is gone after "met" (level 0 is under the surfacing minimum). |
+| N5 | S1 | 0 of 24 except C3[C2b(0.5),-] 24 and C3[C2b(0.2),-] 20: the number falls at the tick after a pass with no "met" event. |
+| N5 | S2 | 0 of 24: "met" does not reach the printed number before the next pass. |
+| N6 | all | Restore, isolation, aim: 24 of 24 for every candidate in every arm; fork: 24 of 24. No affinity: no goal node, no line. |
+| N7 | today's code | In 3 ticks one road moves what is proposed or printed: the seeded drive goal (priority 0.7 against 0.3, printed 0.35 against 0.15). The affiliation axis level differs too (0.26 against 0.0) but is under the proposal threshold 0.4 for both, so there is no axis proposal to differ. |
+| N8 | today's code | Same text for two characters with the same domain; with `content` the authored words are the goal text and reach the prompt. |
+
+### 7.3 Confirmed, and not foreseen in section 6
+
+- Confirmed: an active seeded goal whose strength is under 0.4 is dormant after the first consolidation pass,
+  and a level under 0.1 written to `priority` removes the line.
+- Not foreseen: an affinity under 0.3 has no goal node at all. With the dormant band, 16 of the 24 grid points
+  have a lower want that is absent or (in S1, S2) dormant after the first pass.
+- Not foreseen: the seeder stamps its nodes with the wall clock, not the host's clock.
+- Not foreseen: the cold-start seeder runs before the first tick writes the base profile, so it needs the
+  descriptor registered with `EffectiveCognitiveDefaults` beforehand.
