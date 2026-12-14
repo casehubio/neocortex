@@ -97,6 +97,7 @@
                 <configuration>
                     <!-- llm-eval tests call a real LLM; run them with -Pllm-eval -->
                     <excludedGroups>llm-eval</excludedGroups>
+                    <forkedProcessTimeoutInSeconds>3600</forkedProcessTimeoutInSeconds>
                 </configuration>
             </plugin>
         </plugins>
