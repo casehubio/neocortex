@@ -899,3 +899,60 @@ No candidate passes and this stage selects none (13.5). What it settles is which
 - That any candidate form is right. C2a and C2b still differ only where no human finding seen separates them.
 - N7. The two roads were not both exercised.
 - The results rest on one fixture grid in which the weaker of two wants is often under 0.3.
+
+## 15. The goal status rule and the rest of the census, 2026-12-14
+
+Written before the code change and before any run. This is the first change to shipped code that follows
+from the motive work. It is an inconsistency fix, labelled `engineering choice`; it sets no number.
+
+### 15.1 What a survey of the code shows
+
+Every writer of goal nodes writes `status` except two: the cold-start seeder never does, and the biography goal
+handler does only when its entry has one. Readers, by what a missing `status` means to them:
+
+| Missing means active | Missing means not active |
+|---|---|
+| `CognitiveGoalOrchestrator` (surfacing, standing), `BehavioralPromptSection`, `ActionAppraisalObserver`, `GoalAffectPhase`, `HeuristicGoalAppraisal`, `GoalResolutionPhase` (blockers), `GoalCapability` (anything not abandoned or dormant) | `AppraisalTickParticipant` (concerns), `GoalRelevanceModulationFactor` (retrieval), `GoalPrioritizationPhase` (priority and decay) |
+
+### 15.2 The rule, and one reader it is not applied to yet
+
+**Rule.** A goal node with no `status` is active. It is what seven readers already do, and it is the only
+reading under which a goal a character was seeded with is a goal the character holds. One helper states it.
+
+It is applied to the two readers on the right that only read: appraisal concerns and retrieval relevance.
+
+**It is not applied to `GoalPrioritizationPhase` in this change, on purpose.** Section 14 showed what that phase
+does to a seeded want once it sees it: it replaces `priority` (which the seeder set to the want's strength)
+with a value that has no strength term, and it makes the goal dormant when confidence is under 0.4, where the
+seeder set confidence to the strength. Applying the rule there would replace every seeded want's strength with
+one common value at the first consolidation. That is swapping an `unsourced` value for a neutral one, which
+the provenance rule forbids. The phase keeps its literal test, with a comment naming this section, until the
+questions in 14.4 (strength and time unmet in priority; confidence standing in for strength) are settled.
+So after this change the rule holds everywhere except one phase, and the exception is recorded, not hidden.
+
+Also seen and not changed here: `GoalRelevanceModulationFactor` reads every goal in the tenant, whoever owns
+it. That belongs on the isolation open list.
+
+### 15.3 Predictions for the change
+
+| # | Prediction |
+|---|---|
+| T1 | A goal node owned by the agent with no `status` is in that agent's appraisal concern list. Before the change it is not |
+| T2 | A goal with `status` dormant, abandoned, completed, blocked or planned is not in the concern list, before and after. A goal with `status` active is, before and after |
+| T3 | The same three cases for retrieval relevance |
+| T4 | A consolidation pass leaves the `priority`, `status` and confidence of a seeded goal with no `status` unchanged, as before |
+| T5 | Reader stage, arm S0, re-run: the concern list is no longer empty; N4 still fails (salience equal at two levels of one want); the counts for N2, N3, N5 and N6 are the same as recorded. N1's clause "not in the concern list" now fails by design |
+| T6 | No other test in the affected modules needs its assertion changed. Any that does is listed, with what it asserted |
+
+### 15.4 The rest of the census (N7)
+
+In 14.1 only road c was exercised: the axis level stayed under the proposal threshold. The script is extended
+so that the affiliation axis is over the threshold for both characters, by events that leave affiliation unmet,
+with a host goal mapper present (road a proposes a goal only through a mapper or a formation strategy).
+
+| # | Required (R6) | Expectation from reading |
+|---|---|---|
+| N7b | Two characters that differ in one disposition word, same events. The wanting of that content that reaches the prompt differs by exactly one road | fails: the seeded drive goal (road c) and the axis proposal (road a) both differ, and both print |
+
+If N7b fails as expected, nothing is removed in this stage. R6's repair (remove one road, with the proof
+named) is then a decision with its own section.
