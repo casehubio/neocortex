@@ -71,7 +71,13 @@ class WorldSnapshotCompletenessTest {
             Map.entry("ExperienceConsolidationPhase.pendingSignals", "filled by a pass and drained by the scheduler after it; empty between passes, which is when a save point is taken"),
             Map.entry("RecurringThoughtPhase.cache", "recomputed for every agent at the start of each pass, before the phases after it read it"),
             Map.entry("RecurringThoughtPhase.pendingSignals", "filled by a pass and drained after it"),
-            Map.entry("RecurringThoughtPhase.pendingArtifacts", "filled by a pass and drained after it"));
+            Map.entry("RecurringThoughtPhase.pendingArtifacts", "filled by a pass and drained after it"),
+            Map.entry("BehavioralSynthesisPhase.lastNodesAdded", "per-pass outcome counter, zeroed at the start of each pass"),
+            Map.entry("BehavioralSynthesisPhase.lastNodesUpdated", "per-pass outcome counter, zeroed at the start of each pass"),
+            Map.entry("BehavioralSynthesisPhase.lastEdgesAdded", "per-pass outcome counter, zeroed at the start of each pass"),
+            Map.entry("ExperienceConsolidationPhase.lastNodesAdded", "per-pass outcome counter, zeroed at the start of each pass"),
+            Map.entry("ExperienceConsolidationPhase.lastNodesUpdated", "per-pass outcome counter, zeroed at the start of each pass"),
+            Map.entry("ExperienceConsolidationPhase.lastEdgesAdded", "per-pass outcome counter, zeroed at the start of each pass"));
 
     static final Map<String, String> NOT_SAVED = Map.ofEntries(
             Map.entry("CognitionCore.moodSuccess", "metrics counter"), Map.entry("CognitionCore.moodSkipped", "metrics counter"),
