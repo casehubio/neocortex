@@ -8,6 +8,7 @@ public final class TemplateTextGenerator implements SeedTextGenerator {
 
     private record Template(String memory, String belief) {}
 
+    // PROVENANCE(seed.template.wording): unsourced — twenty fixed memory and belief wordings, keyed by category or seed domain and attractor; register.
     private static final Map<String, Template> TEMPLATES = Map.ofEntries(
             Map.entry("relationship:approach", new Template(
                     "I find myself drawn to new people readily. There's something about connection that feels natural and worth pursuing.",
@@ -71,6 +72,7 @@ public final class TemplateTextGenerator implements SeedTextGenerator {
                     "Distance from danger is the most reliable form of safety."))
     );
 
+    // PROVENANCE(seed.template.fallback): unsourced — generic memory and belief used when no template matches; register.
     private static final Template FALLBACK = new Template(
             "I've come to understand something about how I respond in certain situations. It's a pattern I've noticed about myself over time.",
             "Self-awareness of one's own patterns is the foundation of growth.");

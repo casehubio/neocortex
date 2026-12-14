@@ -16,6 +16,10 @@ public record GenerationConfig(
             throw new IllegalArgumentException("maxSeedMemories must be >= 1");
     }
 
+    // PROVENANCE(seed.config.attractorStrengthThreshold): unsourced — 0.15: under this strength a situation leaves no seed memory or belief; register.
+    // PROVENANCE(seed.config.behaviouralThreshold): unsourced — 0.3: at or above this strength a unit also gets a behavioural node; register.
+    // PROVENANCE(seed.config.maxSeedMemories): engineering choice — 24: cap on the number of seed units; register.
+    // PROVENANCE(seed.config.switches): engineering choice — true, true: affect trajectory and drive goals are written unless switched off; register.
     public static GenerationConfig defaults() {
         return new GenerationConfig(0.15, 0.3, 24, true, true);
     }

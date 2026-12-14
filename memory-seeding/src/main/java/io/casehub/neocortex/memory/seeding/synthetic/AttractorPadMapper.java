@@ -23,12 +23,16 @@ public final class AttractorPadMapper {
 
     public static PadValues derive(String dominantAttractor, Map<String, Double> competitionOutcomes,
                                    MoodBaseline baseline) {
+        // PROVENANCE(seed.pad.pleasure): unsourced — pleasure +0.3 for the listed attractors, -0.3 for all others; design values; register.
         double p = POSITIVE_PLEASURE.contains(dominantAttractor) ? 0.3 : -0.3;
+        // PROVENANCE(seed.pad.arousal): unsourced — arousal 0.5 / 0.2 / -0.2 by attractor set; design values; register.
         double a = HIGH_AROUSAL.contains(dominantAttractor) ? 0.5
                 : LOW_AROUSAL.contains(dominantAttractor) ? -0.2 : 0.2;
+        // PROVENANCE(seed.pad.dominance): unsourced — dominance 0.4 / 0 / -0.4 by attractor set; design values; register.
         double d = HIGH_DOMINANCE.contains(dominantAttractor) ? 0.4
                 : LOW_DOMINANCE.contains(dominantAttractor) ? -0.4 : 0.0;
 
+        // PROVENANCE(seed.pad.baselineOffset): unsourced — attractor values are added to the mood baseline and clamped to [-1, 1]; register.
         return new PadValues(
                 clamp(p + baseline.pleasure()),
                 clamp(a + baseline.arousal()),

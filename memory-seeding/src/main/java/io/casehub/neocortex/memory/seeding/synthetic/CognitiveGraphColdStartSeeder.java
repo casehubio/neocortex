@@ -85,6 +85,7 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
                 false);
     }
 
+    // PROVENANCE(seed.coldStart.skipWhenAnyExperience): engineering choice — no seeding when the agent already has any experience memory; register.
     private static boolean hasExistingContent(String agentId, String tenantId,
                                                CaseMemoryStore store) {
         var memories = store.query(

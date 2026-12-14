@@ -12,6 +12,7 @@ import java.util.TreeMap;
 
 public final class SituationDeriver {
 
+    // PROVENANCE(seed.situation.categoryToDomain): unsourced — category to seed domain; the domain is the second template lookup key; register.
     private static final Map<String, String> CATEGORY_TO_DOMAIN = Map.of(
             "relationship", "relationship",
             "threat", "experience",
@@ -25,6 +26,7 @@ public final class SituationDeriver {
 
     private SituationDeriver() {}
 
+    // PROVENANCE(seed.situation.selection): unsourced — which situations are seeded: first and last input node by id in each category; register.
     public static List<ArchetypalSituation> derive(CapsTopology topology) {
         var byCategory = new TreeMap<String, List<CapsNode>>();
         topology.nodes().forEach((id, node) -> {
@@ -48,6 +50,7 @@ public final class SituationDeriver {
         return List.copyOf(result);
     }
 
+    // PROVENANCE(seed.situation.activationLevel): unsourced — each situation is presented at activation 0.7; design value; register.
     private static ArchetypalSituation toSituation(CapsNode node, String category) {
         return new ArchetypalSituation(
                 node.id(),

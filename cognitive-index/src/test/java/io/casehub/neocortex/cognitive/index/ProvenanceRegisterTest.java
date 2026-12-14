@@ -30,7 +30,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * <ol>
  *   <li>every {@code PROVENANCE(<key>)} comment in the main sources of the cognitive modules
  *       ({@code cognitive-api}, {@code cognitive-index}, {@code cognition}, {@code mindmap-intelligence},
- *       {@code caps-engine}); the key is the text between the brackets, joined into one line when the comment
+ *       {@code caps-engine}) and of {@code memory-seeding} (the cold-start seeding path; read by path, there is no
+ *       Maven dependency on it); the key is the text between the brackets, joined into one line when the comment
  *       wraps;</li>
  *   <li>every term id in the census of {@code CognitiveDerivationEngine}
  *       ({@code docs/research/2026-12-13-personality-terms-evidence-2.md}, section 3). An id with braces stands for
@@ -60,7 +61,7 @@ class ProvenanceRegisterTest {
     static final List<String> SEEN = List.of("full text", "abstract", "record only", "not recorded");
     static final List<String> SEARCH_HOW = List.of("browser", "metadata only", "not searched");
     static final List<String> MODULES = List.of("cognitive-api", "cognitive-index", "cognition",
-            "mindmap-intelligence", "caps-engine");
+            "mindmap-intelligence", "caps-engine", "memory-seeding");
     static final String REGISTER = "docs/research/provenance-register.yaml";
     static final String CENSUS = "docs/research/2026-12-13-personality-terms-evidence-2.md";
     static final String ENGINE = "CognitiveDerivationEngine";
@@ -226,8 +227,15 @@ class ProvenanceRegisterTest {
         Set<String> marked = new LinkedHashSet<>();
         markers.forEach(m -> marked.add(m.key()));
         Map<String, Path> classFiles = new LinkedHashMap<>();
+        // The checked modules come first, so that a class name used twice in the repository (GenerationConfig)
+        // resolves to the class that carries the comment, whatever order the directory listing has.
+        List<Path> moduleDirs = new ArrayList<>();
+        MODULES.forEach(m -> moduleDirs.add(root.resolve(m)));
         try (Stream<Path> modules = Files.list(root)) {
-            for (Path module : modules.filter(p -> Files.isDirectory(p.resolve("src/main/java"))).toList()) {
+            modules.sorted().filter(p -> !moduleDirs.contains(p)).forEach(moduleDirs::add);
+        }
+        {
+            for (Path module : moduleDirs.stream().filter(p -> Files.isDirectory(p.resolve("src/main/java"))).toList()) {
                 try (Stream<Path> files = Files.walk(module.resolve("src/main/java"))) {
                     files.filter(p -> p.toString().endsWith(".java"))
                          .forEach(p -> classFiles.putIfAbsent(p.getFileName().toString().replace(".java", ""), p));

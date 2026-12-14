@@ -31,6 +31,7 @@ public final class SeedContentPlanner {
             var inputActivations = Map.of(situation.inputNodeId(), situation.activationLevel());
             SettlingResult result = engine.settle(state, inputActivations);
 
+            // PROVENANCE(seed.plan.dominantAttractor): unsourced — only the strongest attractor of a settling becomes seed content; register.
             var dominant = result.attractors().stream()
                     .max(Comparator.comparingDouble(CapsAttractor::strength))
                     .orElse(null);
@@ -61,6 +62,7 @@ public final class SeedContentPlanner {
         return List.copyOf(units);
     }
 
+    // PROVENANCE(seed.plan.competitionOutcomes): engineering choice — winner per competition group; stored on the unit, read by nothing yet (unfinished wiring); register.
     private static Map<String, Double> resolveCompetitionOutcomes(
             Map<String, Double> activations, List<CompetitionGroup> groups) {
         var outcomes = new LinkedHashMap<String, Double>();
@@ -81,6 +83,7 @@ public final class SeedContentPlanner {
         return outcomes;
     }
 
+    // PROVENANCE(seed.plan.actionTendency): unsourced — attractor to action tendency; unlisted attractors give approach; register.
     static String mapActionTendency(String attractor) {
         return switch (attractor) {
             case "approach", "cautious_approach" -> "approach";

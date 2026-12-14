@@ -564,7 +564,11 @@ to its `main`; merging it is the owner's call (ten of the app's fast tests fail,
   same section).
 
 **Provenance register (2026-12-13; commit `74767ca`).** `docs/research/provenance-register.yaml` holds one entry per
-labelled term (247 entries at this commit; one has `status: removed`, kept with its proof). `ProvenanceRegisterTest`
+labelled term (247 entries at this commit; one has `status: removed`, kept with its proof). On 2026-12-14 the
+cold-start seeding path (`memory-seeding`, package `synthetic`) was added: 36 entries, 31 unsourced and not searched,
+5 engineering choice. The register now has 283 entries: 206 unsourced (109 of them not searched), 44 published
+finding, 22 contested, 9 engineering choice, 1 published model, 1 removed. `ProvenanceRegisterTest` reads the
+`PROVENANCE` comments of `memory-seeding` as well as the five cognitive modules. `ProvenanceRegisterTest`
 (cognitive-index) fails the build when a personality derivation term has no entry or an entry lacks what its label
 must record. The rule and the resolution process are in `CLAUDE.md`.
 

@@ -12,6 +12,7 @@ import java.util.Map;
 
 public final class CognitiveGraphGenerator {
 
+    // PROVENANCE(seed.neutralBaseline): unsourced — resting mood (0, 0, 0) when the defaults carry none; register.
     private static final MoodBaseline NEUTRAL_BASELINE = new MoodBaseline(0, 0, 0);
 
     public GenerationResult generate(GenerationRequest request) {
@@ -62,25 +63,30 @@ public final class CognitiveGraphGenerator {
         );
     }
 
+    // PROVENANCE(seed.driveIntensity.unknownAxisValue): unsourced — an axis value not named below gives 0.5; three of five axes are read, no facet; register.
     static Map<String, Double> deriveDriveIntensities(DispositionAxes axes) {
         var drives = new LinkedHashMap<String, Double>();
+        // PROVENANCE(seed.driveIntensity.curiosity.riskAppetite): unsourced — risk appetite sets the seeded curiosity intensity (0.7 / 0.5 / 0.3); design values; register.
         drives.put("curiosity", switch (axes.riskAppetite()) {
             case "bold" -> 0.7;
             case "measured" -> 0.5;
             case "conservative" -> 0.3;
             default -> 0.5;
         });
+        // PROVENANCE(seed.driveIntensity.competence.riskAppetite): unsourced — risk appetite sets the seeded competence intensity (0.6 / 0.5 / 0.5); design values; register.
         drives.put("competence", switch (axes.riskAppetite()) {
             case "bold" -> 0.6;
             case "measured" -> 0.5;
             case "conservative" -> 0.5;
             default -> 0.5;
         });
+        // PROVENANCE(seed.driveIntensity.affiliation.socialOrient): unsourced — social orient sets the seeded affiliation intensity (0.7 / 0.3); design values; register.
         drives.put("affiliation", switch (axes.socialOrient()) {
             case "collaborative", "facilitative" -> 0.7;
             case "independent" -> 0.3;
             default -> 0.5;
         });
+        // PROVENANCE(seed.driveIntensity.autonomy.autonomy): unsourced — autonomy axis sets the seeded autonomy intensity (0.8 / 0.5 / 0.2); design values; register.
         drives.put("autonomy", switch (axes.autonomy()) {
             case "autonomous" -> 0.8;
             case "semi-autonomous" -> 0.5;

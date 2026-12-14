@@ -20,6 +20,7 @@ import java.util.Set;
 
 public final class SyntheticGraphWriter {
 
+    // PROVENANCE(seed.idempotencyMarker): engineering choice — the marker stamped on seeded content; the generator skips an agent that has it; register.
     static final String PROVENANCE = "cognitive-seeding";
 
     private SyntheticGraphWriter() {}
@@ -71,6 +72,7 @@ public final class SyntheticGraphWriter {
 
     private static void writeFormativeMemory(String agentId, String tenantId,
                                              SeedContentUnit unit, CaseMemoryStore store) {
+        // PROVENANCE(seed.memory.confidenceAndSalience): unsourced — seed memory: confidence 0.8, salience multiplier 1.0; design values; register.
         var event = new FormativeExperience(
                 agentId, tenantId, null, null,
                 Instant.now(),
@@ -88,6 +90,7 @@ public final class SyntheticGraphWriter {
     private static void writeCognitiveNode(String agentId, String tenantId,
                                            SeedContentUnit unit, MindMapStore store,
                                            String subgraphId) {
+        // PROVENANCE(seed.belief.confidence): unsourced — seed belief: stated confidence 0.8; design value; register.
         var node = NodeInput.of(unit.beliefText(), subgraphId)
                 .withProvenance(PROVENANCE)
                 .withConfidence(Confidence.stated(0.8, Instant.now()))
@@ -104,6 +107,7 @@ public final class SyntheticGraphWriter {
     private static void writeBehaviouralNode(String agentId, String tenantId,
                                              SeedContentUnit unit, MindMapStore store,
                                              String subgraphId) {
+        // PROVENANCE(seed.behavioural.confidence): unsourced — behavioural node: confidence = attractor strength; register.
         var node = NodeInput.of(unit.dominantAttractor() + " (" + unit.category() + ")", subgraphId)
                 .withProvenance(PROVENANCE)
                 .withTraits(Set.of("CapsGenerated"))
@@ -123,8 +127,10 @@ public final class SyntheticGraphWriter {
                                              MoodBaseline baseline,
                                              List<SeedContentUnit> units,
                                              CaseMemoryStore store) {
+        // PROVENANCE(seed.affectTrajectory.shape): unsourced — six daily mood points, 7 to 2 days back; sine and cosine shapes with weights 0.5 / 0.3 / 0.4; register.
         int count = 6;
         Instant now = Instant.now();
+        // PROVENANCE(seed.affectTrajectory.size): unsourced — swing size = min(0.2, 0.3 x strongest attractor strength); 0.1 is never reached; register.
         double maxPerturbation = 0.1;
         if (!units.isEmpty()) {
             var strongest = units.stream()
@@ -153,6 +159,7 @@ public final class SyntheticGraphWriter {
         return count;
     }
 
+    // PROVENANCE(seed.driveGoal.text): unsourced — fixed goal wording per drive; the same for every character; register.
     private static final Map<String, String> DRIVE_GOAL_TEXT = Map.of(
             "curiosity", "Understand new things — explore what I don't yet know",
             "competence", "Be effective at what I do — build and demonstrate capability",
@@ -160,6 +167,7 @@ public final class SyntheticGraphWriter {
             "autonomy", "Direct my own path — make choices that reflect my values"
     );
 
+    // PROVENANCE(seed.driveGoal.horizon): unsourced — every drive goal has horizon "ongoing"; register.
     private static final Map<String, String> DRIVE_HORIZON = Map.of(
             "curiosity", "ongoing",
             "competence", "ongoing",
@@ -175,7 +183,9 @@ public final class SyntheticGraphWriter {
         for (var entry : new java.util.TreeMap<>(driveIntensities).entrySet()) {
             String drive = entry.getKey();
             double intensity = entry.getValue();
+            // PROVENANCE(seed.driveGoal.threshold): unsourced — 0.3: a drive under this intensity gets no goal; design value; register.
             if (intensity < 0.3) continue;
+            // PROVENANCE(seed.driveGoal.confidenceAndPriority): unsourced — drive goal: confidence and priority = drive intensity; register.
             String text = DRIVE_GOAL_TEXT.getOrDefault(drive, "Pursue " + drive);
             var node = NodeInput.of(text, goalSubgraphId)
                     .withProvenance(PROVENANCE)
@@ -198,7 +208,9 @@ public final class SyntheticGraphWriter {
         String goalSubgraphId = ensureSubgraph(store, tenantId, SubgraphTypes.GOAL);
         int count = 0;
         for (var affinity : affinities.seeded()) {
+            // PROVENANCE(seed.affinityGoal.threshold): unsourced — 0.3: an affinity under this strength gets no goal; design value; register.
             if (affinity.strength() < 0.3) continue;
+            // PROVENANCE(seed.affinityGoal.text): unsourced — affinity goal wording: authored content, else two fixed phrases; register.
             String text;
             if (affinity.content() != null) {
                 text = affinity.content();
@@ -212,6 +224,7 @@ public final class SyntheticGraphWriter {
             if (affinity.subdomain() != null) {
                 props.put("affinity-subdomain", affinity.subdomain());
             }
+            // PROVENANCE(seed.affinityGoal.confidencePriorityHorizon): unsourced — affinity goal: confidence and priority = affinity strength; horizon "ongoing"; register.
             props.put("priority", String.valueOf(affinity.strength()));
             props.put("horizon", "ongoing");
             props.put("agent-id", agentId);
