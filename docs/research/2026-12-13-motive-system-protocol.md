@@ -1009,3 +1009,92 @@ Also seen: the one word changes more in the seeder than this goal (13 nodes and 
   the lasting side. That is an argument to write out with predictions, not a result.
 - Nothing here selects a candidate or sets a size.
 - The experiment classes outgrew one fork: the safety class is now run by method, one arm at a time.
+
+## 17. Which road goes, 2026-12-14: the two roads, criteria and predictions
+
+Written before any run for this section. No shipped code changes in it. It follows 16.2 and R6.
+
+### 17.1 What each road is (read in the code)
+
+| | Road a | Road c |
+|---|---|---|
+| Where | `DriveComposer.personalityDelta` | `CognitiveGraphGenerator.deriveDriveIntensities` |
+| Form | an additive constant inside the level: `level = raw + tanh(mood + sign × weight × strength + …)`, clamped | a table from a disposition word to a number (0.7 / 0.5 / 0.3 and the like), written once as the `priority` of a seeded goal with fixed text |
+| Moves with what happens | yes: `raw` rises with time unmet, and the constant shifts the whole curve | no: nothing rewrites it (T4) |
+| Reaches the prompt as | a proposed goal line, once the level passes the proposal threshold and a host mapper or formation strategy names a goal | a standing goal line, from tick 1 |
+| Provenance today | no register entry and no label in the code (this answers O12 for road a) | four `seed.driveIntensity.*` entries, `unsourced`, not searched |
+| Disposition word read, per want | curiosity: risk appetite. competence: **rule following**. affiliation: social orientation. autonomy: autonomy | curiosity: risk appetite. competence: **risk appetite**. affiliation: social orientation. autonomy: autonomy |
+
+So for curiosity, affiliation and autonomy one word acts by both roads. For competence the two roads read
+different words: that is not double action but two unrelated derivations of one want, which is its own
+inconsistency. It is recorded here and not settled.
+
+### 17.2 What the sources held say
+
+- The one model seen in full that has both a lasting and a momentary side puts individual differences in
+  "the baseline activation of the specific goals" and in sensitivities (Read et al. 2018, `FT`; reading note,
+  O4). A constant added to a momentary level is that form. So road a has the *form* of a lasting difference
+  acting on the momentary level. That model is, by its authors' account, a plausible model and not fitted;
+  it gives no size.
+- People differ in which motives are "chronically prioritized", and cue effects "dynamically interact with …
+  recent deprivation or satisfaction" (Kenrick et al. 2010, `FT`, theory paper; B5). So the lasting difference
+  must bear on the quantity that deprivation moves.
+- No source seen says a trait sets a second, fixed number for the same want beside its effect on the level.
+- No source seen gives a size for either road, or a direction for these disposition words. Both stay
+  `unsourced` in size whatever is decided.
+
+### 17.3 The argument (`first principles`)
+
+One lasting difference between two characters should be computed once and read where it is needed. Today it
+is computed twice by two unrelated rules, and both results print. R6 says remove one. Which:
+
+1. The surviving road must be the one that moves with what happens. The system exists to make urgency rise
+   when a want goes unmet. A trait that acts only on a number that never moves cannot make one character more
+   urgent than another. Road a acts on the moving quantity; road c does not.
+2. Road a has the form of the one published model seen; road c has no model behind it.
+3. Removing road a would leave every character's level rising identically with time unmet. That is itself a
+   claim (people do not differ in the level), and B5 speaks against it in direction.
+
+So the expectation is that **road c's derivation goes**: the seeded drive goals stop taking their number from
+a disposition word. What they take instead matters. Not writing them would leave the four wants with no
+standing goal in an assembly with no mapper. Writing them all at the table's own default (0.5, the value it
+already gives an unnamed word) adds no new number. A fuller repair is also on the table and is a build, not a
+removal: one line per want, with the seeded goal carrying the axis level as its number (the carrier of the
+reader stage). All three are run below. The run can show which repairs make the census pass and what each
+costs. It cannot show that the argument above is true of people.
+
+### 17.4 Repairs emulated in test scope
+
+No shipped code changes. Each repair is emulated on the census script of 16.2 (two characters, one word apart,
+no declared affinity, real seeder, host mapper, two exchanges then six ticks alone), on both assembly paths.
+
+| Repair | Emulation |
+|---|---|
+| R0 | today's code (the result of 16.2) |
+| Ra — remove road a | `personalityModulationStrength` set to 0 in the drive config |
+| Rc — remove road c's derivation | after seeding, the test host sets each seeded drive goal's `priority` to 0.5; where the table gave no goal (a value under the goal threshold), the result notes it |
+| Ru — one line per want | as Rc, no mapper line for the want, and after each tick the test host writes the axis level to the seeded drive goal's `priority` |
+
+### 17.5 Predictions
+
+| # | Required of a repair | Expectation: Ra | Rc | Ru |
+|---|---|---|---|---|
+| Q1 | At every tick the two characters' printed affiliation lines differ by at most one road | holds | holds | holds |
+| Q2 | At some tick a printed affiliation number differs between the characters (the trait is not erased) | holds | holds from the tick a proposal appears; before it, nothing differs | holds |
+| Q3 | The number that differs is one that changes for a character while it is alone (ticks 3 to 8) | **fails**: the only difference is the fixed seeded number | holds | holds |
+| Q4 | The same for curiosity and autonomy, with their own word changed (the census of 16.2 covered affiliation only). Run for R0 first: both roads must be seen to differ, or the double action is not shown for that want | unknown: needs events that raise those axes | | |
+| Q5 | Save, restore and fork under the repair give equal printed lines at every tick (safety) | holds | holds | holds |
+
+Reported, not judged: the number of prompt lines for the one want under each repair (expected two, two, one);
+the tick at which the proposal first appears for each character; for competence, the two different words under
+R0.
+
+### 17.6 Decision rule
+
+- A repair is eligible only if Q1, Q2, Q3 and Q5 hold.
+- Among eligible repairs the removal with no new number and no new wiring is taken as R6's repair. A repair
+  that needs new wiring (Ru) is recorded as a design to be built under its own section, not selected here.
+- If the expectation about Ra is wrong (Q3 holds for it), the argument in 17.3 point 1 is wrong and nothing is
+  selected.
+- Nothing is removed from shipped code in this section. Removal needs the owner's word, the proof named in the
+  commit, and the entry kept in the register.
