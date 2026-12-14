@@ -238,6 +238,28 @@ class AppraisalTickParticipantTest {
         assertThat(salience.get("scheming")).isGreaterThan(0.0);
     }
 
+    /** Protocol section 15.3, T1 and T2: a goal with no status is a concern; a goal with any other status is not. */
+    @Test
+    void aGoalWithNoStatusIsAConcernAndAGoalThatIsNotActiveIsNot() {
+        var store = new InMemoryMindMapStore();
+        var goalSgId = store.createSubgraph(new SubgraphInput("Goals", SubgraphTypes.GOAL, null), "t1");
+        store.addNode(NodeInput.of("protect Clara from danger", goalSgId)
+                               .withProperties(Map.of("agent-id", "a1")), "t1");
+        for (String status : java.util.List.of("dormant", "abandoned", "completed", "blocked", "planned")) {
+            store.addNode(NodeInput.of("keep Clara from danger " + status, goalSgId)
+                                   .withProperties(Map.of("status", status, "agent-id", "a1")), "t1");
+        }
+
+        var config = CognitionConfig.none().with("appraisal", true).with("salience", true);
+        var participant = new AppraisalTickParticipant(
+                new ConcernBasedSalienceStrategy(), appraisalStrategy, driveOrchestrator,
+                moodOrchestrator, null, config, store);
+
+        participant.tick(contextWithObservation("Clara is in terrible danger"));
+
+        assertThat(participant.currentConcernSalience("a1", "t1")).containsOnlyKeys("protect Clara from danger");
+    }
+
     @Test
     void concernSalienceIncludesActiveGoals() {
         var store = new InMemoryMindMapStore();

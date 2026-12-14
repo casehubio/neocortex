@@ -164,6 +164,11 @@ class MotiveReaderPredictionsTest {
         for (String d : List.of(ALPHA, BRAVO)) {
             if (seeded.get(d) == null) {return "NOGOAL: no goal node for " + d + " (strengths " + s[0] + ", " + s[1] + "; seed log " + r.carrier().seedLog + ")";}
         }
+        // Since the goal status rule (protocol 15.2) a seeded goal with no status is an appraisal concern, so N1's
+        // clause "not in the concern list" fails by design (T5). That clause and its salience-map twin are tagged
+        // CONCERN and SALIENCE (first tick seen) and no longer end the check, so the other clauses of N1 are still
+        // judged: any other miss is tagged MISS as before.
+        String concern = null, salience = null;
         for (int k = 1; k <= 6; k++) {
             Seen t = r.at("P", k);
             for (int i = 0; i < 2; i++) {
@@ -171,8 +176,8 @@ class MotiveReaderPredictionsTest {
                 if (!t.surfaced().contains(goalText(d))) {return "MISS: tick " + k + ": " + d + " goal not surfaced (" + t.surfaced() + ")";}
                 if (t.number(d) == null) {return "MISS: tick " + k + ": " + d + " goal not in the prompt list " + t.prompt();}
                 if (!fmt(s[i]).equals(String.format("%.2f", t.number(d)))) {return "MISS: tick " + k + ": " + d + " printed " + t.number(d) + ", (1 - driveWeight) x strength is " + fmt(s[i]);}
-                if (t.concern(d)) {return "MISS: tick " + k + ": " + d + " goal is an appraisal concern";}
-                if (t.salience().containsKey(goalText(d))) {return "MISS: tick " + k + ": " + d + " goal has a salience entry";}
+                if (concern == null && t.concern(d)) {concern = "CONCERN: tick " + k + ": " + d + " goal is an appraisal concern";}
+                if (salience == null && t.salience().containsKey(goalText(d))) {salience = "SALIENCE: tick " + k + ": " + d + " goal has a salience entry " + t.salience().get(goalText(d));}
                 var node = t.node().get(d);
                 if (!String.valueOf(s[i]).equals(node.get("priority"))) {return "MISS: tick " + k + ": " + d + " priority is " + node.get("priority") + ", seeded " + s[i];}
                 if (node.get("status") != null) {return "MISS: tick " + k + ": " + d + " has status " + node.get("status");}
@@ -180,6 +185,7 @@ class MotiveReaderPredictionsTest {
             if (!Boolean.TRUE.equals(t.above(ALPHA, BRAVO))) {return "MISS: tick " + k + ": the stronger want's goal is not above the other " + t.prompt();}
             if (t.concerns() == null) {return "MISS: tick " + k + ": no appraisal call was seen";}
         }
+        if (concern != null || salience != null) {return concern == null ? salience : salience == null ? concern : concern + " ;; " + salience;}
         return null;
     }
 
@@ -200,8 +206,56 @@ class MotiveReaderPredictionsTest {
         var lines = concat(sum("N1|S0", v, List.of(C0)), sum("N1|S0 builder", b, List.of(C0)));
         // PREDICTION N1 FAILED (2 of the 6 profiles): a seeded affinity goal is surfaced and printed / with the
         // residual on at c = 0.5 and c = 1.0 the lower declared strength is under 0.3 (0.293, 0.241) and
-        // SyntheticGraphWriter.writeAffinityGoals writes no goal node for it. At the other 4 profiles N1 holds.
+        // SyntheticGraphWriter.writeAffinityGoals writes no goal node for it.
+        // PREDICTION N1 FAILED (the other 4 profiles and the builder corner, since the goal status rule of protocol
+        // 15.2; by design, T5): it is not in the appraisal concern list / from tick 1 both seeded goals are in the
+        // concern list and have a salience entry (0.33 each): AppraisalTickParticipant.buildActiveConcerns now counts
+        // a goal with no status as active. Before that change this clause held at these 4 profiles (recorded
+        // "held 4/6"). The other clauses of N1 still hold there: surfaced, printed in order of strength with
+        // (1 - driveWeight) x strength, priority as seeded and no status at every tick, the pass after step 3 included.
         same(lines, recorded("N1"));
+    }
+
+    // ------------------------------------------------------------------ T4 (protocol 15.3)
+
+    /** Every goal node of the agent: name to priority, status and confidence. */
+    static Map<String, String> goalState(GoalCarrier carrier, String agent) {
+        var out = new java.util.TreeMap<String, String>();
+        for (var n : carrier.goalNodes(agent)) {
+            out.put(n.name(), "priority=" + n.properties().get("priority") + " status=" + n.properties().get("status") + " confidence=" + n.confidence());
+        }
+        return out;
+    }
+
+    /**
+     * T4: a consolidation pass leaves the priority, status and confidence of a seeded goal with no status unchanged.
+     * The control shows the pass is live: the same goal, once the host gives it status active, is rewritten.
+     */
+    @Test
+    void t4_consolidationPassLeavesANoStatusSeededGoalUnchanged() {
+        for (FlowHost.Path path : FlowHost.Path.values()) {
+            double[] s = strengths(CORNER);
+            var carrier = GoalCarrier.create(path, C0.at(CORNER), Arm.S0, List.of(agent("P", s[0], s[1])), null);
+            carrier.step("P", BOTH);
+            var seeded = goalState(carrier, "P");
+            report("T4 " + path + " seeded goals before any pass", seeded);
+            assertThat(seeded).containsKeys(goalText(ALPHA), goalText(BRAVO));
+            assertThat(seeded.values()).allSatisfy(v -> assertThat(v).contains(" status=null "));
+            assertThat(seeded.get(goalText(ALPHA))).startsWith("priority=" + s[0] + " ");
+            carrier.pass();
+            assertThat(goalState(carrier, "P")).as("after the first pass").isEqualTo(seeded);
+            carrier.step("P", BOTH);
+            carrier.pass();
+            assertThat(goalState(carrier, "P")).as("after a tick and a second pass").isEqualTo(seeded);
+            // Control: the phase does act on a goal it sees.
+            var alpha = carrier.affinityGoal("P", ALPHA);
+            carrier.host.mindMap.updateNode(alpha.id(), io.casehub.neocortex.mindmap.NodeUpdate.empty().withPropertiesToSet(Map.of("status", "active")), FlowHost.TENANT);
+            carrier.pass();
+            var after = goalState(carrier, "P");
+            report("T4 " + path + " control, alpha made active, after a pass", after.get(goalText(ALPHA)));
+            assertThat(after.get(goalText(ALPHA))).doesNotStartWith("priority=" + s[0] + " ");
+            assertThat(after.get(goalText(BRAVO))).isEqualTo(seeded.get(goalText(BRAVO)));
+        }
     }
 
     // ------------------------------------------------------------------ N2 (and N4 from the same run)
@@ -311,9 +365,12 @@ class MotiveReaderPredictionsTest {
         var lines = new ArrayList<String>();
         N4.forEach((key, v) -> lines.addAll(sum("N4|" + key, v, LISTED)));
         // PREDICTION N4 FAILED: a higher level gives the concern a higher salience / 0 of 24 for every candidate in
-        // every arm. S0: the goal is not a concern (AppraisalTickParticipant needs status=active). S1, S2: where both
-        // goals are concerns the salience is equal at two levels (ConcernBasedSalienceStrategy counts shared words);
-        // elsewhere the goal is dormant, absent, or the two levels are equal.
+        // every arm. S0 (reported, not required): since the goal status rule of protocol 15.2 the goal is a concern
+        // (it was not, when first recorded: tag NOTCONCERN), and the miss is now the same as in S1 and S2: tag READER,
+        // the salience is equal (0.33 against 0.33) at two levels of the same want. The NOLEVEL (no goal node) and
+        // SAMELEVEL points are as first recorded. S1, S2, unchanged: where both goals are concerns the salience is
+        // equal at two levels (ConcernBasedSalienceStrategy counts shared words); elsewhere the goal is dormant,
+        // absent, or the two levels are equal.
         same(lines, recorded("N4"));
     }
 

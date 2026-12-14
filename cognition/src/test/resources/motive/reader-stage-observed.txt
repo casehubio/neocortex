@@ -1,22 +1,25 @@
 # Reader stage (protocol section 13): what the scripted run showed, per prediction, arm and candidate.
 # Recorded 2026-12-14 with -Dmotive.reader.record=true. A line is: MOTIVE-SUM|prediction|arm|candidate|held n/N|TAG k: grid points.
 # Grid point: c a/b/c = 0.1/0.5/1.0, rate s/f, residual 0/1, internal form L/S. Not to be edited to make a test pass.
-MOTIVE-SUM|N4|S0|C1|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
-MOTIVE-SUM|N4|S0|C2a|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
-MOTIVE-SUM|N4|S0|C2b(0.2)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
-MOTIVE-SUM|N4|S0|C2b(0.5)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 5: af0L,af0S,af1L,bf0L,cf0L
-MOTIVE-SUM|N4|S0|C3[C2a,+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
-MOTIVE-SUM|N4|S0|C3[C2a,-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
-MOTIVE-SUM|N4|S0|C3[C2b(0.2),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
-MOTIVE-SUM|N4|S0|C3[C2b(0.2),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
-MOTIVE-SUM|N4|S0|C3[C2b(0.5),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 6: af0L,af0S,af1L,bf0L,bf0S,cf0L
-MOTIVE-SUM|N4|S0|C3[C2b(0.5),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|NOTCONCERN 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
-MOTIVE-SUM|N4|S0 builder|C1|held 0/1|NOTCONCERN 1: bf0L
-MOTIVE-SUM|N4|S0 builder|C2a|held 0/1|NOTCONCERN 1: bf0L
+# N1 and N4 re-recorded 2026-12-14 with the record switch after the goal status rule (protocol 15.2, T5): a seeded goal with no
+# status is now an appraisal concern. N1 gained the tags CONCERN and SALIENCE (its "not a concern" clause fails by design); N4 in
+# arm S0 changed NOTCONCERN to READER. Every N2, N3, N5 and N6 line is as first recorded.
+MOTIVE-SUM|N4|S0|C1|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C2a|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C2b(0.2)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C2b(0.5)|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 5: af0L,af0S,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2a,+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C3[C2a,-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 16: as0L,as0S,as1L,as1S,af0L,af0S,af1L,af1S,bs0L,bs0S,bf0L,bf0S,cs0L,cs0S,cf0L,cf0S
+MOTIVE-SUM|N4|S0|C3[C2b(0.2),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.2),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.5),+]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 6: af0L,af0S,af1L,bf0L,bf0S,cf0L
+MOTIVE-SUM|N4|S0|C3[C2b(0.5),-]|held 0/24|NOLEVEL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|READER 12: as0L,as0S,as1L,as1S,af0S,af1S,bs0L,bs0S,bf0S,cs0L,cs0S,cf0S|SAMELEVEL 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N4|S0 builder|C1|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C2a|held 0/1|READER 1: bf0L
 MOTIVE-SUM|N4|S0 builder|C2b(0.2)|held 0/1|SAMELEVEL 1: bf0L
 MOTIVE-SUM|N4|S0 builder|C2b(0.5)|held 0/1|SAMELEVEL 1: bf0L
-MOTIVE-SUM|N4|S0 builder|C3[C2a,+]|held 0/1|NOTCONCERN 1: bf0L
-MOTIVE-SUM|N4|S0 builder|C3[C2a,-]|held 0/1|NOTCONCERN 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2a,+]|held 0/1|READER 1: bf0L
+MOTIVE-SUM|N4|S0 builder|C3[C2a,-]|held 0/1|READER 1: bf0L
 MOTIVE-SUM|N4|S0 builder|C3[C2b(0.2),+]|held 0/1|SAMELEVEL 1: bf0L
 MOTIVE-SUM|N4|S0 builder|C3[C2b(0.2),-]|held 0/1|SAMELEVEL 1: bf0L
 MOTIVE-SUM|N4|S0 builder|C3[C2b(0.5),+]|held 0/1|SAMELEVEL 1: bf0L
@@ -151,8 +154,8 @@ MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.2),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,
 MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.2),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
 MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.5),+]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
 MOTIVE-SUM|N2 later ticks|S2|C3[C2b(0.5),-]|held 6/24|DORMANT 8: as1L,as1S,af1L,af1S,cs0L,cs0S,cf0L,cf0S|NOGOAL 8: bs1L,bs1S,bf1L,bf1S,cs1L,cs1S,cf1L,cf1S|TIE 2: af0L,bf0L
-MOTIVE-SUM|N1|S0|C0|held 4/6|NOGOAL 2: bf1L,cf1L
-MOTIVE-SUM|N1|S0 builder|C0|held 1/1
+MOTIVE-SUM|N1|S0|C0|held 0/6|CONCERN 4: af0L,af1L,bf0L,cf0L|NOGOAL 2: bf1L,cf1L|SALIENCE 4: af0L,af1L,bf0L,cf0L
+MOTIVE-SUM|N1|S0 builder|C0|held 0/1|CONCERN 1: bf0L|SALIENCE 1: bf0L
 MOTIVE-SUM|N3|S0|C2a|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
 MOTIVE-SUM|N3|S0|C2b(0.2)|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S
 MOTIVE-SUM|N3|S0|C2b(0.5)|held 12/24|FORM 12: af0L,af0S,af1L,af1S,bf0L,bf0S,bf1L,bf1S,cf0L,cf0S,cf1L,cf1S

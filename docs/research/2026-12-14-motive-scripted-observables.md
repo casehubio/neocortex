@@ -328,3 +328,65 @@ Grid: 24 points; candidates C1, C2a, C2b (β 0.2, 0.5) and C3 over each with bot
 - Not foreseen: the seeder stamps its nodes with the wall clock, not the host's clock.
 - Not foreseen: the cold-start seeder runs before the first tick writes the base profile, so it needs the
   descriptor registered with `EffectiveCognitiveDefaults` beforehand.
+
+## 8. Census N7b: observables (added 2026-12-14, before the first run of the new method; nothing above was changed)
+
+For protocol section 15.4. Written from reading code only. New test method
+`MotiveReaderSafetyTest.n7b_axisOverTheThreshold_howManyRoads`; the old N7 method stays as it is.
+
+### 8.1 How the axis is meant to get over the threshold
+
+Read in `AffiliationDrive.evaluate` and `DriveComposer.compose`, not run: the raw affiliation level is the mean,
+over the agent's tracked relationships, of `1 − (1 − absence)(1 − strain)`, where absence
+`= 1 − exp(−(Δt / 24 h)²)` and Δt is the time since the last recorded exchange. The composed axis level is
+`raw + tanh(mood + personality + appraisal terms)`, clamped to [0, 1]. The personality term is the one disposition
+word (`socialOrient`). So the events that leave affiliation unmet are hours with no exchange after a relationship
+exists. No threshold, disposition fixture, rate or config value is touched. The threshold is read from
+`GoalProposalConfig` (host bean if present, else `defaults()`): 0.4.
+
+Script, the same for both characters (agent `W`, partner `mara`), on both assembly paths:
+
+| Tick | Event | Clock advance before the tick |
+|---|---|---|
+| 1, 2 | an exchange with `mara` (`FlowHost.step` with the partner: tick, then `recordInteraction`) | 2 h each |
+| 3 to 8 | alone: `FlowHost.step` with observation `note: nobody about` and no partner, so no exchange is recorded | 6 h each |
+
+At ticks 3 to 8 the time since the last exchange is 6, 12, 18, 24, 30, 36 h. Expected from reading (an
+expectation, not a result): raw about 0.06, 0.22, 0.43, 0.63, 0.79, 0.89; the collaborative character over 0.4
+from about tick 4, the independent one from about tick 7. If the axis does not get over the threshold for both,
+that is reported with what it reached; nothing else is forced.
+
+Host: `GoalCarrier.create(path, C0, S0, one agent with no declared affinity, MAPPER)` — the real cold-start
+seeder, stage one's host `DriveGoalMapper` (`goal-a` for AFFILIATION at the axis level) — and the drive-goal
+bridge wired as in stage one (`MotiveFixtures.withBridge`). The two hosts differ in one word:
+`socialOrient` collaborative against independent (`MotiveReaderSafetyTest.words`).
+
+### 8.2 What is read, per tick and character
+
+| Name | Class and member |
+|---|---|
+| axis level | `core.drives().currentDrives(W, tenant).drives().get(AFFILIATION).intensity()` |
+| over the threshold | axis level ≥ `proposalThreshold` |
+| road a, proposal | every entry of `core.goals().currentProposals(W, tenant)` with axis AFFILIATION: goal name and `driveIntensity` (the harness's scripted model may also form a goal on that axis; every one is listed, not only `goal-a`) |
+| road a, printed | the prompt goal lines tagged `drive: affiliation` (text and printed number) |
+| road c, node | `priority` of W's goal node with `source-drive` = affiliation (written by the seeder from disposition) |
+| road c, printed | the prompt goal line whose text is that node's name (text and printed number) |
+| exact prompt goal lines | the raw lines of the `Your current goals:` block of `MotiveAccess.render` |
+| goal nodes | `GoalCarrier.allGoals(W)`: count and each node's priority, urgency, status (shows whether the bridge wrote a node) |
+
+### 8.3 Required observation
+
+At every tick where the axis is over the threshold for **both** characters: exactly one of road a (proposal or
+its printed line differs between the two hosts) and road c (node priority or its printed line differs) differs.
+There must be at least one such tick. Ticks where one or neither is over the threshold are reported, not judged.
+Expectation from 15.4, not asserted: fails, both roads differ and both print. After the first run the test
+asserts what was seen, and a prediction that did not hold is marked `// PREDICTION N7b FAILED`.
+
+### 8.4 After the run (added 2026-12-14, after 8.1 to 8.3; nothing above was changed)
+
+- The first run of the new method ran with no expected value (it only printed); the test now asserts what that
+  run showed. The script of 8.1 was not changed after it.
+- The axis rose faster than the reading in 8.1 expected (the composed level also carries a mood term): the
+  collaborative character was over 0.4 from tick 4, the independent one from tick 6, so ticks 6, 7 and 8 are judged.
+- `MotiveReaderSafetyTest`'s N6 grid is now one test method per arm, each run in its own invocation: as one method
+  it passed the 300 s fork limit on this date. Cells, summary lines and recorded lines are unchanged.

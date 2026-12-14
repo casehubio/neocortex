@@ -117,6 +117,11 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
         if (goalSgId == null) {return PhaseOutcome.ZERO;}
 
         List<MindMapNode> goalNodes = writableGoals(goalSgId, tenantId);
+        // Literal status=active on purpose, here and in decay(): the general rule is that a goal with no
+        // status is active (GoalStatus), but this phase rewrites priority from a formula with no term for a
+        // seeded want's strength and makes a low-confidence goal dormant. Applying the rule here would replace
+        // every seeded strength with one common value. Open: docs/research/2026-12-13-motive-system-protocol.md
+        // sections 14.4 and 15.2.
         List<MindMapNode> activeGoals = goalNodes.stream()
                                                  .filter(n -> "active".equals(n.property("status").orElse(null)))
                                                  .toList();

@@ -933,6 +933,9 @@ So after this change the rule holds everywhere except one phase, and the excepti
 Also seen and not changed here: `GoalRelevanceModulationFactor` reads every goal in the tenant, whoever owns
 it. That belongs on the isolation open list.
 
+*Correction, same day, before any code:* that sentence is wrong. `GoalRelevanceModulationFactor` wraps its store
+in `AgentScopedMindMapStore` for the agent, and an existing test covers it. Nothing to add to the isolation list.
+
 ### 15.3 Predictions for the change
 
 | # | Prediction |
@@ -956,3 +959,53 @@ with a host goal mapper present (road a proposes a goal only through a mapper or
 
 If N7b fails as expected, nothing is removed in this stage. R6's repair (remove one road, with the proof
 named) is then a decision with its own section.
+
+## 16. Results: the status rule and the census, 2026-12-14
+
+`own experiment` for the scripted parts; the code change itself is an `engineering choice`.
+
+### 16.1 The change
+
+`io.casehub.neocortex.mindmap.GoalStatus` (mindmap-api) states the rule: a goal node with no `status` is active.
+`AppraisalTickParticipant.buildActiveConcerns` and `GoalRelevanceModulationFactor` now use it.
+`GoalPrioritizationPhase` keeps its literal test, with a comment pointing here (15.2).
+
+| # | Result |
+|---|---|
+| T1, T2 | Held. Test `aGoalWithNoStatusIsAConcernAndAGoalThatIsNotActiveIsNot`: failed before the change (the no-status goal was missing), passes after. Goals marked dormant, abandoned, completed, blocked or planned are not concerns |
+| T3 | Held. Tests `aGoalWithNoStatus_weightsRetrievalAsAnActiveGoal` (0.0 before, 1.0 after) and `aGoalThatIsNotActive_doesNotWeightRetrieval`. A first version of these tests could not fail, because the factor is neutral when the agent has no active goal at all; each case now also holds one unrelated active goal |
+| T4 | Held. A consolidation pass leaves a no-status seeded goal's priority, status and confidence unchanged on both paths. Control: the same goal made active by the host goes from 0.575 to 0.1 in one pass |
+| T5 | Held on every clause. In arm S0 the concern list now holds the four seeded drive goals and the affinity goals. N4 still fails at 0 of 24: the goal is a concern and its salience is the same at two levels of one want (0.333 against 0.333 at levels 0.575 and 0.425). N2, N3, N5 and N6 are unchanged. N1's clause "not in the concern list" fails by design |
+| T6 | No existing test needed its assertion changed |
+
+So a seeded want now reaches appraisal as a concern. Its strength still does not (N4), and its priority is still
+outside consolidation by the recorded exception.
+
+### 16.2 The census (N7b): failed as expected
+
+Two characters that differ in one disposition word (collaborative, independent), no declared affinity, the real
+seeder, a host goal mapper, the same events: two exchanges, then six ticks alone, which raise the affiliation
+axis through the existing absence term. No threshold or fixture was touched. Both assembly paths agree.
+
+| Tick | Collaborative: axis, printed proposal | Independent: axis, printed proposal | Seeded drive goal, printed |
+|---|---|---|---|
+| 1–3 | 0.26 to 0.38, none | 0.0, none | 0.35 against 0.15 |
+| 4–5 | 0.57, 0.78; printed 0.28, 0.39 | 0.04, 0.25; none | 0.35 against 0.15 |
+| 6–8 | 0.97, 1.0, 1.0; printed 0.48, 0.50, 0.50 | 0.44, 0.58, 0.67; printed 0.22, 0.29, 0.33 | 0.35 against 0.15 |
+
+From tick 6 each character's prompt carries two lines for affiliation that both differ by the one word: the
+axis proposal (road a: the personality term in `DriveComposer`) and the seeded goal "Connect with others…"
+(road c: the seeder's drive-goal priority, 0.7 against 0.3). One disposition word acts twice on one wanting, in
+one prompt. That is what R6 names.
+
+Also seen: the one word changes more in the seeder than this goal (13 nodes and 17 memories against 11 and 15).
+
+### 16.3 What follows, and what does not
+
+- R6's repair is to remove one road, with the proof named. Which one is not decided here. For the record of
+  what each is: road a is a momentary level that also rises with time without contact; road c is a fixed number
+  written once at seeding. They are not two estimates of one thing: one is closer to P2 and the other to P1.
+  A repair that keeps both as two levels of one variable (the protocol's C2) would have the word act once, on
+  the lasting side. That is an argument to write out with predictions, not a result.
+- Nothing here selects a candidate or sets a size.
+- The experiment classes outgrew one fork: the safety class is now run by method, one arm at a time.

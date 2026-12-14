@@ -13,12 +13,14 @@ import io.casehub.neocortex.cognition.flow.motive.MotiveFixtures.Grid;
 import io.casehub.neocortex.cognition.flow.motive.MotiveFixtures.Named;
 import io.casehub.neocortex.cognition.goal.DriveGoalMapper;
 import io.casehub.neocortex.cognition.goal.DriveGoalProposal;
+import io.casehub.neocortex.cognition.goal.GoalProposalConfig;
 import io.casehub.neocortex.cognition.world.CognitiveWorld;
 import io.casehub.neocortex.cognition.world.WorldJson;
 import io.casehub.neocortex.cognition.world.WorldSnapshot;
 import io.casehub.neocortex.cognitive.index.SeededAffinity;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -46,7 +48,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@code docs/research/2026-12-14-motive-scripted-observables.md}, section 6.
  */
 // An experiment, not a regression test: the grid takes minutes, more than the build's 300 s fork limit
-// leaves room for. Run one class at a time: mvn -o test -pl cognition -Dmotive.experiment=true -Dtest=MotiveReaderSafetyTest
+// leaves room for. This class is too long for one fork: run it by method, one N6 arm at a time, e.g.
+// mvn -o test -pl cognition -Dmotive.experiment=true -Dtest='MotiveReaderSafetyTest#n6_saveRestoreForkIsolationAim_S0'
+// and -Dtest='MotiveReaderSafetyTest#n6_noDeclared*+n7*+n8*' for the rest.
 @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "motive.experiment", matches = "true")
 class MotiveReaderSafetyTest {
 
@@ -191,18 +195,32 @@ class MotiveReaderSafetyTest {
     static final Map<String, Verdicts> N6 = new LinkedHashMap<>();
     static final List<Named> ALL = concat(List.of(C1), LEVELLED);
 
+    // One method per arm, and one arm per mvn invocation (-Dtest='MotiveReaderSafetyTest#n6_saveRestoreForkIsolationAim_S0'):
+    // run as one method the three arms took just over the build's 300 s fork limit on 2026-12-14 (the fork was killed
+    // in the last cell, twice). The cells, the summary lines and the recorded lines they are compared with are the
+    // same as before the split; only the comparison is made per arm.
     @Test
-    void n6_saveRestoreForkIsolationAim() {
-        for (Arm arm : Arm.values()) {
-            N6.put("restore " + arm, Verdicts.of("N6 restore, isolation, aim|" + arm, ALL, GRID, (c, g) -> n6restore(c, g, arm, FlowHost.Path.FACTORY)));
-            N6.put("restore " + arm + " C0", Verdicts.of("N6 restore, isolation, aim|" + arm + " (once)", List.of(C0), ONCE, (c, g) -> n6restore(c, g, arm, FlowHost.Path.FACTORY)));
-            N6.put("restore " + arm + " builder", Verdicts.of("N6 restore, isolation, aim|" + arm + " (builder corner)", concat(List.of(C0), ALL), ONCE, (c, g) -> n6restore(c, g, arm, FlowHost.Path.BUILDER)));
-            N6.put("fork " + arm, Verdicts.of("N6 fork|" + arm, ALL, GRID, (c, g) -> n6fork(c, g, arm, FlowHost.Path.FACTORY)));
-            N6.put("fork " + arm + " builder", Verdicts.of("N6 fork|" + arm + " (builder corner)", ALL, ONCE, (c, g) -> n6fork(c, g, arm, FlowHost.Path.BUILDER)));
-        }
+    void n6_saveRestoreForkIsolationAim_S0() {n6arm(Arm.S0);}
+
+    @Test
+    void n6_saveRestoreForkIsolationAim_S1() {n6arm(Arm.S1);}
+
+    @Test
+    void n6_saveRestoreForkIsolationAim_S2() {n6arm(Arm.S2);}
+
+    static void n6arm(Arm arm) {
+        var cells = new LinkedHashMap<String, Verdicts>();
+        cells.put("restore " + arm, Verdicts.of("N6 restore, isolation, aim|" + arm, ALL, GRID, (c, g) -> n6restore(c, g, arm, FlowHost.Path.FACTORY)));
+        cells.put("restore " + arm + " C0", Verdicts.of("N6 restore, isolation, aim|" + arm + " (once)", List.of(C0), ONCE, (c, g) -> n6restore(c, g, arm, FlowHost.Path.FACTORY)));
+        cells.put("restore " + arm + " builder", Verdicts.of("N6 restore, isolation, aim|" + arm + " (builder corner)", concat(List.of(C0), ALL), ONCE, (c, g) -> n6restore(c, g, arm, FlowHost.Path.BUILDER)));
+        cells.put("fork " + arm, Verdicts.of("N6 fork|" + arm, ALL, GRID, (c, g) -> n6fork(c, g, arm, FlowHost.Path.FACTORY)));
+        cells.put("fork " + arm + " builder", Verdicts.of("N6 fork|" + arm + " (builder corner)", ALL, ONCE, (c, g) -> n6fork(c, g, arm, FlowHost.Path.BUILDER)));
+        N6.putAll(cells);
         var lines = new ArrayList<String>();
-        N6.forEach((key, v) -> lines.addAll(MotiveReaderPredictionsTest.sum("N6|" + key, v, key.endsWith("C0") ? List.of(C0) : key.startsWith("restore") && key.endsWith("builder") ? concat(List.of(C0), ALL) : ALL)));
-        MotiveReaderPredictionsTest.same(lines, MotiveReaderPredictionsTest.recorded("N6"));
+        cells.forEach((key, v) -> lines.addAll(MotiveReaderPredictionsTest.sum("N6|" + key, v, key.endsWith("C0") ? List.of(C0) : key.startsWith("restore") && key.endsWith("builder") ? concat(List.of(C0), ALL) : ALL)));
+        var recorded = MotiveReaderPredictionsTest.recorded("N6");
+        // The recorded N6 lines of this arm: the third field is "restore <arm>...", or "fork <arm>...".
+        MotiveReaderPredictionsTest.same(lines, recorded == null ? null : recorded.stream().filter(l -> l.split("\\|")[2].split(" ")[1].equals(arm.name())).toList());
     }
 
     /** M21 on this carrier: no declared affinity, no goal node and no prompt line. */
@@ -286,6 +304,95 @@ class MotiveReaderSafetyTest {
 
     static final Map<String, String> N7_SEEN = new TreeMap<>();
     static final String N7_EXPECT = "{BUILDER 1=c, BUILDER 2=c, BUILDER 3=c, FACTORY 1=c, FACTORY 2=c, FACTORY 3=c}";
+
+    // ------------------------------------------------------------------ N7b (protocol 15.4; observables section 8)
+
+    /** One tick of the N7b census, for one character. */
+    record Tick7b(int tick, String event, double axis, boolean over, List<String> axisProposals, List<String> axisLines,
+                  Double seededPriority, String seededLine, List<String> goalLines, String goalNodes) {
+        String roadA() {return axisProposals + " printed " + axisLines;}
+
+        String roadC() {return seededPriority + " printed " + seededLine;}
+    }
+
+    static final int N7B_TICKS = 8;
+
+    /** The same events for both characters: two exchanges with the partner, then six stretches alone. */
+    static String event7b(FlowHost h, int k) {
+        if (k <= 2) {
+            h.step("W", Duration.ofHours(2), GoalCarrier.KEY, GoalCarrier.TEXT, GoalCarrier.PARTNER);
+            return "exchange with " + GoalCarrier.PARTNER + " (+2h)";
+        }
+        h.step("W", Duration.ofHours(6), GoalCarrier.KEY, "nobody about", null);
+        return "alone, no exchange (+6h)";
+    }
+
+    static List<Tick7b> census7b(String socialOrient, FlowHost.Path path) {
+        var carrier = GoalCarrier.create(path, MotiveCandidate.c0(), Arm.S0, List.of(new Agent("W", words("W", socialOrient), null)), MAPPER);
+        var h = withBridge(carrier.host);
+        double threshold = (h.beans.has(GoalProposalConfig.class) ? h.beans.get(GoalProposalConfig.class) : GoalProposalConfig.defaults()).proposalThreshold();
+        var out = new ArrayList<Tick7b>();
+        for (int k = 1; k <= N7B_TICKS; k++) {
+            String event = event7b(h, k);
+            double axis = h.core.drives().currentDrives("W", TENANT).orElseThrow().drives().get(DriveAxis.AFFILIATION).intensity();
+            var proposals = h.core.goals().currentProposals("W", TENANT).orElse(List.of()).stream().filter(p -> p.axis() == DriveAxis.AFFILIATION)
+                             .map(p -> p.goalName() + "@" + String.format(Locale.ROOT, "%.4f", p.driveIntensity())).toList();
+            var parsed = carrier.promptGoals("W");
+            var axisLines = parsed.stream().filter(l -> "affiliation".equals(l.drive())).map(l -> l.text() + "=" + l.number()).toList();
+            var seeded = carrier.goalNodes("W").stream().filter(n -> "affiliation".equals(n.properties().get("source-drive"))).findFirst().orElse(null);
+            String seededLine = seeded == null ? null : parsed.stream().filter(l -> seeded.name().equals(l.text()) && l.drive() == null)
+                                                              .map(l -> l.text() + "=" + l.number()).findFirst().orElse(null);
+            var raw = new ArrayList<String>();
+            boolean in = false;
+            for (String line : carrier.render("W").lines().toList()) {
+                if (line.endsWith("Your current goals:")) {in = true;} else if (in) {
+                    if (!line.startsWith("- ")) {break;}
+                    raw.add(line);
+                }
+            }
+            out.add(new Tick7b(k, event, axis, axis >= threshold, proposals, axisLines,
+                               seeded == null ? null : Double.parseDouble(seeded.properties().get("priority")), seededLine, raw, carrier.allGoals("W")));
+        }
+        report("N7b " + path + " " + socialOrient + " threshold / seed log", threshold + " / " + carrier.seedLog);
+        return out;
+    }
+
+    static final Map<String, String> N7B_SEEN = new TreeMap<>();
+    /** What the first run showed (it ran with this null, which only prints); filled after it, as observables 8.3 says. */
+    static final String N7B_EXPECT = "{BUILDER 1=c none over, BUILDER 2=c none over, BUILDER 3=c none over, BUILDER 4=ac collaborative over, "
+                                     + "BUILDER 5=ac collaborative over, BUILDER 6=ac both over, BUILDER 7=ac both over, BUILDER 8=ac both over, "
+                                     + "FACTORY 1=c none over, FACTORY 2=c none over, FACTORY 3=c none over, FACTORY 4=ac collaborative over, "
+                                     + "FACTORY 5=ac collaborative over, FACTORY 6=ac both over, FACTORY 7=ac both over, FACTORY 8=ac both over}";
+
+    @Test
+    void n7b_axisOverTheThreshold_howManyRoads() {
+        for (FlowHost.Path path : FlowHost.Path.values()) {
+            var collaborative = census7b("collaborative", path);
+            var independent = census7b("independent", path);
+            for (int k = 0; k < N7B_TICKS; k++) {
+                Tick7b c = collaborative.get(k), i = independent.get(k);
+                report("N7b " + path + " tick " + (k + 1) + " collaborative", c);
+                report("N7b " + path + " tick " + (k + 1) + " independent", i);
+                boolean roadA = !c.roadA().equals(i.roadA());
+                boolean roadC = !c.roadC().equals(i.roadC());
+                String over = c.over() && i.over() ? "both over" : c.over() ? "collaborative over" : i.over() ? "independent over" : "none over";
+                report("N7b " + path + " tick " + (k + 1) + " roads that differ", "a (axis proposal) " + roadA + ", c (seeded drive goal) " + roadC + ", " + over
+                        + String.format(Locale.ROOT, ", axis %.4f / %.4f", c.axis(), i.axis()));
+                N7B_SEEN.put(path + " " + (k + 1), (roadA ? "a" : "") + (roadC ? "c" : "") + " " + over);
+            }
+        }
+        report("N7b roads per tick", N7B_SEEN);
+        // PREDICTION N7b FAILED (as 15.4 expects): one disposition word changes the wanting of affiliation that reaches
+        // the prompt by exactly one road / at every tick where the axis is over the proposal threshold (0.4) for both
+        // characters (ticks 6, 7, 8: axis 0.97, 1.0, 1.0 against 0.44, 0.58, 0.67) both roads differ and both print:
+        // road a, the mapper's proposal goal-a at the axis level (printed 0.48, 0.50, 0.50 against 0.22, 0.29, 0.33);
+        // road c, the seeded drive goal (priority 0.7 against 0.3, printed 0.35 against 0.15). At ticks 4 and 5 only
+        // the collaborative character is over the threshold, so road a differs by a line that exists for one only.
+        // At ticks 1 to 3 neither is over and only road c differs, as in N7. The difference enters road a at
+        // DriveComposer's personality term on the axis level, and road c at the seeder's drive goal priority.
+        // Nothing is removed in this stage (15.4).
+        assertThat(N7B_SEEN.toString()).isEqualTo(N7B_EXPECT);
+    }
 
     // ------------------------------------------------------------------ N8
 

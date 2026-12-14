@@ -692,6 +692,8 @@ The core does only what a tick carries. Everything below is the host's job; the 
 
 The stores themselves do not enforce this (they return ownerless content to every caller); the readers that build one agent's prompt or state do. The helpers are `NodeOwnership` (mindmap-api), `MemoryOwnership` (memory-api) and `AgentScopedMindMapStore` (a read view of the graph for one agent).
 
+**A goal with no `status` is active.** A goal node that carries no `status` property counts as an active goal: it is surfaced, printed in the goal list, used as an appraisal concern and counted for goal relevance in retrieval (helper `GoalStatus`, mindmap-api). Write `status` only to say otherwise (`dormant`, `abandoned`, `completed`, `blocked`, `planned`). One exception, on purpose: the consolidation phase that re-prioritises goals (`GoalPrioritizationPhase`) acts only on goals that say `status=active`, so a goal written without a status keeps the `priority` it was written with. Cold-start seeded goals rely on this.
+
 What this means for what you write:
 
 | You write | Set |

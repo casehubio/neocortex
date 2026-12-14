@@ -66,6 +66,36 @@ class GoalRelevanceModulationFactorTest {
         assertThat(avasGoal).isNotNull();
     }
 
+    /**
+     * Protocol section 15.3, T3. With no active goal at all the factor is neutral, so each case also holds one
+     * unrelated active goal: the weight then says whether the goal under test counted.
+     */
+    @Test
+    void aGoalWithNoStatus_weightsRetrievalAsAnActiveGoal() {
+        assertThat(weightOfEntityLinkedToGoalWith(null)).isEqualTo(1.0);
+        assertThat(weightOfEntityLinkedToGoalWith("active")).isEqualTo(1.0);
+    }
+
+    @Test
+    void aGoalThatIsNotActive_doesNotWeightRetrieval() {
+        for (String status : java.util.List.of("dormant", "abandoned", "completed", "blocked", "planned")) {
+            setUp();
+            assertThat(weightOfEntityLinkedToGoalWith(status)).as(status).isEqualTo(0.0);
+        }
+    }
+
+    private double weightOfEntityLinkedToGoalWith(String status) {
+        store.addNode(NodeInput.of("Unrelated", goalSgId)
+                .withProperties(Map.of("status", "active", "agent-id", "ava")), TENANT);
+        var props = new java.util.HashMap<String, String>(Map.of("agent-id", "ava"));
+        if (status != null) {props.put("status", status);}
+        String goalId = store.addNode(NodeInput.of("Learn ML " + status, goalSgId).withProperties(props), TENANT);
+        String entityId = store.addNode(NodeInput.of("ML-entity " + status, conceptSgId)
+                .withProperties(Map.of("agent-id", "ava")), TENANT);
+        store.addEdge(EdgeInput.of(entityId, goalId, "contributes-to"), TENANT);
+        return new GoalRelevanceModulationFactor(store, TENANT, "ava").apply(memory("ML-entity " + status), PROFILE);
+    }
+
     @Test
     void directEdge_returnsFullWeight() {
         String goalId = store.addNode(NodeInput.of("Learn ML", goalSgId)

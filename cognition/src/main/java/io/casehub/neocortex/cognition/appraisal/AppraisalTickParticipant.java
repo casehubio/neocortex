@@ -790,10 +790,12 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                     null, null, null, null, null));
         }
 
+        // A goal with no status is active (GoalStatus): a goal the character was seeded with is a concern.
+        // The store query cannot ask for "absent or active", so status is tested here.
         var goalNodes = mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.GOAL)
-                .withPropertyFilter("status", "active")
                 .withPropertyFilter("agent-id", agentId));
         for (var node : goalNodes) {
+            if (!io.casehub.neocortex.mindmap.GoalStatus.isActive(node)) {continue;}
             concerns.add(new io.casehub.neocortex.memory.Memory(
                     node.name(), io.casehub.neocortex.memory.Subject.of("goal", node.name()),
                     CONCERN_DOMAIN, tenantId, "", node.name(), Map.of(), now, conf,

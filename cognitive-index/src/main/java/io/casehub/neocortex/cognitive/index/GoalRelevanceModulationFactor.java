@@ -67,7 +67,8 @@ public class GoalRelevanceModulationFactor implements ModulationFactor<Memory> {
         }
 
         List<MindMapNode> goals = store.nodesIn(goalSgId, tenantId).stream()
-                .filter(n -> "active".equals(n.property("status").orElse(null)))
+                // A goal with no status is active: one rule for every reader (GoalStatus).
+                .filter(io.casehub.neocortex.mindmap.GoalStatus::isActive)
                 .toList();
         this.activeGoals = goals;
         return goals;
