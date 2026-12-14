@@ -40,10 +40,10 @@ final class EntityEnrichmentPhase {
             String nodeId = ctx.getNodeId(entityName);
 
             count += importDriveBaselines(data, store, nodeId, tenantId);
-            count += importBehaviouralAttractors(data, store, ctx, tenantId);
-            count += importCognitiveSchemas(data, store, ctx, tenantId);
+            count += importBehaviouralAttractors(data, store, ctx, tenantId, agentId);
+            count += importCognitiveSchemas(data, store, ctx, tenantId, agentId);
             count += importEntityIdentity(data, store, nodeId, tenantId);
-            count += importGoalCoherence(data, store, ctx, tenantId, entityName, subject, owner);
+            count += importGoalCoherence(data, store, ctx, tenantId, entityName, subject, owner, agentId);
             count += importRelationshipStages(data, memoryStore, tenantId, entityName, subject, owner);
             count += importRelationshipBdi(data, memoryStore, tenantId, entityName, subject, owner);
             count += importTheoryOfMind(data, memoryStore, tenantId, entityName, subject, owner);
@@ -73,7 +73,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importBehaviouralAttractors(JsonNode data, MindMapStore store,
-                                                    ImportContext ctx, String tenantId) {
+                                                    ImportContext ctx, String tenantId, String agentId) {
         JsonNode attractors = data.get("behavioural_attractors");
         if (attractors == null || !attractors.isArray()) return 0;
         String sgId = ctx.getSubgraphId("behavioral");
@@ -92,7 +92,7 @@ final class EntityEnrichmentPhase {
             if (attractor.has("description")) {
                 input = input.withProperty("description", attractor.get("description").asText());
             }
-            String attractorId = store.addNode(input, tenantId);
+            String attractorId = store.addNode(EngramOwner.node(input, agentId), tenantId);
             ctx.putNodeId(name, attractorId);
             count++;
         }
@@ -100,7 +100,7 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importCognitiveSchemas(JsonNode data, MindMapStore store,
-                                               ImportContext ctx, String tenantId) {
+                                               ImportContext ctx, String tenantId, String agentId) {
         JsonNode schemas = data.get("cognitive_schemas");
         if (schemas == null || !schemas.isArray()) return 0;
         String sgId = ctx.getSubgraphId("cognitive-schema");
@@ -125,7 +125,7 @@ final class EntityEnrichmentPhase {
                 }
                 input = input.withProperty("schema.related", sb.toString());
             }
-            store.addNode(input, tenantId);
+            store.addNode(EngramOwner.node(input, agentId), tenantId);
             count++;
         }
         return count;
@@ -165,7 +165,8 @@ final class EntityEnrichmentPhase {
     }
 
     private static int importGoalCoherence(JsonNode data, MindMapStore store, ImportContext ctx,
-                                            String tenantId, String entityName, Subject subject, PrincipalId owner) {
+                                            String tenantId, String entityName, Subject subject, PrincipalId owner,
+                                            String agentId) {
         JsonNode gc = data.get("goal_coherence");
         if (gc == null || !gc.isObject()) return 0;
         String goalSgId = ctx.getSubgraphId("goal");
@@ -179,8 +180,8 @@ final class EntityEnrichmentPhase {
                 if (goals == null || goals.size() < 2) continue;
                 for (int i = 0; i < goals.size(); i++) {
                     for (int j = i + 1; j < goals.size(); j++) {
-                        String aId = resolveOrCreateGoal(goals.get(i).asText(), store, ctx, goalSgId, tenantId);
-                        String bId = resolveOrCreateGoal(goals.get(j).asText(), store, ctx, goalSgId, tenantId);
+                        String aId = resolveOrCreateGoal(goals.get(i).asText(), store, ctx, goalSgId, tenantId, agentId);
+                        String bId = resolveOrCreateGoal(goals.get(j).asText(), store, ctx, goalSgId, tenantId, agentId);
                         if (aId != null && bId != null) {
                             var props = new HashMap<String, String>();
                             if (c.has("nature")) props.put("conflict-nature", c.get("nature").asText());
@@ -201,8 +202,8 @@ final class EntityEnrichmentPhase {
                 if (goals == null || goals.size() < 2) continue;
                 for (int i = 0; i < goals.size(); i++) {
                     for (int j = i + 1; j < goals.size(); j++) {
-                        String aId = resolveOrCreateGoal(goals.get(i).asText(), store, ctx, goalSgId, tenantId);
-                        String bId = resolveOrCreateGoal(goals.get(j).asText(), store, ctx, goalSgId, tenantId);
+                        String aId = resolveOrCreateGoal(goals.get(i).asText(), store, ctx, goalSgId, tenantId, agentId);
+                        String bId = resolveOrCreateGoal(goals.get(j).asText(), store, ctx, goalSgId, tenantId, agentId);
                         if (aId != null && bId != null) {
                             var props = new HashMap<String, String>();
                             if (s.has("nature")) props.put("synergy-nature", s.get("nature").asText());
@@ -220,14 +221,14 @@ final class EntityEnrichmentPhase {
     }
 
     private static String resolveOrCreateGoal(String goalName, MindMapStore store,
-                                               ImportContext ctx, String goalSgId, String tenantId) {
+                                               ImportContext ctx, String goalSgId, String tenantId, String agentId) {
         String existing = ctx.getNodeId(goalName);
         if (existing != null) return existing;
         var input = NodeInput.of(goalName, goalSgId)
                 .withConfidence(new Confidence(ConfidenceOrigin.INFERRED, 0.6, null))
                 .withProperty("goal.tier", "theme")
                 .withProperty("provenance", "goal-coherence-import");
-        String id = store.addNode(input, tenantId);
+        String id = store.addNode(EngramOwner.node(input, agentId), tenantId);
         ctx.putNodeId(goalName, id);
         return id;
     }

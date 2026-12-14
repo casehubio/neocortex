@@ -55,6 +55,29 @@ class EngramImporterTest {
     }
 
     @Test
+    void importedNodesBelongToTheAgentTheEngramIsImportedFor() {
+        var store = new InMemoryMindMapStore();
+        var importer = new EngramImporter(
+                store, new InMemoryMemoryStore(PRINCIPAL),
+                new InMemoryCapsEngine(), new CognitiveDefaultsRegistry());
+        importJson(importer, """
+                             {"format":"v2","subject":"test","nodes":[
+                               {"name":"Down House","subgraph_type":"place","confidence":{"origin":"STATED","value":0.9}},
+                               {"name":"Emma","subgraph_type":"person","confidence":{"origin":"STATED","value":0.9}}
+                             ],"edges":[],"memories":[],"entity_enrichments":{},
+                              "personality_profile":{},"trajectories":{},"stats":{}}
+                             """);
+
+        var query = io.casehub.neocortex.mindmap.MindMapQuery.of("tenant-1", 100);
+        assertThat(store.searchVisibleTo(query, "agent-1"))
+                .extracting(io.casehub.neocortex.mindmap.MindMapNode::name)
+                .contains("Down House", "Emma");
+        assertThat(store.searchVisibleTo(query, "someone-else"))
+                .extracting(io.casehub.neocortex.mindmap.MindMapNode::name)
+                .doesNotContain("Down House", "Emma");
+    }
+
+    @Test
     void importConfig_requiresAllFields() {
         assertThat(new ImportConfig("t", "a", "s", "i").tenantId()).isEqualTo("t");
     }

@@ -52,7 +52,7 @@ public class EngramImporter {
         var ctx = new ImportContext();
 
         SubgraphCreationPhase.execute(mindMapStore, config.tenantId(), ctx);
-        NodeImportPhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx);
+        NodeImportPhase.execute(root.get("nodes"), mindMapStore, config.tenantId(), ctx, config.agentId());
         EdgeImportPhase.execute(root.get("edges"), mindMapStore, config.tenantId(), ctx);
 
         var subject = resolveSubject(root, config);

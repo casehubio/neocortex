@@ -19,7 +19,8 @@ final class NodeImportPhase {
 
     private NodeImportPhase() {}
 
-    static void execute(JsonNode nodesArray, MindMapStore store, String tenantId, ImportContext ctx) {
+    static void execute(JsonNode nodesArray, MindMapStore store, String tenantId, ImportContext ctx,
+                        String agentId) {
         if (nodesArray == null || !nodesArray.isArray()) return;
 
         for (JsonNode node : nodesArray) {
@@ -72,7 +73,7 @@ final class NodeImportPhase {
                 }
             }
             if (!merged) {
-                String nodeId = store.addNode(input, tenantId);
+                String nodeId = store.addNode(EngramOwner.node(input, agentId), tenantId);
                 ctx.putNodeId(name, nodeId);
                 registerNamePartAliases(name, type, nodeId, store, tenantId);
             }

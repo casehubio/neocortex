@@ -19,6 +19,16 @@ final class EngramOwner {
         return PrincipalId.agent(config.agentId());
     }
 
+    /**
+     * An imported node belongs to the agent the engram is imported for, like an imported memory. Without an
+     * owner the node is visible to no agent, the imported agent included.
+     * Provenance: engineering choice — access control, not a claim about minds.
+     */
+    static io.casehub.neocortex.mindmap.NodeInput node(io.casehub.neocortex.mindmap.NodeInput input, String agentId) {
+        return input.withProperty(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, agentId)
+                    .withPrincipalId(PrincipalId.agent(agentId));
+    }
+
     static MemoryInput input(PrincipalId owner, Subject subject, MemoryDomain domain, String tenantId, String text) {
         return MemoryInput.ownedBy(subject, domain, tenantId, text, owner);
     }
