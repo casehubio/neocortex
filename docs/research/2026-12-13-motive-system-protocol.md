@@ -120,6 +120,11 @@ saw none.
 | B5 | Cue effects depend on the person and on recent deprivation: "goal activation is highly sensitive to immediate contextual cues"; cues "dynamically interact with a person's developmental phase and recent deprivation or satisfaction of different needs"; people differ in which motives are "chronically prioritized" | Kenrick, Griskevicius, Neuberg & Schaller 2010. `FT`: pyramid, proximate level, implications, discussion | none | theory paper. Authors: "much of what we have suggested remains in the realm of speculation" |
 | B6 | Randomly varied motive parameters across a simulated cast, run through many situations, gave "something like the Big Five structure" | Read, Smith, Droutman & Miller 2017. `FT`: overview, discussion | none | simulation result, not human data |
 
+*Correction, 2026-12-14 (B4).* The row is right as far as it goes but leaves out one part of the model. The same
+full text says that with a strong need and no cue the motivation system is not activated, and that the authors
+added "a direct connection from the Interoceptive state to possible seeking behaviors" for that case. See
+`2026-12-14-motive-reading-pass.md`, O4. The row above is left as written.
+
 **Count.** Six rows were seen in full. Three are human evidence (B1, B2, B3). Of those, one has first-hand
 numbers (B2), one has second-hand numbers (B3) and one has none (B1). B4, B5 and B6 are model or theory
 statements. So fewer than three human findings were seen in full with numbers. **That is a finding, and it
@@ -238,6 +243,12 @@ So no list is chosen here by taste. This section fixes how the choice will be ma
 | L8 Needs hierarchy | five groups, as described by Güss et al. | Maslow 1943 `REC` only | — | nothing may be claimed from a record |
 
 No single list covers all six by name. "Be trusted" is named by none.
+
+*Correction, 2026-12-14.* "Be trusted" is named by L6: Talevich et al. 2017, Table 2 (read as an image), has
+the item "Having other people trust you" in cluster Respected (V5). The L6 row said "not mapped in the survey";
+it is now mapped in `2026-12-14-motive-reading-pass.md`, section 1.3, which also records why L6 still fails K3 on
+what was seen. The levels seen in the paper's Fig 2 are five (3, 9, 14, 24 or 25, 44), not only the three counts
+in the L6 row. The sentence and the row above are left as written.
 
 Win and survive are rule-given aims (P7) in this game. A list does not have to supply them. A list may still
 hold a self-protection motive; it then sets how much a character risks, not whether it wants to stay in.
@@ -403,6 +414,19 @@ is recorded with what was seen.
 | O10 | Has any study measured or varied what players want in a hidden-role or social deduction game? | A targeted search (Google Scholar was not used in the survey) | section 8 predictions |
 | O11 | Is the strict needs order supported at all? | Wahba & Bridwell 1976, full text (`REC` today) | the needs-pyramid tiers, if any candidate keeps them |
 | O12 | Which register entries already cover roads a–e, and with what labels? | `docs/research/provenance-register.yaml` (not read for this protocol; the survey could not see it) | M12; R6 |
+
+**Status after the reading pass of 2026-12-14** (detail, sources and what was seen: `2026-12-14-motive-reading-pass.md`). The questions
+in the table above are unchanged.
+
+| # | Status |
+|---|---|
+| O1 | Narrowed: the eleven subscales and two sample items each were seen; the full items were not. Note section 3 |
+| O2 | Narrowed: definitions seen in the abstract only; full text not obtained. Note section 3 |
+| O3 | Narrowed: ρ, mean, SD and reliability seen in full text for one sixteen-motive inventory at Big Five domain level; means and SDs seen for the fundamental social motives inventory; its trait correlations, any facet-level value and any retest value not obtained. Note section 2 |
+| O4 | Narrowed: the 2018 full text has both a baseline and a sensitivity, no equations, and a separate need-to-seeking route at zero cue; the 2010 full text was not obtained. Note section 3 |
+| O9 | Still open: searched, neither full text obtained. Note section 3 |
+| O5, O6, O8, O10, O11, O12 | Still open: not searched in that pass |
+| The four drives against lasting motives (last-but-one bullet of the note below) | Narrowed, not settled. Note section 1 |
 
 **Owner's decision on O7, 2026-12-13.** A drawn residual is close to briefing. It is not accepted where
 behaviour is expected to be earned through living. It is accepted when a synthetic is generated from a personality
