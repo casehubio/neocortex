@@ -721,3 +721,99 @@ nothing carries the level to mood, and C0 gives the same mood change. M18 says n
    description, which an emergent character cannot have.
 2. Which of roads a and b stays, for an axis that also has a written level (R6).
 3. Whether goal choice should read a motive's level directly, or only through the four axes.
+
+## 13. Reader stage, 2026-12-14: the three questions of 12.7, a second carrier, and predictions
+
+Written before any code for this stage and before any run. It follows from 12.2: the first stage gave the
+candidates a carrier (a `drive-intensity` node) that nothing acts on. This section reads what does act on a
+want today, answers the three questions as far as reading and first principles go, and fixes predictions for a
+second scripted stage. No candidate form changes. Nothing in sections 1 to 12 changes.
+
+### 13.1 What the code shows: goals are the existing road
+
+Read in the code on this date; none of it has been run for this section.
+
+| Reader | What it reads | What it does with it |
+|---|---|---|
+| `AppraisalTickParticipant.buildActiveConcerns` | goal nodes owned by the agent with `status` = `active` | each becomes an appraisal concern; the concern text is the goal's name |
+| `ConcernBasedSalienceStrategy` | concern text and the observation | salience = share of shared words. No strength, priority or level enters |
+| `CognitiveGoalOrchestrator.selectForSurfacing` | own and public goal nodes; a missing `status` counts as active; `priority` against a minimum | surfaces the goal and attaches goal emotions |
+| `EmergentGoalPromptSection` | surfaced goals and drive proposals | one list in the prompt, ordered by `priority × (1 − driveWeight)` for goal nodes and `intensity × driveWeight` for drive proposals, each printed with its number |
+| `GoalPrioritizationPhase` (consolidation) | goal nodes with `status` = `active` | rewrites `priority` from urgency, feasibility, affect and importance. Strength is not a term |
+| `GoalUrgency` | `target-date` and `horizon`, else an `urgency` property | urgency rises only toward a deadline. Nothing makes it rise with time unmet |
+
+And the writer on the dispositional path (`SyntheticGraphWriter.writeAffinityGoals`): one goal node per declared
+affinity at or above 0.3, `priority` = the affinity strength, `horizon` = `ongoing`, owned by the agent, **no
+`status`**. From reading, that goal is surfaced and printed, is not an appraisal concern, and is never
+re-prioritised. Three readers apply three different rules to a missing status.
+
+### 13.2 The three questions
+
+Each answer is `first principles` from the code above and from sources already held. None is a finding about
+people.
+
+1. **How does a prose-free level reach appraisal as a concern?** Through the want's standing goal. The
+   appraisal source already held says a concern is what a situation can "satisfy needs, achieve goals, or
+   confirm values" against (Shuman, Sander & Scherer 2013, `FT`). The code already turns an active goal into a
+   concern. A dispositional synthetic already has one goal per declared want. The goal's text comes from a rule
+   that is the same for every character (a fixed phrase over the affinity's domain), so no prose is authored
+   for one character. The level is a number on that goal. So the carrier for P2 is the goal node, not a
+   `drive-intensity` node. `drive-intensity` nodes stay what the manifest says they are: host-seeded, for
+   briefed characters.
+2. **Which road goes (R6)?** With the goal as carrier the question changes. A declared affinity has no trait
+   road at all: its strength is declared in the profile, or drawn at profiling. The two roads that can meet
+   are a (the personality term on an axis level, which then proposes a drive goal) and c (the seeder's four
+   drive goals, written from disposition). They concern the same four contents. Whether both act on one
+   character is a census to run (N7). No road is removed in this stage.
+3. **Does goal choice read the motive directly or through the four axes?** Directly, as the goal's own number.
+   The reading pass found no source giving the four axes standing above other wants, and they are a closed
+   enum in code. Routing a new want through an axis would force it into one of four names. The four axes stay
+   as they are for their own four contents.
+
+Open after this and not answered here: whether the appraisal's word-overlap salience can carry a level at all
+(N4), and what wording a rule-made goal text should have (O8).
+
+### 13.3 Design of the second stage
+
+- Test scope only, same package. Nothing under `src/main` changes. If a reader blocks a prediction it is
+  recorded, not fixed.
+- Lasting strength is the affinity strength in the agent's profile, read by the real cold-start seeder, which
+  writes the goal nodes. Two placeholder domains, A and B. No fixture map for strength.
+- Candidates C1, C2a, C2b (β 0.2 and 0.5), and C3 with both signs, in the forms of 11.2. C0 writes nothing.
+  The same grid of 24 points.
+- The candidate writes its level to the agent's own seeded goal node, in three arms:
+
+| Arm | `status` on the seeded goal | Level written to |
+|---|---|---|
+| S0 | as seeded (absent) | `priority` |
+| S1 | set to `active` by the test host | `priority` |
+| S2 | set to `active` by the test host | `urgency` (so that the consolidation phase composes the priority) |
+
+- Observed at the readers of 13.1: the concern list and salience map, the surfaced goals, the prompt's goal
+  list and its order, the goal node after a consolidation pass.
+
+### 13.4 Predictions
+
+Each row says what the protocol requires. Where reading the code already suggests the outcome, that
+expectation is given separately; it is an expectation, not a result.
+
+| # | Required | Applies to | Expectation from reading |
+|---|---|---|---|
+| N1 | Today's code, no candidate: a seeded affinity goal is surfaced and printed in the prompt, in order of strength; it is not in the appraisal concern list; a consolidation pass leaves its `priority` unchanged | C0, S0 | holds |
+| N2 | (M6 on this carrier.) Same script for P and Q, strengths of A and B swapped between them. In each agent's prompt the goal of its stronger want is listed above the other. Swapping the strengths swaps the order | C1, C2a, C2b, C3; S0, S1 at tick 1; S2 after the first consolidation | holds in S0 and S1; unknown in S2 |
+| N3 | (M8 on this carrier.) Both wants cued. Raising the deprivation of the lower one, nothing else changed, puts its goal above the other in the prompt at some tick, and it stays there until a "met" event, across consolidation boundaries | C2a, C2b, C3; all arms | S0 holds; S1 loses the order at the first consolidation, where the phase rewrites `priority`; S2 unknown |
+| N4 | (P5.) With the goal an appraisal concern, the same observation gives the A concern a higher salience when the level of A is higher | C1, C2a, C2b, C3; S1, S2 | fails: salience is word overlap and no number enters. In S0 the goal is not a concern at all |
+| N5 | A "met" event for A lowers the printed number of A's goal on the next tick and leaves B's unchanged; with no "met" event and a cue, the printed number of A never falls | C2a, C2b, C3 (the last clause not required of C3 with the lowering sign, which 12.5 already records) | S0 holds; S1 broken at consolidation |
+| N6 | Safety. Save and restore into a fresh core, and a fork with one extra "met" event: goal `priority`, `urgency` and `status` and the candidate's clocks are equal at every tick after a restore, and differ after a fork only for the motive that was met. Q's concerns, surfaced goals and prompt contain nothing of P's. With no declared affinity there is no goal node and no prompt line (M21). The rule-given aim prints the same for P and Q | all; all arms | unknown for the save point: goal nodes live in the mindmap |
+| N7 | (R6 census.) A character with no declared affinity. Changing one disposition word changes the wanting of that content by exactly one road | today's code | fails: road a (an axis proposal) and road c (a seeded drive goal) both move |
+| N8 | The seeded goal's printed text contains no word that was authored for one character: two characters with the same affinity domain get the same goal text | today's code | holds when the profile gives no `content`; with `content` it fails by construction (already a recorded lint gap) |
+
+M18 is not repeated. It cannot say anything until a level reaches appraisal (N4).
+
+### 13.5 Rules for this stage
+
+- R5 holds: nothing is changed to make a prediction pass, and a changed design is a new dated section.
+- This stage builds nothing and selects no candidate. Its output is which reader gaps are real when run, per
+  arm. A change to main code that follows from it (a status on seeded goals, a level in salience, time unmet
+  in urgency) is a separate section with its own labels and predictions.
+- A prediction seen only in candidate state is reported as not observed in the pipeline, as in 11.2.
