@@ -128,6 +128,12 @@ public final class GoalCarrier {
      * seeder, and a recording salience strategy over the default composition.
      */
     public static GoalCarrier create(FlowHost.Path path, MotiveCandidate candidate, Arm arm, List<Agent> agents, DriveGoalMapper mapper) {
+        return create(path, candidate, arm, agents, mapper, h -> {});
+    }
+
+    /** As above; {@code moreBeans} registers further host beans (they displace the production defaults), protocol 17.4. */
+    public static GoalCarrier create(FlowHost.Path path, MotiveCandidate candidate, Arm arm, List<Agent> agents, DriveGoalMapper mapper,
+                                     java.util.function.Consumer<FlowHost> moreBeans) {
         var concernSink = new ArrayList<List<String>>();
         var seedLog = new ArrayList<String>();
         var seeder = new ColdStartSeeder[1];
@@ -164,6 +170,7 @@ public final class GoalCarrier {
             };
             host.beans.put(ColdStartSeeder.class, seeder[0]);
             if (mapper != null) {host.beans.put(DriveGoalMapper.class, mapper);}
+            moreBeans.accept(host);
         }, MotiveCoreAccess::enableColdStart);
         if (path == FlowHost.Path.BUILDER) {MotiveCoreAccess.configureColdStart(h.core, seeder[0]);}
         for (Agent a : agents) {h.descriptors.put(a.id(), a.descriptor());}

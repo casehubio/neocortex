@@ -390,3 +390,121 @@ asserts what was seen, and a prediction that did not hold is marked `// PREDICTI
   collaborative character was over 0.4 from tick 4, the independent one from tick 6, so ticks 6, 7 and 8 are judged.
 - `MotiveReaderSafetyTest`'s N6 grid is now one test method per arm, each run in its own invocation: as one method
   it passed the 300 s fork limit on this date. Cells, summary lines and recorded lines are unchanged.
+
+## 9. Road repairs: observables (added 2026-12-14, before the first run of the new class; nothing above was changed)
+
+For protocol sections 17.4 to 17.6. Written from reading code only. New test class `MotiveRoadRepairTest`
+(same package and gate as the others). One test-scope change outside it: `GoalCarrier.create` has a second form
+that takes a further host-bean hook. No `src/main` file and no pom is changed.
+
+### 9.1 The script
+
+The census of section 8, unchanged for affiliation: agent `W`, partner `mara`, no declared affinity, the real
+cold-start seeder, the drive-goal bridge wired as in section 8, both assembly paths, eight ticks
+(`MotiveReaderSafetyTest.event7b`: two exchanges at +2 h, then six ticks alone at +6 h). The two characters
+differ in one disposition word; every other word and every facet is the neutral fixture's.
+
+### 9.2 How each repair is emulated
+
+| Repair | What the test host does, and when |
+|---|---|
+| R0 | nothing: today's code. Host mapper `MotiveFixtures.MAPPER` (`goal-a` for AFFILIATION, `goal-b` for COMPETENCE), plus one line for the want under study where that is curiosity or autonomy (9.4) |
+| Ra | before the core is built, the host registers a `DriveConfig` bean equal to `DriveConfig.defaults()` except `personalityModulationStrength` = 0.0 (`FlowBeans.withProductionDefaults` uses `putIfAbsent`, so the host bean is the one the production `DriveOrchestrator` is built with, on both paths). Read in code: the only reader of that value is `DriveComposer.personalityDelta`. Mapper as R0. Nothing is written to any node |
+| Rc | after tick 1 has run (the seeder runs inside the first tick), the host writes `priority` = `0.5` to every goal node of `W` that has a `source-drive` property (`MindMapStore.updateNode`, as `GoalCarrier.step` writes a level). Written once. Where the seeder wrote no goal for a want (table value under 0.3), nothing is written and the result says so. Mapper as R0 |
+| Ru | as Rc at tick 1; the mapper has no line for the want under study (it returns null for that axis; other lines as R0); after every tick, tick 1 included, the host writes that tick's composed axis level (`core.drives().currentDrives(W).drives().get(axis).intensity()`, `Double.toString`) to `priority` of the goal node whose `source-drive` is that want, if there is one |
+
+Order within a tick: the host event and the tick; then the repair's writes; then everything in 9.3 is read.
+Read in code, not run: the prompt's goal block is rendered from the goal orchestrator's state as of the tick
+(`EmergentGoalPromptSection` reads `CognitiveGoalOrchestrator.currentState`), so a node write made after tick k
+is expected to print at tick k+1. If so, under Rc the seeded line at tick 1 still prints the seeder's number
+(the emulation writes after seeding; a real repair would seed the other number), and under Ru the seeded line
+at tick k prints the axis level of tick k−1. Both are reported as seen, and not corrected for.
+
+### 9.3 What is read, per tick and character (the names of 8.2, for the want under study)
+
+| Name | Class and member |
+|---|---|
+| axis level | `core.drives().currentDrives(W, tenant).drives().get(axis).intensity()` |
+| road a, proposal | every entry of `core.goals().currentProposals(W, tenant)` on that axis: name and `driveIntensity` |
+| road a, printed ("axis line") | prompt goal lines tagged `drive: <axis>`: text and printed number |
+| road c, node | `priority` of W's goal node with `source-drive` = the want, read after the repair's writes |
+| road c, printed ("seeded line") | the untagged prompt goal line whose text is that node's name |
+| lines for the want | count of axis lines plus the seeded line, per character |
+| first proposal | the first tick with a proposal on that axis |
+
+Per prediction:
+
+| # | Read | Required (asserted as seen; a miss is marked `// PREDICTION Qn FAILED`) |
+|---|---|---|
+| Q1 | per tick: road a differs (proposal or axis line) / road c differs (node or seeded line), as in N7b | at no tick of 1 to 8 do both differ |
+| Q2 | the axis lines and the seeded line of the two characters | at some tick of 1 to 8 a printed line differs |
+| Q3 | for each road that differs at some tick of 3 to 8: that road's reading (proposal and printed line, or node and printed line) per character over ticks 3 to 8 | at least one road differs in ticks 3 to 8, and every road that does takes more than one value over ticks 3 to 8 for at least one character |
+| Q4 | Q1 to Q3 for curiosity and autonomy (9.4). Under R0 first: some tick where road a and road c both differ | without such a tick under R0 the want is "not shown" and no repair is judged for it |
+| Q5 | affiliation, FACTORY path (the corner), each character and repair: run to tick 5; `CognitiveWorld.capture()`; one new host restored from the JSON form (`WorldJson`), one new host restored from the snapshot object (a fork); parent, restored and fork get the events of ticks 6 to 8 | per tick, the three hosts' goal blocks (raw lines), axis level, proposals and seeded node priority are equal |
+
+Q5 reuses N6's way of capturing and restoring (`CognitiveWorld.of(core).with("cbr").agents(W).clock`), not its
+`seat` helper: that helper builds hosts with declared affinities and no hook for a repair. A branch given a
+different event is not run here (N6 covers it for today's code).
+
+### 9.4 Curiosity and autonomy (Q4): the events, from reading the axis sources
+
+Words. Read in `DispositionAxis.signedPosition` (eidos-api): road a gives +1 to the high pole word and −1 to the
+low pole word of an axis and 0 to every other word. The poles are bold / cautious for risk appetite and
+autonomous / guided for autonomy. Road c's table reads bold / measured / conservative and autonomous /
+semi-autonomous / directed. So with the pairs the protocol names, road a reads bold against conservative as
++1 against 0, and autonomous against directed as +1 against 0. Pairs run: curiosity bold / conservative;
+autonomy autonomous / directed, and also autonomous / semi-autonomous (directed gives 0.2 in the table, under
+the seeder's 0.3: no goal node).
+
+Curiosity. `CuriosityDrive.evaluate`: the mean intensity of the five largest gaps `InformationGapDetector`
+finds in the tenant's MindMap; a gap is `partial knowledge × salience`, salience `0.3 + 0.7·min(1, ln(1+edges)/ln 11)`.
+Event: ticks 1 and 2 as section 8; before each tick alone (3 to 8) the host has W come on one new thing: a node
+`find-k` in a `concept` subgraph `finds`, owned by W, with one open question (`open-questions` = `what`), joined
+by an edge to every earlier find. Expected from reading (not a result): find nodes at 0.3, 0.50, 0.62, 0.70,
+0.77, 0.82 raw; the level is the mean of the top five gaps, which may include seeded nodes. Mapper line for
+CURIOSITY: `goal-c` at the axis level.
+
+Autonomy. `AutonomyDrive.evaluate`: over the agent's mental models of others, `sum of confidence / (n + 4)` for
+the n attributed intentions with confidence at or over 0.6. An intention enters through
+`MentalModelOrchestrator.record(VerbalCue(…, INTENTION_DECLARATION))` at confidence 0.8 and halves every 4 h;
+the model of a person is rebuilt only in a tick where that person is present. The harness's scripted model
+answers the extraction prompt with no intentions, so an exchange through `FlowHost.step` attributes none.
+Event: at every tick k (1 to 8, clock +2 h for 1 and 2, +6 h for 3 to 8) `mara` is present and states k plans:
+the host advances the clock, records k declarations (`mara plans item-1` … `item-k`) through
+`core.mentalModel().record`, and steps with the partner present. Expected raw: 0.8k/(k+4) = 0.16, 0.27, 0.34,
+0.40, 0.44, 0.48, 0.51, 0.53. The character is not alone in ticks 3 to 8: this source cannot move while it is.
+Q3 is read for autonomy as "changes over ticks 3 to 8". Mapper line for AUTONOMY: `goal-d` at the axis level.
+
+If an axis does not get over the proposal threshold (0.4) for both characters, the level reached is reported
+and Q4 is "not shown" for that want. Nothing else is forced.
+
+### 9.5 Competence under R0 (reported, not judged)
+
+Four hosts, FACTORY, two ticks each: rule following strict against flexible (risk appetite measured), and
+risk appetite bold against measured (rule following principled). Read: the competence axis level and the
+`priority` of the seeded competence goal.
+
+### 9.6 After the run (added 2026-12-14, after 9.1 to 9.5; nothing above was changed)
+
+- The first run of every method ran with no expected value (it only printed); each method now asserts the
+  verdict line that run showed, the same on both paths. The events of 9.1 and 9.4 and the emulations of 9.2
+  were not changed after a run.
+- Two changes to what is printed and counted, made after the first run of `affiliation_R0` (a green run):
+  the harness's scripted model forms its own goal tagged with the affiliation axis ("Find out where things
+  stand with Sam.", proposal `mend-things-with-sam` at a fixed 0.8, printed 0.40, the same for both characters
+  at every tick). It is listed in each tick line but is no longer counted in "lines for the want" or as the
+  "first proposal"; both now count the host mapper's goal only. The first count had read 2/2, 3/2, 3/3 and
+  "first proposal tick 1 / tick 1". And each tick line now also prints the terms of the level
+  (`DriveOrchestrator.lastDriveEvaluations`: raw, mood, personality, appraisal, other). Neither changes a road
+  or a verdict.
+- The reading in 9.2 about print order was wrong for this harness. A node write made after tick k prints at
+  tick k: the prompt section parses `priority` from the node object the goal orchestrator kept, and the
+  in-memory store changes that object in place (`InMemoryMindMapStore.updateNode`). Whether the line is there
+  at all is still decided inside the tick, from the node as it was then. So under Rc tick 1 already prints
+  0.25 for both, and under Ru the seeded line prints the same tick's level, but appears or goes one tick late
+  (independent: level 0.25 at tick 5, no line until tick 6; a line reading 0.00 at tick 1). A store that
+  hands out copies would print a tick later; not run.
+- Not foreseen: with the personality term at zero (Ra) the axis level still differs between the two
+  characters, through the mood term. See protocol results for the numbers.
+- Q5's corner: affiliation, FACTORY, both characters, each repair; 3 hosts per cell (parent, restored from
+  JSON, fork from the snapshot object) over ticks 6 to 8.

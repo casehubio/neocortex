@@ -1098,3 +1098,98 @@ R0.
   selected.
 - Nothing is removed from shipped code in this section. Removal needs the owner's word, the proof named in the
   commit, and the entry kept in the register.
+
+## 18. Which road goes, 2026-12-14: results
+
+Scripted pipeline, no model calls. Test class `MotiveRoadRepairTest` (21 methods, gated by
+`-Dmotive.experiment=true`); observables in `2026-12-14-motive-scripted-observables.md` section 9, written
+before the first run. Re-run by the session owner of this section after the agent's run: 21 tests, 0 failures,
+0 errors, 0 skipped. Both assembly paths gave the same verdict lines. No script was changed after a red
+result. Two reporting changes were made after the first green run (the scripted model's own goal is no longer
+counted as a line of the want; each tick also prints the level's terms); roads and verdicts were the same
+before and after.
+
+### 18.1 Verdicts
+
+| Want (words compared) | R0 today | Ra | Rc | Ru |
+|---|---|---|---|---|
+| Affiliation (collaborative / independent) | Q1 FAILED ticks 4–8, Q3 FAILED | Q1 FAILED ticks 5–8, Q3 FAILED | Q1, Q2, Q3 held | Q1, Q2, Q3 held |
+| Curiosity (bold / conservative) | Q1 FAILED ticks 1–8, Q3 FAILED | Q1 FAILED ticks 5–8, Q3 FAILED | held | held |
+| Autonomy (autonomous / semi-autonomous) | Q1 FAILED ticks 1–8, Q3 FAILED | Q1 FAILED ticks 4–8, Q3 FAILED | held | held |
+| Autonomy (autonomous / directed) | Q1 FAILED ticks 1–8, Q3 FAILED | Q1 FAILED ticks 3–8, Q3 FAILED | Q1 FAILED ticks 1–8, Q3 FAILED | held |
+
+Q2 held in every cell. Q5 (save, restore from JSON, fork; affiliation, factory path, ticks 6–8) held for R0,
+Ra, Rc and Ru; a branch given a different event was not run. Q4's precondition held: under R0 both roads were
+seen to differ for curiosity and for autonomy at every tick, so the double action is shown for three wants,
+not one.
+
+Affiliation, printed numbers, collaborative / independent ("–" = no line):
+
+| Tick | R0 axis line | R0 seeded line | Ra axis line | Rc seeded line | Ru the one line |
+|---|---|---|---|---|---|
+| 1–3 | – / – | 0.35 / 0.15 | – / – | 0.25 / 0.25 | 0.13, 0.14, 0.19 / 0.00, –, – |
+| 4 | 0.28 / – | 0.35 / 0.15 | – / – | 0.25 / 0.25 | 0.28 / – |
+| 5 | 0.39 / – | 0.35 / 0.15 | 0.27 / 0.25 | 0.25 / 0.25 | 0.39 / – |
+| 6 | 0.48 / 0.22 | 0.35 / 0.15 | 0.36 / 0.34 | 0.25 / 0.25 | 0.48 / 0.22 |
+| 7 | 0.50 / 0.29 | 0.35 / 0.15 | 0.43 / 0.41 | 0.25 / 0.25 | 0.50 / 0.29 |
+| 8 | 0.50 / 0.33 | 0.35 / 0.15 | 0.48 / 0.46 | 0.25 / 0.25 | 0.50 / 0.33 |
+
+Under Ra the seeded line is as R0 (0.35 / 0.15 at every tick); under Rc the axis line is as R0.
+
+### 18.2 Expectations of 17.5 that were wrong
+
+- **"Q1 holds for Ra" was wrong.** With `personalityModulationStrength` at 0 the axis level still differs
+  between the two characters, by a road section 17 did not list: the disposition word sets the mood baseline
+  (`CognitiveDerivationEngine` tables `RISK_PLEASURE`, `SOCIAL_AROUSAL`, `AUTONOMY_DOMINANCE`, which carry
+  their own note "Magnitudes are not empirical"), and mood is a term of the drive level
+  (`DriveComposer#moodDelta`). Seen mood terms: affiliation +0.0350 / −0.0050, curiosity +0.0455 / +0.0155,
+  autonomy +0.0305 / +0.0950 (autonomous / directed: the sign is opposite to road a, through the
+  negative-dominance clause, and under Ra "directed" proposes a tick earlier than "autonomous").
+- **"Q3 fails for Ra": verdict right, reason incomplete.** The fixed seeded number differs, and a moving
+  number differs too.
+- **"Q1 holds for Rc" was wrong for autonomous / directed.** The seeder writes no goal under its 0.3
+  cut-off ("directed" gives 0.2), so there was no priority to set to 0.5 and the line exists for one
+  character only. The cut-off is itself road c acting; setting the number flat does not remove it.
+
+Whether the mood path is a second action of the trait in the same process, or the trait acting once on mood
+and mood then acting on the want, is not settled here: Q1 was written as "at most one road" and is reported
+as failed. It does not change the selection, because Ra fails Q3 on the fixed seeded number whichever way the
+mood path is counted.
+
+### 18.3 Selection under 17.6
+
+- **Ra is not eligible** (Q1, Q3). The per-tick disposition term stays, with the register entries it was
+  missing (`drive.personalityDelta.*`, `drive.personalityModulationStrength`, unsourced, added this day).
+- **Rc is eligible** for affiliation, curiosity and autonomy (autonomous / semi-autonomous), with no new
+  number and no new wiring. It is not eligible where the seeder's cut-off removes the goal.
+- **Ru is eligible** in every cell, needs new wiring, and gives a character with no seeded goal no line at
+  all. Recorded as a design, as 17.6 said.
+
+Selected: **the derivation of a seeded drive goal's number from a disposition word goes** (the tables in
+`CognitiveGraphGenerator#deriveDriveIntensities` as the source of `priority`, confidence and the 0.3
+cut-off). Proof: first-principles, one trait acting twice in one process (17.3), shown in the pipeline for
+three wants (R0 rows above), with the repair shown to restore one action where the cut-off is not in play.
+What the repair must also do, shown by the autonomous / directed row: the cut-off has to go with the tables,
+since it is the same derivation deciding whether the line exists.
+
+Not decided here, each needs its own predictions first: what number a seeded drive goal then carries (0.5
+was a test emulation, and a middle value is also a claim); whether the seeded line stays at all once the
+axis has its own line (Ru); the mood path.
+
+Nothing is removed from shipped code in this section.
+
+### 18.4 Other things seen (recorded, not fixed)
+
+- **Two vocabularies for the same axis.** `DispositionAxis#signedPosition` (eidos) scores only the pole
+  labels, whose low poles are "cautious" and "guided". The seeder tables and the derivation engine read
+  "conservative" and "directed". So on road a "conservative" and "directed" score 0, not −1: the personality
+  term printed 0.0000 for both.
+- **Competence, by numbers** (factory path, ticks 1 and 2): rule following strict / flexible moves the axis
+  level (0.2636, 0.2775 against 0.0000, 0.0000) and not the seeded goal (0.5 both); risk appetite bold /
+  measured moves the seeded goal (0.6 against 0.5) and the axis level only by the mood baseline (0.0500
+  against 0.0200).
+- **Autonomy was not raised "while alone"**: the scripted model returns no intentions, and a person's model
+  is rebuilt only in a tick where they are present, so declarations were recorded directly with the other
+  person present. For autonomy Q3 reads "changes over ticks 3–8".
+- Curiosity was raised by the host adding linked open-question nodes; that gap detection reads only the
+  agent's own nodes was assumed, not checked.
