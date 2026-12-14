@@ -626,3 +626,98 @@ internal state alone). Under R5 it needs its own dated section and predictions f
 - M19 joins the safety predictions of R1.
 - B19 joins the benchmarks counted under R2, for direction only.
 - Nothing else changes. R3 still holds: if C2a and C2b both pass, this stage selects neither.
+
+## 12. Results of the scripted stage, 2026-12-14
+
+`own experiment`. Scripted pipeline, no model calls. Harness: `cognition/src/test/.../flow/motive/` (25 tests in
+four classes) and `flow/MotiveAccess.java`; nothing under `src/main` was changed. Observables and the
+per-candidate detail: `2026-12-14-motive-scripted-observables.md` (sections 1–4 written from the code before the
+first run, as reported by the agent that built the harness; section 5 added after). Grid: 24 points on the
+factory path; the builder path at one corner (c 0.5, fast, residual off, linear). C0 and C4 ran at the corner
+only. "Levelled" means C2a, C2b (β 0.2 and 0.5) and the six C3 variants.
+
+### 12.1 What held and what failed
+
+| Prediction | Result | Seen at |
+|---|---|---|
+| M1 | Held for 8 of 9 levelled candidates. **Failed** for C3 over C2a with the lowering sign, at the 12 fast-rate points: the level fell at the first consolidation boundary (0.515 → 0.465) | node; appraisal prompt line |
+| M2, M3, M5 | Held, 24 of 24 | the `Drives:` line of the appraisal prompt |
+| M4 | Held: C2a and C2b differ at zero cue | same |
+| M6 | **Failed for every candidate, 24 of 24.** Both agents are offered the A-linked goal on tick 1, at 0.8136, before any node exists | goal proposals |
+| M6 control (C0, C4 must not differ) | Held | goal proposals |
+| M7, M9, M10, M11 | Held | reader outputs |
+| M8 | **Failed for every levelled candidate.** C2a family: 24 of 24, A's goal keeps the slot while B's node is higher. C2b families: no flip at the slow rate (12 of 24; β 0.5 also at 3 more). Where a flip was seen, both axis values sat at the clamp and the order came from a tie-break by axis ordinal: not counted as support | goal slot |
+| M12, facet changes nothing with the term off; no second road with it on | Held | reader outputs |
+| M12, the strength road moves wanting of A | **Failed** for C2b β 0.5 and C3 over it at 3 of 24 points: the node is at the candidate's clamp for both strengths | reader outputs |
+| M13, M14, M19 | Held on a generated cast of 200, in candidate state only: **not observed in the pipeline** | candidate state |
+| M15, M16, M17, M20, M21 | Held | reader outputs |
+| M18 | Held, but see 12.3 | mood |
+
+### 12.2 Why M6 and M8 fail: the readers, not the candidates
+
+Three facts about today's code, each confirmed by reading the line:
+
+1. A `drive-intensity` node with no `description` never becomes an appraisal concern
+   (`AppraisalTickParticipant.buildActiveConcerns` skips it). So a prose-free node, which is the only kind an
+   emergent character may have, is not a yardstick in appraisal (P5).
+2. Goal proposals read the four-axis drive profile, not the nodes (`GoalProposalOrchestrator`). The only bridge
+   from a node to that profile is `MindMapDriveSource`, which no main code constructs. When it is wired by a
+   host, an agent with no node gets its level from disposition words (road b), and `DriveComposer` then adds a
+   personality term (road a) of about +0.26 on affiliation for a collaborative character. Those two decide
+   the goal before the candidate has written anything.
+3. `CharacterDrivePromptSection` is added only when appraisal is off.
+
+So in the default assembly nothing carries a written level to goal choice or to mood, and in the assembly that
+does carry it, roads a and b outweigh it. Every candidate fails M6 for the same reason, and the reason is
+upstream of all of them. This is the protocol's section 2 ("no writer") made larger: **there is no writer and,
+for a prose-free node, there is also no reader that acts.**
+
+### 12.3 M18: a changed script
+
+The first M18 script ran the two agents one after the other on one host. The mood change on the "met" tick then
+differed between them for every candidate, including C0, which writes nothing, with the same numbers at every
+grid point. The difference came from the two agents' different gaps before the tick, not from strength. The
+script was changed to run each agent alone on its own host. Under R5 that is a changed design, so it is
+recorded here as such: with the second script M18 holds for all candidates. It holds trivially: by 12.2
+nothing carries the level to mood, and C0 gives the same mood change. M18 says nothing yet about any candidate.
+
+### 12.4 Reported, not judged
+
+- Fall in level per "met" event at strength 0.3 / 0.5 / 0.7. C1: 0 / 0 / 0. C2a: 0.300 / 0.500 / 0.700.
+  C2b β 0.2: 0.940 / 0.900 / 0.860. C2b β 0.5: 0.850 / 0.750 / 0.650. As the arithmetic says, the fall grows
+  with strength in C2a and does not in C2b.
+- M13, cast of 200, R² of strength on the facets: 1.000 with the residual off; with it on, 0.016 (c 0.1),
+  0.270 (c 0.5), 0.614 (c 1.0). Fixture values; they show only that the residual does what it is for.
+- M14, C3: rank correlation of level with initial strength falls from about 0.2–0.7 after a short run to
+  about 0 after a long one, for both signs.
+- Second census (A bound to the affiliation axis): with no node, a collaborative character's affiliation is
+  0.8136 and an independent one's 0.1364. With a node at 0.5 the gap is still 0.53. Roads a and b together
+  move the same wanting the candidate writes.
+
+### 12.5 Under the decision rules
+
+- **R1.** No candidate other than C0 passes: M6 fails for all of them.
+- **R4 applies.** Nothing is built, and C0 stands. The recorded reason is 12.2, not a fault found in any
+  candidate's form.
+- **R3.** C2a and C2b were distinguishable (M4) and neither is selected.
+- **R6.** The second census shows the trait acting through roads a and b on the wanting a candidate would also
+  set. The repair named by R6 (remove one road) is not made in this stage.
+- C3 with the lowering sign over C2a fails M1 on its own form: lowering strength while a want goes unmet works
+  against rising urgency. That is a result about that variant only.
+
+### 12.6 What this does not establish
+
+- Nothing about people, and no size.
+- Not that the candidates are wrong. They were never given a path to behaviour.
+- Not that a reader should be added. Which reader, and what a prose-free node may put into a prompt, is a
+  design question with its own predictions to write first.
+- M13, M14 and M19 are properties of the fixture code, not of the pipeline.
+- Whether sections 1–4 of the observables file predate the first run rests on the building agent's report;
+  file times cannot show it, because section 5 was appended to the same file later.
+
+### 12.7 What a next stage would have to answer first
+
+1. How a prose-free level reaches appraisal as a concern (P5). Today the concern text is the node's authored
+   description, which an emergent character cannot have.
+2. Which of roads a and b stays, for an axis that also has a written level (R6).
+3. Whether goal choice should read a motive's level directly, or only through the four axes.
