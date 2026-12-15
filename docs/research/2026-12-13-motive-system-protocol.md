@@ -2020,3 +2020,67 @@ exercise it; a host that ticks every few minutes does.
 Open list, added: an exchange is not counted until the person is next present (30.2), next; the search on
 how long a satisfied want takes to subside (30.3), first on the smoothing terms. Unchanged from 28.3: the
 floor and the early ceiling that road a's constant gives; any exchange meeting the need in full.
+
+## 31. An exchange counts from when it is recorded, 2026-12-15 (argument, candidates, predictions; written before any code)
+
+### 31.1 The defect and the argument
+
+30.2: `AffiliationDrive` reads the time of the last exchange, and the counts of good and bad exchanges,
+from each person's current profile. The profile is rebuilt only when the user model ticks for that person,
+and the core ticks it only for people present. `UserModelOrchestrator#record` already holds the truth the
+moment the host reports an exchange (the time, and the pending counts); it is not read until the fold.
+
+So between an exchange and the next meeting, a character alone is treated as not having had it. First
+principles: the exchange happened when it happened. When the person is next in the room has no bearing on
+how long ago the character last had company. The same class already says so for trust ("trust moves with
+the event itself … not only from the next tick").
+
+Three things lag, all the same way: the time since the last exchange (absence), the share of exchanges
+that were negative (strain), and whether the person is tracked at all (a first exchange makes no profile
+until the next tick with that person present, so the need reads "no tracked subjects").
+
+### 31.2 Candidates
+
+- **U0, as shipped.** Read the folded profile.
+- **U1.** On `record`, rewrite the current profile's last-exchange time, as is done for trust. Leaves the
+  first exchange and the counts lagging.
+- **U2.** `UserModelOrchestrator` offers what it already knows per person, as of now: the time of the last
+  recorded exchange and the counts folded plus pending. `AffiliationDrive` reads that. The profile, its
+  fold, familiarity, stage, storage and the synthesis call are untouched.
+
+U2 is taken: it removes all three lags and changes nothing about when a profile is made. Label: engineering
+choice for the reader's source (it is a correction of when a recorded fact is read, not a claim about
+minds). The affiliation formula and its constants are not touched. No new state: the pending counts and the
+last-exchange time are already in `UserModelSnapshot`.
+
+### 31.3 Predictions
+
+Unit level:
+
+- G1. After `record`, with no tick, the orchestrator's contact view for that person shows the time of the
+  exchange and its count; `activeProfiles` is as it was before the call.
+- G2. A character with one relationship a day stale: an exchange is recorded, no user-model tick follows,
+  and the affiliation source evaluated an hour later reads about 0.002 (one hour of absence), where the
+  shipped code reads 0.66 (25 hours).
+- G3. A first exchange with nobody tracked before: the source reads one relationship at once, where the
+  shipped code reads "no tracked subjects" until that person's next tick.
+- G4. A negative exchange recorded and not yet folded shows in the strain term at the next evaluation.
+- G5. Saved and restored between the record and the fold, the contact view is the same.
+
+Pipeline level:
+
+- G6. S9 of section 29, re-enabled unchanged: on the take-up path the host that ticks only at turns and the
+  host that also ticks hourly between them differ by no more than 0.03 at every turn. Expected in fact: no
+  more than 0.01.
+- G7. The dry run of 27.2 at turns only is unchanged from 30.5 (0.9096, then 0.3381; alternate 0.3381 and
+  0.4987), within 0.0001: in that host the partner is present at every tick, so the fold was never late.
+- G8. The motive scripts of sections 8 to 24 have two exchanges and then six ticks alone. Under U0 the
+  second exchange, recorded after tick 2, is never folded, so absence in ticks 3 to 8 was measured from
+  the first exchange, two hours too early. Under U2 the affiliation level in ticks 3 to 8 is lower than
+  recorded (source at tick 3: 0.061 where it was 0.105). The gated classes are re-run; a test that asserts
+  a recorded number fails and is listed with the number it now gives; the qualitative predictions of 24.2
+  (L1 to L11) are expected to hold.
+
+Existing tests that mock `activeProfiles` for the affiliation source will fail and are restated on the new
+view, assertions kept. Other readers of the folded profile (the user-model prompt section, the stage and
+familiarity) are not changed and are listed if any is found to show the same lag where it matters.
