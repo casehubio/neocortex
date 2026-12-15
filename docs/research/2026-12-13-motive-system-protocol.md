@@ -1329,3 +1329,63 @@ expectation was changed.
 The cost accepted in 19.4 stands: once a level proposes its own goal a want has two lines, one of which never
 moves (Ru). The mood path (18.2). The two vocabularies and competence's road-a word (18.4). Affinity goals'
 cut-off and confidence-as-strength. Strength and time unmet in consolidation priority.
+
+## 21. One line per want, 2026-12-15: candidates and predictions
+
+Written and pushed before any change to shipped code and before any run.
+
+### 21.1 The question
+
+After section 20 a want has a seeded goal line at a fixed 0.25, and, once its level passes the proposal
+threshold, a second line from the host's drive-goal mapper at level × drive weight. Two lines for one want,
+one of which never moves (19.4, 20.5). Both lines are built in one place,
+`EmergentGoalPromptSection#render`, which is constructed once (`CognitionCore`), so both assembly paths share it.
+
+### 21.2 Candidates (all at render time; nothing new is stored)
+
+- **K0** today: two lines.
+- **Ka** hide the seeded line of a want while a proposal for its axis is printed. Before that the seeded line
+  stays at 0.25.
+- **Kb** the seeded line prints level × drive weight for its axis (read from the current drive profile, the
+  same number a proposal prints); a proposal for an axis that has a seeded line is not printed.
+- **Kc** as Kb before a proposal exists; while a proposal for the axis is printed it is the want's one line
+  and the seeded line is not printed. Number and formula are the same on both sides of the switch; only the
+  wording changes, from the fixed phrase to the host mapper's.
+
+No candidate changes what the host reads (`currentProposals`), what appraisal reads (the goal nodes), or any
+stored number. No new constant: the weight is the existing `driveWeight`.
+
+### 21.3 Criteria and predictions
+
+On the census script (four word pairs, two exchanges then six ticks alone, both assembly paths).
+
+- **L1** Each of the four wants has exactly one line at every tick, for both characters.
+  Expected: fails for K0; holds for Ka, Kb, Kc.
+- **L2** The line's number is level × drive weight at that tick. So it moves, and two characters one word
+  apart differ on it whenever their levels differ.
+  Expected: fails for Ka before the proposal (fixed 0.25); holds for Kb, Kc.
+- **L3** The printed number never falls at a tick where the level rose.
+  Expected: fails for Ka. This is already decidable from section 20's recorded numbers, without a run: the
+  independent character goes from 0.25 (seeded) to 0.22 (proposal) at tick 6 while its level rises from
+  0.2510 to 0.4411. Holds for Kb, Kc.
+- **L4** When the host's mapper has proposed a goal for the axis, the mapper's wording is what is printed.
+  Expected: holds for Ka, Kc; fails for Kb (the mapper's wording never reaches the prompt).
+- **L5** The host's proposals are unchanged from section 20: same first proposal ticks, same intensities.
+  Expected to hold for all.
+- **L6** The tick-1 concern list is still the four drive goal texts (V4). Expected to hold for all.
+- **L7** A want whose level is 0 still has its line (printed 0.00); it does not vanish (the finding of 14.3).
+  Expected to hold for Kb, Kc.
+- **L8** Save, restore from JSON and fork give equal printed lines. Expected to hold.
+- **L9** Two agents in one tenant: neither's lines name the other's goals (the n6 methods pass unchanged).
+- **L10** Lines of goals that are not seeded drive goals (affinity goals, model-formed goals, host goals) are
+  unchanged in number and wording.
+
+### 21.4 Decision rule
+
+The candidate that holds L1 to L10 is built; Kc is the one expected to. Ka is not built if L3 fails for it on
+the recorded numbers. If Kc fails any of L1 to L10 on the real code, the change is reverted and the failure
+reported; no number is adjusted to make a prediction hold. Provenance of the change: engineering choice (which
+of two renderings of one number is printed); it adds no claim about minds beyond the level itself.
+
+Not addressed here: appraisal salience still takes no number (14.3); the goal list still sorts drive lines
+and other lines by two different formulas.
