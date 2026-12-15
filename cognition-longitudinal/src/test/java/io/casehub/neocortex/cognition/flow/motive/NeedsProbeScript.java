@@ -76,10 +76,25 @@ public final class NeedsProbeScript {
         return out;
     }
 
-    /** The 11.1 script for one want and word, factory path, shipped seeder: eight ticks. */
+    /**
+     * The probe host (protocol section 32): the default assembly on the factory path with the shipped seeder and
+     * no host goal mapper (C1); the scripted appraisal gives no narrative (C2); the scripted goal-forming reply
+     * is an empty list (C3). Nothing else differs from the host of {@link MotiveSeededGoalPredictionsTest#open}.
+     */
+    static Host probeHost(Want want, String word) {
+        var carrier = GoalCarrier.create(FlowHost.Path.FACTORY, MotiveCandidate.c0(), GoalCarrier.Arm.S0,
+                                         List.of(new GoalCarrier.Agent(AGENT, want.descriptor(word), null)), null);
+        var h = MotiveFixtures.withBridge(carrier.host);
+        h.model.appraisalNarrative = "";
+        h.model.goalFormationReply = "[]";
+        return new Host(carrier, h, want, MotiveRoadRepairTest.Repair.R0,
+                        io.casehub.neocortex.cognition.goal.GoalProposalConfig.defaults().proposalThreshold());
+    }
+
+    /** The 11.1 script for one want and word on the probe host: eight ticks. */
     public static List<TickView> census(String drive, String word) {
         Want want = want(drive);
-        Host host = MotiveSeededGoalPredictionsTest.open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
+        Host host = probeHost(want, word);
         var out = new ArrayList<TickView>();
         for (int k = 1; k <= TICKS; k++) {
             int before = host.h().model.prompts("goal-formation").size();
@@ -99,10 +114,11 @@ public final class NeedsProbeScript {
         return out;
     }
 
-    /** The same script with nothing but the existing test's own reads: the goal list per tick, for comparison. */
+    /** The same script on a second probe host, with nothing read but the goal list per tick, for comparison. */
     public static List<List<String>> censusPlain(String drive, String word) {
         var out = new ArrayList<List<String>>();
-        for (var t : MotiveOneLinePredictionsTest.run(want(drive), word, FlowHost.Path.FACTORY)) {out.add(t.raw());}
+        Host host = probeHost(want(drive), word);
+        for (int k = 1; k <= TICKS; k++) {out.add(MotiveOneLinePredictionsTest.tick(host, k).raw());}
         return out;
     }
 
@@ -162,7 +178,7 @@ public final class NeedsProbeScript {
 
         /** {@code offer}: what the partner does each turn, as the pipeline is told it (under the scripts' neutral key). */
         public static Day open(String word, String offer) {
-            var host = MotiveSeededGoalPredictionsTest.open(MotiveRoadRepairTest.AFFILIATION, word, Candidate.SA, FlowHost.Path.FACTORY);
+            var host = probeHost(MotiveRoadRepairTest.AFFILIATION, word);
             // The scripts' exchange (MotiveReaderSafetyTest.event7b, tick 1), once: after it W and the partner know each other.
             MotiveReaderSafetyTest.event7b(host.h(), 1);
             return new Day(host, GoalCarrier.KEY + ": " + offer);

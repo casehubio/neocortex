@@ -74,6 +74,13 @@ public final class FlowModel {
     public volatile double sparseStrength = 0.95;
     /** The checks a sparse appraisal reply gives; the other six are left out. */
     public static final java.util.Set<String> SPARSE_DIMENSIONS = java.util.Set.of("relevance", "conduciveness", "other-agency");
+    /**
+     * The narrative of every scripted appraisal reply. Blank: the reply carries none, and the prompt shows what
+     * the pipeline builds itself (the needs probe's host, protocol section 32, choice C2).
+     */
+    public volatile String appraisalNarrative = "scripted";
+    /** When set, the reply to every goal-forming call (protocol section 32, choice C3); not used with {@link #sparse}. */
+    public volatile String goalFormationReply;
     private final SessionPipeline pipeline;
     /** Every prompt sent, as "category NUL prompt", in order. */
     public final java.util.List<String> prompts = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
@@ -189,7 +196,7 @@ public final class FlowModel {
                     {"strategy":"PLANNING","narrative":"I can work out what to do next.",
                      "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""";
             case "bdi" -> "{\"beliefs\":[],\"desires\":[],\"intentions\":[]}";
-            case "goal-formation" -> """
+            case "goal-formation" -> goalFormationReply != null ? goalFormationReply : """
                     [{"goalName":"mend-things-with-sam","description":"Find out where things stand with Sam.",
                       "reasoning":"affiliation is high after the exchanges with Sam",
                       "driveContributions":{"AFFILIATION":0.8}}]""";
@@ -206,7 +213,7 @@ public final class FlowModel {
         if (dims == null) {
             dims = new Dims(0.1, 0.0, 0.5, 0.1, 0.0, 1.0, 1.0, 0.0, 0.0);
         }
-        return dims.json();
+        return dims.json().replace("\"narrative\":\"scripted\"", "\"narrative\":\"" + appraisalNarrative + "\"");
     }
 
     private String regulation(String prompt) {

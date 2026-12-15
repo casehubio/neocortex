@@ -2178,3 +2178,60 @@ The scripted events themselves (observables 11.1, Stage B's day of 12.2) are unc
 - H7. The manifest is the same on two builds.
 
 A prediction that fails is recorded with what was seen. Nothing in main code is changed for this host.
+
+### 32.3 Results (2026-12-15, scripted, no model calls)
+
+Built: `NeedsProbeScript#probeHost` (test scope) and two switches on the test model (`appraisalNarrative`,
+`goalFormationReply`; defaults unchanged). No main code changed. Builder: 3 tests, 0 failures; the two
+dry-run tests: 2, 0 failures. All mine.
+
+| | Result |
+|---|---|
+| H1 | held as written for the listed strings in acting prompts; **but see artefacts below** |
+| H2 | held: one line per want at all eight ticks, same words, tag `[HOPEFUL]` at both ends |
+| H3 | held: 0.2636 prints 0.13, 0.4987 prints 0.25, 0.9919 prints 0.50; every tick is level x 0.5 |
+| H4 | held: affiliation 0.50 (tick 7) against 0.13 (tick 1); curiosity 0.50 (tick 6) against 0.14 (tick 1) |
+| H5 | held: affiliation 0.2636, 0.2844, 0.3371, 0.4987, 0.7077, 0.9096, 1.0000, 1.0000 |
+| H6 | held: take-up 0.9096 then 0.3381 seven times; condition of 26.3 holds |
+| H7 | held |
+
+The affiliation High prompt's goal list now reads, in full:
+
+```
+- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]
+- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]
+- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]
+- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]
+```
+
+With no narrative from the appraisal the `[APPRAISAL]` section is absent: the pipeline's own text had
+nothing to say about a neutral event.
+
+Script artefacts still present (C4), read in the files:
+
+1. Curiosity, High acting prompt, drives section: `Curiosity: 1.0 — find-3 (partial knowledge), find-4 …`.
+   `find-N` is the script's name for the thing W has come on. Also in Stage C's goal-forming message.
+2. Stage C's goal-forming messages list the memory `talk of alpha and bravo`, the script's exchange text.
+3. The repetition line (27.1 item 5) is there at the High tick because the script's W gives the same reply
+   in both exchanges. It is a true statement about the script and the pipeline's own answer to repetition;
+   it stays, and is the subject of its own arm when the arms are restated.
+
+Facts about the shipped prompt, not script artefacts, added to the open list: the seeder's memories include
+one sentence five times ("I've come to understand something about how I respond in certain situations…");
+the drives section says "up to 0% of exchanges negative"; the level is printed in the drives section to one
+place (1.0) and in the goal list halved to two (0.50).
+
+### 32.4 Choice C5 and its predictions (written before the code)
+
+- **C5. The script's events get plain words, the same in every arm.** The exchange text becomes
+  `mara talks about the week's work in the garden`. The things W comes on at ticks 3 to 8 are named, in
+  order: `the ledger from the old seed store`, `the unlabelled jars on the top shelf`, `the path behind the
+  far wall`, `the tools nobody claims`, `the marks cut into the bench`, `the letters in the tin box`. Each
+  still carries one open question. Times, who is present, and the number of things are unchanged. The words
+  are a host's content, as any host's would be; the number-only arm holds them fixed.
+
+- H8. Levels and printed numbers per tick are those of 32.3 to four places for affiliation. For curiosity
+  they are expected to be the same; a difference means some part of the pipeline reads the words, and is
+  recorded.
+- H9. No acting prompt and no goal-forming message contains `find-`, `alpha` or `bravo`.
+- H10. The manifest is the same on two builds.
