@@ -2084,3 +2084,55 @@ Pipeline level:
 Existing tests that mock `activeProfiles` for the affiliation source will fail and are restated on the new
 view, assertions kept. Other readers of the folded profile (the user-model prompt section, the stage and
 familiarity) are not changed and are listed if any is found to show the same lag where it matters.
+
+### 31.4 Results (2026-12-15, scripted pipeline, no model calls)
+
+Shipped: U2. `UserModelOrchestrator#contacts` gives, per tracked person, the time of the last exchange and
+the counts including exchanges recorded and not yet folded; `AffiliationDrive` reads it. The formula and its
+constants are untouched. `activeProfiles` and its other readers are unchanged.
+
+How the unit tests were made: G1 to G5 (`AffiliationCountsAnExchangeAtOnceTest`) were written together with
+the fix, since the view they call did not exist. They were not seen failing against the shipped code first.
+G2's "shipped code reads 0.66" is the arithmetic of 31.3, not a run. G6 is different: it is S9 of section
+29, which was seen failing (largest difference 0.396) before this change and is re-enabled unchanged.
+
+| | Prediction | Result |
+|---|---|---|
+| G1 | contact view shows a recorded exchange with no tick; `activeProfiles` as before | held |
+| G2 | one hour of absence after an unfolded exchange | held |
+| G3 | first exchange gives one relationship at once | held |
+| G4 | an unfolded negative exchange shows in strain | held |
+| G5 | same view after save and restore | held |
+| G6 | two hosts within 0.03 at every turn | held; largest difference 0.0000 |
+| G7 | turns-only dry run unchanged | held: take-up 0.9096 then 0.3381; alternate 0.3381 / 0.4987; refuse 1.0000 |
+| G8 | affiliation lower in ticks 3 to 8; recorded numbers move; L1 to L11 hold | as below |
+
+G8 in numbers. Affiliation level per tick, `collaborative`: 0.2636, 0.2844, 0.3371, 0.4987, 0.7077, 0.9096,
+1.0000, 1.0000. `independent`: 0, 0, 0, 0, 0.1806, 0.3825, 0.5408, 0.6450. One test asserted a recorded
+number and failed: `MotiveOneLinePredictionsTest#l_affiliation`, criterion L5, on both paths.
+
+| L5, affiliation | section 20 / 20.1 (before) | now |
+|---|---|---|
+| `collaborative` first proposal | tick 4 | tick 4 |
+| `collaborative` printed | 0.28, 0.39, 0.48, 0.50, 0.50 | 0.25, 0.35, 0.45, 0.50, 0.50 |
+| `independent` first proposal | tick 6 | tick 7 |
+| `independent` printed | 0.22, 0.29, 0.33 | 0.27, 0.32 |
+
+L1, L2, L3, L4, L6, L7 and L10a held in that class with no change. The test now compares affiliation's L5
+against this table; the section 20 constants stay in the class and are printed beside it. This is a
+restated record, said in advance by G8, not a number moved to pass: sections 20 to 24 stand as results
+about the pipeline as it then was, and their affiliation magnitudes in ticks 3 to 8 are about two hours of
+absence too high.
+
+Counts (mine): cognition 2428 tests, 0 failures, 81 skipped; cognition-longitudinal 278, 0 failures, 48
+skipped; cognitive-runtime 144, 0 failures; `ProvenanceRegisterTest` 4, 0 failures; `AffiliationDriveTest`
+10, 0 failures (5 failed on the old mock, as 31.3 said, and were restated on the new view with assertions
+kept); gated classes Cast 4, Goal 7, Level 7, ReaderPredictions 6, ReaderSafety 7 (2 skipped), RoadRepair
+21 (19 skipped), SafetyPredictions 7, SeededGoal 10, OneLine 7, all 0 failures after the restatement.
+
+Not established, and left open:
+
+- Other readers of the folded profile (`UserModelPromptSection`, stage, familiarity) still see an exchange
+  only after that person's next tick. None was changed; whether the lag matters for them was not tested.
+- Nothing here bears on whether a model acts on the need. No model was called.
+- The source still treats any exchange as meeting the need in full (28.3).

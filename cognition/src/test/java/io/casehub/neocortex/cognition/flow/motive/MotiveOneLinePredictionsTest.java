@@ -63,6 +63,18 @@ class MotiveOneLinePredictionsTest {
             AUTONOMY_DIRECTED, List.of(List.of("0.21", "0.27", "0.31", "0.34", "0.36", "0.38", "0.39", "0.40"),
                                        List.of("0.22", "0.25", "0.27", "0.29", "0.30", "0.31")));
 
+    /**
+     * Section 31.4: the affiliation record restated. Sections 20 and 20.1 above were made while an exchange
+     * was not counted until its person was next present; in these scripts the second exchange was never
+     * counted, so absence in ticks 3 to 8 was measured two hours too early. Prediction G8 of section 31 said,
+     * before the change, that these numbers would move. The old record is kept above and printed beside the
+     * new one; L5 for affiliation compares against this one.
+     */
+    static final Map<Want, int[]> L5_TICKS_31 = Map.of(AFFILIATION, new int[]{4, 7});
+
+    static final Map<Want, List<List<String>>> L5_PRINTED_31 = Map.of(
+            AFFILIATION, List.of(List.of("0.25", "0.35", "0.45", "0.50", "0.50"), List.of("0.27", "0.32")));
+
     static final Path SINK = Path.of(System.getProperty("motive.report.dir", "target/motive-one-line"));
 
     /** Printed as the other motive classes print, and appended to a file (surefire may not keep test output). */
@@ -283,21 +295,27 @@ class MotiveOneLinePredictionsTest {
 
         // L5: first proposal ticks and intensities against section 20.
         var l5 = new TreeMap<String, List<String>>();
-        int[] expectedTicks = L5_TICKS.get(want);
+        boolean restated = L5_TICKS_31.containsKey(want);
+        String record = restated ? "section 31.4" : "section 20";
+        int[] expectedTicks = restated ? L5_TICKS_31.get(want) : L5_TICKS.get(want);
+        if (restated) {
+            out(file, tag + " L5 record", "compared against section 31.4; section 20 had first ticks "
+                    + java.util.Arrays.toString(L5_TICKS.get(want)) + " and printed " + L5_PRINTED.get(want));
+        }
         var firsts = new ArrayList<String>();
         for (int w = 0; w < 2; w++) {
             String word = words.get(w);
             var ticks = runs.get(word);
             int first = ticks.stream().filter(t -> t.proposals().containsKey(want.drive())).mapToInt(Tick::tick).findFirst().orElse(-1);
             firsts.add(first < 0 ? "never" : "tick " + first);
-            if (first != expectedTicks[w]) {add(l5, word, "first proposal tick " + first + ", section 20 has tick " + expectedTicks[w]);}
+            if (first != expectedTicks[w]) {add(l5, word, "first proposal tick " + first + ", " + record + " has tick " + expectedTicks[w]);}
             var intensities = ticks.stream().map(t -> t.proposals().get(want.drive())).map(v -> v == null ? "-" : f4(v)).toList();
             var printed = ticks.stream().filter(t -> t.proposals().containsKey(want.drive())).map(t -> f2(t.proposals().get(want.drive()) * t.driveWeight())).toList();
             out(file, tag + " L5 " + word + " mapper proposal intensity per tick", intensities + " | x drive weight, from the first proposal: " + printed
                     + " | levels " + ticks.stream().map(t -> f4(t.cells().get(want.drive()).level())).toList());
             if (L5_PRINTED.containsKey(want)) {
-                var recorded = L5_PRINTED.get(want).get(w);
-                if (!printed.equals(recorded)) {add(l5, word, "intensity x drive weight " + printed + ", section 20.1 printed " + recorded);}
+                var recorded = (restated ? L5_PRINTED_31 : L5_PRINTED).get(want).get(w);
+                if (!printed.equals(recorded)) {add(l5, word, "intensity x drive weight " + printed + ", " + record + " printed " + recorded);}
             }
         }
 
