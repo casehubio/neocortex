@@ -3374,15 +3374,15 @@
 
 - key: "drive.smoothing.interval"
   where: "DriveOrchestrator#applySmoothing"
-  does: "The interval for which smoothingAlpha is the share of a fall completed (default one hour). With alpha it sets the time a met want takes to fade: half its excess after 1.94 hours."
+  does: "The interval for which smoothingAlpha is the share of a fall completed (default one minute). With alpha it sets the time a met want takes to fade: half its excess after 1.94 minutes."
   human_measure: "none named yet (how quickly a met want subsides)"
   label: "unsourced"
   searched:
-    what: "Not searched. The value is the user model's expected tick interval, taken so that a host ticking hourly is unchanged by the move from ticks to time."
+    what: "Not searched. One minute is the value at which counting in time changes no recorded result (the long-run audit and the first real-model run ticked about once a minute under the per-tick law). One hour was tried first and failed six audit tests; the two defensible values differ by a factor of sixty."
     how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 29.2)"
+    how_detail: "not searched yet; first search owed on this term (docs/research/2026-12-13-motive-system-protocol.md section 30.3)"
     when: "2026-12-15"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 29"
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 29 and 30"
 
 - key: "seed.neutralBaseline"
   where: "CognitiveGraphGenerator#NEUTRAL_BASELINE"

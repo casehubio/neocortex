@@ -69,22 +69,22 @@ class DriveSmoothingInTimeTest {
 
     @Test
     void s1_sameLevelHoweverManyTicksCoverTheSameTime() {
-        Duration total = Duration.ofHours(6);
+        Duration total = Duration.ofMinutes(6);
         double one = fallOver(total, 1);
         assertThat(one).isGreaterThan(0.2).isLessThan(0.8);
         for (int n : new int[]{2, 6, 60}) {
-            assertThat(fallOver(total, n)).as("%d ticks over six hours", n).isCloseTo(one, within(1e-9));
+            assertThat(fallOver(total, n)).as("%d ticks over six minutes", n).isCloseTo(one, within(1e-9));
         }
     }
 
     @Test
-    void s2_atOneTickPerHourEachStepIsTheOldLaws() {
+    void s2_atOneTickPerMinuteEachStepIsTheOldLaws() {
         var o = orchestrator(clock, curiosityValue);
         o.tick("a", "t", descriptor);
         assertThat(curiosity(o)).isCloseTo(0.8, within(1e-12));
         curiosityValue[0] = 0.2;
         for (double expected : new double[]{0.62, 0.494, 0.4058}) {
-            clock.advance(Duration.ofHours(1));
+            clock.advance(Duration.ofMinutes(1));
             o.tick("a", "t", descriptor);
             assertThat(curiosity(o)).isCloseTo(expected, within(1e-12));
         }
@@ -112,7 +112,7 @@ class DriveSmoothingInTimeTest {
         o.tick("a", "t", descriptor);
         assertThat(curiosity(o)).as("no time passed").isCloseTo(0.8, within(1e-12));
 
-        clock.advance(Duration.ofHours(1));
+        clock.advance(Duration.ofMinutes(1));
         o.tick("a", "t", descriptor);
         double once = curiosity(o);
         o.tick("a", "t", descriptor);
@@ -125,11 +125,11 @@ class DriveSmoothingInTimeTest {
         var o = orchestrator(clock, curiosityValue);
         o.tick("a", "t", descriptor);
         curiosityValue[0] = 0.2;
-        clock.advance(Duration.ofHours(1));
+        clock.advance(Duration.ofMinutes(1));
         o.tick("a", "t", descriptor);
         var saved = o.snapshot("a", "t");
 
-        for (Duration d : new Duration[]{Duration.ofHours(1), Duration.ofHours(6)}) {
+        for (Duration d : new Duration[]{Duration.ofMinutes(1), Duration.ofMinutes(6)}) {
             var c1 = new MovingClock();
             c1.now = clock.now;
             var v1 = new double[]{0.2};
@@ -151,7 +151,7 @@ class DriveSmoothingInTimeTest {
             var s = orchestrator(straight, vs);
             s.tick("a", "t", descriptor);
             vs[0] = 0.2;
-            straight.advance(Duration.ofHours(1));
+            straight.advance(Duration.ofMinutes(1));
             s.tick("a", "t", descriptor);
             straight.advance(d);
             s.tick("a", "t", descriptor);

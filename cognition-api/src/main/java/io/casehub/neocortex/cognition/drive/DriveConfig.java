@@ -80,13 +80,15 @@ public record DriveConfig(
         /**
          * The interval for which {@code smoothingAlpha} is the share of a fall completed. Together they set
          * the time a met want takes to fade: at the defaults a falling level keeps half its excess after
-         * 1.94 hours.
+         * 1.94 minutes.
          *
-         * Default one hour, the user model's expected tick interval
-         * ({@code UserModelConfig#expectedTickInterval}).
+         * Default one minute.
          *
-         * PROVENANCE(drive.smoothing.interval): unsourced. Not searched. The value is the one existing
-         * statement of a tick interval for relationships, taken so that a host ticking hourly is unchanged.
+         * PROVENANCE(drive.smoothing.interval): unsourced. Not searched. One minute is the value at which
+         * counting in time changes no recorded result: the long-run audit and the first real-model run
+         * ticked about once a minute under the earlier per-tick law. One hour was tried first and made
+         * drives in such hosts sixty times slower to subside
+         * (docs/research/2026-12-13-motive-system-protocol.md section 30).
          */
         Duration smoothingInterval
 ) {
@@ -108,7 +110,7 @@ public record DriveConfig(
     }
 
     /** The default {@link #smoothingInterval()}. */
-    public static final Duration DEFAULT_SMOOTHING_INTERVAL = Duration.ofHours(1);
+    public static final Duration DEFAULT_SMOOTHING_INTERVAL = Duration.ofMinutes(1);
 
     /** As the canonical constructor, with {@link #DEFAULT_SMOOTHING_INTERVAL}. */
     public DriveConfig(Map<DriveAxis, Double> axisWeights, double changeThreshold, double moodPleasureModulation,

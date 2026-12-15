@@ -84,7 +84,7 @@ class DriveOrchestratorTest {
         var descriptor = mock(AgentDescriptor.class);
         when(descriptor.disposition()).thenReturn(null);
 
-        // The fall is counted in time (protocol section 29), so the clock moves an hour before the ticks
+        // The fall is counted in time (protocol section 29), so the clock moves a minute before the ticks
         // that follow the drop. Before 2026-12-15 this ran on the system clock and the fall was per tick.
         var instant = new java.time.Instant[]{java.time.Instant.parse("2026-01-01T00:00:00Z")};
         var clock = new java.time.Clock() {
@@ -106,7 +106,7 @@ class DriveOrchestratorTest {
 
         // Drop curiosity — triggers EMA smoothing on deactivation
         currentIntensity[0] = 0.2;
-        instant[0] = instant[0].plus(Duration.ofHours(1));
+        instant[0] = instant[0].plus(Duration.ofMinutes(1));
 
         // A: record appraisal then single tick
         orchA.recordAppraisalModulation(AGENT, TENANT,
