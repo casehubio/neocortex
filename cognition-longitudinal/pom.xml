@@ -104,6 +104,16 @@
       <artifactId>casehub-neocortex-cognition-api</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- The scripted host of the cognition module's own tests (FlowHost, the motive scripts), for the
+         needs probe (protocol section 26): its stimuli are rendered by those scripts, unchanged. -->
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-neocortex-cognition</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <classifier>tests</classifier>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>io.casehub</groupId>
       <artifactId>casehub-neocortex-cognitive-observability-core</artifactId>

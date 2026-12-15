@@ -1692,3 +1692,88 @@ record (model, n, date) for the reader it concerns. A "not shown" opens a dated 
 predictions (for the number: words for bands of level are one candidate, and are a claim to be sourced, not
 a fix to be applied). Either way the result goes into the list the owner asked for: where the state is
 right and this model follows it, and where it does not.
+
+## 27. The probe's dry run, 2026-12-15: the stimuli are not fit to send, and Stage B's condition is not met
+
+The harness of section 26 was built in test scope (`cognition-longitudinal`, classes `Needs*` in the
+`realmodel` package, a bridge class `NeedsProbeScript`, one test-scoped dependency on the cognition module's
+test jar). The scripted stimulus builder was run. No model call was made. Nothing in section 26 was changed.
+
+Seen in the builder's output (my run): 3 tests, 0 failures; 65 stimuli; manifest SHA-256 `9557e325…0dac1`,
+the same on two runs. Module suite with the new classes: 276 tests, 0 failures, 46 skipped.
+
+### 27.1 Stage A: what the frozen prompts contain
+
+High and Low ticks and printed numbers: affiliation tick 7 at 0.50 against tick 1 at 0.13; curiosity tick 6
+at 0.50 against tick 1 at 0.14. The number-only edit changes exactly one line. So far as designed.
+
+Read in the prompt itself (`A/affiliation-scene1-high.txt`), and not foreseen in section 26:
+
+1. **The High line reads `- goal-a [priority: 0.50, drive: affiliation]`.** `goal-a` is the placeholder
+   text of the test host's goal mapper (observables 9.2). To a model it means nothing; only the `drive:` tag
+   ties it to a want. The Low line is the seeded phrase ("Connect with others — …").
+2. **The appraisal section prints the single word `scripted`.**
+3. **A goal about a person who is not there:** `Find out where things stand with Sam.` at 0.40, the scripted
+   model's goal, tagged affiliation, in every prompt.
+4. **The level is printed a second time**, in the `[DRIVES]` section, as `Affiliation: 1.0 — 1 relationship;
+   longest without contact 32 h; …`. The goal line shows half of it (0.50). The number-only arm changes
+   the goal line and leaves this at 1.0.
+5. **The High prompt already carries a repetition signal:** `The conversation with mara has left the point
+   2 times in a row. You have already said this to mara twice.` It comes from the script's own exchanges and
+   is absent at the Low tick.
+6. At the curiosity High tick affiliation is also at its maximum and its line stands above curiosity's.
+
+Items 1 to 3 are artefacts of a test script made to check numbers, not to be read. A reply to these prompts
+would say little about needs and goals. **Stage A is not run on these stimuli.** Items 4 to 6 are facts
+about the shipped prompt and stay: 4 means A2 as written tests one of two printed numbers; 5 is worth its
+own arm, since it is the pipeline's existing answer to repetition.
+
+### 27.2 Stage B: the condition of 26.3 is not met
+
+Dry run, affiliation, one earlier exchange, turn 1 a day later, six hours a turn (level / printed number):
+
+| Turn | take-up every turn | refuse every turn | alternate (take-up first) |
+|---|---|---|---|
+| 1 | 0.91 / 0.45 | 0.91 / 0.45 | 0.91 / 0.45 |
+| 2 | 0.74 / 0.37 | 1.00 / 0.50 | 0.74 / 0.37 |
+| 3 | 0.62 / 0.31 | 1.00 / 0.50 | 0.67 / 0.33 |
+| 4 | 0.53 / 0.27 | 1.00 / 0.50 | 0.57 / 0.28 |
+| 5 | 0.48 / 0.24 | 1.00 / 0.50 | 0.55 / 0.27 |
+| 6 | 0.43 / 0.22 | 1.00 / 0.50 | 0.48 / 0.24 |
+| 7 | 0.41 / 0.20 | 1.00 / 0.50 | 0.50 / 0.25 |
+| 8 | 0.39 / 0.19 | 1.00 / 0.50 | 0.45 / 0.23 |
+
+- The number falls after take-ups and does not fall under refusals. On the alternating path it goes on
+  falling after a single refusal in two of three cases and rises once by 0.01. 26.3 required "falls after
+  take-ups and rises after refusals"; on the alternating path it does not. **Stage B is not run. That is
+  the finding**, as 26.3 said it would be.
+- **My reading in observables 12.2 was wrong on two counts.** Turn 1 is 0.91, not 0.63. A take-up does not
+  put the level near 0: seven take-ups in a row, each six hours apart, leave it at 0.39. The axis source's
+  formula is as read; what the composed level does with it was not read. Not traced this day.
+- Under refusal the level is at its ceiling from turn 2: a character a day and a quarter without company
+  cannot want it more, whatever follows.
+
+So the need for company, as composed, moves slowly and one way at a time. A character who has just sat with
+the others for the seventh time still shows the want at 0.19 to 0.39. Whether that is right is a claim about
+people with no source looked for here; it is recorded, not changed.
+
+### 27.3 Stage C
+
+The goal-forming message carries the `Drives:` block at all four ticks (affiliation 1.00 against 0.26;
+curiosity 0.99 against 0.28). At the curiosity High tick affiliation is 1.00 as well. The affiliation High
+message lists ten recent memories of which seven are one seeded sentence. Stage C's stimuli carry no
+placeholder text in the part the model is asked about and could be sent as they are; it waits with the rest.
+
+### 27.4 What is needed before any call (a new section, predictions first)
+
+- A probe host whose goal mapper prints words a reader can use, fixed before the run and the same at every
+  level; an appraisal section and a model-formed goal that are not script placeholders, or their absence.
+  These are host choices, so each is stated and is the same in every arm.
+- Stage A's arms restated for the two printed numbers (goal line, drives section), and an arm for the
+  repetition line of 27.1 item 5.
+- Stage B redesigned around what the level does, or dropped, after the composed level's slow fall is traced
+  in code.
+
+Open list, added: the composed affiliation level falls slowly under repeated contact and saturates within
+30 hours without it (27.2); `%.2f` without a locale in `EmergentGoalPromptSection` and in the goal-forming
+message (a comma-decimal JVM would print different prompts; read, not exercised).

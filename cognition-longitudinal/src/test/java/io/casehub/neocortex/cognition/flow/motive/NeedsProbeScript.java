@@ -1,0 +1,188 @@
+package io.casehub.neocortex.cognition.flow.motive;
+
+import io.casehub.neocortex.cognition.drive.DriveAxis;
+import io.casehub.neocortex.cognition.flow.FlowHost;
+import io.casehub.neocortex.cognition.flow.motive.GoalCarrier.Line;
+import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Host;
+import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Want;
+import io.casehub.neocortex.cognition.flow.motive.MotiveSeededGoalPredictionsTest.Candidate;
+import io.casehub.neocortex.cognition.goal.LlmDeductiveGoalFormationStrategy;
+import io.casehub.neocortex.cognition.prompt.CognitionPromptRenderer;
+import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
+import io.casehub.neocortex.cognition.regulation.RegulationContext;
+import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceEvents;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import static io.casehub.neocortex.cognition.flow.FlowHost.TENANT;
+
+/**
+ * Opens the cognition module's scripted motive host (package-private test classes, reached through the
+ * module's test jar) to the needs probe of {@code cognition-longitudinal} (protocol
+ * {@code docs/research/2026-12-13-motive-system-protocol.md}, section 26). Test scope. It adds no script of
+ * its own for Stage A and C: the host is opened with {@link MotiveSeededGoalPredictionsTest#open} and ticked
+ * with {@link MotiveOneLinePredictionsTest#tick}, the script of observables 11.1. Stage B's day is new
+ * (observables 12.2) and uses the same host, the same exchange recording as {@link FlowHost#step}.
+ */
+public final class NeedsProbeScript {
+
+    private NeedsProbeScript() {}
+
+    public static final String AGENT = "W";
+    public static final String PARTNER = GoalCarrier.PARTNER;
+    public static final int TICKS = MotiveRoadRepairTest.TICKS;
+    /** The line that opens the goal list in the acting prompt. */
+    public static final String GOAL_HEADER = "Your current goals:";
+
+    /** One prompt section: the renderer's class and its text. */
+    public record Section(String name, String text) {}
+
+    /**
+     * One tick of the 11.1 script. {@code number} and {@code line} are those of the want's one goal-list line
+     * (null when the want has no line or more than one); {@code goalBlock} is the raw goal list;
+     * {@code goalFormation} holds the user messages the goal-forming call was sent during this tick.
+     */
+    public record TickView(int tick, String event, double level, String number, String line, String lineKind,
+                           List<String> goalBlock, List<Section> sections, List<String> goalFormation) {
+        /** The acting prompt: every section's text, in the pipeline's order, a blank line between sections. */
+        public String prompt() {return String.join("\n\n", sections.stream().map(Section::text).toList());}
+    }
+
+    static Want want(String drive) {
+        return switch (drive) {
+            case "affiliation" -> MotiveRoadRepairTest.AFFILIATION;
+            case "curiosity" -> MotiveRoadRepairTest.CURIOSITY;
+            default -> throw new IllegalArgumentException(drive);
+        };
+    }
+
+    /** The two words of the want's pair (observables 11.1). */
+    public static List<String> words(String drive) {return List.of(want(drive).first(), want(drive).second());}
+
+    static List<Section> sections(FlowHost h) {
+        var ctx = new CognitionRenderContext(AGENT, TENANT, PARTNER, h.core.activatedDriveCategories(AGENT, TENANT));
+        var out = new ArrayList<Section>();
+        for (CognitionPromptRenderer s : h.core.promptSections(AGENT, TENANT)) {
+            String text = s.render(ctx);
+            if (text != null && !text.isBlank()) {out.add(new Section(s.getClass().getSimpleName(), text));}
+        }
+        return out;
+    }
+
+    /** The 11.1 script for one want and word, factory path, shipped seeder: eight ticks. */
+    public static List<TickView> census(String drive, String word) {
+        Want want = want(drive);
+        Host host = MotiveSeededGoalPredictionsTest.open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
+        var out = new ArrayList<TickView>();
+        for (int k = 1; k <= TICKS; k++) {
+            int before = host.h().model.prompts("goal-formation").size();
+            var t = MotiveOneLinePredictionsTest.tick(host, k);
+            var formed = host.h().model.prompts("goal-formation");
+            var cell = t.cells().get(drive);
+            Line line = cell.line();
+            String raw = null;
+            if (line != null) {
+                int i = t.parsed().indexOf(line);
+                raw = i >= 0 && i < t.raw().size() ? t.raw().get(i) : null;
+            }
+            out.add(new TickView(k, t.event(), cell.level(), line == null ? null : f2(line.number()), raw,
+                                 line == null ? "none (lines of the want: " + cell.own() + ")" : cell.seeded().isEmpty() ? "mapper" : "seeded",
+                                 t.raw(), sections(host.h()), List.copyOf(formed.subList(before, formed.size()))));
+        }
+        return out;
+    }
+
+    /** The same script with nothing but the existing test's own reads: the goal list per tick, for comparison. */
+    public static List<List<String>> censusPlain(String drive, String word) {
+        var out = new ArrayList<List<String>>();
+        for (var t : MotiveOneLinePredictionsTest.run(want(drive), word, FlowHost.Path.FACTORY)) {out.add(t.raw());}
+        return out;
+    }
+
+    /** The system prompt of the production goal-forming call (a private constant of the strategy, read as it is). */
+    public static String goalFormationSystem() {
+        try {
+            var f = LlmDeductiveGoalFormationStrategy.class.getDeclaredField("SYSTEM_PROMPT");
+            f.setAccessible(true);
+            return (String) f.get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    static String f2(double v) {return String.format(Locale.ROOT, "%.2f", v);}
+
+    // ------------------------------------------------------------------ Stage B: a day apart, then eight turns
+
+    /** One turn of Stage B, read after the turn's tick and before anything is recorded for it. */
+    public record Turn(int turn, String clock, double level, String number, String line, List<String> goalBlock, String prompt) {}
+
+    /**
+     * Stage B's host (observables 12.2): affiliation, the neutral fixture's word, one exchange with the partner,
+     * then turn 1 a day later and every further turn six hours on. Each turn the partner is present and makes
+     * the offer (the tick's observation); an exchange is recorded only by {@link #takeUp}.
+     */
+    public static final class Day {
+        public static final Duration APART = Duration.ofHours(24), STEP = Duration.ofHours(6);
+
+        private final Host host;
+        private final String observation;
+        private int turn;
+
+        private Day(Host host, String observation) {
+            this.host = host;
+            this.observation = observation;
+        }
+
+        /** {@code offer}: what the partner does each turn, as the pipeline is told it (under the scripts' neutral key). */
+        public static Day open(String word, String offer) {
+            var host = MotiveSeededGoalPredictionsTest.open(MotiveRoadRepairTest.AFFILIATION, word, Candidate.SA, FlowHost.Path.FACTORY);
+            // The scripts' exchange (MotiveReaderSafetyTest.event7b, tick 1), once: after it W and the partner know each other.
+            MotiveReaderSafetyTest.event7b(host.h(), 1);
+            return new Day(host, GoalCarrier.KEY + ": " + offer);
+        }
+
+        /** Moves the clock, ticks with the partner present and the offer made, and reads what the prompt shows. */
+        public Turn next() {
+            var h = host.h();
+            turn++;
+            h.clock.advance(turn == 1 ? APART : STEP);
+            h.core.tick(AGENT, TENANT, h.descriptors.get(AGENT), (a, t) -> Set.of(PARTNER), observation, PARTNER,
+                        new RegulationContext(null, List.of(PARTNER), null));
+            var parsed = host.carrier().promptGoals(AGENT);
+            String phrase = MotiveSeededGoalPredictionsTest.DRIVE_TEXT.get("affiliation"), goal = MotiveSeededGoalPredictionsTest.mapperGoal("affiliation");
+            var own = parsed.stream().filter(l -> l.text().equals(phrase) || ("affiliation".equals(l.drive()) && l.text().equals(goal))).toList();
+            String prompt = String.join("\n\n", sections(h).stream().map(Section::text).toList());
+            var block = new ArrayList<String>();
+            boolean in = false;
+            for (String line : prompt.lines().toList()) {
+                if (line.endsWith(GOAL_HEADER)) {in = true;} else if (in) {
+                    if (!line.startsWith("- ")) {break;}
+                    block.add(line);
+                }
+            }
+            String raw = null;
+            if (own.size() == 1) {
+                int i = parsed.indexOf(own.get(0));
+                raw = i >= 0 && i < block.size() ? block.get(i) : null;
+            }
+            double level = h.core.drives().currentDrives(AGENT, TENANT).orElseThrow().drives().get(DriveAxis.AFFILIATION).intensity();
+            return new Turn(turn, h.clock.instant().toString(), level, own.size() == 1 ? f2(own.get(0).number()) : null, raw, block, prompt);
+        }
+
+        /** W took up the offer: the exchange and the experience it leaves, recorded as {@link FlowHost#step} records them. */
+        public void takeUp() {
+            var h = host.h();
+            h.core.recordInteraction(AGENT, TENANT, PARTNER, observation, "I hear you.");
+            h.memory.store(MemoryInput.of(Subject.of("agent", AGENT), ExperienceEvents.DOMAIN, TENANT, observation.substring(GoalCarrier.KEY.length() + 2))
+                                      .withAttributes(Map.of("event-type", "observation", "subject", PARTNER)));
+        }
+    }
+}
