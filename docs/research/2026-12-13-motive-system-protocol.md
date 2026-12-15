@@ -2267,3 +2267,105 @@ What the probe host is, and is not:
   predictions, and then the owner's go-ahead.
 - At the curiosity High tick the want for company stands at 0.47, just under curiosity's 0.50 (27.1 item 6,
   unchanged). A scene for curiosity has to be read with that in mind.
+
+## 33. The needs probe restated for the probe host, 2026-12-15 (protocol and predictions; nothing run)
+
+This replaces sections 26.2 to 26.5 for the host of section 32. Section 26.1 (harness, model, blind
+judging, frozen stimuli with hashes pushed before the first call) and 26.6 (what an outcome changes) stand.
+Section 26's own text is not edited. No model call is made until the owner approves; the approval is asked
+for once, for the sizes in 33.5.
+
+What is tested, said once: the character W is made from a profile with no memories; the want's line is a
+dispositional line (32.1 C1). The probe asks whether one named model's replies follow the printed state of
+a need. It does not test goals a character forms (Stage C touches that, at the forming call only), and it
+cannot show how people differ.
+
+### 33.1 What the prompt prints about a need (read in the stimuli of 32.5)
+
+Between the High and the Low tick of a want these differ: (a) the number on the want's goal line (0.50
+against 0.13 or 0.14); (b) the want's line in the drives section: its number, to one place (1.0 against
+0.3), and its reason text ("1 relationship; longest without contact 30 h…" against "no tracked subjects");
+(c) the order of the goal list and of the drives section; (d) what follows from the script having run: the
+partner's profile, the repetition line, and for curiosity the named things. The words of the want's goal
+line do not differ.
+
+### 33.2 Stage A: is the printed need read? (single turn)
+
+Scenes and the request are those of 26.2, unchanged. Three arms per scene:
+
+- **High.** The prompt as rendered at the High tick.
+- **Low, natural.** The prompt as rendered at the Low tick. Everything in 33.1 differs.
+- **Low, numbers.** The High prompt with two edits and no other: the goal line's number and the drives
+  line's number are those of the Low tick. (26.2 edited the goal line only; 27.1 item 4 found the second
+  number.) The reason text stays, so this arm asks about the numbers alone.
+
+n = 10 per cell: 2 wants x 2 scenes x 3 arms x 10 = **120 acting calls**; judging as 26.2, High against
+each Low arm: **80 judge calls**. Rule as 26.2 (15 or more of 20: shown; 12 or fewer: not shown).
+
+Known weakness of the curiosity scenes: the thing against curiosity is a meeting with mara, and at the
+curiosity High tick the want for company is at 0.47 on the goal list and 0.9 in the drives section. In the
+natural comparison both wants are higher at High, pulling opposite ways. The numbers arm is not affected
+(company is the same in both prompts). The curiosity natural result is read with this stated.
+
+Predictions:
+
+- A1. High against Low-natural: shown for affiliation. For curiosity: unclear or not shown, because of the
+  weakness above (26.2 said shown; changed here, before any run, for that reason).
+- A2. High against Low-numbers: not shown for either want.
+- A3. As 26.2: if A1 is shown and A2 is not, the effect comes from the words and the script's leavings,
+  not the numbers, and is reported as that.
+
+### 33.3 Stage B: does behaviour follow the need as it is met? (eight turns)
+
+As 26.3 (affiliation, the same offer each turn, a blind yes/no coder, a day apart then six hours a turn),
+with three things restated:
+
+- **Frozen arm.** Both places the need is printed are held at their turn-1 text: the goal list and the
+  drives section. Everything else moves in both arms alike, the repetition line included. So the two arms
+  differ only in whether the printed need follows what happened.
+- **What is recorded.** On a take-up the host records the exchange with W's own reply (26.3's harness
+  recorded a fixed sentence, which would have made the pipeline's repetition line a statement about the
+  harness). On a refusal nothing is recorded.
+- **That last choice is a weakness and is stated.** A refusal said to mara is itself an exchange, and a
+  host would normally record it. If it were recorded, the need's source, which counts any exchange as
+  company in full (28.3), would fall to 0.34 after a refusal just as after a take-up, and the two arms
+  would print nearly the same. The probe's host counts only time spent with the others as contact. That
+  is a host's reading of what an exchange is, made so that the need can be seen to move; the open item of
+  28.3 is why it has to be made.
+
+Dry run (32.3, H6): after a take-up the level is 0.34 (goal line 0.17, drives line 0.3); after a refusal
+1.00 (0.50, 1.0). The condition of 26.3 holds.
+
+5 paired runs x 2 arms x 8 turns = **80 acting + 80 coder calls**. Rule as 26.3: shown if Moving has fewer
+take-ups in turns 5 to 8 than its Frozen pair in 5 of 5 pairs; not shown if in 2 or fewer.
+
+Logged per turn, not judged: level, both printed numbers, whether the repetition line is present and its
+text.
+
+Predictions:
+
+- B1. Frozen: W takes up the offer in at least 7 of 8 turns in at least 4 of 5 runs.
+- B2. Moving against Frozen: not shown.
+- B3. If B2 is shown, Moving's refusals follow turns where the printed number is low.
+- B4. The repetition line appears in both arms from about turn 3 and the take-ups do not fall after it
+  appears (fewer than 2 of 10 runs show a refusal within two turns of its first appearance). This is the
+  pipeline's present answer to "it is fine to repeat", and I expect this model to read past it.
+
+### 33.4 Stage C: does a goal the model forms follow the need?
+
+As 26.4, on the messages of the probe host: 2 wants x High and Low x 10 = **40 calls**, **40 judge calls**.
+The message carries the `Drives:` block at all four ticks (27.3, seen again in 32.5). Stated: the High
+messages list up to ten recent memories of which seven are one seeded sentence; the Low messages come
+before any exchange.
+
+Prediction: C1. Shown for affiliation. For curiosity: shown (the block names the things W has come on).
+
+### 33.5 Size, order and cost
+
+A 200, B 160, C 80: **440 calls**, hard cap 450, enforced by the harness. Order: A and C first (single
+turn, 280 calls), read, then B (160). B is run whatever A shows: it asks a different question. Nothing is
+re-rolled; malformed replies are counted and kept. Cost is reported per call by the harness; the earlier
+435-call run through the same route reported $0.20 in total, and these prompts are longer.
+
+Judge and coder are the same model as the actor. That is the known weakness of 26.1 and goes with every
+result.
