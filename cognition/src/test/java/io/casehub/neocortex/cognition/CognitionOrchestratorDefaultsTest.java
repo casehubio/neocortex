@@ -96,7 +96,8 @@ class CognitionOrchestratorDefaultsTest {
 
         // Something the agent half-knows, so there is a gap to be curious about.
         var sg = store.createSubgraph(new SubgraphInput("people", SubgraphTypes.PERSON, null), "tenant");
-        store.addNode(NodeInput.of("Bob", sg).withConfidence(Confidence.stated(0.5, Instant.now())), "tenant");
+        store.addNode(NodeInput.of("Bob", sg).withConfidence(Confidence.stated(0.5, Instant.now()))
+                .withProperty("agent-id", "alice"), "tenant");
         var descriptor = AgentDescriptor.builder().agentId("alice").name("Alice").slot("s").tenancyId("tenant").build();
 
         drives.tick("alice", "tenant", descriptor);

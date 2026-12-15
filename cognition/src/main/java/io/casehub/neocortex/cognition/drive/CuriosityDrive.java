@@ -45,7 +45,8 @@ public class CuriosityDrive implements DriveSource {
     @Override
     public DriveIntensity evaluate(String agentId, String tenantId) {
         var goals = activeGoalNodeIds.get();
-        var gaps = gapDetector.detectGaps(tenantId, goals.isEmpty() ? null : goals);
+        // Gaps in what this agent knows: its own nodes and public ones, never another agent's.
+        var gaps = gapDetector.forAgent(agentId).detectGaps(tenantId, goals.isEmpty() ? null : goals);
         lastGapsByAgent.put(agentId, gaps);
         var channel = channelComputer.compute(gaps, deprivationBiasFor.applyAsDouble(agentId));
         if (channel != null) {

@@ -89,6 +89,16 @@ public class InformationGapDetector {
     }
 
     /**
+     * The same detector over what one agent can see: its own nodes and public ones. A gap is a gap in what
+     * that agent knows, so a per-agent reader (the curiosity drive) must ask through this; another agent's
+     * node, or a node with no owner, is not a gap for it.
+     */
+    public InformationGapDetector forAgent(String agentId) {
+        return new InformationGapDetector(
+                io.casehub.neocortex.mindmap.AgentScopedMindMapStore.forAgent(store, agentId), typeRegistry);
+    }
+
+    /**
      * Scan the knowledge graph for information gaps, sorted by intensity descending.
      *
      * @param tenantId         tenant scope

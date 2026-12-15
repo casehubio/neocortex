@@ -39,7 +39,7 @@ class CuriosityQualityTest {
 
     @BeforeEach
     void setUp() {
-        store = new InMemoryMindMapStore();
+        store = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy("agent-1");
         detector = new InformationGapDetector(store);
         channelComputer = new CuriosityChannelComputer();
     }

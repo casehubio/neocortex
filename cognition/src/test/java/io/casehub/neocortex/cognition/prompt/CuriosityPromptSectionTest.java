@@ -30,7 +30,7 @@ class CuriosityPromptSectionTest {
 
     @BeforeEach
     void setUp() {
-        store = new InMemoryMindMapStore();
+        store = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy(AGENT);
         var detector = new InformationGapDetector(store);
         drive = new CuriosityDrive(detector, new CuriosityChannelComputer(), 0.5);
         var channelComputer = new CuriosityChannelComputer();

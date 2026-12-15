@@ -85,7 +85,7 @@ class ContinuumRenderingTest {
     // --- helpers ---
 
     private CognitionTestHarness harnessWithGaps(Map<String, ContinuumPosition> continuum) {
-        var store = new InMemoryMindMapStore();
+        var store = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy(AGENT);
         var sgId = store.createSubgraph(
                 new SubgraphInput("concepts", SubgraphTypes.CONCEPT, null), TENANT);
         var nodeId = store.addNode(NodeInput.of("test-topic", sgId)

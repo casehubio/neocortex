@@ -177,7 +177,9 @@ class AppraisalDivergenceTest {
         for (int i = 0; i < 5; i++) {
             nodeIds.add(store.addNode(NodeInput.of("topic-" + i, subgraphId)
                     .withConfidence(new Confidence(
-                            ConfidenceOrigin.INFERRED, 0.4, null)), TENANT));
+                            ConfidenceOrigin.INFERRED, 0.4, null))
+                    // both agents read these nodes: shared knowledge is public
+                    .withProperty("visibility", "public"), TENANT));
         }
         for (int i = 1; i < nodeIds.size(); i++) {
             store.addEdge(EdgeInput.of(

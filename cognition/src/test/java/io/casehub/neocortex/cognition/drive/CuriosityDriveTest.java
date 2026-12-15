@@ -24,8 +24,28 @@ class CuriosityDriveTest {
 
     @BeforeEach
     void setUp() {
-        store = new InMemoryMindMapStore();
+        store = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy("agent-1");
         drive = new CuriosityDrive(new InformationGapDetector(store), new CuriosityChannelComputer(), 0.5);
+    }
+
+    @Test
+    void evaluate_anotherAgentsNodeIsNotThisAgentsGap() {
+        String sgId = store.createSubgraph(
+                new SubgraphInput("concepts", SubgraphTypes.CONCEPT, null), TENANT);
+        String theirs = store.addNode(NodeInput.of("their-secret-topic", sgId)
+                                               .withConfidence(Confidence.inferred(0.4, NOW))
+                                               .withProperties(java.util.Map.of("agent-id", "agent-2")), TENANT);
+        String theirKnown = store.addNode(NodeInput.of("their-known-topic", sgId)
+                                                   .withConfidence(Confidence.stated(0.9, NOW))
+                                                   .withProperties(java.util.Map.of("agent-id", "agent-2")), TENANT);
+        store.addEdge(EdgeInput.of(theirs, theirKnown, "relates-to"), TENANT);
+
+        var mine  = drive.evaluate("agent-1", TENANT);
+        var other = drive.evaluate("agent-2", TENANT);
+
+        assertThat(other.trigger()).contains("their-secret-topic");
+        assertThat(mine.trigger()).doesNotContain("their-secret-topic");
+        assertThat(mine.intensity()).isEqualTo(0.0);
     }
 
     @Test

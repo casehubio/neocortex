@@ -33,9 +33,11 @@ class FactoryWiringTest {
         var sg = h.mindMap.createSubgraph(new io.casehub.neocortex.mindmap.SubgraphInput(
                 "concepts", io.casehub.neocortex.mindmap.SubgraphTypes.CONCEPT, null), TENANT);
         var a = h.mindMap.addNode(io.casehub.neocortex.mindmap.NodeInput.of("the sealed room", sg)
-                .withConfidence(io.casehub.neocortex.cognitive.Confidence.inferred(0.4, FlowHost.START)), TENANT);
+                .withConfidence(io.casehub.neocortex.cognitive.Confidence.inferred(0.4, FlowHost.START))
+                .withProperty("agent-id", AVA), TENANT);
         var b = h.mindMap.addNode(io.casehub.neocortex.mindmap.NodeInput.of("the east wing", sg)
-                .withConfidence(io.casehub.neocortex.cognitive.Confidence.stated(0.9, FlowHost.START)), TENANT);
+                .withConfidence(io.casehub.neocortex.cognitive.Confidence.stated(0.9, FlowHost.START))
+                .withProperty("agent-id", AVA), TENANT);
         h.mindMap.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(a, b, "relates-to"), TENANT);
     }
 

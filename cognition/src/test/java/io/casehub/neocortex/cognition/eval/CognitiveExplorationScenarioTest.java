@@ -173,7 +173,7 @@ class CognitiveExplorationScenarioTest {
 
     @Test
     void s2_goalDirectedExploration() {
-        var store = new InMemoryMindMapStore();
+        var store = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy("explorer");
         var goalSg = store.createSubgraph(
             new SubgraphInput("goals", SubgraphTypes.GOAL, null), TENANT);
         var researchSg = store.createSubgraph(
@@ -252,7 +252,7 @@ class CognitiveExplorationScenarioTest {
 
     @Test
     void s4_curiosityChannelShifts() {
-        var store1 = new InMemoryMindMapStore();
+        var store1 = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy("explorer");
         var sg1a = store1.createSubgraph(
             new SubgraphInput("research", SubgraphTypes.RESEARCH_AREA, null), TENANT);
         var sg1b = store1.createSubgraph(
@@ -291,7 +291,7 @@ class CognitiveExplorationScenarioTest {
         assertThat(channel1).isNotNull();
         assertThat(budget1).isPresent();
 
-        var store2 = new InMemoryMindMapStore();
+        var store2 = io.casehub.neocortex.cognition.testing.OwnedMindMap.ownedBy("explorer");
         var sg2 = store2.createSubgraph(
             new SubgraphInput("research", SubgraphTypes.RESEARCH_AREA, null), TENANT);
         var deepNode = store2.addNode(
