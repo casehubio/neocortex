@@ -131,7 +131,7 @@ public class DriveOrchestrator {
         var newProfile = result.profile();
         lastEvaluations.put(key, result.evaluations());
 
-        newProfile = applySmoothing(newProfile, smoothingBaseline, config.smoothingAlpha());
+        newProfile = applySmoothing(newProfile, smoothingBaseline, config.smoothingAlpha(), config.smoothingInterval());
         profiles.put(key, newProfile);
 
         if (smoothingBaseline == null) {
@@ -206,8 +206,21 @@ public class DriveOrchestrator {
         return lastEvaluations.getOrDefault(agentId + ":" + tenantId, List.of());
     }
 
-    private static DriveProfile applySmoothing(DriveProfile current, @Nullable DriveProfile previous, double alpha) {
+    /**
+     * A falling level keeps the share {@code (1 - alpha)^(elapsed / interval)} of its excess over the newly
+     * composed value, elapsed being the time since {@code previous} was evaluated; a rising level is taken
+     * whole (DriveConfig#smoothingAlpha; protocol section 29).
+     */
+    // PROVENANCE(drive.smoothing.inTime): first principles (the fall is counted in time, not in ticks)
+    // PROVENANCE(drive.smoothing.alpha): unsourced
+    // PROVENANCE(drive.smoothing.riseNotSmoothed): unsourced
+    // PROVENANCE(drive.smoothing.interval): unsourced
+    private static DriveProfile applySmoothing(DriveProfile current, @Nullable DriveProfile previous, double alpha,
+                                               java.time.Duration interval) {
         if (previous == null || alpha >= 1.0) {return current;}
+        long elapsedMillis = Math.max(0L,
+                java.time.Duration.between(previous.evaluatedAt(), current.evaluatedAt()).toMillis());
+        double retained = Math.pow(1.0 - alpha, (double) elapsedMillis / interval.toMillis());
         var     smoothed   = new EnumMap<DriveAxis, DriveIntensity>(DriveAxis.class);
         boolean anyChanged = false;
         for (var entry : current.drives().entrySet()) {
@@ -217,7 +230,7 @@ public class DriveOrchestrator {
             if (prevDi == null || newDi.intensity() >= prevDi.intensity()) {
                 smoothed.put(axis, newDi);
             } else {
-                double blended = alpha * newDi.intensity() + (1 - alpha) * prevDi.intensity();
+                double blended = newDi.intensity() + (prevDi.intensity() - newDi.intensity()) * retained;
                 smoothed.put(axis, new DriveIntensity(axis, Math.clamp(blended, 0.0, 1.0), newDi.trigger()));
                 anyChanged = true;
             }

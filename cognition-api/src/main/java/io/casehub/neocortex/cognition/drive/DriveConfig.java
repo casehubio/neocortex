@@ -57,18 +57,38 @@ public record DriveConfig(
         double secondaryPleasureModulationFactor,
 
         /**
-         * Exponential smoothing factor for drive deactivation across ticks.
-         * Only applies when new intensity is LOWER than previous — upward
-         * spikes bypass smoothing (threat activation is instant).
+         * How fast a drive level comes down when its newly composed value is lower than the last one. Only
+         * falls are smoothed: a rise is taken at once.
          *
-         * smoothed = α * new + (1-α) * previous
+         * smoothed = new + (previous - new) * (1 - α)^(Δt / smoothingInterval)
          *
-         * Higher = faster decay (1.0 = no smoothing, same as before).
-         * Lower = slower decay, more momentum.
+         * Δt is the time since the level being smoothed against was evaluated. α is the share of the gap
+         * closed in one {@code smoothingInterval}: at one tick per interval this is
+         * {@code α * new + (1-α) * previous}. With no time passed nothing fades. 1.0 = no smoothing.
          *
-         * Range: [0.0, 1.0]. Default 0.3 — drives ramp down over ~3 ticks.
+         * Range: [0.0, 1.0]. Default 0.3.
+         *
+         * PROVENANCE(drive.smoothing.inTime): first principles. The fall is counted in time, not in ticks:
+         * how often a host ticks is not a fact about the character
+         * (docs/research/2026-12-13-motive-system-protocol.md section 29).
+         * PROVENANCE(drive.smoothing.alpha): unsourced. Not searched.
+         * PROVENANCE(drive.smoothing.riseNotSmoothed): unsourced. Not searched. The earlier note gave
+         * "threat activation is instant" as the reason, with no source.
          */
-        double smoothingAlpha
+        double smoothingAlpha,
+
+        /**
+         * The interval for which {@code smoothingAlpha} is the share of a fall completed. Together they set
+         * the time a met want takes to fade: at the defaults a falling level keeps half its excess after
+         * 1.94 hours.
+         *
+         * Default one hour, the user model's expected tick interval
+         * ({@code UserModelConfig#expectedTickInterval}).
+         *
+         * PROVENANCE(drive.smoothing.interval): unsourced. Not searched. The value is the one existing
+         * statement of a tick interval for relationships, taken so that a host ticking hourly is unchanged.
+         */
+        Duration smoothingInterval
 ) {
     public DriveConfig {
         Objects.requireNonNull(axisWeights, "axisWeights required");
@@ -81,6 +101,27 @@ public record DriveConfig(
         if (minIntensity < 0.0) {throw new IllegalArgumentException("minIntensity must be >= 0.0");}
         if (maxIntensity > 1.0) {throw new IllegalArgumentException("maxIntensity must be <= 1.0");}
         if (smoothingAlpha < 0.0 || smoothingAlpha > 1.0) {throw new IllegalArgumentException("smoothingAlpha must be in [0.0, 1.0]");}
+        Objects.requireNonNull(smoothingInterval, "smoothingInterval required");
+        if (smoothingInterval.isZero() || smoothingInterval.isNegative()) {
+            throw new IllegalArgumentException("smoothingInterval must be positive");
+        }
+    }
+
+    /** The default {@link #smoothingInterval()}. */
+    public static final Duration DEFAULT_SMOOTHING_INTERVAL = Duration.ofHours(1);
+
+    /** As the canonical constructor, with {@link #DEFAULT_SMOOTHING_INTERVAL}. */
+    public DriveConfig(Map<DriveAxis, Double> axisWeights, double changeThreshold, double moodPleasureModulation,
+                       double moodArousalModulation, double personalityModulationStrength, double maxIntensity,
+                       double minIntensity, double affiliationDecayThreshold, Duration affiliationStaleDuration,
+                       double autonomyConfidenceFloor, double narrativeModulationStrength,
+                       double subThoughtModulationStrength, double secondaryPleasureModulationFactor,
+                       double smoothingAlpha) {
+        this(axisWeights, changeThreshold, moodPleasureModulation, moodArousalModulation,
+                personalityModulationStrength, maxIntensity, minIntensity, affiliationDecayThreshold,
+                affiliationStaleDuration, autonomyConfidenceFloor, narrativeModulationStrength,
+                subThoughtModulationStrength, secondaryPleasureModulationFactor, smoothingAlpha,
+                DEFAULT_SMOOTHING_INTERVAL);
     }
 
     public static DriveConfig defaults() {

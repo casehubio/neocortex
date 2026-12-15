@@ -30,7 +30,14 @@ class DriveSmoothingTest {
     void deactivation_isSmoothed_notInstant() {
         var moodOrch = mock(MoodOrchestrator.class);
         when(moodOrch.currentMood(any(), any())).thenReturn(Optional.empty());
-        var clock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
+        // The fall is counted in time (protocol section 29): the clock moves an hour between the ticks.
+        // Before 2026-12-15 this test ran on a clock that did not move and the fall was per tick.
+        var instant = new Instant[]{Instant.parse("2026-01-01T00:00:00Z")};
+        var clock = new Clock() {
+            @Override public java.time.ZoneId getZone() {return ZoneOffset.UTC;}
+            @Override public Clock withZone(java.time.ZoneId zone) {return this;}
+            @Override public Instant instant() {return instant[0];}
+        };
         var descriptor = mock(io.casehub.eidos.api.AgentDescriptor.class);
 
         var highSource = new DriveSource[]{forAxis(DriveAxis.CURIOSITY, 0.8)};
@@ -50,6 +57,7 @@ class DriveSmoothingTest {
 
         // Tick 2: curiosity source drops to 0.1
         highSource[0] = forAxis(DriveAxis.CURIOSITY, 0.1);
+        instant[0] = instant[0].plus(java.time.Duration.ofHours(1));
         orchestrator.tick("a", "t", descriptor);
         double afterDrop = orchestrator.currentDrives("a", "t")
                 .map(p -> p.drives().get(DriveAxis.CURIOSITY).intensity()).orElse(0.0);

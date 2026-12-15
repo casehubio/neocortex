@@ -84,12 +84,21 @@ class DriveOrchestratorTest {
         var descriptor = mock(AgentDescriptor.class);
         when(descriptor.disposition()).thenReturn(null);
 
+        // The fall is counted in time (protocol section 29), so the clock moves an hour before the ticks
+        // that follow the drop. Before 2026-12-15 this ran on the system clock and the fall was per tick.
+        var instant = new java.time.Instant[]{java.time.Instant.parse("2026-01-01T00:00:00Z")};
+        var clock = new java.time.Clock() {
+            @Override public java.time.ZoneId getZone() {return java.time.ZoneOffset.UTC;}
+            @Override public java.time.Clock withZone(java.time.ZoneId zone) {return this;}
+            @Override public java.time.Instant instant() {return instant[0];}
+        };
+
         // Orchestrator A: single tick with appraisal (reference — correct)
         var orchA = new DriveOrchestrator(curiosity, competence, affiliation, autonomy,
-                                          new MoodOrchestrator(MoodConfig.defaults()), new DriveComposer(), DriveConfig.defaults());
+                                          new MoodOrchestrator(MoodConfig.defaults()), new DriveComposer(), DriveConfig.defaults(), clock);
         // Orchestrator B: double tick pattern (simulates CognitionCore bug)
         var orchB = new DriveOrchestrator(curiosity, competence, affiliation, autonomy,
-                                          new MoodOrchestrator(MoodConfig.defaults()), new DriveComposer(), DriveConfig.defaults());
+                                          new MoodOrchestrator(MoodConfig.defaults()), new DriveComposer(), DriveConfig.defaults(), clock);
 
         // Establish baseline at curiosity = 0.8
         orchA.tick(AGENT, TENANT, descriptor);
@@ -97,6 +106,7 @@ class DriveOrchestratorTest {
 
         // Drop curiosity — triggers EMA smoothing on deactivation
         currentIntensity[0] = 0.2;
+        instant[0] = instant[0].plus(Duration.ofHours(1));
 
         // A: record appraisal then single tick
         orchA.recordAppraisalModulation(AGENT, TENANT,
@@ -113,10 +123,11 @@ class DriveOrchestratorTest {
         var doubleTickResult = orchB.currentDrives(AGENT, TENANT).get()
                                     .drives().get(DriveAxis.CURIOSITY).intensity();
 
-        // The double-tick pattern over-dampens: second tick smooths against
-        // the already-smoothed first tick result instead of the original baseline
+        // The double-tick pattern still ends lower: its first tick fades toward a value composed without
+        // the appraisal, and a second tick at the same instant cannot undo a fall (it is not a rise
+        // above the faded level).
         assertThat(doubleTickResult)
-                .as("double tick applies EMA smoothing twice, producing lower intensity than single tick")
+                .as("tick, appraisal, tick ends lower than appraisal then one tick")
                 .isLessThan(singleTickResult);
     }
 
