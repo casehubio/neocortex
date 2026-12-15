@@ -329,12 +329,14 @@ class MotiveRoadRepairTest {
 
     // ------------------------------------------------------------------ affiliation (Q1 to Q3)
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void affiliation_R0() {
         census(AFFILIATION, Repair.R0,
                "Q1 FAILED at ticks [4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=c 2=c 3=c 4=ac 5=ac 6=ac 7=ac 8=ac; lines 1/1 1/1 1/1 2/1 2/1 2/2 2/2 2/2; first proposal tick 4/tick 6");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void affiliation_Ra() {
         census(AFFILIATION, Repair.RA,
@@ -355,60 +357,70 @@ class MotiveRoadRepairTest {
 
     // ------------------------------------------------------------------ curiosity and autonomy (Q4)
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void curiosity_R0() {
         census(CURIOSITY, Repair.R0,
                "Q1 FAILED at ticks [1, 2, 3, 4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=ac 2=ac 3=ac 4=ac 5=ac 6=ac 7=ac 8=ac; lines 2/1 2/1 2/1 2/1 2/2 2/2 2/2 2/2; first proposal tick 1/tick 5");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void curiosity_Ra() {
         census(CURIOSITY, Repair.RA,
                "Q1 FAILED at ticks [5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=c 2=c 3=c 4=c 5=ac 6=ac 7=ac 8=ac; lines 1/1 1/1 1/1 1/1 2/2 2/2 2/2 2/2; first proposal tick 5/tick 5");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void curiosity_Rc() {
         census(CURIOSITY, Repair.RC,
                "Q1 held; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 held (differs by a, which moves); roads 1=a 2=a 3=a 4=a 5=a 6=a 7=a 8=a; lines 2/1 2/1 2/1 2/1 2/2 2/2 2/2 2/2; first proposal tick 1/tick 5");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void curiosity_Ru() {
         census(CURIOSITY, Repair.RU,
                "Q1 held; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 held (differs by c, which moves); roads 1=c 2=c 3=c 4=c 5=c 6=c 7=c 8=c; lines 1/1 1/1 1/1 1/1 1/1 1/1 1/1 1/1; first proposal never/never");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomyDirected_R0() {
         census(AUTONOMY_DIRECTED, Repair.R0,
                "Q1 FAILED at ticks [1, 2, 3, 4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=ac 2=ac 3=ac 4=ac 5=ac 6=ac 7=ac 8=ac; lines 2/0 2/0 2/1 2/1 2/1 2/1 2/1 2/1; first proposal tick 1/tick 3");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomyDirected_Ra() {
         census(AUTONOMY_DIRECTED, Repair.RA,
                "Q1 FAILED at ticks [3, 4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=c 2=c 3=ac 4=ac 5=ac 6=ac 7=ac 8=ac; lines 1/0 1/0 1/1 2/1 2/1 2/1 2/1 2/1; first proposal tick 4/tick 3");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomyDirected_Rc() {
         census(AUTONOMY_DIRECTED, Repair.RC,
                "Q1 FAILED at ticks [1, 2, 3, 4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=ac 2=ac 3=ac 4=ac 5=ac 6=ac 7=ac 8=ac; lines 2/0 2/0 2/1 2/1 2/1 2/1 2/1 2/1; first proposal tick 1/tick 3");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomyDirected_Ru() {
         census(AUTONOMY_DIRECTED, Repair.RU,
                "Q1 held; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 held (differs by c, which moves); roads 1=c 2=c 3=c 4=c 5=c 6=c 7=c 8=c; lines 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0; first proposal never/never");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomySemi_R0() {
         census(AUTONOMY_SEMI, Repair.R0,
                "Q1 FAILED at ticks [1, 2, 3, 4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=ac 2=ac 3=ac 4=ac 5=ac 6=ac 7=ac 8=ac; lines 2/1 2/1 2/1 2/2 2/2 2/2 2/2 2/2; first proposal tick 1/tick 4");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomySemi_Ra() {
         census(AUTONOMY_SEMI, Repair.RA,
@@ -465,9 +477,11 @@ class MotiveRoadRepairTest {
         if (expected != null) {assertThat(seen.toString()).isEqualTo(expected);}
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void q5_affiliation_R0() {q5(Repair.R0, "{collaborative=held, independent=held}");}
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void q5_affiliation_Ra() {q5(Repair.RA, "{collaborative=held, independent=held}");}
 
@@ -479,6 +493,7 @@ class MotiveRoadRepairTest {
 
     // ------------------------------------------------------------------ competence under R0: two different words (17.1)
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 18")
     @Test
     void competence_R0_twoWords() {
         var competence = new Want(DriveAxis.COMPETENCE, "strict", "flexible");

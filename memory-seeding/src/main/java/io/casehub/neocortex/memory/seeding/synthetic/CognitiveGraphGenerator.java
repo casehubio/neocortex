@@ -1,12 +1,10 @@
 package io.casehub.neocortex.memory.seeding.synthetic;
 
-import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.mood.MoodBaseline;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,12 +33,12 @@ public final class CognitiveGraphGenerator {
         SeedTextGenerator textGen = new TemplateTextGenerator();
         var               texted  = textGen.generate(units);
 
-        var driveIntensities = deriveDriveIntensities(request.disposition());
-
+        // No drive intensity is derived from the disposition here: the same words already move each drive's
+        // level every tick (DriveComposer), and one trait acting twice on one want was shown in the pipeline
+        // (docs/research/2026-12-13-motive-system-protocol.md sections 17 to 19).
         var writeResult = SyntheticGraphWriter.write(
                 request.agentId(), request.tenantId(), texted,
-                request.mindMapStore(), request.memoryStore(), baseline, request.config(),
-                driveIntensities);
+                request.mindMapStore(), request.memoryStore(), baseline, request.config());
 
         int affinityGoals   = 0;
         var affinityProfile = request.defaults().affinityProfile();
@@ -61,39 +59,6 @@ public final class CognitiveGraphGenerator {
                 situations.stream().map(ArchetypalSituation::inputNodeId).toList(),
                 false
         );
-    }
-
-    // PROVENANCE(seed.driveIntensity.unknownAxisValue): unsourced — an axis value not named below gives 0.5; three of five axes are read, no facet; register.
-    static Map<String, Double> deriveDriveIntensities(DispositionAxes axes) {
-        var drives = new LinkedHashMap<String, Double>();
-        // PROVENANCE(seed.driveIntensity.curiosity.riskAppetite): unsourced — risk appetite sets the seeded curiosity intensity (0.7 / 0.5 / 0.3); design values; register.
-        drives.put("curiosity", switch (axes.riskAppetite()) {
-            case "bold" -> 0.7;
-            case "measured" -> 0.5;
-            case "conservative" -> 0.3;
-            default -> 0.5;
-        });
-        // PROVENANCE(seed.driveIntensity.competence.riskAppetite): unsourced — risk appetite sets the seeded competence intensity (0.6 / 0.5 / 0.5); design values; register.
-        drives.put("competence", switch (axes.riskAppetite()) {
-            case "bold" -> 0.6;
-            case "measured" -> 0.5;
-            case "conservative" -> 0.5;
-            default -> 0.5;
-        });
-        // PROVENANCE(seed.driveIntensity.affiliation.socialOrient): unsourced — social orient sets the seeded affiliation intensity (0.7 / 0.3); design values; register.
-        drives.put("affiliation", switch (axes.socialOrient()) {
-            case "collaborative", "facilitative" -> 0.7;
-            case "independent" -> 0.3;
-            default -> 0.5;
-        });
-        // PROVENANCE(seed.driveIntensity.autonomy.autonomy): unsourced — autonomy axis sets the seeded autonomy intensity (0.8 / 0.5 / 0.2); design values; register.
-        drives.put("autonomy", switch (axes.autonomy()) {
-            case "autonomous" -> 0.8;
-            case "semi-autonomous" -> 0.5;
-            case "directed" -> 0.2;
-            default -> 0.5;
-        });
-        return Map.copyOf(drives);
     }
 
     private boolean alreadySeeded(GenerationRequest request) {

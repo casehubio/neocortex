@@ -508,3 +508,58 @@ risk appetite bold against measured (rule following principled). Read: the compe
   characters, through the mood term. See protocol results for the numbers.
 - Q5's corner: affiliation, FACTORY, both characters, each repair; 3 hosts per cell (parent, restored from
   JSON, fork from the snapshot object) over ticks 6 to 8.
+
+## 10. Seeded drive goals after the removal: observables (added 2026-12-15, before the first run of the new class; nothing above was changed)
+
+For protocol section 19 (candidates Sa and Sn, predictions V1 to V7). Written from reading code only. New test
+class `MotiveSeededGoalPredictionsTest` (same package and gate as the others). Test-scope changes outside it:
+`GoalCarrier.create` gets a third form that takes a `GenerationConfig`, and `GoalCarrier` gets a reader for the
+appraisal concern lists it already records. No `src/main` file and no pom is changed.
+
+### 10.1 The script and the two candidates
+
+The census script of 9.1 and 9.4, unchanged: agent `W`, partner `mara`, 8 ticks, the events of
+`MotiveRoadRepairTest.event` for the want under study, the host mapper of 9.2 (`goal-a` .. `goal-d` at the axis
+level, for affiliation, competence and the want under study), the bridge of `MotiveFixtures.withBridge`. Four
+word pairs (collaborative / independent; bold / conservative; autonomous / semi-autonomous; autonomous /
+directed), both assembly paths. No repair is emulated: nothing is written to a goal node by the test.
+
+- **Sa**: the shipped code as installed. The host's cold-start seeder is the real
+  `CognitiveGraphColdStartSeeder` (which passes `GenerationConfig.defaults()`), as in every earlier stage.
+- **Sn**: `CognitiveGraphColdStartSeeder` has no way to be given a config, so the test's `ColdStartSeeder`
+  does what that class's `seed` does, read from its source: the same "already has an experience memory" check,
+  the same `GenerationRequest`, the real `CognitiveGraphGenerator.generate`, the same `SeedResult` sum; the one
+  difference is `GenerationConfig(0.15, 0.3, 24, true, false)`, that is `defaults()` with `generateDriveSeeds`
+  false. Required of the emulation, asserted: under Sn `W` has no goal node with a `source-drive` property.
+
+### 10.2 What is read, per tick and character
+
+The names of 8.2 and 9.3 for the want under study (axis level and its terms, proposals, lines tagged with the
+drive, raw goal block, `GoalCarrier.allGoals`), and:
+
+| Name | Class and member |
+|---|---|
+| seeded drive goals | `W`'s goal nodes with a `source-drive` property; per drive: node name, every property except `agent-id`, and `confidence().value()` |
+| seeded line | the prompt goal line whose text is the node's name and which has no drive tag: its printed number; per drive |
+| concern list | the `activeConcerns` texts of each `SalienceContext` the recording salience strategy saw during the tick (`GoalCarrier`'s sink); the last call of the tick is judged, the number of calls is printed |
+| lines per want | per drive: the host mapper's line (0 or 1) + the seeded line (0 or 1); other lines tagged with the drive (the scripted model's own goal) are printed and not counted, as 9.6 |
+
+The seeded road at a tick, for one character: the four seeded nodes (name, properties, confidence value) and
+the four seeded lines. Road a is as 8.2 (proposals and tagged lines of the want under study).
+
+### 10.3 Observable per prediction
+
+| Prediction | Candidate | Required observation |
+|---|---|---|
+| V1 | Sa | At every tick each character has exactly four seeded drive goals, one per drive (affiliation, autonomy, competence, curiosity), none with a `priority` property; and for every drive and tick the seeded line is printed for both or for neither, with the same number. The printed number is reported (19.2 expects 0.25 from the prompt's 0.5 rule; that is an expectation and is not asserted). |
+| V2 | Sa | Q1 as 9.3 (no tick at which road a and the seeded road both differ), and stronger: at no tick does anything on the seeded road differ between the two characters, for any of the four drives. |
+| V3 | Sa, Sn | Q2 as 9.3: at one tick at least the tagged lines of the want (or its seeded line) differ between the two characters. |
+| V4 | Sa, Sn | Tick 1, last appraisal call: under Sa the concern list of each character contains each of the four seeded goal texts; under Sn it contains none of them. No appraisal call at tick 1 is a failure. The whole list is printed. |
+| V5 | Sa | As T4 (`MotiveReaderPredictionsTest.t4…`): tick 1, read the four seeded goals (properties, confidence value); `GoalCarrier.pass()` (the real `GoalPrioritizationPhase`); equal. Tick 2, a second pass; equal. No `status` of `dormant` (no status at all is expected). Both characters of each pair, both paths. Control, reported and not judged: one seeded goal given status `active` by the test, then a pass, to show what the phase does to a goal it sees. |
+| V6 | Sa | As Q5 (9.6): affiliation pair, FACTORY, both characters; ticks 1 to 5, capture; one host restored from JSON, one fork from the snapshot object; ticks 6 to 8 give equal goal block, axis level, proposals, seeded nodes and lines, and goal nodes on all three. A branch given a different event is not run. |
+| V7 | Sa, Sn | Reported, no verdict: the seed log (`SeedResult`: memories, nodes) per character, the number of seeded drive goals and of goal nodes after tick 1, and lines per want per tick. |
+
+A failed prediction stays failed: the methods assert that the verdict line carries no `FAILED`, with no
+recorded expected string, so a red method is the report. Expected from reading and not asserted: under Sa the
+seeded number never moves and both characters print it from tick 1; under Sn nothing is printed for a want
+until its level is over the proposal threshold.

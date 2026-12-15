@@ -1252,3 +1252,80 @@ number is changed to make a prediction hold.
 Known cost, accepted before the run: under Sa every character's prompt carries four want lines from the
 first tick, all at the same number, and when a level later proposes its own goal the want has two lines, one
 of which never moves. That is 18.3's open question (Ru), not settled here.
+
+## 20. Seeded drive goals after the removal, 2026-12-15: results
+
+Shipped code changed to Sa before the run (the owner's word given this day): `deriveDriveIntensities` and the
+0.3 cut-off are gone; `SyntheticGraphWriter#writeDriveSeeds` writes one goal per drive for every character,
+no `priority`, no confidence set. Scripted pipeline, no model calls. Test class
+`MotiveSeededGoalPredictionsTest` (10 methods, gated); observables section 10, written before the first run.
+No script was changed after a red result; no method of the class was red. Re-run by the owner of this
+section after the isolation fix of 20.3: 10 tests, 0 failures, 0 errors, 0 skipped. The per-tick numbers
+below are from the run before that fix; the asserted verdict lines were the same after it.
+
+### 20.1 Verdicts
+
+V1 to V6 held under Sa for all four word pairs on both assembly paths; V3 and V4 held under Sn. All six
+expectations of 19.3 were right. By 19.4, Sa is what ships.
+
+- V1: four seeded goals per character at every tick, each `{horizon=ongoing, source-drive=…}`, store-default
+  confidence 1.0, no `priority`. Every seeded line prints 0.25 for both characters at every tick.
+- V2: the seeded road differed at no tick, "directed" included (the cell that failed in 18.1).
+- V3: the pair still differs, by the level's road only (affiliation from tick 4, curiosity from tick 3,
+  autonomy from tick 1).
+- V4: under Sa the tick-1 concern list of each character is exactly the four drive goal texts. Under Sn it
+  is empty, and the first line of the want appears at tick 4 / tick 6 (affiliation).
+- V5: unchanged after one consolidation pass and after a further tick and a second pass, in all 16 cells;
+  none dormant. Control, not judged: a seeded goal given `status=active` by the test came out with
+  `priority=0.1`.
+- V6: parent, JSON-restored and fork equal over ticks 6 to 8 (affiliation, factory path).
+
+Affiliation under Sa, collaborative / independent: axis line "–" until tick 4, then 0.28 / –, 0.39 / –,
+0.48 / 0.22, 0.50 / 0.29, 0.50 / 0.33; seeded line 0.25 / 0.25 throughout.
+Autonomy under Sa, autonomous / directed: axis line 0.21 / –, 0.27 / –, 0.31 / 0.22, 0.34 / 0.25, 0.36 /
+0.27, 0.38 / 0.29, 0.39 / 0.30, 0.40 / 0.31; seeded line 0.25 / 0.25 throughout.
+
+### 20.2 Seen and not predicted
+
+- **Sa and Sn do not give the same axis level**: from tick 2 Sa is about 0.01 higher (affiliation,
+  collaborative, tick 2: 0.2844 against 0.2705). Which term carries it was not isolated.
+- **Curiosity starts later than in 18.1**: first proposal tick 3 / tick 4, against tick 1 / tick 5. The old
+  seeded goals carried confidence equal to drive intensity, and the gap detector counts a node of middling
+  confidence as a gap; the goals now have store-default confidence. That link is from reading the detector,
+  not from a printed term. It was a third thing the removed number did.
+- **V7**: prompt lines per want under Sa are 1 from tick 1, 2 once the level proposes; under Sn 0 then 1.
+  Seed memories / nodes per character are the same under Sa and Sn (they do not count drive goals) and
+  still differ by word (collaborative 17 / 13, independent 15 / 11): the rest of the seeder still reads the
+  disposition, which is its job.
+
+### 20.3 An isolation leak the old number was hiding
+
+After the removal the three save / restore / fork / isolation methods of the reader stage
+(`MotiveReaderSafetyTest#n6_…_S0/S1/S2`) failed on isolation: agent Q's prompt named agent P's affinity goal
+in its curiosity line. `CuriosityDrive#evaluate` asked the gap detector for every gap in the tenant, whoever
+owned the node. Before the removal the low-confidence seeded drive goals filled the top of the list and the
+other agent's node did not reach the prompt in that script; the leak was there.
+
+Fixed in shipped code this day, as an isolation defect (the standing rule: an agent sees its own nodes and
+public ones): `InformationGapDetector#forAgent`, used by `CuriosityDrive#evaluate`. New test
+`CuriosityDriveTest#evaluate_anotherAgentsNodeIsNotThisAgentsGap`, red before, green after. Existing
+test fixtures wrote nodes with no owner and expected an agent to be curious about them; they now write owned
+nodes, or public ones where two agents read the same node (eight test classes). After the fix the three n6 methods pass again
+without change.
+
+Not examined: the two consolidation phases that call the detector tenant-wide (`KnowledgeEnrichmentPhase`,
+`QualityInspectionPhase`).
+
+### 20.4 Older experiment methods
+
+Seventeen gated methods recorded the code before this day and are now `@Disabled` with the section that
+keeps their result: fifteen in `MotiveRoadRepairTest` (section 18) and `n7`, `n7b` in
+`MotiveReaderSafetyTest` (sections 14 and 16). Thirteen of them read the seeded goal's `priority`, which no
+longer exists; two depended on the cut-off; two on the curiosity timing of 20.2. None was deleted and no
+expectation was changed.
+
+### 20.5 Still open
+
+The cost accepted in 19.4 stands: once a level proposes its own goal a want has two lines, one of which never
+moves (Ru). The mood path (18.2). The two vocabularies and competence's road-a word (18.4). Affinity goals'
+cut-off and confidence-as-strength. Strength and time unmet in consolidation priority.

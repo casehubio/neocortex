@@ -3226,68 +3226,63 @@
 # what a design spec says about the term; a spec is a statement of intent, not a source.
 
 - key: "seed.driveIntensity.curiosity.riskAppetite"
-  where: "CognitiveGraphGenerator#deriveDriveIntensities"
-  does: "At cold start the risk appetite disposition axis sets the curiosity drive intensity (bold 0.7, measured 0.5, conservative 0.3). The intensity decides whether a curiosity goal is seeded and is its priority and confidence."
+  where: "CognitiveGraphGenerator#generate"
+  does: "Removed: At cold start the risk appetite disposition axis sets the curiosity drive intensity (bold 0.7, measured 0.5, conservative 0.3). The intensity decides whether a curiosity goal is seeded and is its priority and confidence."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched. No rationale for the values in the design specs."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.driveIntensity.competence.riskAppetite"
-  where: "CognitiveGraphGenerator#deriveDriveIntensities"
-  does: "At cold start the risk appetite disposition axis sets the competence drive intensity (bold 0.6, measured 0.5, conservative 0.5)."
+  where: "CognitiveGraphGenerator#generate"
+  does: "Removed: At cold start the risk appetite disposition axis sets the competence drive intensity (bold 0.6, measured 0.5, conservative 0.5)."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched. No rationale for the values in the design specs."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.driveIntensity.affiliation.socialOrient"
-  where: "CognitiveGraphGenerator#deriveDriveIntensities"
-  does: "At cold start the social orient disposition axis sets the affiliation drive intensity (collaborative or facilitative 0.7, independent 0.3)."
+  where: "CognitiveGraphGenerator#generate"
+  does: "Removed: At cold start the social orient disposition axis sets the affiliation drive intensity (collaborative or facilitative 0.7, independent 0.3)."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched. No rationale for the values in the design specs."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.driveIntensity.autonomy.autonomy"
-  where: "CognitiveGraphGenerator#deriveDriveIntensities"
-  does: "At cold start the autonomy disposition axis sets the autonomy drive intensity (autonomous 0.8, semi-autonomous 0.5, directed 0.2). At 0.2 the intensity is under the drive goal threshold, so a directed character gets no autonomy goal."
+  where: "CognitiveGraphGenerator#generate"
+  does: "Removed: At cold start the autonomy disposition axis sets the autonomy drive intensity (autonomous 0.8, semi-autonomous 0.5, directed 0.2). At 0.2 the intensity is under the drive goal threshold, so a directed character gets no autonomy goal."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched. No rationale for the values in the design specs."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.driveIntensity.unknownAxisValue"
-  where: "CognitiveGraphGenerator#deriveDriveIntensities"
-  does: "An axis value that none of the four drive mappings names gives intensity 0.5 for that drive. The mappings read three of the five disposition axes and no facet."
+  where: "CognitiveGraphGenerator#generate"
+  does: "Removed: An axis value that none of the four drive mappings names gives intensity 0.5 for that drive. The mappings read three of the five disposition axes and no facet."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched. 0.5 is the middle of the range; a middle value is also a claim."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "drive.personalityDelta.curiosity.riskAppetite"
   where: "DriveComposer#personalityDelta"
-  does: "Every tick the risk appetite disposition word adds a constant to the curiosity drive level before it is squashed: pole sign (+1, 0, -1) times the word's weight times personalityModulationStrength (default 0.25). The same word also sets the seeded curiosity intensity at cold start (seed.driveIntensity.curiosity.riskAppetite)."
+  does: "Every tick the risk appetite disposition word adds a constant to the curiosity drive level before it is squashed: pole sign (+1, 0, -1) times the word's weight times personalityModulationStrength (default 0.25). Until 2026-12-15 the same word also set the seeded curiosity intensity (seed.driveIntensity.curiosity.riskAppetite, removed)."
   human_measure: "none named yet"
   label: "unsourced"
   searched:
@@ -3299,7 +3294,7 @@
 
 - key: "drive.personalityDelta.competence.ruleFollowing"
   where: "DriveComposer#personalityDelta"
-  does: "Every tick the rule following disposition word adds a constant to the competence drive level, same form as for curiosity. The cold-start seeder reads competence from a different word, risk appetite (seed.driveIntensity.competence.riskAppetite): the two roads disagree on which word carries competence."
+  does: "Every tick the rule following disposition word adds a constant to the competence drive level, same form as for curiosity. Until 2026-12-15 the cold-start seeder read competence from a different word, risk appetite (seed.driveIntensity.competence.riskAppetite, removed)."
   human_measure: "none named yet"
   label: "unsourced"
   searched:
@@ -3311,7 +3306,7 @@
 
 - key: "drive.personalityDelta.affiliation.socialOrient"
   where: "DriveComposer#personalityDelta"
-  does: "Every tick the social orientation disposition word adds a constant to the affiliation drive level, same form as for curiosity. The same word also sets the seeded affiliation intensity at cold start (seed.driveIntensity.affiliation.socialOrient)."
+  does: "Every tick the social orientation disposition word adds a constant to the affiliation drive level, same form as for curiosity. Until 2026-12-15 the same word also set the seeded affiliation intensity (seed.driveIntensity.affiliation.socialOrient, removed)."
   human_measure: "none named yet"
   label: "unsourced"
   searched:
@@ -3323,7 +3318,7 @@
 
 - key: "drive.personalityDelta.autonomy.autonomy"
   where: "DriveComposer#personalityDelta"
-  does: "Every tick the autonomy disposition word adds a constant to the autonomy drive level, same form as for curiosity. The same word also sets the seeded autonomy intensity at cold start (seed.driveIntensity.autonomy.autonomy)."
+  does: "Every tick the autonomy disposition word adds a constant to the autonomy drive level, same form as for curiosity. Until 2026-12-15 the same word also set the seeded autonomy intensity (seed.driveIntensity.autonomy.autonomy, removed)."
   human_measure: "none named yet"
   label: "unsourced"
   searched:
@@ -3624,28 +3619,25 @@
 
 - key: "seed.driveGoal.threshold"
   where: "SyntheticGraphWriter#writeDriveSeeds"
-  does: "A drive with intensity under 0.3 gets no goal. With the shipped intensities only a directed character's autonomy drive (0.2) falls under it."
+  does: "Removed: A drive with intensity under 0.3 gets no goal. With the shipped intensities only a directed character's autonomy drive (0.2) falls under it."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  design_doc: "\"GOAL subgraph nodes for drives with intensity above threshold\" (docs/specs/issue-1305-synthetic-cognitive-graph-gen/2026-12-07-synthetic-cognitive-graph-generator-design.md, Phase 5). No value given."
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.driveGoal.confidenceAndPriority"
   where: "SyntheticGraphWriter#writeDriveSeeds"
-  does: "A drive goal takes the drive intensity as its stated confidence and as its priority."
+  does: "Removed: A drive goal takes the drive intensity as its stated confidence and as its priority."
   human_measure: "none named yet"
-  label: "unsourced"
-  searched:
-    what: "Not searched."
-    how: "not searched"
-    how_detail: "not searched yet (docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)' lists these terms as not labelled)"
-    when: "2026-12-14"
-  source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+  status: "removed"
+  removed_on: "2026-12-15"
+  label_before_removal: "unsourced"
+  proof: "First-principles argument, shown in the scripted pipeline: one trait acted twice on one want. The same disposition word moved the drive's level every tick (DriveComposer#personalityDelta) and set this seeded number; with both in place two prompt lines for one want differed by the one word, for affiliation, curiosity and autonomy (docs/research/2026-12-13-motive-system-protocol.md sections 16.2, 17.3 and 18.1; own scripted runs, no model calls, MotiveRoadRepairTest 21 tests). The road kept is the one that changes with what happens. After removal every character gets the same four drive goals with no number written (section 19)."
+  source_note: "docs/research/2026-12-13-motive-system-protocol.md sections 17 to 20"
+
 
 - key: "seed.affinityGoal.threshold"
   where: "SyntheticGraphWriter#writeAffinityGoals"

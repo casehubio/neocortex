@@ -59,6 +59,41 @@ class CognitiveGraphGeneratorTest {
         assertThat(goals.getFirst().provenance()).isEqualTo("cognitive-seeding");
     }
 
+    /**
+     * A disposition word does not reach a seeded drive goal: it already moves the drive's level every tick
+     * (docs/research/2026-12-13-motive-system-protocol.md sections 17 to 19). Every character gets the same
+     * four drive goals, with no number written on them.
+     */
+    @Test
+    void seededDriveGoalsAreTheSameForEveryDisposition() {
+        // social orient, rule following, risk appetite, autonomy, conflict mode
+        var high = seededDriveGoals(new DispositionAxes("collaborative", "flexible", "bold", "autonomous", "compromising"));
+        var low  = seededDriveGoals(new DispositionAxes("independent", "strict", "conservative", "directed", "avoiding"));
+
+        assertThat(high.keySet()).containsExactlyInAnyOrder("affiliation", "autonomy", "competence", "curiosity");
+        assertThat(low.keySet()).isEqualTo(high.keySet());
+        for (String drive : high.keySet()) {
+            assertThat(low.get(drive).name()).as(drive + " text").isEqualTo(high.get(drive).name());
+            assertThat(low.get(drive).confidence().value()).as(drive + " confidence")
+                    .isEqualTo(high.get(drive).confidence().value());
+            assertThat(high.get(drive).properties()).as(drive + " carries no number").doesNotContainKey("priority");
+            assertThat(low.get(drive).properties()).as(drive + " carries no number").doesNotContainKey("priority");
+        }
+    }
+
+    private java.util.Map<String, io.casehub.neocortex.mindmap.MindMapNode> seededDriveGoals(DispositionAxes axes) {
+        var mindMap = new InMemoryMindMapStore();
+        var defaults = CognitiveDerivationEngine.derive(DescriptorView.of("agent-1", axes, null, List.of()));
+        new CognitiveGraphGenerator().generate(new GenerationRequest("agent-1", TENANT, defaults, axes,
+                mindMap, new InMemoryMemoryStore(principal), new InMemoryCapsEngine(), null, GenerationConfig.defaults()));
+        var byDrive = new java.util.TreeMap<String, io.casehub.neocortex.mindmap.MindMapNode>();
+        for (var goal : mindMap.search(MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.GOAL))) {
+            String drive = goal.properties().get("source-drive");
+            if (drive != null) {byDrive.put(drive, goal);}
+        }
+        return byDrive;
+    }
+
     @Test
     void idempotent() {
         var mindMap = new InMemoryMindMapStore();

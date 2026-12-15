@@ -34,8 +34,7 @@ public final class SyntheticGraphWriter {
                                     MindMapStore mindMapStore,
                                     CaseMemoryStore memoryStore,
                                     MoodBaseline baseline,
-                                    GenerationConfig config,
-                                    Map<String, Double> driveIntensities) {
+                                    GenerationConfig config) {
 
         String cognitiveSubgraphId = ensureSubgraph(mindMapStore, tenantId, SubgraphTypes.COGNITIVE);
         String behaviouralSubgraphId = ensureSubgraph(mindMapStore, tenantId, SubgraphTypes.BEHAVIORAL);
@@ -63,8 +62,8 @@ public final class SyntheticGraphWriter {
         }
 
         int driveSeeds = 0;
-        if (config.generateDriveSeeds() && driveIntensities != null) {
-            driveSeeds = writeDriveSeeds(agentId, tenantId, driveIntensities, mindMapStore);
+        if (config.generateDriveSeeds()) {
+            driveSeeds = writeDriveSeeds(agentId, tenantId, mindMapStore);
         }
 
         return new WriteResult(memories, cognitiveNodes, behaviouralNodes, affectPoints, driveSeeds);
@@ -175,24 +174,21 @@ public final class SyntheticGraphWriter {
             "autonomy", "ongoing"
     );
 
-    private static int writeDriveSeeds(String agentId, String tenantId,
-                                       Map<String, Double> driveIntensities,
-                                       MindMapStore store) {
+    /**
+     * One goal for each of the four drives, the same for every character: same text, no {@code priority}, no
+     * confidence set here. A reader that needs a number uses its own rule for a goal without one. How much a
+     * character wants the thing is the drive's level, which moves with what happens; nothing about the
+     * character's disposition is written on these goals (protocol sections 17 to 19).
+     */
+    private static int writeDriveSeeds(String agentId, String tenantId, MindMapStore store) {
         String goalSubgraphId = ensureSubgraph(store, tenantId, SubgraphTypes.GOAL);
         int count = 0;
-        for (var entry : new java.util.TreeMap<>(driveIntensities).entrySet()) {
+        for (var entry : new java.util.TreeMap<>(DRIVE_GOAL_TEXT).entrySet()) {
             String drive = entry.getKey();
-            double intensity = entry.getValue();
-            // PROVENANCE(seed.driveGoal.threshold): unsourced — 0.3: a drive under this intensity gets no goal; design value; register.
-            if (intensity < 0.3) continue;
-            // PROVENANCE(seed.driveGoal.confidenceAndPriority): unsourced — drive goal: confidence and priority = drive intensity; register.
-            String text = DRIVE_GOAL_TEXT.getOrDefault(drive, "Pursue " + drive);
-            var node = NodeInput.of(text, goalSubgraphId)
+            var node = NodeInput.of(entry.getValue(), goalSubgraphId)
                     .withProvenance(PROVENANCE)
-                    .withConfidence(Confidence.stated(intensity, Instant.now()))
                     .withProperties(Map.of(
                             "source-drive", drive,
-                            "priority", String.valueOf(intensity),
                             "horizon", DRIVE_HORIZON.getOrDefault(drive, "ongoing"),
                             "agent-id", agentId
                     ));

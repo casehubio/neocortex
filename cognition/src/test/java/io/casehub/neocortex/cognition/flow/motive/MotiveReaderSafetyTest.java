@@ -276,6 +276,7 @@ class MotiveReaderSafetyTest {
         return out;
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 14")
     @Test
     void n7_oneDispositionWord_howManyRoads() {
         for (FlowHost.Path path : FlowHost.Path.values()) {
@@ -364,6 +365,7 @@ class MotiveReaderSafetyTest {
                                      + "FACTORY 1=c none over, FACTORY 2=c none over, FACTORY 3=c none over, FACTORY 4=ac collaborative over, "
                                      + "FACTORY 5=ac collaborative over, FACTORY 6=ac both over, FACTORY 7=ac both over, FACTORY 8=ac both over}";
 
+    @org.junit.jupiter.api.Disabled("records the code before 2026-12-15; result kept in protocol section 16")
     @Test
     void n7b_axisOverTheThreshold_howManyRoads() {
         for (FlowHost.Path path : FlowHost.Path.values()) {

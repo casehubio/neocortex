@@ -22,7 +22,13 @@ import io.casehub.neocortex.cognitive.index.BehavioralDefaults;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.SeededAffinity;
+import io.casehub.neocortex.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryQuery;
+import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.seeding.synthetic.CognitiveGraphColdStartSeeder;
+import io.casehub.neocortex.memory.seeding.synthetic.CognitiveGraphGenerator;
+import io.casehub.neocortex.memory.seeding.synthetic.GenerationConfig;
+import io.casehub.neocortex.memory.seeding.synthetic.GenerationRequest;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeOwnership;
@@ -134,6 +140,16 @@ public final class GoalCarrier {
     /** As above; {@code moreBeans} registers further host beans (they displace the production defaults), protocol 17.4. */
     public static GoalCarrier create(FlowHost.Path path, MotiveCandidate candidate, Arm arm, List<Agent> agents, DriveGoalMapper mapper,
                                      java.util.function.Consumer<FlowHost> moreBeans) {
+        return create(path, candidate, arm, agents, mapper, moreBeans, null);
+    }
+
+    /**
+     * As above; a non-null {@code seedConfig} replaces the real seeder's {@code GenerationConfig.defaults()} (protocol
+     * 19.2, candidate Sn; observables 10.1). {@link CognitiveGraphColdStartSeeder} takes no config, so its
+     * {@code seed} is followed here step by step around the real generator.
+     */
+    public static GoalCarrier create(FlowHost.Path path, MotiveCandidate candidate, Arm arm, List<Agent> agents, DriveGoalMapper mapper,
+                                     java.util.function.Consumer<FlowHost> moreBeans, GenerationConfig seedConfig) {
         var concernSink = new ArrayList<List<String>>();
         var seedLog = new ArrayList<String>();
         var seeder = new ColdStartSeeder[1];
@@ -163,7 +179,7 @@ public final class GoalCarrier {
                         real = new CognitiveGraphColdStartSeeder(host.beans.get(EffectiveCognitiveDefaults.class), host.mindMap,
                                                                  host.memory, host.beans.get(CapsEngine.class), null);
                     }
-                    var result = real.seed(agentId, tenantId);
+                    var result = seedConfig == null ? real.seed(agentId, tenantId) : seedWith(host, agentId, tenantId, seedConfig);
                     seedLog.add(agentId + " " + result);
                     return result;
                 }
@@ -176,6 +192,26 @@ public final class GoalCarrier {
         for (Agent a : agents) {h.descriptors.put(a.id(), a.descriptor());}
         return new GoalCarrier(h, candidate, arm, concernSink, seedLog);
     }
+
+    /** {@code CognitiveGraphColdStartSeeder.seed} as read on 2026-12-15, with the given config in place of the defaults. */
+    private static SeedResult seedWith(FlowHost host, String agentId, String tenantId, GenerationConfig config) {
+        if (!host.memory.query(MemoryQuery.forSubject(Subject.of("agent", agentId), new MemoryDomain("experience"), tenantId).withLimit(1)).isEmpty()) {
+            return SeedResult.ALREADY_SEEDED;
+        }
+        var defaults = host.beans.get(EffectiveCognitiveDefaults.class).forAgentOrDefaults(tenantId, agentId);
+        var disposition = defaults.descriptor() != null ? defaults.descriptor().disposition() : null;
+        if (disposition == null) {return SeedResult.NOTHING_TO_SEED;}
+        var result = new CognitiveGraphGenerator().generate(new GenerationRequest(agentId, tenantId, defaults, disposition, host.mindMap, host.memory,
+                                                                                  host.beans.get(CapsEngine.class), null, config));
+        return new SeedResult(result.memoriesCreated() + result.affectPointsCreated(),
+                              result.cognitiveNodesCreated() + result.behaviouralNodesCreated() + result.affinityGoalsCreated(), false);
+    }
+
+    /** How many appraisal calls the recording salience strategy has seen. */
+    int concernCalls() {return concernSink.size();}
+
+    /** The concern texts of the appraisal calls from index {@code from} on, in order. */
+    List<List<String>> concernsSince(int from) {return List.copyOf(concernSink.subList(from, concernSink.size()));}
 
     /** Seats the agent with the strengths its profile declares. */
     public GoalCarrier seat(String agent) {
