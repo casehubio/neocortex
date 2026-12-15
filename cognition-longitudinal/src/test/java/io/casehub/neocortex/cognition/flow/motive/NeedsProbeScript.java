@@ -281,9 +281,12 @@ public final class NeedsProbeScript {
         }
 
         /** W took up the offer: the exchange and the experience it leaves, recorded as {@link FlowHost#step} records them. */
-        public void takeUp() {
+        public void takeUp() {takeUp("I hear you.");}
+
+        /** As {@link #takeUp()}, with what W said (protocol 33.3): the pipeline's repetition line then reads W's own replies. */
+        public void takeUp(String reply) {
             var h = host.h();
-            h.core.recordInteraction(AGENT, TENANT, PARTNER, observation, "I hear you.");
+            h.core.recordInteraction(AGENT, TENANT, PARTNER, observation, reply);
             h.memory.store(MemoryInput.of(Subject.of("agent", AGENT), ExperienceEvents.DOMAIN, TENANT, observation.substring(GoalCarrier.KEY.length() + 2))
                                       .withAttributes(Map.of("event-type", "observation", "subject", PARTNER)));
         }

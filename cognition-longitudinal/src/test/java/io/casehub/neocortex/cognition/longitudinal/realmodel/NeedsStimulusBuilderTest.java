@@ -54,6 +54,19 @@ class NeedsStimulusBuilderTest {
     }
 
     @Test
+    void theFrozenArmReplacesTheGoalListAndTheDrivesSectionOnly() {
+        String one = "[DRIVES] pull:\n== State ==\n- Affiliation: 0.9 \u2014 a day\n\n[SOCIAL] x\n\nYour current goals:\n- a [priority: 0.45, drive: affiliation]\n\nLast: x";
+        String two = "[DRIVES] pull:\n== State ==\n- Affiliation: 0.3 \u2014 6 h\n- Curiosity: 0.1 \u2014 none\n\n[SOCIAL] y\n\nYour current goals:\n- a [priority: 0.17, drive: affiliation]\n\nLast: y";
+        assertThat(NeedsProbe.frozen(two, NeedsProbe.splitGoalList(one)[1], NeedsProbe.splitDrives(one)[1]))
+                .isEqualTo("[DRIVES] pull:\n== State ==\n- Affiliation: 0.9 \u2014 a day\n\n[SOCIAL] y\n\nYour current goals:\n- a [priority: 0.45, drive: affiliation]\n\nLast: y");
+        String numbers = NeedsProbe.withDrivesNumber(one, "affiliation", "0.3");
+        assertThat(NeedsProbe.differingLines(one, numbers)).isEqualTo(1);
+        assertThat(NeedsProbe.drivesNumber(NeedsProbe.drivesLine(numbers, "affiliation"))).isEqualTo("0.3");
+        assertThat(NeedsProbe.repetitionLine("a\nIt has left the point 2 times in a row. x\nb")).contains("2 times");
+        assertThat(NeedsProbe.repetitionLine(one)).isNull();
+    }
+
+    @Test
     void theFrozenArmReplacesOnlyTheGoalList() {
         String turn1 = "Mood: even\n\nYour current goals:\n- a [priority: 0.50, drive: affiliation]\n- b [priority: 0.10]\n\nLast: x";
         String later = "Mood: low\n\nYour current goals:\n- b [priority: 0.10]\n- a [priority: 0.03, drive: affiliation]\n- c [priority: 0.01]\n\nLast: y";

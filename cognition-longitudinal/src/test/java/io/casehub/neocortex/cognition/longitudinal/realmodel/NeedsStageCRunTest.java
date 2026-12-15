@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * Protocol section 26.4, Stage C: does a goal the model forms follow the need? The production goal-forming
+ * Protocol sections 26.4 and 33.4, Stage C: does a goal the model forms follow the need? The production goal-forming
  * call (its own system prompt and the user message the scripted pipeline sent at the High and the Low tick)
  * goes to the real model, 10 times per want and tick (40 calls); a blind judge then sorts each formed goal as
  * serving the named want or not (at most 40 calls: a reply with no goal that can be read needs none). The

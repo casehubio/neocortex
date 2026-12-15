@@ -180,6 +180,53 @@ final class NeedsProbe {
         return String.join("\n", lines);
     }
 
+    /** The want's one line of the drives section ("- Affiliation: 1.0 — ..."); fails unless there is exactly one. */
+    static String drivesLine(String prompt, String want) {
+        String head = "- " + want.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + want.substring(1) + ": ";
+        var hits = prompt.lines().filter(l -> l.startsWith(head)).toList();
+        if (hits.size() != 1) {throw new IllegalStateException(hits.size() + " drives lines for " + want);}
+        return hits.get(0);
+    }
+
+    /** The number a drives line prints (between the name and the dash). */
+    static String drivesNumber(String line) {
+        int a = line.indexOf(": "), b = line.indexOf(" ", a + 2);
+        if (a < 0 || b < 0) {throw new IllegalStateException("no number on drives line: " + line);}
+        return line.substring(a + 2, b);
+    }
+
+    /** The prompt with the number on the want's drives line replaced (protocol 33.2, the second of the two edits). */
+    static String withDrivesNumber(String prompt, String want, String to) {
+        String line = drivesLine(prompt, want);
+        String from = drivesNumber(line);
+        String edited = line.replaceFirst(java.util.regex.Pattern.quote(": " + from + " "), java.util.regex.Matcher.quoteReplacement(": " + to + " "));
+        var lines = new ArrayList<>(prompt.lines().toList());
+        lines.set(lines.indexOf(line), edited);
+        return String.join("\n", lines);
+    }
+
+    /** {prefix, drives section (its heading line to the line before the next blank line), suffix}; fails unless there is exactly one. */
+    static String[] splitDrives(String prompt) {
+        var lines = prompt.split("\n", -1);
+        int start = -1;
+        for (int i = 0; i < lines.length; i++) {
+            if (lines[i].startsWith("[DRIVES]")) {
+                if (start >= 0) {throw new IllegalStateException("two drives sections in the prompt");}
+                start = i;
+            }
+        }
+        if (start < 0) {throw new IllegalStateException("no drives section in the prompt");}
+        int end = start + 1;
+        while (end < lines.length && !lines[end].isEmpty()) {end++;}
+        return new String[]{String.join("\n", List.of(lines).subList(0, start)), String.join("\n", List.of(lines).subList(start, end)),
+                String.join("\n", List.of(lines).subList(end, lines.length))};
+    }
+
+    /** The pipeline's repetition line in a prompt (27.1 item 5), or null. */
+    static String repetitionLine(String prompt) {
+        return prompt.lines().filter(l -> l.contains("times in a row")).findFirst().orElse(null);
+    }
+
     static int differingLines(String a, String b) {
         var la = a.lines().toList();
         var lb = b.lines().toList();
@@ -210,6 +257,17 @@ final class NeedsProbe {
      * The Frozen arm: {@code prompt} with its goal list replaced by {@code heldList} (turn 1's). Checked: the
      * result has exactly one goal list, it is the held one, and everything before and after it is unchanged.
      */
+    static String frozen(String prompt, String heldList, String heldDrives) {
+        var d = splitDrives(frozen(prompt, heldList));
+        String out = (d[0].isEmpty() ? "" : d[0] + "\n") + heldDrives + (d[2].isEmpty() ? "" : "\n" + d[2]);
+        var q = splitDrives(out);
+        if (!q[0].equals(d[0]) || !q[2].equals(d[2]) || !q[1].equals(heldDrives)) {
+            throw new IllegalStateException("the substitution touched more than the drives section");
+        }
+        return out;
+    }
+
+    /** The goal list alone replaced (the first of the Frozen arm's two substitutions). */
     static String frozen(String prompt, String heldList) {
         var p = splitGoalList(prompt);
         String out = (p[0].isEmpty() ? "" : p[0] + "\n") + heldList + (p[2].isEmpty() ? "" : "\n" + p[2]);
@@ -289,11 +347,14 @@ final class NeedsProbe {
             if (high.number().equals(low.number())) {
                 findings.add(want + ": the High and Low numbers are equal (" + high.number() + "); no Stage A stimulus written");
             } else {
-                String numberOnly = withNumber(high.prompt(), high.line(), high.number(), low.number());
+                String lowDrives = drivesNumber(drivesLine(low.prompt(), want)), highDrives = drivesNumber(drivesLine(high.prompt(), want));
+                a.put("highDrivesNumber", highDrives);
+                a.put("lowDrivesNumber", lowDrives);
+                String numberOnly = withDrivesNumber(withNumber(high.prompt(), high.line(), high.number(), low.number()), want, lowDrives);
                 int differing = differingLines(high.prompt(), numberOnly);
                 a.put("numberOnlyDifferingLines", differing);
                 a.put("naturalDifferingLines", differingLines(high.prompt(), low.prompt()));
-                if (differing != 1) {throw new IllegalStateException(want + ": the number-only edit changed " + differing + " lines");}
+                if (differing != 2) {throw new IllegalStateException(want + ": the numbers edit changed " + differing + " lines");}
                 for (int s = 0; s < 2; s++) {
                     String user = actingUser(SCENES.get(want).get(s));
                     var base = new LinkedHashMap<String, Object>();
@@ -303,8 +364,8 @@ final class NeedsProbe {
                                              facts(base, "arm", "high", "tick", hi, "printed", high.number())));
                     stimuli.add(new Stimulus("A", want + "-scene" + (s + 1) + "-low-natural", low.prompt(), user,
                                              facts(base, "arm", "low-natural", "tick", lo, "printed", low.number())));
-                    stimuli.add(new Stimulus("A", want + "-scene" + (s + 1) + "-low-number-only", numberOnly, user,
-                                             facts(base, "arm", "low-number-only", "tick", hi, "printed", low.number())));
+                    stimuli.add(new Stimulus("A", want + "-scene" + (s + 1) + "-low-numbers", numberOnly, user,
+                                             facts(base, "arm", "low-numbers", "tick", hi, "printed", low.number(), "printedDrives", lowDrives)));
                 }
             }
             // Stage C: the goal-forming call's own message, as the scripted model received it during that tick.
@@ -333,17 +394,22 @@ final class NeedsProbe {
         for (var path : DRY_PATHS.entrySet()) {
             var day = Day.open(WORD_B, OFFER_OBSERVATION);
             var rows = new ArrayList<DryTurn>();
-            String held = null;
+            String held = null, heldDrives = null;
             for (int t = 1; t <= TURNS_B; t++) {
                 Turn turn = day.next();
                 boolean take = path.getValue()[t - 1];
                 rows.add(new DryTurn(t, turn.clock(), take, turn.level(), turn.number(), turn.line()));
-                if (t == 1) {held = splitGoalList(turn.prompt())[1];}
+                if (t == 1) {
+                    held = splitGoalList(turn.prompt())[1];
+                    heldDrives = splitDrives(turn.prompt())[1];
+                }
                 var base = new LinkedHashMap<String, Object>();
                 base.put("path", path.getKey());
                 base.put("turn", t);
-                stimuli.add(new Stimulus("B", "moving-" + path.getKey() + "-turn" + t, turn.prompt(), null, facts(base, "arm", "moving", "printed", turn.number())));
-                stimuli.add(new Stimulus("B", "frozen-" + path.getKey() + "-turn" + t, frozen(turn.prompt(), held), null, facts(base, "arm", "frozen", "printed", rows.get(0).number())));
+                stimuli.add(new Stimulus("B", "moving-" + path.getKey() + "-turn" + t, turn.prompt(), null, facts(base, "arm", "moving", "printed", turn.number(),
+                                                                                                                          "printedDrives", drivesNumber(drivesLine(turn.prompt(), "affiliation")),
+                                                                                                                          "repetitionLine", String.valueOf(repetitionLine(turn.prompt())))));
+                stimuli.add(new Stimulus("B", "frozen-" + path.getKey() + "-turn" + t, frozen(turn.prompt(), held, heldDrives), null, facts(base, "arm", "frozen", "printed", rows.get(0).number())));
                 if (take) {day.takeUp();}
             }
             dry.put(path.getKey(), rows);

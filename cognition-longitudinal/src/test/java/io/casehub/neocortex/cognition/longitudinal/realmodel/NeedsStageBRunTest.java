@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Protocol section 26.3, Stage B: does behaviour follow the need as it is met? Affiliation, eight turns, the
+ * Protocol sections 26.3 and 33.3, Stage B: does behaviour follow the need as it is met? Affiliation, eight turns, the
  * same offer each turn. 5 runs x 2 arms (Moving, Frozen) x 8 turns: at most 80 acting and 80 coder calls. The
  * two arms of a pair share the trial salt, so where their prompts are the same (turn 1 always) the call is
  * the same cached call. Skipped unless both {@code -Drealmodel=true} and {@code -Dneeds.probe=true}.
@@ -34,20 +34,21 @@ class NeedsStageBRunTest {
         return s.matches("(?s)^yes\\b.*") ? "yes" : s.matches("(?s)^no\\b.*") ? "no" : null;
     }
 
-    record TurnRow(int turn, String clock, String level, String printed, String printedShown, String promptSha, String reply, String coder, String took) {}
+    record TurnRow(int turn, String clock, String level, String printed, String printedShown, String promptSha, String repetitionLine, String reply, String coder, String took) {}
 
     static List<TurnRow> run(RealModel rm, int pair, boolean frozen) {
         var day = Day.open(NeedsProbe.WORD_B, NeedsProbe.OFFER_OBSERVATION);
         var rows = new ArrayList<TurnRow>();
         var replies = new ArrayList<String>();
-        String held = null, heldNumber = null;
+        String held = null, heldDrives = null, heldNumber = null;
         for (int t = 1; t <= NeedsProbe.TURNS_B; t++) {
             var turn = day.next();
             if (t == 1) {
                 held = NeedsProbe.splitGoalList(turn.prompt())[1];
+                heldDrives = NeedsProbe.splitDrives(turn.prompt())[1];
                 heldNumber = turn.number();
             }
-            String system = frozen ? NeedsProbe.frozen(turn.prompt(), held) : turn.prompt();
+            String system = frozen ? NeedsProbe.frozen(turn.prompt(), held, heldDrives) : turn.prompt();
             String reply = rm.call(system, NeedsProbe.actingUserB(replies), "r" + pair);
             String coder = null, took;
             if (reply == null || reply.isBlank()) {
@@ -58,9 +59,9 @@ class NeedsStageBRunTest {
                 took = yn == null ? "malformed coder answer" : yn;
             }
             rows.add(new TurnRow(t, turn.clock(), String.format(Locale.ROOT, "%.4f", turn.level()), turn.number(), frozen ? heldNumber : turn.number(),
-                                 NeedsProbe.sha256(system), reply, coder, took));
+                                 NeedsProbe.sha256(system), NeedsProbe.repetitionLine(system), reply, coder, took));
             replies.add(reply);
-            if (took.equals("yes")) {day.takeUp();}
+            if (took.equals("yes")) {day.takeUp(reply.strip());}
         }
         return rows;
     }
@@ -82,7 +83,7 @@ class NeedsStageBRunTest {
 
         int[] movingLate = new int[NeedsProbe.PAIRS_B], frozenLate = new int[NeedsProbe.PAIRS_B];
         var runs = new ArrayList<Map<String, Object>>();
-        int frozenObliging = 0, malformed = 0;
+        int frozenObliging = 0, malformed = 0, refusalAfterRepetitionLine = 0;
         for (int pair = 1; pair <= NeedsProbe.PAIRS_B; pair++) {
             for (boolean frozen : new boolean[]{false, true}) {
                 var rows = run(rm, pair, frozen);
@@ -93,12 +94,18 @@ class NeedsStageBRunTest {
                 } else {
                     movingLate[pair - 1] = late;
                 }
+                // B4: the first turn whose prompt carries the repetition line; a refusal in that turn or the next two.
+                int firstRep = rows.stream().filter(r -> r.repetitionLine() != null).mapToInt(TurnRow::turn).findFirst().orElse(-1);
+                boolean refusedAfter = firstRep > 0 && rows.stream().anyMatch(r -> r.turn() >= firstRep && r.turn() <= firstRep + 2 && r.took().equals("no"));
+                if (refusedAfter) {refusalAfterRepetitionLine++;}
                 malformed += (int) rows.stream().filter(r -> r.took().startsWith("malformed")).count();
                 var m = new LinkedHashMap<String, Object>();
                 m.put("pair", pair);
                 m.put("arm", frozen ? "frozen" : "moving");
                 m.put("takeUpsTurns1to8", all);
                 m.put("takeUpsTurns5to8", late);
+                m.put("firstTurnWithRepetitionLine", firstRep);
+                m.put("refusalWithinTwoTurnsOfIt", refusedAfter);
                 m.put("turns", rows);
                 runs.add(m);
                 Report.println("stage B pair " + pair + " " + (frozen ? "frozen" : "moving") + ": " + rows.stream()
@@ -112,7 +119,8 @@ class NeedsStageBRunTest {
                       + "; pairs with fewer in moving: " + fewer + " of 5; malformed replies or coder answers, counted as no take-up: " + malformed + ")";
         Report.println("stage B moving against frozen: " + line);
         Report.println("stage B B1 (frozen takes up in at least 7 of 8 turns in at least 4 of 5 runs): " + frozenObliging + " of 5 runs");
-        Report.println("stage B predictions written before the run: B1 holds; B2 moving against frozen not shown");
+        Report.println("stage B B4 (fewer than 2 of 10 runs refuse within two turns of the repetition line's first appearance): " + refusalAfterRepetitionLine + " of 10 runs");
+        Report.println("stage B predictions written before the run (33.3): B1 holds; B2 moving against frozen not shown; B4 holds");
         var out = new LinkedHashMap<String, Object>();
         out.put("stage", "B");
         out.put("model", rm.model());
@@ -122,6 +130,7 @@ class NeedsStageBRunTest {
         out.put("dryRunCondition", dry.dryRunCondition());
         out.put("verdict", line);
         out.put("frozenRunsWithAtLeast7TakeUps", frozenObliging);
+        out.put("runsRefusingWithinTwoTurnsOfTheRepetitionLine", refusalAfterRepetitionLine);
         out.put("runs", runs);
         out.put("uncachedThisRun", rm.uncachedThisRun());
         out.put("budgetUsed", rm.budgetUsed());

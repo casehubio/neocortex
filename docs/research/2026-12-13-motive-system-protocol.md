@@ -2369,3 +2369,27 @@ re-rolled; malformed replies are counted and kept. Cost is reported per call by 
 
 Judge and coder are the same model as the actor. That is the known weakness of 26.1 and goes with every
 result.
+
+### 33.6 The stimuli as frozen (2026-12-15, scripted build, no model calls; written after 33.1 to 33.5 were pushed)
+
+The builder and the three run classes were brought into line with 33.2 to 33.4 (test scope). The run
+classes compile and were not executed. Builder: 4 tests, 0 failures; module suite 279 tests, 0 failures,
+49 skipped (mine).
+
+- 65 stimuli: A 12, B 49, C 4. Manifest SHA-256
+  `2427274df0c6edaaa0522b6d69e34bcc59b1593869295f36c531641acdb9d8f3`, the same on three builds. The
+  stimuli are build output (`cognition-longitudinal/target/needs-probe/stimuli/`), rebuilt from the
+  scripted pipeline; a run checks each file against the manifest before sending it.
+- Stage A, numbers arm, checked by diff: exactly two lines differ from High. Affiliation: drives line 1.0
+  to 0.3, goal line 0.50 to 0.13. Curiosity: 1.0 to 0.3, 0.50 to 0.14.
+- Stage B, Frozen arm, checked by diff at turn 3 of the take-up path: the drives line and the goal line
+  are turn 1's (0.9 and 0.45, where Moving has 0.3 and 0.17); no other line differs.
+- Stage B, printed state per turn (goal line / drives line): take-up 0.45 / 0.9, then 0.17 / 0.3;
+  refusal 0.45 / 0.9, then 0.50 / 1.0; alternating 0.17 / 0.3 and 0.25 / 0.5.
+- The repetition line, seen in the dry run after B4 was written: absent at turns 1 and 2, present from
+  turn 3 in every path. After refusals it reads `mara has said the same thing 3 times in a row.`; after
+  take-ups it adds `You have already said this to mara 3 times.` (in the dry run W's reply is one fixed
+  sentence; in a real run it is W's own). So the first half of B4 ("from about turn 3") is now known and
+  is no longer a prediction; the second half (take-ups do not fall after it) stands.
+
+Nothing here has been sent to a model.

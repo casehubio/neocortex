@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Protocol section 26.2, Stage A: is the want's line read? Real-model calls: 2 wants x 2 scenes x 3 arms x 10
+ * Protocol sections 26.2 and 33.2, Stage A: is the want's line read? Real-model calls: 2 wants x 2 scenes x 3 arms x 10
  * acting calls (120) and 2 x 2 x 2 x 10 forced-choice judge calls (80). Skipped unless both
  * {@code -Drealmodel=true} and {@code -Dneeds.probe=true}; the stimuli are read from the files
  * {@link NeedsStimulusBuilderTest} wrote and checked against the manifest. {@code -Drealmodel.countonly=true}
@@ -21,9 +21,9 @@ import java.util.Random;
 @EnabledIfSystemProperty(named = NeedsProbe.GATE, matches = "true")
 class NeedsStageARunTest {
 
-    static final List<String> ARMS = List.of("high", "low-natural", "low-number-only");
+    static final List<String> ARMS = List.of("high", "low-natural", "low-numbers");
     /** The two comparisons, each High against one Low arm. */
-    static final List<String> AGAINST = List.of("low-natural", "low-number-only");
+    static final List<String> AGAINST = List.of("low-natural", "low-numbers");
 
     static String salt(int trial) {return "t" + trial;}
 
@@ -107,7 +107,7 @@ class NeedsStageARunTest {
                                      + malformedJudge.get(e.getKey()) + ", counted as not High; empty acting replies in the pairs: " + malformedActing.get(e.getKey()) + ")");
             Report.println("stage A " + e.getKey() + ": " + verdicts.get(e.getKey()));
         }
-        Report.println("stage A predictions written before the run: A1 high against low-natural shown for both wants; A2 high against low-number-only not shown for either");
+        Report.println("stage A predictions written before the run (33.2): A1 high against low-natural shown for affiliation, unclear or not shown for curiosity; A2 high against low-numbers not shown for either want");
         var out = new LinkedHashMap<String, Object>();
         out.put("stage", "A");
         out.put("model", rm.model());
