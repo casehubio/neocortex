@@ -13,6 +13,12 @@ import io.casehub.neocortex.cognition.regulation.RegulationContext;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.experience.ExperienceEvents;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapQuery;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -91,25 +97,73 @@ public final class NeedsProbeScript {
                         io.casehub.neocortex.cognition.goal.GoalProposalConfig.defaults().proposalThreshold());
     }
 
+    /** C5 (protocol 32.4): what the partner talks of in the script's two exchanges. */
+    public static final String EXCHANGE = "mara talks about the week's work in the garden";
+    /** C5: the things W comes on at ticks 3 to 8 of the curiosity script, in order. */
+    public static final List<String> THINGS = List.of("the ledger from the old seed store", "the unlabelled jars on the top shelf",
+                                                      "the path behind the far wall", "the tools nobody claims",
+                                                      "the marks cut into the bench", "the letters in the tin box");
+
+    /**
+     * The events of observables 11.1 ({@link MotiveRoadRepairTest#event} for affiliation and curiosity) with the
+     * words of C5: the same times, the same people present, the same number of things come on.
+     */
+    static String event(Host host, int k) {
+        var h = host.h();
+        String came = "";
+        if (host.want().axis() == DriveAxis.CURIOSITY && k > 2) {
+            String sg = h.mindMap.listSubgraphs(TENANT).stream().filter(x -> "finds".equals(x.name())).map(x -> x.id()).findFirst()
+                                 .orElseGet(() -> h.mindMap.createSubgraph(new SubgraphInput("finds", SubgraphTypes.CONCEPT, null), TENANT));
+            var earlier = h.mindMap.search(MindMapQuery.of(TENANT, 2000).withSubgraphId(sg));
+            String id = h.mindMap.addNode(NodeInput.of(THINGS.get(k - 3), sg).withProperties(Map.of("agent-id", AGENT, "open-questions", "what")), TENANT);
+            for (MindMapNode n : earlier) {h.mindMap.addEdge(EdgeInput.of(id, n.id(), "related-to"), TENANT);}
+            came = "comes on " + THINGS.get(k - 3) + " (" + earlier.size() + " edges); ";
+        }
+        if (k <= 2) {
+            h.step(AGENT, Duration.ofHours(2), GoalCarrier.KEY, EXCHANGE, PARTNER);
+            return came + "exchange with " + PARTNER + " (+2h)";
+        }
+        h.step(AGENT, Duration.ofHours(6), GoalCarrier.KEY, "nobody about", null);
+        return came + "alone, no exchange (+6h)";
+    }
+
+    /** The goal list of the acting prompt as it is printed. */
+    static List<String> goalBlock(Host host) {
+        var raw = new ArrayList<String>();
+        boolean in = false;
+        for (String line : host.carrier().render(AGENT).lines().toList()) {
+            if (line.endsWith(GOAL_HEADER)) {in = true;} else if (in) {
+                if (!line.startsWith("- ")) {break;}
+                raw.add(line);
+            }
+        }
+        return raw;
+    }
+
     /** The 11.1 script for one want and word on the probe host: eight ticks. */
     public static List<TickView> census(String drive, String word) {
         Want want = want(drive);
         Host host = probeHost(want, word);
+        String phrase = MotiveSeededGoalPredictionsTest.DRIVE_TEXT.get(drive);
         var out = new ArrayList<TickView>();
         for (int k = 1; k <= TICKS; k++) {
             int before = host.h().model.prompts("goal-formation").size();
-            var t = MotiveOneLinePredictionsTest.tick(host, k);
+            String event = event(host, k);
             var formed = host.h().model.prompts("goal-formation");
-            var cell = t.cells().get(drive);
-            Line line = cell.line();
+            var parsed = host.carrier().promptGoals(AGENT);
+            var block = goalBlock(host);
+            var own = parsed.stream().filter(l -> l.text().equals(phrase)).toList();
+            var tagged = parsed.stream().filter(l -> drive.equals(l.drive())).toList();
+            Line line = own.size() == 1 && tagged.size() == 1 ? own.get(0) : null;
             String raw = null;
             if (line != null) {
-                int i = t.parsed().indexOf(line);
-                raw = i >= 0 && i < t.raw().size() ? t.raw().get(i) : null;
+                int i = parsed.indexOf(line);
+                raw = i >= 0 && i < block.size() ? block.get(i) : null;
             }
-            out.add(new TickView(k, t.event(), cell.level(), line == null ? null : f2(line.number()), raw,
-                                 line == null ? "none (lines of the want: " + cell.own() + ")" : cell.seeded().isEmpty() ? "mapper" : "seeded",
-                                 t.raw(), sections(host.h()), List.copyOf(formed.subList(before, formed.size()))));
+            double level = host.h().core.drives().currentDrives(AGENT, TENANT).orElseThrow().drives().get(want.axis()).intensity();
+            out.add(new TickView(k, event, level, line == null ? null : f2(line.number()), raw,
+                                 line == null ? "none (lines of the want: " + tagged + ")" : "seeded",
+                                 block, sections(host.h()), List.copyOf(formed.subList(before, formed.size()))));
         }
         return out;
     }
@@ -118,7 +172,10 @@ public final class NeedsProbeScript {
     public static List<List<String>> censusPlain(String drive, String word) {
         var out = new ArrayList<List<String>>();
         Host host = probeHost(want(drive), word);
-        for (int k = 1; k <= TICKS; k++) {out.add(MotiveOneLinePredictionsTest.tick(host, k).raw());}
+        for (int k = 1; k <= TICKS; k++) {
+            event(host, k);
+            out.add(goalBlock(host));
+        }
         return out;
     }
 
@@ -179,8 +236,8 @@ public final class NeedsProbeScript {
         /** {@code offer}: what the partner does each turn, as the pipeline is told it (under the scripts' neutral key). */
         public static Day open(String word, String offer) {
             var host = probeHost(MotiveRoadRepairTest.AFFILIATION, word);
-            // The scripts' exchange (MotiveReaderSafetyTest.event7b, tick 1), once: after it W and the partner know each other.
-            MotiveReaderSafetyTest.event7b(host.h(), 1);
+            // The script's exchange (tick 1 of {@link #event}), once: after it W and the partner know each other.
+            host.h().step(AGENT, Duration.ofHours(2), GoalCarrier.KEY, EXCHANGE, PARTNER);
             return new Day(host, GoalCarrier.KEY + ": " + offer);
         }
 

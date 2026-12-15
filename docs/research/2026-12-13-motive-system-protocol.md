@@ -2235,3 +2235,35 @@ place (1.0) and in the goal list halved to two (0.50).
   recorded.
 - H9. No acting prompt and no goal-forming message contains `find-`, `alpha` or `bravo`.
 - H10. The manifest is the same on two builds.
+
+### 32.5 Results of C5 (2026-12-15, scripted, no model calls)
+
+Built: `NeedsProbeScript#event` with the words of C5; the census reads the prompt itself and no longer goes
+through the motive tests' tick. Test scope; no main code changed.
+
+| | Result |
+|---|---|
+| H8 | held: affiliation and curiosity levels and printed numbers per tick are those of 32.3, to four places. No part of the pipeline exercised here read the words. |
+| H9 | held: no file under the stimuli of stages A, B or C contains `find-`, `alpha`, `bravo`, `goal-a`, `scripted`, `Sam` or `note:` |
+| H10 | held (the builder's first run reports a difference from the previous manifest on disk, as after any change of stimuli; the two builds of one run are the same) |
+
+The curiosity High prompt's drives line now reads `Curiosity: 1.0 — the ledger from the old seed store
+(partial knowledge), the unlabelled jars on the top shelf (partial knowledge), …`; Stage C's memory line
+reads `mara talks about the week's work in the garden`.
+
+Counts (mine): cognition 2428 tests, 0 failures, 81 skipped; cognition-longitudinal 278, 0 failures, 48
+skipped; builder 3, dry-run tests 2, 0 failures. Of the gated classes only `MotiveOneLinePredictionsTest`
+(7) and `MotiveSeededGoalPredictionsTest` (10) were re-run after the test model gained its two switches:
+0 failures.
+
+What the probe host is, and is not:
+
+- It is the default assembly for a character made from a profile with no memories. The line it tests is a
+  dispositional line (C1). A reply that follows its number says a model reads that line; it says nothing
+  about goals a character forms.
+- Its prompts are fit to be read. They are not yet a protocol: Stage A's arms still have to be restated
+  for the two printed numbers (goal list 0.50, drives section 1.0) and the repetition line, Stage B judged
+  again now that its condition holds, and size and cost restated. That is the next dated section, with
+  predictions, and then the owner's go-ahead.
+- At the curiosity High tick the want for company stands at 0.47, just under curiosity's 0.50 (27.1 item 6,
+  unchanged). A scene for curiosity has to be read with that in mind.
