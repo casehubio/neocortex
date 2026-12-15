@@ -1193,3 +1193,62 @@ Nothing is removed from shipped code in this section.
   person present. For autonomy Q3 reads "changes over ticks 3–8".
 - Curiosity was raised by the host adding linked open-question nodes; that gap detection reads only the
   agent's own nodes was assumed, not checked.
+
+## 19. What a seeded drive goal carries once the tables go, 2026-12-15: candidates and predictions
+
+Written and pushed before any run and before any change to shipped code. The owner gave the word for the
+removal selected in 18.3 on this day.
+
+### 19.1 What is removed and what is not
+
+Removed: `CognitiveGraphGenerator#deriveDriveIntensities` (four tables and the unknown-value 0.5), the 0.3
+cut-off on a drive goal, and "confidence and priority = drive intensity" on a drive goal. Proof: 17.3 and
+18.1 (one trait acting twice in one process, seen for three wants). The seven register entries stay, marked
+removed, with the proof.
+
+Not touched: affinity goals (`writeAffinityGoals`). An affinity's strength is declared for the character by
+its source (profile today; a richer biography format is expected), not derived from a disposition word, so
+the double-action proof does not reach it. Its own cut-off and confidence-as-strength stay open (14.2).
+Not touched: the per-tick term, the mood path.
+
+### 19.2 Candidates
+
+- **Sn** — no seeded drive goals at all (today's `generateDriveSeeds=false`). A want has a line only once its
+  level proposes one.
+- **Sa** — one seeded goal for each of the four wants, for every character alike, with no `priority`
+  property and no confidence set by the seeder. No number is written. Readers already have a rule for a
+  goal with no priority: the prompt reads 0.5 (`EmergentGoalPromptSection`), surfacing does not filter it
+  (`CognitiveGoalOrchestrator`).
+- **S5** — as Sa with `priority` 0.5 and confidence 0.5 written by the seeder. A new written number.
+
+Sa and S5 are expected to print the same. S5 is not built unless Sa fails on something a written number
+would repair.
+
+### 19.3 Predictions
+
+On the 17.4 census script, four word pairs (collaborative / independent; bold / conservative; autonomous /
+semi-autonomous; autonomous / directed), both assembly paths, shipped code changed to Sa (Sn by config).
+
+- **V1** Under Sa both characters of every pair have a seeded goal for each of the four wants, and wherever a
+  seeded line is printed its number is the same for both. Expected to hold.
+- **V2** Under Sa, Q1 of 17.5 holds for all four pairs, autonomous / directed included: nothing on the
+  seeded road differs at any tick. Expected to hold.
+- **V3** Under Sa and Sn, Q2 holds: the pair still differs somewhere (the level's road). Expected to hold.
+- **V4** At tick 1 under Sa the appraisal concern list of each character holds the four drive goals; under Sn
+  it holds none of them. Expected to hold. This is the reason to prefer Sa over Sn: with Sn a character made
+  from a profile has no concern, and so nothing for an event to be relevant to, until a level crosses the
+  proposal threshold (tick 4 to 6 in 18.1).
+- **V5** A consolidation pass leaves a seeded drive goal unchanged under Sa and none goes dormant (it has no
+  status; 15.2). Expected to hold.
+- **V6** Save, restore from JSON and fork give equal printed lines under Sa. Expected to hold.
+- **V7** (reported, no verdict) seed counts per character; how many prompt lines each want has per tick.
+
+### 19.4 Decision rule
+
+Sa ships if V1, V2, V3, V5 and V6 hold. If V4 fails for Sa the reason to prefer it over Sn is gone and Sn
+ships instead (the smaller change). If Sa fails V1 or V2, nothing ships and the failure is reported. No
+number is changed to make a prediction hold.
+
+Known cost, accepted before the run: under Sa every character's prompt carries four want lines from the
+first tick, all at the same number, and when a level later proposes its own goal the want has two lines, one
+of which never moves. That is 18.3's open question (Ru), not settled here.
