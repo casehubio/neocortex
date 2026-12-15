@@ -78,8 +78,11 @@ public class AffiliationDrive implements DriveSource {
      */
     @Override
     public DriveIntensity evaluate(String agentId, String tenantId) {
-        var profiles = userModelOrchestrator.activeProfiles(agentId, tenantId);
-        lastProfilesByAgent.put(agentId, profiles);
+        // The profiles are kept as read, for the snapshot. The need is computed from what is known as of
+        // now: an exchange counts from when it was recorded, not from that person's next tick (protocol
+        // section 31; engineering choice, the formula is untouched).
+        lastProfilesByAgent.put(agentId, userModelOrchestrator.activeProfiles(agentId, tenantId));
+        var profiles = userModelOrchestrator.contacts(agentId, tenantId);
 
         if (profiles.isEmpty()) {
             return new DriveIntensity(DriveAxis.AFFILIATION, 0.0, "no tracked subjects");
@@ -90,7 +93,7 @@ public class AffiliationDrive implements DriveSource {
         Duration longestApart = Duration.ZERO;
         double worstNegativeShare = 0.0;
         for (var profile : profiles) {
-            var apart = Duration.between(profile.lastInteraction(), now);
+            var apart = Duration.between(profile.lastExchange(), now);
             if (apart.isNegative()) {apart = Duration.ZERO;}
             sum += unmet(profile, apart);
             if (apart.compareTo(longestApart) > 0) {longestApart = apart;}
@@ -104,7 +107,7 @@ public class AffiliationDrive implements DriveSource {
         return new DriveIntensity(DriveAxis.AFFILIATION, intensity, trigger);
     }
 
-    double unmet(UserProfile profile, Duration apart) {
+    double unmet(UserModelOrchestrator.Contact profile, Duration apart) {
         double minutesApart = apart.toMillis() / 60_000.0;
         double staleMinutes = Math.max(1e-9, staleDuration.toMillis() / 60_000.0);
         double x = minutesApart / staleMinutes;
@@ -114,9 +117,9 @@ public class AffiliationDrive implements DriveSource {
         return 1.0 - (1.0 - absence) * (1.0 - strain);
     }
 
-    static double negativeShare(UserProfile profile) {
-        int total = profile.positiveSignals() + profile.negativeSignals() + profile.neutralSignals();
-        return total <= 0 ? 0.0 : (double) profile.negativeSignals() / total;
+    static double negativeShare(UserModelOrchestrator.Contact profile) {
+        int total = profile.positive() + profile.negative() + profile.neutral();
+        return total <= 0 ? 0.0 : (double) profile.negative() / total;
     }
 
     private static String describe(Duration d) {

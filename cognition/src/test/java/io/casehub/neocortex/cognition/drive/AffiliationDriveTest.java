@@ -18,6 +18,16 @@ class AffiliationDriveTest {
 
     private final Instant now = Instant.now();
 
+    /**
+     * The source reads the orchestrator's view as of now (protocol section 31); the mock offers the same
+     * relationships through both the profiles and that view. Assertions are as they were.
+     */
+    private static void given(UserModelOrchestrator orchestrator, String agentId, String tenantId, List<UserProfile> profiles) {
+        when(orchestrator.activeProfiles(agentId, tenantId)).thenReturn(profiles);
+        when(orchestrator.contacts(agentId, tenantId))
+                .thenReturn(profiles.stream().map(UserModelOrchestrator.Contact::of).toList());
+    }
+
     private UserProfile profile(String subjectId, double familiarity, Instant lastInteraction) {
         return new UserProfile("agent-1", subjectId, "tenant-1", "established",
                 familiarity, 10, 5, 2, 3, lastInteraction, now.minus(Duration.ofDays(30)),
@@ -27,7 +37,7 @@ class AffiliationDriveTest {
     @Test
     void evaluate_noProfiles_zeroIntensity() {
         var orchestrator = mock(UserModelOrchestrator.class);
-        when(orchestrator.activeProfiles("agent-1", "tenant-1")).thenReturn(List.of());
+        given(orchestrator, "agent-1", "tenant-1", List.of());
 
         var drive = new AffiliationDrive(orchestrator, 0.4, Duration.ofDays(7));
         var result = drive.evaluate("agent-1", "tenant-1");
@@ -39,7 +49,7 @@ class AffiliationDriveTest {
     @Test
     void evaluate_decayingRelationships_positiveIntensity() {
         var orchestrator = mock(UserModelOrchestrator.class);
-        when(orchestrator.activeProfiles("agent-1", "tenant-1")).thenReturn(List.of(
+        given(orchestrator, "agent-1", "tenant-1", List.of(
                 profile("user-1", 0.3, now.minus(Duration.ofDays(10))),
                 profile("user-2", 0.2, now.minus(Duration.ofDays(14)))));
 
@@ -52,7 +62,7 @@ class AffiliationDriveTest {
     @Test
     void evaluate_healthyRelationships_zeroIntensity() {
         var orchestrator = mock(UserModelOrchestrator.class);
-        when(orchestrator.activeProfiles("agent-1", "tenant-1")).thenReturn(List.of(
+        given(orchestrator, "agent-1", "tenant-1", List.of(
                 profile("user-1", 0.9, now.minus(Duration.ofHours(2))),
                 profile("user-2", 0.8, now.minus(Duration.ofHours(6)))));
 
@@ -67,7 +77,7 @@ class AffiliationDriveTest {
     @Test
     void evaluate_mixedRelationships_partialIntensity() {
         var orchestrator = mock(UserModelOrchestrator.class);
-        when(orchestrator.activeProfiles("agent-1", "tenant-1")).thenReturn(List.of(
+        given(orchestrator, "agent-1", "tenant-1", List.of(
                 profile("user-1", 0.9, now.minus(Duration.ofHours(2))),
                 profile("user-2", 0.2, now.minus(Duration.ofDays(14)))));
 
@@ -86,7 +96,7 @@ class AffiliationDriveTest {
 
     private double intensity(UserProfile p, java.time.Clock clock) {
         var orchestrator = mock(UserModelOrchestrator.class);
-        when(orchestrator.activeProfiles("agent-1", "tenant-1")).thenReturn(List.of(p));
+        given(orchestrator, "agent-1", "tenant-1", List.of(p));
         return new AffiliationDrive(orchestrator, 0.3, Duration.ofHours(24), clock).evaluate("agent-1", "tenant-1").intensity();
     }
 
@@ -139,7 +149,7 @@ class AffiliationDriveTest {
     void lastProfiles_cachedAfterEvaluation() {
         var orchestrator = mock(UserModelOrchestrator.class);
         var profiles     = List.of(profile("user-1", 0.3, now.minus(Duration.ofDays(10))));
-        when(orchestrator.activeProfiles("a1", "t1")).thenReturn(profiles);
+        given(orchestrator, "a1", "t1", profiles);
 
         var drive = new AffiliationDrive(orchestrator, 0.4, Duration.ofDays(7));
         drive.evaluate("a1", "t1");

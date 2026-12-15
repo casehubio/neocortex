@@ -203,6 +203,43 @@ public class UserModelOrchestrator {
                      .toList();
     }
 
+    /**
+     * What is known of one relationship as of now: when the last exchange was recorded and how many exchanges
+     * of each tone there have been, those not yet folded into the profile included.
+     */
+    public record Contact(String subjectId, Instant lastExchange, int positive, int negative, int neutral) {
+        public static Contact of(UserProfile profile) {
+            return new Contact(profile.subjectId(), profile.lastInteraction(), profile.positiveSignals(),
+                               profile.negativeSignals(), profile.neutralSignals());
+        }
+    }
+
+    /**
+     * The agent's relationships as of now, one per person with at least one exchange recorded or a profile.
+     * Unlike {@link #activeProfiles}, this does not wait for the person's next tick: an exchange counts from
+     * when {@link #record} was called (docs/research/2026-12-13-motive-system-protocol.md section 31).
+     */
+    public java.util.List<Contact> contacts(String agentId, String tenantId) {
+        var out = new java.util.ArrayList<Contact>();
+        states.entrySet().stream()
+              .filter(e -> e.getValue().agentId.equals(agentId) && e.getValue().tenantId.equals(tenantId))
+              .sorted(java.util.Map.Entry.comparingByKey())
+              .forEach(e -> {
+                  var state = e.getValue();
+                  synchronized (state) {
+                      var profile = state.currentProfile;
+                      Instant last = state.lastInteractionTimestamp != null ? state.lastInteractionTimestamp
+                                     : profile != null ? profile.lastInteraction() : null;
+                      if (last == null) {return;}
+                      out.add(new Contact(state.subjectId, last,
+                                          state.cumulativePositive + state.pendingPositive,
+                                          state.cumulativeNegative + state.pendingNegative,
+                                          state.cumulativeNeutral + state.pendingNeutral));
+                  }
+              });
+        return java.util.List.copyOf(out);
+    }
+
     public void seedProfile(UserProfile profile) {
         String key   = profile.agentId() + ":" + profile.subjectId() + ":" + profile.tenantId();
         var    state = new SubjectState(profile.agentId(), profile.subjectId(), profile.tenantId(), clock.instant());

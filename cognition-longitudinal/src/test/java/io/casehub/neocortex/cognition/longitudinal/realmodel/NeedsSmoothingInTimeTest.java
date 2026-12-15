@@ -64,11 +64,10 @@ class NeedsSmoothingInTimeTest {
 
     /**
      * S9: two hosts, the same exchanges at the same clock times; one also ticks once an hour between turns.
-     * Fails (sections 30.1, 30.2): an exchange is not counted by the affiliation source until the partner is
-     * next present. Re-enable when that is fixed.
+     * Failed in sections 30.1 and 30.2 (an exchange was not counted until the partner was next present);
+     * re-enabled unchanged as prediction G6 of section 31.
      */
     @Test
-    @org.junit.jupiter.api.Disabled("fails: protocol section 30.2, an exchange is not counted until the partner is next present")
     void s9_aHostThatAlsoTicksHourlyBetweenTurns() throws IOException {
         double[] takeUp = levels(false, turn -> true, "take-up, ticks at turns only");
         double[] takeUpHourly = levels(true, turn -> true, "take-up, hourly idle ticks between turns");
