@@ -1521,3 +1521,49 @@ stay disabled, section 18 keeping their result.
 Still open: appraisal salience takes no number (14.3); the two sort formulas (21.4); the mood path, the two
 vocabularies, competence's word (18.2, 18.4); affinity goals' cut-off and confidence-as-strength; strength
 and time unmet in consolidation priority.
+
+## 25. "Appraisal salience takes no number", 2026-12-15: the item was posed wrongly
+
+Sections 14.3 and 24.4 carry an open item: appraisal salience is word overlap between a concern's text and
+what happened, and no level enters it. Before writing candidates the readers of that salience were traced
+in shipped code. No change is made in this section and nothing was run.
+
+### 25.1 What was found (read in the code this day)
+
+1. **The level already reaches appraisal, by another road.** The appraisal model's message begins with a
+   `Drives:` list, one line per drive with its current intensity, and its instructions say to consider, for
+   each drive, whether the situation touches it (`LlmAppraisalStrategy#buildUserMessage`). The four axis
+   levels are on that list.
+2. **Concerns never reach the appraisal model.** `AppraisalContext` has no field for them. Goal texts
+   (seeded drive goals, affinity goals, goals the model formed) are turned into concerns and go to the
+   salience strategy only. The appraisal model is asked for "conduciveness: does it advance or block goals"
+   and is not shown the character's goals.
+3. **The salience map has three readers.** The journal (a record). An ordering preference in the behavioural
+   prompt section, which asks whether a behavioural category is "activated": a concern's id is its goal
+   text and a category is an attractor category, so a goal concern does not match one. And the interaction
+   dynamics, which take the largest salience as a floor on how relevant a partner's turn is, so a turn that
+   bears on a concern is not counted as a tangent.
+
+So T5's result ("a seeded want is now an appraisal concern") is true and smaller than it sounds: it puts the
+goal's words into the tangent test and the journal. It does not put them in front of the model that
+appraises.
+
+### 25.2 What follows
+
+- Multiplying salience by the level would change one thing only: when a want is low, a partner's turn about
+  it would count as more of a tangent, and patience would be spent faster. That is a claim about people
+  (how off-topic something feels depends on how much one wants it now) with no source looked for. It is not
+  built. It is recorded as a candidate, unsourced and unsearched.
+- The gap that matters is item 2. Two honest candidates: show the appraisal model the same goal list the
+  acting model already sees; or leave appraisal on drives alone and say so. Neither can be judged by a
+  scripted run, because the scripted model does not appraise. This is a question for a real-model run:
+  same event, same character, with and without the goal list in the appraisal message; does the
+  conduciveness judgement track what the character is trying to do. Predictions before the run; exact n;
+  blind judging; the owner's go-ahead first.
+
+### 25.3 Open list, corrected
+
+Removed from the list: "a level in appraisal salience". Added: appraisal is asked about goals it is not
+shown (25.1 item 2); level-scaled tangent relevance as an unsourced candidate (25.2). Unchanged: the two sort
+formulas; the mood path, the two vocabularies, competence's word; affinity goals' cut-off and
+confidence-as-strength; strength and time unmet in consolidation priority.
