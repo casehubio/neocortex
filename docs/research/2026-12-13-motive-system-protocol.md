@@ -1389,3 +1389,135 @@ of two renderings of one number is printed); it adds no claim about minds beyond
 
 Not addressed here: appraisal salience still takes no number (14.3); the goal list still sorts drive lines
 and other lines by two different formulas.
+
+## 22. One line per want, 2026-12-15: Kc failed and was reverted
+
+Kc was built in `EmergentGoalPromptSection#render` and run on the census script (test class
+`MotiveOneLinePredictionsTest`, gated; observables section 11, written before the first run; no script
+changed after a red result). Both assembly paths gave identical output.
+
+| | affiliation | curiosity | autonomy (semi) | autonomy (directed) |
+|---|---|---|---|---|
+| L1 one line per want | FAILED: the affiliation want has no line at ticks 1–3 / 1–5 | FAILED: affiliation, ticks 1–2 / 1–3 | FAILED: affiliation, ticks 1–8 | FAILED: same |
+| L2 number = level × weight | FAILED in the same cells (no line) | same | same | same |
+| L7 a want at level 0 keeps its line | FAILED: independent, affiliation 0.0000, ticks 1–3 | held | not shown | not shown |
+| L3, L4, L5, L6, L10 | held | held | held | held |
+
+L8 (save, restore, fork) and L9 (two agents, one tenant; the three n6 methods) held. For curiosity, autonomy
+and competence every cell of L1, L2 and L7 held: the seeded phrase printed level × 0.5 and moved (autonomy,
+directed: 0.12, 0.18, then the mapper's line 0.22 … 0.31; no fall at any takeover).
+
+Where it failed. Kc hid the seeded line whenever `currentProposals` held any entry for the axis. That list
+merges three things: goals the host registered, namespaced goals, and the proposals the level produced this
+tick. The scripted model's own goal ("Find out where things stand with Sam.", affiliation, intensity 0.8)
+is in it from tick 1, so the affiliation want never had its own line. A host-registered goal does the same:
+with a registered autonomy aim at 0.6 the autonomy want had no line for eight ticks while its level was
+0.02 to 0.04. The expectation "L1 holds for Kc" was wrong: section 21 treated every drive-tagged line as the
+want's line. A goal the model formed, or an aim the host registered, is a particular thing wanted. It
+prints its own stored number, not the level.
+
+By 21.4 the change is reverted (this commit: the section and the orchestrator are as before section 21).
+Also seen: seeded lines carry an emotion label and mapper lines do not, so the label goes at takeover;
+seeded lines now sort below affinity goals; no line flickered across ticks.
+
+Four more gated methods of `MotiveRoadRepairTest` (`affiliation_Rc`, `affiliation_Ru`, `autonomySemi_Rc`,
+`autonomySemi_Ru`) were disabled during this run as recording the code before the change. With Kc reverted
+they describe the shipped code again unless section 23's design is built; see 23.4.
+
+## 23. One line per want, 2026-12-15: changed design Kd and predictions
+
+A changed design after a failed one (R5), written and pushed before it is built. It is written knowing
+section 22's results.
+
+### 23.1 The rule
+
+A line takes the place of the want's line only if it prints the same quantity: the drive's level. In the
+code that is exactly the proposals the level produced this proposal tick (`cachedProposals`: the level passed
+the proposal threshold and a mapper or formation strategy gave it words). A registered goal, a namespaced
+goal or a goal the model formed is tagged with a drive but prints its own number; it is a particular goal
+and is printed beside the want's line, not instead of it.
+
+**Kd** — as Kc, except the seeded line of a want gives way only to a level-made proposal for its axis.
+
+### 23.2 Predictions
+
+L1 to L10 of 21.3, read as written there, with "the want's line" meaning the seeded line or a level-made
+proposal for its axis. All ten are expected to hold for Kd, on all four word pairs and both paths. In
+particular:
+
+- **L1 / L2 / L7, affiliation**: collaborative / independent print the seeded phrase at 0.13, 0.14, 0.19 /
+  0.00, 0.00, 0.00 at ticks 1–3 (level × 0.5 from 20.1's levels), beside the model's goal at 0.40; then the
+  mapper's line as in section 20.
+- **L11 (new)** With a host-registered aim for an axis, the want's own line for that axis is printed at
+  level × weight at every tick, beside the aim's line.
+- **L12 (new, reported)** If a level-made proposal's stored intensity differs from the level at a tick (a
+  proposal cached across a cooldown tick), the number printed is the proposal's; say whether this was seen.
+
+### 23.3 Decision rule
+
+Kd ships if L1 to L11 hold. If any fails it is reverted and reported, as Kc was. No number is changed to make
+a prediction hold. Provenance: engineering choice.
+
+### 23.4 The disabled methods
+
+If Kd ships, the four methods named in section 22 stay disabled with section 18 keeping their result. If it
+does not, their `@Disabled` is removed.
+
+## 24. One line per want, 2026-12-15: Kd results
+
+### 24.1 A first build of Kd that was wrong about the code
+
+Section 23.1 states the rule (a line takes the want's line over only if it prints the drive's level) and
+then says "in the code that is exactly `cachedProposals`". That sentence was wrong. `cachedProposals` also
+holds deductive, cross-axis and escalated proposals; the scripted model's goal (intensity 0.8, level 0.26)
+is a deductive proposal and is in it. The first build of Kd, keyed on `cachedProposals`, therefore failed
+L1, L2 and L7 in the same affiliation cells as Kc (run once: 7 tests, 4 failures, same verdict lines as
+section 22).
+
+The rule of 23.1 was not changed. The second build applies it as stated: at render, a cold-start drive
+goal gives way only to a drive line that prints the same number for the same drive. Nothing is stored and
+the orchestrator gains one read-only accessor (`driveLevel`). Both results are kept here. The test class was
+not changed between the two builds.
+
+### 24.2 Verdicts (second build)
+
+`MotiveOneLinePredictionsTest` 7 tests, 0 failures; `OneLinePerWantFlowTest` (ungated) 1 test, 0 failures.
+Both assembly paths identical.
+
+| | affiliation | curiosity | autonomy (semi) | autonomy (directed) |
+|---|---|---|---|---|
+| L1 to L6, L10 | held | held | held | held |
+| L7 | held | held | not shown (no cell at 0.0000) | not shown |
+| first proposal (L5) | tick 4 / tick 6 | 3 / 4 | 1 / 4 | 1 / 3 |
+
+L8 held (affiliation, factory path). L11 held: with a host-registered autonomy aim at 0.30 the autonomy
+want's own line is printed beside it at every tick. L9 held: the three two-agent methods pass unchanged.
+
+Affiliation, collaborative: seeded phrase 0.13, 0.14, 0.19 at ticks 1–3, then the mapper's line 0.28, 0.39,
+0.48, 0.50, 0.50. Independent: seeded phrase 0.00 at ticks 1–3 (level 0.0000; the line is there), then
+0.02, 0.13, then the mapper's line 0.22, 0.29, 0.33. The model's own goal prints 0.40 beside it at every tick.
+The numbers predicted in 23.2 for ticks 1–3 were the ones seen.
+
+### 24.3 Seen, and what the rule costs
+
+- **L12**: a proposal whose stored intensity differed from the level was not seen in this script. If one
+  occurs (a proposal cached across a cooldown tick while the level moves), both lines print for that tick:
+  the seeded phrase at the current level and the proposal at its stored number.
+- The rule compares printed numbers. A goal of another kind that is tagged with the drive and happens to
+  print the same two decimals takes the line for that tick. The reader still sees that number for that
+  drive once.
+- Seeded lines carry an emotion label and the mapper's lines do not; the label goes at takeover.
+- A want at a low level now sorts to the bottom of the goal list (it printed 0.25 before), below affinity
+  goals and the model's own goals.
+- `MotiveSeededGoalPredictionsTest` (section 20) still passes but its seeded-line reader looks for a line
+  without a drive tag, so it now reads no seeded line; its V1 "same printed number" no longer tests
+  anything. Section 20's result stands for the code of that section.
+
+### 24.4 Decision
+
+Kd (second build) ships. Provenance: engineering choice. Per 23.4 the four `MotiveRoadRepairTest` methods
+stay disabled, section 18 keeping their result.
+
+Still open: appraisal salience takes no number (14.3); the two sort formulas (21.4); the mood path, the two
+vocabularies, competence's word (18.2, 18.4); affinity goals' cut-off and confidence-as-strength; strength
+and time unmet in consolidation priority.

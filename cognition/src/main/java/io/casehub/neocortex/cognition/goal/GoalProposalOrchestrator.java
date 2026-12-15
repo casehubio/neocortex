@@ -237,6 +237,14 @@ public class GoalProposalOrchestrator {
         return state == null ? List.of() : List.copyOf(state.registeredGoals);
     }
 
+    /** The agent's current level on one drive axis, if its drives have been evaluated. Read-only. */
+    public java.util.OptionalDouble driveLevel(String agentId, String tenantId, DriveAxis axis) {
+        return driveOrchestrator.currentDrives(agentId, tenantId)
+                                .map(profile -> profile.drives().get(axis))
+                                .map(intensity -> java.util.OptionalDouble.of(intensity.intensity()))
+                                .orElse(java.util.OptionalDouble.empty());
+    }
+
     public Optional<List<DriveGoalProposal>> currentProposals(String agentId, String tenantId) {
         GoalProposalState state = states.get(agentId + ":" + tenantId);
         if (state == null) {return Optional.empty();}

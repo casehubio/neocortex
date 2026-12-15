@@ -45,6 +45,16 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
                               unified.add(UnifiedGoal.fromDrive(p, config.driveWeight()))));
         }
 
+        // One line per want (docs/research/2026-12-13-motive-system-protocol.md sections 21 to 24). A
+        // cold-start drive goal prints its drive's level. It gives way only to a drive line that prints that
+        // same number for that drive (the proposal the level itself produced, in the host's words). A goal
+        // the model formed or the host registered is a particular goal with its own number and is printed
+        // beside it.
+        var drivePrinted = new java.util.HashSet<String>();
+        for (var goal : unified) {
+            if (goal.driveAxis() != null) {drivePrinted.add(printedKey(goal.driveAxis(), goal.compositePriority()));}
+        }
+
         if (cognitiveGoals != null) {
             Set<String> driveNames = (driveGoals != null)
                     ? driveGoals.registeredGoals(agentId, tenantId).stream()
@@ -53,13 +63,41 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
             cognitiveGoals.currentState(agentId, tenantId)
                           .ifPresent(state -> state.goals().stream()
                                   .filter(ge -> !driveNames.contains(ge.goal().name()))
-                                  .forEach(ge -> unified.add(UnifiedGoal.fromCognitive(ge, config.driveWeight()))));
+                                  .forEach(ge -> {
+                                      DriveAxis axis = sourceDrive(ge);
+                                      var level = axis != null && driveGoals != null
+                                                  ? driveGoals.driveLevel(agentId, tenantId, axis)
+                                                  : java.util.OptionalDouble.empty();
+                                      if (level.isEmpty()) {
+                                          unified.add(UnifiedGoal.fromCognitive(ge, config.driveWeight()));
+                                      } else if (!drivePrinted.contains(
+                                              printedKey(axis, level.getAsDouble() * config.driveWeight()))) {
+                                          unified.add(UnifiedGoal.fromSeededDrive(ge, axis, level.getAsDouble(),
+                                                                                  config.driveWeight()));
+                                      }
+                                  }));
         }
 
         if (unified.isEmpty()) {return null;}
 
         unified.sort(Comparator.comparingDouble(UnifiedGoal::compositePriority).reversed());
         return render(unified);
+    }
+
+    /** A drive and the number as it is printed for it. */
+    private static String printedKey(DriveAxis axis, double priority) {
+        return axis.name() + String.format(" %.2f", priority);
+    }
+
+    /** The drive a cold-start drive goal stands for ({@code source-drive}), or null for any other goal. */
+    private static @Nullable DriveAxis sourceDrive(CognitiveGoalState.GoalEmotion ge) {
+        String drive = ge.goal().property("source-drive").orElse(null);
+        if (drive == null) {return null;}
+        try {
+            return DriveAxis.valueOf(drive.trim().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private static String render(List<UnifiedGoal> goals) {
@@ -109,6 +147,18 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
             double priority = p.driveIntensity() * driveWeight;
             return new UnifiedGoal(p.goalDescription(), priority, null,
                                    p.axis(), 0);
+        }
+
+        /**
+         * A cold-start drive goal prints the drive's current level, by the formula a level-made proposal for
+         * that drive uses, so the want's line moves with what happens and the number does not jump when the
+         * proposal takes the line over. Engineering choice: which rendering of one number is printed.
+         */
+        static UnifiedGoal fromSeededDrive(CognitiveGoalState.GoalEmotion ge, DriveAxis axis,
+                                           double level, double driveWeight) {
+            var cognitive = fromCognitive(ge, driveWeight);
+            return new UnifiedGoal(cognitive.description(), level * driveWeight, cognitive.dominantEmotion(),
+                                   axis, cognitive.surfacingCount());
         }
 
         static UnifiedGoal fromCognitive(CognitiveGoalState.GoalEmotion ge, double driveWeight) {

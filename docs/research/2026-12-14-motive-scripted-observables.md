@@ -563,3 +563,79 @@ A failed prediction stays failed: the methods assert that the verdict line carri
 recorded expected string, so a red method is the report. Expected from reading and not asserted: under Sa the
 seeded number never moves and both characters print it from tick 1; under Sn nothing is printed for a want
 until its level is over the proposal threshold.
+
+## 11. One line per want: observables (added 2026-12-15, before the first run of the new classes; nothing above was changed)
+
+For protocol section 21 (candidate Kc as shipped in `EmergentGoalPromptSection`, criteria L1 to L10). Written
+from reading code only. New gated class `MotiveOneLinePredictionsTest` (same package and gate as the others) and
+a small ungated class `flow/OneLinePerWantFlowTest`. No `src/main` file, no pom and no existing test file is
+changed before the first run. The older gated classes are run afterwards, unchanged (11.5).
+
+### 11.1 The script
+
+The census script of 9.1, 9.4 and 10.1, unchanged: agent `W`, partner `mara`, 8 ticks, the events of
+`MotiveRoadRepairTest.event` for the want under study, the host mapper of 9.2 (`goal-a` .. `goal-d` at the axis
+level, for affiliation, competence and the want under study), the bridge, the shipped seeder (Sa), opened with
+`MotiveSeededGoalPredictionsTest.open(want, word, SA, path)`. Four word pairs, both assembly paths. Nothing is
+written to a goal node by the test.
+
+### 11.2 What is read, per tick and character, for each of the four drives
+
+| Name | Class and member |
+|---|---|
+| level | `core.drives().currentDrives(W).drives().get(axis).intensity()` after the tick; printed to 4 places. `core.goals().driveLevel(W, axis)` (what the section reads) is printed next to it when it differs |
+| drive weight | `CognitiveGoalConfig.driveWeight()` of the host's bean if it has one, else of `CognitiveGoalConfig.defaults()`; printed once per host |
+| expected number | `String.format("%.2f", level × drive weight)`, parsed as a number |
+| goal lines | `GoalCarrier.promptGoals(W)` (text, number, drive tag), and the raw goal block |
+| seeded line | a goal line whose text is the seeder's phrase for the drive (`DRIVE_TEXT`), with or without a tag; its number and its tag are printed |
+| mapper line | a goal line tagged with the drive whose text is the host mapper's goal name for the drive |
+| other tagged lines | any other line tagged with the drive (the scripted model's own goal "Find out where things stand with Sam.", a registered goal); printed |
+| the want's line | the seeded line and the mapper line of the drive: the count of 10.2 ("lines per want"), so that section 20's 1 then 2 can be compared. The count of every line tagged with the drive ("all tagged") is printed beside it |
+| proposals | `core.goals().currentProposals(W)`: goal name, axis, intensity to 4 places; `registeredGoals(W)` |
+| concern list | as 10.2 |
+
+### 11.3 Observable per criterion
+
+| Criterion | Required observation |
+|---|---|
+| L1 | At every tick, for both characters and each of the four drives, the want's line count (seeded + mapper) is exactly 1. Every cell that is not 1 is listed. "All tagged" is reported beside it and is not the judged count. |
+| L2 | At every tick, for each drive, the number printed on the want's line equals the expected number (level × drive weight to two places, the level read after the same tick). A cell with no line is listed as "no line" and counts against L2. Reported with it: ticks at which the two characters' levels differ and whether the printed numbers differ there (two places can hide a small difference; that is reported, not a failure). |
+| L3 | For each drive and each pair of consecutive ticks at which the level rose: the number on the want's line did not fall. A tick with no line on either side is listed and not judged. |
+| L4 | At every tick at which `currentProposals` holds the mapper's goal for a drive: a line with the mapper's goal name tagged with that drive is printed, and the seeded phrase of that drive is not. |
+| L5 | First tick at which `currentProposals` holds the mapper's goal for the want under study, per character, against section 20: affiliation 4 / 6, curiosity 3 / 4, autonomy semi 1 / 4, autonomy directed 1 / 3. Intensities: section 20 recorded printed numbers for affiliation (0.28, 0.39, 0.48, 0.50, 0.50 from tick 4 / 0.22, 0.29, 0.33 from tick 6) and for autonomy autonomous / directed (0.21, 0.27, 0.31, 0.34, 0.36, 0.38, 0.39, 0.40 / 0.22, 0.25, 0.27, 0.29, 0.30, 0.31 from tick 3); `intensity × drive weight` to two places is compared with these. Section 20 gives no intensity for curiosity or for semi-autonomous: for those the ticks are judged and the intensities are printed only. No section 20 run output to four places was found on disk (the surefire files of the earlier runs hold no test output). |
+| L6 | As V4 (10.3): tick 1, last appraisal call, the concern list of each character contains each of the four seeded goal texts. The list is printed. |
+| L7 | Every cell (character, tick, drive) whose level prints 0.0000: the want's line is there and prints 0.00. The independent character's affiliation at ticks 1 to 3 is the cell section 21 names; its line (or its absence, and what is tagged with affiliation instead) is printed. If a pair has no such cell, L7 is "not shown" for it. |
+| L8 | Affiliation pair, FACTORY, both characters, as V6: ticks 1 to 5, capture; one host restored from JSON, one fork from the snapshot object; ticks 6 to 8: raw goal block, the four levels, proposals and goal nodes equal on all three. |
+| L9 | `MotiveReaderSafetyTest#n6_saveRestoreForkIsolationAim_S0`, `_S1`, `_S2`, unchanged, one invocation each. |
+| L10 | (a) In every census run: wherever the scripted model's goal line is printed it reads "Find out where things stand with Sam.", 0.40, tagged affiliation. (b) A host as 11.1 (affiliation, collaborative, both paths) whose agent declares two affinities (`alpha` 0.8, `bravo` 0.6): at every tick each printed affinity line ("Explore and grow in …") has no drive tag and its number is `priority × (1 − drive weight)` to two places, `priority` read from the goal node (0.5 if the node has none): the formula of `fromCognitive`, which the change does not touch. If no affinity line is printed at any tick, L10 (b) is "not shown". (c) Reported, no verdict: the same host with a goal registered by the host (`aim-g`, autonomy, 0.6, as N6): its line, and what the autonomy want prints beside it. |
+
+Printed per tick for the want under study and both characters: level, the want's line (text and number, or
+"no line"), and the line count of each of the four wants. Also reported, no verdict: whether the goal block is
+in descending order of number, any "reminded N times" or emotion label on a seeded line (raw block), and lines
+that come and go across ticks.
+
+Expected from reading, written before the run and not asserted: the scripted model's goal is a proposal on the
+affiliation axis from tick 1 (9.6), and the section hides a seeded line whenever any proposal of its axis is
+printed, not only the mapper's. If so, affiliation has no seeded line at any tick and no line of its own until
+the mapper proposes (tick 4 / tick 6), in all four pairs; L1, L2 and L7 would then fail for affiliation. A
+registered goal on an axis (11.3 L10 c) would do the same to that axis.
+
+A failed criterion stays failed: each census method asserts that its verdict line carries no `FAILED`, with no
+recorded expected string. No fixture, rate, threshold or expected value is changed after a run.
+
+### 11.4 The ungated flow test
+
+`OneLinePerWantFlowTest`: one character (autonomy word `directed`), the autonomy events of 9.4, a host mapper
+for autonomy only, one declared affinity. Up to 6 ticks. Asserted: (a) at every tick exactly one line is the
+seeded autonomy phrase or the mapper's autonomy goal; (b) while `currentProposals` holds no autonomy proposal the
+line is the seeded phrase, tagged autonomy, number = level × drive weight (level read from the host); (c) once
+it holds one, the line is the mapper's and the seeded phrase is absent; both phases must be seen; (d) the
+affinity goal's line has no drive tag and prints priority × (1 − drive weight), and is seen at least once. If
+the affinity line is not printed in this script, (d) is asserted on whatever non-drive goal line is printed and
+that is reported.
+
+### 11.5 The older gated classes
+
+Run once each after the new class, unchanged. A method that fails only because it recorded the fixed 0.25
+seeded line, or two lines for a want, is marked `@Disabled` with the protocol section that keeps its result and
+listed; a method that fails for another reason is left failing and reported.

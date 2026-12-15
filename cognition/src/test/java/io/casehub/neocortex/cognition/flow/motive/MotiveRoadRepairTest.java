@@ -343,12 +343,14 @@ class MotiveRoadRepairTest {
                "Q1 FAILED at ticks [5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=c 2=c 3=c 4=c 5=ac 6=ac 7=ac 8=ac; lines 1/1 1/1 1/1 1/1 2/2 2/2 2/2 2/2; first proposal tick 5/tick 5");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before the one-line change of 2026-12-15; result kept in protocol section 18")
     @Test
     void affiliation_Rc() {
         census(AFFILIATION, Repair.RC,
                "Q1 held; Q2 held (ticks [4, 5, 6, 7, 8]); Q3 held (differs by a, which moves); roads 1=- 2=- 3=- 4=a 5=a 6=a 7=a 8=a; lines 1/1 1/1 1/1 2/1 2/1 2/2 2/2 2/2; first proposal tick 4/tick 6");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before the one-line change of 2026-12-15; result kept in protocol section 18")
     @Test
     void affiliation_Ru() {
         census(AFFILIATION, Repair.RU,
@@ -427,12 +429,14 @@ class MotiveRoadRepairTest {
                "Q1 FAILED at ticks [4, 5, 6, 7, 8]; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 FAILED (differs by ac; fixed over ticks 3 to 8: [c]); roads 1=c 2=c 3=c 4=ac 5=ac 6=ac 7=ac 8=ac; lines 1/1 1/1 1/1 2/2 2/2 2/2 2/2 2/2; first proposal tick 4/tick 4");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before the one-line change of 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomySemi_Rc() {
         census(AUTONOMY_SEMI, Repair.RC,
                "Q1 held; Q2 held (ticks [1, 2, 3, 4, 5, 6, 7, 8]); Q3 held (differs by a, which moves); roads 1=a 2=a 3=a 4=a 5=a 6=a 7=a 8=a; lines 2/1 2/1 2/1 2/2 2/2 2/2 2/2 2/2; first proposal tick 1/tick 4");
     }
 
+    @org.junit.jupiter.api.Disabled("records the code before the one-line change of 2026-12-15; result kept in protocol section 18")
     @Test
     void autonomySemi_Ru() {
         census(AUTONOMY_SEMI, Repair.RU,
