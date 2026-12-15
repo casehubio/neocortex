@@ -1843,3 +1843,70 @@ candidates and predictions before any code:
 For the probe: Stage B cannot be judged in a script that ticks once per six hours while these hold. Either
 the probe's question changes (does the model follow the level as it actually moves: one way, slowly), or the
 per-tick form is settled first.
+
+## 29. Drive smoothing counted in time, 2026-12-15 (argument, candidates, predictions; written before any code)
+
+### 29.1 The argument (first principles)
+
+`DriveOrchestrator#applySmoothing` moves a falling level 30% of the way to its new value on each tick and
+does not read the clock (28.1). The pipeline does not fix how often a host ticks: the consumer guide has the
+host call `tick` when something happens or when it chooses. So the same character, with the same events at
+the same times, has a different level in a host that ticks every minute and a host that ticks every six
+hours. The tick is the host's loop, not anything about the character. A rule about how a want fades cannot
+depend on it. This says nothing about how fast a want should fade, or whether it should rise faster than it
+falls; it says only that whatever the rate is, it must be a rate in time.
+
+### 29.2 Candidates
+
+- **T0, as shipped.** `level = α × new + (1 − α) × previous` on a fall, per tick; α = 0.3.
+- **T1, the same law in time.** On a fall, `level = new + (previous − new) × (1 − α)^(Δt / I)`, with Δt the
+  time since the level being smoothed against was evaluated, and I a stated interval for which α is the
+  share moved. With one tick every I, T1 is T0 exactly. Rises are untouched. With Δt = 0 nothing has faded.
+- **T2, no smoothing.** Not a candidate for adoption here: it is the claim that a met want is gone at once,
+  and removing a term needs proof it is wrong (CLAUDE.md). Listed so it is not mistaken for neutral.
+
+T1 needs a value for I, and that value sets a time constant, so it is a claim about people (how long a met
+want takes to fade) and cannot be derived from the argument above. **I = 1 hour**, for one stated reason:
+the pipeline's one existing expectation of a tick interval for relationships is
+`UserModelConfig#expectedTickInterval`, one hour by default, and the user model is what the affiliation axis
+reads. With that, a falling level keeps 70% of its excess after an hour, half after 1.94 h, 12% after six
+hours. Labels: the form in time, first principles (29.1); α, its interval and the rise/fall asymmetry,
+unsourced, not searched. The search owed is named in 28.4. Nothing about α or the asymmetry is changed.
+
+State: Δt is read from the evaluation time already held on the profile the level is smoothed against, which
+is in the save point (`DriveSnapshot`). No new state.
+
+### 29.3 Predictions
+
+Unit level (`DriveOrchestrator` with scripted sources and a clock the test moves):
+
+- S1. A level falling to a constant lower value over a total time D reaches the same level whether D is
+  covered in 1, 2, 6 or 60 ticks (to 1e-9).
+- S2. At one tick per hour each falling step equals T0's (to 1e-12): 0.8 falling to 0.2 gives 0.62, 0.494,
+  0.4058.
+- S3. A rise is taken whole at any Δt, including 0.
+- S4. Two ticks at one instant leave a falling level where one tick leaves it, and with no time passed a
+  fall does not happen.
+- S5. Save, restore and fork: a restored orchestrator and the original give the same level on the next
+  tick, an hour and six hours on.
+
+Pipeline level, the dry run of section 27.2 re-run with its script, events and clock unchanged (closed form
+from 28.2: target 0.338 six hours after contact, 0.499 twelve hours after; retained share 0.7⁶ = 0.118):
+
+- S6. Take-up every turn: level 0.91, then 0.41, 0.35, 0.34 and 0.34 from turn 5 (printed 0.45, 0.20, 0.17,
+  0.17, …), each within 0.01 of these.
+- S7. Refuse every turn: unchanged (0.91, then 1.00).
+- S8. Alternating: 0.91, 0.41, 0.50, 0.36, 0.50, 0.36, 0.50, 0.36 within 0.01: the number falls after every
+  take-up and rises after every refusal, so the harness's own condition (`NeedsProbe.dryCondition`, not
+  touched) reports `holds=true`.
+- S9. Two hosts, same exchanges at the same clock times on the take-up path: one ticks only at the turns,
+  the other also ticks once an hour between them with nothing happening. At each turn their affiliation
+  levels differ by no more than 0.03. (Not exactly equal: the target itself rises between ticks. Under T0
+  the closed form gives 0.74 against 0.39 at turn 2.)
+
+Existing tests: those that assert T0's per-tick output on a clock that does not move will fail. Each is
+listed with what it asserted and how it was restated; none is changed to hide a difference. Numbers in
+sections 18 to 24 were produced under T0 at two- and six-hour steps; any that differ are reported, and the
+prediction classes of those sections are re-run and their pass or fail reported as it falls.
+
+If S1 to S5 hold and any of S6 to S9 does not, T1 is not shipped until the difference is traced.
