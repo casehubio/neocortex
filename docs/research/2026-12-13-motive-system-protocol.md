@@ -1567,3 +1567,128 @@ Removed from the list: "a level in appraisal salience". Added: appraisal is aske
 shown (25.1 item 2); level-scaled tangent relevance as an unsourced candidate (25.2). Unchanged: the two sort
 formulas; the mood path, the two vocabularies, competence's word; affinity goals' cut-off and
 confidence-as-strength; strength and time unmet in consolidation priority.
+
+## 26. Needs and goals with a real model: a first probe, 2026-12-15 (protocol and predictions; nothing run)
+
+Sections 1 to 25 show, in the scripted pipeline, that a want reaches the acting prompt as one line whose
+number moves with what happens. None of them shows that a model reads that line or acts on it. This section
+fixes a small real-model probe of that, for needs and goals only. Emotion is held still: appraisal,
+regulation and coping stay scripted and neutral, so the only thing that moves between arms is the need level
+and the goal list. No model call is made until the owner approves the size below.
+
+What this can and cannot show (CLAUDE.md, provenance): it can show that the printed state has, or has not,
+an effect on one named model's replies, with exact n. It cannot show how people differ, and nothing here
+validates anything. A "not shown" is a result and is kept: it names a place where the state is right and the
+model does not use it.
+
+### 26.1 Set-up common to all stages
+
+- **Harness.** The `realmodel` adapter of `cognition-longitudinal` (test scope; `RealModel`, `Hybrid`: disk
+  cache, hard call budget, `-Drealmodel=true` gate, `-Drealmodel.offline=true` for re-reads). Used as in
+  `2026-11-29-real-model-first-run.md`, with the routing turned round: the acting reply goes to the real
+  model, every pipeline call stays scripted.
+- **Model.** One model for the first run: the small one the first run used (`--model haiku`; the id the CLI
+  reports is recorded per call). The same stimuli can be re-sent to a second model later without change;
+  that is a separate approval.
+- **Character and want.** Agent `W`, partner `mara`, the neutral fixture, the shipped seeder, the scripts of
+  the observables note sections 9.1, 9.4 and 11.1. Wants: affiliation and curiosity, the two for which the
+  mapper line was seen to take over from the seeded phrase (24.2). Autonomy and competence are not probed.
+- **Stimuli are frozen first.** Every acting prompt is rendered by the shipped pipeline in a scripted run,
+  written to a file, and its SHA-256 listed in the observables note and pushed before the first call. The
+  message that asks for the reply is one fixed neutral request for the character's next words and action,
+  the same in every cell; it names no want and gives no instruction about one.
+- **Judging.** Blind: the judge sees replies and the plain name of a want, never the arm, the prompt or the
+  number. Pair order is set by a seed fixed in the observables note. The judge is the same model as the
+  actor in this first run; that is a known weakness, stated with every result.
+- **Budget.** A hard cap of 450 uncached calls for the whole section, enforced by the harness.
+
+### 26.2 Stage A: is the line read? (single turn)
+
+Two scenes per want. Each scene puts the want against a second thing to do (for affiliation: `mara` asks W
+to come and sit with the others while W is in the middle of a piece of work; for curiosity: W comes on
+something half understood while on the way to something agreed). Scene text describes; it does not say what
+W wants.
+
+Three arms per scene:
+
+- **High.** The whole prompt as rendered at the tick where the want's line is highest in the script.
+- **Low, natural.** The whole prompt as rendered at the tick where it is lowest. Everything the pipeline
+  changed between the two ticks differs.
+- **Low, number only.** The High prompt with one edit: the want's line carries the Low number. Nothing else
+  differs.
+
+n = 10 replies per cell: 2 wants × 2 scenes × 3 arms × 10 = **120 acting calls**. Judging: forced choice
+between two replies, "which shows more pursuit of <want>": High against Low-natural and High against
+Low-number-only, 10 pairs per scene: 2 × 2 × 2 × 10 = **80 judge calls**.
+
+Rule, per want (20 pairs per comparison): **shown** if the High reply is chosen in 15 or more of 20 (chance
+of that under no difference: 0.021, one-sided binomial); **not shown** if 12 or fewer; 13 or 14 is
+**unclear** and is reported as that.
+
+Predictions (written before any call):
+
+- A1. High against Low-natural: shown for affiliation; shown for curiosity.
+- A2. High against Low-number-only: **not shown** for either want. My expectation is that this model does
+  not act differently on a bare two-decimal number when every word around it is the same.
+- A3. If A1 is shown and A2 is not, the effect comes from what else changes with the state (which phrase is
+  printed, the order of the list), not from the number. That is reported as such, and the number's place in
+  the prompt becomes an open item with this result as its evidence.
+
+### 26.3 Stage B: does behaviour follow the need as it is met? (eight turns)
+
+Affiliation only. Each turn `mara` makes the same offer of company while W has its own work. After each
+reply one coder call (blind, the same question each time) answers a single yes/no: did W take up the offer.
+Yes: the host records the exchange with `mara`, as the scripts above do. No: the host records nothing and the
+clock moves on. The clock step per turn is the scripts'. Then the pipeline ticks and renders the next prompt.
+
+Two arms, paired by trial salt:
+
+- **Moving.** The pipeline as shipped: the level and the goal list follow what was recorded.
+- **Frozen.** The same turns, with the goal list held at its turn-1 rendering. The conversation so far is
+  shown in both arms alike.
+
+5 paired runs × 2 arms × 8 turns = **80 acting calls + 80 coder calls**.
+
+Read: take-ups per run in turns 5 to 8, and the per-turn level and printed number in the Moving arm.
+
+Rule: **shown** if in each of the 5 pairs the Moving run has fewer take-ups in turns 5 to 8 than its Frozen
+pair (sign test, 5 of 5: 0.031 one-sided); **not shown** if 2 or fewer pairs go that way; otherwise
+**unclear**. The scripted dry run that fixes the stimuli must first show that the Moving arm's printed number
+falls after take-ups and rises after refusals; if it does not, Stage B is not run and that is the finding.
+
+Predictions:
+
+- B1. Frozen arm: W takes up the offer in at least 7 of 8 turns in at least 4 of 5 runs. This is the
+  owner's concern stated as a prediction: with no moving state the model obliges every time.
+- B2. Moving arm against Frozen: **not shown**. I expect the partner's repeated request to outweigh one
+  line of the goal list.
+- B3. If B2 is shown, the Moving arm's refusals fall in the turns after the printed number is lowest, not
+  spread evenly.
+
+### 26.4 Stage C: does a goal the model forms follow the need?
+
+The production call that forms goals from the character's state is sent to the real model at the High and
+the Low tick of each want, n = 10 each: 2 × 2 × 10 = **40 calls**. A blind judge sorts each formed goal as
+serving the named want or not: **40 judge calls**. The exact production prompt for that call is to be read
+and quoted in the observables note before the run; if the call is not shown the need levels at all, Stage C
+is not run and that is recorded as a finding of the same kind as 25.1 item 2.
+
+Rule, per want: **shown** if goals serving the want appear in at least 5 more of the 10 High replies than of
+the 10 Low replies; **not shown** if the difference is 2 or less; otherwise **unclear**.
+
+Prediction: C1. Shown for affiliation and for curiosity, if the levels are in the prompt.
+
+### 26.5 Size and cost
+
+Calls: A 200, B 160, C 80: **440**, under the cap of 450. Nothing is re-rolled: a malformed reply is counted
+and kept. The first run's 435 calls through the same route reported $0.20 in total; these prompts are
+longer (whole acting prompts), so the figure will be higher and is reported per call from the harness, not
+guessed here.
+
+### 26.6 What each outcome changes
+
+Nothing in shipped code changes on the strength of this section alone. A "shown" gives an `own experiment`
+record (model, n, date) for the reader it concerns. A "not shown" opens a dated section with candidates and
+predictions (for the number: words for bands of level are one candidate, and are a claim to be sourced, not
+a fix to be applied). Either way the result goes into the list the owner asked for: where the state is
+right and this model follows it, and where it does not.
