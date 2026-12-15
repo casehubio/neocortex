@@ -1777,3 +1777,69 @@ placeholder text in the part the model is asked about and could be sent as they 
 Open list, added: the composed affiliation level falls slowly under repeated contact and saturates within
 30 hours without it (27.2); `%.2f` without a locale in `EmergentGoalPromptSection` and in the goal-forming
 message (a comma-decimal JVM would print different prompts; read, not exercised).
+
+## 28. Why the need for company falls slowly and fills fast, 2026-12-15 (trace; read in code and checked against section 27's numbers; no change)
+
+Section 27.2 left the composed affiliation level untraced. Read this day: `DriveComposer#composeWithEvaluations`,
+`DriveOrchestrator#evaluateAndCompose` and `#applySmoothing`, `DriveConfig#defaults`. Nothing was run; the
+arithmetic below is checked against the dry-run table of 27.2 (the builder's four-decimal output).
+
+### 28.1 Three things stand between the source and the printed level
+
+1. **A constant is added every tick.** The composed level is `raw + tanh(mood term + personality term +
+   modulations)`, clamped to [0, 1]. For the `collaborative` word the personality term is 0.25 (road a,
+   section 17, registered unsourced). With the neutral fixture's mood the whole addition comes to 0.278.
+2. **Falls are smoothed, rises are not.** When the newly composed level is lower than the last one, the level
+   becomes `0.3 × new + 0.7 × previous` (`smoothingAlpha` 0.3). When it is higher it is taken at once. The
+   Javadoc's reason is "upward spikes bypass smoothing (threat activation is instant)". No source is given;
+   the constant has no register entry.
+3. **The smoothing is per tick, not per hour.** Nothing in it reads the clock.
+
+### 28.2 The dry run, reproduced
+
+Source after an exchange six hours ago: absence `1 − exp(−(6/24)²)` = 0.061. Add 0.278: a target of 0.338.
+A day apart: 0.632 + 0.278 = 0.910, the turn-1 level seen (0.9096).
+
+- Take-up every turn: each turn's level is `0.3 × 0.338 + 0.7 × previous`: 0.738, 0.618, 0.534, 0.475, 0.434,
+  0.405, 0.385. The dry run printed 0.7382, 0.6182, 0.5341, 0.4753, 0.4342, 0.4054, 0.3852.
+- Alternating, turn 3 (refused at turn 2, last contact twelve hours ago): source 0.221, target 0.499, which
+  is still under the previous 0.738, so the level goes on falling: `0.3 × 0.499 + 0.7 × 0.738` = 0.666. Seen:
+  0.6663.
+- Refusing: thirty hours apart the source is 0.790; plus 0.278 is over 1 and is clamped. Seen: 1.0000 from
+  turn 2.
+
+So my reading in observables 12.2 had the source right and left out all three of 28.1.
+
+### 28.3 What this means for a need that can be met
+
+- **How fast a met need comes down depends on how often the host ticks.** Seven ticks to go from 0.91 to
+  0.39 is seven conversational turns in one host and seven days in another. That is not a claim about a mind;
+  it is an accident of the host's loop. First-principles objection, of the same kind as a law counted in
+  presentations where it should be counted in time.
+- **The level a met need comes down to is not zero.** For a `collaborative` character it is 0.28 the moment
+  after company, printed 0.14 on the goal line. For the opposite word the addition is negative and the want
+  prints nothing until about twelve hours apart. Road a is a constant offset on the level, so the same
+  disposition word sets both the floor and how soon the ceiling is hit.
+- **The ceiling comes early.** With the offset, a `collaborative` character is at 1.00 from about thirty
+  hours without contact. Beyond that the level cannot tell a day and a half from a month.
+- **Any exchange meets the need completely at the source.** Absence is measured from the last exchange,
+  whatever it was: one line or an evening. (Its tone enters only through the strain term.)
+- **One refusal does not show.** After a refusal the target rises with the hours, but while it is under the
+  smoothed level the level keeps falling toward it.
+
+### 28.4 Not changed; what each would need
+
+Each of these is a rule that shapes what a character wants, so each needs its own dated section with
+candidates and predictions before any code:
+
+- `smoothingAlpha` and the rise/fall asymmetry: no label yet. Owed: a register entry (unsourced, unsearched)
+  and a search for what is published on how quickly a met need subsides and whether onset and offset differ.
+  The per-tick form is a separate question from the value: a candidate that keeps the same fall per tick at
+  one stated tick length and counts in time otherwise changes nothing a mind-claim rests on.
+- The ceiling and the floor follow from road a being an added constant. Section 18 kept road a and recorded
+  it unsourced; this is new evidence about what it does, not a reason to remove it.
+- "Any exchange resets absence" is part of `AffiliationDrive`'s design choices (its Javadoc says so).
+
+For the probe: Stage B cannot be judged in a script that ticks once per six hours while these hold. Either
+the probe's question changes (does the model follow the level as it actually moves: one way, slowly), or the
+per-tick form is settled first.
