@@ -2136,3 +2136,45 @@ Not established, and left open:
   only after that person's next tick. None was changed; whether the lag matters for them was not tested.
 - Nothing here bears on whether a model acts on the need. No model was called.
 - The source still treats any exchange as meeting the need in full (28.3).
+
+## 32. A probe host that can be read, 2026-12-15 (host choices and predictions; written before any code)
+
+Section 27.4 asked for a host whose prompts carry no script placeholders. This section fixes that host and
+predicts what its prompts will contain. It is test scope only. No model is called; none will be without the
+owner's go-ahead. Stage A's arms and Stage B's design are restated in a later section, after the prompts of
+this host have been read.
+
+### 32.1 Host choices (each the same in every arm and at every level)
+
+- **C1. No host goal mapper.** No main code constructs a `DriveGoalMapper`; the scripts of sections 8 to 24
+  added one to check numbers, and its goal name (`goal-a`) is what 27.1 item 1 found in the prompt. The
+  probe host is the default assembly. The want's line is then the one the shipped seeder writes for a
+  character made from a profile with no memories (the dispositional line; the owner's decision recorded in
+  section 22 allows it in exactly that case). The probe's character W is such a character. This is stated,
+  not hidden: the probe tests whether a model reads a dispositional line's number, not an emergent goal.
+- **C2. The scripted appraisal gives no narrative.** The appraisal section then prints what the pipeline
+  itself builds from the appraisal's emotions and tendencies, or nothing. The word `scripted` was the test
+  model's narrative.
+- **C3. The scripted goal-forming reply is an empty list.** No goal about a person who is not there. Stage C
+  asks a real model that question; in Stages A and B no model-formed goal is shown.
+- **C4. Nothing else is filtered or rewritten.** What the pipeline prints is what is sent. Anything in it
+  that reads as a script artefact is listed, and the stimuli are not sent until it is dealt with in a
+  further dated section.
+
+The scripted events themselves (observables 11.1, Stage B's day of 12.2) are unchanged.
+
+### 32.2 Predictions
+
+- H1. No acting prompt of the probe host contains `goal-a`, `goal-b`, `scripted`, `Sam`, `alpha`, `bravo`
+  or the event key `note:`.
+- H2. At every tick the want has exactly one goal line, and its words are the same at the High and the Low
+  tick; only the number, and whatever state tag the pipeline puts before the words, may differ.
+- H3. That line's number is the drive level times the drive weight 0.5, to two places, at every tick. This
+  is the least certain: without a mapper the number has to come from the seeded goal's own road.
+- H4. Affiliation: High about 0.50, Low about 0.13, as in 27.1. Curiosity: High at least twice Low.
+- H5. Drive levels per tick are those of 31.4 (the mapper and the model's goal do not feed the level).
+- H6. Stage B's dry run on this host gives the levels of 31.4 (take-up 0.9096 then 0.3381; alternate 0.3381
+  and 0.4987; refuse 1.0000) and the condition of 26.3 holds.
+- H7. The manifest is the same on two builds.
+
+A prediction that fails is recorded with what was seen. Nothing in main code is changed for this host.
