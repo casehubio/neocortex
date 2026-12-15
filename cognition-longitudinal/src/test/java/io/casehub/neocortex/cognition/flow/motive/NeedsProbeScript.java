@@ -135,6 +135,25 @@ public final class NeedsProbeScript {
         private final Host host;
         private final String observation;
         private int turn;
+        private boolean hourlyIdleTicks;
+        /** One line per tick of this host, idle ticks included: clock, level, and the composer's parts for affiliation. */
+        public final List<String> trace = new ArrayList<>();
+
+        private void note(String kind) {
+            var h = host.h();
+            var e = h.core.drives().lastDriveEvaluations(AGENT, TENANT).stream().filter(x -> x.axis() == DriveAxis.AFFILIATION).findFirst().orElse(null);
+            double level = h.core.drives().currentDrives(AGENT, TENANT).orElseThrow().drives().get(DriveAxis.AFFILIATION).intensity();
+            trace.add(String.format(Locale.ROOT, "%s %s level %.4f | %s", h.clock.instant(), kind, level, e));
+        }
+
+        /**
+         * A second host for the same events (protocol section 29, S9): between turns it also ticks once an hour
+         * with nobody present and nothing observed. Turns fall at the same clock times.
+         */
+        public Day withHourlyIdleTicks() {
+            hourlyIdleTicks = true;
+            return this;
+        }
 
         private Day(Host host, String observation) {
             this.host = host;
@@ -153,9 +172,20 @@ public final class NeedsProbeScript {
         public Turn next() {
             var h = host.h();
             turn++;
-            h.clock.advance(turn == 1 ? APART : STEP);
+            Duration gap = turn == 1 ? APART : STEP;
+            if (hourlyIdleTicks) {
+                for (long hour = 1; hour < gap.toHours(); hour++) {
+                    h.clock.advance(Duration.ofHours(1));
+                    h.core.tick(AGENT, TENANT, h.descriptors.get(AGENT), (a, t) -> Set.of(), null, null, null);
+                    note("idle");
+                }
+                h.clock.advance(Duration.ofHours(1));
+            } else {
+                h.clock.advance(gap);
+            }
             h.core.tick(AGENT, TENANT, h.descriptors.get(AGENT), (a, t) -> Set.of(PARTNER), observation, PARTNER,
                         new RegulationContext(null, List.of(PARTNER), null));
+            note("turn " + turn);
             var parsed = host.carrier().promptGoals(AGENT);
             String phrase = MotiveSeededGoalPredictionsTest.DRIVE_TEXT.get("affiliation"), goal = MotiveSeededGoalPredictionsTest.mapperGoal("affiliation");
             var own = parsed.stream().filter(l -> l.text().equals(phrase) || ("affiliation".equals(l.drive()) && l.text().equals(goal))).toList();
