@@ -1910,3 +1910,87 @@ sections 18 to 24 were produced under T0 at two- and six-hour steps; any that di
 prediction classes of those sections are re-run and their pass or fail reported as it falls.
 
 If S1 to S5 hold and any of S6 to S9 does not, T1 is not shipped until the difference is traced.
+
+## 30. Smoothing in time: results, a wrong ground for the interval, and the interval restated, 2026-12-15
+
+### 30.1 Results for section 29 as written (T1 with I = 1 hour)
+
+Run this day on the built change (`DriveOrchestrator#applySmoothing`, `DriveConfig#smoothingInterval`).
+
+- S1 to S5 held (`DriveSmoothingInTimeTest`, 5 tests, 0 failures; S1 and S4 were red before the change).
+- S6, S7, S8 held on the dry run of 27.2 (`NeedsSmoothingInTimeTest`): take-up 0.9096, 0.4054, 0.3460,
+  0.3390, 0.3382, 0.3381 …; refuse 0.9096 then 1.0000; alternate 0.9096, 0.4054, 0.4987, 0.3570, 0.4987,
+  0.3570, 0.4987, 0.3570.
+- **S9 failed.** The host that also ticks hourly between turns: 0.9096, 0.8014, 0.4457, 0.4283, 0.4283 …
+  against 0.9096, 0.4054, 0.3460, 0.3390 …: largest difference 0.396, predicted at most 0.03.
+- Two existing tests failed as foreseen and were restated on a clock that moves, assertions kept:
+  `DriveSmoothingTest#deactivation_isSmoothed_notInstant` (fixed clock) and
+  `DriveOrchestratorTest#consecutiveTicksDoubleSmoothOnDeactivation` (system clock).
+- **Six existing tests failed that were not foreseen**, in `cognition-longitudinal`:
+  `S02SteadyStreamTest` and `S02SteadyStreamHostPathTest#moodAndDrivesReturnToBaselineAfterTheStream`
+  (curiosity 0.019 and 0.016 from its resting value, limit 0.01), `S03AlternatingTest` and
+  `S03AlternatingHostPathTest#moodAndDrivesComeBackWhenTheStreamEnds` (0.069 and 0.074, limit 0.02),
+  `S04ShockRecoveryTest` and `S04ShockRecoveryHostPathTest#drivesRecover`. These are the long-run audit's
+  scenarios. They tick once a minute and assert that drives are back at rest 300 quiet minutes after a
+  stream of events. They were not changed.
+- Other counts: `cognition` 2423 tests, 0 failures, 81 skipped; `cognitive-runtime` 144, 0 failures; the
+  nine gated `Motive*` classes of sections 5 to 24, 0 failures (their own skips unchanged).
+
+### 30.2 Why S9 failed: an exchange is not counted until the person is next present
+
+Per-tick trace of the hourly host (composer parts for affiliation, printed by the test). After the take-up
+at turn 1 (11:00) the idle ticks read "longest without contact 25 h", 26, 27, 28, 29 and the level climbs
+to 1.00; at turn 2 (17:00), with the partner present again, it reads "6 h". Read in code:
+`AffiliationDrive` takes the time of the last exchange from the person's current profile;
+`UserModelOrchestrator` rebuilds that profile only in `tick(agent, subject)`, and `CognitionCore` calls that
+only for the people present in the tick. So between an exchange and the next meeting the need for company
+rises as if the exchange had not happened, and because rises are taken whole it stands at the ceiling when
+they meet. A host that ticks only with the partner present cannot see this; every motive script so far was
+one.
+
+This does not come from T1 and is not fixed here. It is the next item, with its own section. S9 stays
+failed and is re-run after it.
+
+### 30.3 The six audit tests: the ground given for I was wrong
+
+29.2 chose one hour as "the pipeline's one existing expectation of a tick interval for relationships".
+There are two such statements in the code and they disagree: `UserModelConfig#expectedTickInterval` is one
+hour, `MentalModelConfig#expectedTickInterval` is one minute. I cited one.
+
+More to the point, 29.2 claimed that moving from ticks to time "changes nothing a mind-claim rests on".
+With I = 1 hour that is false for every host that ticks faster than hourly. Under the shipped law a host
+ticking once a minute sees a drive lose half its excess in about two minutes; with I = 1 hour it takes about
+two hours. The long-run audit, the first real-model run (2026-11-29) and the Javadoc's "ramp down over ~3
+ticks" were all observed or written at about a tick a minute. The motive scripts of this protocol tick every
+two or six hours and are a week old.
+
+No interval leaves both sets unchanged, because under the old law they did not have the same time constant;
+that is the defect. The interval is a claim about how long a met want takes to fade and is unsourced either
+way. What can be said without a source:
+
+- **I = 1 minute** leaves unchanged every host that ticks about once a minute, which is the cadence of
+  every recorded finding outside this protocol. Slower hosts lose the smoothing in effect (after six hours
+  nothing of the excess is left).
+- **I = 1 hour** leaves hourly hosts unchanged and makes drives in conversational hosts sixty times slower
+  to subside than anything recorded so far.
+
+The interval is restated as **one minute**, on that ground alone: it is the value at which the change of
+form alters no recorded result at the cadence the results were made at. It is not chosen because the six
+tests then pass, though they are predicted to; had the audit run at hourly ticks the same argument would
+give an hour. The label stays unsourced, and the search for how long a satisfied want takes to subside is
+now the first thing owed on this term, because the two defensible values differ by a factor of sixty.
+
+### 30.4 Predictions for I = 1 minute (written before the constant is changed)
+
+- S1 to S5 restated in minutes hold (S1 over six minutes in 1, 2, 6 and 60 ticks; S2 at one tick a minute:
+  0.62, 0.494, 0.4058).
+- The two restated tests of 30.1 hold with the clock moved one minute.
+- The six audit tests pass unchanged.
+- Dry run of 27.2 at six-hour turns: a fall is complete by the next turn. Take-up: 0.91, then 0.34 from
+  turn 2. Refuse: unchanged. Alternate: 0.91, 0.34, 0.50, 0.34, 0.50, 0.34, 0.50, 0.34 (each within 0.01).
+- S9 still fails, for the reason of 30.2. Expected from the trace: the hourly host at the ceiling's
+  neighbourhood before each meeting and at the target after it; reported, and the test for it is disabled
+  with a pointer to this section until 30.2 is fixed.
+- The nine gated `Motive*` classes: 0 failures.
+
+If any of these does not hold it is reported as it falls and nothing is adjusted.
