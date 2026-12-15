@@ -1994,3 +1994,29 @@ now the first thing owed on this term, because the two defensible values differ 
 - The nine gated `Motive*` classes: 0 failures.
 
 If any of these does not hold it is reported as it falls and nothing is adjusted.
+
+### 30.5 Results at I = 1 minute (run after 30.4 was pushed)
+
+Every prediction of 30.4 held.
+
+- `DriveSmoothingInTimeTest` 5 tests, `DriveSmoothingTest` 2, `DriveOrchestratorTest` 5: 0 failures.
+- The six audit tests pass unchanged: `cognition-longitudinal` 278 tests, 0 failures, 48 skipped.
+- Dry run of 27.2: take-up 0.9096 then 0.3381 from turn 2; refuse 0.9096 then 1.0000; alternate 0.9096,
+  0.3381, 0.4987, 0.3381, 0.4987, 0.3381, 0.4987, 0.3381. The harness's own condition, untouched since it
+  was written, reports `alternatingFallsAndRises=true, holds=true`.
+- S9 not re-judged: its test is disabled, pointing at 30.2.
+- `cognition` 2423 tests, 0 failures, 81 skipped; `cognitive-runtime` 144, 0 failures; the nine gated
+  `Motive*` classes 0 failures (76 tests, 21 skipped as before); `ProvenanceRegisterTest` 4, 0 failures;
+  `NeedsStimulusBuilderTest` 3, 0 failures (the probe's frozen stimuli changed with the law, as they must;
+  the new manifest is the one on disk).
+
+Shipped: T1 with I = 1 minute. Labels: form in time, first principles; α, the interval, and rises not
+smoothed, unsourced and not searched.
+
+What this does not establish: that one minute, or 0.3, or the asymmetry, is right for a person. At the
+six-hour steps of the motive scripts the smoothing now does nothing visible, so those scripts no longer
+exercise it; a host that ticks every few minutes does.
+
+Open list, added: an exchange is not counted until the person is next present (30.2), next; the search on
+how long a satisfied want takes to subside (30.3), first on the smoothing terms. Unchanged from 28.3: the
+floor and the early ceiling that road a's constant gives; any exchange meeting the need in full.
