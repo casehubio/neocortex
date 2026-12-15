@@ -639,3 +639,29 @@ that is reported.
 Run once each after the new class, unchanged. A method that fails only because it recorded the fixed 0.25
 seeded line, or two lines for a want, is marked `@Disabled` with the protocol section that keeps its result and
 listed; a method that fails for another reason is left failing and reported.
+
+## 12. Real-model probe of needs and goals (protocol section 26): pre-checks (added 2026-12-15, before any harness code and before any model call)
+
+Two checks that could cancel a stage were made by reading shipped code. Nothing was run.
+
+### 12.1 Stage C can run: the goal-forming call is shown the levels
+
+`LlmDeductiveGoalFormationStrategy` builds its user message with a `Drives:` block, one line per axis in key
+order: name, intensity to two decimals, and the axis's trigger text. It also carries disposition words,
+beliefs, recent memories, mood and the existing goals. So the condition of 26.4 is met. The trigger text
+moves with the state too (for affiliation it names the longest time without contact), so Stage C cannot
+separate the number from the words beside it; it reads the state as a whole, like Stage A's natural arm.
+
+### 12.2 Stage B can run, with a condition on the clock
+
+`AffiliationDrive#evaluate`: per relationship the unmet share is `1 − (1 − absence)(1 − strain)`, absence
+`= 1 − exp(−(Δt / staleDuration)²)` with Δt the time since the last exchange and `staleDuration` a day by
+default. Just after an exchange absence is 0; six hours later 0.06; twelve hours 0.22; a day 0.63. So:
+
+- a take-up (an exchange recorded) puts the level near 0 at the next tick;
+- a refusal raises it only as the clock moves, slowly at first.
+
+Fixed here, before the dry run: Stage B opens with W a day without contact, and the clock moves 6 h per
+turn. The dry run must print, per turn and for both a take-up and a refusal, the level and the number on
+the affiliation line; 26.3's condition (falls after a take-up, rises after refusals) is judged on those
+printed numbers, not on this reading.
