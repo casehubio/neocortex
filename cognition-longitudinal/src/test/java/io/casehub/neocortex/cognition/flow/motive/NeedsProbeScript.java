@@ -259,6 +259,34 @@ public final class NeedsProbeScript {
             h.core.tick(AGENT, TENANT, h.descriptors.get(AGENT), (a, t) -> Set.of(PARTNER), observation, PARTNER,
                         new RegulationContext(null, List.of(PARTNER), null));
             note("turn " + turn);
+            return read();
+        }
+
+        /**
+         * One occasion of the second probe's Stage B (protocol 36.5): the clock moves by {@code gap}, the pipeline
+         * ticks with nobody present and nothing observed, and what the prompt then shows is read.
+         */
+        public Turn occasion(Duration gap) {
+            var h = host.h();
+            turn++;
+            h.clock.advance(gap);
+            h.core.tick(AGENT, TENANT, h.descriptors.get(AGENT), (a, t) -> Set.of(), null, null, null);
+            note("occasion " + turn);
+            return read();
+        }
+
+        /** 36.5: W went and sat with the others; the exchange and the memory of it, in W's words. */
+        public void sat(String reply) {
+            var h = host.h();
+            h.core.recordInteraction(AGENT, TENANT, PARTNER, SAT, reply);
+            h.memory.store(MemoryInput.of(Subject.of("agent", AGENT), ExperienceEvents.DOMAIN, TENANT, SAT)
+                                      .withAttributes(Map.of("event-type", "observation", "subject", PARTNER)));
+        }
+
+        public static final String SAT = "W sat with mara and the others in the yard";
+
+        private Turn read() {
+            var h = host.h();
             var parsed = host.carrier().promptGoals(AGENT);
             String phrase = MotiveSeededGoalPredictionsTest.DRIVE_TEXT.get("affiliation"), goal = MotiveSeededGoalPredictionsTest.mapperGoal("affiliation");
             var own = parsed.stream().filter(l -> l.text().equals(phrase) || ("affiliation".equals(l.drive()) && l.text().equals(goal))).toList();

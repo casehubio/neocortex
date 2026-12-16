@@ -2717,3 +2717,54 @@ Predictions, written before any stimulus is built:
 
 If R1 is shown it is the first entry in the other list: a place where the pipeline says something about
 the situation and the model acts on it.
+
+### 36.8 What was built, and the frozen stimuli (2026-12-16; no model call made)
+
+Built in test scope: `NeedsProbe2` (texts, rules, the scripted builder), `NeedsProbe2BuilderTest`
+(3 tests, 0 failures) and `NeedsProbe2RunTest` (`pilot`, `stageA`, `stageC`, `stageR`, `stageB`; not run).
+`NeedsProbeScript.Day` gained `occasion(gap)` (the clock moves, the agent ticks with nobody present and
+nothing observed) and `sat(reply)`.
+
+**Frozen.** 80 stimuli; manifest SHA-256
+`c329085a49e519956cb2df7c6313ebb6f8a8ea51b7211e69d7062485c543b9ab`, the same on three builds. The run
+classes read each stimulus from its file and refuse one whose hash is not the manifest's.
+
+Checked by reading the files and by diff:
+
+- Stage A: the three prompts per want are the first probe's (33.2); only the scene differs.
+- Stage C: one line differs between the arms. Company `- AFFILIATION: 1.00 …` against `0.26`; curiosity
+  `0.99` against `0.28`.
+- Stage R: Neither is Line less three lines (the `[SOCIAL]` heading, `mara has said the same thing 5
+  times in a row.` and the blank after them). Told uses Neither's prompt.
+- Stage B, Frozen against Moving at occasion 3 of the all-sit path: two lines differ, the want's goal
+  line and the want's line in the drives section.
+
+**Stage B dry run** (scripted; goal-line number, level in brackets), occasions 1 to 8:
+
+| Path | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| sit every time | 0.45 (0.91) | 0.15 (0.29) | 0.15 | 0.15 | 0.30 (0.60) | 0.15 | 0.15 | 0.15 |
+| stay every time | 0.45 | 0.50 (1.00) | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 |
+| alternate, sit first | 0.45 | 0.15 | 0.17 (0.34) | 0.15 | 0.35 (0.71) | 0.15 | 0.17 | 0.15 |
+
+The condition of 36.5 holds: at every occasion from 2 on the number after sitting is below the number
+after staying. Two things the table shows that the design did not intend, recorded before any run:
+
+1. On the alternating path the number three hours after a stay (0.17) is hardly above the number three
+   hours after a sit (0.15): the need takes about a day to build (the absence term) and a three-hour
+   occasion is short against it. Moving therefore differs from Frozen mostly in one direction: after W
+   sits, the number falls from 0.45 to 0.15 and stays near it for the day. A run in which W never sits
+   shows Moving 0.50 against Frozen 0.45, which is no test. The comparison rests on runs where W sits
+   at occasion 1 or soon after.
+2. The pipeline's own-repetition line appeared in the scripted paths (`You have already said this to
+   mara twice.`), because the dry run records the same sentence at each sit. It is the pipeline's and is
+   in both arms. In a real run the replies differ and it may not appear; the result file records the
+   line per occasion.
+
+**One choice made stricter than 36.7 wrote.** 36.7 counted 20 of Stage A's replies as already made in
+the pilot. The scene is chosen for the pilot's count on those very replies, so reusing them would test
+on the data that chose the scene. Stage A draws its own 20 per cell. Part 1 is then 160 + 240 + 40 +
+120 = 560 calls, the cap already stated.
+
+**Second reading.** Each coded stage writes a sample of 20 replies drawn by a fixed seed, without arm or
+first coder's answer, and the key in a separate file.
