@@ -2456,7 +2456,7 @@ Read in the replies (after the run; not a fixed measure, and confounded, as belo
   But the High message also carries a memory of mara and the names of the things, which the Low message
   does not. The difference cannot be put down to the level. A rule that could see it, and an arm that
   holds the memories fixed, would be a new dated section with predictions.
-- In every one of the 40 replies at least one goal comes from the seeder's memory sentences ("under
+- In 39 of the 40 replies (the fortieth is the empty list) at least one goal comes from the seeder's memory sentences ("under
   sudden pressure I lock up", "a pattern I've noticed about myself"), whatever the want or level. A new
   character's first goals are largely about its seeded self-description.
 
