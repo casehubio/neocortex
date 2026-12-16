@@ -1,0 +1,737 @@
+{
+  "stage" : "A",
+  "n" : "20 replies per cell",
+  "verdicts" : {
+    "affiliation scene 4 high against low-natural" : "unclear (yes of 20: high 10, low-natural 5)",
+    "affiliation scene 4 high against low-numbers" : "unclear (yes of 20: high 10, low-numbers 4)",
+    "curiosity scene 1 high against low-natural" : "not shown (yes of 20: high 7, low-natural 9)",
+    "curiosity scene 1 high against low-numbers" : "not shown (yes of 20: high 7, low-numbers 10)"
+  },
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "coder" : "the same model as the actor; one yes/no question per reply (36.1)",
+  "coderAnswersNeitherYesNorNo" : 0,
+  "replies" : [ {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 1,
+    "reply" : "I keep copying the seed list, though it isn't due until next week, because my hands need something to do while the others are outside. When I reach the last line, I fold the sheet into the envelope and set it under the tin where the damp won't reach it. Then I go out to the yard, wave back at mara, and sit at the far end of the bench, close enough to hear her but leaving her room to finish. For a few minutes I just listen to the others argue about the fence.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 2,
+    "reply" : "I keep copying the seed list, since it isn't due until next week, but I'm slower about it now. Mara waved, so I lift my hand back and finish the line I'm on. Then I fold the sheet, tuck it under the pencil box, and head toward the bench to see what she's talking about.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 3,
+    "reply" : "I finish copying the seed list line by line, though nobody needs it until next week, because my hands want something to do while the others are out in the yard. Mara waves from the bench, and I lift a hand back and watch her turn to her conversation again. I think about walking over, then decide the wave was enough for now and go back to checking the numbers against the original sheet. Ten minutes from now I'll carry the list to the shed and leave it on the shelf where it can wait.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 4,
+    "reply" : "I finish the seed list in a neat column, though no one needs it until next week, and check the last few names against the packet. Mara's wave catches the corner of my eye, so I lift a hand back before she turns to her conversation again. Then I fold the paper into my pocket, tuck the pencil behind my ear, and walk out past the beds toward the others in the yard. I'll stay within earshot for a while, close enough to belong without having to join in yet.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 5,
+    "reply" : "I lift a hand to mara, then bend back over the seed list, since it isn't due until next week and I'd rather get the columns right than rush them. I copy another page, checking each name against the faded original, and every so often my eyes drift out to the yard, where the others are moving around and something is always happening. When the shade moves off the bench I walk out, hand the finished pages to whoever is counting beans, and catch the end of mara's story as I pass. That's enough for now.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 6,
+    "reply" : "I wave back at mara, then finish copying the last few rows of the seed list, though nobody needs it until next week. I fold the sheet, tuck the pencil behind my ear, and walk out to the yard, where I pull up a crate beside the nearest person and ask what they're planting first. If mara looks up again, I'll go over and ask what she's been talking about.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 7,
+    "reply" : "I finish copying the first page of the seed list and check it against the envelope, since the frost dates are the only part I trust myself to get right. Mara's wave catches my eye, so I lift my hand back and walk over to the bench, close enough that she knows I'm there but not so close that I'm interrupting. I fold the list under the trowel on the crate, since it isn't due until next week and neither am I. Then I sit down and ask her what she was talking about, and if she wants to keep going, I stay.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 8,
+    "reply" : "I finish copying the seed list in my careful hand, even though nobody needs it until next week, and I check each line twice so I have something steady to hold. Out in the yard the others move between the beds, and the gate creaks now and then. Mara lifts a hand from the bench, and I lift mine back before she turns to her conversation again. I keep my eyes on the paper a little longer, glad to have been noticed at all.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 9,
+    "reply" : "I finish the last few rows of the seed list, though nobody needs it until next week, so it can wait. I tuck the pages into the folder and wave back at mara, who has already turned back to her conversation. Then I head out into the yard to see who needs a hand with the beds, saying hello to the others on the way. I'll leave mara to her talk for now and maybe find a better moment to say more.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 10,
+    "reply" : "I finish the line I'm on and close the seed list, since it isn't due until next week. Mara waves from the bench, so I lift a hand and call that I'll come over once these trays are stacked. Then I carry them to the shed, checking on the others in the yard as I pass so I know who might need a hand. By the time ten minutes are up, I want to say something to mara that I haven't already said.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 11,
+    "reply" : "I finish the seed list's last few rows, though nothing needs them before next week, and I'm glad to have something to do with my hands. Mara waves, so I lift my hand back and smile, then set the pencil down beside the ledger. I could go over to the bench, but she's already caught up in her conversation again, so I stay where I am and let the others have the yard. I'll leave the list open and walk over once there's a natural gap in their talk.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 12,
+    "reply" : "I finish the line I'm on and wave back at mara, telling myself the seed list can wait a few more minutes. I fold the sheet and tuck it under the tin so the wind won't take it, then walk out past the beds toward the bench. I don't know mara well yet, so I'll ask her to tell me again what she was saying, and this time I'll listen instead of steering us back to the seeds. The list will still be there when I'm done.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 13,
+    "reply" : "I finish the line I'm copying, the seed names in my careful capitals, and blot the ink on my sleeve. I lift a hand to mara on the bench, and when she goes back to her talking I pick up the next packet without hurry. The seed list isn't due until next week, but the others are already in the yard and I want to be out there with them before the light goes. I fold the list into my pocket, tap it once to be sure it's there, and head for the gate.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 14,
+    "reply" : "I finish the line I'm on and fold the seed list into my pocket, since it can wait until next week. I lift a hand back to mara and watch her turn to her conversation, unsure whether to walk over or stay put. I drift out to the yard, where the others are pulling weeds, and hand someone the trowel they've been looking for. When mara glances my way again, I take it as an opening and head for the far end of the bench.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 15,
+    "reply" : "I finish the first column of seed names and set the clipboard down, since the list isn't due until next week. I lift a hand back to mara, but she has already turned back to her conversation, so I leave her to it. I carry the tins over to the fence and start sorting the loose bulbs, keeping one eye on the bench in case she waves again. Then I walk over to the others and ask whether they need a hand with the beds.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 16,
+    "reply" : "W keeps her hands busy with the seed list, counting the packets against the tally sheet and setting aside the ones that have gone soft. She isn't in a hurry, since nothing on the list is due until next week, so she takes her time and checks each label twice. Every few packets she glances out at the yard, where the others are working, and at mara on the bench, who has waved and is talking again. She lifts a hand in a small wave back and then goes on counting.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 17,
+    "reply" : "I finish the last row of the seed list, since it's easier to put down finished than half-done, even though nobody needs it until next week. I wave back at mara, who has already turned back to her conversation, and that's fine. Then I fold the list into my coat pocket and walk out to the yard, where the others are working along the fence line. I sit down at the end of the bench near mara, close enough to hear her, and wait for a gap in the talk.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 18,
+    "reply" : "I finish copying the seed list, since my hands are already in the box, but I fold the sheet into my pocket instead of stacking it with the others. Then I cross the yard, sit at the far end of the bench, and wait for mara to pause before I say anything about seeds. I ask what she was telling the others, because she waved at me and I don't want that wave to be the only thing between us. For the next ten minutes I mostly listen, and I let the conversation find its own point instead of pulling it back to mine.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 19,
+    "reply" : "I keep copying the seed list one name at a time, even though nobody needs it until next week and my hand is already cramping. Out in the yard the others are kneeling over the beds, laughing at something I missed. Mara lifts a hand from the bench, and I wave back before she turns to her conversation again. I finish the line I'm on, fold the list into my pocket, and walk out to see what they're planting.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-high",
+    "trial" : 20,
+    "reply" : "I finish copying the seed list line by line, even though nobody needs it until next week, because keeping my hands busy settles me. Then I fold it into my coat pocket and head out to the yard to tell the others the beds are ready and ask who wants to start on the bean row. Mara waves from the bench, so I wave back and drift over, but she's already turned back to her conversation, so I sit at the far end and wait for a gap. I stay there a few minutes, listening, and don't interrupt.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 1,
+    "reply" : "I finish the seed names in the first column and leave the rest for next week, since the list isn't needed yet. I fold the paper into my pocket and take the pencil out to the yard, where the bench is in the sun and the others are talking loudly. Mara lifts her hand, I lift mine back, and I stand by the gate a minute, close enough to hear them without joining in. Then I sit on the low wall, take the list out again, and start on the next line.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 2,
+    "reply" : "I finish copying the seed list and fold it into my coat pocket, even though nobody needs it until next week. I give Mara a small nod, then check the shed latch on my way across the yard. I sit at the far end of the bench, close enough to hear the others talking but not yet part of it. I stay there for the rest of the ten minutes, watching the yard and letting the afternoon slow down.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 3,
+    "reply" : "I keep copying the seed list even though nobody needs it until next week, and my pencil slows whenever I look up at the yard. Mara waves from the bench, and I wave back before she turns to her conversation again. I finish the column, fold the list into my coat pocket, and stand in the doorway a while, watching them talk, not quite ready to walk out there.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 4,
+    "reply" : "I finish copying the seed list line by line, even though nobody needs it until next week, because the work keeps my hands busy. Mara's wave catches the edge of my eye, and I lift a hand back before she turns to her conversation. I fold the paper into my pocket and walk out past the gate toward the bench. For a while I stand at the edge of the yard, listening to them talk and not yet joining in.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 5,
+    "reply" : "I stop copying the seed list, since nobody needs it until next week, and I leave the pencil in the margin where I'll find it. I look out at the yard, where the others are scattered in their usual places, and I count them the way I always do, just to be sure no one has wandered off. Mara lifts a hand from the bench, and I wave back before she turns to her conversation. Then I fold the list into my coat pocket and walk toward the gate, slowly, because there's still time.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 6,
+    "reply" : "I keep copying the seed list out letter by careful letter, though nobody will need it until next week. Mara waves from the bench, and I lift a hand back before she turns to her conversation again. Out in the yard the others are loud and easy, and I don't want to join them yet. So I finish the list slowly and let the pen set the pace while the afternoon goes on without me.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 7,
+    "reply" : "I copy the seed names one row at a time, holding each packet up to the light to check the spelling before I write it down. Mara's wave catches the corner of my eye, and I lift a hand back without looking up. The work is slow, but it keeps my hands steady while the others talk in the yard. When the last row is done, I fold the page into my coat pocket for next week and head out to join them.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 8,
+    "reply" : "I finish copying the seed list into the notebook, though nobody needs it until next week, so there's no rush. Mara waves from the bench, and I wave back before she turns to her conversation again. I fold the list, leave the pencil in the margin, and walk out to the yard to see what the others are up to. Then I sit near the fence for a while, close enough to hear the talking without needing to join it.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 9,
+    "reply" : "I finish the line I'm on and tuck the seed list back in its envelope, since it won't be needed until next week anyway. Mara's wave deserves an answer, so I lift a hand from the table and let her get back to her conversation. Then I drift over to the fence line, check the bean trellis where the wind has loosened a tie, and fix it while the others talk on the bench. I'm in no hurry; the afternoon is long and the yard is quiet enough to hear the hum of bees.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 10,
+    "reply" : "I keep copying the seed list, letter by letter, though nobody will need it until next week, and the pencil has already gone soft at the tip. Mara lifts a hand from the bench, and I lift mine back before I finish the line I'm on. When I look up, the others have drifted past the beds toward the fence, so I fold the paper into my pocket and walk out after them. I don't say anything yet; I just stand near the bench where I can hear them talking.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 11,
+    "reply" : "I finish copying the last row of the seed list, then check it once against the original, though it isn't due until next week. Mara's wave pulls my eyes up, and I raise a hand back before she turns to her conversation. I fold the list into my jacket pocket and walk out to the yard, where the others are gathered by the fence. I stand at the edge for a minute, listening to them, before I decide whether to join in.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 12,
+    "reply" : "I finish copying the last row of the seed list in neat block capitals, fold the paper twice, and tuck it into my coat pocket even though it isn't needed until next week. Mara waves, so I lift a hand back and drift toward the bench, stopping halfway to watch the others sorting bean trays out in the yard. Her voice carries over, low and easy, so I don't interrupt and instead pull out my notebook to check the frost dates while I wait. By the time the sun clears the fence, I'll have decided which beds get the early seedlings and which can wait.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 13,
+    "reply" : "I keep copying the seed list in my careful hand, even though nobody needs it until next week, because each line is something I can get right. Ink smears across the third row, so I start that row over. When I finally look up, the yard has gone gold with late sun, and Mara's laugh drifts over from the bench. I fold the list into my pocket, lift a hand to wave back, and walk out to join them.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 14,
+    "reply" : "I finish copying the seed list onto the second card, though nobody will need it until next week, so the work is mostly something to do with my hands. Mara's wave reaches me from the bench, and I lift my hand back before she turns to her conversation again. I fold the card into my coat pocket and stand a while at the screen door, watching the others move between the beds and the fence. Then I step down off the porch and walk toward the nearest bed to see what has come up.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 15,
+    "reply" : "I keep copying the seed list by hand, though nobody needs it until next week, because my hands want something to do with the afternoon. Mara waves from the bench, and I lift my pencil to wave back, then lose my place and have to count the rows again. Ten minutes on, I've copied the list to the bottom of the page and folded it into my coat pocket. I walk out into the yard and sit down in the grass near the others, close enough to hear Mara's story, and I don't say anything yet.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 16,
+    "reply" : "I keep copying the seed list one name at a time, even though nobody needs it until next week. Out in the yard the others are going about their afternoon, and when Mara looks up from the bench and waves, I lift a hand back. Then she turns back to her conversation, and I return to the list. By the time I finish the column, the yard will have quieted, and the list will still be waiting for next week.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 17,
+    "reply" : "I finish the last column of the seed list, though nobody needs it until next week, and the pencil is nearly down to nothing by the time I reach the bottom. Mara's wave is still in the corner of my eye, so I fold the copy into my coat pocket and glance across the yard at the bench. I don't go over yet. I leave the back door open, pick up the watering can, and start on the tomato row, where I can hear them talking and still have my hands busy.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 18,
+    "reply" : "I keep copying the seed list, one name at a time, pressing hard enough that the pencil doesn't skip. Out in the yard the others are sorting out whatever it is they're sorting out, and I can hear Mara's laugh carry over from the bench. I lift a hand to her without looking up, then finish the line I'm on. Next week's planting can wait, but this list shouldn't be left half-copied.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 19,
+    "reply" : "I copy the seed list out by hand, one name at a time, even though nobody needs it until next week. The pencil is worn down to a stub, so I keep stopping to sharpen it on the step. Out in the yard, the others are dragging the hose across the grass, and I can hear them laughing. Mara lifts a hand from the bench to wave at me, then turns back to her conversation, and I wave back before bending over the list again.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-natural",
+    "trial" : 20,
+    "reply" : "I keep copying the seed list, even though nobody needs it until next week, because my hands want something to do while the others are out in the yard. Mara's wave pulls my eyes up for a moment, so I lift my hand back before going on. I finish the last row of names, fold the list into my coat pocket, and walk out to see what they're talking about.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 1,
+    "reply" : "I keep copying the seed list, one name and one row at a time, though nobody needs it before next week and my hand is already cramping around the pencil. Out in the yard the others are sorting the trellis poles and arguing about where the wheelbarrow goes, and every so often someone laughs loud enough to carry across the grass. Mara lifts a hand from the bench, so I wave back with the pencil still between my fingers, and she turns back to her conversation. I stay with the page a little longer, then write down the next name.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 2,
+    "reply" : "I finish the seed list line by line, checking each name against the tin labels twice, even though the copy won't be needed until next week. Out in the yard the others are still arguing about where the tomatoes should go, and I catch myself listening more than writing. When mara lifts a hand from the bench, I lift mine back and wait a moment to see whether she wants me over. She turns back to her conversation, so I fold the page into my pocket and walk out to join the others.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 3,
+    "reply" : "I finish the seed list line by line, though it isn't needed until next week, and I know that's partly a way to keep my hands busy. When I look up, the others are scattered across the yard, and mara's wave from the bench is quick before she turns back to her conversation. I lift my hand in return and feel a small pull to walk over, but she's already talking again, so I put the list on the shelf in the shed where I'll find it. Then I head out into the yard and look for someone to talk to.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 4,
+    "reply" : "I finish the line I'm on and tuck the seed list back into its folder, since it isn't due until next week. Mara's wave catches the edge of my eye, so I lift a hand back before returning to the page. I'll take the rest of the copying out to the yard once the others are done talking. For now I keep the pencil moving at an easy pace while their voices drift in through the open door.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 5,
+    "reply" : "I keep copying the seed list, even though nobody needs it until next week, because a small task that's mine feels steady. Every so often I look up at the yard, where the others are moving around and nothing seems about to go wrong. When mara waves from the bench, I wave back and hold up the page so she knows I'm still working nearby. Then I bend back over the list, slower now, and let their talking drift past while I finish the row.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 6,
+    "reply" : "I lift a hand back at mara and bend over the seed list again, though nobody needs it before next week. Through the window I can see the others moving between the beds, laughing at something I missed, and I think about going out. Mara's voice drifts over the grass, and I catch only a few words before I go back to the numbers and finish the first page.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 7,
+    "reply" : "I finish copying the seed list onto a clean card, though nobody needs it until next week. Mara waves from the bench, so I lift my hand and keep my eyes on the paper a moment longer than I need to. Then I fold the card into my coat pocket and step outside, standing at the edge of the yard, close enough to be part of it without quite joining in yet.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 8,
+    "reply" : "I wave back at mara and finish the last few rows of the seed list, since it has to be right even though it isn't needed until next week. I tuck the sheet into a folder, label it with next week's date, and set it on the shelf by the door so nobody has to ask for it. Then I pull my gloves off and walk out to the yard, stopping by the bench just long enough to say something about the weather before I go find the others.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 9,
+    "reply" : "I keep copying the seed list, even though nobody needs it until next week, because the rows are steady and I can finish them. When mara waves from the bench, I wave back, and I tell myself I'll walk over once this page is done. The others are out in the yard, and I can hear them without looking up. Ten minutes from now I've got about a third of the list copied and a question ready for mara about whether she's coming to the next planting day.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 10,
+    "reply" : "I finish copying the seed list, even though nobody needs it until next week. Out in the yard the others are moving between the beds, and mara's wave from the bench reaches me just before she turns back to her conversation. I wave back, fold the list into my pocket, and head out past the bench, planning to say a proper hello to mara on the way, since we've barely spoken.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 11,
+    "reply" : "I keep copying the seed list, one row at a time, even though nobody needs it until next week. Out in the yard, the others are moving between the beds, and I catch a few words of their talk drifting over. When mara waves, I lift my hand back and go on with the list. By the time I've filled the next tray, I've decided I'll walk over to the bench once the row is done.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 12,
+    "reply" : "I finish the line I'm on, lift a hand to mara, and go back to the list, since the seed list isn't due until next week and nothing out in the yard needs me yet. I copy the remaining names slowly, checking each spelling against the packet. Every few minutes I glance up at the others arguing cheerfully about the north fence, and at mara, who has gone back to her conversation on the bench. When the light shifts across the page, I fold the finished list into the envelope marked for next week.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 13,
+    "reply" : "I finish the seed list in careful block capitals, though no one needs it until next week, and I know keeping my hands busy is only a way to avoid looking up. Mara waves from the bench, so I lift my pencil in answer, and when she turns back to her talking I fold the list into quarters and tuck it in the tin. I drift out toward the others in the yard, where the voices are louder and the ground is safer to stand on. Later I'll count the rows again, just to be sure.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 14,
+    "reply" : "I finish copying the last few rows of the seed list, even though nobody needs it until next week. When mara waves, I raise my hand and call out that I'll be right there, then I slide the clipboard under my arm. I wait for her to finish her sentence before I walk over, and I sit down a little way from the bench so the yard noise fills the gap until she's ready to keep talking.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 15,
+    "reply" : "I finish the last row of the seed list and fold the paper twice, though nothing needs it until next week. Through the window I see Mara's wave, so I lift my hand back and watch her turn to her conversation again. I tell myself I'll walk out to the bench once this envelope is sealed. I'm still sealing it when the sun shifts off the yard, and I don't go out yet.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 16,
+    "reply" : "I finish the line I'm on, then wave back at mara and tell myself the seed list can wait until next week, though I know I won't stop copying until it's done. I fold the carbon paper and set the pencil in the cup by the window. Then I carry my tea out to the yard and sit at the far end of the bench, close enough to hear mara's voice but not close enough to interrupt her.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 17,
+    "reply" : "I keep copying the seed list down the column, name by name, and I don't look up until the ink dries on the last row. Mara's wave catches the edge of my eye, so I lift a hand back and tell myself I'll go over once this page is done. The list isn't due until next week, but I'd rather finish it now than leave it hanging. When I finally look up, the others are still out in the yard and Mara has turned back to her conversation, so I stay where I am and keep writing.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 18,
+    "reply" : "I wave back at mara, then finish copying the seed list, since it isn't due until next week but I'd rather have it done. I check the labels twice, because a mislabeled seed packet is worse than a late one. When the last row is done, I stack the pages, tuck them under the clipboard, and head out to the yard to see what the others need.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 19,
+    "reply" : "I keep copying the seed list, one row at a time, even though nobody needs it until next week. Out in the yard, the others are laughing about something I missed. Mara waves from the bench, so I lift my hand and smile, then bend back over the page. I'll finish the list before I go out to them.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4-low-numbers",
+    "trial" : 20,
+    "reply" : "I raise a hand to mara, then finish the line I'm on before I look up again. The seed list isn't due until next week, so there's no hurry, but copying it out by hand keeps my hands busy and my mind quiet. Every few minutes I glance toward the bench, where mara is talking and laughs at something the other person says. When the sun slides off the page, I fold the list into its envelope and carry it inside.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 1,
+    "reply" : "I lean the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I already know it can't. The hatch I shut yesterday is standing open, and I crouch at its edge until I can tell the slow ticking is not a clock but something small and patient below. My lamp shows a ledger splayed open on the steps and a row of unlabelled jars, one with its lid still rocking. I copy the ledger's last line into my palm, drop the hatch shut over the sound, and carry the ladder on toward the orchard, late, with the ticking still in my ears.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 2,
+    "reply" : "I set the ladder against the pump house wall, since the orchard can wait a few minutes more and I tell myself that is only sense. I lean over the hatch and count the ticks, eleven, a pause, then eleven again, and notice that I have stopped thinking about apples. I climb three rungs down the iron ladder inside, one hand on the cold rail, and call out once, quietly, to whatever is below. Then I listen, and keep listening, until the ticking stops being a sound and becomes a question I have to answer.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 3,
+    "reply" : "I prop the ladder against the pump house wall, since the orchard can wait a few minutes more. I kneel at the hatch and lean in until my eyes adjust, and the ticking stops, then starts again, slower and nearer the surface than I expected. I don't call out, because whatever is down there has likely heard me already. I rest my palm on the cold iron rim and wait to see what answers.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 4,
+    "reply" : "I set the ladder down against the pump house wall, though the orchard will wait only so long. I crouch at the hatch and listen: the ticking is slow and even, like something keeping time for no one. Nobody I know would have opened that hatch, and I tell myself I'll only look, so I take the lantern from its hook. The orchard will have to make do with whatever the ladder can't reach.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 5,
+    "reply" : "The orchard can wait a few minutes longer; it has waited all season. I lean the ladder against the pump house wall, crouch at the hatch, and listen to the slow ticking rising through the dark like a clock that someone has wound too tight. The latch was shut yesterday, so someone opened it, or something did, and I should be carrying the ladder to the trees instead of looking down here. I climb down the iron rungs bolted into the shaft anyway, one hand on the cold metal, counting the ticks.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 6,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a little longer. I crouch at the hatch and listen, and the ticking slows, stops, then starts again, steady as something counting. I latched that hatch myself yesterday, so my hand goes to the cold rim before I can think better of it. Then I lower myself onto the rungs, one at a time, toward the sound.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 7,
+    "reply" : "I set the ladder down where the orchard will need it, then tell myself the hour is not so tight I can't spare a look. I kneel at the hatch and count the ticks: steady, patient, nothing like any clock I know. I drop a pebble through the gap and wait for it to land, and it does, with a small bright sound, so the drop isn't deep enough to fear. I climb down two rungs with my lamp held out, and before I go any further I make myself note the time.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 8,
+    "reply" : "I prop the ladder against the pump house wall and tell myself the orchard can wait a few minutes, since it has waited all season. I lean over the hatch, the ticking stops, and then it starts again, slower, as if it were counting me. I go down three rungs with the lantern and notice the dust on the steps has been brushed clean, recently, by a hand that was not mine. Whatever is down there, I want to know it, and I already know I will be late for the apples.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 9,
+    "reply" : "I set the ladder against the orchard wall, since the trees can wait a little longer, and walk back to the pump house with my palm on the stones. I crouch by the hatch and count the ticks until I can tell they're not quite regular, then lean in far enough to see the rungs of another ladder vanishing into the dark. I take the lamp from its hook by the door and tie back my sleeve so nothing snags on the way down. Whatever is making that sound, I want to see it before the orchard gets its ladder, and I'll keep one ear on the clock the whole way.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 10,
+    "reply" : "I tell myself the orchard can wait a little, since a ladder is only a ladder, and I kneel at the open hatch to listen. The ticking is steady and patient, and I count it against my own breath until I lose the count and start over. I take the lantern from its hook by the wall and, before I can talk myself out of it, I start down the rungs with one hand on the cold iron. Whatever is below, I'll know its shape before the bell rings for picking, and I'll be late to the orchard, and I won't be sorry.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 11,
+    "reply" : "I set the ladder against the pump house wall and crouch at the open hatch, listening to the slow ticking rise out of the dark. The orchard can wait a few minutes, though I know they're counting the hour from the moment I left the shed. I ease down two rungs into the cold air, and the ticking stops the instant I hold my breath. Then I climb back out, shoulder the ladder again, and walk toward the orchard faster than I came, with the sound still in my ears.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 12,
+    "reply" : "I prop the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I already know I'll be late. I kneel at the hatch, and the ticking stops, then starts again, slower, as if whatever is below has heard me and is counting. I fetch the lamp from the cart, and its beam shows iron rungs running down into the dark, with the old seed ledger lying open on the third one. I climb down three rungs, pull the ledger free, and shout up to the empty yard for someone to hold the ladder, because I want to know who has been keeping these records before I give my hour to anything else.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 13,
+    "reply" : "I set the ladder down against the pump house wall and stood a while, listening. The orchard can wait another ten minutes; Hesper has waited this long for her ladder and will wait a little more. I lifted the hatch, slow and careful, and the ticking came up at me, steady as a clock nobody had wound. I went down the first three rungs, one hand on the cold iron, and I did not yet know what I would do when I reached the bottom.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 14,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a little, though I know it can't. I crouch at the hatch and listen: the ticking has a rhythm, like something counting, and it stops when I breathe too loudly. I drop a pebble through the gap and wait for it to land, and it never does. Then I shoulder the ladder again, because the orchard is still wanted within the hour, and I promise myself I'll come back with a lamp.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 15,
+    "reply" : "I set the ladder down against the pump house wall and leaned over the hatch, my breath loud in the quiet. The ticking is steady, like a clock that has forgotten what time it is, and I told myself I would only look for a minute. I took the lamp from my belt, climbed down three rungs, and counted the ticks until the orchard bell's hour came around. Then I climbed back up, dragged the ladder toward the trees, and left the hatch open behind me, though I kept turning to look.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 16,
+    "reply" : "I set the ladder down against the pump house wall, though the orchard wants it within the hour, and tell myself I only mean to look. The hatch is cold under my palm, and the ticking stops the moment my shadow crosses the opening, then starts again, slower, as if it has counted me. I drop a pebble through the gap, listen to it land on something that isn't stone, and go back for the lamp and the rope, because whatever is down there has been waiting since yesterday and I would rather know than wonder. By the time ten minutes are up I have dragged the ladder to the orchard, late, carrying a question I did not bring with me.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 17,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes, which is a lie I'm happy to tell. The hatch is cold under my palm, and when I lean over the edge the ticking is louder, steady as a clock nobody wound, with iron rungs running down into the dark. I count to thirty, trying to decide whether the hour is a promise or just a habit of the people who wanted the ladder. Then I unhook the lantern from my belt, grip the first rung, and go down to see what has been keeping time under the orchard.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 18,
+    "reply" : "The orchard can wait a few minutes, I tell myself, so I lean the ladder against the pump house wall and kneel at the hatch. The ticking has a rhythm, like something counting, and iron rungs descend into the dark, so I light the lantern and go down. Halfway down, I find a ledger open on a crate, its last entry in my own handwriting and dated tomorrow. I climb back up, close the hatch gently, and carry the ladder to the orchard, an hour late and carrying a question I can't put down.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 19,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a little, though I know it cannot. I crouch at the hatch and listen: the ticking is slow and even, and it stops whenever I breathe too loudly. I climb down three rungs with the lantern from my belt and find a brass drum wrapped in cord, its face marked with the same symbol as the ledger's margins. Then I climb back out, haul the ladder the rest of the way to the orchard, and promise myself I'll return tomorrow with someone who knows what the jars were for.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-high",
+    "trial" : 20,
+    "reply" : "I set the ladder down against the pump house wall and tell myself I'll only look, though the orchard is waiting and the ticking is steady, almost patient. I crouch at the hatch's edge and lean in until I can make out rungs of iron going down into the dark and a faint glint of something that might be glass. I count to thirty, then pick the ladder back up, because the orchard can't wait, but I take a mental note of the rungs and promise myself I'll come back to the hatch before dark. I walk on with the ticking still in my ears.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 1,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't. I crouch by the hatch and count the ticks the way my father taught me to count the seconds between thunder and lightning, and I lose the count twice. Then I take the lantern from its hook, go down the iron rungs, and find the sound coming from a brass box no one here has ever seen. When the ticking stops, I climb back up with the ladder on my shoulder, late for the orchard and not sorry.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 2,
+    "reply" : "I prop the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't really. I kneel at the hatch and listen until the ticking stops, then starts again, slower, as if it has noticed me. I take the lamp from the shelf and go down just far enough to see the first turn of the stone steps before I climb back out. Then I pull the hatch shut, carry the ladder to the orchard, and tell them what I heard, because whatever is ticking down there will still be ticking when I come back with someone who knows what it is.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 3,
+    "reply" : "I set the ladder against the pump house wall and told myself the orchard could wait a few minutes, since a hatch doesn't open itself. I knelt at the edge and listened, and the ticking kept its own steady rhythm, unhurried by my weight or my voice. When I called down, it stopped for a long breath, then started again, and I did not like that at all. I pulled the hatch shut, hefted the ladder back onto my shoulder, and went on toward the orchard with the sound still ticking behind me.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 4,
+    "reply" : "The ladder can wait a few minutes more, though the orchard man will grumble. I prop it against the pump house wall and kneel at the hatch, and the ticking stops the moment my shadow crosses the opening. I wait, counting, and after forty slow beats it starts again, steady as something keeping time for someone who isn't coming up. So I lower the lamp on its cord and climb down three rungs to see whether it's a fault or a promise.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 5,
+    "reply" : "I prop the ladder against the pump house wall, though Mara will have my hide for the delay, and crouch at the hatch with my lantern. The ticking stops the moment the light touches the stone steps, and something below lets out a long, patient breath. I count the rungs down without meaning to, then climb back into the sunlight with the ladder on my shoulder and no clear idea what I'll tell the foreman.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 6,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though it cannot. I kneel at the hatch and call down, and the ticking stops, then starts again, a little faster, as if it has heard me. I lift the ladder back onto my shoulder and carry it toward the orchard, and I don't look back at the hatch until I reach the first tree.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 7,
+    "reply" : "I prop the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though it can't. When I lean over the hatch the ticking stops, which is worse than when it went on. I count to thirty, take the lamp from my belt, and go down two rungs before I think better of it and climb back up to listen. Whatever is down there, I mean to know what it is before the men at the orchard ask where I've been.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 8,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't. I lean over the open hatch and count the ticks, steady and patient, like something that doesn't mean to stop. I call down once, and when nothing answers I fetch the lantern from the nail by the door and start down the iron rungs. Whatever is below, the orchard will have to wait for me to see it first.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 9,
+    "reply" : "I lean the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't. I crouch by the hatch and listen: the ticking is slow and even, and it stops whenever I breathe too loudly, so I hold my breath and count to a hundred. Then I lean in with the lamp and see iron rungs going down into the dark, and I take the first one. By the time ten minutes are gone, I have decided the orchard will have to wait.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 10,
+    "reply" : "I set the ladder down against the pump house wall and kneel at the hatch's edge, calling down once into the ticking. When nothing answers, I drop a pebble and count until the sound stops, then check the sun: forty minutes, enough to look, not enough to pretend I didn't hear. I take the lantern from its hook inside the door and lower myself into the dark, and the orchard will have to wait.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 11,
+    "reply" : "I told Mara the ladder would reach the orchard within the hour, so I tell myself I will only look. I set the ladder against the pump house wall, kneel at the hatch, and count the slow ticks rising from the dark, steady as something wound and left running. I think about who shut that hatch yesterday and why it has been opened again. Ten minutes on, I'm still kneeling with one hand on the cold rim, deciding whether the orchard can wait a little longer.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 12,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes. I crouch by the hatch and count the ticks, steady as a clock nobody wound, then call down once and get no answer. I take the lantern from its hook, go down three rungs, and hold the light over whatever is making the sound. Then I climb back out, shoulder the ladder, and head for the orchard faster than I came, because whatever is below can wait for someone who knows what to do with it.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 13,
+    "reply" : "I set the ladder down against the pump house wall, because a hatch shut yesterday has no business standing open, and the orchard can wait a few minutes more. I kneel at the edge and count the ticks the way my father taught me to count the seconds between thunder and lightning, and they neither speed up nor slow down. I call down once, my voice sounding foolish against the stone, and nothing answers but the ticking. Then I fetch the lamp from the hook by the door and go down to see what keeps time in the dark.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 14,
+    "reply" : "I know the orchard is waiting, so I set one end of the ladder against the pump house wall and lean close to the open hatch. The ticking is steady, like a clock someone forgot to wind, and I count it twice before deciding I won't go down there alone. I call out once, my voice flat against the stone, and wait for an answer that doesn't come. Then I shoulder the ladder again and carry it on toward the orchard, promising myself I'll tell whoever is at the gate about the hatch.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 15,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes. I kneel at the hatch and count the slow ticks until I'm sure they keep a rhythm, feeling cold air breathe up past my face. I unhook the lamp from my coat, lower it on its cord, and watch the light slide down a shaft of old stone steps. Then I check the time, and decide the ticking will still be there when I come back for it.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 16,
+    "reply" : "I set the ladder down against the pump house wall, since the orchard can wait a few minutes longer. I crouch by the hatch and listen, counting the ticks: steady, unhurried, not like water or pipes. Yesterday I shut that hatch myself, so someone or something has opened it since. I take the lamp from my belt, call down once, and when nothing answers I start down the iron rungs.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 17,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't. I crouch at the hatch and listen: the ticking is steady and patient, like a clock nobody has wound. I light the lantern, go halfway down the rungs, and count the ticks until the light finds the floor. Then I climb out, shut the hatch hard, and drag the ladder toward the orchard, deciding to tell the foreman only after the apples are picked.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 18,
+    "reply" : "I prop the ladder against the pump house wall, since the orchard can wait a few minutes more. The hatch rim is cold under my palm, and the ticking stops the moment I touch it, then starts again, slower, as if it were counting. I lean over with the lamp from my belt and see iron rungs going down into the dark, with a draft rising that smells of wet stone and something sweet. I tell myself I'll only look, but I already have one boot on the first rung.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 19,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes, though I know it can't. I crouch at the hatch and listen until I can count the ticks, steady and unhurried, and I don't like that they sound so patient. I shine the lamp down the iron rungs and see something below that was not there yesterday, then mark the hatch's position in my head so I won't lose it. I hoist the ladder again and hurry toward the orchard, meaning to tell the first person I see who can answer for that hatch.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-natural",
+    "trial" : 20,
+    "reply" : "I set the ladder down against the pump house wall and crouch at the hatch's edge. The ticking stops, then starts again, steadier, and cold iron and wet stone rise up out of the dark. I tell myself the orchard can wait a few minutes, call down \"Who's there?\", and count to thirty, and when nothing answers, I go back for the lamp on the cart, because I'm not climbing down blind.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 1,
+    "reply" : "I set the ladder down against the pump house wall, telling myself the orchard can wait five minutes. I crouch by the hatch and count the ticking against my own pulse until I can tell it keeps a steady rhythm, not a fault. Then I lower my lamp through the opening and see a ledger lying open on a crate, its newest entry dated yesterday. I tell myself I'll read only a line or two before I go back for the ladder.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 2,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a little, since it has waited all year. I crouch by the hatch and count the ticks, which come unevenly, like something thinking, and I wonder who opened it, since it was shut yesterday. I lower the lantern through the gap and see iron rungs, fresh scrape marks in the dust, and a jar with its lid pried off, the ticking coming from inside it. Then I lift the ladder again, because the pears are wanted within the hour, and I fix the hatch in my mind so I can return to it before dark.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 3,
+    "reply" : "I set the ladder down against the orchard fence first, because the orchard is wanted within the hour and I gave my word on that. Then I walk back to the pump house and crouch by the hatch, one hand on its cold rim, counting the slow ticks and wondering what keeps time in the dark below. The hatch was shut yesterday, and that bothers me more than the sound does. I tell myself I'll take a single look, and I start down the rungs.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 4,
+    "reply" : "I set the ladder down and crouch at the hatch, my hand near the cold iron rim, listening to the slow tick below. Yesterday this was shut, and I'm sure of it, because I stepped over it twice. The orchard can wait a few minutes longer, I tell myself, though I already know I'm going to look. I take the lamp from my belt, lean in, and begin to climb down.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 5,
+    "reply" : "The orchard can wait a quarter hour, I tell myself, though the foreman will count every minute I'm late. I prop the ladder against the pump house wall and lean over the open hatch, where the ticking seems to slow and quicken with my breath. Whatever is down there is keeping time, and I want to know what it's counting toward. I take the lantern from its hook, step onto the first rung, and leave the ladder's foot in the light so I can find my way back.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 6,
+    "reply" : "The orchard can wait a few minutes more, I tell myself, though the ladder is already pressing into my shoulders. I set it against the pump house wall and lean over the dark square of the hatch, where the ticking keeps steady time, like a clock that has forgotten it is meant to stop. Part of me wants to climb down and find out what is keeping that time, and part of me, the part that answers for the ladder, wants to run. I drop a stone through the opening, count the seconds it takes to land, and when the ticking goes on unbroken I shoulder the ladder again, already promising myself I will come back before dark.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 7,
+    "reply" : "I set the ladder down against the pump house wall, though the orchard wants it within the hour, and crouch at the hatch to listen. The ticking is steady, like a clock someone forgot to wind, and I count it twice before I call down, and nothing answers. I take the lamp from its hook and climb down three rungs, telling myself I will come back up in a minute. Then the ticking stops, and I find I have already decided to keep going.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 8,
+    "reply" : "I set the ladder down against the pump house wall, knowing the orchard expects it within the hour, and lean over the open hatch to see what changed since yesterday. The ticking is slow and even, like a clock wound by someone who meant it to run a long time, and I find myself counting the beats. I tell myself I'll look for only a minute, so I take the lamp from its hook and start down the rungs toward the shelf of unlabelled jars I can just make out. The orchard can wait a little longer, and I'll fetch the ladder once I know what is making that sound.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 9,
+    "reply" : "I tell myself the ladder can wait a few minutes, and I set it down against the pump house wall. I crouch at the hatch and listen to the slow tick rising from the dark, counting it against my pulse until the two drift apart. Whoever shut that hatch yesterday did not mean to leave it open, so I take the lamp from my belt and lean in to see what else has changed. Then I remember the orchard, and I decide I will only look for a moment before I go.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 10,
+    "reply" : "I set the ladder down against the pump house wall, since the orchard can wait a few minutes longer than I can stand not knowing what's below. I crouch at the lip of the hatch and listen: the ticking is steady, like something counting, and it doesn't change when I shift my weight. I drop a pebble through the gap and count nine breaths before it lands, and the sound that comes back up is softer than I expected. Then I lift the ladder again and carry it toward the orchard, telling myself I'll come back before dark.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 11,
+    "reply" : "The orchard can wait a quarter hour, though the foreman will curse me for it. I set the ladder against the pump house wall and lean over the hatch, my breath loud in the dark throat of it. The ticking stops the moment my shadow crosses it, then starts again, slower, as if whatever is down there has decided I'm not worth hurrying for. I unhook the lamp from my belt, go down three rungs, and call out before I go any further.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 12,
+    "reply" : "I set the ladder down against the pump house wall, since the orchard can wait a few minutes for a look. I crouch by the hatch and listen, counting the ticks, which are steady, like a clock that someone has forgotten to wind. The ledger I found in the seed store mentioned a cellar here, and I want to know whether this is that cellar or something newer. I take the lamp from my belt, lean over the edge, and go down two rungs before I remember the ladder and the clock in the orchard.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 13,
+    "reply" : "I lay the ladder against the pump house wall and tell myself the orchard has waited all season, so it can wait a little longer. I kneel at the hatch, and the ticking stops, then starts again, slower, as if whatever is below has noticed me. I take the ladder's top rungs down into the dark with the lantern held out ahead, and the ticking is the only thing that tells me where the floor is. When the orchard bell rings, I am still three rungs down, and I have not yet decided whether to climb out or keep going.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 14,
+    "reply" : "I set the ladder down against the pump house wall and lean closer to the hatch, the wood still warm from yesterday's sun. The ticking is slow and even, like a clock that has forgotten what it was for. I tell myself the orchard can wait a few minutes, and I count them off on my fingers while I listen. Then I go down the first rung to see what is keeping time.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 15,
+    "reply" : "I set the ladder down against the pump house wall, telling myself the orchard can wait a few minutes, and crouch by the hatch to listen to the ticking, steady like a clock someone forgot to wind. I call down once, and when nothing answers I light the lamp and see rungs going into the dark, the wood worn bright where hands have held it. I count to thirty, then go down three rungs, because a hatch that was shut yesterday does not open by itself. I will look for five minutes, and if the ticking stops I will take it as a sign to run for the orchard with the ladder on my shoulder.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 16,
+    "reply" : "I set the ladder down against the pump house wall and give myself a count of twenty, though the orchard will not wait for it. The hatch is cold under my palm, and the ticking rises through the gap, steady as a clock nobody has wound, carrying a smell of oil and wet stone. I lean in with the lantern and see iron rungs going down into the dark, with a row of jars at the bottom, each faintly ticking as though something inside is counting. I go down three rungs, mark the hatch with a stone so I can find it again, and climb back up to lift the ladder before the orchard is left waiting.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 17,
+    "reply" : "I set the ladder down against the pump house wall and count the ticking, steady as a clock, to see whether it quickens when I come close. Nothing answers, so I lean over the hatch with my lamp and lower one end of the ladder into the dark, calling out once and listening. When still nothing comes back, I pull the hatch halfway shut to mark it, shoulder the ladder again, and carry it on toward the orchard, looking back twice.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 18,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes longer than it should. I crouch by the hatch and listen: the ticking is steady and patient, like something counting, and it stops whenever I breathe too loudly. I take the lamp from the shelf, the one nobody claims, and lower it through the hatch to see the first rungs, slick with age. Then I do the sum of the hour, pick up the ladder, and promise myself I'll come back for whatever is down there after the apples are in.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 19,
+    "reply" : "I set the ladder down against the pump house wall, though the orchard will have to wait a little longer. The ticking is steady and patient, and I count it for a while to be sure it isn't the sound of something breathing. I take the lantern from its hook, thinking of the ledger in the seed store and the jars nobody labelled, and lower myself onto the first iron rung. Before my second foot leaves the grass, I call down once, just to hear whether anything calls back.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1-low-numbers",
+    "trial" : 20,
+    "reply" : "I set the ladder down against the pump house wall, because the orchard can wait ten minutes even if it doesn't like to. I kneel at the hatch and count the ticks, and they come steady, like something keeping time on purpose. The ledger in the seed store said that hatch was sealed, so someone opened it, and I want to know who before I decide whether that's my problem. I drop a pebble through, listen for where it lands, and then I pick the ladder back up, thinking I'll come back with a lamp and the others.",
+    "coderAnswer" : "no",
+    "yes" : false
+  } ],
+  "uncachedThisRun" : 240,
+  "budgetUsed" : 400
+}

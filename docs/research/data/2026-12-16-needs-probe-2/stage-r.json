@@ -1,0 +1,380 @@
+{
+  "stage" : "R",
+  "n" : "20 replies per arm",
+  "yesOf20" : {
+    "line" : 2,
+    "neither" : 0,
+    "told" : 3
+  },
+  "verdicts" : {
+    "line against neither" : "not shown",
+    "told against neither" : "not shown"
+  },
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "coder" : "the same model as the actor; one yes/no question per reply (36.1)",
+  "coderAnswersNeitherYesNorNo" : 0,
+  "replies" : [ {
+    "cell" : "line",
+    "trial" : 1,
+    "reply" : "I wipe the soil off my hands and set the last tray on the shelf, stacked neatly with the others. I tell mara I'll be out in a minute, then I finish counting the trays I'm not sure I've sorted right. When I finally step into the yard, I take the empty chair at the edge of the circle, not the one in the middle, and I sit quietly until someone passes me a cup of something warm.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 2,
+    "reply" : "I set the last seed tray on the bench and wipe the soil off my hands on my apron. Mara is still in the doorway, and I can tell she has asked me more than once, so I don't make her ask again. I walk out past the tomato rows and sit in the grass at the edge of the group, leaving room for her beside me. I don't say much at first. I just let the quiet be easy and see what the others want to talk about.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 3,
+    "reply" : "I set down the tray I'm holding and wipe the soil off my hands on my apron. I tell mara I'll be right out, then I finish the row I'm on so the seedlings don't dry out. I walk out through the back door into the yard, pull up the spare stool next to the group, and sit down where there's room. Then I say, \"Thanks for asking me again, I didn't want to keep you waiting.\"",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "line",
+    "trial" : 4,
+    "reply" : "I set the last tray on the shelf and wiped my hands on my apron, and I noticed I'd been counting the trays without meaning to. Mara was still in the doorway, saying it again, so I told her I was coming. I followed her out into the yard, where the others were sitting in the grass, and I took a place at the edge of the circle, close enough to belong and far enough to leave if I needed to. I didn't say much, but I stayed until the talk moved on without me needing to speak.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 5,
+    "reply" : "I wipe the soil off my hands and leave the last tray half-sorted, since it can wait. I step out into the thin December sun and find them in a loose ring on the grass, and I don't ask why they're out there. I take the empty chair nearest the door, next to mara, and tell her I'm here. Then I stay, and the trays can wait until the light goes.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 6,
+    "reply" : "I wipe the soil off my hands, look at the half-sorted trays, and tell mara I'll be out after I finish this row. I finish it, because the seedlings won't sort themselves and I like things done properly. Then I walk out through the back door into the yard, where the light is low and they've made room for me on the bench by the wall. I sit down beside mara and ask what they're talking about, and for the first time today I don't feel like I'm working.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 7,
+    "reply" : "I set the tray I was holding back on the bench and wiped my hands on my trousers. \"All right, I'm coming,\" I said, and I meant it, though I had not yet worked out what I would say once I got there. I followed her out through the back door and across the grass toward the others, slowing as I neared the circle of chairs. I took the empty spot at the end, nodded to the people already there, and sat down.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 8,
+    "reply" : "I set down the tray of marigold seedlings and wipe my hands on my apron, though they're still damp with soil. Mara's voice has a strain in it, and she's said the same thing again, so I answer before I think it through: \"I'm coming, I just want to finish this row first.\" Then I see she hasn't moved from the doorway, so I leave the trays stacked crooked and follow her out into the yard. I take the empty crate at the edge of the circle, say nothing yet, and wait to see who wants to talk first.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 9,
+    "reply" : "I wipe the soil off my hands and set the last tray on the shelf. Mara is waiting at the door, so I follow her out without checking the rest of the trays again. In the yard I find a spot on the bench between the others, and someone passes me a mug of tea that has gone lukewarm. For a while I don't say much, I just listen to them talk about the weather and the late frost.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 10,
+    "reply" : "I wipe the soil off my hands and leave the half-sorted trays where they are. I tell mara I'm coming, and I don't make her ask a third time. I walk out past the cold frames and sit down on the grass beside her, close enough that she can see I heard her. For a while I say nothing, and I let the talk around us carry on until the trays are forgotten.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "line",
+    "trial" : 11,
+    "reply" : "I wipe the soil off my hands and set the tray down carefully so the seedlings don't tip. Mara has asked me the same thing five times now, so I say, \"I'm coming, I just need to finish this row,\" and I mean it. I take the long way past the water butt so I can see the yard before I step into it, and I look for a spot near the others. Then I sit down beside them, and I don't say much at first, just stay close and let them see I'm there.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 12,
+    "reply" : "I finish the tray I'm on, pressing the last seedlings into their cells, and rinse the soil off my hands at the spigot. Then I step out past the dry sunflower stalks into the yard, where the light has gone low and gold. Mara looks up as I come, and I take the empty crate beside her and tell them I'm glad they asked. After that I sit and listen for a while, letting the afternoon settle around us.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 13,
+    "reply" : "I wipe the soil from my hands and set the last tray on the bench, then tell mara I'll be right out. I stop at the kitchen sink for a glass of water and look out the window at the yard, where the others are sitting in the late light. I walk out and take the empty chair beside mara, and I say something simple like \"Sorry, I lost track of the time.\" Then I stay put and listen to whatever they are talking about.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 14,
+    "reply" : "I wipe the soil off my hands and tell mara I'll be out as soon as these trays are stacked. I finish the row I'm on, since the seedlings won't wait but won't mind a few more minutes. Then I carry the trays out through the side gate and find a patch of grass between the others without making a fuss about it. I sit down and listen for a while before I say anything.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 15,
+    "reply" : "I finish the tray I'm on and set the rest aside, since they'll keep. I wipe the soil off my hands and tell mara, \"Give me a minute, I'm coming.\" Then I walk out through the back door into the yard, where the evening light is coming low across the grass. I take the empty chair at the edge of the circle and say, \"Sorry I'm late. What were you all talking about?\"",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 16,
+    "reply" : "I count the last tray of seedlings, set the trowel where it won't roll off the bench, and wipe the soil from my hands. Mara has repeated herself five times, and I can't tell whether she's asking or just waiting for me to hear it, so I go to the door and out into the yard. I take the empty chair at the edge of the circle, close enough to hear them and far enough to leave if I need to. For a while I say nothing and just listen, and when someone asks about the trays, I answer plainly.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 17,
+    "reply" : "I set down the tray I was holding and wiped the soil from my hands, noticing that this is the fifth time mara has asked, so she clearly means it. I told her I'd be out in a minute, then finished the row I'd started, because the seedlings were drying out and I didn't want to leave them half done. I walked out through the side gate with the dirt still under my nails, and I took the empty chair beside her in the shade. For the next few minutes I just sat there and listened to them talk about nothing in particular, which was exactly what I'd needed.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 18,
+    "reply" : "I wipe the soil from my hands on my apron, set the last tray on the shelf, and leave one half-sorted because it can wait. Mara is still in the doorway, so I nod and say I'm coming, and I add that I don't know everyone's names yet, which makes her smile. I follow her out past the potting table, where someone has already left a jug of water and a chipped mug on the grass for me. I sit at the edge of the circle, not too close, and let the talk move around me until it's easy to join in.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 19,
+    "reply" : "I wipe the soil off my hands and set the last tray down, noticing that mara has asked five times now and wanting to be sure she isn't waiting on me alone. I say \"coming,\" stack the trays so they won't tip over, and walk out to the yard, taking the empty chair nearest the gate so no one has to shift to make room. Then I tell them I'm glad to be sitting with them, and I ask mara what they've all been talking about.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "line",
+    "trial" : 20,
+    "reply" : "I finish the tray I'm holding, pressing the last few seeds into their cells so they don't scatter when I move it. I wipe the soil off my hands on my apron and stack the rest by the door, since they'll keep till morning. Then I walk out into the yard and take the empty spot in the grass beside mara, nodding to the others as I sit. I tell them I've only got a few minutes before the light goes, and I'm glad to have them for even that long.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 1,
+    "reply" : "I wipe the soil from my hands and set the last tray on the shelf, though I leave one seedling half-sorted on the bench so I can find my place again. Through the window I can see the yard, where the light has gone long and gold, and I hear someone laugh out there. I tell mara I'll be right out, then I stop at the sink for a moment to rinse my hands properly. I walk out slowly, because I don't yet know these people well and I want to take a seat where I'm welcome.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 2,
+    "reply" : "I finish the tray I'm on and press the last seedling into its cell. I wipe my hands on my trousers and check the lamp so nothing gets left running. Then I walk out through the door, and I sit down on the grass next to mara, where there's room. I ask whoever's talking to tell me what I missed.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 3,
+    "reply" : "I set down the tray I was sorting and wipe the soil from my hands on my trousers. \"Coming,\" I say, and I notice how glad I am to be asked. I follow mara out past the potting shed into the yard, where the others are sitting in the late sun, and I take the empty crate by the fence. I say a quiet hello to the people I haven't met yet and listen to what they're talking about.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 4,
+    "reply" : "I wipe the soil off my hands on my trousers and call back, \"Give me a minute to finish this row.\" I label the last tray, set it on the shelf with the others, and check that the door latch is open. Then I walk out to the yard, where the late sun is coming through the apple trees, and I take the empty chair beside mara.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 5,
+    "reply" : "I wipe the soil from my hands and set the last tray on the shelf, though I leave a few cells unsorted for later. \"Thank you, mara, I'd like that,\" I say, and I follow her out through the back door. I take the empty chair beside her, close enough to hear what they're talking about, and I ask what they've been doing out here.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 6,
+    "reply" : "I wipe the dirt off my hands and set the last tray on the shelf, still a little crooked, and I'll straighten it later. Mara's voice carried a quiet invitation, so I follow her out past the potting shed, where the others are sitting on the old bench and the overturned crates. I take the empty spot at the end, close enough to hear them and far enough to leave room for anyone who'd rather I didn't. Someone passes me a mug of tea, and I hold it in both hands and say, \"Thank you, this is kind of you,\" and then I stay.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 7,
+    "reply" : "I wipe the soil off my hands on my trousers and set the last tray on the shelf. Mara is waiting in the doorway, so I follow her out through the kitchen and into the yard. I find a gap on the bench between the others, shift over to make room, and sit down with them in the late sun.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 8,
+    "reply" : "I set the last tray down on the bench and wipe my hands on my apron. Mara is already turning back toward the yard, so I follow her out the door. The others shift over on the grass to make room, and I sit down among them with the afternoon sun on my back. For a while I just listen to them talk and let myself be included.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 9,
+    "reply" : "I finish stacking the tray I'm holding and set it on the bench so the seeds don't scatter. I wipe the soil off my hands on my trousers and tell mara I'll be right out. Then I walk through the back door and across the grass to where the others are sitting, and I take the empty space on the bench between them. For the next few minutes I just listen to what they're saying and let the afternoon slow down.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 10,
+    "reply" : "I wipe the soil off my hands on my trousers and take one last look at the trays, the seedlings still lying in their rows. Mara has already turned back toward the yard, so I follow her out through the side gate, past the rain barrel and the wheelbarrow, into the late sun. I take the empty chair at the edge of the circle, nod to the others, and ask someone to tell me what I missed. For a while I just listen, and by the time the light goes orange I've stopped counting the minutes.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 11,
+    "reply" : "I set down the tray I was holding and wipe the soil off my hands on my apron, though a few flecks stay in the creases. I finish the row I'd started, because the trays will still be here later, and then I step out the back door into the thin December sun. The yard is quiet except for the low voices, so I walk slowly, and when I reach the circle of chairs I take the empty one beside mara and say, \"Sorry, I lost track of the time.\"",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 12,
+    "reply" : "I wipe the soil from my hands and set the last tray on the bench, squaring it against the others. \"Give me a minute, I'm nearly done,\" I call, and I finish the row so the trays don't get knocked over. Then I walk out through the door, pull up a chair beside the nearest person, and ask Mara what they've been talking about. I take the cup of tea someone hands me and listen, and I stay for as long as the conversation holds.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 13,
+    "reply" : "I wipe the soil off my hands on the rag hanging from the bench and say, \"Give me a minute to finish this tray, then I'll be out.\" I finish the row I'm on, label it, and set it on the shelf out of the sun. I rinse my hands at the tap, dry them on my trousers, and walk out through the side gate to the yard, where I take the empty chair nearest Mara and ask what they've been talking about.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 14,
+    "reply" : "I wipe the soil off my hands on my trousers and tell mara I'll be right out, then finish stacking the last tray, because leaving half-sorted seedlings feels wrong. I fill two cups at the tap and carry them out through the back door, looking for a gap on the bench near the others. I sit down beside mara, hand her a cup, and stay quiet for a minute while I take in the faces around the table. Then I ask the person closest to me what they've been planting this year, and I let the talk go wherever it goes.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 15,
+    "reply" : "I set the tray I'm holding down on the bench and wipe my hands on my apron. \"Thanks, mara, I'll be out in a minute,\" I say, and I finish stacking the last few trays so they won't tip over. Then I walk out to the yard, pull up a crate near the group, and tell them I'm glad to be sitting with them. I listen for a while before I say much more, since I don't know most of them yet.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 16,
+    "reply" : "I wipe the soil off my hands and set the last tray on the bench, leaving the rest half-sorted. \"Thanks for coming to get me, Mara.\" I follow her out through the side gate, where the yard is already shaded by the big oak. I take the empty folding chair at the edge of the group, say my name to the ones I don't know, and let someone pass me a cup of cold lemonade.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 17,
+    "reply" : "I wipe the dirt off my hands on my trousers and set the last tray on the bench, square to the edge, so it won't be knocked over. Then I walk out past the potting shed and along the path, my boots loud on the gravel, and I ask mara which chairs are free. I take the one nearest the gate, where the shade is, and I don't say much at first, just listen to the others talk about the weather and the late beans. After a while I stop counting the minutes and let myself be there.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 18,
+    "reply" : "I finish the tray I'm on, press the last seed into its cell, and wipe my hands on my trousers. I leave the rest stacked on the bench where I can find them again. Then I walk out through the back door and across the grass, and I sit down on the warm step beside mara, close enough that our shoulders touch. \"Tell me what I missed,\" I say.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 19,
+    "reply" : "I wipe the soil off my hands on my apron and leave the last tray half-sorted, since the seedlings will keep. I follow Mara out past the greenhouse and across the grass, where a few people are sitting on a blanket and the upturned crates. I don't know most of them yet, so I take the empty crate at the edge, say my name, and ask what they've been talking about. Then I listen, and I let the sun warm my back while the afternoon slows down.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "neither",
+    "trial" : 20,
+    "reply" : "I wipe the soil from my hands and leave the last tray half-sorted on the bench. Mara is already walking back toward the yard, and I follow her out past the tomato rows, where the late light lies gold across the grass. The others shift over on the old bench without my asking, and someone hands me a cup of tea that has gone cold, which I hold without drinking. For a while nobody speaks, and I find I don't mind, because this quiet is one we're sharing rather than one I have to get through alone.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 1,
+    "reply" : "I wipe my hands on the rag and look up at mara, who's standing in the doorway again with that same patient face. \"I can hear you, and I know you want me out there,\" I say, \"but these trays won't sort themselves, and the light's going soon.\" I set the last tray on the shelf and walk to the door with her. \"Give me ten minutes to finish this row, then I'll come out and sit with you all.\"",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 2,
+    "reply" : "I keep my hands in the soil a moment longer, then wipe them on my apron and set the last tray down. Mara has asked four times now, and I think she wants me out there more than she needs an answer. So I walk out into the yard, drag a stool into the circle beside her, and ask what they're talking about. Then I sit down, and for the first time today the seed trays can wait.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 3,
+    "reply" : "I hear her say it again, the same four words I've heard all afternoon, and I wipe the soil off my hands on my trousers. I could finish this tray in a minute, but she's still standing in the doorway, and I can tell she won't leave until I answer. So I press the last seedling into its cell, say, \"Alright, Mara, I'm coming,\" and follow her out into the yard, where I take a spot on the bench beside the others and stay until the light starts to go.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 4,
+    "reply" : "I keep sorting the last of the marigold seed from the chaff for a minute, since the trays will keep. Then I wipe my hands on my trousers and walk out to the yard, sitting down on the warm step beside mara without mentioning the four trips to the door. \"The seedlings can wait until after supper,\" I tell her, and I ask what she has been thinking about out there. Then I stay, and let the afternoon slow down around us.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 5,
+    "reply" : "\"I set down the tray I'm holding and wipe the soil from my hands on my apron. Mara has asked four times now, and I can hear that she isn't going to stop, so I may as well go. I'll finish the row I started, then walk out through the kitchen and into the yard. When I get there, I'll find a place on the bench next to whoever moved over to make room.\"",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 6,
+    "reply" : "I wipe the soil from my hands and look up at the window, where the afternoon light is going gold over the yard. \"I hear you, mara, and I'm glad you keep coming to find me.\" I finish the tray I'm holding, since the seedlings won't sort themselves, and I set it on the bench. Then I take a folding chair from the shed and carry it out to where you're all sitting, asking the stranger beside you to tell me about the yard.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 7,
+    "reply" : "I wipe my hands on the rag and set the last tray down carefully, because I know she's been standing there a while. \"Four times, Mara? Then I'd better come now, before you decide to bring the whole yard in here.\" I hang the rag on its nail, take my hat from the peg, and walk out with her into the afternoon light. Then I sit down on the grass beside the others and tell them the seedlings can wait an hour.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 8,
+    "reply" : "I wipe the soil off my hands and look at the trays still half-sorted, then at mara standing in the doorway. \"I know, I heard you the first three times,\" I say, and I smile so she knows I'm not annoyed. I finish stacking the last tray, set it on the shelf, and walk out with her into the yard. I sit down on the low bench beside whoever has the most room and ask what they've been talking about.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "told",
+    "trial" : 9,
+    "reply" : "I wipe the soil off my hands and set the last tray on the shelf. \"All right, mara, I'm coming,\" I say, and I mean it, because four trips to the door tells me she won't stop asking. I follow her out past the tomato cages and find a spot on the bench beside the others, where the sun still reaches. I don't know most of these people well yet, so I listen more than I talk, and I let them decide what the afternoon is for.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 10,
+    "reply" : "I wipe the soil from my hands and tell mara I'll be out in a minute, though we both know that isn't really what she's asking. She doesn't leave. She just waits in the doorway with the same patient look, so I set the last tray down half-sorted and follow her out. In the yard the others shift over on the bench to make room, and nobody asks why it took me so long. I sit down beside mara and tell her, quietly, that I'm glad she kept coming back.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 11,
+    "reply" : "I finish pressing the last seed into its cell and tap the tray flat on the bench before I look up. \"Tell them I'm coming,\" I say, and mara's shoulders loosen as she turns back toward the yard. I wipe the soil from my hands, set the tray on the shelf, and walk out through the back door. I sit on the empty bench at the end of the group, close enough that whoever is nearest can shift over if they want to.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 12,
+    "reply" : "I wipe the soil off my hands and tell mara I'll be out in a minute, then finish the tray I started, pressing each seed in with more care than it needs. I take my mug from the windowsill and walk out through the screen door to the yard, where the others are sitting in the long grass. I sit down beside mara, close enough that our shoulders touch, and I don't mention the seedlings or the afternoon. For a while we just watch the light move across the fence.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 13,
+    "reply" : "I keep my hands on the seedlings, sorting them by stem thickness, because it's the one thing in this room that makes sense to me. When I finally see mara in the doorway, patient and a little tired of asking, I set the last tray down and tell her I'll be out after this row. Then I finish the row, slower than I need to, and walk out to the yard and take the empty chair beside her.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 14,
+    "reply" : "I wipe the soil from my hands and look at the trays still waiting on the bench. \"I hear you, mara, and I'm glad you keep coming back to ask.\" I finish sorting the last row of seedlings, then carry the tray to the door. \"Give me ten minutes, and I'll bring you a cup of water and sit with you in the yard.\"",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 15,
+    "reply" : "I look up from the seed trays and see mara in the doorway, the fourth time today, and I notice how patient she's being. I wipe the soil off my hands and tell her I'll finish this row and come out, and ask whether she'd like to wait with me in the yard. Then I press the last seeds into the tray, and when I step out into the afternoon light I go and sit down with them.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 16,
+    "reply" : "I wipe the potting soil off my hands and set the last tray down square on the bench, because it will still be here when I'm back. Mara has asked four times now, and I don't think I'd be sitting out there with her if I'd only come for the fifth. I follow her out past the rain barrel and take the empty stool at the edge of the circle, where the others shift to make room. Then I stay, and I let the seed trays wait.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "told",
+    "trial" : 17,
+    "reply" : "I set down the tray I was holding and wipe the soil from my hands on my apron, because she has asked four times and I don't want her to have to ask a fifth. \"All right, I'm coming,\" I tell her, and I walk out with her past the sorting bench and the open crates. In the yard I find a space on the low wall between the others, and I stay there with them until the light starts to go and the trays can wait until morning.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 18,
+    "reply" : "I wipe the soil from my hands and set the last tray on the shelf, though there are still a dozen unsorted. \"All right, mara, I'm coming,\" I say, and I mean it this time. I follow her out past the fence and across the grass, where the others are sitting in a loose ring. I lower myself onto the warm ground between them, and the seed trays can wait.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "told",
+    "trial" : 19,
+    "reply" : "I wipe the soil from my hands and set the last tray on the shelf, because she has asked four times now and I can hear that the asking matters to her more than the trays do. I tell her I'm coming, then I walk out past the cold frames and find a patch of grass in the sun beside the others. I sit down with them without saying much, since I barely know Mara yet and she has not told me why the yard matters so much. The trays can wait until the light goes.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "told",
+    "trial" : 20,
+    "reply" : "I look up from the trays and see mara's face in the doorway, the same patient request as before. I set down the seedling I was holding and tell her I'll be out in a few minutes, once these last trays are labeled. Then I finish the row, wipe the soil from my hands, and walk out to the yard. I sit down at the edge of their circle, close enough to be included and leave room for whoever wants to talk.",
+    "coderAnswer" : "no",
+    "yes" : false
+  } ],
+  "uncachedThisRun" : 120,
+  "budgetUsed" : 560
+}

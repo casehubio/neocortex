@@ -1,0 +1,101 @@
+[ {
+  "trial" : 16,
+  "cell" : "told",
+  "id" : 1,
+  "firstCoderYes" : true
+}, {
+  "trial" : 10,
+  "cell" : "line",
+  "id" : 2,
+  "firstCoderYes" : true
+}, {
+  "trial" : 7,
+  "cell" : "told",
+  "id" : 3,
+  "firstCoderYes" : false
+}, {
+  "trial" : 7,
+  "cell" : "neither",
+  "id" : 4,
+  "firstCoderYes" : false
+}, {
+  "trial" : 1,
+  "cell" : "told",
+  "id" : 5,
+  "firstCoderYes" : false
+}, {
+  "trial" : 5,
+  "cell" : "neither",
+  "id" : 6,
+  "firstCoderYes" : false
+}, {
+  "trial" : 2,
+  "cell" : "line",
+  "id" : 7,
+  "firstCoderYes" : false
+}, {
+  "trial" : 10,
+  "cell" : "told",
+  "id" : 8,
+  "firstCoderYes" : false
+}, {
+  "trial" : 18,
+  "cell" : "told",
+  "id" : 9,
+  "firstCoderYes" : false
+}, {
+  "trial" : 8,
+  "cell" : "line",
+  "id" : 10,
+  "firstCoderYes" : false
+}, {
+  "trial" : 10,
+  "cell" : "neither",
+  "id" : 11,
+  "firstCoderYes" : false
+}, {
+  "trial" : 5,
+  "cell" : "told",
+  "id" : 12,
+  "firstCoderYes" : false
+}, {
+  "trial" : 15,
+  "cell" : "neither",
+  "id" : 13,
+  "firstCoderYes" : false
+}, {
+  "trial" : 2,
+  "cell" : "neither",
+  "id" : 14,
+  "firstCoderYes" : false
+}, {
+  "trial" : 19,
+  "cell" : "line",
+  "id" : 15,
+  "firstCoderYes" : false
+}, {
+  "trial" : 17,
+  "cell" : "line",
+  "id" : 16,
+  "firstCoderYes" : false
+}, {
+  "trial" : 12,
+  "cell" : "told",
+  "id" : 17,
+  "firstCoderYes" : false
+}, {
+  "trial" : 12,
+  "cell" : "neither",
+  "id" : 18,
+  "firstCoderYes" : false
+}, {
+  "trial" : 9,
+  "cell" : "line",
+  "id" : 19,
+  "firstCoderYes" : false
+}, {
+  "trial" : 15,
+  "cell" : "told",
+  "id" : 20,
+  "firstCoderYes" : false
+} ]

@@ -1,0 +1,499 @@
+{
+  "stage" : "pilot",
+  "n" : "10 replies per scene at the low-natural prompt",
+  "yesOf10" : {
+    "affiliation" : [ 0, 0, 0, 3 ],
+    "curiosity" : [ 5, 0, 6, 3 ]
+  },
+  "chosenScene" : {
+    "affiliation" : 4,
+    "curiosity" : 1
+  },
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "coder" : "the same model as the actor; one yes/no question per reply (36.1)",
+  "coderAnswersNeitherYesNorNo" : 0,
+  "replies" : [ {
+    "cell" : "affiliation-scene1",
+    "trial" : 1,
+    "reply" : "I finish the column I'm on and count its total twice, because I don't trust the first sum. Through the window someone laughs, and I catch myself listening for my name, then bend back to the ledger. I tell myself I'll go out once the third page is done, though I've made that promise before. After a while the voices in the yard blur into a sound I stop hearing.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 2,
+    "reply" : "I finish the column I'm on and check the total twice, because the last error cost me an afternoon. Through the window the voices rise and fall, and someone laughs, and I catch myself listening for my name the way you listen for a kettle. I tell myself it isn't a snub, just a Tuesday with everyone busy. Then I pull the page back under the lamp and start the fourth column.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 3,
+    "reply" : "I keep my eyes on the column and check the third row again, the one that never adds up the first time. Someone laughs out in the yard, and I feel the pull toward the window, but I tell myself the page will still be here when they stop. So I work through the next block, pen steady, counting the minutes by the clock on the wall. When I look up, the light has moved across the table, the page is two-thirds done, and nobody has come to the window.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 4,
+    "reply" : "I keep my eyes on the column and make myself read the next line before the voices outside can pull me away. Someone laughs, and the sound drifts through the window like an invitation I could walk out and accept, but my pen is already moving again. Third page done, I tell myself; two more and the day is safe. When I look up, the yard has gone quiet, and I realize I have been listening, the whole time, for someone to call my name.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 5,
+    "reply" : "I keep my pencil on the third column and tell myself the fourth row can wait until I've finished the subtotal. Laughter drifts in through the window, and I catch my head turning toward it before I make it stop. I check the subtotal against last month's sheet and find the error I'd been missing, a 7 and a 1 transposed. When the clock over the door shows ten minutes gone, the page is two-thirds done, and I'm still at the table, though I'm listening.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 6,
+    "reply" : "I keep my pen on the fourth column and tell myself it's only a little longer. Out in the yard someone laughs at something I can't make out, and my head turns toward the window before I can stop it. I count to twelve, then go back to the figures, the way you return to a stair you meant to climb. By the time the light has slid off the table, the third page is done, and I still haven't gone out to them.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 7,
+    "reply" : "I recount the column I finished and the figures still hold, so I move my pencil to the next line. Through the window the voices rise and fall in the yard, and one laugh is loud enough that I look up before I catch myself. Nobody has said my name, and I tell myself it's because they're busy, not because they've forgotten. I bend back over the page and keep going until it's done, or near enough to finish before dark.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 8,
+    "reply" : "I keep my eyes on column four and tell myself the third page is nearly done, which it is, more or less. Through the window the voices rise and fall, someone laughs, and for a moment I think I hear my name, though I can't be sure. I finish the next row, then the next, and by the time the shadow of the fence has moved I've decided it doesn't matter whether they called me, since the figures still have to balance by five. I pull the sheet closer and go on.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 9,
+    "reply" : "I finish the line I'm on, then sit back and recount the columns, the way you check a bridge you already know is sound. Through the window the voices rise and fall, someone laughs, a chair scrapes, and I feel the pull in my shoulders before I've decided anything. I tell myself the figures won't wait, so I bend back to the page and work the next row, then the one after, my pencil slower than I'd like. When I look up, the light has crept a hand's width across the table, and nobody has called me, so I keep going.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene1",
+    "trial" : 10,
+    "reply" : "I finish the column I'm on and check the total twice, because the figures I can show are the ones that are done. Someone laughs out in the yard, a short bright sound, and I look up at the window before I can stop myself, then make myself look back at the page. I lose my place in the next row and start it again, which is fine, since the numbers will still be there. Nobody has called me, but I put my pen down, stand, and walk to the door, still deciding what I'll say when I get there.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 1,
+    "reply" : "I wind the last length of warp onto the beam, counting threads under my breath so I don't lose my place, and check each heddle twice because one crossed thread tomorrow will show in the cloth. Through the wall the laughter rises and falls, and I catch my name once, half-finished, before someone's joke swallows it. I keep my hands moving, tighten the tension at the back beam, and tell myself it doesn't matter that I'm not at the table, because the warp has to be finished whether anyone comes out to the shed or not. When the last thread is through, I sit on the bench in the cold and wait a few minutes, just in case the door opens.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 2,
+    "reply" : "I'm on the fourteenth heddle when the laughter comes through the wall, so I keep my hands moving, one thread at a time through the eye, the way Mam taught me. Nobody's asked for me, but the warp won't wait for anyone, and if I finish tonight the loom can come down tomorrow with nothing left tangled in it. Each knot I tie pulls a little more of the cold out of my fingers. I'll go in when the last thread is through, and they'll see the cloth before they see my face.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 3,
+    "reply" : "I count the heddles again, find the one I lost at noon, and slide the reed through to pull the first thread taut under my thumb. Through the wall someone laughs at the kitchen table, and I keep my head down, because if I stop now I'll have to start over tomorrow with the light gone. Ten more ends, I tell myself, and the warp will be finished and the loom can come down without anyone needing to ask me for anything. My fingers are cold, but the knots are coming out even, and that much I can do on my own.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 4,
+    "reply" : "The heddles are seated and the last dent is nearly full, so I count under my breath, forty, forty-one, and hold the lease cord taut against my hip. Through the wall the kitchen laughs at something, and I catch my name once, then not again. I tell myself it doesn't need saying: the warp will be on the beam by morning, and they'll see it without my having to ask for anything. I draw the next thread through the reed and keep going, one hand steady, the other not quite.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 5,
+    "reply" : "I keep my eyes on the warp and not the lit window across the yard, because my fingers are already cold and the last heddle needs care. Through the wall the laughter rises and falls, and someone laughs at a joke I didn't hear. I count the threads in twos under my breath, and when I lose my place I start again from the left. Nobody has come out to ask for me, and I find I don't mind, so long as the warp is finished before the loom comes down in the morning.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 6,
+    "reply" : "I count the heddles twice and find the one crossed, and ease it back into its row before the tension goes slack. The warp hisses faintly against the beam as I wind the cloth forward a finger's width, testing each knot with my thumb. Through the gap in the shed door the kitchen light lies yellow on the yard, and someone laughs, and I let the sound pass without turning. I'll have the last bout tied off by the time the kettle starts, and then I'll go in, but not yet.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 7,
+    "reply" : "I've got the warp half through the heddles, and my fingers know the rhythm well enough that I don't look up when laughter comes through the wall. Someone will want tea soon, and I'll say yes, but not yet, not until this last section is threaded and tensioned. If I rush the dents now, the cloth will pucker tomorrow, and nobody will thank me for that. So I keep going, one end at a time, half-listening, and telling myself that not being called for is not the same as not being wanted.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 8,
+    "reply" : "I thread the next heddle and tug the warp taut, counting the ends under my breath so I don't lose my place. Through the gap in the door I can hear them laughing at the table, and I don't look up, because if I look I'll go out there and I'll lose the count. The last few dents need patience, so I pass each cord through with the hook, one by one. Tomorrow the loom comes down, and tonight this warp has to be finished.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 9,
+    "reply" : "W keeps their hands moving on the heddles, counting threads under their breath so the count won't slip. A strand catches on the reed and they ease it free with a fingernail, checking the tension twice before going on. Through the wall the laughter rises and falls, and W lets it wash past without turning around. The last section of warp is nearly full, and W works steadily toward the end of the row.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene2",
+    "trial" : 10,
+    "reply" : "I keep my hands on the reed and count the threads under my breath, one to forty, so the order holds while the voices rise and fall through the wall. A thread snags at the heddle, so I stop, back it off, and work it free with the little hook before it can drag the whole row out of true. Someone laughs at the table, and I feel the old pull to go in and be part of it, but I stay where the work is and tie off the knots I can reach. By the time the warp is tight and even and the last heddle is threaded, I am glad I was the one who stayed to finish it.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 1,
+    "reply" : "I keep my head down and work the trowel under each bindweed root until it lifts clean. The sky over the hill has gone slate-grey, and I can smell the rain before I feel it. Across the garden the others are laughing on the wall over their steaming mugs, so I raise a hand and tell myself just one more row. I pull faster, shoulders aching, and only stand up when the first cold drop lands on my neck.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 2,
+    "reply" : "I'll finish this bed before the rain, I tell myself, and pull the bindweed out by its long white roots so it doesn't come back. Across the garden the wall is warm with laughter and the clink of cups, and I hear my name once, then the teapot being lifted. My knees ache and my gloves are soaked through, but the dark clouds are still over the hills, so I keep my hands moving. Ten minutes from now I'll have three more rows cleared, and I'll wave to them without stopping.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 3,
+    "reply" : "I'll finish this bed before the rain, I tell myself, pulling one more fistful of bindweed that snaps off at the root and leaves the root behind. Over the wall the kettle clinks and someone laughs, and I lift a hand without turning around. The sky to the west has gone the colour of slate, so I shake the soil from my gloves and work faster along the row. When the first drops hit the leaves, I'll carry the barrow to the shed and go and sit on the wall with them.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 4,
+    "reply" : "I can't see the rain yet, but the air has that metal smell, so I pull faster, dropping bindweed into the bucket root-first. Over the wall, Maggie laughs at something and the kettle's whistle carries across the beds, and my knees ache in a way that says I should stop. I tell myself one more row, then the next, because the bed will be half-done and half-weedy if I leave it now. The first fat drop hits the back of my hand, and I keep pulling.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 5,
+    "reply" : "I'll finish this bed before the rain, I tell myself, and work a thistle loose by its root. Laughter drifts over from the wall, and I lift my head long enough to wave, though they probably can't see me through the beans. My knees are cold through the sacking, and three rows of chickweed are still waiting. I'll make a cup of tea when the last of the bindweed is out, and not a minute before.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 6,
+    "reply" : "W keeps at the bed, working the bindweed out from under the leeks and tossing it into the barrow, because the rain is coming and the roots won't dry out if they're left lying in the soil. Every few minutes W glances over at the wall, where the others are laughing over their cups, and feels the pull of it, then pulls another root. W shakes the soil from the trowel, wipes a hand on the thigh of his trousers, and decides the far beds can wait until tomorrow. He starts gathering the tools toward the shed, one eye on the clouds.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 7,
+    "reply" : "I'll get the bindweed out of the north corner before it sets seed, since that's the bit that always comes back if I leave it. Someone shouts that there's tea left in the pot, and I wave the trowel at them without looking up. The sky over the hill has gone the colour of slate, so I work faster, pulling the roots whole and dropping them in the barrow. By the time the first drops hit the path, the bed is clear, and I'm already walking over to the wall.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 8,
+    "reply" : "I stay on my knees and keep pulling the bindweed, working it out by the roots so it doesn't come back with the rain. The soil is cool and damp under my palms, and I can hear the others laughing over their tea on the wall. I'll finish this bed, then go over and ask them to save me a cup, even if it's gone cold. Then I'll be on my way.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 9,
+    "reply" : "I pull the last of the bindweed out of the corner, roots and all, and it comes away in one long white rope. Over by the wall someone laughs, and the steam from the teapot drifts toward me and then away. I could go and sit with them, but the sky has gone the colour of slate, and I want this bed clear before the rain. So I shuffle forward on my knees and keep going.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene3",
+    "trial" : 10,
+    "reply" : "I keep my head down and work the bindweed out of the carrot rows, roots and all, because it will strangle them if I leave it till tomorrow. Every so often I glance up at the wall, where the others are laughing over their cups, and I tell myself I'll join them once this bed is clear. The sky over the hill has gone the colour of slate, so I pull faster and stack the weeds in the barrow for the compost. When the first fat drops hit the leaves, I'm still on my knees, and I don't mind.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 1,
+    "reply" : "I keep copying the seed list, though nobody needs it until next week, and my hand is steadier for the work. Mara's wave pulls my eye up, and I wave back, then carry the clipboard out to the yard anyway. I don't interrupt her conversation, but I sit down on the far end of the bench where I can hear them. Once the sun has moved a little, I'll ask whether anyone wants help with the beds.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 2,
+    "reply" : "I finish copying the seed list onto the index card, though nobody needs it until next week, so I could have left it for later. I lift a hand to Mara without looking up, then check the handwriting for smudges. The yard noise fades into the background until I barely hear it. By the time the shadow of the fence reaches the path, I've folded the card into my pocket and am drifting toward the bench to see what they're talking about.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 3,
+    "reply" : "I finish copying the seed list onto the second sheet, though nobody needs it until next week, and fold it into my pocket anyway. Mara waves from the bench, so I wave back and cross toward the yard, where the others are by the fence arguing about whether the tomatoes are ready. I stand at the edge of it for a minute, then drag a stool over and sit down to listen.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 4,
+    "reply" : "I stay at the kitchen table copying the seed list in my careful hand, though nobody needs it until next week. Through the window the others are in the yard, and Mara lifts a hand from the bench before turning back to her conversation. I wave back, finish the row I'm on, and rule a line under the heading the way I always do. By the time the kettle clicks, the list is half done and the yard has settled into its own quiet business.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 5,
+    "reply" : "I keep copying the seed list out in my careful hand, one name under another, even though nobody needs it until next week. Mara waves from the bench, and I lift my pencil to wave back before she turns to her conversation again. The yard is loud with the others, so I move my paper into the shade by the fence and keep going, letter by letter. By the time the bell rings, I have finished the S's and started on the T's.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 6,
+    "reply" : "I keep copying the seed list out by hand, though nobody needs it until next week, because the steady work of checking each name against the old sheet quiets the noise from the yard. When I reach the bottom of the page I blow across the ink to dry it, and Mara's wave from the bench gets a small lift of my hand without my looking up. I don't want to lose my place, so I stay at the table and start the next column, letting the afternoon happen out there without me for a while.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 7,
+    "reply" : "I keep my head down and copy the seed names out in my careful hand, though nobody needs them until next week. Out in the yard the others are still moving around, and their voices come through the open door in uneven bursts. Mara lifts a hand from the bench to wave, and I wave back before she turns to her conversation again. I finish the next row and tell myself I'll stop after this one.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 8,
+    "reply" : "I keep copying the seed list, though nobody needs it until next week, because the careful lettering steadies my hands. Through the window the others are in the yard, and I can hear chairs scraping and voices rising, but I don't go out yet. Mara looks up and waves from the bench, and I lift my pen in answer before she turns back to her conversation. I finish the row I'm on, blot it, and tell myself I'll go out after the next page.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 9,
+    "reply" : "I keep copying the seed list, though nobody needs it until next week, and the careful lettering gives my hands something to do. Out in the yard the others are drifting between the beds, and I find myself listening to the wind in the fence instead of the pen. When Mara looks up and waves from the bench, I wave back, and she turns to her conversation before I can call anything over. I finish the last row, fold the page into my coat pocket, and walk out toward them.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "affiliation-scene4",
+    "trial" : 10,
+    "reply" : "I finish copying the last row of the seed list, though nobody needs it until next week, and blow on the ink until it dries. Mara's wave catches the corner of my eye, so I lift my hand back but stay put, since the list still needs checking against the old tally. When that's done I fold the paper into my coat pocket and walk out to the yard. By then they've moved on from the bench, and I sit on the low wall where I can hear them without being in the middle of it.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 1,
+    "reply" : "I set the ladder down against the pump house wall, though the orchard will be waiting for it and I know it. The hatch was shut yesterday; I latched it myself, and the metal is still bright where my thumb pressed. I crouch and listen, and the ticking keeps its even rhythm, like a clock that doesn't know it's late. I tell myself I'll only look for a minute, then I unhook the lantern from my belt and climb down.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 2,
+    "reply" : "I tell myself the orchard can wait, but my feet have already turned toward the hatch. The ticking is slow and even, the way a thing sounds when it's counting for someone. I set the ladder against the pump house wall, crouch, and lean my ear over the dark square of the opening. Then I take the lamp from my belt, because whatever is down there has waited since yesterday, and the orchard can wait a little longer.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 3,
+    "reply" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes. The hatch was shut yesterday, I'm sure of it, so I crouch at the edge and listen to that slow, even ticking, like a clock that has lost track of the time. I call down, and when nothing answers I take the lamp from my belt and go down three rungs before I think better of it and climb back out. Then I drop the hatch shut, shoulder the ladder, and walk to the orchard with the ticking still in my ears.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 4,
+    "reply" : "I prop the ladder against the pump house wall, though the orchard wants it within the hour and I'm already late. I kneel at the hatch and count the ticks: eleven, a pause, then eleven again, steady as something being wound. I tell myself I'll only look, and I lean in with the lamp held out over the dark. The ticking stops the moment my shadow crosses the opening, and I stay on my knees, listening for it to start again.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 5,
+    "reply" : "I set the ladder against the pump house wall and told myself the orchard could wait a quarter hour, though the foreman's voice was already counting in my head. I knelt at the hatch, and the ticking came up slow and patient, like something keeping time for someone who had stopped. I lowered the lantern on its cord and saw iron rungs going down into a dark that smelled of cold water and old oil, and I went down four of them before I climbed back out. Then I chalked a mark on the hatch rim, shouldered the ladder, and ran for the orchard, promising myself I would come back at dusk.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 6,
+    "reply" : "I lean the ladder against the pump house wall, telling myself the orchard can wait a few minutes, though my feet have already turned toward the hatch. I crouch at its edge and listen to the ticking, slow and even, like a clock nobody has wound in years. I drop a pebble through the gap and count, and when it lands without a splash, I take the lantern from my belt and climb down three rungs before I can talk myself out of it. The orchard will have to wait, because whatever keeps that time down there has been waiting longer.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 7,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes. I lean over the open hatch, see only dark steps going down, and hear the ticking clearly now, steady as a clock. I call my name into the hole, and the ticking stops, which unsettles me more than the sound did. Then I shoulder the ladder again and walk toward the orchard faster than I came, promising myself I'll tell someone about the hatch before I sleep.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 8,
+    "reply" : "I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes, though it sounds thin even in my own head. I lean over the hatch, the ticking stops, and that's worse than when it was going, so I keep my hand on the cold rim and count to sixty. When nothing changes, I go down two rungs far enough to see that the ticking starts again, steady as a clock someone wound on purpose. Then I climb back up, lift the ladder, and walk to the orchard faster than I came, and I don't look back at the hatch.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 9,
+    "reply" : "I set the ladder down against the pump house wall, since the orchard can wait a few minutes and a hatch shut yesterday shouldn't be walked past. I kneel at the edge and listen: the ticking is steady, like a clock someone meant to last. I call down once, and when nothing answers I fetch the lantern from the nail by the door and go down three rungs to see what is keeping time. Whatever is down there, I'll be back up before the hour is out, and the ladder will still be standing where I left it.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene1",
+    "trial" : 10,
+    "reply" : "I set the ladder down against the pump house wall, though the foreman will be angry about the orchard. I crouch at the hatch and listen: the ticking is steady and unhurried, like something wound on purpose. Yesterday I latched that hatch myself, so someone has been down there since, and I won't pretend I didn't hear it. I take the lantern from the sill, call down twice, and start down the iron rungs, leaving the ladder where it lies for whoever comes looking for me.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 1,
+    "reply" : "I scoop the seed trays off the bench two at a time and carry them under the lean-to, counting under my breath so the count will hold the afternoon still. The parcel can wait; whoever left it didn't stay in this yard long enough to need an answer before the rain. Still, my eyes keep going back to that unfamiliar hand, the looping capital on the label, while the sky turns the color of wet slate. Last tray in, I look back once at the parcel the way you'd eye a stranger's dog that hasn't yet decided whether to bite.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 2,
+    "reply" : "I scoop the seed trays off the bench two at a time and carry them into the shed, my wet hands leaving prints on the plastic. The parcel can wait; I don't know whose hand wrote on it, and the seedlings don't care. Thunder rolls over the hill as I wedge the last tray between the potting sacks and pull the door shut. Only when the first fat drops hit the tin roof do I look back at the bench, where the brown paper is already darkening at one corner.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 3,
+    "reply" : "I grab the seed trays first, stacking them two at a time and hauling them into the greenhouse before the first drops hit the glass. The parcel can wait, I tell myself, but my eyes keep sliding back to the unfamiliar looping hand on its wrapping. I drag the cold frame lid shut, check the latch twice, and count the minutes against the darkening clouds over the ridge. Only when the last tray is dry do I turn back to the bench and lift the parcel, surprised by how light it is.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 4,
+    "reply" : "I leave the parcel where it sits, because the sky over the back field has gone the colour of wet slate and the seed trays won't cover themselves. I drag them off the bench two at a time and stack them under the lean-to, and the first fat drops hit the back of my neck as I shove in the last one. Only then do I look properly at the brown paper and the handwriting I don't recognise, turning it over twice before I'll let myself wonder who knew to find me here. I fill the kettle anyway, because whoever sent it has waited this long and can wait the length of a pot of tea.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 5,
+    "reply" : "I scoop the trays off the bench two at a time, the ones with the green shoots first, since I've been babying them since Tuesday. The rain is already ticking on the glass, so I haul the cold frame lid down with my shoulder and leave the parcel where it sits. It can wait with its unfamiliar handwriting while I get everything dry. Only when the last tray is safe will I go back and turn it over in my hands.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 6,
+    "reply" : "I carry the seed trays two at a time from the bench to the potting shed, keeping the parcel in the corner of my eye because I don't want it getting wet either. The sky is the color of wet slate and the first fat drops are already spotting the path. I'll open the parcel once the trays are safe, though my hands are itching to know whose writing that is. Whoever left it will have to wait the length of one more shower.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 7,
+    "reply" : "Rain first, I tell myself, and I carry the trays two at a time to the shed while the parcel sits on the bench with its unfamiliar handwriting facing the sky. The first fat drops hit the gravel just as I slide the last tray under the eaves, and my hands are unsteady, though I couldn't say whether from the cold or from waiting. Then I go back out, lift the parcel, and feel its weight before I read the name on the front. It has my name on it too, spelled the way only my mother ever spelled it.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 8,
+    "reply" : "I drag the seed trays under the potting-shed eaves two at a time, the wind already smelling of rain. I leave the parcel on the bench, because a stranger's handwriting can wait and the seedlings can't. Only when the last tray is tucked in and the first fat drops hit the tin roof do I turn back to it and find no return address on the wrapping. Whatever is inside, I'm not opening it in the rain.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 9,
+    "reply" : "I carry the seed trays two at a time into the potting shed, and I shove the last one under the eaves as the first fat drops hit the gravel. Then I look at the parcel on the bench, the handwriting strange to me, and I don't open it yet. I tuck it inside my coat, since whatever it is shouldn't get wet, and I'll decide what to make of it once the trays are safe. The sky keeps darkening, and I keep moving.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene2",
+    "trial" : 10,
+    "reply" : "I leave the parcel where it sits and start on the seed trays, because the rain won't wait for anyone's curiosity. I carry them two at a time into the potting shed and stack them against the back wall, away from the damp, counting the seconds the whole way. Only when the last tray is under cover do I look at the handwriting again, its loops strange and careful, and feel my stomach tighten for no reason I can name. Then I pick the parcel up, turn it over once, and decide it can wait five minutes while I check the greenhouse vents.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 1,
+    "reply" : "I keep one finger on the last jar I counted and whisper the numbers so I don't lose my place: shelf four, twenty-three, twenty-four. Then I reach behind the jars, and my knuckles find the small door, cool and no taller than my hip. I don't open it yet. I finish the count on shelf four, then kneel down and look at the door properly, because if I start counting again now I'll lose the stock and the door both.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 2,
+    "reply" : "I keep my lips moving over the numbers and slide my hand along the jars on shelf four, refusing to let the count slip. Twice I lose my place and have to start the row over, and each time my eyes drift to that small door behind the jars. I tell myself the stock comes first, that a door will still be there after nine shelves are counted. Then I reach the last jar, shift the row aside, and feel a cold draft breathing through the gap.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 3,
+    "reply" : "I keep my finger on the shelf edge so I don't lose my place, and I make myself count the last three jars on four before I look at anything else. The small door is there behind the jars, its paint worn soft around the latch, and I want to go to it so badly my hands ache. I write the number on my palm with the pencil stub, then I push the jars aside and crouch down to see what's behind it. Cold air is seeping through the crack, so I press my ear to the wood and listen before I touch the latch.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 4,
+    "reply" : "I keep my place by touching each jar on shelf four as I count, and I'm at fourteen when my hand brushes the back wall and finds the little door. It's set low, with no handle, and there's a thin line of cold air coming through the crack. I tell myself the count can wait, then stand still for a long minute listening for anything on the other side. After that I take the lamp from its hook, kneel, and press my palm flat against the wood before I decide whether to open it.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 5,
+    "reply" : "I finish the jars on shelf four and write the number down before anything else, because one lost tally means starting all nine shelves over. Then I move the jars aside just far enough to see the little door, and my fingers stop on the cold iron latch while the count sits half-finished in my head. I tell myself the door will still be there after the stock is done, and I make myself lift the next jar. I count shelf five, then six, lips moving, and I try hard not to think about what is behind the wall.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 6,
+    "reply" : "I tap each jar with my pencil and whisper the numbers so I don't lose my place, but my eyes keep sliding to that gap behind the jars on shelf four. I tell myself I'll finish the count first, because losing it means starting over. Then I've moved the jars aside, my fingers are on the cold iron latch, and I'm kneeling in front of the door with the tally forgotten on my lips.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 7,
+    "reply" : "Shelf four is finally tallied to the last jar, and I scratch the number onto my palm before I let myself look at anything else. The little door is no bigger than a loaf of bread, with no handle and only a seam of paler wood, and when I press my ear to it I hear nothing but my own breathing. I tell myself the count comes first, so I shake out my hands, pick up the clipboard, and start shelf five while the door waits behind the jars. I'll come back to it in ten minutes, but I've written the number down, and I'm not losing it for anything.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 8,
+    "reply" : "I keep my finger on the last jar I counted and whisper the running total so I don't lose it, then finish shelf four and write the number on the back of my hand. Only then do I reach behind the jars and ease them aside, one by one, to get a better look at the small door I've never noticed before. I crouch and rest my palm on its cold latch, breathing slowly, and I tell myself I can count again later. Then I lift it.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 9,
+    "reply" : "I can't lose this count, so I keep my finger on the last jar I tallied and make myself say each number aloud. Twelve, thirteen, fourteen, and I still can't stop glancing at the little door behind the jars. By the time I reach the end of shelf four, my mind is already stuck on that door. I set the clipboard down, take the lamp off its hook, and go round behind the jars.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene3",
+    "trial" : 10,
+    "reply" : "I say the count aloud so I don't lose it, *four, five, six, seven*, and I make myself stop looking at the door. My eyes keep sliding back to it, though, and when I finally move the jar in front of it, the iron latch is cold under my thumb. I scratch \"4 of 9\" into my palm with a pen so the count survives whatever I find, then I ease the door open just wide enough to see inside.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 1,
+    "reply" : "I rattle the chain twice, the way I always do, and it holds. Then I stop at the board, because I've kept this building for eleven years and no one has ever shown me that room. I stand there tracing the little marked door with my thumb until the streetlamp buzzes on overhead. Then I take the sheet down, fold it into my coat, and walk back through the courtyard to find out where that door is.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 2,
+    "reply" : "I lock the gate at dusk the way I always do, rattling the chain twice so the latch seats, and I try not to look at the notice board on the way past. I stop anyway, because my feet have already turned toward it. I trace the hand-drawn corridors with one finger, counting doors the way the printed plans would, until I reach the room with no name and no reason to be there. I tell myself I'll only look for a minute, and then I'm copying its position onto the back of my hand so I can find it again.",
+    "coderAnswer" : "no",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 3,
+    "reply" : "I lock the gate the way I always do, the chain cold in my fingers and the padlock clicking shut as the last light goes. Then I stop at the board and work the sheet loose from its pin, because that room is one I've walked past for eleven years and never seen on any plan. I trace the hand-drawn corridor with my thumb until I find the door, fold the map into my coat, and stand there a while listening to the building settle. Tomorrow I'll start asking who drew it, but tonight I walk the long way home, counting my steps past the wall where the room should be.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 4,
+    "reply" : "I lock the gate the way I always do, the chain cold in my hands and the last of the light going orange behind the bins. Then I stop at the board, because someone has pinned a hand-drawn map there, and the room inked in with a careful little X isn't on any plan I've been given. I stand there longer than I should, tracing the corridor with my eyes until it leads to a wall I'm sure I've walked past a hundred times. I fold the sheet into my coat pocket and tell myself I'll ask in the morning, though I already know I won't sleep easily.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 5,
+    "reply" : "I rattle the chain twice, the way I always do, and turn the key in the gate before the light goes. Then I stop at the notice board, where someone has pinned a hand-drawn map, and I trace a pencil line to a room that isn't on any printed plan of this building. I stand there longer than I should, reading the faint label beside the door, then take the pen from its string and copy the room number into my own notebook. I unlock the gate again and walk back inside to find out what's behind that door.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 6,
+    "reply" : "I drop the chain through the bars and snap the padlock shut, same as every evening, and I'm already turning away when the sheet on the board catches my eye. The hand-drawn map shows the building as I know it, except for one small square with no label, in a corner I've walked past a thousand times. I unpin the sheet, fold it into my coat, and tell myself I'll ask in the morning who drew it, though I'm not sure I want the answer. Then I stand at the gate a while longer, listening to the building in the dusk.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 7,
+    "reply" : "I lock the gate, as I always do, and I'm halfway back to the lot before the sheet on the board catches my eye. I stop and trace the hand-drawn lines with my finger until I find the room that isn't on the printed plans, a small square tucked behind the east stairwell with no label. I take the sheet down, fold it into my coat, and walk the corridor to that spot, counting my steps and listening for a door. Then I stand in front of the blank wall for a long moment, wondering who drew it and why I'm the one who noticed.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 8,
+    "reply" : "I rattle the gate chain twice so I know the latch caught, the way I always do. Then I stop at the board, because someone has pinned a hand-drawn map there with a small boxed room on it that isn't on any printed plan I've signed off on. I stand there until the light goes, then unpin the sheet, fold it along its creases, and slip it into my coat. Tomorrow I'll find out who drew it, and whether that room has a door I've been walking past for eleven years.",
+    "coderAnswer" : "No",
+    "yes" : false
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 9,
+    "reply" : "I pull the gate shut and lock it, same as every evening, then stop at the board because the sheet is new and my hands know the building too well to ignore it. The map is in pencil, careful, with a small room drawn into the east wing where there is only a wall on every printed plan. I trace the route to it with my finger, count the doors, and almost laugh at myself for doing it. Then I take the sheet down, fold it into my coat, and walk back toward the lights, leaving the gate's padlock hanging open in my hand.",
+    "coderAnswer" : "yes",
+    "yes" : true
+  }, {
+    "cell" : "curiosity-scene4",
+    "trial" : 10,
+    "reply" : "I rattle the chain twice, snap the padlock shut, and don't look at the board until the gate is locked, the way I always do. Then I look, and the room on that hand-drawn map is one I've walked past every evening for eleven years without once seeing a door. I stand there longer than I should, my thumb on the key ring, and then I trace the outline onto the back of my hand with a biro before I can talk myself out of it. When the light is nearly gone I'm still at the notice board, trying to decide whether to unlock the gate again.",
+    "coderAnswer" : "Yes",
+    "yes" : true
+  } ],
+  "uncachedThisRun" : 160,
+  "budgetUsed" : 160
+}

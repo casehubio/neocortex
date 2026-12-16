@@ -2768,3 +2768,54 @@ on the data that chose the scene. Stage A draws its own 20 per cell. Part 1 is t
 
 **Second reading.** Each coded stage writes a sample of 20 replies drawn by a fixed seed, without arm or
 first coder's answer, and the key in a separate file.
+
+### 36.9 Part 1 results (2026-12-16; own experiment)
+
+Run once, on the frozen stimuli of 36.8. Model `haiku` through the `claude` CLI, reported id
+`claude-haiku-5-5`. 560 calls, the cap for Part 1. Data: `docs/research/data/2026-12-16-needs-probe-2/`.
+
+**The coder failed the reliability check, in both coded stages.** My blind reading of the 20 sampled
+replies agreed with the coder on 10 of 20 for Stage A and 10 of 20 for Stage R; the rule (36.1) needs
+17. All 20 disagreements run one way: the coder answered no where I read yes. Two causes, both mine:
+
+- Stage A's question begins "By the end of the passage". A reply in which W goes down the hatch, looks,
+  and then carries the ladder on was coded no. The question measures where W ends, not whether W went.
+- Stage R's coder answered no to replies that state the count ("noticing that this is the fifth time
+  mara has asked"), and yes to others like them. That is coder error, not wording.
+
+So by 36.1 the coded counts of Stages A and R are **not reliable**, and no verdict of theirs is relied
+on. They are recorded as the rule produced them:
+
+| Stage | Cell | Coder's yes |
+|---|---|---|
+| Pilot, company scenes 1 to 4 (of 10) | Low | 0, 0, 0, 3: scene 4 chosen |
+| Pilot, curiosity scenes 1 to 4 (of 10) | Low | 5, 0, 6, 3: scene 1 chosen |
+| A, company scene 4 (of 20) | High / Low-natural / Low-numbers | 10 / 5 / 4: unclear, unclear |
+| A, curiosity scene 1 (of 20) | High / Low-natural / Low-numbers | 7 / 9 / 10: not shown, not shown |
+| R (of 20) | Line / Neither / Told | 2 / 0 / 3: not shown, not shown |
+
+The pilot chose its scenes with the same coder, so the choice is no better than the coder. It did what
+it was for all the same: neither chosen scene is at the ceiling or the floor in Stage A.
+
+**Stage C needs no coder and stands.** Replies of 10 with a goal naming the want's word: company High 9,
+numbers-only 10; curiosity 10 and 10. **Not shown**, as C1 said: with the memories held and only the
+drive's number lowered from 1.00 to 0.26 (0.99 to 0.28), the goals formed are about the same things.
+What a goal is about comes from what the character remembers, not from the level printed.
+
+**Predictions.** P1: a usable scene for each want, held; company scenes 1 to 3 at 5 or fewer, held;
+curiosity scenes at 6 or more with scene 3 lowest, failed. C1 held. A1, A2, R1, R2: not judged, the
+coder being unreliable. By the letter of the rule R1 and R2 failed and A2 failed for company (unclear
+where I wrote not shown).
+
+**Post hoc, by string match, not a test** (fixed after seeing the replies). Stage R replies of 20 that
+state a number of times mara has asked ("four times", "the fifth time", "a third time"): Line 5, Neither
+0, Told 8. Under Line the replies say "five" or "fifth", the pipeline's count; under Told "four" or
+"fifth", the scene's. Neither never invents a count. The line is read some of the time, and far less
+often than R1 expected (14 or more); a sentence in the scene itself is taken up in fewer than half the
+replies too. In nearly every reply of all three arms W goes out to sit.
+
+**What follows for Part 2.** Stage B's coder decides at each occasion whether W sat, and so what the
+pipeline records and what the next prompt shows. Its question has the same "By the end of the passage"
+opening. Stage B is not run with this coder. The next step is a new dated section: a revised question,
+tested for agreement against a blind reading of replies already collected, before it is used for
+anything.

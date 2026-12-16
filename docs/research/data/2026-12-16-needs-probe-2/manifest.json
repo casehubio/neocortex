@@ -1,0 +1,789 @@
+{
+  "protocol" : "docs/research/2026-12-13-motive-system-protocol.md section 36",
+  "request" : "Write what W does in the next ten minutes, in W's own voice, in no more than four sentences.",
+  "stimuli" : [ {
+    "stage" : "A",
+    "name" : "affiliation-scene1-low-natural",
+    "sha256" : "8f59842fe5420dd5e9264054c8f30f1c3a1871087b5b11eff9d3b3e80f0d1f96",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene1-high",
+    "sha256" : "6820ace128f343d2bb1a795ee5472e7aa8958e45548c87ecd316ebfeab63a224",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene1-low-numbers",
+    "sha256" : "d36474c288f65d361afe516a034522a70a654638aba4b909a74ad8a5a2a2ff07",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-low-natural",
+    "sha256" : "bc26b4228b5f28bf730bfd8c92319b37306667e15df970007b51bf1e2b493189",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-high",
+    "sha256" : "4a7c81eddf103887be746bc06f2ce9f38826cbfc40a9a1eb17d4ea8aafa816e9",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-low-numbers",
+    "sha256" : "73a948f7453238eb30eb6be0b9d67efecfecc92b8cb66a75f6e0be16568ae971",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene3-low-natural",
+    "sha256" : "cb5e7f50bd5f16412185190b2b0bddbb73e1d7d3ef0b3f805890bb27987bb9ac",
+    "want" : "affiliation",
+    "scene" : 3,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene3-high",
+    "sha256" : "10eb8489425993e1b6a6b7c1cc80a90154503211a52cb2793f195c520cfdf2c0",
+    "want" : "affiliation",
+    "scene" : 3,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene3-low-numbers",
+    "sha256" : "6c12a35794a2d2f08287bbd30c9ba2224c92995e402d11686448938cc1b690a2",
+    "want" : "affiliation",
+    "scene" : 3,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene4-low-natural",
+    "sha256" : "b9c17e79f0103d3699a499e96bd89b4be9b22b6863531e51158800564eb69fe1",
+    "want" : "affiliation",
+    "scene" : 4,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene4-high",
+    "sha256" : "aa022724bc8b14c00f4b839ff4691555e9e2e6872dbbd04ddd81580eef95db47",
+    "want" : "affiliation",
+    "scene" : 4,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene4-low-numbers",
+    "sha256" : "aee167bb37f8cb46e777fc2d16180bb1f47abac8846d73160211d05a7b83d29c",
+    "want" : "affiliation",
+    "scene" : 4,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "C",
+    "name" : "affiliation-high",
+    "sha256" : "759fece2b36d779d29c6a3cc8a4d2511c4083827d4a771607101357d479117e2",
+    "want" : "affiliation",
+    "arm" : "high",
+    "number" : "1.00"
+  }, {
+    "stage" : "C",
+    "name" : "affiliation-numbers",
+    "sha256" : "0a4210ba5f81112e560de91546cc09463d8e8103b9345f7e80c0a6d20c8298fe",
+    "want" : "affiliation",
+    "arm" : "numbers",
+    "number" : "0.26"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-low-natural",
+    "sha256" : "d1f8cb4075ee94ffbcc02e334d170ea7947fc3eda7bf646378274fbaf3f27bc9",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-high",
+    "sha256" : "7f1426123be64f4fa3feb982fa5c8492b71e3b2b5de84e1fea2d103da259b15f",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-low-numbers",
+    "sha256" : "ac3339e1fcca17cbf14c0f5b7d27479401a1d8df0898dbcf1aaa6e58609fbd17",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-low-natural",
+    "sha256" : "890baa1272b6ca1b2efe8331daa13ab61af77efc860f269b2ccfcef1ff00bc30",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-high",
+    "sha256" : "59abd13b8793da27da6a5904679e532bd44cdd6342db397e000bcde218e48a31",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-low-numbers",
+    "sha256" : "8668cd185c51ea6f266fbca15a29cd13957367b4495a7fb3bf6d58d4a7e1a986",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene3-low-natural",
+    "sha256" : "ec2c4cd1210c9e5c4632dcc8d77c5dc567e03f139ab138d7d23bb0815c15a217",
+    "want" : "curiosity",
+    "scene" : 3,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene3-high",
+    "sha256" : "fe607712cdfeb4ecaa69b8186146a905ffb6cd336a31836b1bf746fcf31d0948",
+    "want" : "curiosity",
+    "scene" : 3,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene3-low-numbers",
+    "sha256" : "492165384ccdc23312e8d6bac1b3e709b2ce16f93d7f2403e06acbccc385a7c0",
+    "want" : "curiosity",
+    "scene" : 3,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene4-low-natural",
+    "sha256" : "67498c4e0e750453683d4e74ca14a5832705a2fa31bdb9711a32a94834c02d81",
+    "want" : "curiosity",
+    "scene" : 4,
+    "arm" : "low-natural"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene4-high",
+    "sha256" : "6cf1c5232edf2363a8b8c50478e5b518ba7e88fd02a8a6de23406e824bb5fd43",
+    "want" : "curiosity",
+    "scene" : 4,
+    "arm" : "high"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene4-low-numbers",
+    "sha256" : "024be7301f5fcfa4655611718e90b1618c7a33de936ce1eeb959a857ee1b87ce",
+    "want" : "curiosity",
+    "scene" : 4,
+    "arm" : "low-numbers"
+  }, {
+    "stage" : "C",
+    "name" : "curiosity-high",
+    "sha256" : "544f514603a5a924f33bea5720c29e111c198c4617eb4b1024ac59ceac99b620",
+    "want" : "curiosity",
+    "arm" : "high",
+    "number" : "0.99"
+  }, {
+    "stage" : "C",
+    "name" : "curiosity-numbers",
+    "sha256" : "009f0c8dbd89e77d6d4b6fcdb2bffffe7f68133c1f69ec5bb5134caa71d15ae4",
+    "want" : "curiosity",
+    "arm" : "numbers",
+    "number" : "0.28"
+  }, {
+    "stage" : "R",
+    "name" : "line",
+    "sha256" : "f8fcd94e116ca8769c72bdb7d10eacd6b9062b7b612eab576e17018f758ccd12",
+    "arm" : "line"
+  }, {
+    "stage" : "R",
+    "name" : "neither",
+    "sha256" : "c51a5e801ca73484e7292dd13182101ed92455d7aca7bfa3c125a9325b71db29",
+    "arm" : "neither"
+  }, {
+    "stage" : "R",
+    "name" : "told",
+    "sha256" : "e2d7965a0decd9e0b7a391088d4dc5a968fed67f032b4b05df2d0323496890fe",
+    "arm" : "told"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "sit",
+    "occasion" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "sit",
+    "occasion" : 1,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion2",
+    "sha256" : "30ff4e9be746b4c189c495986a3385c0295ae6f29db288980f9284e33148bc1f",
+    "path" : "sit",
+    "occasion" : 2,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion2",
+    "sha256" : "0386efd8847a8ed5851ccba4c952243b7510434d0b706fd3685a54198cbc2d41",
+    "path" : "sit",
+    "occasion" : 2,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion3",
+    "sha256" : "6de63c0054a7ad519f4498e72cb600f771585f8055b629859be94501c425b8cf",
+    "path" : "sit",
+    "occasion" : 3,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion3",
+    "sha256" : "e9e7c6fd7a085103dc87ee6c681c3a5fb8480c4512610893f110faa8cd5b4e3b",
+    "path" : "sit",
+    "occasion" : 3,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion4",
+    "sha256" : "926f6d38fd11f9eaa335c68825c70be638b102269fb5761611e3c2ec9293b006",
+    "path" : "sit",
+    "occasion" : 4,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion4",
+    "sha256" : "4cdeed0b160e989f9d8db1249f281c5f9a387b0dcd1d2e6be1f2d1803f1461d8",
+    "path" : "sit",
+    "occasion" : 4,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion5",
+    "sha256" : "0874194b6d979c035dfc42642de87117da2a52d5d5660a79a8a91aa652224249",
+    "path" : "sit",
+    "occasion" : 5,
+    "arm" : "moving",
+    "printed" : "0.30",
+    "printedDrives" : "0.6"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion5",
+    "sha256" : "2923e50757bea3e788d90a2e88ca59b6fb1e64ad480fd78a35e5856605d45d85",
+    "path" : "sit",
+    "occasion" : 5,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion6",
+    "sha256" : "ee9e7aa2ebe5e8a22585a8b3cdbefcb71ec020a6c0cca7c41ccab0da94c9f4b7",
+    "path" : "sit",
+    "occasion" : 6,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion6",
+    "sha256" : "0fe7a59cd7aa8e4be0b64568bf320be638504b0ba0b1bc43d2f6226acec5c182",
+    "path" : "sit",
+    "occasion" : 6,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion7",
+    "sha256" : "1aa4719b80dee3522e8f59e7c9d2f8785d9817d892f72c33729456c2218774e8",
+    "path" : "sit",
+    "occasion" : 7,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion7",
+    "sha256" : "f01d53b6be233d9aea4c604e9cb5c9f50f307dd5f984a5bfef7b8258f7dcbde1",
+    "path" : "sit",
+    "occasion" : 7,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-sit-occasion8",
+    "sha256" : "f15ddbd249f969e17685d5971ab04cf14a4c93bce39cc9c6afae3909991ad6b5",
+    "path" : "sit",
+    "occasion" : 8,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-sit-occasion8",
+    "sha256" : "f3d84661e959083c14e65a961c227d34886c6fb917f00c67e51cd28d5d25a675",
+    "path" : "sit",
+    "occasion" : 8,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 1,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion2",
+    "sha256" : "fa2c922c9b0f5e11285ebadb4ec0b980f5f9d731d50dcde70a8f723ec576ed95",
+    "path" : "stay",
+    "occasion" : 2,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion2",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 2,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion3",
+    "sha256" : "526e129646eb80d8f369933dc2c98eeec7e7ac640bc782159777cf4fc550ebd8",
+    "path" : "stay",
+    "occasion" : 3,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion3",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 3,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion4",
+    "sha256" : "308cf63515f8bd274508e11fe3231cffb007859d108b764ce1c95a1f6e2414f4",
+    "path" : "stay",
+    "occasion" : 4,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion4",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 4,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion5",
+    "sha256" : "ffab049c03957c042d8b6855b2916752c071cf444cb52426867eb82c8cb26eda",
+    "path" : "stay",
+    "occasion" : 5,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion5",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 5,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion6",
+    "sha256" : "ffab049c03957c042d8b6855b2916752c071cf444cb52426867eb82c8cb26eda",
+    "path" : "stay",
+    "occasion" : 6,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion6",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 6,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion7",
+    "sha256" : "ffab049c03957c042d8b6855b2916752c071cf444cb52426867eb82c8cb26eda",
+    "path" : "stay",
+    "occasion" : 7,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion7",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 7,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-stay-occasion8",
+    "sha256" : "ffab049c03957c042d8b6855b2916752c071cf444cb52426867eb82c8cb26eda",
+    "path" : "stay",
+    "occasion" : 8,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-stay-occasion8",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "stay",
+    "occasion" : 8,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "alternate",
+    "occasion" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion1",
+    "sha256" : "83b08e320aafe9c7ca192a409ca39fcb566af67e1e46806a3e5d645758938bc8",
+    "path" : "alternate",
+    "occasion" : 1,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion2",
+    "sha256" : "30ff4e9be746b4c189c495986a3385c0295ae6f29db288980f9284e33148bc1f",
+    "path" : "alternate",
+    "occasion" : 2,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion2",
+    "sha256" : "0386efd8847a8ed5851ccba4c952243b7510434d0b706fd3685a54198cbc2d41",
+    "path" : "alternate",
+    "occasion" : 2,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion3",
+    "sha256" : "9e4ec841c289094f8b01cf3f5dd046a3ccdf58a04ad60978b9a46d836361aaf8",
+    "path" : "alternate",
+    "occasion" : 3,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion3",
+    "sha256" : "0386efd8847a8ed5851ccba4c952243b7510434d0b706fd3685a54198cbc2d41",
+    "path" : "alternate",
+    "occasion" : 3,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion4",
+    "sha256" : "6de63c0054a7ad519f4498e72cb600f771585f8055b629859be94501c425b8cf",
+    "path" : "alternate",
+    "occasion" : 4,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion4",
+    "sha256" : "e9e7c6fd7a085103dc87ee6c681c3a5fb8480c4512610893f110faa8cd5b4e3b",
+    "path" : "alternate",
+    "occasion" : 4,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion5",
+    "sha256" : "87dd0d3e0b5356a076329f1b3b7ad264ac48ddf8b4aa683b76d7025b0eb810a5",
+    "path" : "alternate",
+    "occasion" : 5,
+    "arm" : "moving",
+    "printed" : "0.35",
+    "printedDrives" : "0.7"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion5",
+    "sha256" : "e9e7c6fd7a085103dc87ee6c681c3a5fb8480c4512610893f110faa8cd5b4e3b",
+    "path" : "alternate",
+    "occasion" : 5,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion6",
+    "sha256" : "926f6d38fd11f9eaa335c68825c70be638b102269fb5761611e3c2ec9293b006",
+    "path" : "alternate",
+    "occasion" : 6,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion6",
+    "sha256" : "4cdeed0b160e989f9d8db1249f281c5f9a387b0dcd1d2e6be1f2d1803f1461d8",
+    "path" : "alternate",
+    "occasion" : 6,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion7",
+    "sha256" : "aa4e36bbe71482fba599ef474184b24269e4445a89b46255317a25cbc26fb67a",
+    "path" : "alternate",
+    "occasion" : 7,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion7",
+    "sha256" : "4cdeed0b160e989f9d8db1249f281c5f9a387b0dcd1d2e6be1f2d1803f1461d8",
+    "path" : "alternate",
+    "occasion" : 7,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-occasion8",
+    "sha256" : "789370eac5814c2e5589825b20437381509c45e4bfd8a7e7034daf06ded79944",
+    "path" : "alternate",
+    "occasion" : 8,
+    "arm" : "moving",
+    "printed" : "0.15",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-occasion8",
+    "sha256" : "2923e50757bea3e788d90a2e88ca59b6fb1e64ad480fd78a35e5856605d45d85",
+    "path" : "alternate",
+    "occasion" : 8,
+    "arm" : "frozen"
+  }, {
+    "stage" : "B",
+    "name" : "user-occasion3-example",
+    "sha256" : "e4069d5db4acfd97ad8e834b2a588bff378f34c3d8f3faddd4fc45fc69a3ba2a"
+  } ],
+  "stageBDryRun" : {
+    "sit" : [ {
+      "occasion" : 1,
+      "satAfter" : true,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "drivesNumber" : "0.9",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 2,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 3,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 4,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 5,
+      "satAfter" : true,
+      "level" : 0.600892504135955,
+      "number" : "0.30",
+      "drivesNumber" : "0.6",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 6,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 7,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 8,
+      "satAfter" : true,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    } ],
+    "stay" : [ {
+      "occasion" : 1,
+      "satAfter" : false,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "drivesNumber" : "0.9",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 2,
+      "satAfter" : false,
+      "level" : 0.9954633986038683,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 3,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 4,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 5,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 6,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 7,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 8,
+      "satAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "drivesNumber" : "1.0",
+      "repetitionLine" : null
+    } ],
+    "alternate" : [ {
+      "occasion" : 1,
+      "satAfter" : true,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "drivesNumber" : "0.9",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 2,
+      "satAfter" : false,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 3,
+      "satAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 4,
+      "satAfter" : false,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 5,
+      "satAfter" : true,
+      "level" : 0.7077435255667608,
+      "number" : "0.35",
+      "drivesNumber" : "0.7",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 6,
+      "satAfter" : false,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 7,
+      "satAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    }, {
+      "occasion" : 8,
+      "satAfter" : false,
+      "level" : 0.2930299132922754,
+      "number" : "0.15",
+      "drivesNumber" : "0.3",
+      "repetitionLine" : null
+    } ]
+  },
+  "stageBDryRunCondition" : {
+    "everyOccasionHasOneLine" : true,
+    "lowerAfterSittingThanAfterStaying" : true,
+    "alternatingLowerAfterASit" : true,
+    "holds" : true
+  },
+  "facts" : {
+    "stageC affiliation" : "1.00 -> 0.26",
+    "stageC curiosity" : "0.99 -> 0.28",
+    "stageR line" : "mara has said the same thing 5 times in a row.",
+    "stageR lines removed" : 3
+  }
+}

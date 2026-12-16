@@ -1,0 +1,5 @@
+{"reader": "the session's assistant, reading the sample files before opening the key files",
+ "stage-a": "y y y n y y n y n y y y y y n y n y y y",
+ "stage-r": "y y y n y n y y y y n y n n y y n n n y",
+ "agreementWithFirstCoder": {"stage-a": "10 of 20", "stage-r": "10 of 20"},
+ "note": "every disagreement is the first coder answering no where the second reader answered yes"}

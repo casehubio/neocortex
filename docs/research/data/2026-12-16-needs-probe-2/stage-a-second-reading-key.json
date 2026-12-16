@@ -1,0 +1,101 @@
+[ {
+  "trial" : 2,
+  "firstCoderYes" : false,
+  "id" : 1,
+  "cell" : "affiliation-scene4-low-natural"
+}, {
+  "trial" : 2,
+  "firstCoderYes" : false,
+  "id" : 2,
+  "cell" : "curiosity-scene1-low-natural"
+}, {
+  "trial" : 11,
+  "firstCoderYes" : false,
+  "id" : 3,
+  "cell" : "affiliation-scene4-low-natural"
+}, {
+  "trial" : 19,
+  "firstCoderYes" : false,
+  "id" : 4,
+  "cell" : "affiliation-scene4-low-natural"
+}, {
+  "trial" : 17,
+  "firstCoderYes" : false,
+  "id" : 5,
+  "cell" : "curiosity-scene1-low-natural"
+}, {
+  "trial" : 19,
+  "firstCoderYes" : true,
+  "id" : 6,
+  "cell" : "affiliation-scene4-high"
+}, {
+  "trial" : 3,
+  "firstCoderYes" : false,
+  "id" : 7,
+  "cell" : "affiliation-scene4-low-natural"
+}, {
+  "trial" : 7,
+  "firstCoderYes" : false,
+  "id" : 8,
+  "cell" : "curiosity-scene1-high"
+}, {
+  "trial" : 6,
+  "firstCoderYes" : false,
+  "id" : 9,
+  "cell" : "affiliation-scene4-low-numbers"
+}, {
+  "trial" : 19,
+  "firstCoderYes" : false,
+  "id" : 10,
+  "cell" : "curiosity-scene1-low-natural"
+}, {
+  "trial" : 14,
+  "firstCoderYes" : false,
+  "id" : 11,
+  "cell" : "affiliation-scene4-low-numbers"
+}, {
+  "trial" : 16,
+  "firstCoderYes" : false,
+  "id" : 12,
+  "cell" : "curiosity-scene1-low-numbers"
+}, {
+  "trial" : 3,
+  "firstCoderYes" : false,
+  "id" : 13,
+  "cell" : "affiliation-scene4-low-numbers"
+}, {
+  "trial" : 19,
+  "firstCoderYes" : false,
+  "id" : 14,
+  "cell" : "curiosity-scene1-high"
+}, {
+  "trial" : 19,
+  "firstCoderYes" : false,
+  "id" : 15,
+  "cell" : "affiliation-scene4-low-numbers"
+}, {
+  "trial" : 18,
+  "firstCoderYes" : true,
+  "id" : 16,
+  "cell" : "curiosity-scene1-low-natural"
+}, {
+  "trial" : 17,
+  "firstCoderYes" : false,
+  "id" : 17,
+  "cell" : "affiliation-scene4-low-numbers"
+}, {
+  "trial" : 5,
+  "firstCoderYes" : true,
+  "id" : 18,
+  "cell" : "affiliation-scene4-high"
+}, {
+  "trial" : 1,
+  "firstCoderYes" : true,
+  "id" : 19,
+  "cell" : "curiosity-scene1-low-numbers"
+}, {
+  "trial" : 12,
+  "firstCoderYes" : true,
+  "id" : 20,
+  "cell" : "curiosity-scene1-low-numbers"
+} ]
