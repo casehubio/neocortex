@@ -70,7 +70,7 @@ public class LlmDeductiveGoalFormationStrategy implements DeductiveGoalFormation
     }
 
     private List<DeductiveGoalProposal> parseResponse(String response) throws Exception {
-        var root = MAPPER.readTree(response);
+        var root = MAPPER.readTree(io.casehub.neocortex.cognition.core.ReplyJson.array(response));
         if (!root.isArray()) return List.of();
 
         List<DeductiveGoalProposal> proposals = new ArrayList<>();

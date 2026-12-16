@@ -249,7 +249,7 @@ public class LlmReflectionSynthesizer implements ReflectionSynthesizer {
                                          Map<String, TrajectoryOutcome> trajectoryOutcomeIndex) {
         JsonNode root;
         try {
-            root = MAPPER.readTree(json);
+            root = MAPPER.readTree(io.casehub.neocortex.cognition.core.ReplyJson.object(json));
         } catch (JsonProcessingException e) {
             LOG.warning("Malformed JSON from LLM reflection synthesis: " + e.getMessage());
             return List.of();

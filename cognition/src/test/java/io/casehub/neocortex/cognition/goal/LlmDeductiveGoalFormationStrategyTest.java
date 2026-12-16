@@ -114,6 +114,33 @@ class LlmDeductiveGoalFormationStrategyTest {
         assertThat(strategy.propose(contextWithDrives())).isEmpty();
     }
 
+    /** Seen with a real model on 2026-12-16 (protocol section 34.3): 19 of 40 replies came inside a code fence. */
+    @Test
+    void readsAReplyWrappedInACodeFence() {
+        var strategy = stubStrategy("```json\n[{\"goalName\":\"reconnect-with-mara\",\"description\":\"d\",\"reasoning\":\"r\","
+                                    + "\"driveContributions\":{\"AFFILIATION\":0.9}}]\n```");
+        var proposals = strategy.propose(contextWithDrives());
+        assertThat(proposals).hasSize(1);
+        assertThat(proposals.get(0).goalName()).isEqualTo("reconnect-with-mara");
+        assertThat(proposals.get(0).driveContributions()).containsEntry(DriveAxis.AFFILIATION, 0.9);
+    }
+
+    @Test
+    void readsAReplyWithWordsAroundTheList() {
+        var strategy = stubStrategy("Here are the goals:\n[{\"goalName\":\"g\",\"description\":\"d\",\"reasoning\":\"r\"}]\nThat is all.");
+        assertThat(strategy.propose(contextWithDrives())).extracting(DeductiveGoalProposal::goalName).containsExactly("g");
+    }
+
+    /** Also seen on 2026-12-16: a contribution given as null. It is left out; the goal is kept. */
+    @Test
+    void aNullContributionIsLeftOutAndTheGoalKept() {
+        var strategy = stubStrategy("[{\"goalName\":\"g\",\"description\":\"d\",\"reasoning\":\"r\","
+                                    + "\"driveContributions\":{\"AFFILIATION\":null,\"CURIOSITY\":0.4}}]");
+        var proposals = strategy.propose(contextWithDrives());
+        assertThat(proposals).hasSize(1);
+        assertThat(proposals.get(0).driveContributions()).containsOnlyKeys(DriveAxis.CURIOSITY);
+    }
+
     @Test
     void noOpReturnsEmpty() {
         var strategy = new NoOpDeductiveGoalFormationStrategy();

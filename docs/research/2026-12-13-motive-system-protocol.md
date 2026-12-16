@@ -2564,3 +2564,20 @@ A second probe would need: scenes where the easy reply and the want pull apart; 
 separate occasions, with the time said; contact recorded from what W did, not from a yes/no about an
 offer; a goal-content measure fixed beforehand; and an arm without the repetition line. That is a new
 dated section with predictions, and a new go-ahead.
+
+### 35.5 The fenced-reply defect of 34.3, fixed (2026-12-16; engineering)
+
+`ReplyJson` (cognition, `core`) takes a reply from its first opening bracket to its last closing one.
+`LlmDeductiveGoalFormationStrategy#parseResponse` now reads through `ReplyJson.array`. The same defect was
+read in `LlmReflectionSynthesizer#parseResponse` (the whole reply handed to the JSON reader) and is fixed
+there with `ReplyJson.object`. The other reply parsers of the cognition module already cut the reply to
+its brackets or strip a fence. `FindingParser` (world review) has the same defect and was left: it is in
+the generation area another session is working on.
+
+Tests written first and seen red against the shipped code: a fenced reply and a reply with words round it,
+for goal formation and for reflection (4 red). A null drive contribution, also seen on 2026-12-16, already
+left the goal standing; a test now holds that. Counts (mine): cognition 2435 tests, 0 failures, 81
+skipped; cognition-longitudinal 279, 0, 49 skipped; cognitive-runtime 144, 0.
+
+The same first-bracket-to-last-bracket rule, applied by script to the 40 saved Stage C replies, reads all
+40 (one is an empty list). That was a script over the saved file, not the Java parser.
