@@ -28,7 +28,9 @@ final class NeedsProbe2 {
     static final Path STIMULI = ROOT.resolve("stimuli");
     static final Path RESULTS = ROOT.resolve("results");
     static final Path MANIFEST = STIMULI.resolve("manifest.json");
-    static final int BUDGET = 730, N = 20, PILOT_N = 10, PAIRS_B = 5, OCCASIONS = 8;
+    /** 730 in 36.7; raised to 780 for Stage B in section 38. */
+    static final int BUDGET = 780;
+    static final int N = 20, PILOT_N = 10, PAIRS_B = 5, OCCASIONS = 8;
     /** Seed of the sample drawn for the second reading (36.1). */
     static final long SECOND_READING_SEED = 20261216L;
 

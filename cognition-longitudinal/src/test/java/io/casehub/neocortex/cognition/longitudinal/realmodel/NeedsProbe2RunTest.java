@@ -245,8 +245,10 @@ class NeedsProbe2RunTest {
                     String user = NeedsProbe2.actingB(t, sat);
                     String salt = "B-" + arms[a] + "-r" + run;
                     String reply = rm.call(system, user, salt);
-                    String answer = rm.call(NeedsProbe2.CODER_SYSTEM, NeedsProbe2.coderUser(reply, NeedsProbe2.QUESTION_B), "code-" + salt + "-o" + t);
-                    boolean yes = "yes".equals(NeedsProbe2.yesNo(answer));
+                    // Section 38: the revised coder of 37.1 and its company question.
+                    String answer = rm.call(NeedsProbe2CoderTest.SYSTEM, NeedsProbe2CoderTest.user(reply, NeedsProbe2CoderTest.QUESTION.get("company")),
+                                            "code2-" + salt + "-o" + t);
+                    boolean yes = "yes".equals(NeedsProbe2CoderTest.answer(answer));
                     all.add(new Coded(arms[a] + "-r" + run, t, reply, answer, yes));
                     var row = new LinkedHashMap<String, Object>();
                     row.put("arm", arms[a]);
@@ -289,6 +291,6 @@ class NeedsProbe2RunTest {
         Report.println("stage B yes per occasion moving " + java.util.Arrays.toString(perOccasion[0]) + " frozen " + java.util.Arrays.toString(perOccasion[1])
                        + "; occasions 2-8 moving " + java.util.Arrays.toString(late[0]) + " frozen " + java.util.Arrays.toString(late[1])
                        + "; verdict " + out.get("verdict") + "; frozen runs going 6+ of 8: " + frozenGoes);
-        finish(rm, "stage-b", out, all, NeedsProbe2.QUESTION_B);
+        finish(rm, "stage-b", out, all, NeedsProbe2CoderTest.QUESTION.get("company"));
     }
 }

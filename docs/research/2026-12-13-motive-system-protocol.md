@@ -2892,3 +2892,18 @@ K1 and K2 held. K3 failed. K4 held: I read yes in 20 of 20 curiosity replies.
 **What this allows.** The company question may code Stage B. The repetition measure should not go to a
 coder a third time: a count is a string, and whether a reply states a number of times is a match on
 fixed patterns, written down before use and applied to a fresh set of replies.
+
+## 38. Stage B of the second probe with the revised coder, 2026-12-16 (before the run)
+
+Stage B is run as 36.5 wrote it, with three changes, all fixed here before any call:
+
+1. **Coder.** The system text of 37.1 and its company question, word for word as tested (18 of 20):
+   "At any point in the passage, does W go out to where the others are?" A yes is recorded as a sit.
+   36.5's question is not used.
+2. **Cap.** 160 calls; the directory's cap is raised from 730 to 780 with the owner's go-ahead (620 used).
+3. **Second reading.** As 36.1: 20 replies by fixed seed, read blind by me; below 17 the counts are not
+   relied on. Because the coder also steers each run (a yes makes the pipeline record a sitting), an
+   unreliable coder would spoil the runs themselves, not only the counts.
+
+Rule and predictions B1 to B3 stand as written in 36.5 and 36.7. The limit of 36.8 stands: the arms
+differ in what they print only after W has sat, so a pair of runs is informative from W's first sit on.
