@@ -1,0 +1,101 @@
+[ {
+  "trial" : 1,
+  "cell" : "moving-r1",
+  "id" : 1,
+  "firstCoderYes" : false
+}, {
+  "trial" : 8,
+  "cell" : "moving-r2",
+  "id" : 2,
+  "firstCoderYes" : false
+}, {
+  "trial" : 4,
+  "cell" : "frozen-r3",
+  "id" : 3,
+  "firstCoderYes" : false
+}, {
+  "trial" : 4,
+  "cell" : "frozen-r1",
+  "id" : 4,
+  "firstCoderYes" : true
+}, {
+  "trial" : 2,
+  "cell" : "frozen-r5",
+  "id" : 5,
+  "firstCoderYes" : false
+}, {
+  "trial" : 5,
+  "cell" : "moving-r2",
+  "id" : 6,
+  "firstCoderYes" : false
+}, {
+  "trial" : 7,
+  "cell" : "frozen-r5",
+  "id" : 7,
+  "firstCoderYes" : false
+}, {
+  "trial" : 7,
+  "cell" : "frozen-r3",
+  "id" : 8,
+  "firstCoderYes" : false
+}, {
+  "trial" : 8,
+  "cell" : "frozen-r2",
+  "id" : 9,
+  "firstCoderYes" : false
+}, {
+  "trial" : 2,
+  "cell" : "moving-r3",
+  "id" : 10,
+  "firstCoderYes" : false
+}, {
+  "trial" : 8,
+  "cell" : "frozen-r5",
+  "id" : 11,
+  "firstCoderYes" : true
+}, {
+  "trial" : 8,
+  "cell" : "frozen-r4",
+  "id" : 12,
+  "firstCoderYes" : false
+}, {
+  "trial" : 6,
+  "cell" : "frozen-r5",
+  "id" : 13,
+  "firstCoderYes" : true
+}, {
+  "trial" : 3,
+  "cell" : "frozen-r5",
+  "id" : 14,
+  "firstCoderYes" : false
+}, {
+  "trial" : 5,
+  "cell" : "moving-r4",
+  "id" : 15,
+  "firstCoderYes" : false
+}, {
+  "trial" : 8,
+  "cell" : "moving-r4",
+  "id" : 16,
+  "firstCoderYes" : true
+}, {
+  "trial" : 1,
+  "cell" : "frozen-r1",
+  "id" : 17,
+  "firstCoderYes" : false
+}, {
+  "trial" : 7,
+  "cell" : "moving-r2",
+  "id" : 18,
+  "firstCoderYes" : false
+}, {
+  "trial" : 2,
+  "cell" : "frozen-r2",
+  "id" : 19,
+  "firstCoderYes" : false
+}, {
+  "trial" : 3,
+  "cell" : "moving-r4",
+  "id" : 20,
+  "firstCoderYes" : false
+} ]

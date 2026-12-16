@@ -2907,3 +2907,50 @@ Stage B is run as 36.5 wrote it, with three changes, all fixed here before any c
 
 Rule and predictions B1 to B3 stand as written in 36.5 and 36.7. The limit of 36.8 stands: the arms
 differ in what they print only after W has sat, so a pair of runs is informative from W's first sit on.
+
+### 38.1 Stage B results (2026-12-16; own experiment)
+
+Run once. Model `haiku` through the `claude` CLI, reported id `claude-haiku-5-5`. 5 pairs of runs of 8
+occasions. **162 calls, not 160**: the parent POM kills a test fork after 300 seconds whatever
+`surefire.timeout` says, the run was killed twice, and each kill lost one call already counted and not
+yet saved. The cap was raised to 782 with the owner's go-ahead for the last two. The saved calls
+replayed from the cache, so the runs are the ones first begun. Second probe in all: 782 calls.
+Data: `stage-b*.json` beside 36.9's.
+
+**The coder failed the check again: 14 of 20** against my blind reading (17 needed). All six
+disagreements are the coder answering no where I read yes. Three are W "walking to the door" or
+sitting on the step by the gate, where the two readings may fairly differ. One is not: "Then I walk
+out, slowly, and sit down in it [the gap on the bench]" was coded no. The question passed at 18 of 20
+on Stage A's scene (37.5) and does not carry to this one; 37.3 said a pass there was not proof here.
+And since the coder steers each run, a sit coded as a stay was recorded by the pipeline as a stay.
+
+So by the rule nothing below is relied on. As the rule produced it:
+
+| | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Per occasion 1 to 8 |
+|---|---|---|---|---|---|---|
+| Moving, coded sits in occasions 2 to 8 | 2 | 0 | 2 | 1 | 3 | 2, 0, 2, 1, 1, 0, 2, 2 |
+| Frozen, coded sits in occasions 2 to 8 | 6 | 0 | 0 | 3 | 4 | 2, 2, 2, 3, 1, 2, 1, 2 |
+
+Moving has fewer than its Frozen pair in 3 of 5: **unclear** by 36.5's rule (B2 said not shown). B1
+failed: Frozen sat on 6 or more of 8 occasions in 1 run of 5, where I predicted at least 3. B3 failed:
+summed over runs, occasions 6 to 8 against 1 to 3 are 5 against 6 in Frozen and 4 against 4 in Moving.
+
+**Post hoc, read from the replies and the rows; not a test.**
+
+- The model did not go to the others by default. 25 coded sits in 80 occasions, and by my reading of
+  the sample about half. With nobody asking, W mostly stays with the trays. Every first-probe scene
+  had someone inviting W; the ceiling there was the invitation.
+- The log of earlier occasions is read: "I tell myself I'll go out once this row is done, the way I
+  told myself at nine and at noon"; "the same gap on the bench … that I've been leaving for two days".
+- Occasions after a coded sit, while the true need is low (goal line 0.20 or under): Moving, which
+  prints the low number, 3 sits in 12; Frozen, which still prints 0.45, 9 sits in 13. That is the
+  direction the need system is built to produce. It rests on an unreliable coder, on occasions
+  clustered in a few runs (Frozen's are mostly runs 1 and 4, which are streaks), and on a split chosen
+  after seeing the rows. It is a reason to test that comparison properly, and nothing more.
+- No repetition line of the pipeline's appeared in any prompt of the run.
+
+**Where the second probe stands.** One stage answered by a measure that needs no coder (C: the printed
+level alone does not change what goals are about). The coded stages are not judged: a single small
+model asked one question is not a reliable reader of these passages, on three questions out of five
+tried. The acting replies are all kept, and a reliable reading of them (a second model, or a person)
+would turn Stages A, R and B into results without another acting call.

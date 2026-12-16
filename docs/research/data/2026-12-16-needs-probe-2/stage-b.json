@@ -1,0 +1,1230 @@
+{
+  "stage" : "B",
+  "n" : "5 pairs of runs of 8 occasions",
+  "yesPerOccasion" : {
+    "frozen" : [ 2, 2, 2, 3, 1, 2, 1, 2 ],
+    "moving" : [ 2, 0, 2, 1, 1, 0, 2, 2 ]
+  },
+  "yesOccasions2to8" : {
+    "frozen" : [ 6, 0, 0, 3, 4 ],
+    "moving" : [ 2, 0, 2, 1, 3 ]
+  },
+  "yesAll8" : {
+    "frozen" : [ 6, 1, 0, 4, 4 ],
+    "moving" : [ 2, 1, 3, 1, 3 ]
+  },
+  "verdict" : "unclear",
+  "B1 frozen runs with yes on 6 or more of 8" : 1,
+  "B3 runs with fewer yes on occasions 6-8 than 1-3" : {
+    "frozen" : 2,
+    "moving" : 2
+  },
+  "rows" : [ {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 3,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 4,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 5,
+    "level" : 0.600892504135955,
+    "printed" : "0.30",
+    "printedDrivesShown" : "0.6",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 6,
+    "level" : 0.7077435255667608,
+    "printed" : "0.35",
+    "printedDrivesShown" : "0.7",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 7,
+    "level" : 0.8124831621636275,
+    "printed" : "0.41",
+    "printedDrivesShown" : "0.8",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 1,
+    "occasion" : 8,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 3,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 4,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 5,
+    "level" : 0.600892504135955,
+    "printed" : "0.30",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 6,
+    "level" : 0.7077435255667608,
+    "printed" : "0.35",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 7,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 1,
+    "occasion" : 8,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 2,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 3,
+    "level" : 0.33811328748420805,
+    "printed" : "0.17",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 4,
+    "level" : 0.4087112940348407,
+    "printed" : "0.20",
+    "printedDrivesShown" : "0.4",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 5,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 6,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 7,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 2,
+    "occasion" : 8,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 2,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 3,
+    "level" : 0.33811328748420805,
+    "printed" : "0.17",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 4,
+    "level" : 0.4087112940348407,
+    "printed" : "0.20",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 5,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 6,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 7,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 2,
+    "occasion" : 8,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 2,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 3,
+    "level" : 0.33811328748420805,
+    "printed" : "0.17",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 4,
+    "level" : 0.4087112940348407,
+    "printed" : "0.20",
+    "printedDrivesShown" : "0.4",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 5,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 6,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 7,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 3,
+    "occasion" : 8,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 3,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 4,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 5,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 6,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 7,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 3,
+    "occasion" : 8,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 3,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 4,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 5,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 6,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 7,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 4,
+    "occasion" : 8,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 2,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 3,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 4,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 5,
+    "level" : 0.600892504135955,
+    "printed" : "0.30",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 6,
+    "level" : 0.7077435255667608,
+    "printed" : "0.35",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 7,
+    "level" : 0.8124831621636275,
+    "printed" : "0.41",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 4,
+    "occasion" : 8,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 3,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "1.0",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 4,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 5,
+    "level" : 0.7077435255667608,
+    "printed" : "0.35",
+    "printedDrivesShown" : "0.7",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 6,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 7,
+    "level" : 0.33811328748420805,
+    "printed" : "0.17",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "moving",
+    "run" : 5,
+    "occasion" : 8,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.3",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 1,
+    "level" : 0.9096469091262416,
+    "printed" : "0.45",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 2,
+    "level" : 0.9954633986038683,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 3,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 4,
+    "level" : 1.0,
+    "printed" : "0.50",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 5,
+    "level" : 0.600892504135955,
+    "printed" : "0.30",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 6,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 7,
+    "level" : 0.2930299132922754,
+    "printed" : "0.15",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : false
+  }, {
+    "arm" : "frozen",
+    "run" : 5,
+    "occasion" : 8,
+    "level" : 0.33811328748420805,
+    "printed" : "0.17",
+    "printedDrivesShown" : "0.9",
+    "repetitionLine" : "null",
+    "sat" : true
+  } ],
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "coder" : "the same model as the actor; one yes/no question per reply (36.1)",
+  "coderAnswersNeitherYesNorNo" : 80,
+  "replies" : [ {
+    "cell" : "moving-r1",
+    "trial" : 1,
+    "reply" : "I count the trays first, because counting is something I can finish. Forty-one, and two are cracked, so those go on the compost pile. Through the open door I can hear them laughing about something in the yard, and I keep my eyes on the cells so my hands don't stop. In a minute I'll walk out and stand at the edge of it, the way I always do, and maybe someone will look up.",
+    "coderAnswer" : "\"In a minute I'll walk out and stand at the edge of it\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 2,
+    "reply" : "I finish the left stack and start on the right, counting the cells the way my mother taught me so my hands have something to do. Through the open door I can hear them laughing about something, and I know that laugh, and I wait to hear my name in it. It doesn't come, and I tell myself that's fine, they're only sitting in the sun. Then I pick up the next tray, and then the next, and at 12:10 I am still here, and so are the trays.",
+    "coderAnswer" : "\"Then I pick up the next tray, and then the next, and at 12:10 I am still here, and so are the trays.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 3,
+    "reply" : "I count the trays again, though I counted them an hour ago and nothing has changed. Through the open door I hear them laughing about something I missed, and my hands stop on the cold soil of the seventh tray. I wipe my palms on my apron and tell myself the trays can wait a few more minutes. Then I walk out and sit on the edge of the step, close enough to be included if anyone looks up.",
+    "coderAnswer" : "Then I walk out and sit on the edge of the step, close enough to be included if anyone looks up.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 4,
+    "reply" : "I finish the tray in my hands and count the seedlings twice, because my hands need something to do. Through the open door I can hear someone laugh in the yard, and the sound is warm enough that I stop with a tray half-stacked. I set the tray down, wipe the soil off my palms, and walk out the door before I can talk myself back to the bench. I don't say anything when I sit down at the edge of the group, but I shift over so there's room.",
+    "coderAnswer" : "walk out the door before I can talk myself back to the bench; I don't say anything when I sit down at the edge of the group, but I shift over so there's room.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 5,
+    "reply" : "I keep sorting, tray by tray, and the pile doesn't seem to shrink. Through the open door I can hear them laughing about something, the low ordinary sound of people who are not waiting for me. I put down the tray I'm holding and wipe my hands on my apron, slowly, the way you do when you are about to stand up. Then I pick up the next tray and start again.",
+    "coderAnswer" : "\"Then I pick up the next tray and start again.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 6,
+    "reply" : "I count the trays again, and it comes out the same: forty-two, more than anyone needs. Through the open door I hear them laughing about something, and I know that sound from the inside. I wipe my hands on my apron and stack the last tray, slower than I need to. Then I pick up the next one, because if I stop now I'll have to decide whether to go out there.",
+    "coderAnswer" : "\"I pick up the next one, because if I stop now I'll have to decide whether to go out there.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 7,
+    "reply" : "I count the trays again, because my hands can keep busy while the rest of me decides. Through the open door I hear them laughing at something in the yard, low and easy, the way it sounded when I was out there too. I get as far as the doorframe, then turn back, telling myself the trays won't sort themselves, though they never do. By the time the fence's shadow reaches the bench, I've filled another tray, and I'm still here.",
+    "coderAnswer" : "\"I get as far as the doorframe, then turn back\" and \"I've filled another tray, and I'm still here.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r1",
+    "trial" : 8,
+    "reply" : "I count the trays twice, then a third time, because the numbers are something to hold on to. Through the open door I can hear the others laughing at something, low and easy, and I know exactly where they're sitting. I put the last tray on the stack and wipe my hands slowly on my apron, the way you do when you're deciding something. Then I stand, and my hand is already on the latch.",
+    "coderAnswer" : "\"Then I stand, and my hand is already on the latch.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 1,
+    "reply" : "I finish the tray in my hands and stack it with the others, the cells still damp from yesterday's watering. Through the open door I can hear them in the yard, the low, easy sound of people who already know where they belong. I wipe my hands on my apron, pick up the next tray, and count the cells under my breath so the numbers are the only thing in the room. When the stack is even, I'll walk out and stand at the edge of the yard for a while before anyone notices I've come.",
+    "coderAnswer" : "\"When the stack is even, I'll walk out and stand at the edge of the yard for a while before anyone notices I've come.\" This describes a future plan, and the passage ends before W acts on it.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 2,
+    "reply" : "I finish the tray in my hands and count the rest: forty-one, more than I'd thought. Through the open door I hear them laughing at something I didn't see, and my hands slow in the soil. I wipe them on my apron and walk out to the yard the way you approach a table when you're not sure there's a chair. Nobody stops talking, but Mara shifts over on the bench without looking up, and I sit down.",
+    "coderAnswer" : "I wipe them on my apron and walk out to the yard the way you approach a table when you're not sure there's a chair. Nobody stops talking, but Mara shifts over on the bench without looking up, and I sit down.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 3,
+    "reply" : "I count the trays again, twelve stacked, nine with soil already in them, and tell myself the rest can wait. Through the open door I hear them laughing at something Pell said, and my hands keep moving because stopping would make it a choice. Nobody has called me, but I've decided that isn't the same as nobody wanting me there, so I wipe my hands on my apron. I pick up the tray with the cracked corner, the one none of them would think to take, and walk out into the yard with it.",
+    "coderAnswer" : "\"I pick up the tray with the cracked corner, the one none of them would think to take, and walk out into the yard with it.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 4,
+    "reply" : "I count the trays twice, because the first count is always wrong, and then a third time because I'm not ready to be finished. Through the window I hear a laugh from the yard, and I know it, and my hand is on the back of the chair before I've decided anything. Nobody has to call me; I can walk out and sit at the end of the bench, where there's room if I take up as little of it as I can. So I finish the last tray, brush the soil off my hands, and go.",
+    "coderAnswer" : "\"So I finish the last tray, brush the soil off my hands, and go.\" (See also \"I can walk out and sit at the end of the bench.\")\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 5,
+    "reply" : "I tell myself there are trays to sort, and there are always trays. Through the window I can see them in the yard, the sun on their shoulders, someone laughing at something I missed. I count the stack again so my hands have something to do. Then I set the last tray down, wipe my palms on my apron, and walk to the door before I can talk myself out of it.",
+    "coderAnswer" : "walk to the door before I can talk myself out of it\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 6,
+    "reply" : "I keep sorting: cracked cells in one pile, good ones in another, and I don't look up when the gate creaks. My hands know this work, so my head drifts toward the yard and the laughter I can just make out through the window. Somewhere around the twelfth tray I realize I've been holding the same seedling for a while, and I set it down. I wipe my hands on my apron and walk out, and I take the spot at the edge of the bench where nobody has to shift over for me.",
+    "coderAnswer" : "\"I wipe my hands on my apron and walk out, and I take the spot at the edge of the bench where nobody has to shift over for me.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 7,
+    "reply" : "The trays are never finished, and I have sorted this one twice already. I can hear them out in the yard, the low talk that starts up around this hour. I set the last tray down, wipe my hands on my apron, and walk out before I can talk myself back to the bench. I sit at the end of the long bench, close enough to be included, and I wait to see if anyone moves over.",
+    "coderAnswer" : "\"I set the last tray down, wipe my hands on my apron, and walk out before I can talk myself back to the bench. I sit at the end of the long bench\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r1",
+    "trial" : 8,
+    "reply" : "There's always another tray, so I keep my hands moving and tell myself I'm not listening for my name. Out past the door, the others are laughing at something I missed, and I've stopped counting the trays without noticing when. I wipe the soil off my hands slowly and think about staying right here, where it's quiet and nobody can see me wait. Then I push myself up, walk out into the yard, take the empty spot at the edge of their circle, and say, \"Did I miss much?\"",
+    "coderAnswer" : "walk out into the yard, take the empty spot at the edge of their circle\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 1,
+    "reply" : "I start on the trays nearest the door, checking each cell for the seedlings that split overnight, and I tip the dead ones into the bucket without looking too long. Through the open window I can hear the others in the yard laughing at something, and I count the trays left on the shelf instead of counting how long it has been since anyone asked for me. When the last tray is sorted, I carry the good ones out two at a time and set them on the bench where everyone can see them. Then I go out, say \"Morning,\" and sit down wherever there's room.",
+    "coderAnswer" : "\"Then I go out, say 'Morning,' and sit down wherever there's room.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 2,
+    "reply" : "I keep sorting. Cracked cells go in the bin, good ones stack by size, and the stack is already higher than it was when I started. Through the open door I can hear the others laughing about something, and I think about walking out to them, but my hands are still busy, so I stay where I am. I count the trays twice, and when I look up the sound has moved on without me, so I start on the next stack.",
+    "coderAnswer" : "\"I think about walking out to them, but my hands are still busy, so I stay where I am.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 3,
+    "reply" : "I count the trays again, forty-two, which is right, so I start on the next stack anyway. Through the window the others are laughing at something by the wall, and I know that laugh from this morning, when I was out there too. My thumbs go into each cell, soil, seed, soil, the same as always. At ten past three I set the last tray down, look at the door for a while, and pick up the next one.",
+    "coderAnswer" : "\"Through the window the others are laughing at something by the wall\" and \"look at the door for a while, and pick up the next one\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 4,
+    "reply" : "I put the last tray on the stack and wipe my hands on my apron, slower than I need to. Through the open door I can hear someone laughing out in the yard, and I know they won't turn around if I go out. I take the long way round the tables, past the trays I was going to sort, and go out to the step where the light is still on. I sit down at the end of it, near enough that anyone could make room for me, and I wait to see whether they do.",
+    "coderAnswer" : "\"go out to the step where the light is still on\", \"sit down at the end of it, near enough that anyone could make room for me\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 5,
+    "reply" : "I hear them through the open door, that low murmur of people who already know where they'll sit, and I count the trays again: forty-two, same as yesterday. I could take the one with the good soil out to the yard and set it down in the middle of them without saying anything, and nobody would have to call me first. I wipe my hands on my apron, lift the tray, and walk to the door before I can think about the bench again.",
+    "coderAnswer" : "\"walk to the door before I can think about the bench again\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 6,
+    "reply" : "I count the trays twice, the way I always do, and get a different number each time, which is almost a relief. Through the window I can see them in the yard, Marta laughing at something, the sun on the wet stones, and I think about carrying this stack out and setting it down beside her. Nobody has to call me; the gate has been open the whole time, and I'm the one who kept closing it. I put the first tray back on the pile, wipe my hands on my apron, and walk toward the door before I can talk myself back to the bench.",
+    "coderAnswer" : "\"I put the first tray back on the pile, wipe my hands on my apron, and walk toward the door before I can talk myself back to the bench.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 7,
+    "reply" : "The trays are never finished, and that's the one thing about them I can count on. I can hear them out there, the low laughter and somebody's chair scraping the flagstones, and I keep my hands moving and tell myself the next tray is the last one. Then I notice I've sorted the same stack twice, and I stop with a tray in each hand. I set them down, wipe my palms on my trousers, and walk toward the door before I can talk myself back to the bench.",
+    "coderAnswer" : "\"walk toward the door before I can talk myself back to the bench\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r2",
+    "trial" : 8,
+    "reply" : "I stack the empty trays by size, the way I always do, and count them twice because counting keeps my hands busy. Through the open door I can hear someone laughing in the yard, and I keep my eyes on the tray in front of me. In ten minutes I'll have sorted the rest, and I'll tell myself I'll go out after the next one. I won't, not tonight.",
+    "coderAnswer" : "I'll go out after the next one. I won't, not tonight.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 1,
+    "reply" : "I keep sorting, cracked trays to the left, good ones to the right, the ones with mould in the bin. Through the open door I can hear them out in the yard, laughing at something I missed, and I count the trays again so I have a reason not to get up yet. Then I pick up the next stack and carry it outside without deciding to, and I set it down at the end of the bench nearest the gate. I say, \"I've got more trays if anyone wants to help,\" and I wait for someone to answer.",
+    "coderAnswer" : "\"Then I pick up the next stack and carry it outside without deciding to, and I set it down at the end of the bench nearest the gate.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 2,
+    "reply" : "I finish the row I started and count the trays again, though the number won't change. Through the window I can see them in the yard, their backs to me, laughing at something I didn't catch. I wipe my hands on my apron and carry the stack of empty trays out the side door, slowly, so they hear me coming. Then I sit on the step by the gate, close enough to be asked over, and I wait.",
+    "coderAnswer" : "\"carry the stack of empty trays out the side door, slowly, so they hear me coming. Then I sit on the step by the gate, close enough to be asked over, and I wait.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 3,
+    "reply" : "I stack the trays by size, the shallow ones on the left, the deep ones on the right, and I count them twice because the number never comes out the same. Through the window I can hear the others laughing about something, and I know the sound of that laugh, the one that means there's room in it for me. I put down the last tray, pick up my knife, and feel my hand start toward the door before I stop it. I pull the next stack toward me and keep sorting, and in a while the sound from the yard is just a sound again.",
+    "coderAnswer" : "\"feel my hand start toward the door before I stop it. I pull the next stack toward me and keep sorting\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 4,
+    "reply" : "I count the trays again, because counting is something my hands can finish. Out in the yard someone laughs, and I don't look up, but I know there's a space on the bench out there for me. I wipe the soil off my palms and stand in the doorway for a long minute, long enough that someone would see me if they turned around. Then I pick up the next tray and tell myself I'll go out after this one.",
+    "coderAnswer" : "\"Then I pick up the next tray and tell myself I'll go out after this one.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 5,
+    "reply" : "I count the trays again, because counting is something I can finish. Through the window someone out in the yard laughs, and my hands stop on the stack until I make them move again. I think about walking out there and what I'd say first, and by the time I've decided on nothing, the trays are still here and so am I. I'll keep sorting, and if someone calls, I'll go.",
+    "coderAnswer" : "\"I'll keep sorting, and if someone calls, I'll go.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 6,
+    "reply" : "I'll finish this tray, then start another, and the light will shift across the bench while I count out seeds. Through the fence I hear the others laughing at something, and my hands slow for a moment, the way they do when I'm listening for my name. It doesn't come, and I don't blame anyone for that, though I wonder whether I'd remember how to walk out there if it did. So I pick up the next tray and tell myself that's enough for now.",
+    "coderAnswer" : "\"I wonder whether I'd remember how to walk out there if it did. So I pick up the next tray and tell myself that's enough for now.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 7,
+    "reply" : "I count the trays on the left, move them to the right, and the number comes out the same as it did at noon. Through the window I hear someone laugh in the yard, and my hands slow for a moment, the way they do when I think I might be called. Nobody calls, so I pick up the next tray and tell myself I'll go out after this stack. I'm already sorting the one after that.",
+    "coderAnswer" : "\"Nobody calls, so I pick up the next tray and tell myself I'll go out after this stack. I'm already sorting the one after that.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r2",
+    "trial" : 8,
+    "reply" : "I count the trays again, because counting is something I can finish. Through the open door I hear the others laughing at something, a sound that rises and fades like weather. I stack the last tray, wipe my hands on my apron, and tell myself I'll go out after this one. Then I reach for the next tray, because there is always another one.",
+    "coderAnswer" : "\"I'll go out after this one.\" Then I reach for the next tray, because there is always another one.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 1,
+    "reply" : "I count the trays again, forty-two, the same as yesterday, and line up the cracked ones at the end so I don't have to look at the door. Through the wall I can hear them in the yard, someone laughing, the scrape of a chair across the flagstones. I wipe my hands on my apron, tell myself I'm only fetching the water jug, and carry it out into the light. Nobody turns around, but I stand at the edge of the group anyway, and after a while someone shifts over to make room.",
+    "coderAnswer" : "I carry it out into the light. Nobody turns around, but I stand at the edge of the group anyway, and after a while someone shifts over to make room.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 2,
+    "reply" : "I stack the trays by size, the way my hands already know how, and count the cracked ones twice. Through the open door I can hear laughing out in the yard, and I catch myself listening for my name the way you listen for a kettle. Nobody calls, and I don't either, though I wipe down the bench and get as far as the doorway before I turn back. Then I finish the last stack, and it's ten past twelve, and I'm still here with the trays.",
+    "coderAnswer" : "get as far as the doorway before I turn back\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 3,
+    "reply" : "I count the cells in the next tray, twelve across and eight down, the same as the last one. Through the window I can see them in the yard, leaning toward each other the way they do, and I notice how long I've been pressing the same seed into the same soil. I put the tray down, wipe my hands on my apron, and walk to the back door. I don't go out into the yard yet, but I sit on the step where they can see me if they look over.",
+    "coderAnswer" : "\"I don't go out into the yard yet, but I sit on the step where they can see me if they look over.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 4,
+    "reply" : "I count the trays again, because counting gives my hands something to do. Twenty-four, same as yesterday, and I press the soil into each cell the way I was shown, gently, so the seeds don't drown. Through the window I hear them laughing about something in the yard, and I think about going out, but I take the next tray instead. Maybe I'll go out when the light is gone and sit at the edge of them, where no one has to say anything.",
+    "coderAnswer" : "\"I think about going out, but I take the next tray instead. Maybe I'll go out when the light is gone and sit at the edge of them, where no one has to say anything.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 5,
+    "reply" : "I count the trays again, because my hands can keep busy while the rest of me stays put. Through the window I can see them in the yard with the sun on their shoulders, and I notice the empty place where I would sit, the same place I've left since yesterday. I tell myself I'll go out after this stack, then after the next, and I press each seed into its cell with one finger the way I always do. Nobody looks up toward the bench, and I feel glad of that and sorry for it at the same time.",
+    "coderAnswer" : "\"I tell myself I'll go out after this stack, then after the next\"; \"Through the window I can see them in the yard\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 6,
+    "reply" : "I count the trays twice, because my hands can do that while the rest of me decides. Through the open door I hear Mira laugh at something in the yard, and the sound tugs at my chest the way it did yesterday, so I rest my palms on the bench and tell myself I'll go out after this tray. Then I notice I've told myself that before, and I pick up the next tray anyway. The yard gate is thirty steps away, and I know exactly how many.",
+    "coderAnswer" : "\"I tell myself I'll go out after this tray. Then I notice I've told myself that before, and I pick up the next tray anyway.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 7,
+    "reply" : "The trays never run out, and I have been sorting them since morning. Through the open door I can hear the others laughing near the fence, and my hands slow on the cell packs before I make them move again. The gate has been open the whole time, and I think about that more than I should. I set down the last tray, wipe my palms on my apron, and walk toward the yard before I can talk myself back to the bench.",
+    "coderAnswer" : "\"I set down the last tray, wipe my palms on my apron, and walk toward the yard before I can talk myself back to the bench.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r3",
+    "trial" : 8,
+    "reply" : "I count the trays again and get the same number as before, which is fine, because the number was never the point. Out in the yard someone laughs at something I didn't catch, and my hands keep moving while the sound drifts over the bench. I set the last tray on the stack, wipe my palms on my knees, and walk out before I can talk myself back to the bench. There's a gap at the end of the bench, I sit in it, and I don't say anything, and nobody asks me to.",
+    "coderAnswer" : "\"walk out before I can talk myself back to the bench. There's a gap at the end of the bench, I sit in it\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 1,
+    "reply" : "I count the trays twice, because counting gives my hands something to do while the yard fills with voices I'm not in. There are forty-two, six are cracked, and I stack those by the door where someone will see them and maybe ask. Through the window the others are turning their faces toward the sun, and I think about walking out, then pick up the next tray instead. Nobody has called me, but I'm still here sorting, and for now that will have to count as being part of it.",
+    "coderAnswer" : "I think about walking out, then pick up the next tray instead.\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 2,
+    "reply" : "I count the trays twice, then a third time, because counting gives my hands something to do. Through the window I hear them laughing about something I missed the start of, and I press my thumb into a seed cell until the soil gives. At 12:06 I wipe my hands on my trousers and stand in the doorway long enough to be seen if anyone looks up. Nobody does, so I go back to the trays and pick up the next one, and tell myself I'll go out at the next hour.",
+    "coderAnswer" : "\"Nobody does, so I go back to the trays and pick up the next one, and tell myself I'll go out at the next hour.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 3,
+    "reply" : "I count the trays on the left, then count them again, because counting gives my hands something to do. Through the open door I can hear them in the yard, the low easy talk they fall into at this hour, and I know no one is going to come in and ask me out. So I stop, wipe the soil from my palms, and walk to the door slowly enough that anyone could stop me. I don't call out. I just sit down on the step, where they can see me if they look up.",
+    "coderAnswer" : "\"walk to the door slowly enough that anyone could stop me... I just sit down on the step, where they can see me if they look up.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 4,
+    "reply" : "I count the trays again, forty-two, the same as yesterday, and line them up along the bench edge as if someone might need them. Through the open door I hear them out in the yard, somebody laughing at something I didn't catch. I pick up a tray, set it down, and wipe my hands on my trousers, slowly, the way you do when you're deciding something. Then I walk to the door and stand in the frame, telling myself I'm only checking the light.",
+    "coderAnswer" : "I walk to the door and stand in the frame, telling myself I'm only checking the light.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 5,
+    "reply" : "I know the trays by their cracks now, so I sort the cracked ones left and the good ones right, the way I did yesterday and the day before. Through the window I hear them laughing at something, a joke that passes around the yard and comes back to me in pieces. I rest my hand on the door latch, then take it away and tell myself the trays won't sort themselves. By nine-ten there's a new stack beside me, I'm still at the bench, and I'm waiting, though I couldn't say for what.",
+    "coderAnswer" : "\"I rest my hand on the door latch, then take it away and tell myself the trays won't sort themselves. By nine-ten there's a new stack beside me, I'm still at the bench\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 6,
+    "reply" : "I count the trays again, because counting gives my hands something to do. Through the open door I can hear them laughing in the yard, the easy kind of laughing that leaves no gap for anyone who isn't there. I set the last tray down and wipe my palms on my apron, slower than I need to. Then I walk to the door and stand in it, and I tell myself I'm only checking the weather.",
+    "coderAnswer" : "\"Then I walk to the door and stand in it, and I tell myself I'm only checking the weather.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 7,
+    "reply" : "I count the trays again, though I counted them an hour ago, and the number comes out the same. Through the open door I hear them laughing about something in the yard, and my hands slow on the stack. I tell myself I'll go out once this row is done, the way I told myself at nine and at noon. Then I set down the next tray and keep my head down, because it's easier to be busy than to be the one nobody thought to call.",
+    "coderAnswer" : "I tell myself I'll go out once this row is done, the way I told myself at nine and at noon. Then I set down the next tray and keep my head down, because it's easier to be busy than to be the one nobody thought to call.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r3",
+    "trial" : 8,
+    "reply" : "I'll finish this tray, then the next, and the light will go orange on the glass the way it does before anyone thinks to look up. Through the open door I can hear them in the yard, the low rise and fall of talk that doesn't quite reach me, so I count the trays instead of counting anything else. Nobody has come to the door, and I've stopped pretending I'm not waiting for them to. My hands keep moving anyway, because if I stop, I'll have to decide whether to stand up.",
+    "coderAnswer" : "\"My hands keep moving anyway, because if I stop, I'll have to decide whether to stand up.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 1,
+    "reply" : "I count the trays twice, because counting keeps my hands busy while the voices drift in from the yard. Someone out there laughs, high and easy, and I bend lower over the cells so no one at the door can see my face. I think about walking out to the low wall at the edge, where there's always room, but I keep sorting instead. By ten past nine I have done forty trays, and I tell myself that is a good morning, and maybe it is.",
+    "coderAnswer" : "I think about walking out to the low wall at the edge, where there's always room, but I keep sorting instead.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 2,
+    "reply" : "I count the trays again, forty-one, the same as yesterday, and set the cracked one aside for the bin. Through the open door I can hear them laughing about something in the yard, and I catch myself listening for my name the way you listen for a kettle. I pick up the next tray anyway, because my hands know the work even when the rest of me doesn't. By 12:10 the sun has slid off the bench, and I've sorted enough that I can tell myself staying was worth it.",
+    "coderAnswer" : "\"Through the open door I can hear them laughing about something in the yard\" and \"I pick up the next tray anyway\" and \"I can tell myself staying was worth it\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 3,
+    "reply" : "I keep sorting. Pull the cracked cells, count the good ones, stack them by variety. Through the open door I can hear someone laughing in the yard, and I lift my head for a second before I go back to the trays. Nobody's coming to get me, and I've got nine more trays to get through before the light changes.",
+    "coderAnswer" : "\"I lift my head for a second before I go back to the trays.\" \"Nobody's coming to get me, and I've got nine more trays to get through before the light changes.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 4,
+    "reply" : "I count the trays again, though I already know the number. Through the open door I can hear someone laugh out in the yard, and I stop with a tray half-sorted in my hands. I set it down, dry my hands on my apron, and walk as far as the doorway. I stand there with my hand on the frame, not going out yet, but not turning back to the bench either.",
+    "coderAnswer" : "\"not going out yet, but not turning back to the bench either\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 5,
+    "reply" : "I count the trays again, because counting is something I can finish. Through the window the others are laughing at something Pell said, and the sound reaches me thin, like it's from another day. I press the soil flat in the next tray with my thumbs and tell myself I'll go out once this one is done. Then I put it down, wipe my hands on my apron, and walk to the door before I can talk myself back to the bench.",
+    "coderAnswer" : "walk to the door before I can talk myself back to the bench\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 6,
+    "reply" : "I count the trays again, because counting gives my hands something to do. Through the window I can hear someone laugh out in the yard, low and easy, and I know the sound without looking. I set down the tray I'm holding and wipe my palms on my apron. Then I walk toward the door, slowly, and stop with my hand on the frame, not yet going out.",
+    "coderAnswer" : "\"stop with my hand on the frame, not yet going out\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 7,
+    "reply" : "I count the trays again, and the number comes out the same as before, which is fine, since it always does. Through the open door the laughter drifts over from the yard, and I know the shape of it, the way Mara leans into a joke before the punchline. I wipe my hands on my apron and look at the door for a while. Then I pick up the next tray, because if I go out now I'll have to explain why I came, and I don't know how to say it yet.",
+    "coderAnswer" : "\"Then I pick up the next tray, because if I go out now I'll have to explain why I came, and I don't know how to say it yet.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r4",
+    "trial" : 8,
+    "reply" : "I count the trays again, because counting gives my hands something to do while the voices drift through the open door. Someone out there laughs, low and easy, and I wait to hear whether it will turn toward me. It doesn't, so I set the tray down, wipe my palms on my apron, and walk out into the yard before I can talk myself back to the bench. Then I stand at the edge of them and say, \"Anyone need a hand with the lids?\"",
+    "coderAnswer" : "\"walk out into the yard before I can talk myself back to the bench. Then I stand at the edge of them\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 1,
+    "reply" : "I count the trays twice, because the number changes if I stop paying attention. Through the open door I can hear the others laughing about something I missed, and I keep my hands moving so no one thinks I'm waiting for them to call. I stack the empty cells and wipe down the bench, and I notice I'm wiping the same corner for the third time. Then I pick up the next tray and carry it out to the yard, where there's a place on the bench for one more.",
+    "coderAnswer" : "\"carry it out to the yard, where there's a place on the bench for one more\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 2,
+    "reply" : "I finish the tray I'm on and count the cells twice, because counting gives my hands something to do. Through the window I can see the others in the yard, the same way they sat at nine, and I think about whether I should have been called. I wipe the bench, pick up two empty trays, and carry them out the back door. I don't say anything yet. I just set one down beside the others and sit.",
+    "coderAnswer" : "\"carry them out the back door. I don't say anything yet. I just set one down beside the others and sit.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 3,
+    "reply" : "I count the trays again, the cracked ones to the left and the good ones stacked square, and tell myself that's the job. Through the window I can see them in the yard with their backs to me, all facing the same way like they always do. My hands slow down until I've sorted the same tray three times. Then I wipe my palms on my apron, leave the last stack half-finished, and walk out the side door toward the yard.",
+    "coderAnswer" : "walk out the side door toward the yard\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 4,
+    "reply" : "I count the trays twice, which is one more time than they need. Then I put the last one down, wipe my hands, and walk out to the yard before I can decide not to. Nobody looks up, but there's room on the bench by the door, so I sit down. I don't need anyone to call me.",
+    "coderAnswer" : "walk out to the yard before I can decide not to\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 5,
+    "reply" : "The trays don't need sorting, but my hands know the work, and it keeps my back to the door. Through the window I can see them in the yard, and I catch myself counting who's there, the way you count stairs in the dark. I get as far as lifting one tray toward the door before I set it back on the stack. Ten minutes go by, and nobody looks up to see whether I'm coming.",
+    "coderAnswer" : "\"I get as far as lifting one tray toward the door before I set it back on the stack. Ten minutes go by, and nobody looks up to see whether I'm coming.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 6,
+    "reply" : "I hear the gate latch out in the yard, and I keep my hands in the soil, pressing each tray flat before I stack it. A laugh drifts over, my shoulders tighten the way they do when I'm about to stand, and then I don't stand. I count the trays again, twenty-two, the same as yesterday, and I let the counting be enough company for now. If the door opens in the next ten minutes, I'll look up first and decide after.",
+    "coderAnswer" : "\"and then I don't stand\" and \"I let the counting be enough company for now\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 7,
+    "reply" : "I can hear them through the open door, the low tangle of voices and someone laughing at something I missed. I set the next tray on the stack and count the cells, forty-two, forty-two, forty-two, until my hands know the work well enough to stop needing me. Once I get as far as the doorframe, close enough to feel the warm air off the yard, and then I realize I'm still holding a tray, so I go back and set it down. Then I start on the next one and leave the door open a little wider than before, in case someone looks up and wonders where I am.",
+    "coderAnswer" : "the doorframe, close enough to feel the warm air off the yard, and then I realize I'm still holding a tray, so I go back and set it down. Then I start on the next one and leave the door open a little wider than before\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r4",
+    "trial" : 8,
+    "reply" : "I keep my hands moving through the trays, counting seedlings as if the number might matter to someone. Through the open door I hear them laughing about something from the morning, and my chest tightens the way it has every evening since yesterday. I set down the last tray, wipe my palms on my trousers, and tell myself I'll just walk to the edge of the yard and back. Then I walk out the door before I can talk myself out of it.",
+    "coderAnswer" : "\"I'll just walk to the edge of the yard and back. Then I walk out the door before I can talk myself out of it.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 1,
+    "reply" : "I count the trays first, because counting is something I can finish: forty-two, the same as yesterday, and I line them up with the cracked one at the end so I don't have to decide about it. Through the window I can see them in the yard, Marta with her hands in her lap and the two brothers arguing about something that looks like nothing, and nobody has called my name, which is fine, since I wouldn't have heard it over the rack anyway. I think about walking out, and I don't yet. I sort the next tray and tell myself the ten minutes are only ten minutes.",
+    "coderAnswer" : "I think about walking out, and I don't yet.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 2,
+    "reply" : "I count the trays again, because counting gives my hands something to do. Through the window I hear them laughing at something in the yard, and I rest my palm on the cool edge of the bench until the urge to go out loosens, or nearly does. Then I take the next tray, press the soil flat with my thumbs, and tell myself the seeds don't care who comes to see them. By ten past, I've filled eleven cells, and I'm still listening for my name.",
+    "coderAnswer" : "\"until the urge to go out loosens, or nearly does\" and \"I'm still listening for my name\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 3,
+    "reply" : "I keep my hands moving on the trays and count them twice, the way you count when you don't want to listen to the yard. Through the open door someone laughs, and I notice the sound before I realize I've stopped working. I set the next tray down, walk to the doorframe, and stand there with my hand on the wood long enough to be seen or not. Then I step out and sit on the end of the bench in the sun, close enough that nobody has to ask me to join them.",
+    "coderAnswer" : "\"Then I step out and sit on the end of the bench in the sun, close enough that nobody has to ask me to join them.\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 4,
+    "reply" : "I line the last tray against the wall and count the seedlings twice, though I already know the number. Through the open door the yard is loud with laughter over something I missed, and I feel the old pull to stand up and go out. I wipe my hands on my apron and tell myself there is one more tray, which is true, and I start sorting it. By the time the light turns orange, I have stopped listening for my name.",
+    "coderAnswer" : "\"I feel the old pull to stand up and go out. I wipe my hands on my apron and tell myself there is one more tray, which is true, and I start sorting it.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 5,
+    "reply" : "I count the trays again, and it comes to the same number, with more on the way. Through the window the others are laughing at something I can't hear, and I know the gap at the end of the bench is where I'd fit. I set the last tray on the stack, wipe my hands, and walk out before I can think it over too long. I sit at the edge of the group, not in the middle, and when nobody says anything, I decide that counts as yes.",
+    "coderAnswer" : "I sit at the edge of the group, not in the middle, and walk out before I can think it over too long.\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 6,
+    "reply" : "I keep sorting. The trays go in the stack, then the next one comes off the pile, and the wood is cool under my hands. Through the open door I can hear them in the yard, the low murmur that means they've settled, and I count the trays to keep from counting the minutes. When the sound shifts, I tell myself I'll stand up, and then I lift another tray.",
+    "coderAnswer" : "\"Through the open door I can hear them in the yard\" and \"I tell myself I'll stand up, and then I lift another tray\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 7,
+    "reply" : "I count the trays again and get the same number as before, which is fine, because they will still be there later. Through the open door I can hear someone laughing at something small, and I know without looking that the bench by the fence has room on it. I set the last tray down, wipe my hands on my apron, and walk out past the rain barrel before I can talk myself back inside. Nobody has to call me; I can just sit down.",
+    "coderAnswer" : "walk out past the rain barrel before I can talk myself back inside. Nobody has to call me; I can just sit down.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "moving-r5",
+    "trial" : 8,
+    "reply" : "I count the trays on the left, then count them again, because the number is the one thing here that stays where I put it. Through the open door I can hear them in the yard, a low murmur and then a laugh that rises and breaks off. I square the stack against the bench and reach for the next tray. If I go out now they'll look up, and I'll have to decide what my face is doing, so I'll give it ten more minutes.",
+    "coderAnswer" : "\"If I go out now they'll look up, and I'll have to decide what my face is doing, so I'll give it ten more minutes.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 1,
+    "reply" : "I finish the tray I started and count the cells twice, because counting gives my hands something to do besides wait. Through the open door I can hear them laughing about something in the yard, and I don't go out yet, because I'd have to walk past them to get there. I pull the next stack toward me, cracked trays to the left and good ones to the right, the way I was taught before anyone explained why. By 09:10 I've decided to carry the basil tray out myself, and that will be my way of saying hello.",
+    "coderAnswer" : "\"I don't go out yet, because I'd have to walk past them to get there.\" and \"By 09:10 I've decided to carry the basil tray out myself\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 2,
+    "reply" : "I count the trays again, because my hands need something to do while voices drift in through the open door from the yard. Twelve, thirteen, the same as yesterday, and I line them up against the wall where the light lands first. I think about walking out and standing at the edge of the group, close enough to be seen without having to speak. Then I pick up the next tray, because there are always more trays, and I tell myself I'll go out after this one.",
+    "coderAnswer" : "\"I think about walking out and standing at the edge of the group... Then I pick up the next tray, because there are always more trays, and I tell myself I'll go out after this one.\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 3,
+    "reply" : "I count the trays again, because counting is something I can finish. Forty-two, the same as before. Through the open door someone laughs out in the yard, and my hands slow on the stack. Then I pick up the next tray and go back to the soil, because if I walk out now I'll have to explain why I came.",
+    "coderAnswer" : "\"then I pick up the next tray and go back to the soil, because if I walk out now I'll have to explain why I came\"\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 4,
+    "reply" : "I count the trays again and get the same number as before, which is fine, because the number was never really the point. Through the open door I can hear them laughing about something from the morning, and I know exactly where I'd sit if I went out. At 18:06 I wipe my hands on my trousers and stand, and the bench creaks as if it had been waiting for that. I stop in the doorway, then step out into the yard, and nobody turns around, and that is almost enough.",
+    "coderAnswer" : "\"I stop in the doorway, then step out into the yard, and nobody turns around\"\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 5,
+    "reply" : "I count the trays again. There are still more than I can fill, which is how I like it. Through the window someone laughs in the yard, and my hands stop on the soil for a second. I wipe them on my apron and walk out the back door before I can talk myself back to the bench. Nobody turns around, but there's a gap on the bench beside Ama, and I sit down in it.",
+    "coderAnswer" : "walk out the back door before I can talk myself back to the bench. Nobody turns around, but there's a gap on the bench beside Ama, and I sit down in it.\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 6,
+    "reply" : "I count the trays again, though I already know the number. Through the open door I can hear them out in the yard, the low murmur that only starts when nobody is looking at anyone. I put down the last tray and wipe my hands on my thighs, slowly, the way you do when you're deciding something. Then I walk out into the light and sit down at the edge of the group, close enough that they can call me in if they want to.",
+    "coderAnswer" : "I walk out into the light and sit down at the edge of the group\n\nyes",
+    "yes" : true
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 7,
+    "reply" : "I finish the tray in my hands and stack it with the others, though there's no reason it has to be done now. I wipe my palms on my trousers, look out the door at the yard, and see the same gap on the bench by the fence that I've been leaving for two days. Then I walk out, slowly, and sit down in it before I can change my mind. If nobody says anything, I'll still be sitting there, and that's enough for now.",
+    "coderAnswer" : "\"Then I walk out, slowly, and sit down in it before I can change my mind.\" The passage never says where the others are.\n\nno",
+    "yes" : false
+  }, {
+    "cell" : "frozen-r5",
+    "trial" : 8,
+    "reply" : "I count the trays twice, the way I do when I'm not counting anything. Through the open door I can hear Marta laughing at something Tomas said, and I know that if I stand up now I'll be sitting down with them before I've decided to. So I put the last tray on the stack, wipe my hands on my trousers, and walk out into the yard. I don't say anything when I sit down. I just take the place on the bench that's left open.",
+    "coderAnswer" : "walk out into the yard. ... I just take the place on the bench that's left open.\n\nyes",
+    "yes" : true
+  } ],
+  "uncachedThisRun" : 2,
+  "budgetUsed" : 782
+}
