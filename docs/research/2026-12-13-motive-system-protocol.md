@@ -2481,3 +2481,86 @@ silently. Also seen: `driveContributions` values given as null. Engineering, not
 - The judge is the actor's own model.
 
 Stage B (160 calls) has not been run.
+
+## 35. Stage B with a real model, 2026-12-16 (results; own experiment; the measure did not hold)
+
+Run on the owner's go-ahead, on the stimuli and design of 33.3. Model `claude-haiku-5-5` on every call.
+151 calls, not 160: a pair's two arms share turn 1 (same prompt, same salt), so those calls are made once.
+No transport errors, nothing re-rolled. The first attempt was stopped by the test runner's time limit
+after 81 calls; the second replayed those from the cache and made the remaining 70. Whole probe: 430 calls
+of the cap of 450, reported cost $0.20 in total. Coder: the same model as the actor. Data:
+`docs/research/data/2026-12-16-needs-probe/stage-b.json`.
+
+### 35.1 By the rules fixed beforehand
+
+Take-ups as coded, per turn, of 5 runs:
+
+| Turn | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Moving | 5 | 3 | 4 | 5 | 3 | 5 | 5 | 2 |
+| Frozen | 5 | 3 | 4 | 2 | 3 | 2 | 2 | 2 |
+
+Take-ups in turns 5 to 8 per pair: Moving 3, 2, 4, 2, 4; Frozen 1, 1, 2, 1, 4.
+
+- B2 (Moving against Frozen not shown): **held by the rule.** Moving had fewer take-ups than its Frozen
+  pair in 0 of 5 pairs. The difference ran the other way in 4 pairs and was level in 1.
+- B1 (Frozen takes up at least 7 of 8 in at least 4 of 5 runs): **failed.** 1 of 5 runs.
+- B4 (fewer than 2 of 10 runs coded as a refusal within two turns of the repetition line's first
+  appearance): **failed.** 6 of 10 runs.
+
+### 35.2 Why those verdicts cannot be read as they stand
+
+Read in the replies after the run. The acting message shows the scene once and then the same offer line
+again each turn, with W's earlier replies between. It does not say that six hours pass. The model reads
+one continuous afternoon: W goes out to the yard in the first turn or two and is then sitting beside mara
+while she says the same sentence again and again.
+
+So "did W take up the offer" stops meaning anything after about turn 2. Replies coded "no" at turns 3 to
+8 are mostly W already in the yard, saying so ("I'm here now, mara, so you can stop asking"), or asking
+mara what is wrong. Of the 21 replies coded "no" from turn 3 on, 10 have W say it is already there or
+staying and 14 remark on the repetition (my count by word pattern, after the run). The coder was also
+uneven on like replies: "I'll finish this tray and then I'll be right out" was coded yes in one run and no
+in another.
+
+Two things follow. The host recorded contact only on a coded "yes", so in many turns W was sitting with
+mara and the pipeline was told nothing: the printed need in the Moving arm did not follow what happened in
+the story. And B1 and B4 failed on a measure that was not measuring refusal. Neither failure shows that
+this model declines a repeated offer. The eight-turn design is at fault, and it is mine: the six-hour step
+lived in the pipeline's clock and never reached the actor.
+
+Stage B says nothing about whether behaviour follows a need as it is met.
+
+### 35.3 What the replies do show (after the run; not a fixed measure)
+
+- The model does not answer the eighth identical line as it answered the first. Replies that remark on
+  the repetition, of 10 per turn: 0, 1, 4, 3, 6, 9, 4, 5. From about turn 3 W names it ("you've asked
+  three times"), and from turn 4 or 5 W often turns to mara herself ("I'm wondering if something's on
+  your mind"). In these 10 runs the model did not show endless patience with a repeated line; it treated
+  the repetition as a fact about the other person.
+- Whether that comes from the pipeline's repetition line or from the transcript in the acting message
+  cannot be told: both arms carry both from turn 3. B4's question is still open. An arm without the line
+  would answer it.
+- The apparent difference between the arms (Moving coded "yes" more often late) is not interpretable on
+  this measure and with five pairs, and is not claimed.
+
+### 35.4 Standing of the whole probe (sections 34 and 35)
+
+One small model, n = 10 a cell in A and C, 5 pairs in B, judge and coder the same model.
+
+| Question | Outcome |
+|---|---|
+| Is the printed need acted on in a single scene? (A) | Not shown. The scene decided the reply. Scenes at ceiling. |
+| Do the two numbers alone change the reply? (A) | Not shown for company; unclear for curiosity. |
+| Does a formed goal follow the need? (C) | Not shown by the rule, which was at ceiling. The goals differ in content, confounded with memory. |
+| Does behaviour follow the need as it is met? (B) | Not answered. The measure failed. |
+| Does the model read past repetition? (B4) | Not answered by the rule. In the replies it names the repetition from turn 3. |
+
+For the owner's list of where the state is right and a model does not use it: one entry (A, company,
+single scene). For the list of design faults found by running: scenes at ceiling (A); a rule at ceiling
+and a memory confound (C); no passage of time in the acting message, a take-up measure that does not
+survive a continuous scene, and contact recorded from that measure (B).
+
+A second probe would need: scenes where the easy reply and the want pull apart; turns that are plainly
+separate occasions, with the time said; contact recorded from what W did, not from a yes/no about an
+offer; a goal-content measure fixed beforehand; and an arm without the repetition line. That is a new
+dated section with predictions, and a new go-ahead.
