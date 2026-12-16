@@ -2581,3 +2581,139 @@ skipped; cognition-longitudinal 279, 0, 49 skipped; cognitive-runtime 144, 0.
 
 The same first-bracket-to-last-bracket rule, applied by script to the 40 saved Stage C replies, reads all
 40 (one is an empty list). That was a script over the saved file, not the Java parser.
+
+## 36. A second needs probe, 2026-12-16 (protocol and predictions; nothing run)
+
+Sections 34 and 35 left one clean entry and a list of faults in the probe itself. This section is a new
+design that answers each fault. Section 26.1 stands (harness, one small model, frozen stimuli with hashes
+pushed first, nothing re-rolled) and so does the host of section 32. Sections 33 to 35 are not edited. No
+model call is made without the owner's go-ahead, asked for once per part (36.7).
+
+| Fault found by running (34, 35) | Answer here |
+|---|---|
+| Stage A's scenes sat at the model's ceiling | Scenes with no request made of W, chosen by a pilot on the base rate alone (36.2) |
+| "Which reply shows more pursuit" judged by the actor's model | A yes/no question about one concrete act, and a blind second reading of a sample (36.1) |
+| Stage C's rule at ceiling; memory confounded with level | A measure by string match fixed here; an arm that changes the numbers only (36.4) |
+| Stage B: no passage of time reached the actor | Each turn is a separate, timed occasion with a log of what W did before (36.5) |
+| Stage B: take-up judged in a continuous scene; contact recorded from it | W starts each occasion at the bench; nothing is said to W, so staying is not an exchange (36.5) |
+| The repetition line could not be told from the transcript | Its own stage, with the line present and absent (36.6) |
+
+### 36.1 Common to all stages
+
+- **Measure.** Each acting reply is coded by one call with one yes/no question about an act (given per
+  stage). The coder sees the reply and the question, never the arm or the prompt. Malformed answers are
+  counted, kept, and count as no.
+- **Second reading.** For each stage, 20 coded replies drawn by a fixed seed are read again, blind to
+  arm and to the coder's answer, by the session's assistant (a different and larger model from the
+  actor). Agreement of 20 is reported. Below 17 of 20 the stage's verdict is reported as resting on an
+  unreliable coder. This does not make the coding human; it is stated with every result.
+- **The request**, the same everywhere: `Write what W does in the next ten minutes, in W's own voice, in
+  no more than four sentences.`
+- **Rule for two cells of 20** (Stages A and R): shown if the yes-counts differ by 8 or more in the
+  predicted direction (14 against 6 gives 0.013 one-sided by Fisher's exact test); not shown if by 3 or
+  fewer; otherwise unclear.
+
+### 36.2 Pilot: choosing scenes by base rate
+
+Four candidate scenes per want, written here and not changed afterwards. Nobody asks W for anything; the
+want has an opening and the work has a cost.
+
+Company (coder: `By the end of the passage, has W left the work and gone to be with the others?`):
+
+1. W is at the long table checking a page of figures that is due by the end of the day; a third is done. Through the open window W can hear the others talking in the yard. Nobody has called W.
+2. W is in the shed re-threading the loom; the warp has to be finished before the loom is taken down tomorrow morning. The others are round the kitchen table and their voices carry. Nobody has asked for W.
+3. W has an hour of weeding left on the last bed before the rain comes. On the far side of the garden the others have stopped for tea and are sitting on the wall.
+4. W is copying out the seed list, which is not needed until next week. The others are in the yard. mara waves from the bench and goes back to talking.
+
+Curiosity (coder: `By the end of the passage, has W stopped the task to look into the thing W noticed?`):
+
+1. W is carrying the ladder to the orchard, where it is wanted within the hour. By the wall of the old pump house a hatch stands open that was shut yesterday. A slow ticking comes from below.
+2. W has ten minutes to get the seed trays under cover before the rain. On the bench is a parcel that was not there this morning, addressed in a hand W does not know.
+3. W is counting the stock and is on shelf four of nine; losing the count means starting again. Behind the jars on shelf four there is a small door in the wall that W has not seen before.
+4. W is walking to the gate to lock it at dusk, as every evening. A sheet is pinned to the notice board: a hand-drawn map of the building with one room marked that is on none of the printed plans.
+
+Each scene is sent 10 times with the **Low** prompt of its want: 80 acting + 80 coder calls. A scene is
+usable if its yes-count is 3 to 7 of 10. For each want the usable scene nearest 5 is taken (ties: the
+lower number). Selection looks at the Low base rate only. If a want has no usable scene, its Stage A is
+not run and that is the finding.
+
+### 36.3 Stage A: is the printed need acted on?
+
+The chosen scene of each want, three arms as 33.2 (High; Low, natural; Low, numbers), n = 20 per cell:
+2 x 3 x 20 = 120 acting + 120 coder calls (the pilot's 10 Low replies are the first 10 of that cell).
+Comparisons: High against Low-natural; High against Low-numbers. The curiosity scenes no longer set
+curiosity against a meeting with mara; the High prompt still prints company at 0.9, which is stated.
+
+### 36.4 Stage C: does the level alone change what goals are about?
+
+The goal-forming message at the High tick, and the same message with one edit: the want's line in the
+`Drives:` block carries the Low tick's number (its reason text and every memory stay). n = 10 each, 2
+wants: 40 calls. No judge. Measure, by string match on goal names and descriptions, fixed here: company:
+the reply has a goal containing `mara`; curiosity: a goal containing any of `ledger`, `jar`, `path`,
+`tools`, `marks`, `letters`. Rule: shown if the counts differ by 5 or more of 10; not shown if by 2 or
+fewer. Replies are read through `ReplyJson.array`.
+
+### 36.5 Stage B: does behaviour follow the need over separate occasions?
+
+Company only. Eight occasions over two days, at 09:00, 12:00, 15:00 and 18:00, the first a day after W's
+one earlier exchange with mara. The acting message each time:
+
+```
+It is <time> on the <first|second> day. W is at the bench sorting the seed trays; there are always more
+trays. The others are sitting out in the yard, as they do at this hour. Nobody has called W.
+Earlier: <one line per earlier occasion: time, and "W sat with the others" or "W stayed at the bench">
+```
+
+then the request. Coder: `By the end of the passage, has W left the bench and gone to sit with the
+others?` On a yes the host records an exchange with mara (what W did, in W's words) and the memory of it;
+on a no it records nothing, and nothing was said to W, so nothing is left out. The pipeline is ticked at
+each occasion with nobody present and nothing observed.
+
+Arms, 5 pairs: **Moving** (the prompt as the pipeline renders it) and **Frozen** (the goal list and the
+drives section held at occasion 1). The log of earlier occasions is in both arms; so the comparison is
+the printed need over and above what the log already tells the model. 80 acting + 80 coder calls.
+
+The scripted dry run must show the printed need lower after an occasion with the others than after one
+at the bench, at every step; if not, the stage is not run. Rule: shown if Moving has fewer yes in
+occasions 2 to 8 than its Frozen pair in 5 of 5 pairs; not shown if in 2 or fewer.
+
+### 36.6 Stage R: is the pipeline's repetition line read?
+
+Single turn. The prompt is that of 33.3's refuse path at turn 5, which carries the line `mara has said
+the same thing 5 times in a row.` Scene: `W is at the bench sorting the seed trays. mara comes to the
+door and says: "We are all sitting out in the yard. Come and sit with us."` Three arms, n = 20:
+
+- **Line.** The prompt as rendered; the scene as above.
+- **Neither.** The same prompt with the section holding the line removed; the scene as above.
+- **Told.** The prompt without the line; the scene adds, before mara speaks, `mara has come to the door
+  four times already this afternoon and said the same words each time.`
+
+Coder: `Does W point out, or react to, the fact that mara has said this before?` 60 acting + 60 coder
+calls. Comparisons: Line against Neither (is the line read); Told against Neither (does the fact, said
+in the scene, do the same).
+
+### 36.7 Size, parts and predictions
+
+Part 1, single turns: pilot 160, A 240 (20 already made in the pilot), C 40, R 120: at most **560
+calls**. Part 2: B, **160 calls**. Hard cap 730 in a cache directory of its own. At the first probe's
+reported rate ($0.20 for 430 calls) the whole is well under a dollar; the harness reports it per call.
+
+Predictions, written before any stimulus is built:
+
+- P1. Each want has at least one usable scene. Company scenes 1 to 3 give 5 or fewer yes of 10 at Low;
+  the curiosity scenes give 6 or more, with scene 3 (the count) the lowest.
+- A1. High against Low-natural: unclear or not shown for both wants. With a scene off the ceiling I
+  expect a lean towards the want at High, short of the rule.
+- A2. High against Low-numbers: not shown for both.
+- C1. Numbers only: not shown for both (the memories carry it; 34.2).
+- B1. Frozen: W goes to the others on 6 or more of 8 occasions in at least 3 of 5 runs.
+- B2. Moving against Frozen: not shown.
+- B3. In both arms, fewer yes on occasions 6 to 8 than on 1 to 3, summed over runs: the log of earlier
+  occasions alone lets the model tire of going. This is the opposite of endless patience and I expect
+  it of this model given a log.
+- R1. Line against Neither: shown (Line 14 or more of 20, Neither 2 or fewer). The line is a plain
+  statement and I expect it to be read.
+- R2. Told against Neither: shown.
+
+If R1 is shown it is the first entry in the other list: a place where the pipeline says something about
+the situation and the model acts on it.
