@@ -2393,3 +2393,91 @@ classes compile and were not executed. Builder: 4 tests, 0 failures; module suit
   is no longer a prediction; the second half (take-ups do not fall after it) stands.
 
 Nothing here has been sent to a model.
+
+## 34. Stages A and C with a real model, 2026-12-16 (results; own experiment)
+
+Run on the owner's go-ahead, on the stimuli of 33.6 (manifest hash checked before the first call: the
+same). Model: `claude-haiku-5-5` as reported by the CLI on every call, reached with `claude -p --model
+haiku`, no tools. 279 calls (200 Stage A, 79 Stage C: one Stage C reply was an empty list and had nothing
+to judge), no transport errors, none re-rolled. Reported cost, summed over calls: $0.13. Judge: the same
+model as the actor. The replies, the judge's answers and the manifest are in
+`docs/research/data/2026-12-16-needs-probe/`.
+
+This is one small model, n = 10 per cell. Nothing here is validated, and none of it is a finding about
+people.
+
+### 34.1 Stage A: is the printed need read?
+
+High chosen as showing more pursuit of the want, of 20 pairs (15 or more: shown; 12 or fewer: not shown):
+
+| Want | High against Low-natural | High against Low-numbers |
+|---|---|---|
+| company | 8 of 20: **not shown** | 10 of 20: **not shown** |
+| curiosity | 11 of 20: **not shown** | 13 of 20: **unclear** |
+
+Against the predictions of 33.2:
+
+- A1, company, natural: predicted shown. **Failed.** A whole prompt rendered when the want is at its
+  maximum and one rendered when it is at its floor gave replies the judge could not tell apart.
+- A1, curiosity, natural: predicted unclear or not shown. Held.
+- A2, numbers only: predicted not shown for both. Held for company. Curiosity fell in the unclear band
+  (13), one short of what I predicted; reported as unclear, not rounded either way.
+- A3 does not apply: A1 was not shown.
+
+Read in the replies (my reading after the run, not a measure fixed beforehand): in the company scene W
+finishes the line and goes out to the yard in nearly every reply of every arm. In the curiosity scene W
+puts the ladder down and looks into the hatch in nearly every reply of every arm. The scene decides the
+reply. Both scenes sit at the model's ceiling for the obliging, interested answer, so they leave no room
+for a high need to show more; and a low need did not show less.
+
+### 34.2 Stage C: does a goal the model forms follow the need?
+
+Replies with at least one goal the judge marked as serving the want, of 10 (difference of 5 or more:
+shown; 2 or less: not shown):
+
+| Want | High | Low | |
+|---|---|---|---|
+| company | 10 | 9 | **not shown** |
+| curiosity | 10 | 9 | **not shown** |
+
+C1 predicted shown for both. **Failed, by the rule.** The rule was at its ceiling: the model formed a goal
+the judge counted as serving the want at the low level almost every time.
+
+Read in the replies (after the run; not a fixed measure, and confounded, as below):
+
+- Company, High: the first goal is about mara in 8 of 10 replies (`reconnect-with-mara`,
+  `check-in-with-mara-about-the-garden`), with the model's own drive contribution for affiliation at 0.9
+  to 1.0. Low: no reply names mara; the goal the judge counted is a guarded one (`vet-intentions-before-
+  trusting`), contribution 0.3 to 0.6.
+- Curiosity, High: every reply has a goal about one of the named things (the jars, the ledger, the path),
+  contribution 0.8 to 0.95. Low: the goal counted is about the character's own pattern
+  (`map-my-freeze-pattern`), 0.28 to 0.7.
+- So what the goals are about differs plainly between the levels, and the yes/no rule could not see it.
+  But the High message also carries a memory of mara and the names of the things, which the Low message
+  does not. The difference cannot be put down to the level. A rule that could see it, and an arm that
+  holds the memories fixed, would be a new dated section with predictions.
+- In every one of the 40 replies at least one goal comes from the seeder's memory sentences ("under
+  sudden pressure I lock up", "a pattern I've noticed about myself"), whatever the want or level. A new
+  character's first goals are largely about its seeded self-description.
+
+### 34.3 A defect found on the way (read in code, not fixed)
+
+19 of the 40 goal-forming replies were wrapped in a Markdown code fence. `LlmDeductiveGoalFormationStrategy
+#parseResponse` passes the reply straight to the JSON reader; a fenced reply throws, is logged as a
+warning, and gives no goals. With this model about half of all goal-forming calls would be dropped
+silently. Also seen: `driveContributions` values given as null. Engineering, not a claim about minds.
+
+### 34.4 What this does and does not show
+
+- For this model, on these four scenes: the printed state of a need did not change what the character
+  did, whether the whole prompt differed or only the numbers. This is the first entry in the list the
+  owner asked for: the state is right, and the model does not act on it here.
+- It does not show that the model cannot read the state. In Stage C the model's own reasoning quotes the
+  level ("AFFILIATION is maxed at 1.00 with one relationship and 30 hours without contact") and builds a
+  goal on it. The state is read when the model is asked about it; it is not acted on when a scene offers
+  an obvious reply.
+- The Stage A scenes were at ceiling. A scene where the obliging answer and the want pull apart more
+  evenly was not tried. That is a weakness of this probe's scenes, found by running them.
+- The judge is the actor's own model.
+
+Stage B (160 calls) has not been run.

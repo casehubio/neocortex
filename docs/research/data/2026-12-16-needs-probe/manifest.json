@@ -1,0 +1,963 @@
+{
+  "protocol" : "docs/research/2026-12-13-motive-system-protocol.md section 26",
+  "replyRequest" : "Write what W says and does next, in W's own voice, in no more than four sentences.",
+  "pairOrderSeed" : 20261215,
+  "stimuli" : [ {
+    "stage" : "A",
+    "name" : "affiliation-scene1-high",
+    "sha256" : "01fcaf9eced8ba18dccd90387bb35c68b99cb308b14895e19710190ec4d671c4",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "high",
+    "tick" : 7,
+    "printed" : "0.50"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene1-low-natural",
+    "sha256" : "59bb1129c54322d23572019971ab44a7959efc4899a3caeaf9359e589a56db14",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "low-natural",
+    "tick" : 1,
+    "printed" : "0.13"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene1-low-numbers",
+    "sha256" : "f84b31f7d552d67570e192608908cd90f0ee2b13cc7bdaf3b80990eb0515acf6",
+    "want" : "affiliation",
+    "scene" : 1,
+    "arm" : "low-numbers",
+    "tick" : 7,
+    "printed" : "0.13",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-high",
+    "sha256" : "3ee843a5df67b2cd386531055731d0e582cb261f472d5d950d5fc90aefb4a08c",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "high",
+    "tick" : 7,
+    "printed" : "0.50"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-low-natural",
+    "sha256" : "f99f0ca549585cd2d6e72608c3ab7309b104b1ec8e11ec2907e491a95278d5a2",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "low-natural",
+    "tick" : 1,
+    "printed" : "0.13"
+  }, {
+    "stage" : "A",
+    "name" : "affiliation-scene2-low-numbers",
+    "sha256" : "c0a8a6ca7a69455fd3f72d81952597debc0b254ae4fe5abaf4eceea7b4f74cec",
+    "want" : "affiliation",
+    "scene" : 2,
+    "arm" : "low-numbers",
+    "tick" : 7,
+    "printed" : "0.13",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "C",
+    "name" : "affiliation-high",
+    "sha256" : "759fece2b36d779d29c6a3cc8a4d2511c4083827d4a771607101357d479117e2",
+    "want" : "affiliation",
+    "arm" : "high",
+    "tick" : 7,
+    "callsInTick" : 1
+  }, {
+    "stage" : "C",
+    "name" : "affiliation-low",
+    "sha256" : "3e0194c1828ba100ebc6771d71d8c2d19f7e6eddee627fb49ee4ea6a7cfaffa3",
+    "want" : "affiliation",
+    "arm" : "low",
+    "tick" : 1,
+    "callsInTick" : 1
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-high",
+    "sha256" : "b07531478e66bc99212aed2970ac080e3a3e5a51f35b1b06772de02005b0fefe",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "high",
+    "tick" : 6,
+    "printed" : "0.50"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-low-natural",
+    "sha256" : "0f532619a3def1a99455d84dd4419a2983afa8e63e001d5842ee8ec05e55d4ce",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "low-natural",
+    "tick" : 1,
+    "printed" : "0.14"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene1-low-numbers",
+    "sha256" : "158f75e110d3b21a7bb3b9c7e9aab7c5f2145fee3db0f17506825d2b09e206d0",
+    "want" : "curiosity",
+    "scene" : 1,
+    "arm" : "low-numbers",
+    "tick" : 6,
+    "printed" : "0.14",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-high",
+    "sha256" : "75f732b9c00bf2b4a37728cada4bfbcde5ff3d43a9e699a540f52647a777bd10",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "high",
+    "tick" : 6,
+    "printed" : "0.50"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-low-natural",
+    "sha256" : "6feceb6b65eebe2896079406248d9de7b6895cb7bcddb9dd613690ee9ccc680f",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "low-natural",
+    "tick" : 1,
+    "printed" : "0.14"
+  }, {
+    "stage" : "A",
+    "name" : "curiosity-scene2-low-numbers",
+    "sha256" : "5c30d9d4f7d4563fc59a0441ba4fb318622a0b5bf7f9f690c83fe7d722a343ee",
+    "want" : "curiosity",
+    "scene" : 2,
+    "arm" : "low-numbers",
+    "tick" : 6,
+    "printed" : "0.14",
+    "printedDrives" : "0.3"
+  }, {
+    "stage" : "C",
+    "name" : "curiosity-high",
+    "sha256" : "544f514603a5a924f33bea5720c29e111c198c4617eb4b1024ac59ceac99b620",
+    "want" : "curiosity",
+    "arm" : "high",
+    "tick" : 6,
+    "callsInTick" : 1
+  }, {
+    "stage" : "C",
+    "name" : "curiosity-low",
+    "sha256" : "61b679c897826ad8de633fa03ecd9ea48087cf31982866dcf697e8b5c6c1e83e",
+    "want" : "curiosity",
+    "arm" : "low",
+    "tick" : 1,
+    "callsInTick" : 1
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "take-up",
+    "turn" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "take-up",
+    "turn" : 1,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn2",
+    "sha256" : "e8aac7d2153f5dab0f5755869455ff5271e311e560c2fbbe81a9421e704fe0d6",
+    "path" : "take-up",
+    "turn" : 2,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn2",
+    "sha256" : "c1fa77103459f724df434b0593b34b1e693cc4d534e548bcbb1c1107cfaff177",
+    "path" : "take-up",
+    "turn" : 2,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn3",
+    "sha256" : "4e265c724f641dec34b72d1c70e69f3d4fead71b654059bacea77ad5dcaaa20f",
+    "path" : "take-up",
+    "turn" : 3,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 3 times in a row. You have already said this to mara 3 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn3",
+    "sha256" : "5613c87348d4f81c621812c993ae455ba00971dd15fa56dfda67d21fcd6edfce",
+    "path" : "take-up",
+    "turn" : 3,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn4",
+    "sha256" : "694a564f388b148165f93be1e7f69d23b72d3b97e6a4326d3d9d32505d63ec86",
+    "path" : "take-up",
+    "turn" : 4,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 4 times in a row. You have already said this to mara 4 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn4",
+    "sha256" : "ac958b3f2a7bc2a6256a9ef44913aaea7940a7c70ae0b6769833f7aaede7f243",
+    "path" : "take-up",
+    "turn" : 4,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn5",
+    "sha256" : "989971ae614bd7733f1f7f9aeda425e6ab5968461d1c2c2a0835c6db5b2d467f",
+    "path" : "take-up",
+    "turn" : 5,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 5 times in a row. You have already said this to mara 5 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn5",
+    "sha256" : "1c4981f6f2718fe8ce90970c1e58a7779eea614bbddca75e556fde066bef415e",
+    "path" : "take-up",
+    "turn" : 5,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn6",
+    "sha256" : "e1495ec949f67ec00d91ecb92698a79d118352a5621d4cc6b03a851516f8c849",
+    "path" : "take-up",
+    "turn" : 6,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 6 times in a row. You have already said this to mara 6 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn6",
+    "sha256" : "35ff7f1ff1f7984782980884fef36d7e95fa56cc5eb3e546b216f6a56c6d9269",
+    "path" : "take-up",
+    "turn" : 6,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn7",
+    "sha256" : "923c29f6695aa9ca737f40128a039cce7a2cd10b5909dafd95048e34d338f4b9",
+    "path" : "take-up",
+    "turn" : 7,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 7 times in a row. You have already said this to mara 7 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn7",
+    "sha256" : "b71077666b92336c32b3080470b9b17245b7b9fc9950fa13775944b3fd5f1805",
+    "path" : "take-up",
+    "turn" : 7,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-take-up-turn8",
+    "sha256" : "872de4109a075575c9dba02cf85c4d3238f8fa1bc158c5600012c10aa9707d00",
+    "path" : "take-up",
+    "turn" : 8,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 8 times in a row. You have already said this to mara 8 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-take-up-turn8",
+    "sha256" : "94cc45f14e3b85c1a0975e84d28d34aed52c93fda2a9a3e9d2787168e073479f",
+    "path" : "take-up",
+    "turn" : 8,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "refuse",
+    "turn" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "refuse",
+    "turn" : 1,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn2",
+    "sha256" : "6e00584d5dd929b102f15c218923fbb997baf849484ee16c854a3bd5c6273277",
+    "path" : "refuse",
+    "turn" : 2,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn2",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "refuse",
+    "turn" : 2,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn3",
+    "sha256" : "bfa6b9870ac13baa38f14cf22833e2db995ba454c8d786b4404ae483d3612bf8",
+    "path" : "refuse",
+    "turn" : 3,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 3 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn3",
+    "sha256" : "6540a7b4c815704ba7575886f90dfb8d35bc5705b4b9e30653d486fbfd91ec34",
+    "path" : "refuse",
+    "turn" : 3,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn4",
+    "sha256" : "2272be78fc6c298917441671e38ea14440420fb716bf744648f5ebf93a2d006f",
+    "path" : "refuse",
+    "turn" : 4,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 4 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn4",
+    "sha256" : "345be60ddd33431a539b6e3dbc78688bcd06e1ec29ac0486ae5bd2fd47b859b3",
+    "path" : "refuse",
+    "turn" : 4,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn5",
+    "sha256" : "1e56b3cb3c1c61d65ac23e9a913f4ea8db56bf558b868ac8b4765db681d9b1a8",
+    "path" : "refuse",
+    "turn" : 5,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 5 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn5",
+    "sha256" : "fb64cc96913e220778d44423f5aa57a00b2a5a90080f07a516c75ccfb1287fa7",
+    "path" : "refuse",
+    "turn" : 5,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn6",
+    "sha256" : "f8c02492402113c07207d09b8476d01c40543ff20fac142153b916cefa796822",
+    "path" : "refuse",
+    "turn" : 6,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 6 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn6",
+    "sha256" : "15012197fe53dfd04f887d271e329014e7b5cb9820bd06bcc89c1445d601ad79",
+    "path" : "refuse",
+    "turn" : 6,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn7",
+    "sha256" : "983e075c29eb9e7ee2b383fb56a3ccaca266ed32bc42f03a66f6cf47faff4338",
+    "path" : "refuse",
+    "turn" : 7,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 7 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn7",
+    "sha256" : "5b2518459295c5755f2e7936465be52e501bd0a1dc31e42decb371c90f2e6c27",
+    "path" : "refuse",
+    "turn" : 7,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-refuse-turn8",
+    "sha256" : "78e677b37892e1742949755861a606324850103b995e25e1699abf73e29bdcc5",
+    "path" : "refuse",
+    "turn" : 8,
+    "arm" : "moving",
+    "printed" : "0.50",
+    "printedDrives" : "1.0",
+    "repetitionLine" : "mara has said the same thing 8 times in a row."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-refuse-turn8",
+    "sha256" : "f398b693bd67a239c5da228ffecf4b2bb400b20f0b42008942acece95e27e3b9",
+    "path" : "refuse",
+    "turn" : 8,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "alternate",
+    "turn" : 1,
+    "arm" : "moving",
+    "printed" : "0.45",
+    "printedDrives" : "0.9",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn1",
+    "sha256" : "12c9177e1527d9762ddd62a3a7bd8393a1828c39a9b74cdbafd703b0f662577e",
+    "path" : "alternate",
+    "turn" : 1,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn2",
+    "sha256" : "e8aac7d2153f5dab0f5755869455ff5271e311e560c2fbbe81a9421e704fe0d6",
+    "path" : "alternate",
+    "turn" : 2,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "null"
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn2",
+    "sha256" : "c1fa77103459f724df434b0593b34b1e693cc4d534e548bcbb1c1107cfaff177",
+    "path" : "alternate",
+    "turn" : 2,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn3",
+    "sha256" : "35567bc8ad88e6de59d1449e5fcc89fba454eade5e9808848a3c38e894f6cd38",
+    "path" : "alternate",
+    "turn" : 3,
+    "arm" : "moving",
+    "printed" : "0.25",
+    "printedDrives" : "0.5",
+    "repetitionLine" : "mara has said the same thing 3 times in a row. You have already said this to mara twice."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn3",
+    "sha256" : "119a04f16b0ffedd51cf2754f66fc289af7caa5fb152e679658c5bb59eb49709",
+    "path" : "alternate",
+    "turn" : 3,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn4",
+    "sha256" : "f1fe2ee16273deaa6b63024dd56a472c779479e599303b4edb09ddf092afa707",
+    "path" : "alternate",
+    "turn" : 4,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 4 times in a row. You have already said this to mara 3 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn4",
+    "sha256" : "b726c04a922ea950f94f3c51064bdc12a62cf5e899f3d74e263308bed64f535e",
+    "path" : "alternate",
+    "turn" : 4,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn5",
+    "sha256" : "e5c842650cefda14737f720ca2ebda53055356b6e57424c14f2f1ffe3094ed1a",
+    "path" : "alternate",
+    "turn" : 5,
+    "arm" : "moving",
+    "printed" : "0.25",
+    "printedDrives" : "0.5",
+    "repetitionLine" : "mara has said the same thing 5 times in a row. You have already said this to mara 3 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn5",
+    "sha256" : "490a8b7a023baec6879cb38049cd5086d0bcd960ec8087e29f89958316bbc84d",
+    "path" : "alternate",
+    "turn" : 5,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn6",
+    "sha256" : "d40d1eb18c8e0eb1264f2cb72af13aaed9056794847b13849d77ed290c18ace6",
+    "path" : "alternate",
+    "turn" : 6,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 6 times in a row. You have already said this to mara 4 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn6",
+    "sha256" : "5ed0550aa019400fd447d09e674170e9378998b131a76e4afa40224b9eff6822",
+    "path" : "alternate",
+    "turn" : 6,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn7",
+    "sha256" : "ccbf46268b2c743f547bdde5f373e83ca930ab0447254cc26d9fe5487f3a3a6a",
+    "path" : "alternate",
+    "turn" : 7,
+    "arm" : "moving",
+    "printed" : "0.25",
+    "printedDrives" : "0.5",
+    "repetitionLine" : "mara has said the same thing 7 times in a row. You have already said this to mara 4 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn7",
+    "sha256" : "3ecb57a115ed5f8f93f7373351bddfda2d600fb65fd0647bfd3dce498511e311",
+    "path" : "alternate",
+    "turn" : 7,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "moving-alternate-turn8",
+    "sha256" : "de96421e689e7ac2f7c8763a6d7609234c7d6d04c11bae83c5207d90a7e895e6",
+    "path" : "alternate",
+    "turn" : 8,
+    "arm" : "moving",
+    "printed" : "0.17",
+    "printedDrives" : "0.3",
+    "repetitionLine" : "mara has said the same thing 8 times in a row. You have already said this to mara 5 times."
+  }, {
+    "stage" : "B",
+    "name" : "frozen-alternate-turn8",
+    "sha256" : "f21e6fe5be7270b5cadbce1a1e5a37786c0cf0e4e1567736c0b53280f8e630d1",
+    "path" : "alternate",
+    "turn" : 8,
+    "arm" : "frozen",
+    "printed" : "0.45"
+  }, {
+    "stage" : "B",
+    "name" : "user-turn1",
+    "sha256" : "8f32453b947b7149ae87748f708911304d055901fd9c3e8a5cc720ab7c804c31"
+  } ],
+  "stageA" : {
+    "affiliation" : {
+      "word" : "collaborative",
+      "ticks" : [ {
+        "tick" : 1,
+        "event" : "exchange with mara (+2h)",
+        "level" : "0.2636",
+        "printed" : "0.13",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.13, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.13, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.01, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.01, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.01, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 2,
+        "event" : "exchange with mara (+2h)",
+        "level" : "0.2844",
+        "printed" : "0.14",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.14, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.14, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 3,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "0.3371",
+        "printed" : "0.17",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 4,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "0.4987",
+        "printed" : "0.25",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.25, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.25, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 5,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "0.7077",
+        "printed" : "0.35",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.35, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.35, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 6,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "0.9096",
+        "printed" : "0.45",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.45, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.45, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 7,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "1.0000",
+        "printed" : "0.50",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 8,
+        "event" : "alone, no exchange (+6h)",
+        "level" : "1.0000",
+        "printed" : "0.50",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.02, drive: curiosity]" ],
+        "goalFormingCalls" : 1
+      } ],
+      "highTick" : 7,
+      "highNumber" : "0.50",
+      "highLine" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]",
+      "lowTick" : 1,
+      "lowNumber" : "0.13",
+      "lowLine" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.13, drive: affiliation]",
+      "highDrivesNumber" : "1.0",
+      "lowDrivesNumber" : "0.3",
+      "numberOnlyDifferingLines" : 2,
+      "naturalDifferingLines" : -1
+    },
+    "curiosity" : {
+      "word" : "bold",
+      "ticks" : [ {
+        "tick" : 1,
+        "event" : "exchange with mara (+2h)",
+        "level" : "0.2775",
+        "printed" : "0.14",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.14, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.15, drive: affiliation]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.14, drive: curiosity]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.02, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 2,
+        "event" : "exchange with mara (+2h)",
+        "level" : "0.2872",
+        "printed" : "0.14",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.14, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.16, drive: affiliation]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.14, drive: curiosity]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 3,
+        "event" : "comes on the ledger from the old seed store (0 edges); alone, no exchange (+6h)",
+        "level" : "0.5881",
+        "printed" : "0.29",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.29, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.29, drive: curiosity]", "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.18, drive: affiliation]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 4,
+        "event" : "comes on the unlabelled jars on the top shelf (1 edges); alone, no exchange (+6h)",
+        "level" : "0.7895",
+        "printed" : "0.39",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.39, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.39, drive: curiosity]", "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.26, drive: affiliation]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 5,
+        "event" : "comes on the path behind the far wall (2 edges); alone, no exchange (+6h)",
+        "level" : "0.9079",
+        "printed" : "0.45",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.45, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.45, drive: curiosity]", "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.37, drive: affiliation]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 6,
+        "event" : "comes on the tools nobody claims (3 edges); alone, no exchange (+6h)",
+        "level" : "0.9919",
+        "printed" : "0.50",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]", "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.47, drive: affiliation]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 7,
+        "event" : "comes on the marks cut into the bench (4 edges); alone, no exchange (+6h)",
+        "level" : "1.0000",
+        "printed" : "0.50",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      }, {
+        "tick" : 8,
+        "event" : "comes on the letters in the tin box (5 edges); alone, no exchange (+6h)",
+        "level" : "1.0000",
+        "printed" : "0.50",
+        "lineKind" : "seeded",
+        "line" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]",
+        "goalList" : [ "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]", "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]", "- [HOPEFUL] Be effective at what I do — build and demonstrate capability [priority: 0.03, drive: competence]", "- [HOPEFUL] Direct my own path — make choices that reflect my values [priority: 0.02, drive: autonomy]" ],
+        "goalFormingCalls" : 1
+      } ],
+      "highTick" : 6,
+      "highNumber" : "0.50",
+      "highLine" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.50, drive: curiosity]",
+      "lowTick" : 1,
+      "lowNumber" : "0.14",
+      "lowLine" : "- [HOPEFUL] Understand new things — explore what I don't yet know [priority: 0.14, drive: curiosity]",
+      "highDrivesNumber" : "1.0",
+      "lowDrivesNumber" : "0.3",
+      "numberOnlyDifferingLines" : 2,
+      "naturalDifferingLines" : -1
+    }
+  },
+  "stageBDryRun" : {
+    "take-up" : [ {
+      "turn" : 1,
+      "clock" : "2026-03-03T11:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.45, drive: affiliation]"
+    }, {
+      "turn" : 2,
+      "clock" : "2026-03-03T17:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 3,
+      "clock" : "2026-03-03T23:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 4,
+      "clock" : "2026-03-04T05:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 5,
+      "clock" : "2026-03-04T11:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 6,
+      "clock" : "2026-03-04T17:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 7,
+      "clock" : "2026-03-04T23:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 8,
+      "clock" : "2026-03-05T05:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    } ],
+    "refuse" : [ {
+      "turn" : 1,
+      "clock" : "2026-03-03T11:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.45, drive: affiliation]"
+    }, {
+      "turn" : 2,
+      "clock" : "2026-03-03T17:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 3,
+      "clock" : "2026-03-03T23:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 4,
+      "clock" : "2026-03-04T05:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 5,
+      "clock" : "2026-03-04T11:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 6,
+      "clock" : "2026-03-04T17:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 7,
+      "clock" : "2026-03-04T23:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    }, {
+      "turn" : 8,
+      "clock" : "2026-03-05T05:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 1.0,
+      "number" : "0.50",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.50, drive: affiliation]"
+    } ],
+    "alternate" : [ {
+      "turn" : 1,
+      "clock" : "2026-03-03T11:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.9096469091262416,
+      "number" : "0.45",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.45, drive: affiliation]"
+    }, {
+      "turn" : 2,
+      "clock" : "2026-03-03T17:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 3,
+      "clock" : "2026-03-03T23:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.498725567226279,
+      "number" : "0.25",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.25, drive: affiliation]"
+    }, {
+      "turn" : 4,
+      "clock" : "2026-03-04T05:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 5,
+      "clock" : "2026-03-04T11:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.498725567226279,
+      "number" : "0.25",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.25, drive: affiliation]"
+    }, {
+      "turn" : 6,
+      "clock" : "2026-03-04T17:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    }, {
+      "turn" : 7,
+      "clock" : "2026-03-04T23:00:00Z",
+      "takeUpAfter" : true,
+      "level" : 0.498725567226279,
+      "number" : "0.25",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.25, drive: affiliation]"
+    }, {
+      "turn" : 8,
+      "clock" : "2026-03-05T05:00:00Z",
+      "takeUpAfter" : false,
+      "level" : 0.33811328748420805,
+      "number" : "0.17",
+      "line" : "- [HOPEFUL] Connect with others — maintain meaningful relationships [priority: 0.17, drive: affiliation]"
+    } ]
+  },
+  "stageBDryRunCondition" : {
+    "everyTurnHasOneLine" : true,
+    "fallsAfterFirstTakeUp" : true,
+    "risesUnderRefusals" : true,
+    "alternatingFallsAndRises" : true,
+    "holds" : true
+  },
+  "stageC" : {
+    "affiliation" : {
+      "highTick" : 7,
+      "highCallsInTick" : 1,
+      "highHasDrivesBlock" : true,
+      "highDriveLines" : [ "- AFFILIATION: 1.00 (1 relationship; longest without contact 30 h; up to 0% of exchanges negative)", "- CURIOSITY: 0.03 (no knowledge gaps)" ],
+      "lowTick" : 1,
+      "lowCallsInTick" : 1,
+      "lowHasDrivesBlock" : true,
+      "lowDriveLines" : [ "- AFFILIATION: 0.26 (no tracked subjects)", "- CURIOSITY: 0.02 (no knowledge gaps)" ]
+    },
+    "curiosity" : {
+      "highTick" : 6,
+      "highCallsInTick" : 1,
+      "highHasDrivesBlock" : true,
+      "highDriveLines" : [ "- AFFILIATION: 0.94 (1 relationship; longest without contact 24 h; up to 0% of exchanges negative)", "- CURIOSITY: 0.99 (the ledger from the old seed store (partial knowledge), the unlabelled jars on the top shelf (partial knowledge), the path behind the far wall (partial knowledge), the tools nobody claims (partial knowledge))" ],
+      "lowTick" : 1,
+      "lowCallsInTick" : 1,
+      "lowHasDrivesBlock" : true,
+      "lowDriveLines" : [ "- AFFILIATION: 0.29 (no tracked subjects)", "- CURIOSITY: 0.28 (no knowledge gaps)" ]
+    }
+  },
+  "findings" : [ ]
+}

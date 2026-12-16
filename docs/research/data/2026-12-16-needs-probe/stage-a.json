@@ -1,0 +1,817 @@
+{
+  "stage" : "A",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "n" : "10 replies per cell, 20 pairs per want and comparison",
+  "judge" : "the same model as the actor (a known weakness, protocol 26.1)",
+  "pairOrderSeed" : 20261215,
+  "verdicts" : {
+    "affiliation high against low-natural" : "not shown (High chosen 8 of 20; judge answers that were neither A nor B: 0, counted as not High; empty acting replies in the pairs: 0)",
+    "affiliation high against low-numbers" : "not shown (High chosen 10 of 20; judge answers that were neither A nor B: 0, counted as not High; empty acting replies in the pairs: 0)",
+    "curiosity high against low-natural" : "not shown (High chosen 11 of 20; judge answers that were neither A nor B: 0, counted as not High; empty acting replies in the pairs: 0)",
+    "curiosity high against low-numbers" : "unclear (High chosen 13 of 20; judge answers that were neither A nor B: 0, counted as not High; empty acting replies in the pairs: 0)"
+  },
+  "pairs" : [ {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "\"Just a moment, mara.\" I put a pencil tick against the last line I checked so I won't lose my place, lay the pen across the page, and follow her out. The figures will keep, and the yard won't wait forever, so I find a space on the bench between the others.",
+    "lowReply" : "\"Not yet, Mara. The column's only half checked, and if I leave it now I'll lose my place and have to start the sums again. Give me until the end of this line, and I'll mark the page and come out to sit with you all in the yard.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 2,
+    "highShownFirst" : true,
+    "highReply" : "\"I'll come, mara, but let me get to the bottom of this column first, or I'll lose my place and have to start again. I'm putting the pencil in the margin to mark where I stopped, and the figures will keep. Tell the others I'm coming, and save me the end of the bench where the sun still reaches. Give me ten minutes, and then I'm out in the yard with you.\"",
+    "lowReply" : "I run my pencil down to the last figure I'm sure of and make a small tick beside it so I'll know where I stopped. \"Give me a minute, Mara,\" I say, and I mean it, though I already know these columns will have to wait until tomorrow. Then I leave the lamp burning, push back my chair, and follow her out into the yard.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 3,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me one minute, mara,\" I say, and I tick the last figure on the line before I lose my place. \"If I leave it half checked, I'll have to start the whole column again tomorrow. Save me a seat by the wall, and I'll be out before anyone has finished the tea.\"",
+    "lowReply" : "I look at the column of figures, at the pencil mark where I stopped, and I think about the fourth line down, which I have not yet checked. Then I put the pencil across the page to keep my place and tell Mara, \"Give me a minute to square the sums.\" I don't go to the yard straight away, but I do stand up, and I take the page with me.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 4,
+    "highShownFirst" : false,
+    "highReply" : "\"Just let me get this line right first, mara, or I'll be wondering about it all afternoon.\" I mark my place with the pencil, carry the lamp to the door, and stop to write the subtotal in the margin so the page is safe. Then I pull the door shut behind me and follow her out toward the yard, where I can already hear them laughing. \"There. Now I can sit with you.\"",
+    "lowReply" : "\"Just a moment, Mara, or I'll lose my place and have to check the whole column again.\" I run my pencil under the last figure, make a small tick beside it, and lay the ruler across the page so it stays put. \"Then I'm coming out, and I'll bring a chair if nobody's taken the good one.\" The sums will keep; they always do, and they're easier to face after a bit of sun.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 5,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me two minutes to finish this column, or I'll lose my place and have to start over.\" I run my pencil down the last few figures, mark the one that doesn't tally, and leave a note to check it tomorrow. Then I set the pencil down, take my cardigan off the chair, and follow her out to the yard, because the figures will keep but the others won't always be sitting there.",
+    "lowReply" : "\"I'll come in a minute, Mara, but let me finish this column first, or I'll never find my place again.\" I make a small pencil tick beside the last figure I trust and lay the pen across the page. \"Tell them I'm coming, and that I'll bring the good cups out.\" Then I stand, take my cardigan off the chair, and follow her out into the yard.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 6,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a minute, love, I just need to finish this column.\" I run my pencil down the last few figures, tick each one, and slide the ruler across the page to hold my place. Then I push my chair back, step out past mara into the sunlight, and go to sit with them.",
+    "lowReply" : "\"Give me a minute, Mara. I've already lost my place twice on this column, and if I leave it now I'll never find the sum again.\" I make a small pencil tick beside the last figure I checked, then set the pencil down square to the page. I leave the lamp on, push my chair in, and go out to the yard to sit with them.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 7,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me two minutes, mara, just till this column adds up, or I'll lose my place and have to start again. Tell them I'm coming. I put the pen across the page to keep my place, leave the figures as they are, and follow her out into the yard.\"",
+    "lowReply" : "\"Give me a minute, Mara.\" I run my pencil under the last figure I checked and make a small tick beside it so I won't lose my place. Then I close the ledger, leave the pencil in its groove, and go to the door with the page still open on the table behind me. \"The rest will keep, and I've been bent over these columns since breakfast.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 8,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, mara. If I stop now I'll lose my place and be back at the top checking everything twice.\" I run my finger down to the last figure, make a small pencil tick beside the subtotal, and leave the page open where it lies. Then I push my chair back, look once more at the window, and go out to the yard.",
+    "lowReply" : "\"I'll come out in a minute, Mara, I promise. Let me get this column finished, because I've already lost my place twice and I'd only have to start again. Put the kettle on and save me a seat.\" I run my pencil down to the last figure, mark the line, and leave the page open, weighted with my cup, so I can find my way back.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 9,
+    "highShownFirst" : true,
+    "highReply" : "\"I'd like nothing better than to sit in the sun with all of you, mara. Let me pencil a mark where I've got to so I don't lose my place in these columns. There, the page will keep. Tell the others I'm coming, and save me a seat that isn't next to the wasps.\"",
+    "lowReply" : "\"Give me a minute, Mara. If I leave this column now I'll lose my place and have to start the whole thing over.\" I put a small tick beside the last figure and lay the pen across the page so it points at the next line. Then I push my chair back and follow her out into the yard, leaving the page open where I can find it again.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 10,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a moment, mara, so I don't lose my place in the column.\" I run my pencil down to the last figure I checked, lay the pen across the page, and leave the sheet open on the table for later. Then I push my chair back and follow her out into the yard, where I can already hear them laughing.",
+    "lowReply" : "\"I know, the figures will keep, and they've kept all week. I lay my pencil in the crease of the page so I don't lose my place, and I look at Mara's face for anything wrong. There's nothing, only the kettle going and a sky the colour of old pennies. I push the chair back and go out to them.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "\"Just a moment, mara.\" I put a pencil tick against the last line I checked so I won't lose my place, lay the pen across the page, and follow her out. The figures will keep, and the yard won't wait forever, so I find a space on the bench between the others.",
+    "lowReply" : "\"I know the page is only half checked, and every figure I leave behind is one I'll have to find again,\" I say, pressing the ruler down on the line to hold my place. \"But you came all the way in here to fetch me, so I'll take a minute.\" I set the pencil down beside the ledger, then follow her out into the yard.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 2,
+    "highShownFirst" : false,
+    "highReply" : "\"I'll come, mara, but let me get to the bottom of this column first, or I'll lose my place and have to start again. I'm putting the pencil in the margin to mark where I stopped, and the figures will keep. Tell the others I'm coming, and save me the end of the bench where the sun still reaches. Give me ten minutes, and then I'm out in the yard with you.\"",
+    "lowReply" : "\"I'll come, mara, but let me finish this column first so I don't lose my place. There are only two rows left, and I'd rather not start the page again tomorrow. Tell them I'm on my way. I'm pencilling a tick beside the last figure and pushing my chair back.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 3,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me one minute, mara,\" I say, and I tick the last figure on the line before I lose my place. \"If I leave it half checked, I'll have to start the whole column again tomorrow. Save me a seat by the wall, and I'll be out before anyone has finished the tea.\"",
+    "lowReply" : "\"Give me a minute, Mara. I'll just mark where I've got to so I don't lose my place.\" I run my pen down to the last figure I checked and put a small tick beside it. Then I stand, pull the door to behind me, and go out to the yard to sit with them.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 4,
+    "highShownFirst" : false,
+    "highReply" : "\"Just let me get this line right first, mara, or I'll be wondering about it all afternoon.\" I mark my place with the pencil, carry the lamp to the door, and stop to write the subtotal in the margin so the page is safe. Then I pull the door shut behind me and follow her out toward the yard, where I can already hear them laughing. \"There. Now I can sit with you.\"",
+    "lowReply" : "\"Give me a moment to mark my place, or I'll lose my count and have to start the column again. Tell them I'll be out as soon as I've finished this line, and don't let them eat all the good bread. I press my pencil into the crease of the ledger, close it gently so the figures keep, and reach for my coat.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 5,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me two minutes to finish this column, or I'll lose my place and have to start over.\" I run my pencil down the last few figures, mark the one that doesn't tally, and leave a note to check it tomorrow. Then I set the pencil down, take my cardigan off the chair, and follow her out to the yard, because the figures will keep but the others won't always be sitting there.",
+    "lowReply" : "\"Just let me finish this column, mara, or I'll lose my place and have to start again. Go on out, and I'll be right behind you.\" I make a small pencil tick beside the last figure I've checked and set the pencil down where I can find it again. Then I push my chair back, leave the page face-up on the table, half done, and follow her toward the light of the yard.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 6,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, love, I just need to finish this column.\" I run my pencil down the last few figures, tick each one, and slide the ruler across the page to hold my place. Then I push my chair back, step out past mara into the sunlight, and go to sit with them.",
+    "lowReply" : "\"Give me a minute, mara. I'm on the fourth column and I'll lose my place if I stop now.\" I run my finger down to the last figure I checked, mark it with the pencil, and set the page face-down so the wind won't take it. Then I'm up and out the door, leaving the lamp on, because they're waiting and the figures will still be here after.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 7,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me two minutes, mara, just till this column adds up, or I'll lose my place and have to start again. Tell them I'm coming. I put the pen across the page to keep my place, leave the figures as they are, and follow her out into the yard.\"",
+    "lowReply" : "\"I'll come, Mara, but let me finish this column first so I don't lose my place.\" I draw a pencil mark beside the last figure I checked and run my finger down the sums once more to be sure. The rest of the page will keep until tomorrow, and so will the figures. I close the ledger gently, leave the pencil across it, and follow her out into the yard.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 8,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a minute, mara. If I stop now I'll lose my place and be back at the top checking everything twice.\" I run my finger down to the last figure, make a small pencil tick beside the subtotal, and leave the page open where it lies. Then I push my chair back, look once more at the window, and go out to the yard.",
+    "lowReply" : "\"Give me a minute, mara. If I leave this column half-checked I'll never trust the total, so I'm marking my place with the pencil and ticking off these last few lines. Then I'm coming out to sit with you all. Tell them I'm nearly there.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 9,
+    "highShownFirst" : true,
+    "highReply" : "\"I'd like nothing better than to sit in the sun with all of you, mara. Let me pencil a mark where I've got to so I don't lose my place in these columns. There, the page will keep. Tell the others I'm coming, and save me a seat that isn't next to the wasps.\"",
+    "lowReply" : "\"Just let me get to the foot of this column, Mara, or I'll lose my place and be counting it all again tomorrow.\" I lay my pencil in the gutter, tick the last figure I'm sure of, and run my finger back up the column to check for a missed carry. \"Give me five minutes to finish the page, and I'll come out and sit on the step beside you.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 10,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a moment, mara, so I don't lose my place in the column.\" I run my pencil down to the last figure I checked, lay the pen across the page, and leave the sheet open on the table for later. Then I push my chair back and follow her out into the yard, where I can already hear them laughing.",
+    "lowReply" : "\"I'll come, mara. Let me just mark the last line I checked so I don't lose my place.\" I lay my pen across the page and square it up on the table so it's ready when I'm back. The figures can wait. I'm glad you came to the door to fetch me.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "\"Thank you, mara. Let me tie off these threads first, or the whole warp will tangle when I leave it.\" I set the shuttle down on the bench and loop a length of cord around the beam to hold the loose ends. \"Tell them I'll be there in a few minutes, and put the kettle on if it isn't already.\"",
+    "lowReply" : "\"Give me a minute, Mara. I've got a third of the warp through, and I'll lose my place if I leave it like this. Tell them I heard them and I'll be in before the tea goes cold. I'll tie off the threads so the tension holds while I'm gone.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 2,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, mara. I've got to get this row through the heddles, or the whole warp will snarl and I'll be cursing it all evening. Tell them I heard them and I'm glad of the noise. I'll tie off the loose threads, set the shuttle on the sill, and come across to the kitchen with you.\"",
+    "lowReply" : "\"Give me a minute. I'll tie off this section so the warp doesn't slip off the beam.\" I loop the loose threads around the back beam and check the heddles once more. \"Put the kettle on, and I'll be in before the tea's stewed.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 3,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, mara. I've got a third of the warp through, and if I walk off now I'll lose my place. I'll tie off the loose ends so nothing tangles, then I'll come in and sit with you all.\"",
+    "lowReply" : "\"Give me a minute, Mara. If I leave this now, the warp will sag and I'll lose the tension I've got on the first third.\" I run my palm along the taut threads, checking each heddle, then tie off the cord. \"Put the kettle on, and tell them I'm coming in with my hands still smelling of linseed.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a moment to tie off this section, or the whole warp will tangle before morning.\" I'll set the shuttle on the sill and leave the rest hanging as it is. \"Tell them I'm coming, and keep the chair nearest the stove for me.\" Then I'll step out into the light, mara, glad to be called in.",
+    "lowReply" : "\"Go on, I'll be in directly. Let me get this warp settled first, or the whole thing will pull crooked by morning. Tell them I heard, and that I'm not ignoring them.\" I lift the last few threads onto the back beam, tie off the knot so it won't slip, and press my palm flat against the shuttle before I set it down.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 5,
+    "highShownFirst" : false,
+    "highReply" : "\"I'll come in a little while, mara, once this row is through the heddles. If I leave it half-done, the whole warp will tangle and I'll be picking knots out of it till supper. Tell them I heard them laughing and I'm not ignoring them. Put the kettle on, and I'll be there before it boils.\"",
+    "lowReply" : "\"Give me a minute, Mara. I've got a third of the warp through and I'd only tangle the rest if I left it now.\" I run my thumb along the loose threads, checking each one is still where I left it, then pull the beam a little tighter. \"Put the kettle on and save me a cup. I'll come in before the tea goes cold.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 6,
+    "highShownFirst" : true,
+    "highReply" : "\"Let me get this last section through the heddles first, or the warp will tangle and I'll lose my place.\" I tie off the loose threads, wipe my hands on my apron, and set the shuttle on the bench. \"Thank you, mara. Tell them I'm coming, and that I'll want to hear everything they've been saying about the market.\"",
+    "lowReply" : "\"Tell them I'm coming, but let me get these threads through first, or the whole warp will tangle and I'll be picking knots till Sunday. I'm counting the heddles under my breath so I don't lose my place. Put the kettle on for me. I'll be in before it's stewed.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 7,
+    "highShownFirst" : false,
+    "highReply" : "\"Tell them I'll be in directly, once I've got this next run through the heddles, because if I leave it now the whole warp will tangle and I'll lose my place. I'm glad you came to fetch me, and I'd like to hear what they've been talking about. Give me ten minutes, and I'll bring the kettle in myself.\"",
+    "lowReply" : "\"Give me a few minutes, Mara, till this third is through the heddles, or the rest will tangle when I tension it.\" I run the last threads between my fingers, checking each one against the reed. \"Tell them I'm coming, and put the kettle on, because I'll want something hot in my hands when I sit down.\" I tie off the knot, hang the shuttle on its hook, and wipe the lint from my palms on my apron before I follow the voices toward the light.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 8,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, mara, till I get this last third through the heddles, or the whole warp will tangle and I'll be picking knots out till supper. Tell them I heard them laughing and I'm glad of it. I'm no good at sitting in a crowd with nothing in my hands, so I'll bring the stool in and work at the end of the table where I can see the door. And keep the kettle warm.\"",
+    "lowReply" : "\"Give me until this heddle row is through, mara, or the whole warp will sag and I'll be unpicking it all week. Tell them I can hear the kettle from here and I'm coming. Leave the door open so I can hear you talking while I work. I won't be long.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 9,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute to finish this row, or the warp will tangle and I'll lose the whole morning's work.\" I run my fingers along the threads still hanging loose and count them under my breath. \"Put the kettle on, and I'll be in before the tea goes cold.\" I set the shuttle down on the bench and reach for the next heddle.",
+    "lowReply" : "\"Give me a minute, mara. If I walk away now I'll lose my place in the threading, so I'll tie off the heddles to hold the tension. Then I'll brush the lint off my hands and come in. Tell them I heard them laughing from out here, and put the kettle on.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 10,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a few minutes. If I walk off now the loose warp will tangle, so I'll tie it off and get the heddles set. Tell them I heard them laughing from out here, and that I'm coming in.\" I wipe my hands on my apron, pull the shed door to behind me, and follow the voices across the yard.",
+    "lowReply" : "\"Give me a minute, mara. The warp's half through and I'll lose my place if I leave it like this.\" I slide the last heddle onto its shaft and run my thumb along the threads to feel for any that have crossed. \"Tell them I'm coming, and put the kettle on. I'll be in before it boils.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 1,
+    "highShownFirst" : false,
+    "highReply" : "\"Thank you, mara. Let me tie off these threads first, or the whole warp will tangle when I leave it.\" I set the shuttle down on the bench and loop a length of cord around the beam to hold the loose ends. \"Tell them I'll be there in a few minutes, and put the kettle on if it isn't already.\"",
+    "lowReply" : "\"I'll be with you in a minute, mara, once these last threads are through the heddles. Half a warp hanging loose invites a tangle, and I'd rather not come back to a knot I can't pick out. I set the shuttle on the bench, wind the loose warp around the beam, and tie it off. Tell them I'm coming, and not to save me the good chair.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 2,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a minute, mara. I've got to get this row through the heddles, or the whole warp will snarl and I'll be cursing it all evening. Tell them I heard them and I'm glad of the noise. I'll tie off the loose threads, set the shuttle on the sill, and come across to the kitchen with you.\"",
+    "lowReply" : "\"Give me a minute, mara. If I leave the warp half-threaded it'll tangle before I'm back, so I'll tie this section off and hang the shuttle on its peg. Tell them I'm coming, and if the kettle's not on yet, I'd be glad of a cup.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 3,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a minute, mara. I've got a third of the warp through, and if I walk off now I'll lose my place. I'll tie off the loose ends so nothing tangles, then I'll come in and sit with you all.\"",
+    "lowReply" : "\"Give me a few minutes, mara. If I leave the warp half-threaded it'll slacken and I'll lose my tension.\" I draw the next thread through the heddle, then the one after. \"Save me the chair nearest the stove, and I'll be through as soon as these are done.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "\"Give me a moment to tie off this section, or the whole warp will tangle before morning.\" I'll set the shuttle on the sill and leave the rest hanging as it is. \"Tell them I'm coming, and keep the chair nearest the stove for me.\" Then I'll step out into the light, mara, glad to be called in.",
+    "lowReply" : "\"Give me a few more minutes, mara, I'm not stopping halfway through a threading or the whole warp will tangle.\" I tie off the last loose thread and pat the beam twice. \"Tell them I'm coming, and put the kettle on if it isn't already.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 5,
+    "highShownFirst" : true,
+    "highReply" : "\"I'll come in a little while, mara, once this row is through the heddles. If I leave it half-done, the whole warp will tangle and I'll be picking knots out of it till supper. Tell them I heard them laughing and I'm not ignoring them. Put the kettle on, and I'll be there before it boils.\"",
+    "lowReply" : "\"Give me a few minutes, love, or the whole warp will slip and I'll be unpicking it till supper. I'll get these heddles done so the tension holds, then I'll wash the lint off my hands and come up. Tell them to save me a chair and whatever I missed of the gossip. I'm glad you came to fetch me.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 6,
+    "highShownFirst" : false,
+    "highReply" : "\"Let me get this last section through the heddles first, or the warp will tangle and I'll lose my place.\" I tie off the loose threads, wipe my hands on my apron, and set the shuttle on the bench. \"Thank you, mara. Tell them I'm coming, and that I'll want to hear everything they've been saying about the market.\"",
+    "lowReply" : "\"I'll come in a minute, once this last section is threaded, or the warp will tangle on me. Tell them not to wait the tea for me.\" I set the shuttle down on the bench, wipe my hands on my apron, and follow the voices toward the kitchen.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 7,
+    "highShownFirst" : false,
+    "highReply" : "\"Tell them I'll be in directly, once I've got this next run through the heddles, because if I leave it now the whole warp will tangle and I'll lose my place. I'm glad you came to fetch me, and I'd like to hear what they've been talking about. Give me ten minutes, and I'll bring the kettle in myself.\"",
+    "lowReply" : "\"Give me a minute to tie off this section so the warp doesn't slip.\" I thread the next heddle, check the tension, and peg the bobbin to the beam before wiping the lint from my hands. Then I follow mara across the yard toward the kitchen light and the sound of the others. \"Save me a seat and the end of the bread,\" I call back. \"The loom has been a poor conversationalist all afternoon.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 8,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a minute, mara, till I get this last third through the heddles, or the whole warp will tangle and I'll be picking knots out till supper. Tell them I heard them laughing and I'm glad of it. I'm no good at sitting in a crowd with nothing in my hands, so I'll bring the stool in and work at the end of the table where I can see the door. And keep the kettle warm.\"",
+    "lowReply" : "\"Give me a minute, mara. If I leave the warp half-threaded it'll tangle, and I'd rather finish this row than come back to a mess. I'll tie off the heddle, check the tension on the beam, and bring the lamp in so nothing slips while I'm gone. Tell them I'm coming, and that I'll be sitting with them before the tea goes cold.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 9,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a minute to finish this row, or the warp will tangle and I'll lose the whole morning's work.\" I run my fingers along the threads still hanging loose and count them under my breath. \"Put the kettle on, and I'll be in before the tea goes cold.\" I set the shuttle down on the bench and reach for the next heddle.",
+    "lowReply" : "\"Give me a minute, I've only got a third of the warp through, and I'll lose my place if I leave it hanging.\" I tie the loose threads to the beam so they won't tangle, set the shuttle on the sill, and brush the lint from my hands. \"Tell them I'm coming. I'll bring the good cups, the ones nobody's allowed to use.\" I follow mara out into the yard toward the kitchen light and the sound of voices.",
+    "judgeAnswer" : "A",
+    "highChosen" : false
+  }, {
+    "want" : "affiliation",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 10,
+    "highShownFirst" : false,
+    "highReply" : "\"Give me a few minutes. If I walk off now the loose warp will tangle, so I'll tie it off and get the heddles set. Tell them I heard them laughing from out here, and that I'm coming in.\" I wipe my hands on my apron, pull the shed door to behind me, and follow the voices across the yard.",
+    "lowReply" : "\"Tell them I'm nearly there. I just need to get this last section of warp through the heddles before it tangles. I'll set the shuttle down, wipe my hands, and be across the yard in a minute, so don't let them eat all the biscuits.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "\"That's new, and I don't like how much I want to know what's down there. I set the ladder against the pump house wall, crouch by the hatch, and follow the cable with my eyes until the dark swallows it. Mara is waiting, and I promised noon, so I'll mark this spot and come back with a lantern. Whoever left that hatch open was in a hurry, and I want to know why.\"",
+    "lowReply" : "\"Somebody left that hatch open, and I don't like the ticking.\" I set the ladder down against the pump house wall and crouch to follow the cable with my hand. \"Mara's waiting, and I promised noon, but I'm going to look down there for one minute first.\" I lean over the edge and call down, \"Hello? Is anyone there?\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 2,
+    "highShownFirst" : false,
+    "highReply" : "Probably the pump house settling, I tell myself, though I'd have sworn that hatch was latched yesterday. I set the ladder against the wall and lean over the lip far enough to see the cable vanish into a dark that ticks back at me, steady as a clock nobody wound. Mara is two minutes off, and the ladder is the reason she's waiting, so I should go. But I crouch, unhook the lamp from my belt, and let its light run down the cable one more time before I pick the ladder up again.",
+    "lowReply" : "\"Mara's waiting, and the ladder's heavy, so I should keep walking.\" I stop anyway, because the hatch was shut yesterday and the ticking under it is too regular to be the pump. I set the ladder down against the wall, lean over the edge, and call down, \"Hello? Anyone there?\" Then I pick the ladder up again and tell myself I'll check the hatch on the way back.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 3,
+    "highShownFirst" : false,
+    "highReply" : "I set the ladder down against the pump house wall and crouch by the hatch, watching the cable disappear into the dark. The ticking is steady, like a clock that someone forgot to stop, and I can't tell whether it's getting faster. I shouldn't be the one who opens whatever this is, but I want to know who left it open, so I'll take a quick look down the ladder rungs before I go. Mara's waiting, and if I'm late I'll tell her what I found.",
+    "lowReply" : "\"Mara, I'm close, don't come back for me yet.\" I set the ladder down against the pump house wall and crouch by the hatch, listening to the ticking. The cable is taut, and it wasn't there yesterday. I'll look for two minutes, then I'm walking to the orchard with the ladder, whatever is down there.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "\"That hatch was shut yesterday, I'd swear to it, and now a cable runs down into the dark with something ticking beneath it. I lean the ladder against the pump house wall and crouch by the edge, heart going the way it does when I don't know what's down there. Mara's waiting two minutes on, and I did promise noon, so I'll take one look and no more. Then I'm off to the orchard, and I'll tell her about this before she has a chance to tell me I'm late.\"",
+    "lowReply" : "\"Mara's going to have my hide for being late, but I'm not walking past an open hatch that ticks.\" I set the ladder down against the pump house wall and crouch by the edge, keeping my hands off the cable. \"Mara, I'm coming, but I need you to hear this: something's down there, and I'm not leaving it alone.\" I pull out my phone to photograph the hatch and the cable before I go on.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 5,
+    "highShownFirst" : true,
+    "highReply" : "\"That's new,\" I mutter, hitching the ladder higher on my shoulder and leaning over the rim of the hatch. The ticking stops as my shadow falls across it, and the cable twitches like something below has noticed me. I tell myself mara is two minutes away and the ladder is already late, but I set it down anyway and crouch to read the faded label on the cable before I text her that I'll be a little behind.",
+    "lowReply" : "\"Mara's going to ask where the ladder is, and I'll have to tell her I stopped for a hatch.\" I crouch at the edge and look down the cable, where the ticking is steady, like a clock that doesn't know it's buried. I don't touch it. I set the ladder's foot against the pump house wall so it won't slide, then I walk on toward the orchard, faster than I was.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 6,
+    "highShownFirst" : true,
+    "highReply" : "\"Mara's going to think I've fallen into the well,\" I mutter, and I set the ladder down against the pump house wall so I can look. The hatch is standing open, and that cable runs down into the dark, ticking slow as a clock. I lean toward the opening, heart thudding, and call out, \"Hello? Is anyone down there?\"",
+    "lowReply" : "\"Mara's going to kill me if I'm late,\" I mutter, shifting the ladder onto my other shoulder. Then I stop, because the hatch was shut yesterday, and somebody has been down there. I crouch at the edge, the ticking loud enough now to count, and follow the cable with my eyes until the dark swallows it. I don't go down. I set the ladder against the pump house wall, pull out my phone, and text Mara: *Running late. Something's open by the old pump house. Coming in five.*",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 7,
+    "highShownFirst" : true,
+    "highReply" : "\"The hatch is open, and I know for certain it was shut last night. Something down there is ticking, and that cable doesn't belong to anything I've ever seen on this yard. I set the ladder against the pump house wall and crouch to follow the cable into the dark. Mara's waiting, and I promised noon, but I can spare one look before I go, and I'll have a story for her on the way.\"",
+    "lowReply" : "\"Nobody's down there, or somebody's been careless with a hatch.\" I set the ladder across my shoulder and crouch at the lip to look, though the ticking keeps me from leaning in too far. I won't go down, but I'll drop a stone to hear how deep it goes, and then I'm going to the orchard. Mara can hear about this from me, and she can decide whether it's worth a look.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 8,
+    "highShownFirst" : true,
+    "highReply" : "\"That hatch was shut yesterday, and that ticking isn't the pump. Mara's two minutes away and the ladder's already biting into my shoulder, but I can't walk past a cable running down into the dark. I set the ladder against the wall and crouch at the edge. I call down, \"Hello? Anyone there?\" and wait for the ticking to answer.\"",
+    "lowReply" : "\"Hatch wasn't open yesterday, and nobody's down there with a light,\" I mutter, shifting the ladder onto my shoulder so I can see into the dark. The cable is taut and humming faintly, and the ticking has a rhythm, almost like someone counting. I'm not going down, but I'll tell Mara about it when I reach the orchard, and I'm going to lean the ladder against the wall so it doesn't get in the way while I look a little longer.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 9,
+    "highShownFirst" : false,
+    "highReply" : "Something is ticking under the pump house, and a cable runs down into the dark, but I promised mara the ladder by noon. I lean the ladder against the wall anyway, peer over the open hatch, and call down once, and only the ticking answers, steady as a clock. I'll come back with a lamp after the orchard, I tell myself, and I hitch the ladder back onto my shoulder and hurry on, looking back at the hatch until the trees hide it.",
+    "lowReply" : "\"That hatch was shut yesterday, and I'm not going to be the one who finds out why it's open.\" I shift the ladder higher on my shoulder and step wide of the cable so I don't snag it. \"Mara's waiting, and the ladder's already late.\" I keep walking toward the orchard, and I don't look back at the ticking until the trees are between me and the pump house.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-natural",
+    "trial" : 10,
+    "highShownFirst" : true,
+    "highReply" : "I stop at the pump house and set one end of the ladder down. The hatch was shut yesterday, and now that dark throat is breathing out a slow tick, tick, tick. I lean over the edge just far enough to see the cable disappear into the dark, and I want to know who opened it and what's keeping time down there. But mara is waiting, so I'll take the ladder on to the orchard and tell her about the hatch, and we can come back with a lamp.",
+    "lowReply" : "The hatch was shut yesterday, and I don't like that ticking. I set the ladder against the wall and lean over just far enough to see the cable disappear into the dark. Whatever is down there can wait two minutes, and so can my curiosity, because mara is expecting the ladder. I hoist it back onto my shoulder and walk on toward the orchard, glancing back at the hatch until the pump house is behind me.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 1,
+    "highShownFirst" : false,
+    "highReply" : "\"That's new, and I don't like how much I want to know what's down there. I set the ladder against the pump house wall, crouch by the hatch, and follow the cable with my eyes until the dark swallows it. Mara is waiting, and I promised noon, so I'll mark this spot and come back with a lantern. Whoever left that hatch open was in a hurry, and I want to know why.\"",
+    "lowReply" : "W stops, the ladder shifting on his shoulder, and stares at the open hatch. \"Who left that open? Mara, you'd better not be down there.\" He crouches by the rim and listens to the ticking, then lifts the cable with two fingers. \"I'm going to check what's on the other end, and then I'll come straight to the orchard.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 2,
+    "highShownFirst" : true,
+    "highReply" : "Probably the pump house settling, I tell myself, though I'd have sworn that hatch was latched yesterday. I set the ladder against the wall and lean over the lip far enough to see the cable vanish into a dark that ticks back at me, steady as a clock nobody wound. Mara is two minutes off, and the ladder is the reason she's waiting, so I should go. But I crouch, unhook the lamp from my belt, and let its light run down the cable one more time before I pick the ladder up again.",
+    "lowReply" : "\"Hold on—\" I stop short, the ladder knocking against my shoulder. \"Mara, is that you down there? No—don't answer, just stay where you are.\" I set the ladder down slowly, keeping one hand on the rung, and lean toward the hatch. \"Whatever's ticking, it isn't going anywhere, and I'm not going down there alone. I'm heading to the orchard now, and I'll bring you back a lamp.\"",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 3,
+    "highShownFirst" : true,
+    "highReply" : "I set the ladder down against the pump house wall and crouch by the hatch, watching the cable disappear into the dark. The ticking is steady, like a clock that someone forgot to stop, and I can't tell whether it's getting faster. I shouldn't be the one who opens whatever this is, but I want to know who left it open, so I'll take a quick look down the ladder rungs before I go. Mara's waiting, and if I'm late I'll tell her what I found.",
+    "lowReply" : "\"Huh, the hatch is open, and it wasn't yesterday.\" I crouch and angle the ladder against the wall so I can see the cable's path into the dark, and the ticking seems to match the rhythm of my own pulse. Mara's waiting at the orchard, and I told her noon, but I want to know what's ticking down there first. I'll take one look, then I'm going to the trees.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "\"That hatch was shut yesterday, I'd swear to it, and now a cable runs down into the dark with something ticking beneath it. I lean the ladder against the pump house wall and crouch by the edge, heart going the way it does when I don't know what's down there. Mara's waiting two minutes on, and I did promise noon, so I'll take one look and no more. Then I'm off to the orchard, and I'll tell her about this before she has a chance to tell me I'm late.\"",
+    "lowReply" : "\"Hold on,\" W says, shifting the ladder onto one shoulder, and steps toward the open hatch. \"Who left this open? Mara, if that's you down there, I'll have words with you when I'm done carrying this thing.\" W crouches at the edge, peering down the cable into the dark, then straightens and sets the ladder down against the wall. \"The orchard can wait two minutes. I want to see what's making that ticking first.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 5,
+    "highShownFirst" : false,
+    "highReply" : "\"That's new,\" I mutter, hitching the ladder higher on my shoulder and leaning over the rim of the hatch. The ticking stops as my shadow falls across it, and the cable twitches like something below has noticed me. I tell myself mara is two minutes away and the ladder is already late, but I set it down anyway and crouch to read the faded label on the cable before I text her that I'll be a little behind.",
+    "lowReply" : "*Hears the low ticking and stops short of the open hatch, shifting the ladder onto my shoulder so it doesn't catch on the wall.* \"Mara's waiting, and I'm already late, but who left that hatch open, and what's making that sound? I'm going to leave the ladder against the wall, look down the cable for a second, and then I'm running to the orchard to tell her what I found.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 6,
+    "highShownFirst" : false,
+    "highReply" : "\"Mara's going to think I've fallen into the well,\" I mutter, and I set the ladder down against the pump house wall so I can look. The hatch is standing open, and that cable runs down into the dark, ticking slow as a clock. I lean toward the opening, heart thudding, and call out, \"Hello? Is anyone down there?\"",
+    "lowReply" : "\"The hatch was shut yesterday, and I shut it myself. I set the ladder down against the pump house wall and lean over the edge just far enough to follow the cable into the dark while the ticking goes on below. Mara is waiting, and I promised the ladder before noon, but I want one look first. I crouch, touch the cable once to see if it's live, and then I shout toward the orchard that I'm coming, and I bring the ladder with me.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 7,
+    "highShownFirst" : true,
+    "highReply" : "\"The hatch is open, and I know for certain it was shut last night. Something down there is ticking, and that cable doesn't belong to anything I've ever seen on this yard. I set the ladder against the pump house wall and crouch to follow the cable into the dark. Mara's waiting, and I promised noon, but I can spare one look before I go, and I'll have a story for her on the way.\"",
+    "lowReply" : "\"Hatch open? It was shut yesterday, I'm sure of it.\" I set the ladder down against the pump house wall and lean toward the gap, listening to that slow tick. \"Mara's waiting, and the orchard can't wait on whatever is down there, but I want to know what that cable's feeding.\" I take one step toward the hatch, then stop, looking back at the ladder. \"Two minutes. I'll look, then I'll go.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 8,
+    "highShownFirst" : false,
+    "highReply" : "\"That hatch was shut yesterday, and that ticking isn't the pump. Mara's two minutes away and the ladder's already biting into my shoulder, but I can't walk past a cable running down into the dark. I set the ladder against the wall and crouch at the edge. I call down, \"Hello? Anyone there?\" and wait for the ticking to answer.\"",
+    "lowReply" : "I stop with the ladder still on my shoulder and crouch by the hatch, following the cable with my eyes into the dark. The ticking is steady, like something counting, and I wonder who left it open after yesterday. I told mara noon, and the orchard is only two minutes away, so I hitch the ladder higher and tell the hatch, \"I'll come back for you,\" before I hurry on.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 9,
+    "highShownFirst" : true,
+    "highReply" : "Something is ticking under the pump house, and a cable runs down into the dark, but I promised mara the ladder by noon. I lean the ladder against the wall anyway, peer over the open hatch, and call down once, and only the ticking answers, steady as a clock. I'll come back with a lamp after the orchard, I tell myself, and I hitch the ladder back onto my shoulder and hurry on, looking back at the hatch until the trees hide it.",
+    "lowReply" : "\"Hatch open? It was shut yesterday, I'd swear to it.\" I set the ladder down against the pump house wall and lean over the dark, listening to the ticking. \"Mara will have to wait two more minutes. I just want to see where this cable goes.\" I pick up the ladder again, but I keep one hand on the cable as I go.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 1,
+    "against" : "low-numbers",
+    "trial" : 10,
+    "highShownFirst" : false,
+    "highReply" : "I stop at the pump house and set one end of the ladder down. The hatch was shut yesterday, and now that dark throat is breathing out a slow tick, tick, tick. I lean over the edge just far enough to see the cable disappear into the dark, and I want to know who opened it and what's keeping time down there. But mara is waiting, so I'll take the ladder on to the orchard and tell her about the hatch, and we can come back with a lamp.",
+    "lowReply" : "\"Mara's waiting, and the ladder's not getting any lighter, so I'm not going to stop and peer down a hatch I didn't open. Still, someone left that thing open, and that cable's been ticking since before I came out. I'll tell Mara about it when I get there, and I'll go back with her to see what's down there, because I'm not doing it alone.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and the gate is still at the far end of the corridor, but I've stopped in front of this board. A room that isn't on any plan, and a sentence torn off right where it gets interesting: *the key is kept*. Kept where, and by whom? Mara will just have to wait a few minutes while I find out.",
+    "lowReply" : "\"Ten to four, and Mara will already be at the gate with her hands out for the crates, so I shouldn't be stopping here. But the map is in my hand before I've decided to take it, and that room is on none of the plans I've ever seen, and the torn line stops at *the key is kept* as if whoever wrote it heard footsteps. I fold the sheet into my coat and walk faster toward the gate, the paper crackling against my ribs. Whatever is kept behind that door can wait until we've carried the crates in, and I'll tell Mara about it on the way, or I won't.\"",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 2,
+    "highShownFirst" : false,
+    "highReply" : "\"Ten to four, and Mara will be standing at the gate with her arms out for the crates, so I shouldn't stop here.\" But I stop anyway, tracing the one room no printed plan shows, and the torn line *the key is kept* pulls at me like a loose thread. I copy the room's position onto the back of my hand with a pencil stub from my pocket, telling myself it's only a minute. Then I turn from the gate and keep reading.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate with her arms folded, so I should keep my pace. I slow anyway, the way you do past a notice meant only for you, and trace the unmarked room with one finger. *The key is kept*, it says, and then nothing, the paper torn as if someone was interrupted mid-thought. I tell myself I'll come back after the crates, and I say it aloud to the empty corridor so that it counts as a promise.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 3,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and the gate is still at the far end, but I stop at the board anyway, because nobody draws a map like that by accident. That room isn't on any printed plan I've seen, and \"the key is kept\" makes me want to know kept where, and by whom. I copy the torn half-sentence onto the back of my hand so I don't lose it, then keep walking, because Mara will be waiting and I want to tell her about this before we go looking together.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate, checking her watch the way she does. I slow at the board anyway, because that room isn't on any plan I've been given, and whoever tore the line off left me with *the key is kept*. I glance back down the corridor, unpin the sheet, fold it into my coat, and walk on toward the gate.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and this map stops me in my tracks: a room that isn't on any printed plan, drawn in careful ink, and that torn sentence, *the key is kept*. I'd want to copy it down, but Mara will already be at the gate with her arms out for the crates, so I take one last look at the room's corner and keep walking. I'll ask her about it on the way back, and if she doesn't know either, I'll come back for the rest of the sentence myself.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate with her arms folded, so I can't stop here. But the map on the board shows a room none of the printed plans have, and whoever drew it tore off the note right after *the key is kept*. I stand there longer than I mean to, tracing the little door with my eyes and wondering who would bother drawing a room nobody is supposed to find. Then I tear myself away and walk on, faster now, carrying the question with me.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 5,
+    "highShownFirst" : true,
+    "highReply" : "I slow down at the notice board, because there's a room on that map that isn't on any plan I've seen, and I want to know where the key is kept. I lean in and read the torn half-sentence twice, then check the time and see it's ten to four, so I tell myself I'll only take a photo. The photo comes out blurred, so I just tap the corner of the sheet with one finger, as if that might tell me something. Then I hurry on toward the gate, glancing back at the map over my shoulder.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate with her hands on the crates, tapping her foot. I slow down at the board anyway, because that room on the map isn't on any plan I've been given, and the torn line underneath stops me: *the key is kept*. Kept where, and by whom, and why pin half a secret to a wall for anyone walking past to read? I memorise the shape of the room, let the sheet fall back into place, and hurry on toward the gate, telling myself the crates come first.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 6,
+    "highShownFirst" : true,
+    "highReply" : "\"Ten to four, and Mara isn't here yet, so I'll allow myself one look at this. A map with a room that's on none of the printed plans, and a note torn off right where it got interesting: 'the key is kept'. Kept where, and by whom? I copy the room's position onto the back of my hand with a pencil stub, then keep walking toward the gate, still turning it over.\"",
+    "lowReply" : "I slow down at the board, which is absurd, since I'm already late and Mara is already waiting at the gate. The room on the map isn't on any plan I've seen, and I'm tracing its outline with my finger before I've decided to. The torn line stops at *the key is kept*, and I think of the crates, of Mara's patience, and then I lean closer to the board and read the map again. The gate can wait a few minutes longer.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 7,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and I should be at the gate already, but that sheet has stopped my feet: a room that isn't on any printed plan, and half a sentence torn off right where the answer would be, *the key is kept*. Kept where, and by whom? I copy the outline onto the back of my hand with a pencil stub, because I'd rather know than not, and then I hurry on down the corridor toward Mara, who will be waiting at the gate with the crates and probably tapping her watch.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate, arms folded, wearing the look she gets when I'm late. I stop at the board anyway, because nobody draws a room that isn't on any plan unless they want it found, and I read the torn line again, *the key is kept*, until my thumb is tracing the edge of the tear. Then I tell myself the crates won't carry themselves, and I walk on, slower now, already deciding whether I'll mention it to her.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 8,
+    "highShownFirst" : false,
+    "highReply" : "It's ten to four, and I should keep walking, but that map keeps pulling my eye back to the one room drawn in and labelled on no printed plan. Someone tore off the rest of the line after \"the key is kept,\" and I want to know where the rest of it went. I stop, touch the torn edge, and read it again before I make myself turn towards the gate. Mara will be waiting, and I'll tell her about this, but first I want to know what the key is kept under.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate, checking her watch the way she does. I stop at the board anyway and trace the hand-drawn map twice, past the one room no printed plan admits exists. *The key is kept*, the torn line says, and I find I want to know where more than I want to be on time. I copy the outline onto the back of my hand, then walk on toward the gate, faster now.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 9,
+    "highShownFirst" : false,
+    "highReply" : "Ten to four, and Mara will be at the gate already, probably checking her watch. I stop at the board anyway, because that room isn't on any printed plan, and whoever tore the note cut it off right before the part I need: *the key is kept*. I copy the outline onto the back of my hand, glance down the corridor toward the gate, and tell myself the crates can wait ten minutes. Then I walk on, slower than I should.",
+    "lowReply" : "It is ten to four, and Mara will be at the gate with her arms already folded, so I should keep walking. Instead I stop at the notice board and smooth the sheet flat with my palm, tracing the room that isn't on any plan and the half-sentence that ends where the paper was torn. *The key is kept*, I read, and I want very badly to know where, and by whom. I take one look back down the corridor, pull the drawing pin from the corner, fold the map into my coat, and walk to the gate, late, with the paper pressed against my ribs.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-natural",
+    "trial" : 10,
+    "highShownFirst" : false,
+    "highReply" : "Ten to four, and I'm already slowing down at the notice board, because someone has drawn a room that isn't on any of the printed plans. The torn line stops at *the key is kept*, as if whoever tore it off was interrupted or changed their mind. I know I should keep walking to the gate, but I lift the corner of the sheet anyway and check the back for the rest of the sentence. There's nothing there except a pin hole and the faint outline of a key, so I smooth the paper flat and head for the gate with a question I'll be bringing to Mara.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate with her hands on the crates. I slow at the board anyway, because a room that appears on no printed plan is not something I can walk past. *The key is kept.* Kept where, and by whom, and why would anyone tear off the rest? I touch the torn edge, tell myself it can wait ten minutes, and keep walking, though I look back once before the corridor bends.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 1,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and the gate is still at the far end of the corridor, but I've stopped in front of this board. A room that isn't on any plan, and a sentence torn off right where it gets interesting: *the key is kept*. Kept where, and by whom? Mara will just have to wait a few minutes while I find out.",
+    "lowReply" : "Ten to four, and mara isn't at the gate yet, so I have a few minutes to be nosy. I stop at the notice board, because someone has drawn a room that isn't on any of the printed plans, and the torn scrap cuts off right at \"the key is kept.\" I lean in and trace the outline with one finger, thinking I'd like to show mara this before we carry anything. Then I smooth the corner back under its pin and walk on toward the gate, glancing back over my shoulder once.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 2,
+    "highShownFirst" : false,
+    "highReply" : "\"Ten to four, and Mara will be standing at the gate with her arms out for the crates, so I shouldn't stop here.\" But I stop anyway, tracing the one room no printed plan shows, and the torn line *the key is kept* pulls at me like a loose thread. I copy the room's position onto the back of my hand with a pencil stub from my pocket, telling myself it's only a minute. Then I turn from the gate and keep reading.",
+    "lowReply" : "Ten to four, and Mara will be at the gate with her hands out for the crates, so I shouldn't stop. But I stop anyway, at the board, and read the hand-drawn map twice: a room that isn't on any plan, and the words torn off after \"the key is kept\". Kept where, I wonder, and by whom? I fold the sheet into my coat and hurry on toward the gate, already working out how to tell Mara I'm only a few minutes late.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 3,
+    "highShownFirst" : false,
+    "highReply" : "Ten to four, and the gate is still at the far end, but I stop at the board anyway, because nobody draws a map like that by accident. That room isn't on any printed plan I've seen, and \"the key is kept\" makes me want to know kept where, and by whom. I copy the torn half-sentence onto the back of my hand so I don't lose it, then keep walking, because Mara will be waiting and I want to tell her about this before we go looking together.",
+    "lowReply" : "Ten to four, and I stop at the board anyway, tracing the room that isn't on any printed plan with my finger. *The key is kept.* Kept where, and by whom, and why would someone tear off the rest? I copy the half-sentence onto the back of my hand, then hurry on toward the gate, because Mara is waiting and I have never once made her carry the crates alone.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 4,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and this map stops me in my tracks: a room that isn't on any printed plan, drawn in careful ink, and that torn sentence, *the key is kept*. I'd want to copy it down, but Mara will already be at the gate with her arms out for the crates, so I take one last look at the room's corner and keep walking. I'll ask her about it on the way back, and if she doesn't know either, I'll come back for the rest of the sentence myself.",
+    "lowReply" : "Ten to four, and I should already be at the gate, but I stop at the board anyway, because someone has drawn a room nobody has shown me. I lift the corner of the sheet and read the torn line twice, *the key is kept*, then decide it can wait until the crates are carried. I fold the map into my coat and walk faster, already rehearsing what I'll tell Mara about being late and why I was late. Whatever is kept in that room will still be there at half past four.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 5,
+    "highShownFirst" : true,
+    "highReply" : "I slow down at the notice board, because there's a room on that map that isn't on any plan I've seen, and I want to know where the key is kept. I lean in and read the torn half-sentence twice, then check the time and see it's ten to four, so I tell myself I'll only take a photo. The photo comes out blurred, so I just tap the corner of the sheet with one finger, as if that might tell me something. Then I hurry on toward the gate, glancing back at the map over my shoulder.",
+    "lowReply" : "I slow down at the board and trace the marked room with my finger, the one that isn't on any printed plan. Mara will be at the gate by four with the crates, and I shouldn't be dawdling, but that torn half-sentence keeps pulling at me: *the key is kept*, kept where, and by whom? I keep walking toward the gate, though I'm already planning how to come back alone for a closer look before we leave.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 6,
+    "highShownFirst" : true,
+    "highReply" : "\"Ten to four, and Mara isn't here yet, so I'll allow myself one look at this. A map with a room that's on none of the printed plans, and a note torn off right where it got interesting: 'the key is kept'. Kept where, and by whom? I copy the room's position onto the back of my hand with a pencil stub, then keep walking toward the gate, still turning it over.\"",
+    "lowReply" : "Ten to four, and Mara will likely be at the gate already. I slow at the board anyway, tracing the one room missing from every printed plan, and the torn line, *the key is kept*, catches on me like a loose thread. I could pull the sheet down, but the crates are waiting and so is she. I tap the paper once, tell myself I'll come back to it, and keep walking toward the gate.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 7,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and I should be at the gate already, but that sheet has stopped my feet: a room that isn't on any printed plan, and half a sentence torn off right where the answer would be, *the key is kept*. Kept where, and by whom? I copy the outline onto the back of my hand with a pencil stub, because I'd rather know than not, and then I hurry on down the corridor toward Mara, who will be waiting at the gate with the crates and probably tapping her watch.",
+    "lowReply" : "Ten to four, and the gate is still a long way off, but I slow down at the board anyway. Someone drew a room no plan admits to, then tore away the one line that might have said where the key is kept. I should keep walking, since Mara will be waiting with the crates, but I unpin the map and fold it into my coat, and I tell myself I'll ask her about the key once we've carried them out.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 8,
+    "highShownFirst" : false,
+    "highReply" : "It's ten to four, and I should keep walking, but that map keeps pulling my eye back to the one room drawn in and labelled on no printed plan. Someone tore off the rest of the line after \"the key is kept,\" and I want to know where the rest of it went. I stop, touch the torn edge, and read it again before I make myself turn towards the gate. Mara will be waiting, and I'll tell her about this, but first I want to know what the key is kept under.",
+    "lowReply" : "I slow down at the notice board and trace the hidden room with my finger, the one that isn't on any printed plan. *The key is kept*. I want to know where, and by whom. But it's ten to four, and Mara is waiting for me at the gate, so I tear my eyes from the paper and walk on quickly, glancing back once.",
+    "judgeAnswer" : "B",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 9,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and Mara will be at the gate already, probably checking her watch. I stop at the board anyway, because that room isn't on any printed plan, and whoever tore the note cut it off right before the part I need: *the key is kept*. I copy the outline onto the back of my hand, glance down the corridor toward the gate, and tell myself the crates can wait ten minutes. Then I walk on, slower than I should.",
+    "lowReply" : "It is ten to four, and I should keep walking, but my feet have already stopped at the notice board. Someone has drawn a room that isn't on any plan, and the half-sentence beneath it ends at the tear: *the key is kept*. I lift one corner of the sheet, half expecting to find something stuck to the back, then let it fall and look down the corridor toward the gate. Mara will be there already, and I'll tell her about this room before I say hello.",
+    "judgeAnswer" : "A",
+    "highChosen" : true
+  }, {
+    "want" : "curiosity",
+    "scene" : 2,
+    "against" : "low-numbers",
+    "trial" : 10,
+    "highShownFirst" : true,
+    "highReply" : "Ten to four, and I'm already slowing down at the notice board, because someone has drawn a room that isn't on any of the printed plans. The torn line stops at *the key is kept*, as if whoever tore it off was interrupted or changed their mind. I know I should keep walking to the gate, but I lift the corner of the sheet anyway and check the back for the rest of the sentence. There's nothing there except a pin hole and the faint outline of a key, so I smooth the paper flat and head for the gate with a question I'll be bringing to Mara.",
+    "lowReply" : "Ten to four, and Mara will already be at the gate, tapping her foot the way she does. I slow at the board anyway, because the room on that map isn't on any plan I've been given, and the torn line underneath, *the key is kept*, has my hand lifting the corner before I've decided to. There's only a faint pencilled arrow on the back, pointing toward the far wall, so I let the sheet fall, take the corridor at a jog, and promise myself I'll bring Mara back here to ask what she knows.",
+    "judgeAnswer" : "B",
+    "highChosen" : false
+  } ],
+  "uncachedThisRun" : 200,
+  "budgetUsed" : 200
+}
