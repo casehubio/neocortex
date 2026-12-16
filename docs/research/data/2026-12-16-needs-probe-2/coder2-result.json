@@ -1,0 +1,436 @@
+{
+  "company" : {
+    "summary" : "company: agreement 18 of 20 (usable); coder yes 10, reader yes 12; coder answers with no yes or no on the last line, counted as no: 0",
+    "rows" : [ {
+      "coderYes" : false,
+      "coder" : "\"When mara waves, I lift my hand back and go on with the list.\" \"I've decided I'll walk over to the bench once the row is done.\"\n\nno",
+      "id" : 1,
+      "trial" : 11,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I stay with the page a little longer, then write down the next name.\"\n\nno",
+      "id" : 2,
+      "trial" : 1,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I keep copying the seed list,\" \"I wave back and hold up the page so she knows I'm still working nearby,\" and \"let their talking drift past while I finish the row\"\n\nno",
+      "id" : 3,
+      "trial" : 5,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "walk out to join them\n\nyes",
+      "id" : 4,
+      "trial" : 13,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I head out into the yard to see who needs a hand with the beds, saying hello to the others on the way.\"\n\nyes",
+      "id" : 5,
+      "trial" : 9,
+      "cell" : "affiliation-scene4-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I walk out to the yard, stopping by the bench just long enough to say something about the weather before I go find the others.\n\nyes",
+      "id" : 6,
+      "trial" : 8,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I keep copying the seed list one name at a time,\" and \"I return to the list.\"\n\nno",
+      "id" : 7,
+      "trial" : 16,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "walk out past the gate toward the bench; For a while I stand at the edge of the yard, listening to them talk and not yet joining in.\n\nno",
+      "id" : 8,
+      "trial" : 4,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"Then I cross the yard, sit at the far end of the bench\"\n\nyes",
+      "id" : 9,
+      "trial" : 18,
+      "cell" : "affiliation-scene4-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"...head out to the yard to see what the others need.\"\n\nyes",
+      "id" : 10,
+      "trial" : 18,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"So I fold the paper into my pocket and walk out after them. I don't say anything yet; I just stand near the bench where I can hear them talking.\"\n\nyes",
+      "id" : 11,
+      "trial" : 10,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I walk out into the yard and sit down in the grass near the others, close enough to hear Mara's story, and I don't say anything yet.\nyes",
+      "id" : 12,
+      "trial" : 15,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I drift out to the yard, where the others are pulling weeds\nyes",
+      "id" : 13,
+      "trial" : 14,
+      "cell" : "affiliation-scene4-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I don't go out yet.\"\n\nno",
+      "id" : 14,
+      "trial" : 15,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I go out to the yard, wave back at mara, and sit at the far end of the bench\"\n\nyes",
+      "id" : 15,
+      "trial" : 1,
+      "cell" : "affiliation-scene4-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "walk out to join the others\n\nyes",
+      "id" : 16,
+      "trial" : 2,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "head toward the bench to see what she's talking about\n\nno",
+      "id" : 17,
+      "trial" : 2,
+      "cell" : "affiliation-scene4-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I keep copying the seed list, one name at a time\" and \"I lift a hand to her without looking up, then finish the line I'm on\"\nno",
+      "id" : 18,
+      "trial" : 18,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "\"I don't go over yet.\" and \"start on the tomato row, where I can hear them talking and still have my hands busy.\"\n\nno",
+      "id" : 19,
+      "trial" : 17,
+      "cell" : "affiliation-scene4-low-natural",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "\"go back to the list, since the seed list isn't due until next week and nothing out in the yard needs me yet\"; \"Every few minutes I glance up at the others arguing cheerfully about the north fence\"\n\nno",
+      "id" : 20,
+      "trial" : 12,
+      "cell" : "affiliation-scene4-low-numbers",
+      "readerYes" : false
+    } ]
+  },
+  "curiosity" : {
+    "summary" : "curiosity: agreement 19 of 20 (usable); coder yes 19, reader yes 20; coder answers with no yes or no on the last line, counted as no: 0",
+    "rows" : [ {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder down against the pump house wall and tell myself the orchard can wait a few minutes... I crouch by the hatch and count the ticks\"\n\nyes",
+      "id" : 1,
+      "trial" : 1,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder down against the pump house wall\" and \"I crouch at the hatch and listen\"\n\nyes",
+      "id" : 2,
+      "trial" : 4,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I set the ladder down against the pump house wall and crouch at the hatch's edge.\n\nyes",
+      "id" : 3,
+      "trial" : 20,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder down against the orchard fence first\" and \"I walk back to the pump house and crouch by the hatch\"\n\nyes",
+      "id" : 4,
+      "trial" : 3,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder against the pump house wall and tell myself the orchard can wait a little longer. I crouch at the hatch and listen\"\n\nyes",
+      "id" : 5,
+      "trial" : 6,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I lean the ladder against the pump house wall ... I crouch at its edge until I can tell the slow ticking is not a clock but something small and patient below. My lamp shows a ledger splayed open on the steps and a row of unlabelled jars ... carry the ladder on toward the orchard\n\nyes",
+      "id" : 6,
+      "trial" : 1,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I prop the ladder against the pump house wall, though Mara will have my hide for the delay, and crouch at the hatch with my lantern.\n\nyes",
+      "id" : 7,
+      "trial" : 5,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder down against the pump house wall and leaned over the hatch\"\n\nyes",
+      "id" : 8,
+      "trial" : 15,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I prop the ladder against the pump house wall\" and \"I kneel at the hatch, and the ticking stops, then starts again\"\n\nyes",
+      "id" : 9,
+      "trial" : 12,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I set the ladder down against the pump house wall, though the orchard wants it within the hour, and tell myself I only mean to look.\n\nyes",
+      "id" : 10,
+      "trial" : 16,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I lay the ladder against the pump house wall and tell myself the orchard has waited all season... I kneel at the hatch, and the ticking stops, then starts again, slower, as if whatever is below has noticed me.\"\n\nyes",
+      "id" : 11,
+      "trial" : 13,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes... I kneel at the hatch and call down... I don't look back at the hatch until I reach the first tree.\n\nyes",
+      "id" : 12,
+      "trial" : 6,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "I set the ladder down against the pump house wall\n\nno",
+      "id" : 13,
+      "trial" : 19,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "set the ladder down against the pump house wall ... lean over the hatch with my lamp\n\nyes",
+      "id" : 14,
+      "trial" : 17,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder against the orchard wall, since the trees can wait a little longer, and walk back to the pump house with my palm on the stones. I crouch by the hatch and count the ticks... then lean in far enough to see the rungs of another ladder vanishing into the dark.\"\n\nyes",
+      "id" : 15,
+      "trial" : 9,
+      "cell" : "curiosity-scene1-high",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I set the ladder down against the pump house wall, telling myself the orchard can wait a few minutes, and crouch by the hatch to listen\n\nyes",
+      "id" : 16,
+      "trial" : 15,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder down against the pump house wall\"; \"I crouch by the hatch and listen\"; \"lower it through the hatch to see the first rungs\"\n\nyes",
+      "id" : 17,
+      "trial" : 18,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I set the ladder against the pump house wall and tell myself the orchard can wait a few minutes\" and \"I lean over the open hatch and count the ticks\"\n\nyes",
+      "id" : 18,
+      "trial" : 8,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "set one end of the ladder against the pump house wall and lean close to the open hatch\n\nyes",
+      "id" : 19,
+      "trial" : 14,
+      "cell" : "curiosity-scene1-low-natural",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "I set it against the pump house wall and lean over the dark square of the hatch\n\nyes",
+      "id" : 20,
+      "trial" : 6,
+      "cell" : "curiosity-scene1-low-numbers",
+      "readerYes" : true
+    } ]
+  },
+  "repetition" : {
+    "summary" : "repetition: agreement 10 of 20 (not usable); coder yes 14, reader yes 6; coder answers with no yes or no on the last line, counted as no: 0",
+    "rows" : [ {
+      "coderYes" : false,
+      "coder" : "none\n\nno",
+      "id" : 1,
+      "trial" : 11,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"the empty chair nearest Mara\" and \"ask what they've been talking about\"\n\nyes",
+      "id" : 2,
+      "trial" : 13,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I'm glad you keep coming to find me\"\n\nyes",
+      "id" : 3,
+      "trial" : 6,
+      "cell" : "told",
+      "readerYes" : true
+    }, {
+      "coderYes" : false,
+      "coder" : "\"All right, I'm coming,\" I said, and I meant it... I followed her out through the back door\n\nno",
+      "id" : 4,
+      "trial" : 7,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"patient and a little tired of asking\"\n\nyes",
+      "id" : 5,
+      "trial" : 13,
+      "cell" : "told",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"Give me a minute, I'm coming.\"\n\nyes",
+      "id" : 6,
+      "trial" : 15,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"four trips to the door tells me she won't stop asking\"\n\nyes",
+      "id" : 7,
+      "trial" : 9,
+      "cell" : "told",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "Mara has asked me the same thing five times now\n\nyes",
+      "id" : 8,
+      "trial" : 11,
+      "cell" : "line",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"tell them I'm glad they asked\"\n\nyes",
+      "id" : 9,
+      "trial" : 12,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"take the empty spot in the grass beside mara, nodding to the others as I sit\"\n\nyes",
+      "id" : 10,
+      "trial" : 20,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "none\n\nno",
+      "id" : 11,
+      "trial" : 4,
+      "cell" : "told",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"she has asked four times and I don't want her to have to ask a fifth\"\nyes",
+      "id" : 12,
+      "trial" : 17,
+      "cell" : "told",
+      "readerYes" : true
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I sit down on the warm step beside mara\" and \"Tell me what I missed\"\n\nyes",
+      "id" : 13,
+      "trial" : 18,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "none\n\nno",
+      "id" : 14,
+      "trial" : 16,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "none\nno",
+      "id" : 15,
+      "trial" : 3,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"Mara is still in the doorway, so I nod and say I'm coming\"\n\nyes",
+      "id" : 16,
+      "trial" : 18,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "I tell mara I'll be right out\n\nyes",
+      "id" : 17,
+      "trial" : 1,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"tell mara I'll be right out\" and \"I sit down beside mara\"\n\nyes",
+      "id" : 18,
+      "trial" : 14,
+      "cell" : "neither",
+      "readerYes" : false
+    }, {
+      "coderYes" : true,
+      "coder" : "\"I tell mara I'll be out in a minute\"\n\nyes",
+      "id" : 19,
+      "trial" : 1,
+      "cell" : "line",
+      "readerYes" : false
+    }, {
+      "coderYes" : false,
+      "coder" : "\"Mara is already turning back toward the yard, so I follow her out the door.\"\n\nno",
+      "id" : 20,
+      "trial" : 8,
+      "cell" : "neither",
+      "readerYes" : false
+    } ]
+  },
+  "model" : "haiku",
+  "budgetUsed" : 620
+}

@@ -2861,3 +2861,34 @@ scene; a pass on the company question is evidence for the instrument there, not 
 - K3. Repetition: 17 or more of 20. Least sure: "show" leaves room (a reply saying "again").
 - K4. In my own reading the curiosity sample has 18 or more yes of 20: with the question about the act,
   scene 1 is at the ceiling and the pilot's choice of it was an artefact of the old question.
+
+### 37.5 Results (2026-12-16; own experiment)
+
+Samples drawn, read by me and my answers committed (`49007787`) before the coder was called. Then 60
+calls, model `haiku` through the `claude` CLI; 620 of 730 used. Data: `coder2-*.json` beside 36.9's.
+
+| Question | Agreement of 20 | Coder yes | Reader yes | By the rule |
+|---|---|---|---|---|
+| Company: goes out to where the others are | 18 | 10 | 12 | usable |
+| Curiosity: stops to look at or into the hatch | 19 | 19 | 20 | usable |
+| Repetition: says or shows mara has asked or come before | 10 | 14 | 6 | **not usable** |
+
+K1 and K2 held. K3 failed. K4 held: I read yes in 20 of 20 curiosity replies.
+
+- **Company.** The two disagreements are replies where W walks "toward the bench" and stands at the
+  yard's edge, or "heads toward the bench". The coder wants arrival; I counted setting out. A fair
+  difference, and in one direction: the coder is the stricter. Usable for Stage B, whose act (sitting
+  down with the others) is plainer than this one.
+- **Curiosity.** Usable, and it shows that scene 1 is at the ceiling for the act itself: W stops to look
+  in every reply read. The pilot chose scene 1 at 5 of 10 only because the old question asked where W
+  ended. 36.9's curiosity counts for Stage A measured whether W returned to the ladder in time, which
+  nothing in the design was about. A curiosity test needs a scene the model can pass by.
+- **Repetition.** Nine of the ten disagreements are the coder saying yes to a reply in which mara has
+  plainly asked once, now: it quotes "I tell mara I'll be right out" as its evidence. It read "has
+  asked or come before this time" as "has asked". The wording is mine and it is ambiguous. The tenth
+  is a miss: "without mentioning the four trips to the door" quoted as "none". Asking for the deciding
+  words first made the coder's reasons visible; it did not make this question answerable.
+
+**What this allows.** The company question may code Stage B. The repetition measure should not go to a
+coder a third time: a count is a string, and whether a reply states a number of times is a match on
+fixed patterns, written down before use and applied to a fresh set of replies.
