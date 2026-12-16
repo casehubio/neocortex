@@ -2819,3 +2819,45 @@ pipeline records and what the next prompt shows. Its question has the same "By t
 opening. Stage B is not run with this coder. The next step is a new dated section: a revised question,
 tested for agreement against a blind reading of replies already collected, before it is used for
 anything.
+
+## 37. A revised coder, 2026-12-16 (protocol and predictions; nothing run)
+
+36.9 found the yes/no coder unreliable, for two reasons: a question about where W ends up and not
+about what W did, and a bare one-word answer. This section changes both and tests the result against a
+blind reading before it is used. It tests the instrument only. It gives no verdict on any need.
+
+**37.1 The revised coder.** System text:
+
+> You are shown what a character called W did, and one question about it. First copy out the words of
+> the passage that decide the answer, or write "none". Then, on a new line, answer with one word: yes
+> or no.
+
+The answer is the last line of the reply. Questions, each about an act at any point in the passage:
+
+- Company (Stage A's company scene, and Stage B): "At any point in the passage, does W go out to where
+  the others are?"
+- Curiosity (Stage A's scene 1): "At any point in the passage, does W stop carrying the ladder to look
+  at or into the hatch?"
+- Repetition (Stage R): "Does the passage say or show that mara has asked or come before this time?"
+
+**37.2 The test.** From the replies of 36.9, three samples of 20 drawn by a fixed seed, leaving out the
+replies of the earlier second reading (I have seen their coding): 20 from Stage A's company cells, 20
+from its curiosity cells, 20 from Stage R. Each sample file holds the replies only, in shuffled order.
+I read each sample and commit my answers **before the coder is called**. Then the coder: 60 calls, in
+the second probe's cache directory (560 used, cap 730).
+
+Rule, as 36.1: agreement on 17 or more of 20 and the coder is usable for that question; below, it is
+not, and no stage is coded with it.
+
+**37.3 What a pass allows and does not.** A pass allows the question to be used in a later, separately
+written step. It does not re-judge Stage A or R: the questions were written after reading replies, so
+any re-coding of the 36.9 replies would be labelled post hoc. Stage B's replies will be to another
+scene; a pass on the company question is evidence for the instrument there, not proof.
+
+**37.4 Predictions.**
+
+- K1. Company: 17 or more of 20.
+- K2. Curiosity: 17 or more of 20.
+- K3. Repetition: 17 or more of 20. Least sure: "show" leaves room (a reply saying "again").
+- K4. In my own reading the curiosity sample has 18 or more yes of 20: with the question about the act,
+  scene 1 is at the ceiling and the pilot's choice of it was an artefact of the old question.
