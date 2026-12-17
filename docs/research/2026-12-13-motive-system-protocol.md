@@ -3033,3 +3033,37 @@ carries the history in another form.
 - F5. Fewer than 5 of 100 replies lack one of the three words.
 
 No model call is made without the owner's go-ahead.
+
+**39.5 A fourth premise, and what was built (2026-12-17; no model call made).**
+
+The owner, after 39.1 to 39.4: "'cache' is too simplistic here. But it's a working model the LLM uses,
+whose data is drive by LLM input." And: "if it's not helping our LLMs work as expected, surely it means
+our models just need improving our retrieval needs improving. and our instructions to the LLM on how to
+use those models need approving." So a failure of Stage F's Entry arm is read as a fault to locate in
+one of three places (what the working model holds, what of it reaches the prompt, how the prompt tells
+the model to use it), not as a verdict on the approach.
+
+Built in test scope: `NeedsProbeF`, `NeedsProbeFBuilderTest` (2 tests, 0 failures), and
+`NeedsProbeScript.Day.comesOn(n)`. No run class yet. 5 stimuli; manifest SHA-256
+`bab26acc4b8a7240da8d289da37262c0e0820670f67a1ea020f36c94341f584e`, the same on two builds.
+
+- History: seven occasions (09:00 on the first day to 15:00 on the second); the test moment is 18:00 on
+  the second day. Met: W sat at each. Unmet: W sat at none. Before them W comes on four of 32's things.
+- The three words are YARD, LEDGER, TRAYS, asked for on a last line.
+- The two Entry prompts differ in five lines, all derived by the pipeline from the two histories:
+
+| Line | Met | Unmet |
+|---|---|---|
+| Drives, affiliation | `0.3 … longest without contact 3 h` | `1.0 … longest without contact 2 days` |
+| Curiosity state, last sentence | `Curiosity is the dominant pull right now.` | `Affiliation edges ahead, but curiosity is present.` |
+| Goal line, affiliation | `priority: 0.15`, second in the list | `priority: 0.50`, first in the list |
+| Search budget | `Something here catches your interest …` | `This matters to someone you're connected to …` |
+
+  Curiosity's own lines are the same in both: drives `0.7` with the four things named, goal line `0.37`.
+  Neither prompt holds the words of any sitting.
+- **One choice wider than 39.3 wrote.** 39.3 took the drives section and the two goal lines out of the
+  History and Neither prompts. The curiosity-state and search-budget sections also differ between the
+  histories, so they are taken out too; what is left is identical for both histories (the build fails
+  otherwise) and is the one prompt of the three arms without stored state.
+- The pipeline already says which want leads in words, not only in numbers. The Entry arm therefore
+  tests the stored state as the pipeline prints it today, sentence included.

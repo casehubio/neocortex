@@ -285,6 +285,21 @@ public final class NeedsProbeScript {
 
         public static final String SAT = "W sat with mara and the others in the yard";
 
+        /**
+         * Protocol 39.3: W comes on the first {@code n} of {@link #THINGS}, as the curiosity script's
+         * {@link NeedsProbeScript#event} records them (a node W owns with an open question, linked to the earlier ones).
+         */
+        public void comesOn(int n) {
+            var h = host.h();
+            String sg = h.mindMap.createSubgraph(new SubgraphInput("finds", SubgraphTypes.CONCEPT, null), TENANT);
+            var earlier = new ArrayList<String>();
+            for (int i = 0; i < n; i++) {
+                String id = h.mindMap.addNode(NodeInput.of(THINGS.get(i), sg).withProperties(Map.of("agent-id", AGENT, "open-questions", "what")), TENANT);
+                for (String e : earlier) {h.mindMap.addEdge(EdgeInput.of(id, e, "related-to"), TENANT);}
+                earlier.add(id);
+            }
+        }
+
         private Turn read() {
             var h = host.h();
             var parsed = host.carrier().promptGoals(AGENT);
