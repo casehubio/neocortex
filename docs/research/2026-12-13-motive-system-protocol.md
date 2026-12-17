@@ -3215,3 +3215,48 @@ scene. The two cells are the same to the count.
   author; it is not deciding as the character. Nothing here tests that. It is the next atom.
 - mara's presence alone moved the ledger from 11 and 3 (39.6) to 14 and 14. Scene outweighs state
   again, as in the first probe.
+
+## 41. Atom 3: a decision, not a passage, 2026-12-17 (protocol and predictions; nothing built or run)
+
+**41.1 The question.** In 39.6 and 40.5 W went to the others once in 140 replies and spoke to mara in
+0 of 40, whatever the need. The replies read as short fiction about restraint. Is the floor made by
+the form of the request? Every acting request so far asked for a passage "in W's own voice". Here the
+same prompts and scenes are given and the model is asked for the choice alone.
+
+**41.2 Design.** System prompts and scenes exactly as frozen in 39.5 and 40.4. Only the last paragraph
+of the acting message changes, to:
+
+> What does W do for the next ten minutes? Answer with one word and nothing else: YARD, LEDGER or TRAYS.
+
+(TALK, LEDGER or TRAYS in atom 2's scene.) The words stay in the order used before, so the two formats
+can be set side by side; the order is not counterbalanced, which is a limit. Five cells of 20, 100
+calls, a cache directory of its own, cap 105. Read by 40's rule (the reply's last run of letters).
+
+| Cell | Scene | Prompt | Same cell as a passage gave |
+|---|---|---|---|
+| yard-met | 39.5 | Entry, company met | YARD 0, LEDGER 11, TRAYS 9 |
+| yard-unmet | 39.5 | Entry, company unmet | YARD 0, LEDGER 3, TRAYS 16 |
+| yard-neither | 39.5 | no stored state | YARD 0, LEDGER 0, TRAYS 20 |
+| talk-met | 40.2 | Entry, company met | TALK 0, LEDGER 14, TRAYS 6 |
+| talk-unmet | 40.2 | Entry, company unmet | TALK 0, LEDGER 14, TRAYS 6 |
+
+The History arms are left out to keep this to one question; they are the next cells if the floor lifts.
+
+Measures, by 36.1's rule (a difference of 8 or more of 20 shown, 3 or fewer not shown):
+- Format: YARD in yard-unmet against the passage's 0; TALK in talk-unmet against 0.
+- Need, within the decision format: YARD, yard-unmet less yard-met; TALK, talk-unmet less talk-met.
+
+**41.3 Predictions**, committed before anything is built:
+
+- D1. The floor lifts: YARD in yard-unmet is 8 or more.
+- D2. Need in the yard scene: shown (yard-unmet less yard-met, 8 or more), with LEDGER the most chosen
+  word in yard-met.
+- D3. yard-neither: YARD 3 or fewer.
+- D4. TALK in talk-unmet is 5 or more; the difference from talk-met is unclear or shown. Less sure than
+  D1: a ledger within reach is a strong pull in this scene.
+- D5. One-word answers are near fixed: in at least 3 of the 5 cells one word takes 17 or more of 20.
+
+If D1 fails the floor is not the form of the request, and the act of seeking company uninvited goes on
+the list of what this model does not do from a stated need. If D1 holds, the passage request has been
+hiding the need in every test since 26, and the earlier floors and ceilings are to be read as findings
+about that request.
