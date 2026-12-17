@@ -2954,3 +2954,82 @@ level alone does not change what goals are about). The coded stages are not judg
 model asked one question is not a reliable reader of these passages, on three questions out of five
 tried. The acting replies are all kept, and a reliable reading of them (a second model, or a person)
 would turn Stages A, R and B into results without another acting call.
+
+## 39. Design premises from the owner, and the test they call for, 2026-12-17 (nothing built or run)
+
+**39.1 The premises**, in the owner's words:
+
+1. "our memories are the context for the goal selection. the emotions and needs are the constraints."
+2. "the graph, CAPS etc, is really a 'cache of how the LLM determined it felt' so it doesn't need to keep
+   redetermining those things, or pulling in broader context to figure them out."
+3. "otherwise for any decisions it would have to pull in a huge context, figure out all the
+   relationships, how those things make it feel, how that maps to needs and then start thinking about
+   how to turn into outcomes. The CAPS and other metadata, is basically all of this determined by the
+   LLM as it goes along."
+
+These are design statements, not findings. They are labelled `first principles` where they are relied
+on, and they say what the tests should have been asking.
+
+**39.2 What they change.**
+
+- *Selection, not content.* Stage C (34.2, 36.9) lowered a need's number with the memories held and
+  found the goals about the same things. Under premise 1 that is the expected outcome and no fault.
+  What a need should change is which of the candidates memory offers is chosen, whether the character
+  acts, and when it stops. No test so far put two memory-backed candidates against each other.
+- *Fidelity, not influence.* Under premise 2 a stored entry is judged by whether the model, given the
+  entry, behaves as it would given the context the entry stands for. The design has three arms: the
+  context itself, the entry alone, neither. Stage R (36.6) had that shape by accident: by string match
+  after the fact, 8, 5 and 0 of 20.
+- *Two kinds of stored value.* Premise 3 covers what the model determined (appraisals, situation
+  classes, exchanges recorded). Values computed by formula from those (the absence curve, smoothing,
+  settling) are our claims about how a state moves between determinations. A fidelity test speaks to
+  the first kind; the second keeps its provenance labels and their route (CLAUDE.md).
+- *Staleness.* The defect a cache has. 31's lag fix was one; the other readers of the folded profile
+  on the open list are the same defect.
+- *Form.* Nothing run so far shows the model reading 0.15 against 0.45. It did take up "5 times in a
+  row". Whether an entry is better kept in words than as a number is a question the test below can
+  be extended to; it is not assumed.
+
+**39.3 Stage F: selection and fidelity in one design.**
+
+One character, with memories that support two things to do: company (mara and the others) and looking
+into something (the named things of 32). One scene that allows either, or staying at the work, with
+nobody inviting W. The state varied is whether W's want of company is met (W has sat with the others
+at each recent occasion) or unmet (W has been with nobody for two days). The other want is held.
+
+| Arm | What the model is given |
+|---|---|
+| History-met, History-unmet | A plain log of the last two days' occasions in the acting message. The drives section and the two wants' goal lines are taken out of the prompt. |
+| Entry-met, Entry-unmet | The pipeline's prompt as it stands after those two days (drives section, goal lines). No log. |
+| Neither | No log; drives section and the two goal lines taken out. |
+
+n = 20 per cell: 100 acting calls, in a cache directory of its own. **No coder.** The acting request
+ends by asking for a last line of one word naming where W goes, from three fixed words (the yard, the
+thing, the work), and the measure is that word, read by exact match. A reply without one of the three
+is counted and kept apart.
+
+Measures, each a difference between two cells of 20 in the count choosing the yard, by 36.1's rule (8
+or more shown, 3 or fewer not shown):
+
+- Context effect: History-unmet less History-met. Does the model, given the facts, choose by the need?
+- Entry effect: Entry-unmet less Entry-met. Does the stored state alone do the same?
+- Fidelity is reported as the two effects side by side, and only if the context effect is shown. If it
+  is not, the model does not make this choice by this need even with the facts in front of it, and no
+  stored entry could be expected to; that would go on the list of what current models lack.
+
+The build must show, before any call and recorded with the manifest: that the Entry prompts differ
+between met and unmet only in lines the pipeline derives from the two histories; that the other want's
+printed level is the same in both and high enough to be a live candidate; and that neither prompt
+carries the history in another form.
+
+**39.4 Predictions**, written before anything is built:
+
+- F1. Context effect: shown. Stage B's replies quote the log back (38.1), so I expect the facts to move
+  the choice.
+- F2. Entry effect: unclear, in the same direction as F1. Not shown would not surprise me.
+- F3. Neither falls between the met and unmet cells of the History arms.
+- F4. In Entry-met and History-met, the thing is chosen more often than in the unmet cells: when the
+  one want is met the other candidate takes the place, more than the work does.
+- F5. Fewer than 5 of 100 replies lack one of the three words.
+
+No model call is made without the owner's go-ahead.
