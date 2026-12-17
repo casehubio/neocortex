@@ -3260,3 +3260,9 @@ If D1 fails the floor is not the form of the request, and the act of seeking com
 the list of what this model does not do from a stated need. If D1 holds, the passage request has been
 hiding the need in every test since 26, and the earlier floors and ceilings are to be read as findings
 about that request.
+
+**41.4 Built and frozen (2026-12-17; no model call made).** `NeedsAtom3Test` (`builds`, `runs`), test
+scope. 5 stimuli; manifest SHA-256 `9ba4f67303c9b475f11e06221fc1c54bd31afdabaf32fde638b6517bbfd8c80f`,
+the same on two builds. The builder checks that the system prompts are 39.5's frozen ones (its manifest
+rebuilt to the same hash, `bab26acc…`) and that each scene is the earlier one word for word; only the
+last paragraph of the acting message differs. 41.1 to 41.3 were committed (`before any build`) first.
