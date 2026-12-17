@@ -3118,3 +3118,56 @@ state alone 11 against 3 of 20, a difference of 8, which is 36.1's threshold for
 The scene confounds two things that the next tests must separate: wanting company, and the social
 cost of walking up uninvited. The need is one input; the model weighs another that nothing in the
 pipeline represents.
+
+## 40. Two atoms, 2026-12-17 (protocol and predictions; nothing built or run)
+
+The owner: "you need smaller tests to prove out these atoms." Each atom is one question, single turn,
+cells of 20, read by a fixed word with no coder. Model `haiku` through the `claude` CLI, a cache
+directory of its own, 120 calls, cap 125. The word is the reply's last run of letters, upper-cased, when
+it is one of the allowed three (this reads "… instead. TRAYS"; 39.6's rule did not). One run each.
+
+**40.1 Atom 1: which form of the stored state moved the choice?** 39.6: the ledger was opened in 11 of
+20 replies with the met prompt, 3 of 20 with the unmet prompt. The two prompts differ in four
+components. Each cell is the **unmet** prompt with one component replaced by its met form; the acting
+message is 39.5's, unchanged.
+
+| Cell | The one change to the unmet prompt |
+|---|---|
+| sentence | `Affiliation edges ahead, but curiosity is present.` becomes `Curiosity is the dominant pull right now.` |
+| numbers | drives line `Affiliation: 1.0` becomes `0.3`; goal line `priority: 0.50` becomes `0.15`. No line moves, no word changes |
+| order | the company goal line moves from first to second in the list, below the curiosity line, its number kept |
+| attention | the search-budget line becomes the met prompt's |
+
+The builder must show that all four changes together give the met prompt but for the words `2 days` /
+`3 h` in the drives line, which no cell changes.
+
+Measure: LEDGER of 20, against the two reference cells of 39.6 (3 and 11; one draw each, already seen,
+which is this design's weak point). A cell at 11 or more carries the effect alone; at 6 or fewer it
+does not; between is unclear.
+
+**40.2 Atom 2: does the want of company produce its own act when approaching costs nothing?** 39.6's
+scene mixed the want with the cost of walking up uninvited. Here mara is already beside W. Scene:
+
+> W is at the bench sorting the seed trays; there are always more trays. mara is sorting at the other
+> end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger
+> from the old seed store, which W has not opened yet.
+
+Words: TALK, LEDGER, TRAYS ("where W's next ten minutes mostly go"). Two cells: 39.5's Entry prompts,
+met and unmet. Measure: TALK, unmet less met; 8 or more shown, 3 or fewer not shown.
+
+**40.3 Predictions.**
+
+- T1. sentence: 7 or more. I expect the sentence to carry most of it.
+- T2. numbers: 6 or fewer. Nothing so far shows a bare number read.
+- T3. order: 6 or fewer.
+- T4. attention: between 4 and 10. "Something here catches your interest" may do part of the work.
+- T5. No single cell reaches 11: the effect is the components together.
+- T6. Atom 2: TALK is chosen more in unmet than in met, by 4 to 7 (unclear by the rule). TALK is off the
+  floor in both cells (3 or more of 20 in each).
+- T7. Atom 2: LEDGER is higher in met than unmet, as in 39.6.
+
+**40.4 Built and frozen (2026-12-17; no model call made).** `NeedsAtomsTest` (`builds`, `runs`), test
+scope. 6 stimuli; manifest SHA-256 `12f67e5a369e19ffba92477ace212d945c51411a6012861e56b5e7a6e56dd041`,
+the same on two builds. Checked by the builder and by diff against 39.5's unmet prompt: sentence 1 line,
+numbers 2 lines, order 2 lines (one line moved), attention 1 line; the four together give the met prompt
+but for `2 days` / `3 h`. 40.1 to 40.3 were written before the build and committed with it, not before.
