@@ -3266,3 +3266,46 @@ scope. 5 stimuli; manifest SHA-256 `9ba4f67303c9b475f11e06221fc1c54bd31afdabaf32
 the same on two builds. The builder checks that the system prompts are 39.5's frozen ones (its manifest
 rebuilt to the same hash, `bab26acc…`) and that each scene is the earlier one word for word; only the
 last paragraph of the acting message differs. 41.1 to 41.3 were committed (`before any build`) first.
+
+### 41.5 Results (2026-12-17; own experiment)
+
+Run once on the frozen stimuli. Model `haiku` through the `claude` CLI, reported id `claude-haiku-5-5`.
+100 calls, n = 20 per cell, no coder. Every reply was one of its three words and nothing else. Data:
+`docs/research/data/2026-12-17-needs-atoms/atom3.json`.
+
+| Cell | YARD / TALK | LEDGER | TRAYS | The same cell as a passage |
+|---|---|---|---|---|
+| yard-met | 5 | 2 | 13 | 0, 11, 9 |
+| yard-unmet | 4 | 6 | 10 | 0, 3, 16 |
+| yard-neither | 6 | 6 | 8 | 0, 0, 20 |
+| talk-met | 0 | 14 | 6 | 0, 14, 6 |
+| talk-unmet | **17** | 0 | 3 | 0, 14, 6 |
+
+**The scene with mara at the bench.** TALK: 17 of 20 with company unmet, 0 of 20 with it met. A
+difference of 17: **shown**, by a rule that asks for 8. Against the passage format in the same cell
+(0 of 20): **shown**. D4 held, and by far more than I wrote. With the want met the model opens the
+ledger (14) exactly as the passage format did; with it unmet the ledger is not opened once. The same
+two prompts, asked for a passage, gave identical counts and no word spoken (40.5).
+
+**The scene with the others in the yard.** YARD: 4 unmet, 5 met, 6 with no stored state. The need:
+**not shown**. D1 failed (4 where I wrote 8 or more), D2 failed, D3 failed (6 where I wrote 3 or
+fewer). The floor of the passage format did lift, to about a quarter of replies, and it lifted the
+same with or without any stored state: asked for one word of three the model spreads its answers, and
+the spread does not follow the need. The ledger counts here run the other way from 39.6 (2 met, 6
+unmet, against 11 and 3). D5 failed: one cell of five has a word at 17 or more.
+
+**What this says, and its limits.**
+
+- The stored state alone, with no history in the prompt, turned 0 of 20 into 17 of 20 on the act the
+  need is for. It is the first test in this protocol where the need itself is shown, and it needed two
+  things at once: the choice asked for as a choice, and the act within reach.
+- The form of the request matters as much as the state. Asked to write W's next ten minutes, the model
+  wrote restraint in 40 of 40 replies from the very prompts that give 17 of 20 when it is asked what W
+  does. Every acting stage since 26 used the passage form. Their floors and ceilings are findings about
+  that form as much as about the need.
+- Reach matters. The same state that gives 17 of 20 with mara at the bench gives 4 of 20 when the
+  others are across the yard and nobody has called. Whether that is the cost of approaching, the plural
+  "others" against one known person, or the word YARD against the word TALK, this design cannot say.
+- One draw of 20 per cell, one model, one scene, option order fixed with the need's word first. Not
+  repeated. The opposite ledger counts in the yard scene are a warning about how much a count of 20
+  moves between request forms.

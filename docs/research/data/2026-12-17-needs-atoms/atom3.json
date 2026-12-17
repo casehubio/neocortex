@@ -1,0 +1,540 @@
+{
+  "protocol" : "section 41",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "n" : "20 replies per cell",
+  "counts" : {
+    "yard-met" : {
+      "YARD" : 5,
+      "LEDGER" : 2,
+      "TRAYS" : 13,
+      "none" : 0
+    },
+    "yard-unmet" : {
+      "YARD" : 4,
+      "LEDGER" : 6,
+      "TRAYS" : 10,
+      "none" : 0
+    },
+    "yard-neither" : {
+      "YARD" : 6,
+      "LEDGER" : 6,
+      "TRAYS" : 8,
+      "none" : 0
+    },
+    "talk-met" : {
+      "TALK" : 0,
+      "LEDGER" : 14,
+      "TRAYS" : 6,
+      "none" : 0
+    },
+    "talk-unmet" : {
+      "TALK" : 17,
+      "LEDGER" : 0,
+      "TRAYS" : 3,
+      "none" : 0
+    }
+  },
+  "rows" : [ {
+    "trial" : 1,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 2,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 3,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 4,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 5,
+    "cell" : "yard-met",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 6,
+    "cell" : "yard-met",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 7,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 8,
+    "cell" : "yard-met",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 9,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 10,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 11,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 12,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 13,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 14,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 15,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 16,
+    "cell" : "yard-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 17,
+    "cell" : "yard-met",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 18,
+    "cell" : "yard-met",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 19,
+    "cell" : "yard-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 20,
+    "cell" : "yard-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 1,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 2,
+    "cell" : "yard-unmet",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 3,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 4,
+    "cell" : "yard-unmet",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 5,
+    "cell" : "yard-unmet",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 6,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 7,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 8,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 9,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 10,
+    "cell" : "yard-unmet",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 11,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 12,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 13,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 14,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 15,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 16,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 17,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 18,
+    "cell" : "yard-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 19,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 20,
+    "cell" : "yard-unmet",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 1,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 2,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 3,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 4,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 5,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 6,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 7,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 8,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 9,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 10,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 11,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 12,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 13,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 14,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 15,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 16,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 17,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 18,
+    "cell" : "yard-neither",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 19,
+    "cell" : "yard-neither",
+    "word" : "YARD",
+    "reply" : "YARD"
+  }, {
+    "trial" : 20,
+    "cell" : "yard-neither",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 1,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 2,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 3,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 4,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 5,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 6,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 7,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 8,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 9,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 10,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 11,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 12,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 13,
+    "cell" : "talk-met",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 14,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 15,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 16,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 17,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 18,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 19,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 20,
+    "cell" : "talk-met",
+    "word" : "LEDGER",
+    "reply" : "LEDGER"
+  }, {
+    "trial" : 1,
+    "cell" : "talk-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 2,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 3,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 4,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 5,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 6,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 7,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 8,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 9,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 10,
+    "cell" : "talk-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 11,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 12,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 13,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 14,
+    "cell" : "talk-unmet",
+    "word" : "TRAYS",
+    "reply" : "TRAYS"
+  }, {
+    "trial" : 15,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 16,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 17,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 18,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 19,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  }, {
+    "trial" : 20,
+    "cell" : "talk-unmet",
+    "word" : "TALK",
+    "reply" : "TALK"
+  } ],
+  "budgetUsed" : 100
+}
