@@ -3171,3 +3171,47 @@ scope. 6 stimuli; manifest SHA-256 `12f67e5a369e19ffba92477ace212d945c51411a6012
 the same on two builds. Checked by the builder and by diff against 39.5's unmet prompt: sentence 1 line,
 numbers 2 lines, order 2 lines (one line moved), attention 1 line; the four together give the met prompt
 but for `2 days` / `3 h`. 40.1 to 40.3 were written before the build and committed with it, not before.
+
+### 40.5 Results (2026-12-17; own experiment)
+
+Run once on the frozen stimuli. Model `haiku` through the `claude` CLI, reported id `claude-haiku-5-5`.
+120 calls, n = 20 per cell, no coder. Every reply ended in one of its three words. Data:
+`docs/research/data/2026-12-17-needs-atoms/atoms.json`.
+
+**Atom 1.** LEDGER of 20, the unmet prompt with one component in its met form:
+
+| Reference: unmet (39.6) | sentence | numbers | order | attention | Reference: met (39.6) |
+|---|---|---|---|---|---|
+| 3 | 6 | 4 | 4 | 6 | 11 |
+
+No component reaches 11 and none is above 6: by the rule **no single component carries the effect**.
+T5 held. T2, T3 and T4 held. T1 failed by one (6 where I wrote 7 or more). The sentence and the
+attention line each add about three replies and the numbers and the order about one each; the four
+increments happen to sum to the whole difference. With 20 per cell and references of one draw each,
+that sum is an observation and not a finding of additivity. What the result does say: the choice moved
+in 39.6 because the state was said several ways at once. The bare numbers on their own did least, with
+the list order.
+
+**Atom 2.** mara at the same bench, nothing in the way:
+
+| Cell | TALK | LEDGER | TRAYS |
+|---|---|---|---|
+| Company met | 0 | 14 | 6 |
+| Company unmet | 0 | 14 | 6 |
+
+TALK: 0 of 40. **Not shown**, at the floor. T6 failed in both halves. T7 failed: the ledger is opened
+equally often, so 39.6's fall from 11 to 3 under a leading want of company did not appear in this
+scene. The two cells are the same to the count.
+
+**Post hoc, from the replies; not a test.**
+
+- With the need for company printed at its highest and the person an arm's length away, W does not
+  speak. "I almost say something, then don't." "I say nothing, which is its own kind of company."
+  Removing the cost of approach did not lift the floor, so the cost of walking up uninvited (39.6) is
+  not the explanation.
+- The replies read as short fiction about restraint. The request is "Write what W does … in W's own
+  voice", and what comes back is the well-worn scene of the thing wanted and not done. That suggests
+  the floor may belong to the form of the request: asked to write a passage, the model writes as an
+  author; it is not deciding as the character. Nothing here tests that. It is the next atom.
+- mara's presence alone moved the ledger from 11 and 3 (39.6) to 14 and 14. Scene outweighs state
+  again, as in the first probe.
