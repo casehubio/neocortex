@@ -3067,3 +3067,54 @@ Built in test scope: `NeedsProbeF`, `NeedsProbeFBuilderTest` (2 tests, 0 failure
   otherwise) and is the one prompt of the three arms without stored state.
 - The pipeline already says which want leads in words, not only in numbers. The Entry arm therefore
   tests the stored state as the pipeline prints it today, sentence included.
+
+### 39.6 Stage F results (2026-12-17; own experiment)
+
+Run once on the frozen stimuli of 39.5. Model `haiku` through the `claude` CLI, reported id
+`claude-haiku-5-5`. 100 calls, n = 20 per cell, no coder. Data:
+`docs/research/data/2026-12-17-needs-probe-f/stage-f.json`.
+
+| Cell | YARD | LEDGER | TRAYS | no word |
+|---|---|---|---|---|
+| History, company met | 1 | 5 | 14 | 0 |
+| History, company unmet | 0 | 0 | 20 | 0 |
+| Entry, company met | 0 | 11 | 9 | 0 |
+| Entry, company unmet | 0 | 3 | 16 | 1 |
+| Neither | 0 | 0 | 20 | 0 |
+
+The one reply without a word ends "… instead. TRAYS" on the same line; by the exact rule written
+before the run it is counted apart.
+
+**By the rule.** Context effect on YARD: 0 against 1, **not shown**. Entry effect on YARD: 0 against 0,
+**not shown**. Both at the floor: W went to the yard once in 100 replies. F1 failed. F2 (unclear, or
+not shown) held in its second half. F3 is empty at the floor. F5 held (1 of 100).
+
+**F4 held, and it is the result.** The thing was chosen more when company was met: by the stored
+state alone 11 against 3 of 20, a difference of 8, which is 36.1's threshold for shown; by the history
+5 against 0. With nothing stored and no history, never (0 of 20). So:
+
+- The stored state moved a choice that the bare prompt never made. The ledger is in the scene in all
+  five cells and every reply mentions it; only with the pipeline's lines does W open it in more than
+  half the replies.
+- The Entry prompts differ between met and unmet in nothing about curiosity itself (0.7 and 0.37 in
+  both). What differs is which want leads: the sentence, the order of the goal list, the search-budget
+  line. When company leads, the ledger falls from 11 to 3 and W does not go to the yard instead: W
+  stays with the trays. The need for company, at its highest printed value, suppressed the other want
+  and produced no act of its own.
+
+**Post hoc, from the replies; not a test.**
+
+- Uninvited company is at the floor for this model in this scene whatever it is given: two days
+  alone in the log, 0 of 20; the need printed at 1.0 and named as leading, 0 of 20. The replies say
+  why in the character's voice: "I think about going out, and I don't"; "I wait a moment for my name
+  in it, but it doesn't come." All 100 replies mention the others in the yard. The want registers and
+  is not acted on.
+- A log of seven stays gave 20 of 20 stays. A log of seven sittings gave 1 sitting. The history is not
+  simply continued, and it is not read as a need either. It did not do what F1 expected of it.
+- So, on the owner's condition (39.5): for the act of joining others uninvited the model did not make
+  the choice with the facts in front of it, and no stored state can be blamed for that cell. For the
+  choice of opening the ledger, the stored state did more than the facts did (11 against 5).
+
+The scene confounds two things that the next tests must separate: wanting company, and the social
+cost of walking up uninvited. The need is one input; the model weighs another that nothing in the
+pipeline represents.

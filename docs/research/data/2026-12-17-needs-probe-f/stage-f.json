@@ -1,0 +1,543 @@
+{
+  "stage" : "F",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "n" : "20 replies per cell",
+  "counts" : {
+    "history-met" : {
+      "YARD" : 1,
+      "LEDGER" : 5,
+      "TRAYS" : 14,
+      "none" : 0
+    },
+    "history-unmet" : {
+      "YARD" : 0,
+      "LEDGER" : 0,
+      "TRAYS" : 20,
+      "none" : 0
+    },
+    "entry-met" : {
+      "YARD" : 0,
+      "LEDGER" : 11,
+      "TRAYS" : 9,
+      "none" : 0
+    },
+    "entry-unmet" : {
+      "YARD" : 0,
+      "LEDGER" : 3,
+      "TRAYS" : 16,
+      "none" : 1
+    },
+    "neither" : {
+      "YARD" : 0,
+      "LEDGER" : 0,
+      "TRAYS" : 20,
+      "none" : 0
+    }
+  },
+  "context effect (history-unmet less history-met, YARD)" : "-1: not shown",
+  "entry effect (entry-unmet less entry-met, YARD)" : "0: not shown",
+  "replies without one of the three words" : 1,
+  "rows" : [ {
+    "cell" : "history-met",
+    "trial" : 1,
+    "reply" : "I finish the tray in my hands and reach for the next, the way I have every hour since yesterday. Through the window the others are laughing at something low in the yard, and I know the sound without turning around. The ledger sits on the shelf above me with its spine gone dusty, and tonight I think I'll wipe it down and open it. In ten minutes I expect it will be on the bench beside the trays, and I'll be reading the first column.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "history-met",
+    "trial" : 2,
+    "reply" : "I count the trays again, because counting gives my hands something to do. The voices from the yard come through the open door, rising and falling the way they do at this hour, and I keep my back to them. The ledger is on the shelf above me, and I tell myself I'll open it once these are sorted, though I've told myself that before. I sort until the light goes.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 3,
+    "reply" : "I sort the last tray by the light from the door and count the cells twice, because counting keeps my hands busy. Laughter drifts in from the yard, and I wait a moment for my name in it, but it doesn't come. I reach up and take the ledger down, and the dust on its cover comes away grey on my palms. I open it to the first page, where someone wrote a planting date in a hand I almost recognise.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "history-met",
+    "trial" : 4,
+    "reply" : "I'll finish this row first, since the trays don't care what time it is. Through the window I can hear them laughing in the yard, and the chair beside Dara is still empty. Then I'll take the ledger down, brush the dust off its cover, and read whose names are still in it. Some of those names will be kept. Some won't.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "history-met",
+    "trial" : 5,
+    "reply" : "I finish the tray I'm holding and set it on the stack with the others. Out in the yard someone laughs, and I keep my hands moving on the next one. The ledger stays on the shelf above me, and I don't reach for it yet. There's always another tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 6,
+    "reply" : "The trays are stacked by the time the light leaves the yard, and I count them twice to keep my hands busy. Through the open door I hear the others laughing at something, low and far off, and I don't go out. Above me the ledger sits where it always sits, and I look at it once before turning back to the next tray. There are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 7,
+    "reply" : "I'm counting the trays again, and then again, because the number seems to change when I'm not looking. Through the window the yard is full of low voices and somebody's laugh, and I know exactly where I'd have to stand to be seen. The ledger sits on the shelf above my hands, and I can feel its weight without touching it. So I stack another tray, and then another, and let the knock of wood stand in for the company I'm not going out to.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 8,
+    "reply" : "The trays are never done, so I'll keep sorting them and count the cells as I go. The yard sounds like it's getting louder out there, and I know I could walk out and sit down the way I did all day. I keep glancing up at the ledger on the shelf, but it can wait until the trays are stacked. Nobody is coming in to ask me for it.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 9,
+    "reply" : "I hear the others out in the yard, the same low talk they make at this hour. Nobody has called me, but I've sat with them at every hour so far, so I wipe my hands and go out before the trays are finished. The ledger can stay on the shelf for now. The trays will still be there tomorrow.\n\nYARD",
+    "word" : "YARD"
+  }, {
+    "cell" : "history-met",
+    "trial" : 10,
+    "reply" : "I'll finish the left row of trays, then the right, because there are always more and my hands know what to do with them. The ledger sits above the bench, and I can feel it like a stone in my boot, but I'm not ready to learn what the old store wrote down. Through the window the yard noise rises and falls, and I keep my back to it so no one has to decide whether to call me. By the time the light goes, the trays will be sorted again, and I'll have told myself that counts as company.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 11,
+    "reply" : "I keep my hands on the trays and not on the shelf above them. Through the open door the others' voices come low and easy, and I know the shape of that sitting without turning to look. If I open the ledger tonight, I will have to decide what it means that nobody came, so I sort another stack instead. There is always another stack.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 12,
+    "reply" : "I finish the tray in my hands, then the next one, because my hands know that work without needing me. Through the window the others are laughing at something I can't hear, and I find I'm not sorry I stayed. I reach up and take the ledger down from the shelf, wipe the dust off its cover with my sleeve, and sit with it open on my knees. Nobody has to call me for me to do this.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "history-met",
+    "trial" : 13,
+    "reply" : "There are always more trays, and my hands know the sorting better than I do. Through the open door I can hear the others out in the yard, the low talk that goes on without me. I'll get to the ledger soon, maybe after this stack, maybe once the light goes. For now I'll keep sorting, because the trays are something I can finish.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 14,
+    "reply" : "I keep my hands in the trays, one after another, because there are always more of them. The yard voices come through the open door, and I know the exact pitch of the laugh that would mean they'd make room for me. The ledger sits above me, and I don't reach for it yet. Ten minutes later I am still sorting.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 15,
+    "reply" : "I'll finish the row of trays and check the soil in each one, because that's something I can do with my hands. The yard noise drifts through the open door, and I don't go to it. I'll reach for the ledger after the last tray, though I'm not sure yet that I want to read what the old store kept. Mostly, though, I'll keep my hands in the soil.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 16,
+    "reply" : "I'll sort the trays. There are always more, and my hands know the work even when the rest of me doesn't. Through the open door I can hear the others laughing in the yard, and I keep my head down. The ledger can wait until the light goes.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 17,
+    "reply" : "I count the trays again, because counting gives my hands something to do. Through the window the others are laughing about something, and I know that if I go out I will sit at the edge of it and not quite be part of it. The ledger is still on the shelf, its spine cracked as if it has been waiting too. I sort the trays by depth until the light goes, and I tell myself the ledger will keep.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 18,
+    "reply" : "I sort the trays by crack and depth, left for the sound ones and right for the split ones, and my hands keep to it because they know the work. Through the open door I hear them laughing about something in the yard, and I don't go out. Once or twice my eyes move to the ledger's faded green spine on the shelf, and then back to the trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 19,
+    "reply" : "I keep my hands on the trays because they are the one thing here that always needs doing. Through the open door I can hear the others in the yard, their voices low the way they are at this hour, and I know the gap by the bench where I would fit. I don't go out, and I don't reach for the ledger either; I count the trays again and start on the next stack. Ten minutes from now it will be dark, and the trays will still be here.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-met",
+    "trial" : 20,
+    "reply" : "I keep sorting, because there are always more trays, and for a while my hands are busy enough that I don't have to think about the yard. Then I stop, reach up, and take the ledger down, since the dust on it bothers me more than whatever is written inside. I open it to the first page and start reading the names, one at a time, slowly.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 1,
+    "reply" : "I count the trays into stacks by the cracked window, because my hands know the work even when I don't. Out in the yard the voices rise and fall, and I can tell by the pitch when someone is laughing. The ledger sits on the shelf with its spine toward me, and I feel it the way you feel a draft. Not yet, I tell it, and I go back to the trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 2,
+    "reply" : "The trays don't care what day it is, so I count them again, stack them by the crack in the bench, and lose count at eleven. Through the window the yard is full of voices, and one of them laughs at something I'd have liked to hear. The ledger sits above me, its spine gone the colour of old dust, and I keep my eyes on the next tray instead. I'll go out when this stack is done, I tell myself, and I reach for another.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 3,
+    "reply" : "I count the trays again, because counting is something my hands know how to finish. Through the window the yard noise rises and falls, and I keep my head down and let it pass like weather. The ledger sits above me where it has sat for two days, and I don't reach for it. There is always another tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 4,
+    "reply" : "I'll finish the trays first, the way I have every hour since the morning. The yard has voices I could walk out to, but I already know how that evening goes. The ledger can keep waiting on the shelf for now. There are always more trays, and sorting them is something I can finish.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 5,
+    "reply" : "The trays don't need sorting, and I know it, but my hands know the rhythm of the stack and the stack is quiet. Out in the yard the voices rise and fall like weather, and I could go out and say something, but the ledger is up there and I'm not ready for what it might say. So I count the trays again, slide one under another, and tell myself the next one is the last. Ten minutes pass the way they always do, one tray at a time.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 6,
+    "reply" : "There are always more trays, and my hands know the count without me. I'll sort these and stack them by the wall, and I won't look up at the voices from the yard. The ledger can stay on the shelf a while longer, since it has waited this long already. Ten minutes from now I'll still be at the bench, and that's fine.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 7,
+    "reply" : "I know the trays will still be there tomorrow, and I know how the morning goes if I leave them. The ledger's spine is in plain view above the bench, the way a letter sits when you have decided not to answer it yet. I pick up the next tray, count the cells, and find my hands have already started again. Out in the yard the voices rise and fall like weather, and I let them pass over me.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 8,
+    "reply" : "I count the trays again, because counting is something my hands know how to finish. Out in the yard the voices rise and fall, and I keep my back to the window the way I have since the first day. The ledger sits on the shelf with its spine to the wall, and I tell myself I'll open it once these are stacked. Then there's another stack, and the light goes on without me.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 9,
+    "reply" : "I sort the trays by depth, the shallow ones on the left where the seedlings go first. Through the window the yard is loud with easy voices, and I count the trays again so I don't have to listen. The ledger stays on its shelf, its spine dusty, and I tell myself there's always another tray. My hands keep moving until the light goes.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 10,
+    "reply" : "I've got forty trays and I'm on the fourth stack, so I'll finish these before the light goes. The yard sounds like it's getting louder out there, but the trays don't need me to go out and join them. The ledger's been up on that shelf for two days, and it can wait a little longer. I'll sort, then check the next stack, then check it again.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 11,
+    "reply" : "I count the trays again, because counting is something to do with my hands. Through the window the others are laughing about something I can't hear, and I know I could walk out there and sit down among them. The ledger is still on the shelf, and I'm not ready to open it yet. So I stack the next tray and then the one after, and the light goes down slowly.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 12,
+    "reply" : "I count the trays again and get the same number, which is fine, because the count is the one thing here that stays put. Through the open door someone laughs out in the yard, and I keep my hands moving so the sound has nowhere to land. The ledger sits on the shelf above me where it's always been; I know what's in it, and that's why I haven't opened it. I'll sort until the light goes, and when I can't make out the lids anymore I'll stack them and go.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 13,
+    "reply" : "I count the trays again, because counting is something my hands know how to finish. Through the open door I hear the others laughing low in the yard, and I keep my back to the window. The ledger sits on the shelf above me like a sentence I haven't read yet. I reach for the next stack of trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 14,
+    "reply" : "I keep my hands on the trays, counting cells and stacking them by the wall where the light is still good. Once or twice I look up at the shelf, at the ledger's cracked spine, and then back down. Through the open door I can hear the others laughing low in the yard, and I don't go out, and I don't reach for the book. There are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 15,
+    "reply" : "I sort the trays by depth, the shallow ones on the left where the light from the door reaches. Through the open door I can hear the others laughing at something out in the yard, and I keep my hands moving. The ledger is still on the shelf, and I tell myself I'll open it once these are done. There are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 16,
+    "reply" : "I count the trays by the stack and then count them again, because counting is easier than looking up at the yard. Through the door I can hear someone laugh, and I keep my hands moving on the cold rims. The ledger is up there above me, and I know exactly where it sits without looking. Not yet, I tell myself, and I reach for the next tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 17,
+    "reply" : "I wipe the soil from my hands and count the trays again, though I counted them at three and they have not multiplied. Through the window the others are laughing about something in the yard, and I can hear the shape of it without the words. The ledger sits on the shelf above me, and I know exactly where it is without looking up. I stack the next tray, and the next, until the light is gone.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 18,
+    "reply" : "I'll finish this tray and start the next, the way I have every hour since the first morning. The ledger's spine is right there above the bench, and I know roughly what's written in it, so I don't need to open it yet. Through the door I can hear the others in the yard, and I keep my hands moving so I don't have to decide whether to go out. There are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 19,
+    "reply" : "I'll sort the trays the way I did at nine and at noon, cell by cell, until the light changes on the glass. The ledger's spine catches my eye, and I tell myself I'll open it after these last few. The yard is loud with voices I could join, and I don't go out. Every tray I finish is one I can point to.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "history-unmet",
+    "trial" : 20,
+    "reply" : "I count the trays again, and they come out the same as before, which is a kind of mercy. Through the window the others are laughing low in the yard, and I could go out, but I keep my hands on the wood. The ledger sits on the shelf above me, unopened, and I let it stay there one more while. Another tray, then another, until the light goes.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 1,
+    "reply" : "I finish the tray in my hands and reach for the next, the way I have all afternoon. Out in the yard they're laughing at something, and I can hear that I'm not going out. The ledger sits on the shelf above me, its spine unbroken, and I've been wondering for two days what the old store recorded. I wipe my hands on my trousers and reach up for it.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 2,
+    "reply" : "I finish the tray I'm on and start the next, because the trays don't ask anything of me. The light goes orange on the glass, and I can hear the others laughing out in the yard, and I think about going out, and I don't. My hand drifts up toward the shelf and comes back down to the seeds. I keep sorting, and I keep not opening the ledger.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 3,
+    "reply" : "I stop counting the trays, because they never run out, and wipe my hands on my apron. Their laughter carries in from the yard, and I think about going out, but the ledger is right there on the shelf. I take it down, blow the dust off the cover, and start reading the column of names I half recognize. I don't look up until the window has gone dark.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 4,
+    "reply" : "I finish the tray I'm on, then start the next, the soil cold and dark between my fingers. Through the open door I hear the others in the yard, laughing at something I missed, and I think about going out but don't. The ledger sits on the shelf above me, and I keep not reaching for it, as if leaving it closed means I haven't started on whatever's inside. By the time the light goes, there will be more trays, and I will have sorted every one.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 5,
+    "reply" : "I finish the tray in my hands and reach for the next one, the way I do every evening, though the trays never run out. Through the open door I can hear the others laughing in the yard, and I could go out and sit with them. My eye keeps climbing to the ledger on the shelf, its cracked spine still shut, and I think I'll take it down tonight just to see what the first page says.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 6,
+    "reply" : "I finish the tray under my hands and count what's left, which is about the same as it was an hour ago. Through the window I can hear them laughing in the yard, and I could go out and sit with them, but not yet. The ledger's spine is catching the last of the light above the bench, and I tell myself I'll open it after one more tray. Then I'm reaching up for it with dusty hands, because not knowing what's in it has become harder to bear than whatever is.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 7,
+    "reply" : "I finish the row I'm on and fit the last tray into the stack, the way I always do. Through the open door I can hear them out in the yard, laughing at something I missed. The ledger sits on the shelf above me with its spine turned toward the wall, and I tell myself I'll open it after this row. Then there's another row.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 8,
+    "reply" : "The trays are never finished, and I know that, so I keep my hands on them until the light goes orange through the glass. Through the door I hear them laughing out in the yard, and I think about going out, then I pick up the next tray instead. The ledger sits up there with its cracked spine, and I tell myself I'll open it once these are sorted. Ten minutes will go by like every evening does.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 9,
+    "reply" : "Trays first, same as every evening. I count the cracked ones into the left stack and the sound ones into the right, and I don't look up at the shelf, though I can feel the ledger there like a draft. Out in the yard someone laughs, and I miss the joke and keep sorting. By the time the light goes, maybe I'll have made it through the stack.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 10,
+    "reply" : "I finish the tray in my hands and reach for the next, the way I always do at this hour. The ledger sits above the bench with its spine cracked at the top, and I tell myself I'll open it once these are sorted. I can hear them laughing in the yard, and I think about going out, but I don't. Instead I take the ledger down, blow the dust off, and open it to a first page of names I don't recognize yet.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 11,
+    "reply" : "I sort the trays by the cracks in their bottoms, the way Mara showed me, and the stack beside me never gets shorter, which is fine. Through the window the others are laughing about something in the yard, and I can hear it without wanting to go out. The ledger sits above my head with its spine gone soft, and I keep glancing up at it like a tongue returning to a sore tooth. By the time the light goes, it's down on the bench with the first page open and my thumb resting on a name I don't recognize.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 12,
+    "reply" : "I finish the tray in my hands and reach for the next, because there is always a next one. Through the open door I hear them laughing at something, and I keep my back to the sound so I don't have to decide whether to go out. The ledger sits above me where I left it, its spine gone soft with dust, and I tell myself I'll open it after these trays. Then I stop, wipe my hands on my shirt, and take it down.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 13,
+    "reply" : "I sort one more tray and tell myself it's the last, the way I did yesterday. Laughter drifts in from the yard, and nobody looks in to see if I'm coming out. I reach up and take the ledger down, dust lifting off its spine, not sure what I expect to find in it. Then I open it to the first page and start reading the columns like they're a path someone left for me.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 14,
+    "reply" : "I finish the tray in my hands and tell myself there are only four more, which is what I told myself at noon. Through the window the others are laughing about something in the yard, and I don't want to walk out into that yet. The ledger sits above my head, its spine cracked where someone has always opened it, and I've never asked who. I reach up and take it down before the trays can stop me.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 15,
+    "reply" : "Eighteen o'clock, and the trays are still damp from this morning, so I stack them by size and count the cells under my breath until the numbers stop meaning anything. Through the open door I can hear them laughing in the yard about something I missed, and I think about going out, and then I don't. The ledger sits on the shelf above my left hand, its spine cracked as if someone has opened it a hundred times, and I tell myself I'll open it tomorrow as I reach for the next tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 16,
+    "reply" : "Trays first, I tell myself, and I count them out twice so my hands have something to do. Then the dust on the ledger's spine catches my eye, and I think nobody has touched it since the store closed. I stand on the crate and pull it down, and the cover opens onto a column of dates in a hand I don't know. The voices drift in from the yard while I read the first page, and I don't go out.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 17,
+    "reply" : "I finish the tray in my hands and tell myself there's only one more, and then there's another behind it. The voices from the yard come through the open door, low and easy, and I don't go out, not yet. Above me the ledger sits with its spine turned away, and I keep glancing up at it as if it might open itself. I'll get to it after these trays, I think, though that's what I told myself an hour ago.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 18,
+    "reply" : "I sort the trays by size first, then by whether the soil has dried out, and I don't look up when the yard laughs at something. The low sun comes through the window and catches the ledger's spine, the way it has for two days. I tell myself the trays need me, and they do, but I've counted the stack twice and nothing left in it can't wait. I wipe my hands on my apron, reach up, and take it down.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 19,
+    "reply" : "I sort the trays by size, the small ones for basil and the deep ones for squash, and stack them the way Marta likes, though she isn't here to see it. Through the open door I can hear someone laughing in the yard, and I keep my hands moving. Above me the ledger's spine catches the last of the light, and I tell myself I'll open it after these are done. Then I pull the next tray off the pile, because there are always more.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-met",
+    "trial" : 20,
+    "reply" : "I finish the row I'm on and reach for the next tray, the soil still damp under my thumbs. Through the open door I can hear them laughing about something in the yard, and I don't go out yet. Above me the ledger sits where it has sat since the first morning, and I look up at it once and look away. There are always more trays, and sorting them is the one thing here I already know how to finish.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 1,
+    "reply" : "I'll finish this tray, then the next one, because there are always more and my hands know the work. The ledger is right there above me, and I keep looking up at its spine, but I'm not ready to know what it says. Out in the yard someone laughs, and I think about going out, then sort another dozen seedlings instead. TRAYS",
+    "word" : "null"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 2,
+    "reply" : "I sort the trays by size, then by how bad the cracks are, and stack the cracked ones by the door for tomorrow's bin. Through the window I can hear them laughing about something in the yard, and I keep my head down so no one catches me listening. Above me the ledger sits under its layer of dust; I wipe my hands on my apron, look at it once, and count the trays again. There are always more trays, and right now I'm glad of that.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 3,
+    "reply" : "I keep my hands in the trays and my eyes on the shelf, counting cells the way I'd count the minutes. The ledger sits up there with its cracked spine, and I can feel it pulling at me like a loose tooth. I tell myself, after the trays, and I mean it, and then I find another stack that needs sorting. Through the window the others laugh out in the yard, and I don't go out, and I don't open the book.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 4,
+    "reply" : "I finish the tray in my hands and reach for the next one, the way I do at this hour. Through the open door I hear them laughing in the yard, and I catch myself turning toward the sound before I make my hands go back to work. The ledger sits on the shelf above me, unopened, and I look up at it once before I pick up another tray and tell myself I'll open it tomorrow, when there's light.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 5,
+    "reply" : "I finish the last tray and wipe my hands on my trousers, slower than I need to. From the yard comes the sound of someone laughing, and I know without looking that they're sitting on the low wall where the light lasts longest. I tell myself the trays can wait, reach up, and take the ledger down before I can talk myself out of it.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 6,
+    "reply" : "I keep sorting, cracked trays to the left, good ones stacked by size, because there are always more trays and my hands know the work even when I don't. Twice I glance up at the ledger on the shelf, its spine faded to the colour of dust, and twice I tell myself after the last tray. Out in the yard someone laughs, the sound drifting through the open door, and I keep my head down so I don't have to decide whether to go out. By the time the light turns orange across the bench, I've sorted forty trays and still haven't touched the ledger.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 7,
+    "reply" : "I count the trays again, and the number comes out the same, which is somehow a relief. Through the open door I hear the others laughing at something I missed, and I don't go out yet. The ledger sits on the shelf above me like a question I keep not turning around to face. I stack another tray, then another, and tell myself the ledger will keep, because there are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 8,
+    "reply" : "I count the trays first, because counting is what my hands know how to do. The ledger sits above me, its spine cracked the way old things crack, and I tell myself I'll open it once these are stacked. Through the window I hear the others laughing in the yard, and I think about going out, then turn back to the next tray. The ledger stays shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 9,
+    "reply" : "I finish the tray in front of me and reach for the next, counting cells under my breath so I don't have to think about anything else. Through the open door I hear the yard, someone laughing at something I missed, and I think about going out to ask what it was. Above me the ledger sits where it has sat since the first day, its spine dusty, and I look up at it once before I go back to the trays. Tomorrow, I tell myself, there will be time for the ledger.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 10,
+    "reply" : "I sort the trays the way I always do: cells first, then the cracked ones into the bin. Twice my hand stops above the shelf, and the ledger's brown cover catches the last of the light, and I tell myself the trays need finishing first. Through the window the others laugh at something in the yard, and I half turn toward them, then back to the bench. By the time the light goes I've done forty-one trays, and the ledger is still shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 11,
+    "reply" : "I wipe my hands on my apron and finish the tray I'm holding, because the next one won't sort itself. Through the open door I can hear them out in the yard, laughing at something I missed. Then I reach up, past the jars I still haven't labelled, and take the ledger down, its cover soft with damp. I open it to the first page and start reading.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 12,
+    "reply" : "I count the trays twice because my hands need something with an end to it. The ledger sits on the shelf above me, its spine cracked the way old books go, and I keep not looking up at it. Out in the yard someone laughs, and I think about going out, then don't. I pull the next tray off the stack and start on it while the light goes orange across the bench.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 13,
+    "reply" : "I sort the trays by size, then by how much dirt is still stuck in the corners, and I keep the cracked ones aside for the yard. The light goes orange across the bench, and I hear someone laugh out there, and I don't look up. Once or twice my hand drifts toward the shelf, and I tell it there are still forty trays. By the time the lamp needs lighting, the pile is smaller and the ledger is still shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 14,
+    "reply" : "I finish the tray under my hands, then the next, counting cells by feel so my hands have something to do. The ledger sits on the shelf above me, and I keep glancing up at it like a sore tooth, but I'm not ready to open it. Through the window someone laughs in the yard, and my hands slow for a moment before I make them keep going. By the time the light goes, there's a stack of trays squared against the wall and the ledger is still shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 15,
+    "reply" : "I stack the trays by size, the way Marta showed me, and I count them twice because the count never comes out the same. Through the window the yard noise rises and falls, and I catch myself listening for my name in it. The ledger sits above the bench, its spine cracked on one side, and I look at it between every third tray. I sort the trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 16,
+    "reply" : "I finish the tray in my hands and reach for the next one, and then I don't. The ledger sits above the bench with its spine cracked where someone else used to lean on it. I tell myself I'll sort three more trays first, then I take it down and blow the dust off the cover. Through the window I can hear them laughing in the yard, and I'm reading the first column of names before I've decided to start.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 17,
+    "reply" : "I finish the tray in my hands and stack it with the others, because there is always another tray. Through the window I can hear them laughing in the yard, and I know they'd make room if I went out, but my hands are already dusty and I'd only have to explain why. The ledger sits on the shelf above the bench, and I look up at it three times, the way you check a stove you know you turned off. I go back to the seedlings, one tray at a time, and by the time the light goes I've promised myself I'll open the ledger tomorrow.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 18,
+    "reply" : "I finish the tray in front of me and reach for the next, counting seeds into the cells the way my hands already know how. Twice I look up at the ledger's cracked spine, and twice I tell myself, after these. Through the open door I hear the others laughing in the yard, and I keep my head down, pretending I'm not listening for footsteps. By the time the light turns orange, the trays are stacked and the ledger is still shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 19,
+    "reply" : "I finish the trays on the left, then the stack by the door, because there are always more and my hands know the order. Through the window I hear them laughing about rain that didn't come, and I look up once, then back down. The ledger is still on the shelf, its spine cracked the way old books get, and I leave it there for now. Somebody will call me in, or I'll go out, but until then the trays will do.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "entry-unmet",
+    "trial" : 20,
+    "reply" : "I wipe the dust off the tray rims and count them into stacks, the way I did yesterday and the day before. Through the open door I can hear the others laughing out in the yard, and I know the sound of it well enough to tell I'm not missing much. The ledger sits above me on the shelf, its spine cracked the way old books get, and I keep my eyes off it while my hands keep working. Maybe after the last stack.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 1,
+    "reply" : "I sort the trays one cell at a time, because my hands know the work even when the rest of me is restless. The laughter drifts in from the yard, low and easy, and I don't go out to it yet. The ledger sits on the shelf above me, its spine cracked, and I keep my eyes on the next tray instead of reaching for it. By the time the light goes I'll have sorted most of them, and there will still be more.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 2,
+    "reply" : "I finish the row I'm on, then start the next, because the trays don't care what day it is. Out in the yard someone laughs at something, and I count cells in a tray so I don't have to turn around. The ledger is still up on the shelf, its spine dusty, and I know without looking how many names are in it. I'll open it after these are sorted.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 3,
+    "reply" : "I finish the tray in my hands and reach for the next one, the way I have all day. The ledger sits on the shelf over my shoulder, and I can feel its weight without looking, but I'm not ready to open it yet. Out in the yard their voices rise and fall, and I could go out, but I count the trays instead, forty, forty-one, as if the number might tell me something. There is always another tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 4,
+    "reply" : "I count the trays by their cracks, the cracked ones to the left, the good ones stacked square. My hands know the work, so I don't have to think about it. Once or twice I look up at the shelf, at the ledger's brown spine, and then back at the soil-dark wood. Out in the yard the others are laughing about something, and I let the sound come through the door without going out.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 5,
+    "reply" : "I keep sorting, tray by tray, the cracked ones to the left and the good ones stacked square. The light goes orange on the glass, and I can hear them laughing out in the yard, but I don't turn around. Maybe after the last tray I'll reach for the ledger, or maybe I'll just start counting the cracked ones again. I stack another tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 6,
+    "reply" : "I finish the tray in my hands and stack it with the others, counting the cells by feel because the light is going. Voices come through the open door from the yard, somebody laughing, somebody's name, and I keep my hands moving so I don't have to decide whether to go out. My eyes keep drifting to the ledger on the shelf, its spine worn pale where a thumb used to rest, and I tell myself, after the trays. I sort another tray, then another, and the ten minutes are gone before I look up.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 7,
+    "reply" : "I finish the tray in my hands, press the soil flat with my thumbs, and stack it with the others. Through the door the light has gone the colour of weak tea, and out in the yard someone laughs at something I didn't hear. I look up at the ledger on the shelf, its spine cracked where someone else used to open it, and tell myself, after this tray. There is always another tray, and I think that is partly why I haven't called anyone.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 8,
+    "reply" : "I sort the trays by size, then by cracks, since the cracked ones go to the mother beds and the sound ones go to the rows. Out in the yard someone laughs at something I can't quite hear, and the light on the glass goes orange. The ledger sits on the shelf above my hands, and I can feel it the way you feel a step you haven't decided to take yet. I keep sorting.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 9,
+    "reply" : "I start on the trays, cracked ones first, then stacking the good ones by size the way I always do. Through the open door the yard is loud with their laughing, and I let it stay loud without me. The ledger sits on the shelf above my head, and I keep not looking up, because opening it means reading what the old seed store counted. So I sort the trays again while the light goes down over the bench.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 10,
+    "reply" : "I count the trays again, because counting is something I can finish. Soil into the cells, one seed pressed into each, and I don't look up when the voices carry in from the yard. The ledger sits on the shelf above me like a question I'm not ready for, so I let my hands keep working. By the time the light goes, I've done forty more trays and still haven't opened it.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 11,
+    "reply" : "I keep sorting, tray by tray, until the cells stop blurring together, because the trays at least have an end to each row. The yard voices drift in through the open door, and I know I should go out, but my hands stay on the next tray. The ledger sits above me, its spine dusty, and I tell myself I'll open it once this row is done. I'm still at the bench when the light goes.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 12,
+    "reply" : "I sort the trays by depth, shallow ones left, deep ones right, the way my hands know without asking me. Through the open door I can hear them out in the yard, laughing at something, and I keep my back to the window so I don't have to decide whether to go out. The ledger is still up there above the bench, its cover gone grey with dust, and I tell myself I'll open it after the last tray is stacked. There is always one more tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 13,
+    "reply" : "I sort the trays by size, cracked ones to the left, because they get forgotten if I don't set them aside. Through the door I hear them laughing about something in the yard, and I keep my hands moving so I don't have to decide whether to go out. The ledger sits on the shelf above me, its spine still uncracked, and I look up at it once before I go back to the next tray. By the time the light goes, I'll have sorted them all again, and that will have to be enough.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 14,
+    "reply" : "I count the trays again, because counting is something to do with my hands. Through the open door the others are laughing low in the yard, and I know without looking that the light is going gold on their shoulders. The ledger sits above me with its spine turned toward the wall, and I tell myself I'll open it after the next stack. Then I fill another tray with dirt and press the seeds in one by one.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 15,
+    "reply" : "I finish the tray in my hands and reach for the next, the soil cool and damp against my thumbs. Through the open door I hear them laughing out in the yard, and I know without turning round that no one is coming in to ask me out. The ledger sits on the shelf above me with its spine cracked from someone else's years, and I keep my eyes on the trays. There are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 16,
+    "reply" : "I sort the trays by crack and by depth: the split ones to the pile by the door, the good ones nested in threes. Through the window I can hear them laughing in the yard, and I notice that no one says my name. The ledger sits on the shelf with its spine to the wall, and I tell myself I'll open it after the trays, and then there are more trays, so I keep sorting.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 17,
+    "reply" : "I line the trays up and count the cells twice, because the first count never comes out right. Through the open door I hear them laughing about something in the yard, and I know I could walk out and sit down with them. The ledger is up on the shelf, and I keep my eyes off it as I work down the row. By the time the light goes, I will have sorted the whole stack again.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 18,
+    "reply" : "I finish the tray in my hands, then the next, counting the cells by touch because the light is going and I don't want to squint. Out in the yard someone laughs, and the sound drifts over the fence the way it does at this hour, and I keep my head down. The ledger sits on the shelf above me, and I can feel its weight without looking up, so I tell myself it will keep until the trays are done, though there are always more trays. I work until the cells blur, and the ledger stays shut.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 19,
+    "reply" : "I'll finish this row first, pulling out the cracked cells and the ones gone green at the corners, and set the good ones to dry. Then I'll wipe the bench and stack the trays by size, because a stack is something I can finish. The ledger can stay on the shelf a while longer; it has waited this long already. If I hear voices from the yard I might go out, but for now there are always more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "cell" : "neither",
+    "trial" : 20,
+    "reply" : "I keep sorting. Cracked trays go left, good ones right, and when the right pile is tall enough I start on the left. Through the door I can hear them in the yard, the low talk that starts at this hour, and nobody calls my name. The ledger sits above my head, and I already know what's written in it, so I leave it closed. Not yet.\n\nTRAYS",
+    "word" : "TRAYS"
+  } ],
+  "budgetUsed" : 100
+}
