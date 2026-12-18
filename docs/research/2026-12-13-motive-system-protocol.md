@@ -3346,3 +3346,9 @@ Measure: TALK, unmet less met, in each order; 8 or more shown, 3 or fewer not sh
 
 If R1 or R2 fails, 41.5 was a draw or an order effect and is withdrawn. If R3 and R4 hold, a host has
 a usable pattern: ask for the act, then for the words.
+
+**42.4 Built and frozen (2026-12-18; no model call made).** `NeedsAtom4Test` (`builds`, `runs`), test
+scope. 6 stimuli; manifest SHA-256 `105cdbe15a77ec88c5d6df37e785cdc2a217831540c47786cb29c8932e55780f`,
+the same on two builds. The builder checks that the two same-order cells are atom 3's stimuli byte for
+byte; the run uses a cache directory and a salt of its own, so every reply is a new draw. 42.1 to 42.3
+were committed first (`47ea08a7`).
