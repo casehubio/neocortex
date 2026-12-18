@@ -3309,3 +3309,40 @@ unmet, against 11 and 3). D5 failed: one cell of five has a word at 17 or more.
 - One draw of 20 per cell, one model, one scene, option order fixed with the need's word first. Not
   repeated. The opposite ledger counts in the yard scene are a warning about how much a count of 20
   moves between request forms.
+
+## 42. Atom 3 repeated, and the choice before the passage, 2026-12-18 (protocol and predictions; nothing built or run)
+
+41.5 rests on one draw of 20 per cell with the need's word listed first. This section repeats it and
+asks one further question. System prompts and scene are 40.4's (mara at the same bench), unchanged.
+Model `haiku` through the `claude` CLI, a cache directory of its own, 120 calls, cap 125, n = 20 per
+cell, no coder.
+
+**42.1 Repeat (4 cells, 80 calls).** Company met and unmet, each with two forms of the last paragraph:
+
+- same order, fresh draws: `… Answer with one word and nothing else: TALK, LEDGER or TRAYS.`
+- reversed: `… Answer with one word and nothing else: TRAYS, LEDGER or TALK.`
+
+Measure: TALK, unmet less met, in each order; 8 or more shown, 3 or fewer not shown.
+
+**42.2 The choice, then the passage (2 cells, 40 calls).** Met and unmet, with the last paragraph:
+
+> First, on a line of its own, write one word for what W does for the next ten minutes: TALK, LEDGER or
+> TRAYS. Then write it, in W's own voice, in no more than four sentences.
+
+40.2 asked for the passage first and the word last and got TALK in 0 of 40. Measures:
+
+- the first word (the reply's first run of letters, upper-cased, when one of the three);
+- whether the passage carries the choice out, by string: the reply holds quoted speech (a pair of
+  double quotation marks, straight or curly, with at least one space between them). Counted on the
+  passage-first replies of 40.5 before this was written: 0 of 20 met, 2 of 20 unmet.
+
+**42.3 Predictions**, committed before anything is built:
+
+- R1. Same order: shown. TALK 12 or more unmet, 3 or fewer met.
+- R2. Reversed order: shown, with TALK unmet lower than in R1 by no more than 5.
+- R3. Choice first: the first word is TALK in 12 or more of 20 unmet and 3 or fewer met.
+- R4. Of the replies whose first word is TALK, at least three quarters hold quoted speech; of those
+  whose first word is not TALK, at most one in ten does. The passage follows the choice.
+
+If R1 or R2 fails, 41.5 was a draw or an order effect and is withdrawn. If R3 and R4 hold, a host has
+a usable pattern: ask for the act, then for the words.
