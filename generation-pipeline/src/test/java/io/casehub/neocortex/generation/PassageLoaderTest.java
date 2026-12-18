@@ -34,7 +34,7 @@ class PassageLoaderTest {
         var passages = PassageLoader.load(
                 getClass().getResourceAsStream("/darwin-passages.json"));
 
-        assertThat(passages).hasSize(10);
+        assertThat(passages).hasSize(26);
         assertThat(passages.get(0).text()).startsWith("Charles Robert Darwin");
     }
 
