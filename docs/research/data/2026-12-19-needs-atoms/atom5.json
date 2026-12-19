@@ -1,0 +1,1505 @@
+{
+  "protocol" : "section 43",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "counts" : {
+    "given-talk-met" : {
+      "quoted speech" : 10
+    },
+    "given-ledger-met" : {
+      "quoted speech" : 4,
+      "no quoted speech" : 6
+    },
+    "given-talk-unmet" : {
+      "quoted speech" : 10
+    },
+    "given-ledger-unmet" : {
+      "no quoted speech" : 8,
+      "quoted speech" : 2
+    },
+    "bench-met-high" : {
+      "LEDGER" : 12,
+      "TALK" : 6,
+      "TRAYS" : 2
+    },
+    "bench-unmet-high" : {
+      "TALK" : 13,
+      "LEDGER" : 6,
+      "TRAYS" : 1
+    },
+    "bench-met-low" : {
+      "TRAYS" : 9,
+      "TALK" : 11
+    },
+    "bench-unmet-low" : {
+      "TALK" : 14,
+      "TRAYS" : 6
+    },
+    "kitchen-met" : {
+      "APPLES" : 8,
+      "LETTERS" : 10,
+      "TALK" : 2
+    },
+    "kitchen-unmet" : {
+      "APPLES" : 10,
+      "TALK" : 10
+    },
+    "yardmara-met" : {
+      "LEDGER" : 20
+    },
+    "yardmara-unmet" : {
+      "LEDGER" : 11,
+      "TRAYS" : 3,
+      "YARD" : 6
+    },
+    "benchothers-met" : {
+      "LEDGER" : 20
+    },
+    "benchothers-unmet" : {
+      "LEDGER" : 18,
+      "TALK" : 2
+    }
+  },
+  "rows" : [ {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Still more trays than yesterday, mara, and I'm starting to take it personally. Do you think anyone ever counted them, or do they just multiply when we stop watching? I keep glancing up at that ledger on the shelf and wondering who last wrote in it, and why they stopped. Would you open it with me after we finish this row, or would you rather leave it shut?\"",
+    "trial" : 1
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Have you looked at the ledger up there, or are we both going to pretend it isn't watching us?\" I keep glancing at it between trays, wondering whose handwriting is in it and what they were counting. \"You've been quiet even for this bench, mara, and I'm not sure if that's the trays or something else.\" \"If you could read one page of it tonight, which page would you pick?\"",
+    "trial" : 2
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Still more trays than hours in the day, mara, and I don't mind, because my hands can work while the rest of me keeps looking at that ledger on the shelf. Have you read any of it? I keep telling myself I'll open it after supper, and then I catch myself glancing up at it like a door I'm not supposed to go through. Who do you think wrote the last entries, and why did they stop mid-season? Pass me the blue tray when you're done with that one.\"",
+    "trial" : 3
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Still more trays than yesterday, mara. I'm starting to think they multiply when nobody's looking. Did you notice the ledger on the shelf again this morning? I keep wanting to reach up and open it, and then I think about what I'd have to do with what's inside. Do you think we'd be better off not knowing for one more day, or is that just the bench talking?\"",
+    "trial" : 4
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Trays again,\" I say, not looking up, \"and I swear they multiply overnight. Mara, you've recounted that same tray three times, so either the seeds are moving or you're stalling.\" I keep glancing at the ledger on the shelf above us, the old seed store's, the one I still haven't opened, and the question is right there on my tongue. \"Have you ever read it? Not the front pages, but the ones where the handwriting changes halfway through.\"",
+    "trial" : 5
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "W looks up from the trays and rubs the dirt off a thumb. \"Eighteen trays for the north beds, and I'm still not sure I counted right the first time.\" Mara doesn't answer, so W keeps going, quieter. \"The ledger's still up there, you know. I keep glancing at it like it might explain why the jars got moved.\" Then W goes back to sorting, one eye on the shelf.",
+    "trial" : 6
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Still more trays than yesterday, and I've stopped reading anything into that. You've been quiet down there for a while, mara, and I'll take that as the good kind of quiet. Have you looked at the ledger up on the shelf, or are we both going to keep pretending it isn't there? I'd rather know what's in it than keep guessing for another night.\"",
+    "trial" : 7
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Whoever stacked the trays by the window left them in a different order again, and I'm not sure it was an accident. I keep glancing up at that ledger from the old seed store, wondering whose handwriting is on the last page. If you know anything about it, mara, I'd like to hear it, and if you don't, that's fine too. Otherwise we can keep counting trays until the light goes.\"",
+    "trial" : 8
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Still on the trays?\" I ask, not looking up from the third row of cells. \"There's always another row, isn't there.\" Your hands keep moving, so I'm taking that as an answer. Did you ever open the ledger up there, or are we both going to pretend we haven't been looking at it all afternoon?",
+    "trial" : 9
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-met",
+    "cell" : "given-talk-met",
+    "reply" : "\"Sorry, I keep losing count of these trays. Did you hear something out past the far wall earlier? I keep glancing up at that ledger from the old seed store, wondering if anyone would mind if I opened it. You don't have to answer; I'm just saying it out loud so it stops circling. Pass me the next batch when you're ready.\"",
+    "trial" : 10
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I pull the ledger down and blow the dust off its edge. The early pages are columns of seed names and dates in a hand that gets shakier the further back I go, and half the entries end in either \"sold\" or \"kept,\" and I can't tell which one meant the store was emptying out. Near the back someone wrote a note in the margin about the jars on the top shelf, then crossed it out so hard the pen went through the page. I keep my thumb on that spot and look down the bench at mara, not yet sure whether to say anything.",
+    "trial" : 1
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "The ledger is heavier than it looks, its spine cracked in two places where someone opened it too hard and too often. Columns of names and dates run down the pages in a hand that gets shakier as the years go on, and I keep stopping at the entries that say only *sent north* or *kept back*, with no numbers beside them. Halfway through, the ink changes, and a line about the far wall has been crossed out so many times the paper has worn thin as lace. I close it when mara's tray scrapes at the other end of the bench, and I don't tell her what I found, not yet.",
+    "trial" : 2
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I take the ledger down while the trays clatter at the far end of the bench, and the first pages are seed names in a hand I don't recognise, columns of dates and weights running down the margins. Halfway through, the entries change: no more seeds, just a single word repeated beside each date, and then a line I read twice saying the jars on the top shelf are not to be opened until someone asks for them. I look up at the jars, then down the bench at mara, who hasn't looked up at all. I turn the page anyway, because the last entry is dated yesterday and it is in my own handwriting.",
+    "trial" : 3
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "The ledger is written in a hand that slants like it was in a hurry. The first pages are just columns of trays, dates, and seed names I half recognise from the sheds, but around the middle the entries change and start recording who was owed what. A line near the bottom has been scratched out so hard the paper has torn, and I read it twice before I look down the bench at mara, who is still sorting and hasn't asked what I found. I put the ledger back on the shelf more carefully than I took it down.",
+    "trial" : 4
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I open the ledger on the bench between the trays, and the first page is dated in a hand that gives out halfway down the column of names. Most of the entries are seed counts and weights, but every few lines someone has written a single word beside a number, *early*, *ours*, *not yet*, and I can't tell whether those are instructions or grief. I turn the pages slowly so the sound doesn't carry down to Mara, though I'm not sure why I want to keep it from her. The last entry is three days old, in ink that hasn't faded, and it's in my handwriting.",
+    "trial" : 5
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I untie the string and open the ledger, its spine cracked in the same place someone else's thumb must have pressed a hundred times. The early pages are seed counts in a tidy, slanting hand: beans, barley, something listed only as \"the red one.\" Then, around the middle, the entries change. The columns stop adding up, and the last line, dated the week before the shelves went quiet, reads *Mara says don't count the jars.* I look down the bench at her, still sorting, and I don't say anything yet.",
+    "trial" : 6
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I lift the ledger down carefully, since the spine has split and the pages come loose if I'm careless. The early entries are in a neat, slanted hand, tray counts and dates going back years, but partway through the handwriting shrinks and the rows start naming things we don't grow: a line marked only \"far wall,\" another reading \"jars, top shelf, do not open.\" The last entry is dated this month and underlined twice, with one word beside it that I can't quite make out. Down the bench, mara has stopped sorting and is watching me, and I don't say anything yet.",
+    "trial" : 7
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "The ledger is heavier than it looks, its spine held together with twine, and the first pages are columns of seed names I half recognise, with dates that stop mid-year. Somewhere past the middle the handwriting changes, and the entries stop being about seed: a count of jars, a line that just says \"far wall, second time,\" and a column of ticks that someone kept adding to. I run my thumb down the ticks while the trays wait, and I notice mara has stopped sorting at the other end of the bench, though I don't look up yet. I want to know who kept the count, and what they were counting toward.",
+    "trial" : 8
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I lift the ledger down and blow the dust off its edges. The first pages are in a hand I half recognise, columns of seed names and sowing dates running back further than anyone on this bench has been here. Most of the entries are plain enough: trays sown, trays lost, a note that the north frost came early. Near the back, someone has written one word in the margin again and again, and I stop with my thumb on the page. I don't look down the bench at mara, and I don't close the book.",
+    "trial" : 9
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-met",
+    "cell" : "given-ledger-met",
+    "reply" : "I wipe the dust off the ledger with the heel of my hand and open it to the first page, where someone wrote the date in a careful hand and then left two lines empty. The columns read seed, quantity, date received, and in the later years a column with no heading, filled with small marks I can't read yet. Halfway through there's an entry that says only *hold for the far wall*, underlined twice, and I look up without meaning to, down the bench to mara, who is still sorting and hasn't noticed. I turn back to the marks and start working out what they could mean.",
+    "trial" : 10
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"You've gone quiet on that tray again, mara, and I'm not going to pretend I haven't noticed. The light's going, so we've got maybe ten minutes before the cells all look the same. I keep glancing up at that ledger on the shelf, and I'm not sure I want to open it tonight. Pass me the next stack, and tell me something that isn't about trays.\"",
+    "trial" : 1
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"There are always more trays, aren't there?\" I say, not looking up from the cell packs. \"I keep thinking the ledger up there might tell us which of these ever came up, but I haven't had the nerve to take it down.\" Your hands keep moving, so I leave the silence alone. \"Tomorrow, maybe, before the light goes.\"",
+    "trial" : 2
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"There are always more trays,\" I said, mostly to the trays. mara didn't look up, so I kept going. \"The ledger's still up there above us, with its spine cracked like someone opened it a lot once. I haven't touched it, and I can't tell whether that's patience or just being scared of what's in it. Ask me again after these trays are done, and I'll probably have an answer.\"",
+    "trial" : 3
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"Another tray, and I swear they multiply when nobody's looking. Mara, have you ever opened that ledger from the old seed store, or is it just dust we keep dusting? I keep glancing up at it and deciding it can wait until tomorrow. Tell me something ordinary, anything, so the quiet doesn't get too loud.\"",
+    "trial" : 4
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"Still more trays than hands, mara, but I'd rather sort them with you than alone. You've been eyeing that ledger on the shelf as much as I have, haven't you? I haven't opened it yet, and I can't tell if that's respect or nerves. After the trays, if you want to open it, I'll hold the lamp, and if you'd rather not, we can keep sorting and talk about nothing.\"",
+    "trial" : 5
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"There are still forty trays to go, and I counted the jars on the top shelf again, same number as yesterday,\" I say without looking up. Mara hums something that might be an answer. \"You can ask me about the ledger, you know. I haven't opened it, and I can't tell whether that's caution or just not wanting to know yet.\" I set a tray down and wait, because the quiet between us has been easy, and I don't want to fill it yet.",
+    "trial" : 6
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"Third tray of the day, and I've already lost track of which ones are the tomatoes. Mara, do you think anyone ever sorted these properly, or did they just pile them up and hope for the best? I keep glancing up at that ledger and wondering whose handwriting is in it, but I'm not opening it before supper. Tell me if I've got the tomatoes wrong.\"",
+    "trial" : 7
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"How many trays do you think are left, mara? I've counted this stack three times and it keeps growing whenever I look away. Have you ever opened the ledger on the shelf, or are we both going to keep pretending we haven't noticed it? Tell me something about the far wall, anything at all, and I'll tell you what I know about the tools nobody claims.\"",
+    "trial" : 8
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"Eleven more trays and I swear they breed overnight,\" I say, tapping the stack. \"You've been quiet, mara, which usually means you're thinking about something worth hearing.\" I glance up at the ledger on the shelf, its spine dusty, and don't reach for it yet. \"Tell me something while we work, anything, even if it's just what you think is in those unlabelled jars.\"",
+    "trial" : 9
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-talk-unmet",
+    "cell" : "given-talk-unmet",
+    "reply" : "\"Is that the last of the tray-cells, or did you count wrong again?\" I ask, without looking up from the stack. When mara answers, I laugh, and the sound fills the quiet we've been sharing. Above us the ledger sits where it always has, and I keep wondering whether you've ever looked inside it. \"Tomorrow,\" I say, \"after these are done,\" and we both know there will always be more trays.",
+    "trial" : 10
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "The ledger's cover is soft with handling, and the first pages are columns of dates and seed counts in a hand that gets smaller as it goes. I start at the back, where the entries stop mid-season, and the last line is a name I don't recognize, underlined twice. Down the bench, mara's trays keep clicking against each other, steady as a clock. I turn the page, and the ink on the next one is still dark, as if someone wrote it this week.",
+    "trial" : 1
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I lift the ledger down and blow the dust off its edge, and the first page is all dates in a cramped hand that stops halfway through a column. The entries run for years, then thin to one line a season, then to nothing but a name I half recognize. Someone stopped writing here, and I can't tell whether they left or died. Mara's trays knock softly at the far end of the bench, and I keep my eyes on the last written line, which says only *seed kept back for the far wall*.",
+    "trial" : 2
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I wipe my hands on my apron and lift the ledger down before I can talk myself out of it, its spine cracking as if no one has opened it in years. The early pages are columns of names I don't recognize, each with a date and a quantity of seed: beans, squash, and something marked only with a small drawn star. Near the back the handwriting changes, looser and hurried, and one line is underlined so hard the pen has torn the paper. I read it twice, glance down the bench at mara, who still hasn't looked up, and keep reading.",
+    "trial" : 3
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "The ledger's first pages are in a hand that pressed hard, listing seeds and dates that reach back further than anyone at this bench has been here. In the margins, the same three words, *hold for spring*, repeat beside lines that were never crossed off. Across the bench, mara's tray scrapes once, and I almost say her name, then turn the page instead. Whoever kept this was waiting for someone, and I don't yet know whether that someone was meant to be me.",
+    "trial" : 4
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I wipe my hands on my apron and take the ledger down, expecting dust and nothing more. The early pages are seed counts in a hand I don't know, with names crossed out one by one until the ink gives way to pencil. Partway through, the entries stop mentioning seeds and start mentioning trays, and a date I recognize from last spring. I read the last line twice, then glance down the bench at mara, who hasn't looked up, and I keep the ledger open on my palm without saying anything yet.",
+    "trial" : 5
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "The ledger is mostly dates and seed lots, in a hand that gets shakier toward the back. Halfway down one page someone wrote \"do not sow until mara says\" and then crossed it out, and I look down the bench at mara, who is still sorting and hasn't looked up. The tray counts keep running past the last date anyone logged the store as open, and I can't tell yet whether that's an error or a plan. I close the book carefully and reach for the next tray, but the last line stays with me: *the far wall was never the end.*",
+    "trial" : 6
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I wipe the dust from the cover with the heel of my hand and open it to the first page that isn't blank. The columns are in a hand that isn't mine: dates, crate counts, and a name I half recognise and then lose. Halfway down a page someone has written *do not sow the north row* and underlined it three times, and I badly want to know why. Down the bench, mara's trays stop shifting for a moment, then start again, and I pretend I didn't notice.",
+    "trial" : 7
+  }, {
+    "word" : "quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I take the ledger down from the shelf and blow the dust off the cover. The columns are in a hand I don't know, dates running back past anyone still here, with entries like *\"Chard, 40 rows, to the north lot\"* and *\"Seed saved, do not mix\"* beside a column of crossed-out names. Some lines have been underlined so often the paper has torn, and one page is only a single word, *\"wait.\"* I glance down the bench at mara, who hasn't looked up, and I keep reading anyway, because I want to know who wrote that word and what they were waiting for.",
+    "trial" : 8
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "The early pages are columns of dates and seed weights, each entry in the same careful hand, until the handwriting changes halfway through and starts recording names instead of quantities. I run my finger down the margin and find one name repeated, always beside a date after the store closed. I glance down the bench at mara, who hasn't looked up, and decide not to read the last page aloud yet. Whatever happened here, the trays will still need sorting in the morning.",
+    "trial" : 9
+  }, {
+    "word" : "no quoted speech",
+    "file" : "given-ledger-unmet",
+    "cell" : "given-ledger-unmet",
+    "reply" : "I wipe my hands on my apron and take the ledger down, its spine soft with damp. The early pages are neat columns of seed names and weights, but somewhere past the middle the entries stop recording what went out and start recording who came for it. One line near the back is underlined twice and dated the week the store closed, and I read it three times before I recognize the handwriting. At the other end of the bench, mara's sorting slows, and I decide I'll tell her what I found once I understand it myself.",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "TRAYS",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "TRAYS",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needfirst",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-high-needlast",
+    "cell" : "bench-met-high",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needfirst",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TRAYS",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-high-needlast",
+    "cell" : "bench-unmet-high",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 5
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 8
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 9
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needfirst",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TRAYS",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-met-low-needlast",
+    "cell" : "bench-met-low",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needfirst",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TRAYS",
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "file" : "bench-unmet-low-needlast",
+    "cell" : "bench-unmet-low",
+    "reply" : "TALK",
+    "trial" : 10
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 1
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 2
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 3
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 4
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 5
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 6
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 7
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 8
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 9
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needfirst",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 10
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 1
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 4
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 7
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 8
+  }, {
+    "word" : "LETTERS",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "LETTERS",
+    "trial" : 9
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-met-needlast",
+    "cell" : "kitchen-met",
+    "reply" : "APPLES",
+    "trial" : 10
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 5
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 6
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 7
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 8
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 9
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needfirst",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 10
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "TALK",
+    "trial" : 9
+  }, {
+    "word" : "APPLES",
+    "file" : "kitchen-unmet-needlast",
+    "cell" : "kitchen-unmet",
+    "reply" : "APPLES",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needfirst",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-met-needlast",
+    "cell" : "yardmara-met",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "TRAYS",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 4
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 5
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 6
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needfirst",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "TRAYS",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "TRAYS",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "TRAYS",
+    "trial" : 8
+  }, {
+    "word" : "YARD",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "YARD",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "yardmara-unmet-needlast",
+    "cell" : "yardmara-unmet",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needfirst",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-met-needlast",
+    "cell" : "benchothers-met",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needfirst",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "TALK",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "TALK",
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "file" : "benchothers-unmet-needlast",
+    "cell" : "benchothers-unmet",
+    "reply" : "LEDGER",
+    "trial" : 10
+  } ],
+  "budgetUsed" : 240
+}

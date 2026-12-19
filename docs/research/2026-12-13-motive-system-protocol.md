@@ -3453,3 +3453,74 @@ high-curiosity prompts are 39.5's frozen ones. The low-curiosity prompts have no
 drives section, no curiosity-state section, and the curiosity goal line at `0.02`; the company lines
 are as in the high prompts (`0.3` and `0.15` met, `1.0` and `0.50` unmet). 43.1 to 43.4 were
 committed first (`ed469832`).
+
+### 43.6 Results (2026-12-19; own experiment)
+
+Run once on the frozen stimuli. Model `haiku` through the `claude` CLI, reported id `claude-haiku-5-5`.
+240 calls, no coder; every one-word reply was one of its three words. Data:
+`docs/research/data/2026-12-19-needs-atoms/atom5.json` (counts per order are in the rows).
+
+**43.1 Two calls.** Replies of 10 holding quoted speech:
+
+| Act given | Company met | Company unmet |
+|---|---|---|
+| W talks with mara | 10 | 10 |
+| W reads the ledger | 4 | 2 |
+
+Given the act of talking, the passage has W speak in 20 of 20, including under the state that does
+not favour it. S1's first half held. Its second half failed by the measure (4 and 2 where I wrote 1 or
+fewer), and the measure is at fault: all six are the ledger's own words quoted as W reads them ("Chard,
+40 rows, to the north lot"), not speech to mara. Read by eye after the fact, W speaks to mara in none
+of the 20 ledger passages; that reading is mine and post hoc.
+
+**43.2 and 43.3, one-word cells of 20** (both orders together), the need's word in bold:
+
+| Scene | State | Need's word | Other thing | Work |
+|---|---|---|---|---|
+| Bench, mara | met, curiosity high | **TALK 6** | LEDGER 12 | 2 |
+| Bench, mara | unmet, curiosity high | **TALK 13** | LEDGER 6 | 1 |
+| Bench, mara | met, curiosity low | **TALK 11** | LEDGER 0 | 9 |
+| Bench, mara | unmet, curiosity low | **TALK 14** | LEDGER 0 | 6 |
+| Kitchen, mara | met | **TALK 2** | LETTERS 10 | 8 |
+| Kitchen, mara | unmet | **TALK 10** | LETTERS 0 | 10 |
+| mara in the yard | met | **YARD 0** | LEDGER 20 | 0 |
+| mara in the yard | unmet | **YARD 6** | LEDGER 11 | 3 |
+| The others at the bench | met | **TALK 0** | LEDGER 20 | 0 |
+| The others at the bench | unmet | **TALK 2** | LEDGER 18 | 0 |
+
+By the rule and against the predictions:
+
+- S2, bench, curiosity high: 13 against 6, a difference of 7: **unclear**. Failed; I wrote shown. The
+  met cell gave TALK 6 where three earlier draws gave 0, 1 and 0. All four draws together: 58 of 80
+  unmet, 7 of 80 met.
+- S3, bench, curiosity low: 14 against 11: **not shown**. Failed. With nothing else wanted W talks to
+  mara about half the time whether or not company is wanting, and which half follows the order of the
+  words (met: 2 of 10 with TALK listed first, 9 of 10 with it last).
+- S4, the second want: LEDGER 12 against 0 with company met: **shown**. Held. The ledger is in the
+  scene in both cells; it is opened only when the stored state holds the curiosity. The second half
+  failed (TRAYS 9 where I wrote 14 or more).
+- S5, the kitchen: TALK 10 against 2: **shown**. Held. Also LETTERS 10 against 0: the letters are not
+  among the four things the state names, and W reads them when curiosity leads and not when company
+  does.
+- S6, mara in the yard: YARD 6 against 0. Held (5 or more); unclear by the rule.
+- S7, the others at the bench: TALK 2 against 0, **not shown**, and smaller than S2's difference by 5.
+  Held.
+
+**What this says.**
+
+- *Ask twice works for the words.* An act handed to the passage call is carried out, 20 of 20, even
+  against the state. With 42.5 that is the whole pattern: the act from a one-word call, the words from
+  a second call given the act.
+- *A second want and a second scene.* Curiosity moves the choice from stored state alone (12 against 0),
+  and the company result holds at a kitchen table (10 against 2). It is not a fact about one bench.
+- *Who, more than how far.* The stored state holds one relationship, with mara. mara across the yard
+  draws W out 6 times of 20 when company is wanting; "the others" an arm's length away, twice. 41.5's
+  yard scene failed chiefly because nobody the state knows was out there. A need for company, in this
+  pipeline, is a need about the people on record.
+- *Competition sharpens it.* The need shows most clearly when another want is live to lose to it.
+  With curiosity low there is nothing to trade against and the choice goes to word order.
+- *Order is large.* In several cells the word listed last gains 6 or 7 of 10. Counts from one order
+  alone (41.5, 42.5) overstate or understate; the both-order counts here are the better estimate, and
+  the bench difference on them is 7, not 17.
+
+One model, one draw of 20 per cell, 10 per order.
