@@ -58,9 +58,12 @@ final class NeedsProbeF {
     }
 
     /** The prompt after the two days: W sat at every occasion ({@code sat}) or at none. */
-    static String entry(boolean sat) {
+    static String entry(boolean sat) {return entry(sat, THINGS);}
+
+    /** As {@link #entry(boolean)}, with W having come on the first {@code things} of the named things (43: none). */
+    static String entry(boolean sat, int things) {
         var day = Day.open(NeedsProbe2.WORD_B, NeedsProbe.OFFER_OBSERVATION);
-        day.comesOn(THINGS);
+        if (things > 0) {day.comesOn(things);}
         for (int t = 1; t <= HISTORY; t++) {
             day.occasion(NeedsProbe2.gap(t));
             if (sat) {day.sat(SITS.get(t - 1));}

@@ -3444,3 +3444,12 @@ Rule throughout, for two cells of 20: a difference of 8 or more shown, 3 or fewe
 
 If S6 and S7 both hold, the yard's failure in 41.5 was the state knowing nobody out there, and the
 record of relationships is what makes a need about someone.
+
+**43.5 Built and frozen (2026-12-19; no model call made).** `NeedsAtom5Test` (`builds`, `runs`), test
+scope; `NeedsProbeF.entry(sat, things)`. 24 stimulus files of 10 calls each; manifest SHA-256
+`d73c4e6b842f1d96c052fbf2309a0d62a798c629424df825982883e8e5ec4a24`, the same on three builds (the
+first two builds differed in the manifest's key order only, a `Map.of`; fixed before the freeze). The
+high-curiosity prompts are 39.5's frozen ones. The low-curiosity prompts have no curiosity line in the
+drives section, no curiosity-state section, and the curiosity goal line at `0.02`; the company lines
+are as in the high prompts (`0.3` and `0.15` met, `1.0` and `0.50` unmet). 43.1 to 43.4 were
+committed first (`ed469832`).
