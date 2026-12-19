@@ -3,7 +3,7 @@ package io.casehub.neocortex.cognition.flow;
 import io.casehub.neocortex.cognition.core.CognitionConfig;
 import io.casehub.neocortex.cognition.core.CognitionTestAccess;
 import io.casehub.neocortex.cognition.journal.CognitiveEntry;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
+import io.casehub.neocortex.cognition.psyche.Psyche;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.memory.mood.MoodEvents;
@@ -108,7 +108,7 @@ class MoodHistoryOncePerStepTest {
         var h = new FlowHost(path, CognitionConfig.all());
         for (int i = 0; i < 40; i++) {insult(h, i, Duration.ofMinutes(1));}
         var lastWritten = last(moodHistory(h));
-        var world = CognitiveWorld.of(h.core, TENANT).with("cbr", h.cbr).agents(AVA).clock(h.clock);
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents(AVA).clock(h.clock);
         var saved = world.capture();
         var savedAgent = h.core.snapshot(AVA, TENANT);
         assertThat(savedAgent.core()).isNotNull();

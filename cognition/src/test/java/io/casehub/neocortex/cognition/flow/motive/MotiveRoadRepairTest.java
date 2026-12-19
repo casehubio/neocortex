@@ -13,8 +13,8 @@ import io.casehub.neocortex.cognition.goal.DriveGoalProposal;
 import io.casehub.neocortex.cognition.goal.GoalProposalConfig;
 import io.casehub.neocortex.cognition.mentalmodel.CueType;
 import io.casehub.neocortex.cognition.mentalmodel.MentalStateSignal;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
-import io.casehub.neocortex.cognition.world.WorldJson;
+import io.casehub.neocortex.cognition.psyche.Psyche;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -445,8 +445,8 @@ class MotiveRoadRepairTest {
 
     // ------------------------------------------------------------------ Q5: save, restore, fork (one corner)
 
-    static CognitiveWorld world(Host host) {
-        return CognitiveWorld.of(host.h().core, TENANT).with("cbr", host.h().cbr).agents("W").clock(host.h().clock);
+    static Psyche world(Host host) {
+        return Psyche.of(host.h().core, TENANT).with("cbr", host.h().cbr).agents("W").clock(host.h().clock);
     }
 
     static String sig(Tick7b t) {
@@ -457,9 +457,9 @@ class MotiveRoadRepairTest {
         var a = open(want, word, repair, FlowHost.Path.FACTORY);
         for (int k = 1; k <= 5; k++) {tick(a, k);}
         var save = world(a).capture();
-        String json = WorldJson.write(save);
+        String json = PsycheJson.write(save);
         var restored = open(want, word, repair, FlowHost.Path.FACTORY);
-        world(restored).restore(WorldJson.read(json));
+        world(restored).restore(PsycheJson.read(json));
         var fork = open(want, word, repair, FlowHost.Path.FACTORY);
         world(fork).restore(save);
         String tag = "Q5 " + want + " " + repair + " " + word;

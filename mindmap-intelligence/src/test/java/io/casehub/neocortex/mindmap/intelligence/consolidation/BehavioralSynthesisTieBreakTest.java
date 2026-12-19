@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * attractor it crystallises into. When two inputs tie, the choice must not depend on the iteration order
  * of the activation map: the phase holds the activations in {@code Map.copyOf}, whose iteration order is
  * randomised per JVM, so a tie broken by iteration order made the same scripted world consolidate
- * differently from one JVM to the next (cognition-longitudinal's WorldSavePointTest digest).
+ * differently from one JVM to the next (cognition-longitudinal's PsycheSavePointTest digest).
  */
 class BehavioralSynthesisTieBreakTest {
 

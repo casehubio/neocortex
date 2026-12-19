@@ -6,8 +6,8 @@ import io.casehub.neocortex.cognition.core.CapabilityStatus;
 import io.casehub.neocortex.cognition.core.CognitionConfig;
 import io.casehub.neocortex.cognition.prompt.CognitionPromptRenderer;
 import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
-import io.casehub.neocortex.cognition.world.WorldJson;
+import io.casehub.neocortex.cognition.psyche.Psyche;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.social.inference.SocialEvent;
 import org.junit.jupiter.api.DynamicContainer;
@@ -172,14 +172,14 @@ class PipelineFlowTest {
         }
 
         // Save point, three more ticks, restore, the same three ticks: the continuation must match.
-        var world = CognitiveWorld.of(core, TENANT).with("cbr", h.cbr).agents(AVA, BEN).clock(h.clock);
+        var world = Psyche.of(core, TENANT).with("cbr", h.cbr).agents(AVA, BEN).clock(h.clock);
         var saved = world.capture();
         seen.put("notCaptured", saved.notCaptured());
         continuation(h);
-        var first = WorldJson.canonical(world.capture());
+        var first = PsycheJson.canonical(world.capture());
         world.restore(saved);
         continuation(h);
-        var second = WorldJson.canonical(world.capture());
+        var second = PsycheJson.canonical(world.capture());
         seen.put("replayIdentical", first.equals(second));
         if (!first.equals(second)) {seen.put("replayDiff", firstDifference(first, second));}
         return h;

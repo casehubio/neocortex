@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * A CAPS engine that keeps every agent's state in memory: nothing survives a restart, and a world
- * save point ({@code CognitiveWorld}) captures and restores it exactly. It is the default engine of
+ * save point ({@code Psyche}) captures and restores it exactly. It is the default engine of
  * the cognition pipeline when the host produces none, so per-tick settlement, the regulation cascade
  * and CAPS learning run out of the box; a host that needs the state to persist produces a
  * {@link SqliteCapsEngine} (or another engine) instead. Same generation compare-and-set as

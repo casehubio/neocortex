@@ -393,7 +393,7 @@ public class CognitionDefaultBeans {
     }
 
     /**
-     * Default CAPS engine: volatile, in-process, captured by CognitiveWorld through its snapshot.
+     * Default CAPS engine: volatile, in-process, captured by Psyche through its snapshot.
      * Without an engine the CAPS settlement and regulation learning participants are dead. A host
      * with a persistent engine (caps-sqlite) displaces this. An agent's CAPS state is initialised
      * lazily from its disposition on first tick (CognitionCore).

@@ -11,7 +11,7 @@ import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Want;
 import io.casehub.neocortex.cognition.flow.motive.MotiveSeededGoalPredictionsTest.Candidate;
 import io.casehub.neocortex.cognition.goal.CognitiveGoalConfig;
 import io.casehub.neocortex.cognition.goal.GoalProposalConfig;
-import io.casehub.neocortex.cognition.world.WorldJson;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
 import io.casehub.neocortex.cognitive.index.SeededAffinity;
 import org.junit.jupiter.api.Test;
 
@@ -372,9 +372,9 @@ class MotiveOneLinePredictionsTest {
         var a = MotiveSeededGoalPredictionsTest.open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
         for (int k = 1; k <= 5; k++) {tick(a, k);}
         var save = MotiveRoadRepairTest.world(a).capture();
-        String json = WorldJson.write(save);
+        String json = PsycheJson.write(save);
         var restored = MotiveSeededGoalPredictionsTest.open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
-        MotiveRoadRepairTest.world(restored).restore(WorldJson.read(json));
+        MotiveRoadRepairTest.world(restored).restore(PsycheJson.read(json));
         var fork = MotiveSeededGoalPredictionsTest.open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
         MotiveRoadRepairTest.world(fork).restore(save);
         String tag = "L8 " + want + " " + word;

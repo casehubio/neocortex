@@ -2282,7 +2282,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
     /**
      * Names a store or tracker as part of this pipeline's world, so a world save point
-     * ({@code CognitiveWorld.of(core, tenant)}) finds it without the host listing it again. The
+     * ({@code Psyche.of(core, tenant)}) finds it without the host listing it again. The
      * builder registers the stores it was given ({@code mindmap}, {@code memory}, {@code caps}),
      * the effective defaults ({@code defaults}) and the memory hygiene it built ({@code hygiene}).
      */

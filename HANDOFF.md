@@ -29,7 +29,7 @@ Fixed @Priority(50) cross-module collision (QualityInspectionPhase → 51), @Pri
 
 ## Immediate Next Step
 
-#1381 — Rename CognitiveWorld to Psyche. Not started.
+#1381 — Rename CognitiveWorld to Psyche. In progress — code and docs renamed, build and tests pass.
 
 ## References
 
