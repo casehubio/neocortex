@@ -71,7 +71,7 @@ class DarwinGestationTest {
             SubgraphTypes.GOAL, SubgraphTypes.ACTIVITY, SubgraphTypes.PLACE, SubgraphTypes.CULTURAL);
 
 
-    private static Path resolveEngramPath() {
+    static Path resolveEngramPath() {
         var fromRoot = Path.of("biographies/darwin/engram.json");
         if (Files.exists(fromRoot)) return fromRoot;
         var fromModule = Path.of("../biographies/darwin/engram.json");

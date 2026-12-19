@@ -261,7 +261,7 @@ class DarwinFullGestationTest {
     // LLM provider wiring
     // ===========================
 
-    private static MindMapExtractor createExtractor(InMemoryMindMapStore store, String projectId) {
+    static MindMapExtractor createExtractor(InMemoryMindMapStore store, String projectId) {
         var props = new ClaudeAgentProperties() {
             @Override public Optional<String> binaryPath() { return Optional.empty(); }
             @Override public Duration defaultTimeout() { return Duration.ofMinutes(5); }
@@ -285,7 +285,7 @@ class DarwinFullGestationTest {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> Instance<T> satisfiedInstance(T value) {
+    static <T> Instance<T> satisfiedInstance(T value) {
         return new Instance<>() {
             @Override public T get() { return value; }
             @Override public boolean isUnsatisfied() { return false; }
@@ -302,7 +302,7 @@ class DarwinFullGestationTest {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> Instance<T> unsatisfiedInstance() {
+    static <T> Instance<T> unsatisfiedInstance() {
         return new Instance<>() {
             @Override public T get() { throw new IllegalStateException("unsatisfied"); }
             @Override public boolean isUnsatisfied() { return true; }
