@@ -35,7 +35,8 @@ class PassageLoaderTest {
                 getClass().getResourceAsStream("/darwin-passages.json"));
 
         assertThat(passages).hasSize(26);
-        assertThat(passages.get(0).text()).startsWith("Charles Robert Darwin");
+        assertThat(passages.get(0).text()).startsWith("Source material for cognitive extraction");
+        assertThat(passages.stream().anyMatch(p -> p.text().contains("Charles Robert Darwin"))).isTrue();
     }
 
     @Test
