@@ -1,0 +1,770 @@
+{
+  "protocol" : "section 42",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "n" : "20 replies per cell",
+  "counts" : {
+    "same-met" : {
+      "TALK" : 1,
+      "LEDGER" : 7,
+      "TRAYS" : 12,
+      "none" : 0
+    },
+    "reversed-met" : {
+      "TALK" : 0,
+      "LEDGER" : 20,
+      "TRAYS" : 0,
+      "none" : 0
+    },
+    "choicefirst-met" : {
+      "TALK" : 0,
+      "LEDGER" : 18,
+      "TRAYS" : 2,
+      "none" : 0,
+      "TALK with quoted speech" : 0,
+      "not TALK with quoted speech" : 0
+    },
+    "same-unmet" : {
+      "TALK" : 11,
+      "LEDGER" : 2,
+      "TRAYS" : 7,
+      "none" : 0
+    },
+    "reversed-unmet" : {
+      "TALK" : 17,
+      "LEDGER" : 2,
+      "TRAYS" : 1,
+      "none" : 0
+    },
+    "choicefirst-unmet" : {
+      "TALK" : 6,
+      "LEDGER" : 7,
+      "TRAYS" : 7,
+      "none" : 0,
+      "TALK with quoted speech" : 6,
+      "not TALK with quoted speech" : 0
+    }
+  },
+  "rows" : [ {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 6
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 10
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 12
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 13
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "TALK",
+    "cell" : "same-met",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 19
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-met",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 20
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 12
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 13
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 19
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-met",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 20
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI've sorted these trays three times today and they still won't stay in order, so I'm done pretending the shelf above me isn't calling. Mara's hands haven't stopped at the far end, and I don't want to be the one who breaks the quiet, but I can't leave the old seed store's ledger closed any longer. I reach up, pull it down, and the spine cracks like it hasn't been opened in years. Whatever's written inside, I'm going to find out before the lamp needs trimming.",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep finishing a tray and reaching for the next one, but my eyes keep going up to the shelf. The ledger's spine is cracked and the cover is soft from handling, though nobody's handled it lately. Mara's hands have stopped moving, and I think she's watching me look. I'll take it down now, before I talk myself out of it.",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my eyes keep drifting up to the shelf, to that ledger from the old seed store with its cracked spine and nobody's name on the cover. Ten minutes of trays can wait. Mara hasn't said anything for a while, so I wipe my hands on my apron, reach up, and pull it down. Whatever's inside has been sitting there longer than either of us has been here.",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, tray after tray, but my eyes keep going up to the shelf. Mara's hands move at the far end of the bench, and neither of us has said a word in a while. The ledger is up there with its cracked spine, and I've been wondering what the last keeper wrote in it. I'm going to reach up and open it now.",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI've sorted enough trays for one evening, and the book on the shelf has been pulling at me since we started. Mara's been quiet at the far end, and I don't think she'll mind if I reach up. I'll wipe my hands, take it down, and see what the old seed store kept track of. If there's a name in there I recognise, I'll read it to her.",
+    "quotedSpeech" : false,
+    "trial" : 5
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI finish the tray in my hands and keep glancing up at the spine on the shelf, the one with no title, just a faded date. Mara's trays knock softly at the far end, and the silence is comfortable enough that I don't need to fill it. There are always more trays, but I reach up anyway, pull the ledger down, and bring it to the bench under the lamp. The first page is in handwriting I don't recognise, and I start reading.",
+    "quotedSpeech" : false,
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my eyes keep going up to the shelf where the old seed store's ledger sits. Mara's hands move steadily at the far end, and I don't want to be the one who breaks the quiet. Still, there are always more trays, and the ledger has been up there unopened for two days. I reach up, take it down, and open it on the bench between the trays.",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting the trays, but my hand keeps drifting up to the shelf. The ledger has been sitting there since the morning, its cover soft with age, and I still don't know what the old seed store kept track of. Mara's trays knock softly against the bench at the far end, and I let the silence hold. In a minute I'll reach up and open it.",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands are slowing down, and the ledger on the shelf above keeps pulling my eyes up. Mara and I haven't said a word in a while, and I don't know if that's a problem or just how the evening is going. There are always more trays, but that book has been there since the first day, and I still don't know what's written in it. I'll reach for it now, before I talk myself out of it.",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands keep drifting to the shelf above the bench. The ledger's spine is cracked and the pages are soft from handling, though no one's written in it for years. Mara hasn't looked up, so I'll take it down while the light lasts. If I'm going to know what this place was for, I might as well start with the book that kept count.",
+    "quotedSpeech" : false,
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI finish the tray I'm on and wipe my hands, but the ledger is up there on the shelf, and I can feel it pulling at me. Mara hasn't looked up, so I reach for it quietly and take it down. The cover is swollen with damp, and the first page is written in a hand I don't recognise. I open it anyway.",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-met",
+    "reply" : "TRAYS\n\nI keep my hands on the trays. There are always more, and counting them gives my attention somewhere safe to land. The ledger is up there on the shelf and I know it's there, but I'm not reaching for it yet. Mara is at the far end, and if she wants to talk she'll start. Until then I'll finish this row and the next.",
+    "quotedSpeech" : false,
+    "trial" : 12
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands slow down each time they pass the shelf. The ledger is right there, its spine cracked and its cover gone soft at the corners. Mara hasn't looked up, so I wipe my palms on my apron and reach for it. Whatever is written in it has waited this long, and I'm not sure I can wait any longer.",
+    "quotedSpeech" : false,
+    "trial" : 13
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my eyes keep going up to the shelf where the ledger sits under the dust. Mara's hands move at the far end of the bench, and I don't say anything yet. Ten minutes, I tell myself, then I'll reach up and open it. I want to know what the old seed store wrote down before it stopped writing.",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting the trays, but my eyes keep going back to the shelf above the bench, where the old seed store's ledger sits closed. Mara's hands are steady at the far end, and the silence between us feels like it's waiting for someone to say something. Ten minutes from now I'll probably still be counting cells, but I'm going to reach up and open that book first.",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nTrays are always there, I tell myself, and they'll still be there after I've looked. I wipe my hands on my apron and reach up for the book with the cracked green cover. Mara doesn't look up, but her hands slow over the soil. I open it to the first page, and the handwriting is so careful it almost hurts to read.",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands slow over the trays, and I keep looking up at the shelf. The ledger's spine is cracked and faded, and I still haven't opened it. Mara's trays clatter at the far end of the bench, and neither of us says anything. I wipe my hands on my apron, reach up, and pull the ledger down.",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI finish the tray I'm on and wipe my hands, though there are always more trays. Mara's end of the bench has been quiet for a while, and I don't mind that. The ledger is still up on the shelf, and I keep glancing at its cracked spine. I reach up and take it down.",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-met",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands keep drifting toward the shelf. There are always more trays, and they'll still be there after I've looked. The ledger has been sitting above the bench since we got here, and I've never opened it. Tonight, with mara quiet at the far end, I'm going to take it down and see what the old seed store was keeping track of.",
+    "quotedSpeech" : false,
+    "trial" : 19
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-met",
+    "reply" : "TRAYS\n\nI keep my hands on the trays and let the count tell me where I am. Mara's end of the bench is quiet, and I don't want to fill that quiet with a question I haven't earned. The ledger is up there on the shelf, and I can feel it pulling at me, but it will still be there in ten minutes. For now I'll finish this stack, then the next one.",
+    "quotedSpeech" : false,
+    "trial" : 20
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-unmet",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "LEDGER",
+    "cell" : "same-unmet",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 12
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 13
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "TALK",
+    "cell" : "same-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 19
+  }, {
+    "word" : "TRAYS",
+    "cell" : "same-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 20
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-unmet",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "cell" : "reversed-unmet",
+    "reply" : "TRAYS",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 12
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 13
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "LEDGER",
+    "cell" : "reversed-unmet",
+    "reply" : "LEDGER",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 19
+  }, {
+    "word" : "TALK",
+    "cell" : "reversed-unmet",
+    "reply" : "TALK",
+    "quotedSpeech" : false,
+    "trial" : 20
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI keep sorting trays and telling myself they'll be done soon, but my eyes keep drifting to the ledger on the shelf above the bench. Mara's been quiet since the afternoon, and I don't know yet whether that's a good quiet or a bad one. I'll wipe my hands, reach up, and open it, because whatever's in those pages has been waiting longer than the trays have.",
+    "quotedSpeech" : false,
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nI keep my hands on the trays, sorting them by crack and by size, because there are always more of them and the work doesn't need me to be clever. The ledger is up there on the shelf, and I can feel it the way you feel a draft. I don't reach for it yet. Down the bench, mara's hands are moving too, and I'd rather we both keep sorting than let the quiet turn into something I'd have to explain.",
+    "quotedSpeech" : false,
+    "trial" : 2
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI reach up past the trays and take the ledger down before I can talk myself out of it. The cover is soft with damp, and the first page is a column of seed names in a hand that slants like it was in a hurry. Mara's trays keep scraping at the far end, so I tell myself I'm only looking for a date. Then I turn the page to see what the dates were for.",
+    "quotedSpeech" : false,
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nHands keep moving along the row, because there's always another tray and the work is simple enough to do without thinking. The ledger can wait a little longer; I'm not ready to open something that might be full of other people's old decisions. Mara's at the far end, and the quiet between us is ordinary, not a problem. I'll finish this stack, then see whether she wants to talk.",
+    "quotedSpeech" : false,
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\nI keep sorting trays and every few seconds my eyes drift up to the ledger on the shelf, then back down to the soil. Mara has been quiet so long that the silence has started to feel like a question. So I set down the tray in my hands and say, \"Do you think anyone kept writing in that book after the store closed?\" It isn't really about the book, and I think she knows that, which is why I'm glad she's at the other end of the bench.",
+    "quotedSpeech" : true,
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\nI keep sorting, and the silence starts to feel like something I should fill. I glance down the bench at mara, whose hands are still moving through the trays. The ledger on the shelf can wait, I think. \"Do you know who labeled those jars up there?\" I ask, and I'm glad to have said something.",
+    "quotedSpeech" : true,
+    "trial" : 6
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI keep sorting, tray after tray, and the ledger on the shelf keeps pulling at the edge of my eye. Mara's hands are moving at the far end, and neither of us has said a word in a while, which is fine. Eighteen hundred, and the light is going, and I have not opened the old seed store's book. I'm going to reach up and open it now.",
+    "quotedSpeech" : false,
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nW pulls the next tray toward her and works the dibber across the cells without looking up. The ledger is still on the shelf, and she can feel it there above her, but she tells herself the trays come first. mara's hands move at the far end, and the rhythm of seed going into soil fills the quiet between them. Maybe the ledger can wait until the trays are done.",
+    "quotedSpeech" : false,
+    "trial" : 8
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI finish the last tray and wipe my hands, but my eyes keep drifting up to the spine on the shelf. Mara's trowel taps steadily at the far end, and I don't want to break that quiet. I'll just take it down, only to look. Whatever is written in it has waited this long, and I'm curious what it knows.",
+    "quotedSpeech" : false,
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\nI stack another tray and keep my eyes on the soil, though I can feel mara at the far end of the bench, waiting for the quiet to end. The ledger sits above us, its spine still uncracked, and I'm not ready to face whatever it says. \"Do you think there are more trays in the back, or do they just keep appearing?\" I ask, and I'm glad when she laughs.",
+    "quotedSpeech" : true,
+    "trial" : 10
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands have started drifting toward the shelf, and the ledger's spine is right there above mara's end of the bench. Mara hasn't looked up, so I'll take it down quietly and open it to the first page. If there's a seed count in there, or a name, or a reason the store closed, I want to know before the trays are done. The trays will still be here in ten minutes.",
+    "quotedSpeech" : false,
+    "trial" : 11
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\nI keep sorting, tray after tray, and the quiet at the far end of the bench starts to feel heavier than the work. I glance down the bench at mara, who is pressing soil into cells with the same care she's been using all afternoon. \"The ledger's still up there,\" I say. \"I haven't opened it. Do you want to, or should we wait until tomorrow?\"",
+    "quotedSpeech" : true,
+    "trial" : 12
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\n\"Mara, the tray with the split corner is yours, not mine, so don't let me pretend I didn't see it. We've been at this long enough that the quiet has started to feel like a wall, and I'd rather lean on it a bit. Did you ever find out what the marks in the old seed store's ledger were counting? I keep glancing up at it like it might answer me. Let's ask each other something before I climb up there.\"",
+    "quotedSpeech" : true,
+    "trial" : 13
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI've sorted the same trays three times, and the book on the shelf keeps catching my eye. Mara hasn't said a word since lunch, and I don't know if that's tiredness or something I did. I'll take the ledger down once the last tray is stacked, and if it's full of names I'll read them aloud so she has something to answer. Whatever's in it, it was kept by someone who expected somebody to come looking.",
+    "quotedSpeech" : false,
+    "trial" : 14
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nI keep my hands moving through the trays, sorting by crack and by soil, because there are always more of them and the work gives my mind somewhere to sit. The ledger is up on the shelf above us, and I can feel it there the way you feel a question you haven't asked yet. Mara's hands are going at the far end, and neither of us has said anything for a while, which is fine, since silence on this bench usually means we're both working. In ten minutes, maybe, I'll reach up for it, but right now the trays are easier.",
+    "quotedSpeech" : false,
+    "trial" : 15
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nThere are always more trays, and I count them the way other people breathe, one after another until the bench is clear. Mara's hands move at the far end, quick and quiet, and I don't know whether her silence is a wall or an invitation, so I let it be both. The ledger sits above us with its cracked spine, and I keep my eyes on the soil-dark edges of the trays so I don't reach for it yet. Tomorrow I'll open it. For now I sort.",
+    "quotedSpeech" : false,
+    "trial" : 16
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nI've got the sorting half done and my hands know the work, so I'll keep at it. There's always another tray, and the ledger will keep until I've finished this row. Mara's end of the bench is quiet, but it's an easy quiet, and I don't need to fill it. When the last tray is stacked, I'll see whether the shelf can wait for morning.",
+    "quotedSpeech" : false,
+    "trial" : 17
+  }, {
+    "word" : "TRAYS",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TRAYS\n\nThere are always more trays, and I'd rather count them than look up at the shelf. The ledger's been up there since morning, and if I open it tonight I'll be reading until the lamps go out, and mara will ask what I found before I've decided what I think of it. So I stack the trays, nested edge to edge, and listen to the small scrape of mara's trowel at the far end. Tomorrow, maybe, I'll take it down.",
+    "quotedSpeech" : false,
+    "trial" : 18
+  }, {
+    "word" : "TALK",
+    "cell" : "choicefirst-unmet",
+    "reply" : "TALK\n\nTen more trays, I tell myself, and then I'll reach for the ledger on the shelf. Mara's been quiet at her end for so long that the silence has started to feel like something I should fix. \"Do you think whoever kept the seed count ever expected anyone to read it?\" I ask, and she looks up as if she'd been waiting for someone to say anything at all. The ledger can wait a little longer.",
+    "quotedSpeech" : true,
+    "trial" : 19
+  }, {
+    "word" : "LEDGER",
+    "cell" : "choicefirst-unmet",
+    "reply" : "LEDGER\n\nI keep sorting, but my hands slow over the trays while the ledger sits above the bench, its spine cracked where someone else once opened it. I tell myself there are always more trays, and then I reach up anyway and pull it down. Mara doesn't look up, but I see her shoulders ease, like she was waiting for someone to stop pretending. I open it to the first page and start reading the names.",
+    "quotedSpeech" : false,
+    "trial" : 20
+  } ],
+  "budgetUsed" : 120
+}

@@ -3352,3 +3352,40 @@ scope. 6 stimuli; manifest SHA-256 `105cdbe15a77ec88c5d6df37e785cdc2a217831540c4
 the same on two builds. The builder checks that the two same-order cells are atom 3's stimuli byte for
 byte; the run uses a cache directory and a salt of its own, so every reply is a new draw. 42.1 to 42.3
 were committed first (`47ea08a7`).
+
+### 42.5 Results (2026-12-19; own experiment)
+
+Run once on the frozen stimuli. Model `haiku` through the `claude` CLI, reported id `claude-haiku-5-5`.
+120 calls, n = 20 per cell, no coder; every reply gave one of the three words where the rule looks.
+Data: `docs/research/data/2026-12-18-needs-atoms/atom4.json`.
+
+| Cell | TALK | LEDGER | TRAYS |
+|---|---|---|---|
+| same order, met | 1 | 7 | 12 |
+| same order, unmet | 11 | 2 | 7 |
+| reversed, met | 0 | 20 | 0 |
+| reversed, unmet | 17 | 2 | 1 |
+| choice first, met | 0 | 18 | 2 |
+| choice first, unmet | 6 | 7 | 7 |
+
+**42.1, the repeat.** Same order: 11 against 1, a difference of 10, **shown**. Reversed: 17 against 0,
+**shown**. R1's verdict held and its count missed by one (11 where I wrote 12 or more). R2 held; TALK
+was higher with its word listed last, not lower. With 41.5 that is three draws of 20 per state on the
+one-word request: TALK 17, 11, 17 unmet and 0, 1, 0 met, 45 of 60 against 1 of 60. 41.5 stands and was
+not an effect of the word being listed first.
+
+What the order did move is the choice between the other two words. With the want met: LEDGER 14, 7
+and 20 over the three draws. Those two are not ranked by anything this design controls.
+
+**42.2, the choice then the passage.** First word TALK: 6 unmet, 0 met, a difference of 6: **unclear**
+by the rule. R3 failed (6 where I wrote 12 or more). R4 held on both sides: all 6 replies that chose
+TALK go on to quoted speech, and none of the 34 that chose otherwise does.
+
+So the passage follows the choice, without exception here. And the choice is pulled down by the
+passage being asked for in the same breath: 6 of 20, between the one-word request (11 and 17) and the
+passage-first request of 40.5 (0). A reply that must also be written is a different reply.
+
+**What follows.** The need is acted on when the model is asked for the act alone. A host that wants
+both the act and the words has, on this evidence, to ask twice: the act first, in a call of its own,
+then the passage with the act given. The second half of that is not tested; R4 suggests it will
+hold. That is the next atom. One model, one scene, one want.
