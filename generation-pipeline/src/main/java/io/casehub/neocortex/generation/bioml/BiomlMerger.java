@@ -238,19 +238,6 @@ public class BiomlMerger {
         };
     }
 
-    private static String blockTypePrefix(BiomlBlock block) {
-        return switch (block) {
-            case BiomlBlock.Event ignored -> "event";
-            case BiomlBlock.Entity ignored -> "entity";
-            case BiomlBlock.Cognitive c -> c.kind();
-            case BiomlBlock.Theme t -> t.kind();
-            case BiomlBlock.Period ignored -> "period";
-            case BiomlBlock.Personality ignored -> "personality";
-            default -> throw new IllegalArgumentException(
-                    "Cannot determine type prefix for " + block.getClass().getSimpleName());
-        };
-    }
-
     private static BiomlBlock.BlockMeta canonMeta(BiomlBlock block, String prefix, String supersededId) {
         var replaces = new ArrayList<>(block.meta().replaces());
         replaces.add(prefix + ":" + supersededId);
