@@ -43,6 +43,9 @@ documentation_index:
 - topic: Pipeline flow harness (scripted, both factory and builder paths, ~2 s)
   document: cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java
   section: —
+- topic: Needs and goals work (#1255) — current status; start here, one living file, build-checked
+  document: docs/research/STATUS.md
+  section: —
 - topic: Provenance register (label and sources for every personality derivation term)
   document: docs/research/provenance-register.yaml
   section: —

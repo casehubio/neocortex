@@ -1,5 +1,6 @@
 # Handover: cognitive pipeline work (issue #1255)
 
+> For the needs-and-goals work, `docs/research/STATUS.md` is the current state and is newer than this file.
 Written at the end of a long session, for a new session that continues the work. Read this first, then the
 documents it points to. Section 9 ("State at handover") is filled in last and says exactly what was and
 was not verified.
