@@ -9,9 +9,9 @@ import io.casehub.neocortex.memory.experience.GraduationScorer;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
-import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
@@ -686,6 +686,23 @@ class ExperienceConsolidationPhaseTest {
         var targetIds = edges.stream().map(MindMapEdge::targetNodeId).collect(java.util.stream.Collectors.toSet());
         assertThat(targetIds).as("edges after strengthening include both entities")
                              .contains(bobId, aliceId);
+    }
+
+    @Test
+    void reRunProducesZeroDelta() {
+        storeExperience("a1", "observation", "same event",
+                        Map.of("subject", "A"), 0.8);
+        phase.run(TENANT, List.of());
+        assertEquals(1, cognitiveNodes().size());
+
+        var freshPhase = new ExperienceConsolidationPhase(
+                memoryStore, mindMapStore, scorer, classifier, 0.5, 20, 0);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        assertThat(outcome.nodesAdded()).as("no new nodes on re-run").isZero();
+        assertThat(outcome.edgesAdded()).as("no new edges on re-run").isZero();
+        assertEquals(1, cognitiveNodes().size());
     }
 
 

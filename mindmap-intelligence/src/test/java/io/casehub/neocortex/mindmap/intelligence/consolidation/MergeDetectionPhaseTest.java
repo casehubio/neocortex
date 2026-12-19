@@ -1,6 +1,7 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -289,4 +290,22 @@ class MergeDetectionPhaseTest {
     void name_returnsMergeDetection() {
         assertThat(phase.name()).isEqualTo("merge-detection");
     }
+
+    @Test
+    void reRunProducesZeroDelta() {
+        store.addNode(NodeInput.of("Charles Darwin", subgraphId), "t1");
+        store.addNode(NodeInput.of("Charles Darwin", subgraphId), "t1");
+
+        phase.beginTick();
+        phase.run("t1", List.of());
+        int nodesAfterFirst = store.search(MindMapQuery.of("t1", 1000)).size();
+
+        phase.beginTick();
+        var secondOutcome    = phase.runWithOutcome("t1", List.of());
+        int nodesAfterSecond = store.search(MindMapQuery.of("t1", 1000)).size();
+
+        assertThat(nodesAfterSecond).as("node count unchanged on re-run").isEqualTo(nodesAfterFirst);
+        assertThat(secondOutcome.totalMutations()).as("zero mutations on re-run").isZero();
+    }
+
 }
