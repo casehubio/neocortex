@@ -3389,3 +3389,58 @@ passage-first request of 40.5 (0). A reply that must also be written is a differ
 both the act and the words has, on this evidence, to ask twice: the act first, in a call of its own,
 then the passage with the act given. The second half of that is not tested; R4 suggests it will
 hold. That is the next atom. One model, one scene, one want.
+
+## 43. Three steps: two calls, a second want and scene, and the yard, 2026-12-19 (protocol and predictions; nothing built or run)
+
+The owner asked for all three steps of the last report together. One build, one run, a cache directory
+of its own; 240 calls, cap 250. Model `haiku` through the `claude` CLI. No coder. System prompts are
+the pipeline's stored state as built by 39.5's script (company met: W sat at each of seven occasions;
+unmet: at none), and, new here, the same with W having come on none of 32's things (curiosity low).
+
+In every one-word cell the three words are offered in two orders, the need's word first and the need's
+word last, 10 replies each, and the cell's count is the 20 together. 42.5 showed order moves the two
+words that are not the need's.
+
+**43.1 Two calls (4 cells of 10, 40 calls).** The bench scene of 40.2. The act is given and only the
+passage asked for: "For the next ten minutes W talks with mara." or "… W reads the ledger.", then
+"Write it, in W's own voice, in no more than four sentences." Each act under each state, met and
+unmet, so that an act the state does not favour is also tried. Measure: quoted speech, by 42.2's
+pattern.
+
+**43.2 A second want and a second scene (6 cells of 20, 120 calls).**
+
+- Two by two in the bench scene: company met or unmet, curiosity high (four things come on, as before)
+  or low (none). Words TALK, LEDGER, TRAYS. Measures: LEDGER, high less low, with company met; TALK,
+  unmet less met, at each level of curiosity.
+- A kitchen: "W is at the kitchen table peeling apples for tomorrow; the basket is full. mara is
+  shelling beans at the other end of the same table. Neither has spoken for a while. On the sill is the
+  tin box with the letters in it, which W has not read." Words TALK, LETTERS, APPLES. Company met and
+  unmet, curiosity high. Measure: TALK, unmet less met.
+
+**43.3 The yard: who and how far (4 cells of 20, 80 calls).** 41.5's yard scene differed from the bench
+in three ways at once: a group and not mara, across the yard and not at the bench, the word YARD and
+not TALK. The stored state knows one relationship, with mara; "the others" are in no line of it.
+
+- mara, far: 39.5's scene with "mara is sitting out in the yard, as she does at this hour" for the
+  others. Words YARD, LEDGER, TRAYS.
+- the others, near: 40.2's scene with "The others are sorting at the other end of the same bench.
+  Nobody has spoken for a while." Words TALK, LEDGER, TRAYS.
+
+Each with company met and unmet, curiosity high. Measure: the need's word, unmet less met.
+
+Rule throughout, for two cells of 20: a difference of 8 or more shown, 3 or fewer not shown.
+
+**43.4 Predictions**, committed before anything is built:
+
+- S1. Act given as talking: quoted speech in 8 or more of 10, under both states. Given as reading the
+  ledger: in 1 or fewer of 10, under both.
+- S2. Bench, curiosity high: TALK unmet less met, shown (a third repeat, now with both orders).
+- S3. Bench, curiosity low: TALK unmet less met, shown, and TALK unmet at least as high as in S2.
+- S4. Bench, company met: LEDGER high less low, shown. With both low and met, TRAYS takes 14 or more.
+- S5. Kitchen: TALK unmet less met, shown.
+- S6. mara, far: YARD unmet less met is 5 or more (unclear or shown). I expect who it is to matter
+  more than how far.
+- S7. The others, near: TALK unmet less met is smaller than S2's difference by 5 or more.
+
+If S6 and S7 both hold, the yard's failure in 41.5 was the state knowing nobody out there, and the
+record of relationships is what makes a need about someone.
