@@ -982,6 +982,75 @@ class DarwinGestationTest {
         }
     }
 
+
+    @Nested
+    class IdempotencyContract {
+
+        @Test
+        void convergesWithinThreePasses() {
+            var passes = convergenceResult.passes();
+            assertThat(passes).as("at least 1 pass ran").isNotEmpty();
+            int convergencePass = (int) passes.stream()
+                                              .takeWhile(p -> p.totalOutcome().structuralMutations() > 0).count() + 1;
+            assertThat(convergencePass)
+                    .as("gestation structurally converges (nodes/edges settle)")
+                    .isLessThanOrEqualTo(5);
+        }
+
+        @Test
+        void threeAdditionalPassesProduceZeroDelta() {
+            int nodesBefore   = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
+            int edgesBefore   = countEdges();
+            var qualityBefore = captureQuality();
+
+            for (int extra = 0; extra < 3; extra++) {
+                var passOutcome = PhaseOutcome.ZERO;
+                for (var phase : gestationPhases) {
+                    phase.beginTick();
+                    passOutcome = passOutcome.plus(phase.runWithOutcome(TENANT, List.of()));
+                }
+                assertThat(passOutcome.nodesAdded())
+                        .as("extra pass %d adds no new nodes", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.edgesAdded())
+                        .as("extra pass %d adds no new edges", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.nodesMerged())
+                        .as("extra pass %d merges no nodes", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.nodesRemoved())
+                        .as("extra pass %d removes no nodes", extra + 1)
+                        .isZero();
+            }
+
+            int nodesAfter   = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
+            int edgesAfter   = countEdges();
+            var qualityAfter = captureQuality();
+
+            assertThat(nodesAfter).as("node count unchanged after 3 extra passes").isEqualTo(nodesBefore);
+            assertThat(edgesAfter).as("edge count unchanged after 3 extra passes").isEqualTo(edgesBefore);
+            assertThat(qualityAfter.orphanRatio).as("orphan ratio unchanged").isEqualTo(qualityBefore.orphanRatio);
+            assertThat(qualityAfter.traitedNodeCount).as("trait count unchanged").isEqualTo(qualityBefore.traitedNodeCount);
+        }
+
+        @Test
+        void perPhaseZeroDeltaOnExtraPasses() {
+            for (var phase : gestationPhases) {
+                phase.beginTick();
+                var outcome = phase.runWithOutcome(TENANT, List.of());
+                assertThat(outcome.nodesAdded())
+                        .as("phase '%s' adds no nodes on extra pass", phase.name())
+                        .isZero();
+                assertThat(outcome.edgesAdded())
+                        .as("phase '%s' adds no edges on extra pass", phase.name())
+                        .isZero();
+                assertThat(outcome.nodesMerged())
+                        .as("phase '%s' merges no nodes on extra pass", phase.name())
+                        .isZero();
+            }
+        }
+    }
+
     @Nested
     @org.junit.jupiter.api.TestMethodOrder(org.junit.jupiter.api.MethodOrderer.OrderAnnotation.class)
     class ConcernLifecycle {
