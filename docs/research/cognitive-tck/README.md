@@ -84,6 +84,16 @@ A level is opened only when the level below has entries that pass briefed.
 
 Levels 3 to 7 are a plan. Revise the table when entries show it is wrong, and say so in a note.
 
+## The mapping to cognitive science
+
+For the kit to carry an academic claim, every entry says what it corresponds to in people, under `science:`: the
+construct it stresses, the human measure it stands beside, the personality profile it leans on, and the brain
+systems involved. Each of the four lines carries one of the project's seven provenance labels. A new entry starts
+them as `unsourced`, with a plain-words search target. They are filled by reading the sources in full through a
+browser and recording what was seen in a citation audit; never from memory, and never with a citation that was not
+read. An entry whose mapping is still `unsourced` can be run and can pass; it cannot be claimed in a paper as a test
+of a named construct until the mapping is sourced.
+
 ## How to add an entry
 
 1. **Pick the smallest situation that tests one thing**, at the lowest level that fits. Write down first, in the
@@ -117,6 +127,17 @@ Levels 3 to 7 are a plan. Revise the table when entries show it is wrong, and sa
 - Predictions are written and committed before a run. Counts are exact, the model is named, nothing is "validated".
 - Real-model calls need the owner's go-ahead with the count stated. Keep runs small.
 - Our own runs show what a model does with a text. They do not show how people differ.
+
+## What a paper would still need
+
+Tracked here so it is not left to memory. None of it blocks the work; all of it blocks a claim in print.
+
+- **More than one model**, so the table shows which level of model supports which level of the kit.
+- **Larger counts with intervals, and repeat draws.** Twenty per form on one draw is a pilot size.
+- **A blind human reading** of a sample of passages for each entry, to show the counted word matches what was written.
+- **The mapping to cognitive science sourced** for every entry claimed (above).
+- **A version number for the kit**, so a result can say which set of entries it was run against.
+- **Characters with stated personality profiles** in a named model of personality, once level 5 opens.
 
 ## What may be improved by whoever comes next
 

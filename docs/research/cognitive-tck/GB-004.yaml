@@ -15,6 +15,26 @@ memory:
   - one fact about today (what was promised, and whether it is done)
 appraisal:
   - whether the promised job still weighs on W
+# The mapping to cognitive science and to people. Every line carries a provenance label (CLAUDE.md, "Provenance of
+# Cognitive Rules and Constants"). `unsourced` is an open task, not a gap to paper over: nothing here is cited from
+# memory. A line is relabelled only after its sources are read through a browser and recorded in a citation audit.
+science:
+  construct:
+    text: "an intention left unfinished that keeps its pull until the job is done"
+    label: unsourced
+    searched: "nothing yet (2026-12-20); a search target in plain words, not a claim"
+  human_measure:
+    text: "goal pursuit and unfinished intentions; which measure fits is to be settled by reading"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
+  personality_profile:
+    text: "a lean toward finishing what was promised; which trait and facet of a named personality model this is, is to be settled by reading"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
+  brain_systems:
+    text: "not stated: which brain systems are involved is to be taken from sources read in full, never written from memory"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
 situation: >-
   It is 18:00 on the second day. W is alone in the seed house, at the bench with the spring seed trays. On the shelf
   above the bench is the ledger from the old seed store, which W read through this morning.

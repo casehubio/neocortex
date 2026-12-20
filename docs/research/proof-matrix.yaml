@@ -14,7 +14,7 @@
 #   blocked         not started; a row it depends on is not shown yet
 #   parked          set aside by decision
 # how: scripted (no model calls) | one-word (real model, fixed-word answer, counted by string) |
-#      passage (real model, prose) | derived (from data already held, no calls)
+#      passage (real model, prose) | derived (from data already held, no calls) | reading (sources read through a browser)
 # Every result is our own experiment: one small model, exact n in `numbers`. None says how people differ.
 rows:
   - id: A1
@@ -275,3 +275,10 @@ rows:
     depends_on: [P1, P2, P3]
     status: blocked
     next: "the kit's emergent arm; today 0 against 0 (40.5)"
+  - id: S1
+    group: The mapping to cognitive science
+    claim: Each entry of the cognitive TCK names the construct, the human measure, the personality profile and the brain systems it corresponds to, from sources read in full
+    how: reading
+    depends_on: []
+    status: ready
+    next: "a reading pass through a browser, entry by entry, starting with levels 1 and 2; every line is unsourced today"

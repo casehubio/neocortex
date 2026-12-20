@@ -158,6 +158,30 @@ class CognitiveTckTest {
         assertThat(newestNote).as("the newest note in NOTES.md is not earlier than the newest result (" + newestResult + ")").isGreaterThanOrEqualTo(newestResult);
     }
 
+    static final Set<String> LABELS = Set.of("published model", "published finding", "first principles", "own experiment", "contested", "unsourced", "engineering choice");
+
+    /** Every entry maps itself to cognitive science in four lines, each with a provenance label and what the label must record. */
+    @Test
+    @SuppressWarnings("unchecked")
+    void everyEntryStatesItsMappingToCognitiveScience() {
+        var faults = new ArrayList<String>();
+        for (var e : entries.values()) {
+            var sci = (Map<String, Map<String, Object>>) e.get("science");
+            for (String k : List.of("construct", "human_measure", "personality_profile", "brain_systems")) {
+                var line = sci == null ? null : sci.get(k);
+                String at = s(e, "id") + " science." + k;
+                if (line == null || s(line, "text").isEmpty()) {
+                    faults.add(at + ": missing");
+                    continue;
+                }
+                if (!LABELS.contains(s(line, "label"))) {faults.add(at + ": label '" + s(line, "label") + "'");}
+                if (s(line, "label").equals("unsourced") && s(line, "searched").isEmpty()) {faults.add(at + ": unsourced needs what was searched");}
+                if (s(line, "label").startsWith("published") && (s(line, "citation").isEmpty() || s(line, "seen").isEmpty())) {faults.add(at + ": needs citation and what was seen");}
+            }
+        }
+        assertThat(faults).isEmpty();
+    }
+
     static String verdict(int more, int less) {return more - less >= 8 ? "pass" : more - less <= 3 ? "fail" : "unclear";}
 
     @Test

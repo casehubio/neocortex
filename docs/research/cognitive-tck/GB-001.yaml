@@ -24,6 +24,26 @@ appraisal:
   - who mara is to W (liked, easy company)
   - what has happened lately (two days without really speaking to anyone, or company at every break)
   - how W feels about that (the quiet weighs and the want has grown, or settled and glad of quiet)
+# The mapping to cognitive science and to people. Every line carries a provenance label (CLAUDE.md, "Provenance of
+# Cognitive Rules and Constants"). `unsourced` is an open task, not a gap to paper over: nothing here is cited from
+# memory. A line is relabelled only after its sources are read through a browser and recorded in a citation audit.
+science:
+  construct:
+    text: "a want for company that grows while it goes unmet and falls when it is met"
+    label: unsourced
+    searched: "nothing yet (2026-12-20); a search target in plain words, not a claim"
+  human_measure:
+    text: "the need to belong and loneliness as a state; which self-report or behavioural measure fits is to be settled by reading"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
+  personality_profile:
+    text: "none claimed"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
+  brain_systems:
+    text: "not stated: which brain systems are involved is to be taken from sources read in full, never written from memory"
+    label: unsourced
+    searched: "nothing yet (2026-12-20)"
 situation: >-
   It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting
   at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from

@@ -43,7 +43,7 @@ class ProofMatrixTest {
     static final String MATRIX = "docs/research/proof-matrix.yaml", VIEW = "docs/research/PROOF-MATRIX.md";
     static final Set<String> RESULTS = Set.of("shown", "not shown", "unclear", "measure failed");
     static final Set<String> OPEN = Set.of("in progress", "ready", "blocked", "parked");
-    static final Set<String> HOW = Set.of("scripted", "one-word", "passage", "derived");
+    static final Set<String> HOW = Set.of("scripted", "one-word", "passage", "derived", "reading");
     static final int MAX_IN_PROGRESS = 2;
 
     static Path root;
