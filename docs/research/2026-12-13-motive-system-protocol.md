@@ -3783,6 +3783,14 @@ tag made without context (44.3). Two further rows follow and are not designed he
 with the memory of the act and brought to the front of the next prompt (E8), and the level following it
 (E6).
 
+The owner, on reading the above: "mechanical can take labels and use probability and bayesian networks
+(which exist else where) in helping to provide appraisals. But again all of this is based on values
+produced by LLMS." So the mechanical part is not limited to sorting: it may compute over the stored
+labels, with probabilities and with the Bayesian network module the repository already has
+(`inference-bayes`), and offer the result as appraisal. The condition is on its inputs: every value it
+computes over was produced by the model in context. It does not produce a reading of a situation from
+raw text.
+
 45.1 built and frozen, not run: 80 files, one call each (20 passages x 2 wants x 2 orders). The system
 prompt is 39.5's frozen `entry-unmet`, whole. Manifest SHA-256
 `97c41b53ddc79c5d205f446a67708132069c2b3cf5fea9457aac44d27f0f6277`, the same on three builds.

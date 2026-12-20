@@ -24,8 +24,9 @@ whole history. If the stored values do not move behaviour, the fault is in the m
 retrieved, or in how the prompt tells the language model to use them.
 
 The division of work (protocol 45.2): only the language model reviews a situation, in the character's context;
-what it concludes is stored; the mechanical part retrieves and orders what is stored and never decides what a
-situation means.
+what it concludes is stored; the mechanical part retrieves, orders and computes over what is stored
+(probabilities, the Bayesian networks of `inference-bayes`), on values the model produced, and never reads
+a situation itself.
 
 ## How to read the numbers
 

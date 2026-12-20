@@ -175,7 +175,7 @@ rows:
     how: one-word
     depends_on: [E7]
     status: blocked
-    next: "the model reviews, the store keeps, the mechanical part only retrieves and orders (45.2); designed once E7 is in"
+    next: "the model reviews, the store keeps, the mechanical part retrieves, orders and computes over the stored labels (45.2); designed once E7 is in"
   - id: E6
     group: Need levels choose the act
     claim: An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was)
