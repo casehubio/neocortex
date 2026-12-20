@@ -94,9 +94,9 @@ rows:
     claim: Asked only for a passage, a larger model shows the need in it
     how: passage
     depends_on: []
-    status: ready
-    calls: 100
-    next: "its own protocol section with the model named and predictions first"
+    status: in progress
+    calls: 120
+    next: "protocol 48: GB-002's emergent arm on three models, 40 calls each"
   - id: B4
     group: Writing the passage
     claim: Choice and passage can be asked for in one reply

@@ -1,6 +1,6 @@
 # Needs and goals in the cognitive pipeline: where the work stands
 
-Last revised: 2026-12-20. Covers the motive protocol through section 47.
+Last revised: 2026-12-20. Covers the motive protocol through section 48.
 
 **This file is replaced, not added to.** When a result changes what is below, rewrite the part it changes
 and move the date. It holds no history: the history is in the protocol and the diary. It may not grow past

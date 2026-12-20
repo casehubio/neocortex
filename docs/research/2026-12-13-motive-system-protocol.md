@@ -4048,3 +4048,52 @@ want for company came with a felt cost of waiting ("the quiet has started to wei
 did not. That, and not the number of memories, may be what makes an entry easy.
 
 One model, one draw of 20 per form.
+
+## 48. Three models and a degree, 2026-12-20 (protocol and predictions; nothing run)
+
+The owner's point: a small model was not expected to show emergent behaviour well; a middle and a large
+one were. So every entry is run on three models, and each result carries a degree so that models can be
+compared afterwards. Own experiment throughout; the counts show what these models do, not how people
+differ.
+
+### 48.1 The degree (no calls)
+
+For an entry, arm and model, the **contrast** is the count of the expected word in the form where it
+should be more, minus the count in the form where it should be less, over n per form: from -1 to 1. The
+verdict is a reading of it and is unchanged (at n = 20: 0.40 or more pass, 0.15 or less fail, between
+unclear). The table also gives, per model and level, how many entries were run and passed and the mean
+contrast, briefed and emergent apart; and per entry and model the gap, briefed contrast minus emergent
+contrast, which is what the engine work has to close. Two models differ on an entry when their counts
+in the form where the word should be more differ by 8 or more of 20; 3 or fewer is no difference. The
+degree is a count of a fixed word. It is not a mark for how well a passage is written (row D1).
+
+A limit known beforehand: three of four briefed entries are at 1.00 on the small model, so the larger
+models can only tie there. They can separate on GB-003 briefed and on the emergent arm.
+
+### 48.2 The runs (440 calls)
+
+Models as named to the command line: `haiku`, `sonnet`, `opus`; the id each reports is recorded. 20 per
+form, each brief and prompt as it stands, the runner of section 47 unchanged.
+- Briefed, GB-001 to GB-004, on `sonnet` and `opus`: 160 calls each. (The small model has these.)
+- Emergent, GB-002, on all three: 40 calls each. The engine's own prompt for company unmet and met, with
+  the entry's request. GB-001 has the same two prompts and the same request, so the one run is recorded
+  for both entries. The small model's earlier emergent count (40.5) was taken with the same prompts in
+  an earlier runner; it is run again here so that the three are alike.
+
+### 48.3 Predictions
+
+Written before any call.
+- Briefed GB-001, GB-002, GB-004, both larger models: pass, 18 or more against 2 or fewer.
+- Briefed GB-003: neither larger model passes. LEDGER in the unread form 7 or fewer of 20 on both.
+  Reason: the putting-off looks like a habit of prose (a quiet scene, a want held back), not a failure
+  to understand, and larger models have that habit at least as much. If either passes, the small
+  model's 4 was a limit of that model and the brief was enough.
+- Emergent GB-002, small model: fail again, TALK 2 or fewer in the unmet form.
+- Emergent GB-002, middle model: fail, contrast 0.15 or less. Emergent, large model: unclear at most,
+  TALK between 3 and 8 in the unmet form, 1 or fewer in the met form. Reason: the engine's prompt gives
+  a level and a count ("Affiliation: 1.0", "1 relationship") and not who mara is or what W feels; a
+  larger model may make more of a number, and nothing in the prompt gives it the person. The owner
+  expects better than this of both. If the large model passes, the engine already says enough for a
+  strong model and rows P1 to P3 become a matter of saying it plainly enough for weaker ones.
+
+Matrix row B3 is this run's emergent part.

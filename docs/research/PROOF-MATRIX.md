@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 36 (10 shown, 7 not shown, 3 unclear, 9 ready, 2 measure failed, 4 blocked, 1 parked).
+Rows: 36 (10 shown, 7 not shown, 3 unclear, 1 in progress, 2 measure failed, 8 ready, 4 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -24,7 +24,7 @@ Rows: 36 (10 shown, 7 not shown, 3 unclear, 9 ready, 2 measure failed, 4 blocked
 |---|---|---|---|---|---|---|
 | B1 | Given the act, the written passage carries it out | passage |  | **shown** | 20 of 20 (quoted speech when the act is talk; none otherwise) | 43.6 |
 | B2 | Asked only for a passage, the small model shows the need in it | passage |  | **not shown** | TALK 0 of 40 with the person at the same bench | 40.5 |
-| B3 | Asked only for a passage, a larger model shows the need in it | passage |  | **ready** | 100 calls. its own protocol section with the model named and predictions first |  |
+| B3 | Asked only for a passage, a larger model shows the need in it | passage |  | **in progress** | 120 calls. protocol 48: GB-002's emergent arm on three models, 40 calls each |  |
 | B4 | Choice and passage can be asked for in one reply | passage | A1 | **unclear** | 6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others | 42.5 |
 | B5 | Reference, briefed: a hand-written brief, with no pipeline, gets the need to show in a passage (talk when company is unmet, not when met) | passage |  | **shown** | TALK 20 of 20 unmet against 0 of 20 met (golden brief GB-001); with any one part removed, and with only who mara is, what happened and how W feels, still 10 of 10 | 46.4, 46.6 |
 

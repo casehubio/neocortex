@@ -7,6 +7,8 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 ## Next, in order
 
+- [ ] **Three models and a degree** [B3], 440 calls, go-ahead given 2026-12-20 (protocol 48). Briefed GB-001 to
+      GB-004 on sonnet and opus; emergent GB-002 on all three; contrast score and per-model profile in the table.
 - [ ] **GB-005, level 1** [T2], 40 calls. GB-003's situation with a brief that also says the not-knowing nags at
       W. Tells a thin brief from a lean to restraint in the model. Prediction first, in the protocol (section 48).
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
@@ -21,8 +23,6 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 - [ ] Mapping to cognitive science for levels 1 and 2 [S1]: a reading pass through a browser, no calls. Every
       `science:` field is `unsourced` today. A paper needs this.
-- [ ] A second, larger model on the briefed arm of every entry: starts the table of models. About 40 calls an entry.
-- [ ] A larger model, asked only for a passage, with the engine's prompt [B3], 100 calls.
 - [ ] Control for the in-context judgement [E9], 80 calls: passages where the want is plainly met.
 - [ ] Census of every place mechanical code decides what a situation means [M1], no calls.
 - [ ] Repetition as a decision [F2], 80 calls: an act done twice with nothing coming of it.
