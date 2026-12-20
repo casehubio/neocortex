@@ -87,13 +87,21 @@ public class ConcernApplicationPhase implements ConsolidationPhase {
         int removed = 0, updated = 0;
 
         for (var concern : accepted) {
-            boolean isStale = concern.affectedEntityIds().stream()
-                    .allMatch(id -> store.getNode(id, tenantId) == null);
+            var liveEntityIds = concern.affectedEntityIds().stream()
+                    .filter(id -> store.getNode(id, tenantId) != null)
+                    .toList();
 
-            if (isStale) {
+            if (liveEntityIds.isEmpty()) {
                 markStale(concern, nodesByConcernId, tenantId);
                 skipped++;
                 continue;
+            }
+
+            if (liveEntityIds.size() < concern.affectedEntityIds().size()) {
+                LOG.warning("Partially stale concern " + concern.concernId()
+                        + ": " + (concern.affectedEntityIds().size() - liveEntityIds.size())
+                        + " of " + concern.affectedEntityIds().size()
+                        + " affected entities no longer exist [tenant=" + tenantId + "]");
             }
 
             try {

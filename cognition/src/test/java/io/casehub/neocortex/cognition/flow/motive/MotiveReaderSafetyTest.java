@@ -14,9 +14,9 @@ import io.casehub.neocortex.cognition.flow.motive.MotiveFixtures.Named;
 import io.casehub.neocortex.cognition.goal.DriveGoalMapper;
 import io.casehub.neocortex.cognition.goal.DriveGoalProposal;
 import io.casehub.neocortex.cognition.goal.GoalProposalConfig;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
-import io.casehub.neocortex.cognition.world.WorldJson;
-import io.casehub.neocortex.cognition.world.WorldSnapshot;
+import io.casehub.neocortex.cognition.psyche.Psyche;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
+import io.casehub.neocortex.cognition.psyche.PsycheSnapshot;
 import io.casehub.neocortex.cognitive.index.SeededAffinity;
 import org.junit.jupiter.api.Test;
 
@@ -56,7 +56,7 @@ class MotiveReaderSafetyTest {
 
     static final DriveGoalProposal AIM = new DriveGoalProposal(DriveAxis.AUTONOMY, "aim-g", "aim-g", "rule", 0.6);
 
-    record Seat(GoalCarrier carrier, CognitiveWorld world) {}
+    record Seat(GoalCarrier carrier, Psyche world) {}
 
     static List<Agent> pqz(Grid g) {
         double[] s = strengths(g);
@@ -65,10 +65,10 @@ class MotiveReaderSafetyTest {
                        new Agent("Q", descriptor("Q", 0.5), List.of(new SeededAffinity(ALPHA, null, s[1], null), new SeededAffinity(BRAVO, null, s[0], null))));
     }
 
-    static Seat seat(Named c, Grid g, Arm arm, FlowHost.Path path, WorldSnapshot save, GoalCarrier.Save candidateSave) {
+    static Seat seat(Named c, Grid g, Arm arm, FlowHost.Path path, PsycheSnapshot save, GoalCarrier.Save candidateSave) {
         var carrier = GoalCarrier.create(path, c.at(g), arm, pqz(g), null);
         var h = carrier.host;
-        var world = CognitiveWorld.of(h.core, TENANT).with("cbr", h.cbr).agents("P", "Q").clock(h.clock);
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents("P", "Q").clock(h.clock);
         if (save == null) {
             carrier.seat("P").seat("Q");
             for (String agent : List.of("P", "Q")) {h.core.goals().registerGoals(agent, TENANT, List.of(AIM));}
@@ -129,8 +129,8 @@ class MotiveReaderSafetyTest {
             if (miss != null) {return miss;}
             if (k == 4) {a.carrier().pass();}
         }
-        String json = WorldJson.write(a.world().capture());
-        var b = seat(c, g, arm, path, WorldJson.read(json), a.carrier().save());
+        String json = PsycheJson.write(a.world().capture());
+        var b = seat(c, g, arm, path, PsycheJson.read(json), a.carrier().save());
         for (String agent : List.of("P", "Q")) {
             if (!a.carrier().allGoals(agent).equals(b.carrier().allGoals(agent))) {
                 return "RESTORE: goal nodes of " + agent + " differ right after the restore: " + firstDifference(a.carrier().allGoals(agent), b.carrier().allGoals(agent));

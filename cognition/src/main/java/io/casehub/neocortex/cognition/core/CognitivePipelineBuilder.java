@@ -566,7 +566,7 @@ public final class CognitivePipelineBuilder {
         if (idSource != null) {
             core.setIdSource(idSource);
         }
-        // What a world save point of this pipeline covers (CognitiveWorld.of(core, tenant)).
+        // What a world save point of this pipeline covers (Psyche.of(core, tenant)).
         if (mindMapStore != null) {core.registerWorldComponent("mindmap", mindMapStore);}
         var memoryStore = experienceHygieneStore != null ? experienceHygieneStore : gutFeelingMemoryStore;
         if (memoryStore != null) {core.registerWorldComponent("memory", memoryStore);}

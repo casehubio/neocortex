@@ -6,7 +6,6 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults;
 import io.casehub.neocortex.mindmap.AnnotatedPassage;
-import io.casehub.neocortex.mindmap.CandidateEntity;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.EdgeTypeDefinition;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
@@ -19,8 +18,8 @@ import io.casehub.neocortex.mindmap.AgentScopedMindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeActivity;
 import io.casehub.neocortex.mindmap.NodeInput;
-import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -51,6 +50,102 @@ public class MindMapExtractor {
 
     private static final Logger LOG = Logger.getLogger(MindMapExtractor.class.getName());
     private static final int MAX_CONTEXT_NODES = 20;
+    public static final  String PROMPT_VERSION = "v2-multipass";
+    private static final String STRUCTURE_PROMPT = """
+                                                   You are a knowledge graph structure extraction agent. Given a text passage \
+                                                   and existing graph context, extract ENTITIES and RELATIONSHIPS.
+                                                   
+                                                   Your primary goal is CONNECTIVITY: every entity MUST connect to at least one \
+                                                   other entity via a relationship. An isolated entity with no relationships is \
+                                                   a failure.
+                                                   
+                                                   Respond with a JSON object:
+                                                   {
+                                                     "entities": [
+                                                       {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL|PLACE|ACTIVITY", \
+                                                   "confidence": "STATED|INFERRED|SPECULATED"}
+                                                     ],
+                                                     "relationships": [
+                                                       {"source": "entity name", "target": "entity name", "type": "relationship-type", \
+                                                   "confidence": "STATED|INFERRED|SPECULATED"}
+                                                     ],
+                                                     "mentions": [
+                                                       {"entity": "canonical entity name", "surface": "exact text", "index": 0}
+                                                     ]
+                                                   }
+                                                   
+                                                   Rules:
+                                                   - Extract entities and relationships explicitly or strongly implied in the text
+                                                   - EVERY entity MUST have at least one relationship. If you cannot find a \
+                                                   relationship for an entity, do not extract it
+                                                   - Create cross-type relationships: person→concept (influenced-by), \
+                                                   person→project (created, contributed-to), person→place (lived-in, visited), \
+                                                   person→organisation (member-of), person→goal (pursues)
+                                                   - Use existing graph context to avoid duplicates
+                                                   - Use recently mentioned entities to resolve pronouns
+                                                   - Report every mention (including pronouns and definite descriptions)
+                                                   - Respond with valid JSON only""";
+    private static final String ENRICHMENT_PROMPT = """
+                                                    You are a knowledge graph enrichment agent. Given a text passage and a list \
+                                                    of entities already extracted from it, extract PROPERTIES, AFFECT, and \
+                                                    COGNITIVE CONTENT for each entity.
+                                                    
+                                                    Respond with a JSON object:
+                                                    {
+                                                      "enrichments": [
+                                                        {"entity": "canonical name", \
+                                                    "properties": {"key": "value"}, \
+                                                    "pad": {"pleasure": ..., "arousal": ..., "dominance": ...}, \
+                                                    "cognitiveKind": "belief|intention|prediction|judgment|fear|desire|null"}
+                                                      ],
+                                                      "contradictions": [
+                                                        {"entity": "name", "property": "...", "existing": "old", "extracted": "new", \
+                                                    "explanation": "why they conflict"}
+                                                      ],
+                                                      "cognitive_entities": [
+                                                        {"name": "...", "type": "BELIEF|INTENTION|PREDICTION|JUDGMENT|FEAR|DESIRE", \
+                                                    "properties": {"key": "value"}, \
+                                                    "confidence": "STATED|INFERRED|SPECULATED", \
+                                                    "holder": "entity name that holds this belief/intention/etc"}
+                                                      ]
+                                                    }
+                                                    
+                                                    Rules:
+                                                    - For each entity, extract all observable properties from the text
+                                                    - Include PAD (pleasure, arousal, dominance in [-1, 1]) only when the text \
+                                                    conveys how the subject feels about the entity. Omit for neutral mentions.
+                                                    - Extract cognitive content (beliefs, intentions, predictions, judgments, \
+                                                    fears, desires) as separate cognitive_entities linked to their holder
+                                                    - Flag contradictions when extracted facts conflict with existing graph data
+                                                    - Respond with valid JSON only""";
+    private static final String SYNTHESIS_PROMPT  = """
+                                                    You are a knowledge graph synthesis agent. Below is a list of entities \
+                                                    extracted from a biographical text, grouped by type, along with passage \
+                                                    excerpts where each entity was mentioned. Identify RELATIONSHIPS between \
+                                                    entities that appeared in different passages and were not connected during \
+                                                    per-passage extraction.
+                                                    
+                                                    Focus on:
+                                                    - Mentor/student, collaborator, rival, friend relationships
+                                                    - Influence chains (person influenced-by concept, concept derived-from project)
+                                                    - Temporal connections (events that enabled or blocked other events)
+                                                    - Organisational affiliations
+                                                    
+                                                    Respond with a JSON object:
+                                                    {
+                                                      "entities": [],
+                                                      "relationships": [
+                                                        {"source": "entity name", "target": "entity name", "type": "relationship-type", \
+                                                    "confidence": "INFERRED"}
+                                                      ],
+                                                      "mentions": []
+                                                    }
+                                                    
+                                                    Only include relationships supported by the passage text provided. Do not \
+                                                    add relationships from general knowledge.""";
+
+    private static final int MAX_SYNTHESIS_ENTITIES = 500;
+
 
     private static final String SYSTEM_PROMPT = """
                                                 You are a knowledge graph extraction agent. Given a conversation turn \
@@ -225,12 +320,89 @@ public class MindMapExtractor {
         return ExtractionJsonParser.parse(llmResponse);
     }
 
-    public ParsedExtraction parse(AnnotatedPassage annotated, String tenantId) {
+    public ParsedExtraction parseStructure(AnnotatedPassage annotated, String tenantId) {
+        if (annotated == null || annotated.originalText().isBlank()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
         String enrichedText = buildAnnotatedPrompt(annotated);
         List<String> recentEntityNames = annotated.trieMatches().stream()
-                                                  .map(ResolvedEntity::entityName)
-                                                  .toList();
-        return parse(enrichedText, tenantId, recentEntityNames);
+                                                  .map(ResolvedEntity::entityName).toList();
+        Map<String, List<MindMapEdge>> context =
+                retrieveContext(store, enrichedText, tenantId, recentEntityNames);
+        String userPrompt = buildUserPrompt(store, enrichedText, context, recentEntityNames, tenantId);
+        String llmResponse = invokeLlm(STRUCTURE_PROMPT, userPrompt);
+        if (llmResponse == null) {return null;}
+        return ExtractionJsonParser.parse(llmResponse);
+    }
+
+    public EnrichmentResult parseEnrichment(String passageText, List<String> entityNames,
+                                            String tenantId) {
+        if (passageText == null || passageText.isBlank()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
+        var sb = new StringBuilder();
+        sb.append("Text passage:\n").append(passageText).append("\n\n");
+        sb.append("Entities extracted from this passage:\n");
+        for (String name : entityNames) {
+            sb.append("- ").append(name);
+            MindMapNode node = store.resolveNode(name, null, tenantId);
+            if (node != null && !node.properties().isEmpty()) {
+                sb.append(" (current properties: ");
+                node.properties().forEach((k, v) -> sb.append(k).append("=").append(v).append(", "));
+                sb.setLength(sb.length() - 2);
+                sb.append(")");
+            }
+            sb.append("\n");
+        }
+
+        if (typeRegistry != null) {
+            Map<String, Map<String, SchemaField>> schemas = new LinkedHashMap<>();
+            for (String name : entityNames) {
+                MindMapNode node = store.resolveNode(name, null, tenantId);
+                if (node != null && node.subgraphType() != null) {
+                    String type = node.property("cognitiveKind").orElse(node.subgraphType());
+                    schemas.computeIfAbsent(type, t -> typeRegistry.schemaFor(t, tenantId));
+                }
+            }
+            String hint = buildSchemaHint(schemas);
+            if (!hint.isEmpty()) {sb.append('\n').append(hint);}
+        }
+
+        String llmResponse = invokeLlm(ENRICHMENT_PROMPT, sb.toString());
+        if (llmResponse == null) {return null;}
+        return EnrichmentJsonParser.parse(llmResponse);
+    }
+
+    public ParsedExtraction parseSynthesis(Map<String, List<String>> entitiesByType,
+                                           String subjectName, String tenantId) {
+        if (entitiesByType.isEmpty()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+
+        var sb = new StringBuilder();
+        sb.append("Subject: ").append(subjectName).append("\n\n");
+        sb.append("Entities extracted from the biographical text:\n");
+        int count = 0;
+        for (var entry : entitiesByType.entrySet()) {
+            sb.append("\n## ").append(entry.getKey().toUpperCase()).append("\n");
+            for (String name : entry.getValue()) {
+                if (count >= MAX_SYNTHESIS_ENTITIES) {break;}
+                sb.append("- ").append(name).append("\n");
+                count++;
+            }
+            if (count >= MAX_SYNTHESIS_ENTITIES) {break;}
+        }
+
+        List<EdgeTypeDefinition> edgeTypes = store.registeredEdgeTypes();
+        if (!edgeTypes.isEmpty()) {
+            sb.append("\nRegistered relationship types (prefer these):\n");
+            for (EdgeTypeDefinition def : edgeTypes) {
+                sb.append("- ").append(def.canonical()).append("\n");
+            }
+        }
+
+        String llmResponse = invokeLlm(SYNTHESIS_PROMPT, sb.toString());
+        if (llmResponse == null) {return null;}
+        return ExtractionJsonParser.parse(llmResponse);
     }
 
 

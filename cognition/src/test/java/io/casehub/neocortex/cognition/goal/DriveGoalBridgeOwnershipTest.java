@@ -8,7 +8,7 @@ import io.casehub.neocortex.cognition.drive.DriveIntensity;
 import io.casehub.neocortex.cognition.drive.DriveOrchestrator;
 import io.casehub.neocortex.cognition.drive.DriveProfile;
 import io.casehub.neocortex.cognition.flow.FlowHost;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
+import io.casehub.neocortex.cognition.psyche.Psyche;
 import io.casehub.neocortex.knowledge.ExpandedTerm;
 import io.casehub.neocortex.knowledge.TermNormalizer;
 import io.casehub.neocortex.mindmap.MindMapNode;
@@ -294,8 +294,8 @@ class DriveGoalBridgeOwnershipTest {
         assertThat(saved.goalBridge()).as("bridge state in the save point").isNotNull();
         assertThat(saved.goalBridge().nameToNodeId()).containsExactly(Map.entry("Learn Spanish", bens));
 
-        var world = CognitiveWorld.of(h.core, FlowHost.TENANT).with("cbr", h.cbr).agents(FlowHost.AVA, FlowHost.BEN)
-                                  .clock(h.clock);
+        var world = Psyche.of(h.core, FlowHost.TENANT).with("cbr", h.cbr).agents(FlowHost.AVA, FlowHost.BEN)
+                          .clock(h.clock);
         var point = world.capture();
         world.restore(point);
         assertThat(h.core.snapshot(FlowHost.BEN, FlowHost.TENANT).goalBridge()).isEqualTo(saved.goalBridge());

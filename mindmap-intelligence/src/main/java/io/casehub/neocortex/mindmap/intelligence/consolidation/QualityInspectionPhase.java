@@ -34,7 +34,7 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @jakarta.enterprise.context.ApplicationScoped
-@jakarta.annotation.Priority(50)
+@jakarta.annotation.Priority(51)
 public class QualityInspectionPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(

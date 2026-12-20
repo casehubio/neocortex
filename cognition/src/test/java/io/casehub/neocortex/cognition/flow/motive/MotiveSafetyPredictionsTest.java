@@ -8,9 +8,9 @@ import io.casehub.neocortex.cognition.flow.motive.MotiveCandidate.Marks;
 import io.casehub.neocortex.cognition.flow.motive.MotiveFixtures.Grid;
 import io.casehub.neocortex.cognition.flow.motive.MotiveFixtures.Named;
 import io.casehub.neocortex.cognition.goal.DriveGoalProposal;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
-import io.casehub.neocortex.cognition.world.WorldJson;
-import io.casehub.neocortex.cognition.world.WorldSnapshot;
+import io.casehub.neocortex.cognition.psyche.Psyche;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
+import io.casehub.neocortex.cognition.psyche.PsycheSnapshot;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeOwnership;
@@ -57,10 +57,10 @@ class MotiveSafetyPredictionsTest {
         return Marks.cue(A);
     }
 
-    record Seat(FlowHost h, MotiveDriver d, CognitiveWorld world) {}
+    record Seat(FlowHost h, MotiveDriver d, Psyche world) {}
 
-    static CognitiveWorld world(FlowHost h, String... agents) {
-        return CognitiveWorld.of(h.core, TENANT).with("cbr", h.cbr).agents(agents).clock(h.clock);
+    static Psyche world(FlowHost h, String... agents) {
+        return Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents(agents).clock(h.clock);
     }
 
     static FlowHost hostPQ(FlowHost.Path path) {
@@ -77,7 +77,7 @@ class MotiveSafetyPredictionsTest {
     }
 
     /** A fresh core and stores with the save point restored, and the candidate state restored beside it. */
-    static Seat fresh(Named c, Grid g, FlowHost.Path path, WorldSnapshot save, Map<String, MotiveState> candidateSave) {
+    static Seat fresh(Named c, Grid g, FlowHost.Path path, PsycheSnapshot save, Map<String, MotiveState> candidateSave) {
         var h = hostPQ(path);
         var world = world(h, "P", "Q");
         world.restore(save);
@@ -167,8 +167,8 @@ class MotiveSafetyPredictionsTest {
         var a = seatPQ(c, g, path);
         var residualAtStart = Map.of("P", new TreeMap<>(a.d().state("P").residual), "Q", new TreeMap<>(a.d().state("Q").residual));
         play(a, 1, 6, MotiveSafetyPredictionsTest::script, Set.of(4));
-        String json = WorldJson.write(a.world().capture());
-        var b = fresh(c, g, path, WorldJson.read(json), a.d().snapshot());
+        String json = PsycheJson.write(a.world().capture());
+        var b = fresh(c, g, path, PsycheJson.read(json), a.d().snapshot());
         for (String agent : List.of("P", "Q")) {
             if (!a.d().state(agent).equals(b.d().state(agent))) {return "state differs right after the restore";}
             if (!a.d().nodeLevels(agent).equals(b.d().nodeLevels(agent))) {return "nodes differ right after the restore";}
@@ -199,9 +199,9 @@ class MotiveSafetyPredictionsTest {
         var a = seatPQ(c, g, path);
         play(a, 1, 6, MotiveSafetyPredictionsTest::script, Set.of(4));
         var save = a.world().capture();
-        var candidateSave = a.d().snapshot();
-        String saveBefore = WorldJson.canonical(save), candidateBefore = candidateSave.toString(), parentBefore = WorldJson.canonical(a.world().capture());
-        var met = fresh(c, g, path, save, candidateSave);
+        var    candidateSave = a.d().snapshot();
+        String saveBefore    = PsycheJson.canonical(save), candidateBefore = candidateSave.toString(), parentBefore = PsycheJson.canonical(a.world().capture());
+        var    met           = fresh(c, g, path, save, candidateSave);
         var unmet = fresh(c, g, path, save, candidateSave);
         boolean levelled = !c.name().equals("C1");
         for (int k = 7; k <= 10; k++) {
@@ -224,9 +224,9 @@ class MotiveSafetyPredictionsTest {
                 if (!levelled && !Objects.equals(met.d().nodeLevels(agent).get(A), unmet.d().nodeLevels(agent).get(A))) {return "C1: a met event changed the level";}
             }
         }
-        if (!WorldJson.canonical(save).equals(saveBefore)) {return "the save point changed";}
+        if (!PsycheJson.canonical(save).equals(saveBefore)) {return "the save point changed";}
         if (!candidateSave.toString().equals(candidateBefore)) {return "the candidate save changed";}
-        if (!WorldJson.canonical(a.world().capture()).equals(parentBefore)) {return "the parent world changed";}
+        if (!PsycheJson.canonical(a.world().capture()).equals(parentBefore)) {return "the parent world changed";}
         return null;
     }
 
@@ -309,7 +309,7 @@ class MotiveSafetyPredictionsTest {
         }
         d.boundary();
         if (!plain.model.prompts.equals(with.model.prompts)) {return "the prompt log differs";}
-        if (!WorldJson.canonical(world(plain, AVA, BEN).capture()).equals(WorldJson.canonical(world(with, AVA, BEN).capture()))) {return "the world differs";}
+        if (!PsycheJson.canonical(world(plain, AVA, BEN).capture()).equals(PsycheJson.canonical(world(with, AVA, BEN).capture()))) {return "the world differs";}
         return null;
     }
 

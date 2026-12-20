@@ -1,5 +1,6 @@
 package io.casehub.neocortex.cognition.core;
 
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
 import io.casehub.neocortex.cognitive.index.CorrelationStrength;
 import io.casehub.neocortex.cognitive.index.DomainActivation;
 import io.casehub.neocortex.cognitive.index.DomainActivationQuery;
@@ -131,7 +132,7 @@ class DomainActivationParticipantTest {
         assertThat(picture.moodCorrelations()).isNotEmpty();
         assertThat(picture.experienceImpacts()).isNotEmpty();
 
-        var mapper = io.casehub.neocortex.cognition.world.WorldJson.mapper();
+        var mapper = PsycheJson.mapper();
         var saved = mapper.readValue(mapper.writeValueAsString(original.snapshot("ava", T)),
                 io.casehub.neocortex.cognition.snapshot.DomainActivationStateSnapshot.class);
         assertThat(saved).isEqualTo(original.snapshot("ava", T));

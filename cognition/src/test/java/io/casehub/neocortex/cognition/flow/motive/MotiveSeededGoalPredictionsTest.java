@@ -8,7 +8,7 @@ import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Host;
 import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Repair;
 import io.casehub.neocortex.cognition.flow.motive.MotiveRoadRepairTest.Want;
 import io.casehub.neocortex.cognition.goal.GoalProposalConfig;
-import io.casehub.neocortex.cognition.world.WorldJson;
+import io.casehub.neocortex.cognition.psyche.PsycheJson;
 import io.casehub.neocortex.memory.seeding.synthetic.GenerationConfig;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.NodeUpdate;
@@ -324,9 +324,9 @@ class MotiveSeededGoalPredictionsTest {
         var a = open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
         for (int k = 1; k <= 5; k++) {tick(a, k);}
         var save = MotiveRoadRepairTest.world(a).capture();
-        String json = WorldJson.write(save);
+        String json = PsycheJson.write(save);
         var restored = open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
-        MotiveRoadRepairTest.world(restored).restore(WorldJson.read(json));
+        MotiveRoadRepairTest.world(restored).restore(PsycheJson.read(json));
         var fork = open(want, word, Candidate.SA, FlowHost.Path.FACTORY);
         MotiveRoadRepairTest.world(fork).restore(save);
         String tag = "V6 " + want + " " + word;

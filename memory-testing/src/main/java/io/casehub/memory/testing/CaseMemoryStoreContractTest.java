@@ -141,8 +141,9 @@ public abstract class CaseMemoryStoreContractTest {
     // --- MemoryOrder ---
 
     @Test
-    void chronological_order_is_default() {
+    void chronological_order_is_default() throws InterruptedException {
         store().store(input("first"));
+        Thread.sleep(2);
         store().store(input("second"));
         var results = store().query(query().withOrder(MemoryOrder.CHRONOLOGICAL));
         assertEquals("second", results.get(0).text());
@@ -150,8 +151,9 @@ public abstract class CaseMemoryStoreContractTest {
     }
 
     @Test
-    void relevance_order_without_question_falls_back_to_chronological() {
+    void relevance_order_without_question_falls_back_to_chronological() throws InterruptedException {
         store().store(input("first"));
+        Thread.sleep(2);
         store().store(input("second"));
         var results = store().query(query().withOrder(MemoryOrder.RELEVANCE));
         assertEquals("second", results.get(0).text());

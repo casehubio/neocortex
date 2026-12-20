@@ -8,7 +8,7 @@ import io.casehub.neocortex.cognition.journal.EventRef;
 import io.casehub.neocortex.cognition.mood.EmotionCentre;
 import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
 import io.casehub.neocortex.cognition.mood.MoodSignal;
-import io.casehub.neocortex.cognition.world.CognitiveWorld;
+import io.casehub.neocortex.cognition.psyche.Psyche;
 import io.casehub.neocortex.cognitive.AlmaPadTable;
 import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import io.casehub.neocortex.cognitive.EmotionSource;
@@ -240,7 +240,7 @@ class ActionEmotionTraceTest {
         var h = new FlowHost(path, CognitionConfig.all());
         h.step(AVA, STEP, "friendly", "Sam welcomed you warmly and helped with your work", "sam");
         outcome(ctx -> List.of(PRIDE), Map.of()).accept(h);
-        var world = CognitiveWorld.of(h.core, TENANT).with("cbr", h.cbr).agents(AVA).clock(h.clock);
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents(AVA).clock(h.clock);
         var saved = world.capture();
         double[] want = bridgePush(List.of(PRIDE));
         assertThat(h.core.snapshot(AVA, TENANT).mood().pendingSignals()).as("pending mood signals in the save point")

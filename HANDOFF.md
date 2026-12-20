@@ -2,26 +2,37 @@
 
 ## Last Session
 
-Validated Darwin through the full Java gestation pipeline (#1364) — including LLM-dependent phases (KnowledgeEnrichment, QualityRemediation) via Anthropic Vertex. Fixed the gap detector measurement artifact: synthesised nodes (behavioral, cognitive-schema, cognitive) were inflating gap intensity. Inverted to an entity-type allowlist — mean gap intensity now 25%→43% with zero high-intensity gaps (was 25%→70%).
+Completed #1402 (BioML duplicate detection), #1403 (SeedRestructurePhase), and #1380 (pipeline fitness audit). All landed. Three follow-up issues filed (#1406, #1407, #1408) and queued.
 
-Named the runtime synthetic agent: **Psyche** (#1381). Vocabulary: engram → inception → connectome → psyche. Cerebrum = structural substrate within the psyche.
+### #1402 — BioML duplicate detection (landed)
 
-Captured the polishing loop vision (#1383): iterative gestation cycles that converge, with entity-layer stability and synthesis-layer re-derivation between cycles. Prerequisite: idempotency testing (#1382).
+LlmMergeReviewer SPI (merge/keep decisions), BiomlMerger (mechanical merge for all four block types with D11 supersession anchors), document-level applyMerges (walks nested period tree), dedup orchestration (deduplicate + deduplicateDocument), targeted fix pre-filter for D16 (checkEventDuplicate). 57 tests total.
 
-7 commits: 2d236de, d7d626c, 1c6ab1f, 0a1b1df, 4064798, 6063540, 7194442 (diary)
+### #1403 — SeedRestructurePhase (landed)
+
+Pipeline phase between per-scope generation and Cycle 1. Schema-validates fragments, parses them, assembles into single document (same-ID entities/periods/cognitives/themes merged mechanically), then runs BiomlDuplicateDetector for semantic dedup. 17 tests.
+
+### #1380 — Pipeline fitness audit (landed)
+
+Fixed @Priority(50) cross-module collision (QualityInspectionPhase → 51), @Priority(12) collision (RetokenisationPhase → 11), and partial staleness in ConcernApplicationPhase (allMatch → filter to live entities + warning log). Removed dead `blockTypePrefix` method from BiomlMerger.
+
+### Filed follow-up issues
+
+- #1408 — Renumber consolidation @Priority values (S/Low) — 4 remaining collisions in packed ranges
+- #1406 — Add progress reporting to 12 silent phases (M/Med) — ExperienceConsolidation, BehavioralSynthesis, GoalRecognition, MergeDetection are heaviest
+- #1407 — Add missing phases to DarwinGestationTest (M/Med) — 11 mindmap-intelligence phases lack factory methods and test coverage; depends on #1406
+
+## Published
+
+- neocortex canonical: 32 commits published to origin (rebased onto origin/main, resolved pom.xml and INDEX.md conflicts)
+- work canonical: 1 commit published
 
 ## Immediate Next Step
 
-#1364 — remaining acceptance criteria: entity reference coverage measurement, baseline updates in DarwinGestationTest. The pipeline validation is done; these are bookkeeping.
-
-## Queue State
-
-Active: #1364 (Re-run Darwin through Java pipeline). Done on branch: #1376, #1362, #1371, #1372, #1361, #1373, #1380. Waiting: #1374, #1375, #1365, #1381, #1382, #1383.
+#1381 — Rename CognitiveWorld to Psyche. In progress — code and docs renamed, build and tests pass.
 
 ## References
 
-- `mindmap-intelligence/src/main/java/.../InformationGapDetector.java` — entity-type allowlist fix
-- `memory-seeding/src/test/java/.../DarwinFullGestationTest.java` — LLM-backed full gestation test
-- `generation-pipeline/src/test/java/.../DarwinGenerationTest.java` — Vertex LLM wiring (tagged llm-eval)
-- `cognition/src/main/java/.../ConsolidationMediator.java` — added missing switch cases
-- `docs/blog/2026-12-13-mdp06-what-the-gap-detector-was-actually-measuring.md` — diary entry
+- `docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md` — BioML format spec
+- `generation-pipeline/src/main/java/io/casehub/neocortex/generation/bioml/` — all BioML source
+- `docs/blog/2026-12-17-mdp04-same-event-different-scope.md` — diary entry for #1402

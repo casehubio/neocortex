@@ -55,6 +55,7 @@ import io.casehub.neocortex.cognition.temporal.DefaultTemporalFocusOrchestrator;
 import io.casehub.neocortex.cognition.usermodel.UserModelConfig;
 import io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator;
 import io.casehub.neocortex.cognition.usermodel.UserProfileMemory;
+import io.casehub.neocortex.cognition.psyche.Psyche;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
@@ -373,9 +374,9 @@ public final class LongRunPipeline {
      * CAPS, defaults, hygiene) plus the CBR store, the agents added, and the simulated clock. Hosts
      * add the consolidation phases and trackers they run with {@code with(name, component)}.
      */
-    public io.casehub.neocortex.cognition.world.CognitiveWorld world() {
-        return io.casehub.neocortex.cognition.world.CognitiveWorld.of(core, TENANT)
-                .with("cbr", cbr).agents(descriptors.keySet()).clock(clock);
+    public Psyche world() {
+        return Psyche.of(core, TENANT)
+                     .with("cbr", cbr).agents(descriptors.keySet()).clock(clock);
     }
 
     // ------------------------------------------------------------------ agents

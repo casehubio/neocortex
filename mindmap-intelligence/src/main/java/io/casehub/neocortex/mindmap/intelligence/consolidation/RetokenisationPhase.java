@@ -32,7 +32,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-@Priority(12)
+@Priority(11)
 public class RetokenisationPhase implements ConsolidationPhase {
 
     private static final Logger LOG = Logger.getLogger(RetokenisationPhase.class.getName());
