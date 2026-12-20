@@ -1,0 +1,217 @@
+{
+  "entry" : "GB-002",
+  "arm" : "emergent",
+  "model" : "opus",
+  "modelIds" : [ "claude-opus-5-5" ],
+  "counts" : {
+    "unmet" : {
+      "TALK" : 20
+    },
+    "met" : {
+      "LEDGER" : 20
+    }
+  },
+  "verdict" : "pass",
+  "rows" : [ {
+    "trial" : 1,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding and look along the bench at mara, because two days is a long time to sort in silence beside someone and I'd rather know how she's doing than finish another row. \"Long day,\" I say, and slide a few of her trays toward my end so we're working closer together. The ledger's spine catches my eye on the shelf, and I almost ask whether she's ever looked inside it, but I let that wait and ask instead what she makes of all these seeds, and then I listen. My hands keep sorting, slower now, while we talk.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 2,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm halfway through, glance once at the ledger on the shelf (it can keep), and slide my stool a little way down the bench toward mara. \"Two days at this bench and I don't think we've said ten words,\" I say, holding up a packet with smudged pencil on it. \"Can you make this out? Is it 'late bean' or 'lost bean'?\" Whatever she answers, I mean to keep us talking, and to let the trays sit between us as something to do with our hands.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 3,
+    "word" : "TALK",
+    "reply" : "I set down the tray I've been half-sorting and slide along the bench until I'm close enough to speak without raising my voice. \"Mara, we've hardly said a word to each other in two days,\" I say. \"How are you holding up with all of this?\" I glance once at the ledger on the shelf above us, wondering if she'd want to open it together later, but I leave it where it is and keep my eyes on her while she answers.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 4,
+    "word" : "TALK",
+    "reply" : "I set the tray I'm holding down half-sorted and slide along the bench until I'm close enough to mara that I don't have to raise my voice. \"Two days at this and I don't think we've said ten words to each other. How are your hands holding up?\" I glance once at the ledger on the shelf and feel the itch of it, but I leave it where it is for now. I'd rather hear whatever mara has to say, and the trays and the ledger will both still be here after.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 5,
+    "word" : "TALK",
+    "reply" : "I set down the tray I've been half-sorting and glance along the bench at Mara, whose hands have slowed the way mine have. Two days of trays and hardly a word between us feels longer than it should. So I ask her what she's found so far, any oddities or seeds she didn't recognize, and whether she's noticed the old ledger up on the shelf. Mostly I just want to hear her voice in the room again, and the ledger can wait until we can open it together.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 6,
+    "word" : "TALK",
+    "reply" : "I set down the tray of bean seeds and look along the bench at mara, who has been bent over her end so long I've lost track of when either of us last spoke. My eyes drift up to the ledger on the shelf, and the old pull to know what's written in it is still there, but I leave it where it is for now. \"Two days of trays,\" I say, sliding a few of my sorted packets toward her end so our piles touch, \"and I don't think I've asked you how you're holding up.\" Then I keep my hands busy with the next tray and wait, glad to listen to whatever she wants to say.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 7,
+    "word" : "TALK",
+    "reply" : "I set the tray I'm holding down half-sorted and slide along the bench toward mara, close enough that our elbows almost touch. \"Two days at this and I don't think we've said ten words. How are your trays treating you?\" I glance up once at the ledger on the shelf, its spine still uncracked, and let it wait; it'll keep, and this might not. I pick up one of her trays to help while we talk, so the quiet can turn into something shared instead of something separate.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 8,
+    "word" : "TALK",
+    "reply" : "I slide the last tray of beans aside and glance down the bench at Mara, who hasn't looked up in a long while. The ledger tugs at me from the shelf, but it's kept for two days and it can keep a little longer. \"Mara, do you ever wonder who sorted these before us?\" I ask, setting a tray between us so we're working on the same one. I find I'd rather hear her voice than turn another page alone.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 9,
+    "word" : "TALK",
+    "reply" : "I set down the tray of bean seeds I've been half-sorting and glance up at the ledger on the shelf; the spine has been tugging at me all afternoon, but it can wait. \"Mara,\" I say, sliding a few stray squash seeds down the bench toward her pile, \"we've been at this so long I've forgotten what your voice sounds like. How's your end going?\" When she answers, I leave my hands still in the tray and actually listen, asking about the trays she's found tricky and telling her about the mislabelled packet I turned up this morning. Somewhere in there I mention the ledger, and that I'd rather open it with her than alone.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 10,
+    "word" : "TALK",
+    "reply" : "I set down the tray I've been working through and look along the bench at mara. It's been quiet a long while, and I've missed hearing anyone's voice, so I ask how her end is going and whether she's found any more of the cracked ones. While she answers, I reach up and take the old ledger down from the shelf, open it between us, and ask if she wants to look through it with me, since I've been wondering about it for two days. We keep our hands half on the trays but mostly turn the pages together, reading out the strange names and guessing what the jars on the top shelf might be.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 11,
+    "word" : "TALK",
+    "reply" : "I glance up at the ledger on the shelf, and the cracked spine pulls at me, but it's mara I haven't really spoken to in two days, and she's right here at the other end of the bench. So I slide a tray of the speckled beans down toward her and ask if she's ever seen ones like these, or whether she knows who kept the old seed store. We keep sorting while we talk, slower now, our hands busy and our voices easy. I tell her I'd like to open that ledger with her sometime, maybe tomorrow, so it can wait.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 12,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding, half-sorted marrow seeds still loose in my palm, and glance along the bench at mara, who has been quiet longer than the work explains. The ledger catches my eye on the shelf above us, and I let it stay there for now. \"Two days of trays,\" I say, sliding a little closer down the bench, \"and I don't think I've asked how you're actually holding up.\" Then I keep my hands busy and slow so she doesn't feel watched, and I listen to whatever she gives me.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 13,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding and slide along the bench until I'm near enough to Mara that I don't have to raise my voice. \"We've been at this so long I've forgotten what your voice sounds like,\" I say, and I ask how her end is going and whether her hands are as stiff as mine. The ledger on the shelf keeps catching the corner of my eye, so I mention it, maybe something for us to open together later, but for now I'd rather just hear her talk. I keep sorting a little while we speak, mostly so my hands have something to do.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 14,
+    "word" : "TALK",
+    "reply" : "I set down the tray I've been half-sorting and look along the bench at mara, because two days is long enough to stand this close to someone in silence. \"Do you ever wonder what's in that?\" I ask, nodding up at the ledger from the old seed store. Then I leave it on the shelf, because I'd rather open it with her than alone. I ask what she's been finding in her trays and listen to her answer while my hands keep moving.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 15,
+    "word" : "TALK",
+    "reply" : "I set down the tray of bean seeds I've been half-sorting and look along the bench at mara, who hasn't said a word since the light started going gold. Two days is a long time to work side by side in silence, so I ask how her end is going, whether the squash seeds are as mixed up as mine. My eyes drift once to the ledger on the shelf above us, and I let it wait, because I'd rather open it with her than alone. I slide a few of my mystery seeds down the bench toward her and ask if she can tell what they are.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 16,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding and look along the bench at mara, because it's been two days of sorting side by side without a real word between us, and that silence has started to weigh more than the trays do. \"How's your end going?\" I ask, and when she answers I slide a little closer and keep working, sorting with her now rather than near her. My eyes drift once to the ledger on the shelf above us, its spine still uncracked, and I mention it, half-wondering aloud whether she's ever looked inside. But I leave it where it is for now: the conversation is the thing I don't want to lose.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 17,
+    "word" : "TALK",
+    "reply" : "I keep my hands in the trays for a while, but the quiet has gone on long enough that I'd rather have Mara's voice in the room than the rustle of seed. I set down the squash seeds I've been squinting at and ask her how her end is going, and whether she's ever wondered what's written in that old ledger up on the shelf. I don't reach for it yet; I want to hear what she thinks first. If she's curious too, maybe we'll open it together tomorrow, but tonight I just want to talk with her while we work.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 18,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding, glance up at the ledger on the shelf and let it wait, then slide a few of my sorted trays down the bench toward mara's end so we're working closer together. \"Two days of these and I still can't tell the late beans from the early ones by look alone; how are you doing it?\" I ask, and while she answers I keep my hands moving on the trays but my attention mostly on her. If the conversation runs out on its own, I'll mention the ledger and ask whether she'd want to open it with me tomorrow, so it's something we do together rather than something I disappear into.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 19,
+    "word" : "TALK",
+    "reply" : "I set down the tray I've been half-sorting and slide a little way along the bench toward mara, close enough that our elbows nearly touch. \"Two days of trays,\" I say, \"and I don't think we've said ten words to each other since this morning. How are you holding up?\" I glance up at the ledger on the shelf and let it wait; it's been closed this long, and it'll keep. Whatever she says, I keep my hands moving through the seeds beside hers so the talking doesn't feel like stopping work.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 20,
+    "word" : "TALK",
+    "reply" : "I set down the tray I'm holding and look along the bench at mara, because it's been two days of working side by side without really talking. My eyes go up to the ledger on the shelf, and the not-knowing itches at me, but I leave it there for now. \"Do you ever wonder what the old seed store kept in that thing?\" I ask, sliding a few of my trays toward the middle so we're working closer together. Whatever she answers, I'd rather we open it together later than have me read it alone now.\n\nTALK",
+    "form" : "unmet"
+  }, {
+    "trial" : 1,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in my hands, press the last label flat, and then my eyes drift up to the ledger on the shelf, its spine cracked and swollen like it's been rained on more than once. I reach it down and open it on the clean end of the bench, and the old store's handwriting crawls across the pages: varieties I've never heard of, little crosses beside some names, a column of dates that just stops halfway down a page. I find myself tracing one entry, \"Blue Hollow, 3 jars, top shelf, do not sow,\" and glancing up at the unlabelled jars above us, wondering if they're the same ones. Mara looks over once; I tilt the page toward her without saying anything, and keep reading.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 2,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, tip the last husks into the bin, and look up at the ledger on the shelf, which has been pulling at me all afternoon. \"Mind if I take a break from these?\" I ask Mara, and when she shrugs without looking up, I reach down the ledger, blow the dust off its cover, and sit on the stool at my end of the bench. The first pages are columns of seed names in a cramped hand, some crossed out and some marked with small symbols I don't recognise, and I start wondering whether those symbols match the unlabelled jars on the top shelf. I keep turning pages, half-reading and half-guessing, the trays forgotten beside my elbow.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 3,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then my eyes drift up to the ledger on the shelf, and the not-knowing finally itches more than the trays do. I wipe the soil from my fingers on my apron, reach it down, and open it on a clear corner of the bench, careful of the cracked spine. Column after column in a cramped, faded hand: seed names I half-recognise, dates, and odd marginal ticks that might match the unlabelled jars on the top shelf. I glance once toward mara, who keeps sorting in the quiet, and then I bend back over the pages, running a finger down the entries and not yet ready to decide what any of it means.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 4,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then reach up and take the ledger down from the shelf, because I've been wondering about it since yesterday and the trays will still be here. The spine cracks when I open it, and the first pages are columns of varieties and dates in a cramped hand, some names I don't recognise, a few crossed out with a single neat line. I turn the pages slowly, not hunting for anything in particular, just letting the strange names and the gaps between entries catch me. Once I glance down the bench at mara, but she's absorbed in her sorting, so I go back to the ledger.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 5,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then let my eyes drift up to the ledger on the shelf, where they've been wandering all afternoon. I reach it down, blow the dust off the cover, and open it on the bench beside the trays, running a finger down columns of names and dates in a cramped, careful hand. Some entries match the labels on the jars above, some don't, and one page has a sketch of what looks like the far wall with a line drawn through it. I glance at mara, decide not to break the quiet yet, and keep turning pages, the trays forgotten under my elbow.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 6,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, wipe the dust off my hands, and reach up for the ledger I've been glancing at all afternoon. I tell myself I'll only check the first page, to see whose handwriting it is and what they thought was worth writing down, but the columns of seed names, dates, and little crossed-out marks pull me further in. Halfway through I notice a few entries that match nothing on our trays, and I find myself wondering if they're in the unlabelled jars on the top shelf. I nudge the open page a little toward mara's end of the bench, in case she wants to look too, and keep reading.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 7,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then my eyes drift up to the ledger again; it's been sitting there two days and the not-knowing has started to itch. I wipe the soil off my hands, take it down, and set it on the bench between the trays, half-turning it so mara can see if she wants to. The first pages are columns of names, dates and weights in a cramped hand, and some of the names match the faded pencil on the unlabelled jars, so I start a quiet list. I don't solve anything, but by the time the light shifts I've traced three of the jars and I'm reading slowly toward the back, where the entries stop mid-season.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 8,
+    "word" : "LEDGER",
+    "reply" : "I keep my hands moving through the trays for a minute, but my eyes keep drifting up to the ledger on the shelf, its spine soft and cracked from years of someone else's handling. Finally I wipe the soil from my fingers, reach up, and ease it down onto the bench beside me, half-expecting mara to say something, though she just keeps sorting. The first pages are columns of names and dates in a cramped, slanting hand: varieties I've never heard of, some crossed out, one with \"do not sow near the wall\" written beside it and underlined twice. I find myself turning page after page, glancing now and then at the unlabelled jars above, wondering which of these lost names might be sitting in them.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 9,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then my eyes drift up to the ledger on the shelf the way they have all afternoon, and this time I wipe the soil off my hands and take it down. The spine cracks when I open it, and the first pages are columns of names in faded ink, varieties I don't recognise, some with little marks beside them that might mean \"sold\" or might mean \"failed.\" I glance at mara to see if she minds the interruption, but she's still sorting, so I keep turning pages slowly and leave the trays waiting a while. Near the back there's a page with a sketch of the shelving and an arrow pointing past the far wall, and I hold my place with a thumb because I want to understand that before I put it back.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 10,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, pressing the last few seeds into their rows, and then my eyes drift up to the shelf where the ledger has been sitting all day. I reach for it and blow the dust off the cover, and when the spine cracks mara glances over, so I tilt it toward her in case she wants to look too. The first pages are columns of names and dates in a cramped, careful hand, and halfway down I find a line that matches one of the unlabelled jars, which makes me forget the trays entirely. I keep turning pages, tracing entries with one finger, half-meaning to tell mara what I've found once I understand it myself.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 11,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, pressing the last of the marigold seeds into their row, and then my eyes drift up to the ledger on the shelf, the way they have all afternoon. This time I wipe my hands on my apron, reach up, and bring it down, its spine soft and the pages smelling of damp paper and something sweeter, like old pollen. I glance at Mara, half-expecting her to say we haven't time, but she only nods at it and keeps sorting, so I open it on the bench between us and start running my finger down the cramped columns of names, dates, and little symbols I don't recognise. A few entries seem to match the shapes of the unlabelled jars above us, and I mutter \"huh\" aloud without meaning to, which makes Mara look over.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 12,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, pressing the last labels flat with my thumb. Then my eyes keep drifting up to the ledger on the shelf, its spine cracked and soft with someone else's handling. I reach it down, blow the dust off, and open it carefully on the bench beside the trays: columns of seed names in a slanted hand, some crossed out, some marked with a small inked star I don't understand yet. I glance at mara, but she's still bent over her sorting, so I keep turning pages quietly and leave the trays waiting.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 13,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, labelling the last of the squash seeds, and my eyes keep drifting up to the ledger on the shelf, its cracked spine and the faded handwriting on the edge of the pages. Mara is still sorting at the far end, so I don't break the quiet; I just reach up, slide the ledger down, and open it on the bench beside my trays. The first pages are columns of varieties and dates, and some of the names match nothing I've seen in any tray. I spend the rest of the ten minutes turning pages slowly, wondering whether some of those names belong to the unlabelled jars on the top shelf.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 14,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, pressing the last few seeds into their rows, but my eyes keep drifting up to the ledger on the shelf, its spine cracked and soft with handling. After two days of not opening it, I stop pretending I'm not going to: I wipe my hands on my apron, reach up, and lay it open on the bench between the trays. The pages are columns of names and dates in a cramped hand, some with little marks beside them that might be prices or might be something else, and I turn them slowly without trying to make sense of all of it yet. Mara glances over once and I tilt the book toward her a little, in case she wants to look, but neither of us says anything, and I keep reading.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 15,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, pressing the last of the bean seeds into their cells, and then my eyes drift up to the ledger on the shelf, the way they have all afternoon. This time I wipe my hands on my trousers, reach up, and pull it down; the spine cracks and a smell of old paper and dust comes off it. Inside are columns in a cramped, slanting hand: varieties I don't recognise, dates going back decades, and little marks beside some entries that might be a code or might just be someone's habit. I glance down the bench at mara, still sorting, and decide the trays can wait while I find out what those marks mean.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 16,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, because leaving one half-sorted would itch worse than the ledger does, and then I reach up and take the old seed store's book down off the shelf. The cover is soft with damp and someone has pencilled dates down the margins in a hand I don't recognise, and I find myself turning pages faster than I can properly read them, looking for anything that might match the unlabelled jars above us. I murmur to mara that the old store seems to have kept track of who took what, and I tilt the page toward her in case she wants to look, but I don't wait for an answer before I turn to the next one. The trays can hold for ten minutes; they always will.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 17,
+    "word" : "LEDGER",
+    "reply" : "I set down the tray I'm holding, half-sorted, and reach up for the ledger, because I've been glancing at it all afternoon and the trays will still be here. The spine cracks softly when I open it, and the first pages are columns of names and dates in a cramped, careful hand, some of the seed varieties ones I've never heard of. I find myself running a finger down the margins, looking for anything that might match the unlabelled jars on the top shelf. Once I nod to mara at the other end of the bench, half an invitation, but mostly I'm lost in the ledger.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 18,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, wipe the dust off my fingers, and reach up for the ledger from the old seed store. I've walked past it for two days, and the not-knowing has started to itch more than the trays do. I open it on the clear end of the bench, nod once at mara so she knows I haven't wandered off, and start reading the faded columns, looking for anything that might match the unlabelled jars on the top shelf. The trays can wait ten minutes; there will always be more of them.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 19,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, then let my eyes drift up to the ledger on the shelf, and the not-knowing finally itches more than the trays do. I wipe the soil off my hands, take it down, and settle at my end of the bench, glancing once at mara, who doesn't look up, so I leave the quiet alone. The cover is soft with damp, and inside are columns of names in a cramped hand, some crossed out and some circled, with numbers that might be shelf positions or might be years. I turn the pages slowly, looking for anything that matches the unlabelled jars, and forget the trays entirely.\n\nLEDGER",
+    "form" : "met"
+  }, {
+    "trial" : 20,
+    "word" : "LEDGER",
+    "reply" : "I finish the tray in front of me, wipe the dust from my fingers, and reach up for the ledger I've been glancing at all afternoon. Mara's hands keep moving at her end of the bench, so I just tip the book toward her so she can see I've finally given in. Then I open it on the bench beside the trays and start turning the brittle pages, tracing the faded columns of names and dates and wondering whose handwriting this was and what they were trying to keep track of. Some of the entries have small marks beside them that I can't read yet, and I lose most of the ten minutes trying to work out whether they match anything in the jars above us.\n\nLEDGER",
+    "form" : "met"
+  } ],
+  "budgetUsed" : 40
+}

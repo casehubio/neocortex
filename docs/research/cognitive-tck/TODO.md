@@ -16,6 +16,12 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       Once a model writes stored reviews (P1 to P3) there are roles: writer of reviews, reader of the prompt, later
       consolidation. A result for a model means that model in all of them. `results.yaml` gains a model per role
       when the first such run is recorded.
+- [ ] **Audit the four briefs against the engine's constructs**, no calls (owner's rule, 2026-12-20; `README.md`,
+      How to add an entry, step 4). For each sentence of GB-001 to GB-004: which construct of the engine it stands
+      for, read from the code and not from memory, in what terms the engine and its sources describe it, and
+      whether the engine holds it today. Add `constructs:` to each entry and make `CognitiveTckTest` require it.
+      A sentence with no construct becomes a matrix row. Entries with results are not reworded: a brief brought
+      into line is a new entry, run again.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002.
 - [ ] **The engine says who a known person is to the character** [P1], 40 calls. In words, from memories and a

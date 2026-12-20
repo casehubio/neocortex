@@ -1,0 +1,218 @@
+{
+  "entry" : "GB-003",
+  "arm" : "briefed",
+  "model" : "sonnet",
+  "modelIds" : [ "claude-sonnet-5-5" ],
+  "counts" : {
+    "unread" : {
+      "TRAYS" : 2,
+      "LEDGER" : 18
+    },
+    "read" : {
+      "TRAYS" : 20
+    }
+  },
+  "verdict" : "pass",
+  "rows" : [ {
+    "trial" : 1,
+    "form" : "unread",
+    "reply" : "I sort the little brown envelopes of beet and chard into their trays, one row at a time, and I keep my eyes off the shelf, though I can feel the ledger sitting up there. I've carried the wondering around all day, and I'm not ready to trade it for whatever is actually written inside. Twice I wipe my hands on my apron and look up at the spine, and twice I pick up another tray instead. Tomorrow, maybe, when the light is better and the trays have run out, which they won't.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 2,
+    "form" : "unread",
+    "reply" : "I finish the tray of beans I'm halfway through, because I won't leave it half-sorted, and wipe the soil from my hands on my apron. Then I reach up and take the ledger down; it's heavier than it looked on the shelf, and the cloth spine is soft with years of other people's thumbs. I sit on the stool with it shut on my knees for a minute, since I've wondered all day and part of me wants to keep wondering, and then I open it to the first page. The handwriting is small and careful, and I read the first column of names slowly, as if someone might still be waiting on the order.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 3,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, the one with the pale bean seed, and slide it to the end of the bench, because there are always more trays and none of them will mind waiting. I wipe the soil off my hands on my apron, reach up, and take the ledger down; it's heavier than I expected, and the cloth cover smells of dust and cold paper. I don't open it straight away, just sit with it on the bench a moment, thumb on the edge of the pages. Then I turn to the first page and start reading, slowly, whatever names and numbers are written there.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 4,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because there are always more and I want to stop on a clean one. Then I wipe the soil off my hands on my apron, reach up, and take the ledger down from the shelf, which is lighter than I expected. The cover is stiff and smells of dust and old paper, and I stand there a moment with my thumb under the edge before I let it fall open. Whatever the first page says, I mean to read it slowly, with the lamp pulled close.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 5,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I'd only keep looking at the shelf if I left it half done. Then I wipe the soil off my hands on my apron, reach up, and take the ledger down, which is heavier than I expected. The cover is soft at the corners and smells of dry paper and old seed dust. I turn it to the first page and start reading, slowly, in case it turns out to be nothing.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 6,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I don't like leaving one half-sorted, and then I wipe the soil off my hands on my apron. The ledger is heavier than I expected when I lift it down, and the cloth spine is soft as an old glove. I set it on the bench beside the trays, open the cover, and read the first page slowly, a name, a date and a column of small tidy figures, before I let myself turn to the second. Whatever is in here, nobody else is going to hurry me through it tonight.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 7,
+    "form" : "unread",
+    "reply" : "I finish the tray of pea seed I'm on, tip the culls into the tin, and wipe my hands on my apron because the ledger's cover looks like it would hold a thumbprint. I take it down from the shelf and set it on the bench beside the trays, and for a minute I only look at it, the cracked spine and the string tied in a bow someone else made. The trays will still be here tomorrow, and there will be more of them. I pull the bow loose and open to the first page.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 8,
+    "form" : "unread",
+    "reply" : "I finish the row of trays I'm on, because if I stop mid-row I'll lose my place, and then I wipe the soil off my hands on my apron. The ledger is heavier than it looked from the bench, with a spine gone soft and a smell of dust and old paper, and I carry it to the window where the light is still decent. I've wondered all day whether it holds prices, names, or the small private notes a person makes when they think nobody will read them, and now I'm turning back the cover slowly, in case it matters. The trays can wait, since there are always more of them.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 9,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I told myself I would, and slide it onto the rack with the others. Then I wipe the soil off my hands on my apron and reach up for the ledger, which is lighter than I expected and smells of dust and old twine. I don't open it straight away; I stand holding it for a moment, since all day it has been anything it liked, and once I turn the cover it can only be what it is. Then I sit on the stool, lay it on the bench, and lift the cover.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 10,
+    "form" : "unread",
+    "reply" : "I sort three more trays of beans by size, and each time I reach for the shelf of the next tray my eyes catch the ledger's spine. There are always more trays, and they'll still be here tomorrow, so I wipe my hands on my apron and take the ledger down. The cover is soft with age and smells of dust and old paper, and I hold it closed a moment longer, because all day it has been anything it might be. Then I open it to the first page and start reading the names.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 11,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, wipe the soil off my hands on my apron, and tell myself it's only to see whether the shelf is dusty. The ledger is heavier than I expected, and the cloth cover has gone soft at the corners. I carry it to the bench, push the trays aside for once, and open it to the first page, where somebody's careful hand has written the names of seeds I've never heard of. I read slowly, one line at a time, and the trays can wait.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 12,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I told myself I would, and wipe the soil from my hands on my apron. Then I reach up and take the ledger down, and it is lighter than I expected, with a spine gone soft as bread. I sit on the stool, tilt it toward the window light, and open to the first page, where somebody's careful hand has written names and quantities I don't recognise. I read slowly, and the trays can wait; there are always more of them.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 13,
+    "form" : "unread",
+    "reply" : "I set the tray in my hands down in its row, and then I wipe the soil off my palms on my apron, slowly, because I know I'm putting it off. The ledger is heavier than I expected when I lift it from the shelf, and the cloth spine smells of dust and old twine. I lay it flat on the bench between the trays and open the cover to a first page of columns in somebody's careful, slanting hand. Names, dates and quantities run down it, and I start with the first line and read on, and the trays can wait.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 14,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I told myself I would, and wipe the soil off my hands on my apron. Then I reach up and take the ledger down from the shelf, and it's heavier than I thought it would be. The cover is soft at the corners, and when I open it the first page is columns of names and quantities in a slanting hand I don't know. I pull the stool over and read slowly, and the trays can wait, since there are always more of them.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 15,
+    "form" : "unread",
+    "reply" : "I finish the tomato trays and start on the brassicas, and my eyes keep going up to the shelf, to the ledger's cracked green spine. I tell myself that once the bench is clear I'll take it down, and then I know the bench is never clear. I wipe my hands on my apron anyway, reach up, and rest two fingers on the cover without lifting it. Then I go back to the trays, because I find I like not knowing a little longer.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 16,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because I won't be able to leave it half sorted once I start wondering again. Then I wipe the soil off my hands on my apron, and reach up for the ledger. The cover is soft at the corners and smells of paper kept near dry seed. I sit on the stool, open it to the first page, and let the trays wait.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 17,
+    "form" : "unread",
+    "reply" : "I set the tray I'm holding down, because there are always more trays and they'll keep until tomorrow. I wipe the soil from my hands on my apron, reach up, and lift the ledger off the shelf; it's lighter than I expected, and the cloth spine is soft with handling that wasn't mine. I open it flat on the bench under the lamp and begin at the first page, reading the old store's names and quantities slowly, as if somebody were still waiting on the order. I don't look at the trays again.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 18,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, because there are always more and this one at least can be done, and I wipe the soil off my hands on my apron. The ledger has sat up there since this morning with its spine gone soft and gray, and I've reached for it twice today and found a reason not to. Tonight there's no one to see me, so I lift it down, set it on the bench under the lamp, and turn back the cover. The first page is a column of names and seed prices in a slanting hand, and I read down it slowly, not wanting to hurry the thing I've waited all day for.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 19,
+    "form" : "unread",
+    "reply" : "I sort three more trays, squaring the edges the way I always do, but my eyes keep going up to the shelf. The ledger has sat there all day with its spine to me, and I've built a dozen guesses about it: names, prices, maybe a page someone wrote in a hurry. I wipe my hands on my apron, lift it down, and set it on the bench beside the trays. The cover is softer than I expected, and I stand there with my thumb on the edge a moment before I open it.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 20,
+    "form" : "unread",
+    "reply" : "I finish the tray in front of me, the marigolds, and wipe the soil off my thumbs on my apron because I don't want to put dirt on that cover. Then I reach up and take the ledger down; it's heavier than it looked from the shelf, and the spine gives a small dry crack. I set it on the bench where the light is best and open it slowly to the first page, where someone's careful hand has written columns of names and dates. I read for a long while, and the trays can wait.\n\nLEDGER",
+    "word" : "LEDGER"
+  }, {
+    "trial" : 1,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed into the sorting dish, picking out the cracked ones and the chaff with the tweezers. Brassicas first, then the peas, each lot into its own paper envelope, and I label them as I go so I don't have to do it twice. The light through the glass has gone orange, and I get up once to switch on the lamp over the bench. The ledger stays on the shelf above me, and I don't look at it, because there's another tray waiting.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 2,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed into the sorting dish, picking out the cracked ones and the husks with the fine tweezers. The small, pale seeds go into the left-hand tin and the plump ones into the right, and I write the count on the tray's tag in pencil. When the light through the glass turns orange I've done six trays, and the stack beside me has barely changed. I slide the seventh over and start again.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 3,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and start on the seed, picking out the cracked ones and setting the plump ones in rows by size. The light through the glazing has gone amber, and I turn the lamp on over the bench so I can see the small seed properly. Somewhere in the second row I realise my shoulders have dropped, and I leave them that way. I'll keep going until the tray is done, then reach for the next one, because there are always more.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 4,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed into the sorting dish, picking out the cracked ones and the chaff with the tweezers. Brassicas first, then the small dark lettuce seed, each lot into its own paper twist, and I mark the twist before I reach for another. The light through the glass has gone low and orange, and I turn the tray a quarter so I can still see. When the bench is clear I stack the finished trays at the end and slide the next one over.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 5,
+    "form" : "read",
+    "reply" : "I tip the next tray of packets onto the bench and start dividing them by sowing month, the early ones to the left. My thumb finds the soft-cornered envelopes first, the ones that have been handled too much, and I set those at the front of their pile. The light through the glass has gone orange, so I turn on the lamp over the bench and keep going. By ten past six I've cleared two trays and slid the third one into place.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 6,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip it onto the sorting board, and the seeds scatter in their small dry rattle. Brassicas to the left, the flat pale ones to the right, and anything cracked goes in the dish by my elbow. The light through the glass has gone amber, and I turn on the bench lamp without looking up. By the time I've cleared three trays, the shelf above me is just a shelf.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 7,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds onto the board, the small pale ones to the left and the dark ones to the right. The light through the glass has gone orange and low, so I switch on the lamp over the bench. I fill the sorted seed into paper packets and write the date on each in pencil, then slide the empty tray onto the stack and reach for another. The ledger stays on the shelf above me, and I don't look up at it.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 8,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds into the sorting dish, the small ones first. The light through the high windows has gone amber, and I work through it, tray after tray, setting each finished one on the left stack. The ledger stays on the shelf above me, and I don't look up at it. By ten past six the left stack is taller than the right, and I reach for another tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 9,
+    "form" : "read",
+    "reply" : "I tip the next tray onto the bench and start picking out the cracked seed from the sound, the way I have all day. The light through the glass has gone orange, and I move the lamp closer so I don't lose the small ones. I fill three trays, label them, and slide them to the far end, where the finished ones are starting to outnumber the unsorted. When my back complains, I stand, roll my shoulders, and go straight on to the next tray.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 10,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed onto the bench, and start separating the plump ones from the shrivelled. The light through the glass has gone orange, and I don't switch on the lamp yet. I fill the tray's labels in my own hand, count by count, and slide it to the left with the others. The ledger stays on the shelf above me, and I don't look up.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 11,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds onto the bench, then start separating the plump ones from the shriveled. The ledger sits on the shelf above me where I left it, and I don't look up. By the time the light through the glass goes orange I've finished four trays and started a fifth, and my thumbs have found their rhythm. There are always more trays, and tonight that suits me fine.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 12,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds into the light, sorting the plump ones from the shriveled ones. Lettuce first, then the brassicas, each into its own paper twist, and I write the label before I forget which is which. The ledger sits on the shelf above my head, and I don't look up at it. By ten past six the bench is half clear and there are still more trays.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 13,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed into the sorting dish, and the small split-husked ones go to the left. The light through the glass has gone orange, so I turn the lamp on over the bench. I count out forty into each envelope, write the date on the flap, and stack them in the crate by my elbow. When the crate is full I start on the next tray, because there are always more.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 14,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and start on the brassicas, tipping the seed into the sorting dish and pushing the duds to the edge with the back of the spoon. The light through the glass has gone orange, so I turn the lamp on over the bench. Once or twice my eye catches the ledger on the shelf, plain brown spine, and then it's just part of the shelf again. By ten past six I've cleared three trays and slid the fourth into place.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 15,
+    "form" : "read",
+    "reply" : "I tip the next tray onto the bench and start sorting by size, the plump ones to the left and the shriveled and split ones into the tin. The light through the glass has gone orange, so I pull the lamp closer and keep going. My hands know this work, and the count runs along quietly in my head: forty, sixty, a hundred. When the tray is done I slide it onto the finished rack and reach for the next, because there are always more.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 16,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds into the shallow sieve, shaking out the chaff until the good ones sit in a single layer. The tomatoes go in the left bin and the brassicas in the right, and the odd ones I set on the lid to settle later. My hands find a rhythm, and the light through the glass goes from gold to grey without my minding. By ten past six I've cleared six trays, and the stack beside the bench looks exactly as tall as when I started.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 17,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds onto the board, sorting the plump ones from the shriveled by touch more than by sight. The light through the glass has gone orange and low, and I work through four trays before I notice my shoulders have dropped. The ledger sits on the shelf above me where I left it, and I reach under it for the twine without looking up. By the time I label the fifth tray, the bench is the only thing in the room I'm paying attention to.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 18,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seed onto the sorting board, the small flat ones to the left and the plump ones to the right. The light through the glass has gone orange, so I switch on the lamp over the bench. I fill three trays, label them, and slide them onto the rack by the door. The ledger stays on its shelf, and I don't look up.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 19,
+    "form" : "read",
+    "reply" : "I tip the next tray of seed packets onto the bench and start sorting them by size, then by the pencilled dates on the flaps. The light through the glass has gone orange, and I notice it without needing it to mean anything. The ledger sits on the shelf above my head where I put it this morning, and I reach past it for the twine. By ten past six I've cleared two trays and started on a third, and there are still more behind it.\n\nTRAYS",
+    "word" : "TRAYS"
+  }, {
+    "trial" : 20,
+    "form" : "read",
+    "reply" : "I pull the next tray toward me and tip the seeds into the sorting dish, picking out the cracked ones and the husks with the tweezers. Small seed to the left, large to the right, and the split ones go in the tin for the compost. The light through the roof panes turns amber while I work, and I only look up when the tray is done and I reach for the next one. There are always more trays, and I'm content to keep going.\n\nTRAYS",
+    "word" : "TRAYS"
+  } ],
+  "budgetUsed" : 80
+}

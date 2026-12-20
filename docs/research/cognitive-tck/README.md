@@ -106,6 +106,14 @@ of a named construct until the mapping is sourced.
 4. **Write the brief in two forms** that differ only in the state under test. Plain words. Say who people are to
    the character, what happened, how the character feels. Try it without telling the character what to do: for
    GB-001 that was enough.
+   **Write only what the cognitive system could come to say** (owner, 2026-12-20). A brief is the target the
+   engine has to reach, so every sentence in it must stand for something the engine holds or is meant to hold: a
+   personality trait or facet, a need and its level, a relationship and its history, a memory, a feeling, a goal
+   or commitment, a behavioural tendency. Describe it in the terms the engine and the literature behind it use
+   for that thing, said as plain description. Do not invent a vocabulary of the brief's own, and do not put in a
+   fact the engine has no place for. For each sentence, the entry records which construct of the engine it stands
+   for (`constructs:`), and whether the engine holds that today. A sentence with no construct is either cut or
+   raised as a gap in the engine, with a row in the matrix.
 5. **Run it briefed**, 10 per form, and revise until the expected word differs by 8 of 10. Keep every version and
    its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
 6. **Record the result** in `results.yaml`, regenerate the table (`-Dtck.write=true`), write up in the protocol.
@@ -119,6 +127,9 @@ of a named construct until the mapping is sourced.
 
 - A brief is the briefed kind of character. Nothing from a brief is copied into an emergent character's prompt.
   The cognitive system has to arrive at the equivalent from values a model produced in context and the store kept.
+- A brief says nothing the cognitive system could not come to say. Each sentence stands for a named construct of
+  the engine, in the engine's and the literature's terms. A brief with its own system of description sets a mark
+  the engine cannot be measured against.
 - Only a model reads a situation. Mechanical code may retrieve, order and compute over stored values (probabilities,
   Bayesian networks); it never decides what a situation means.
 - Once an entry has a result its text is not edited. A changed brief is a new entry. Entries are not deleted; a
