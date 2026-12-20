@@ -104,6 +104,13 @@
       <artifactId>casehub-neocortex-cognition-api</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- The cognitive TCK: its loader, for the tests that tie the kit's entries to the probes they came from. -->
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-neocortex-cognitive-tck</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
     <!-- The scripted host of the cognition module's own tests (FlowHost, the motive scripts), for the
          needs probe (protocol section 26): its stimuli are rendered by those scripts, unchanged. -->
     <dependency>

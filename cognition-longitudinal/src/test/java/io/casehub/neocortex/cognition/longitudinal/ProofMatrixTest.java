@@ -37,6 +37,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * </ul>
  *
  * <p>The test does not judge whether a status is right; it checks that each one comes with what it must record.
+ * That a failed row is among the kit's dead ends and a ready row on its list is checked with the kit, in the module
+ * {@code cognitive-tck} ({@code KitChecks.deadEnds}, {@code KitChecks.todo}).
  */
 class ProofMatrixTest {
 
@@ -118,38 +120,6 @@ class ProofMatrixTest {
         }
         assertThat(faults).isEmpty();
         assertThat(inProgress).as("rows in progress at once").isLessThanOrEqualTo(MAX_IN_PROGRESS);
-    }
-
-    /** A row that ended as not shown or measure failed is written up among the dead ends, so it is not tried again unawares. */
-    @Test
-    void everyFailedRowIsAmongTheDeadEnds() throws IOException {
-        String deadEnds = Files.readString(root.resolve("cognitive-tck/DEAD-ENDS.md"), StandardCharsets.UTF_8);
-        var missing = new ArrayList<String>();
-        for (var r : rows) {
-            if (Set.of("not shown", "measure failed").contains(s(r, "status")) && !deadEnds.matches("(?s).*\\brows? [A-Z0-9, ]*\\b" + s(r, "id") + "\\b.*")) {
-                missing.add(s(r, "id"));
-            }
-        }
-        assertThat(missing).as("rows not shown or measure failed that cognitive-tck/DEAD-ENDS.md does not name").isEmpty();
-    }
-
-    /** Work that is ready is on the project's list, and the orientation page names every file a reader is sent to. */
-    @Test
-    void everyReadyRowIsOnTheTodoListAndTheOrientationNamesTheFiles() throws IOException {
-        var dir = root.resolve("cognitive-tck");
-        String todo = Files.readString(dir.resolve("TODO.md"), StandardCharsets.UTF_8);
-        var missing = new ArrayList<String>();
-        for (var r : rows) {
-            if (Set.of("ready", "in progress").contains(s(r, "status")) && !todo.contains("[" + s(r, "id") + "]")) {
-                missing.add(s(r, "id"));
-            }
-        }
-        assertThat(missing).as("matrix rows ready or in progress that cognitive-tck/TODO.md does not list as [id]").isEmpty();
-        String orientation = Files.readString(dir.resolve("ORIENTATION.md"), StandardCharsets.UTF_8);
-        try (var files = Files.list(dir)) {
-            var unnamed = files.map(f -> f.getFileName().toString()).filter(f -> f.endsWith(".md") && !orientation.contains("`" + f + "`")).toList();
-            assertThat(unnamed).as("markdown files in the cognitive TCK that ORIENTATION.md does not name").isEmpty();
-        }
     }
 
     static String view() {

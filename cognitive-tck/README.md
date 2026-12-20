@@ -64,7 +64,9 @@ The kit answers two questions, entry by entry and model by model:
 | `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
 | `data/` | Every reply of every run made through the kit's runner |
 
-`CognitiveTckTest` (module `cognition-longitudinal`) checks all of this on every build and runs entries.
+The code is in this module, under `src/main/java/io/casehub/neocortex/cognitive/tck/`: `Kit` loads the entries, characters
+and results, `KitChecks` checks them, `KitTable` generates the table, and `Tck` is the command line (`check`, `table`).
+`CognitiveTckTest` (this module) runs the checks on every build.
 
 ## Levels
 
@@ -116,9 +118,9 @@ of a named construct until the mapping is sourced.
    raised as a gap in the engine, with a row in the matrix.
 5. **Run it briefed**, 10 per form, and revise until the expected word differs by 8 of 10. Keep every version and
    its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
-6. **Record the result** in `results.yaml`, regenerate the table (`-Dtck.write=true`), write up in the protocol.
+6. **Record the result** in `results.yaml`, regenerate the table (the command `table`, under Running), write up in the protocol.
 7. **Run it emergent** when the cognitive system has a way to build the same character and state (the `EMERGENT`
-   map in `CognitiveTckTest`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
+   map in `CognitiveTckBridgeTest`, module `cognition-longitudinal`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
    row of `../docs/research/proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
    so the model uses it.
 8. **Write a note** in `NOTES.md` when the phase ends.
@@ -180,9 +182,11 @@ people, more models in the table. Improve by adding entries and notes, not by re
 ## Running
 
     # the checks (no model calls)
-    mvn -o test -pl cognition-longitudinal -Dtest=CognitiveTckTest
+    mvn -o test -pl cognitive-tck
+    # the same checks, listed one by one
+    mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="check"
     # regenerate the table
-    mvn -o test -pl cognition-longitudinal -Dtest=CognitiveTckTest -Dtck.write=true
+    mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="table"
     # run one entry: 20 calls per form; arm is briefed or emergent; the model defaults to haiku
     mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Drealmodel=true \
-        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='CognitiveTckTest#runs'
+        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='CognitiveTckBridgeTest#runs'

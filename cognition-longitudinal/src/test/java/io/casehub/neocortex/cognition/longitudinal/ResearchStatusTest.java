@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * <p><b>What fails the build.</b>
  * <ul>
  *   <li>The file names, in backticks, a path that is not on disk or a class with no source file in the probe
- *       directories.</li>
+ *       directories or the module {@code cognitive-tck}.</li>
  *   <li>A table row or a line cites a protocol section (in the "Protocol" column, or as "section N") that the
  *       protocol does not have.</li>
  *   <li>The protocol has a top-level section newer than the one the file says it covers ("Covers the motive
@@ -76,9 +76,11 @@ class ResearchStatusTest {
             walk.filter(p -> p.toString().endsWith(".java"))
                     .forEach(p -> sources.add(p.getFileName().toString().replace(".java", "")));
         }
-        try (Stream<Path> walk = Files.walk(root.resolve("cognition/src/main/java"))) {
-            walk.filter(p -> p.toString().endsWith(".java"))
-                    .forEach(p -> sources.add(p.getFileName().toString().replace(".java", "")));
+        for (String dir : List.of("cognition/src/main/java", "cognitive-tck/src")) {
+            try (Stream<Path> walk = Files.walk(root.resolve(dir))) {
+                walk.filter(p -> p.toString().endsWith(".java"))
+                        .forEach(p -> sources.add(p.getFileName().toString().replace(".java", "")));
+            }
         }
         List<String> missing = new ArrayList<>();
         Matcher m = Pattern.compile("`([^`]+)`").matcher(String.join("\n", status));
