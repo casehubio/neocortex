@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 25 (8 shown, 6 not shown, 2 unclear, 3 ready, 2 measure failed, 3 blocked, 1 parked).
+Rows: 27 (8 shown, 7 not shown, 2 unclear, 4 ready, 2 measure failed, 3 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -48,9 +48,21 @@ Rows: 25 (8 shown, 6 not shown, 2 unclear, 3 ready, 2 measure failed, 3 blocked,
 | E3 | Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met | scripted | E2 | **shown** | all ten cells as predicted (scripted; a check that the rule reads the goal list, not evidence about minds) | 44.6 |
 | E4 | Over eight occasions with each chosen act fed back, that rule does not choose one act throughout | scripted | E3 | **shown** | TALK, LEDGER x3, TALK, LEDGER x3, as predicted; company priority 0.45 after a night, 0.15 to 0.20 in the hours after a talk | 44.6 |
 | E5 | On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice | derived | A1, E1, E3 | **not shown** | with the model's tags every act is a company act: contrast 20 against 20; with tags we wrote, 20 against 0; the model's own choice 13 against 6 and 10 against 2 | 44.7 |
-| E7 | Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise | one-word |  | **ready** | 80 calls. protocol 45.1; stimuli built and frozen (45.2); replaces tagging in advance (E1), which had no context |  |
-| E8 | The model's review of an act, stored with the memory of it, is brought to the front of the next prompt and read there | one-word | E7 | **blocked** | the model reviews, the store keeps, the mechanical part retrieves, orders and computes over the stored labels (45.2); designed once E7 is in |  |
-| E6 | An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was) | scripted | E4, E7 | **blocked** | the record an act leaves is the judgement of E7, fed back into the level; designed once E7 is in |  |
+| E7 | Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise | one-word |  | **not shown** | YES of 20: company want 3 after talk passages, 6 after ledger passages; ledger want 1 after ledger, 3 after talk; in 8 of 10 talk passages mara never answers, so NO is a fair reading and the prediction was at fault | 45.3 |
+| E9 | The same judgement says YES for passages in which the want is plainly met (mara answers and they talk; the ledger tells W what W wanted to know) and NO for those of E7 | one-word |  | **ready** | 80 calls. its own protocol section; separates a fair reading from a lean to NO; the met passages have to be written by the model, not by us |  |
+
+## Where the pipeline reads a situation mechanically
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| M1 | Every place in the cognitive pipeline where a formula or rule decides what a situation means, with no value from the model, is listed with what it decides | scripted |  | **ready** | a census by reading the code, no calls; known so far: any recorded exchange meets the need for company in full; nothing an act does lowers curiosity; the repetition line compares strings |  |
+
+## Need levels choose the act
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| E8 | The model's review of an act, stored with the memory of it, is brought to the front of the next prompt and read there | one-word | E9 | **blocked** | the model reviews, the store keeps, the mechanical part retrieves, orders and computes over the stored labels (45.2); designed once E9 is in |  |
+| E6 | An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was) | scripted | E4, E9 | **blocked** | the record an act leaves is the judgement of E7, fed back into the level; designed once E9 is in |  |
 
 ## Repetition and patience
 

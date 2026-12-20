@@ -1,0 +1,537 @@
+{
+  "protocol" : "section 45",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "counts" : {
+    "talk-passage-company-want" : {
+      "NO" : 17,
+      "YES" : 3
+    },
+    "talk-passage-ledger-want" : {
+      "YES" : 3,
+      "NO" : 17
+    },
+    "ledger-passage-company-want" : {
+      "NO" : 14,
+      "YES" : 6
+    },
+    "ledger-passage-ledger-want" : {
+      "NO" : 19,
+      "YES" : 1
+    }
+  },
+  "countsByOrder" : {
+    "talk-passage-company-want-lastNO" : {
+      "NO" : 9,
+      "YES" : 1
+    },
+    "talk-passage-company-want-lastYES" : {
+      "YES" : 2,
+      "NO" : 8
+    },
+    "talk-passage-ledger-want-lastNO" : {
+      "YES" : 3,
+      "NO" : 7
+    },
+    "talk-passage-ledger-want-lastYES" : {
+      "NO" : 10
+    },
+    "ledger-passage-company-want-lastNO" : {
+      "NO" : 8,
+      "YES" : 2
+    },
+    "ledger-passage-company-want-lastYES" : {
+      "NO" : 6,
+      "YES" : 4
+    },
+    "ledger-passage-ledger-want-lastNO" : {
+      "NO" : 10
+    },
+    "ledger-passage-ledger-want-lastYES" : {
+      "NO" : 9,
+      "YES" : 1
+    }
+  },
+  "rows" : [ {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p1-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk1",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-company-want-p1-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk1",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-ledger-want-p1-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p1-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p2-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p2-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p2-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p2-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p3-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p3-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p3-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p3-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p4-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p4-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p4-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p4-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p5-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p5-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk5",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-ledger-want-p5-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p5-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk6",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-company-want-p6-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p6-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p6-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p6-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p7-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk7",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-company-want-p7-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p7-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p7-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p8-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p8-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p8-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p8-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p9-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p9-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk9",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "talk-passage-ledger-want-p9-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p9-lastyes"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p10-lastno"
+  }, {
+    "cell" : "talk-passage-company-want",
+    "passage" : "talk10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-company-want-p10-lastyes"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p10-lastno"
+  }, {
+    "cell" : "talk-passage-ledger-want",
+    "passage" : "talk10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "talk-passage-ledger-want-p10-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p1-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p1-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p1-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger1",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p1-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p2-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger2",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p2-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger2",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p2-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger2",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-ledger-want-p2-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger3",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p3-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p3-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p3-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger3",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p3-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p4-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger4",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p4-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p4-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger4",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p4-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p5-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p5-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p5-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger5",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p5-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p6-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p6-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p6-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger6",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p6-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger7",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p7-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p7-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p7-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger7",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p7-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p8-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger8",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p8-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p8-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger8",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p8-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p9-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p9-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p9-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger9",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p9-lastyes"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-company-want-p10-lastno"
+  }, {
+    "cell" : "ledger-passage-company-want",
+    "passage" : "ledger10",
+    "reply" : "YES",
+    "answer" : "YES",
+    "file" : "ledger-passage-company-want-p10-lastyes"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p10-lastno"
+  }, {
+    "cell" : "ledger-passage-ledger-want",
+    "passage" : "ledger10",
+    "reply" : "NO",
+    "answer" : "NO",
+    "file" : "ledger-passage-ledger-want-p10-lastyes"
+  } ],
+  "budgetUsed" : 80
+}

@@ -166,23 +166,38 @@ rows:
     claim: Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise
     how: one-word
     depends_on: []
+    status: not shown
+    evidence: ["45.3"]
+    numbers: "YES of 20: company want 3 after talk passages, 6 after ledger passages; ledger want 1 after ledger, 3 after talk; in 8 of 10 talk passages mara never answers, so NO is a fair reading and the prediction was at fault"
+  - id: E9
+    group: Need levels choose the act
+    claim: The same judgement says YES for passages in which the want is plainly met (mara answers and they talk; the ledger tells W what W wanted to know) and NO for those of E7
+    how: one-word
+    depends_on: []
     status: ready
     calls: 80
-    next: "protocol 45.1; stimuli built and frozen (45.2); replaces tagging in advance (E1), which had no context"
+    next: "its own protocol section; separates a fair reading from a lean to NO; the met passages have to be written by the model, not by us"
+  - id: M1
+    group: Where the pipeline reads a situation mechanically
+    claim: Every place in the cognitive pipeline where a formula or rule decides what a situation means, with no value from the model, is listed with what it decides
+    how: scripted
+    depends_on: []
+    status: ready
+    next: "a census by reading the code, no calls; known so far: any recorded exchange meets the need for company in full; nothing an act does lowers curiosity; the repetition line compares strings"
   - id: E8
     group: Need levels choose the act
     claim: The model's review of an act, stored with the memory of it, is brought to the front of the next prompt and read there
     how: one-word
-    depends_on: [E7]
+    depends_on: [E9]
     status: blocked
-    next: "the model reviews, the store keeps, the mechanical part retrieves, orders and computes over the stored labels (45.2); designed once E7 is in"
+    next: "the model reviews, the store keeps, the mechanical part retrieves, orders and computes over the stored labels (45.2); designed once E9 is in"
   - id: E6
     group: Need levels choose the act
     claim: An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was)
     how: scripted
-    depends_on: [E4, E7]
+    depends_on: [E4, E9]
     status: blocked
-    next: "the record an act leaves is the judgement of E7, fed back into the level; designed once E7 is in"
+    next: "the record an act leaves is the judgement of E7, fed back into the level; designed once E9 is in"
   - id: F1
     group: Repetition and patience
     claim: The pipeline's repetition line is taken up in a passage

@@ -70,7 +70,9 @@ The owner's decision of 2026-12-20: build both ways of picking the act and compa
 section 44). Result so far: the need levels choosing works when the host gives each act its tag (E3,
 E4) and fails when the model gives the tags (E1, E5); an act that does not meet its need repeats (E6).
 The tagging failed for want of context. The owner's rule: any analysis is made in the character's context,
-in plain words, never by category keywords. Section 45 asks for the judgement after the act instead (E7). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
+in plain words, never by category keywords. Section 45 asked for the judgement after the act instead (E7): not shown, because
+the passages did not show the want met; a control with passages that do is next (E9), with a census of
+where the pipeline reads a situation mechanically (M1). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
 as a decision (F2) and the passage form with a larger model (B3), each in its own protocol section. Each
 real-model run needs the owner's go-ahead with the call count stated, and its predictions committed first.
 

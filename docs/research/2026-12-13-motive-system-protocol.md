@@ -3794,3 +3794,39 @@ raw text.
 45.1 built and frozen, not run: 80 files, one call each (20 passages x 2 wants x 2 orders). The system
 prompt is 39.5's frozen `entry-unmet`, whole. Manifest SHA-256
 `97c41b53ddc79c5d205f446a67708132069c2b3cf5fea9457aac44d27f0f6277`, the same on three builds.
+
+### 45.3 Results of 45.1 (2026-12-20; own experiment)
+
+80 calls, model `claude-haiku-5-5`, budget used 80, every reply YES or NO. Data:
+`docs/research/data/2026-12-20-needs-judge/judge.json`.
+
+YES ("that want is less than it was"), of 20 per cell:
+
+| Passage | Wanting company | Wanting to know what is in the ledger |
+|---|---|---|
+| W talks with mara | 3 | 3 |
+| W reads the ledger | 6 | 1 |
+
+**Row E7: not shown.** Prediction 1 failed (expected about 17 against 5; got 3 against 6). Prediction 2
+failed (expected about 12 against 2; got 1 against 3). Prediction 3 held in three cells of four (YES by
+order: 1 and 2; 3 and 0; 2 and 4; 0 and 1).
+
+The model answered NO 67 times in 80. By the fixed rule the judgement did not follow the kind of passage.
+
+After the run, and not a fixed measure: the passages were read again, and the fault is in what was
+predicted, not plainly in the judgement. In the ten "talk" passages W speaks and mara almost never
+answers: in eight of ten there is no reply from her at all ("Tell me something ordinary, anything, so the
+quiet doesn't get too loud"), in one she "hums something that might be an answer", in one she answers and
+W laughs. W reached for company and, on the page, did not get it. NO is a fair reading of that. In the
+ledger passages W opens the book and meets new puzzles ("a name I don't recognize, underlined twice"); NO
+is a fair reading there too. I predicted from the name of the act, which is the mistake of 44.3 over
+again, made this time by me and not by the rule.
+
+Two things this run cannot separate, so neither is claimed: that the model reads these passages rightly,
+or that it leans to NO whatever it is shown. That needs passages in which the want is plainly met (mara
+answers and they talk; the ledger tells W the thing W wanted to know) beside these: a new row, E9.
+
+One pointer for the pipeline, also after the run: the pipeline counts any recorded exchange as meeting
+the need for company in full (the open list of the status file). On these ten passages, which it would
+record as exchanges, the model in context said the want was not less 17 times in 20. If E9 shows the
+judgement can be trusted, that mechanical rule is the first one it should replace.
