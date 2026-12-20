@@ -71,7 +71,7 @@ class DarwinGestationTest {
             SubgraphTypes.GOAL, SubgraphTypes.ACTIVITY, SubgraphTypes.PLACE, SubgraphTypes.CULTURAL);
 
 
-    private static Path resolveEngramPath() {
+    static Path resolveEngramPath() {
         var fromRoot = Path.of("biographies/darwin/engram.json");
         if (Files.exists(fromRoot)) return fromRoot;
         var fromModule = Path.of("../biographies/darwin/engram.json");
@@ -980,6 +980,95 @@ class DarwinGestationTest {
                         pass.passNumber(), pass.totalMutations());
             }
         }
+    }
+
+
+    @Nested
+    class IdempotencyContract {
+
+        @Test
+        void structurallyConvergesWithinFivePasses() {
+            var passes = convergenceResult.passes();
+            assertThat(passes).as("at least 1 pass ran").isNotEmpty();
+            int convergencePass = (int) passes.stream()
+                                              .takeWhile(p -> p.totalOutcome().structuralMutations() > 0).count() + 1;
+            assertThat(convergencePass)
+                    .as("gestation structurally converges (nodes/edges settle)")
+                    .isLessThanOrEqualTo(5);
+        }
+
+        @Test
+        void threeAdditionalPassesProduceZeroDelta() {
+            int nodesBefore   = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
+            int edgesBefore   = countEdges();
+            var qualityBefore = captureQuality();
+
+            for (int extra = 0; extra < 3; extra++) {
+                var passOutcome = PhaseOutcome.ZERO;
+                for (var phase : gestationPhases) {
+                    phase.beginTick();
+                    passOutcome = passOutcome.plus(phase.runWithOutcome(TENANT, List.of()));
+                }
+                assertThat(passOutcome.nodesAdded())
+                        .as("extra pass %d adds no new nodes", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.edgesAdded())
+                        .as("extra pass %d adds no new edges", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.nodesMerged())
+                        .as("extra pass %d merges no nodes", extra + 1)
+                        .isZero();
+                assertThat(passOutcome.nodesRemoved())
+                        .as("extra pass %d removes no nodes", extra + 1)
+                        .isZero();
+            }
+
+            int nodesAfter   = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
+            int edgesAfter   = countEdges();
+            var qualityAfter = captureQuality();
+
+            assertThat(nodesAfter).as("node count unchanged after 3 extra passes").isEqualTo(nodesBefore);
+            assertThat(edgesAfter).as("edge count unchanged after 3 extra passes").isEqualTo(edgesBefore);
+            assertThat(qualityAfter.orphanRatio).as("orphan ratio unchanged").isEqualTo(qualityBefore.orphanRatio);
+            assertThat(qualityAfter.traitedNodeCount).as("trait count unchanged").isEqualTo(qualityBefore.traitedNodeCount);
+        }
+
+        @Test
+        void perPhaseZeroDeltaOnExtraPasses() {
+            for (var phase : gestationPhases) {
+                phase.beginTick();
+                var outcome = phase.runWithOutcome(TENANT, List.of());
+                assertThat(outcome.structuralMutations())
+                        .as("phase '%s' produces zero structural mutations on extra pass", phase.name())
+                        .isZero();
+            }
+        }
+
+        @Test
+        void perPassDiagnostics() {
+            System.out.println("\n=== Per-pass structural breakdown ===");
+            for (var pass : convergenceResult.passes()) {
+                System.out.printf("  Pass %d: structural=%d, total=%d%n",
+                                  pass.passNumber(), pass.totalOutcome().structuralMutations(),
+                                  pass.totalMutations());
+                for (var entry : pass.perPhase().entrySet()) {
+                    var o = entry.getValue();
+                    if (o.structuralMutations() > 0) {
+                        System.out.printf("    %-30s nodes+=%d edges+=%d merged=%d removed=%d%n",
+                                          entry.getKey(), o.nodesAdded(), o.edgesAdded(),
+                                          o.nodesMerged(), o.nodesRemoved());
+                    }
+                }
+            }
+            System.out.println("\n=== Per-pass quality progression ===");
+            for (int i = 0; i < perPassQuality.size(); i++) {
+                var q = perPassQuality.get(i);
+                System.out.printf("  Pass %d: nodes=%d orphan%%=%.1f traits=%d contradictions=%d%n",
+                                  i, q.totalNodes, q.orphanRatio * 100, q.traitedNodeCount,
+                                  q.singletonContradictionCount);
+            }
+        }
+
     }
 
     @Nested

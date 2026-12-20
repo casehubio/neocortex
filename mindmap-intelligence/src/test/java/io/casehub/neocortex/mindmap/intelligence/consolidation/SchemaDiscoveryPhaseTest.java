@@ -1,14 +1,21 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
-import io.casehub.neocortex.mindmap.*;
+import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapQuery;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SchemaField;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.Personable;
 import io.casehub.neocortex.mindmap.intelligence.TypeRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 class SchemaDiscoveryPhaseTest {
@@ -144,4 +151,30 @@ class SchemaDiscoveryPhaseTest {
         assertThat(typeNode.property("schema.date.source")).hasValue("discovered");
         assertThat(typeNode.property("schema.date.first-seen-epoch")).isPresent();
     }
+
+    @Test
+    void reRunProducesNoStructuralDelta() {
+        for (int i = 0; i < 5; i++) {
+            store.addNode(NodeInput.of("meeting-" + i, sgId)
+                                   .withProperties(Map.of("date", "2026-01-0" + (i + 1),
+                                                          "agenda", "topic-" + i)), "t1");
+        }
+
+        phase.beginTick();
+        phase.run("t1", List.of("meeting"));
+
+        int                      nodeCountAfterFirst = store.search(MindMapQuery.of("t1", 1000)).size();
+        Map<String, SchemaField> schemaAfterFirst    = registry.schemaFor("meeting", "t1");
+
+        phase.beginTick();
+        var secondOutcome = phase.runWithOutcome("t1", List.of("meeting"));
+
+        int                      nodeCountAfterSecond = store.search(MindMapQuery.of("t1", 1000)).size();
+        Map<String, SchemaField> schemaAfterSecond    = registry.schemaFor("meeting", "t1");
+
+        assertThat(secondOutcome.structuralMutations()).as("zero structural mutations on re-run").isZero();
+        assertThat(nodeCountAfterSecond).as("node count unchanged on re-run").isEqualTo(nodeCountAfterFirst);
+        assertThat(schemaAfterSecond).as("schema values unchanged on re-run").isEqualTo(schemaAfterFirst);
+    }
+
 }

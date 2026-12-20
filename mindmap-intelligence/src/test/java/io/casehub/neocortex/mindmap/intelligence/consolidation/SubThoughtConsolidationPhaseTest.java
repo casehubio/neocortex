@@ -2,6 +2,7 @@ package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 import io.casehub.neocortex.memory.experience.SubThoughtTypes;
@@ -11,7 +12,6 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubThoughtRef;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.TranscriptRef;
-import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.BeforeEach;
@@ -344,6 +344,69 @@ class SubThoughtConsolidationPhaseTest {
         assertThat(nodes).hasSize(1);
         assertThat(TranscriptRef.entryPath(nodes.getFirst())).isPresent();
     }
+
+
+    @Test
+    void reRunProducesZeroDelta() {
+        for (int i = 0; i < 3; i++) {
+            storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,
+                                      "Inference " + i, "Sarah");
+        }
+
+        phase.beginTick();
+        var firstOutcome = phase.runWithOutcome(TENANT, List.of());
+        assertThat(firstOutcome.nodesAdded()).as("first run graduates").isGreaterThan(0);
+
+        int nodeCount = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        var freshPhase = new SubThoughtConsolidationPhase(memoryStore, mindMapStore, 3);
+        freshPhase.beginTick();
+        var secondOutcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        int nodeCountAfter = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        assertThat(secondOutcome.nodesAdded()).as("second run adds no new nodes").isZero();
+        assertThat(nodeCountAfter).as("node count unchanged").isEqualTo(nodeCount);
+    }
+
+    @Test
+    void cursorLoss_graduatedFlagsPreventDuplicates() {
+        for (int i = 0; i < 3; i++) {
+            storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,
+                                      "Inference " + i, "Sarah");
+        }
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        int nodeCount = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+        assertThat(nodeCount).as("first run graduates a node").isEqualTo(1);
+
+        // Reset cursor — simulates sentinel state loss
+        var sentinel = mindMapStore.search(
+                                           MindMapQuery.of(TENANT, 100).withType(io.casehub.neocortex.mindmap.SubgraphTypes.TYPE_SYSTEM))
+                                   .stream().filter(n -> n.name().contains("cursor")).findFirst();
+        assertThat(sentinel).as("sentinel exists").isPresent();
+        mindMapStore.updateNode(sentinel.get().id(),
+                                io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                       .withPropertiesToRemove(Set.of("graduation-cursor")),
+                                TENANT);
+
+        // Fresh phase re-reads all memories from the start
+        var freshPhase = new SubThoughtConsolidationPhase(memoryStore, mindMapStore, 3);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        int nodeCountAfter = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        assertThat(outcome.nodesAdded()).as("cursor-loss re-run adds no nodes").isZero();
+        assertThat(nodeCountAfter).as("node count unchanged after cursor loss").isEqualTo(nodeCount);
+    }
+
 
     @Test
     void graduatedSubThought_noTranscriptRef_noRefAdded() {

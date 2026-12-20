@@ -108,4 +108,21 @@ class RetokenisationPhaseTest {
         var memories = memoryStore.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
         assertEquals("Alice is here", memories.get(0).text());
     }
+
+    @Test
+    void reRunProducesZeroDelta() {
+        memoryStore.store(MemoryInput.of(
+                Subject.of("agent", "a1"), DOMAIN, TENANT, "Alice met Bob"));
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        var freshPhase = new RetokenisationPhase(memoryStore, mindMapStore, t -> trie, 50);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        org.assertj.core.api.Assertions.assertThat(outcome.totalMutations())
+                                       .as("zero mutations on re-run").isZero();
+    }
+
 }

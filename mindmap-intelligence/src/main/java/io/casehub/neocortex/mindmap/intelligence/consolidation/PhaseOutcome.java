@@ -13,6 +13,11 @@ public record PhaseOutcome(
         return nodesAdded + nodesUpdated + edgesAdded + nodesMerged + nodesRemoved;
     }
 
+    public int structuralMutations() {
+        return nodesAdded + edgesAdded + nodesMerged + nodesRemoved;
+    }
+
+
     public PhaseOutcome plus(PhaseOutcome other) {
         return new PhaseOutcome(
                 nodesAdded + other.nodesAdded,

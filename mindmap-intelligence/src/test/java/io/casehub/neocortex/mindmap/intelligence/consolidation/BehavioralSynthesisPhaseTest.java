@@ -1164,4 +1164,32 @@ class BehavioralSynthesisPhaseTest {
             assertThat(fp).doesNotContain("rejection:");
         }
     }
+
+    @Test
+    void reRunProducesZeroDelta() {
+        store.addNode(NodeInput.of("Observed a pattern", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-1",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        phase.beginTick();
+        var firstOutcome = phase.runWithOutcome(TENANT, List.of());
+        assertThat(firstOutcome.nodesAdded()).as("first run creates attractors").isGreaterThan(0);
+
+        int attractorCount = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL)).size();
+
+        phase.beginTick();
+        var secondOutcome = phase.runWithOutcome(TENANT, List.of());
+
+        int attractorCountAfter = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL)).size();
+
+        assertThat(secondOutcome.nodesAdded()).as("no new attractors on re-run").isZero();
+        assertThat(attractorCountAfter).as("attractor count unchanged").isEqualTo(attractorCount);
+    }
+
 }

@@ -934,6 +934,28 @@ public interface ConsolidationPhase {
 
 Ordering via `@Priority` annotation (lower = earlier). `subgraphPriority` is a hint — phases that iterate subgraphs should process priority subgraphs first. **To add a new phase:** create `@ApplicationScoped @Priority(N)` implementing `ConsolidationPhase` — auto-discovered by CDI.
 
+`PhaseOutcome` tracks per-phase mutations: `nodesAdded`, `nodesUpdated`, `edgesAdded`, `nodesMerged`, `nodesRemoved`. `structuralMutations()` excludes `nodesUpdated` — use this for convergence checks since SchemaDiscoveryPhase always reports `nodesUpdated` even when values haven't changed (#1412).
+
+#### Convergence Profile
+
+Measured on the Darwin biographical engram (~788 entity nodes, ~6400 memories). Three productive passes, then stable.
+
+| Pass | Structural mutations | What happens |
+|------|---------------------|-------------|
+| 0 | ~6265 | Bulk graduation: 50 cognitive nodes, ~5700 edges, 168 attractors |
+| 1 | ~6696 | Second batch: 50 cognitive nodes, ~6000 edges, 137 attractors, 10 merges |
+| 2 | ~5244 | Final batch: 42 cognitive nodes, ~4800 edges, 69 attractors, 10 merges |
+| 3 | 3 | Cleanup only: 3 merges |
+| 4+ | 0 | No structural change. ~275 `nodesUpdated` from SchemaDiscovery (no-op writes) |
+
+Quality plateaus at pass 2 (orphan ratio 33%, 944 traited nodes, 0 contradictions). Passes 4+ produce no quality improvement and no structural change.
+
+**Why multi-pass:** Batch-size limits on ExperienceConsolidation (~50/pass) and BehavioralSynthesis (declining each pass as the unprocessed pool shrinks). Cross-phase dependencies also require multiple passes: SubThought graduation (pass N) → BehavioralSynthesis processes graduates (pass N+1) → MergeDetection catches duplicates (pass N+2).
+
+**Idempotency:** All structural phases are idempotent for re-runs — cursor-based (forward-only processing) and content-based (ExperienceConsolidation's `absorbed` set from `source-memory-id`, SubThoughtConsolidation's graduated flags on memory attributes). Verified by `DarwinGestationTest.IdempotencyContract` including cursor-loss scenarios.
+
+**Safe pass cap:** 3-4 passes for biographical engrams. The `DarwinGestationTest` convergence contract asserts structural convergence within 5 passes.
+
 #### AccessFrequencyPhase (Priority 10)
 
 Flushes write-behind `storageStrength` counters from `RetrievalAccessTracker` to MindMap node properties.

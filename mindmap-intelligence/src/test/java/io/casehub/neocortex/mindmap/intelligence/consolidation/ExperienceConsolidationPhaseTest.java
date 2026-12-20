@@ -9,9 +9,9 @@ import io.casehub.neocortex.memory.experience.GraduationScorer;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
-import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
@@ -686,6 +686,51 @@ class ExperienceConsolidationPhaseTest {
         var targetIds = edges.stream().map(MindMapEdge::targetNodeId).collect(java.util.stream.Collectors.toSet());
         assertThat(targetIds).as("edges after strengthening include both entities")
                              .contains(bobId, aliceId);
+    }
+
+    @Test
+    void reRunProducesZeroDelta() {
+        storeExperience("a1", "observation", "same event",
+                        Map.of("subject", "A"), 0.8);
+        phase.run(TENANT, List.of());
+        assertEquals(1, cognitiveNodes().size());
+
+        var freshPhase = new ExperienceConsolidationPhase(
+                memoryStore, mindMapStore, scorer, classifier, 0.5, 20, 0);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        assertThat(outcome.nodesAdded()).as("no new nodes on re-run").isZero();
+        assertThat(outcome.edgesAdded()).as("no new edges on re-run").isZero();
+        assertEquals(1, cognitiveNodes().size());
+    }
+
+    @Test
+    void cursorLoss_absorbedSetPreventsDuplicates() {
+        storeExperience("a1", "observation", "same event",
+                        Map.of("subject", "A"), 0.8);
+        phase.run(TENANT, List.of());
+        assertEquals(1, cognitiveNodes().size());
+
+        // Reset cursor — simulates sentinel state loss
+        var sentinel = mindMapStore.search(
+                                           MindMapQuery.of(TENANT, 100).withType(io.casehub.neocortex.mindmap.SubgraphTypes.TYPE_SYSTEM))
+                                   .stream().filter(n -> "_consolidation-state".equals(n.name())).findFirst();
+        assertThat(sentinel).as("sentinel exists").isPresent();
+        mindMapStore.updateNode(sentinel.get().id(),
+                                io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                       .withPropertiesToRemove(java.util.Set.of("graduation-cursor")),
+                                TENANT);
+
+        // Fresh phase re-reads all memories from the start
+        var freshPhase = new ExperienceConsolidationPhase(
+                memoryStore, mindMapStore, scorer, classifier, 0.5, 20, 0);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        assertThat(outcome.nodesAdded()).as("cursor-loss re-run adds no nodes").isZero();
+        assertThat(outcome.edgesAdded()).as("cursor-loss re-run adds no edges").isZero();
+        assertEquals(1, cognitiveNodes().size());
     }
 
 
