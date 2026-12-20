@@ -1,7 +1,7 @@
 # Findings
 
 What has been shown and can be built on. The counterpart of `DEAD-ENDS.md`. All are our own experiments, on `claude-haiku-5-5` unless a line names other models: they show what this model does, not how people differ. Numbers
-and predictions are in the protocol sections given; ids are rows of `../proof-matrix.yaml`. Add a line when a row
+and predictions are in the protocol sections given; ids are rows of `../docs/research/proof-matrix.yaml`. Add a line when a row
 ends as shown.
 
 ## Across three models (protocol 48.4)

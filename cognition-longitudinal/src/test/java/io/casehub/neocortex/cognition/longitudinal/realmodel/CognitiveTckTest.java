@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * The cognitive TCK ({@code docs/research/cognitive-tck/}): one entry per situation, each a hand-written brief in
+ * The cognitive TCK ({@code cognitive-tck/}): one entry per situation, each a hand-written brief in
  * two forms. Briefed, an entry shows whether a model can do the thing when told; emergent, whether the cognitive
  * system's own prompt gets there with no briefing. See the README in that directory.
  *
@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class CognitiveTckTest {
 
-    static final String DIR = "docs/research/cognitive-tck";
+    static final String DIR = "cognitive-tck";
     static final int N = 20;
 
     /** The cognitive system's own system prompts for an entry's two forms, in the order of its {@code forms}. */

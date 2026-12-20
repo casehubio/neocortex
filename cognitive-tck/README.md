@@ -17,7 +17,7 @@ Read in this order; it takes a few minutes.
 1. This file.
 2. `NOTES.md`, the last note: where things stand and the next step.
 3. `COGNITIVE-TCK.md`: which entries pass, briefed and emergent, on which model.
-4. `../PROOF-MATRIX.md`: every small thing proved or tried, with numbers. **A row marked not shown or measure failed
+4. `../docs/research/PROOF-MATRIX.md`: every small thing proved or tried, with numbers. **A row marked not shown or measure failed
    is ground already covered. Do not run it again; read its protocol section and build on what it found.**
 5. The cognitive system as it is. To see exactly what it says to the model for an entry's state, build the prompt
    and read it (no model calls):
@@ -26,8 +26,8 @@ Read in this order; it takes a few minutes.
        # then read cognition-longitudinal/target/needs-probe-f/stimuli/entry-unmet.txt and entry-met.txt
 
    The sections of that prompt come from the cognition module (drives, curiosity, goals, behavioural patterns);
-   `../../guides/contributor-guide.md` (Cognition Pipeline Internals) says which class writes which section, and
-   `../../guides/consumer-guide.md` (What a host must call) what a host has to feed it.
+   `../docs/guides/contributor-guide.md` (Cognition Pipeline Internals) says which class writes which section, and
+   `../docs/guides/consumer-guide.md` (What a host must call) what a host has to feed it.
 
 Then compare: for the next entry in the notes, what does the brief say that the cognitive system's prompt does not?
 That difference is the work. Record it as rows of the matrix before changing any code.
@@ -119,7 +119,7 @@ of a named construct until the mapping is sourced.
 6. **Record the result** in `results.yaml`, regenerate the table (`-Dtck.write=true`), write up in the protocol.
 7. **Run it emergent** when the cognitive system has a way to build the same character and state (the `EMERGENT`
    map in `CognitiveTckTest`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
-   row of `../proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
+   row of `../docs/research/proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
    so the model uses it.
 8. **Write a note** in `NOTES.md` when the phase ends.
 

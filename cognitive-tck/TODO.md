@@ -2,7 +2,7 @@
 
 The work list of this project, across sessions. Take the first open item under **Next**. Keep it in order; when an
 item is done move it to **Done** with the date and where the result is. Ids in brackets are rows of
-`../proof-matrix.yaml`; "calls" are real-model calls and need the owner's go-ahead, asked once per run.
+`../docs/research/proof-matrix.yaml`; "calls" are real-model calls and need the owner's go-ahead, asked once per run.
 `ProofMatrixTest` fails the build when a matrix row that is ready or in progress is not listed here.
 
 ## Next, in order
@@ -75,7 +75,7 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 ## Faults known in the engine, not fixed
 
-Listed in `../STATUS.md` (known and not fixed). The two that bear on this list: any recorded exchange counts as
+Listed in `../docs/research/STATUS.md` (known and not fixed). The two that bear on this list: any recorded exchange counts as
 company had in full; nothing an act does lowers curiosity.
 
 ## Done
