@@ -123,20 +123,20 @@ class ProofMatrixTest {
     /** A row that ended as not shown or measure failed is written up among the dead ends, so it is not tried again unawares. */
     @Test
     void everyFailedRowIsAmongTheDeadEnds() throws IOException {
-        String deadEnds = Files.readString(root.resolve("docs/research/cognitive-tck/DEAD-ENDS.md"), StandardCharsets.UTF_8);
+        String deadEnds = Files.readString(root.resolve("cognitive-tck/DEAD-ENDS.md"), StandardCharsets.UTF_8);
         var missing = new ArrayList<String>();
         for (var r : rows) {
             if (Set.of("not shown", "measure failed").contains(s(r, "status")) && !deadEnds.matches("(?s).*\\brows? [A-Z0-9, ]*\\b" + s(r, "id") + "\\b.*")) {
                 missing.add(s(r, "id"));
             }
         }
-        assertThat(missing).as("rows not shown or measure failed that docs/research/cognitive-tck/DEAD-ENDS.md does not name").isEmpty();
+        assertThat(missing).as("rows not shown or measure failed that cognitive-tck/DEAD-ENDS.md does not name").isEmpty();
     }
 
     /** Work that is ready is on the project's list, and the orientation page names every file a reader is sent to. */
     @Test
     void everyReadyRowIsOnTheTodoListAndTheOrientationNamesTheFiles() throws IOException {
-        var dir = root.resolve("docs/research/cognitive-tck");
+        var dir = root.resolve("cognitive-tck");
         String todo = Files.readString(dir.resolve("TODO.md"), StandardCharsets.UTF_8);
         var missing = new ArrayList<String>();
         for (var r : rows) {
@@ -144,7 +144,7 @@ class ProofMatrixTest {
                 missing.add(s(r, "id"));
             }
         }
-        assertThat(missing).as("matrix rows ready or in progress that docs/research/cognitive-tck/TODO.md does not list as [id]").isEmpty();
+        assertThat(missing).as("matrix rows ready or in progress that cognitive-tck/TODO.md does not list as [id]").isEmpty();
         String orientation = Files.readString(dir.resolve("ORIENTATION.md"), StandardCharsets.UTF_8);
         try (var files = Files.list(dir)) {
             var unnamed = files.map(f -> f.getFileName().toString()).filter(f -> f.endsWith(".md") && !orientation.contains("`" + f + "`")).toList();

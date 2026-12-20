@@ -121,6 +121,7 @@
 | `cognition-api/` | `casehub-neocortex-cognition-api` | Pure Java | Cognition SPIs and value types: tick types, state records, signals, config types, orchestrator SPIs |
 | `cognition/` | `casehub-neocortex-cognition` | JVM library | `CognitionCore` tick scheduler, orchestrators, appraisal, regulation and coping, habituation, character nodes and emergent lint, save and restore (`Psyche`, `Connectome`, `InceptionPipeline`) |
 | `cognition-longitudinal/` | `casehub-neocortex-cognition-longitudinal` | Test-only | Deterministic long-run harness and scenario tests (200 to 1,000 ticks); scenarios whose expected property does not hold are kept disabled with the measured numbers |
+| `cognitive-tck/` | `casehub-neocortex-cognitive-tck` | JVM library | The cognitive TCK: situations by level, each with a golden brief in two forms; characters, results and raw replies at the module root (`ORIENTATION.md` is the way in) |
 | `social-inference/` | `casehub-neocortex-social-inference` | Pure Java | Observer-relative Bayesian inference over hidden roles for social-deduction play; no CDI, no LLM |
 | `memory-seeding/` | `casehub-neocortex-memory-seeding` | JVM library | Backstory seeding (catalogue-driven formative experiences); packages `biography` (profile import), `engram` (`EngramImporter`, import quality gate), `synthetic` (`CognitiveGraphGenerator`: graph from a disposition profile) |
 

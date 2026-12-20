@@ -2,7 +2,7 @@
 
 Things that were tried and did not work, so that nobody tries them again without a new reason. Each says what was
 done, what came of it, why it is a dead end and what to do instead. Add to this file whenever a row of
-`../proof-matrix.yaml` ends as not shown or measure failed: `ProofMatrixTest` fails the build until the row is named
+`../docs/research/proof-matrix.yaml` ends as not shown or measure failed: `ProofMatrixTest` fails the build until the row is named
 here. A dead end is reopened only by writing down what is different this time.
 
 This list starts at protocol section 34. Earlier dead ends (sections 1 to 33: the motive candidates, smoothing, the

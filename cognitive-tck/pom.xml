@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.casehub</groupId>
+    <artifactId>casehub-neocortex-parent</artifactId>
+    <version>0.4-SNAPSHOT</version>
+  </parent>
+  <artifactId>casehub-neocortex-cognitive-tck</artifactId>
+  <name>CaseHub Neocortex - Cognitive TCK</name>
+  <description>The cognitive TCK: small situations by level, each with a golden brief (a hand-written prompt, no
+    engine) in two forms, the characters, every result and its raw replies, and the documents of the work
+    (ORIENTATION.md at the module root is the way in). The kit's files are at the module root; the code that
+    loads, checks, tabulates and runs them is under src.</description>
+</project>

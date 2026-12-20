@@ -3974,14 +3974,14 @@ which LLMS and what level, can support what golden briefed TCK. from there you c
 system to wee which of the TCK entries it can pass with emergent behaviour." And: "I have found with
 LLMS. unless we have this structured approach, we go in circles."
 
-It is `docs/research/cognitive-tck/`: one file per entry, `results.yaml`, a generated table
+It is `cognitive-tck/`: one file per entry, `results.yaml`, a generated table
 `COGNITIVE-TCK.md`, and `CognitiveTckTest`, which checks the kit on every build and runs an entry,
 briefed or emergent, on a named model. GB-001 is version 1 above, with two results: briefed pass
 (20 against 0, 46.4), emergent fail (0 against 0, 40.5).
 
 ## 47. The kit's second phase: level 1, the core, and a diagnosis, 2026-12-20 (protocol and predictions; nothing run)
 
-Three steps from the note that closed phase 1 (`docs/research/cognitive-tck/NOTES.md`), 160 calls, model
+Three steps from the note that closed phase 1 (`cognitive-tck/NOTES.md`), 160 calls, model
 `claude-haiku-5-5`, 20 per form. Each brief here is run as first written, with no tuning round; if one
 fails, it is recorded as failed and a revised brief is a new entry and a new go-ahead.
 
@@ -4016,7 +4016,7 @@ result for the emergent arm.
 ### 47.4 Results (2026-12-20; own experiment)
 
 160 calls, model `claude-haiku-5-5`, 20 per form, each brief run as first written. Data:
-`docs/research/cognitive-tck/data/`.
+`cognitive-tck/data/`.
 
 | Step | Counted word | Where it should be more | Where less | Verdict | Predicted |
 |---|---|---|---|---|---|
@@ -4101,7 +4101,7 @@ Matrix row B3 is this run's emergent part.
 ### 48.4 Results (2026-12-20; own experiment)
 
 440 calls, 20 per form, three models as reported: `claude-haiku-5-5`, `claude-sonnet-5-5`,
-`claude-opus-5-5`. Data: `docs/research/cognitive-tck/data/`. Count of the expected word, form where it
+`claude-opus-5-5`. Data: `cognitive-tck/data/`. Count of the expected word, form where it
 should be more against form where it should be less; contrast in brackets.
 
 | Entry, arm | haiku | sonnet | opus | Predicted for the larger two |

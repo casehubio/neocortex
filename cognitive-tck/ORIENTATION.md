@@ -34,11 +34,11 @@ The project is being drawn into this folder. These are still elsewhere and are p
 
 | What | Where |
 |------|-------|
-| Every small claim, with status and numbers | `../proof-matrix.yaml`, view `../PROOF-MATRIX.md` |
-| The protocol: predictions written before each run, and results (sections 1 to 47) | `../2026-12-13-motive-system-protocol.md` |
-| Status of the wider needs-and-goals work | `../STATUS.md` |
-| What was actually seen of each cited source | `../2026-11-29-citation-audit.md`, `../2026-12-12-citation-audit-2.md` |
-| Provenance labels and the rule for them | `../provenance-register.yaml`, `CLAUDE.md` at the repository root |
+| Every small claim, with status and numbers | `../docs/research/proof-matrix.yaml`, view `../docs/research/PROOF-MATRIX.md` |
+| The protocol: predictions written before each run, and results (sections 1 to 47) | `../docs/research/2026-12-13-motive-system-protocol.md` |
+| Status of the wider needs-and-goals work | `../docs/research/STATUS.md` |
+| What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
+| Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
 | The tests that run and check all this | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/` (`realmodel/CognitiveTckTest`, `ProofMatrixTest`, `ResearchStatusTest`) |
 
 ## A session, start to finish
