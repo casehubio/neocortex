@@ -75,8 +75,8 @@ the passages did not show the want met; a control with passages that do is next 
 where the pipeline reads a situation mechanically (M1).
 
 Golden briefs (section 46, the owner's method): a hand-written prompt, no pipeline, revised until the behaviour
-appears. They are kept in the cognitive TCK, `cognitive-tck/` (table: `cognitive-tck/COGNITIVE-TCK.md`,
-checked by `CognitiveTckTest` in that module). Briefed, an entry shows what a model can do when told; emergent, whether the
+appears. They are kept in the cognitive TCK, the module `cognitive-tck/` (table: `cognitive-tck/COGNITIVE-TCK.md`,
+checked by `CognitiveTckTest` in that module; its `Runner` runs an entry against a model, briefed or emergent). Briefed, an entry shows what a model can do when told; emergent, whether the
 cognitive system gets there alone. The first brief passes briefed (20 against 0) where the pipeline's prompt
 gave 0 against 0, and three plain sentences are enough: who the person is to W, what has happened, how W feels.
 The pipeline says none of the three in words, and with them added to its own prompt it passes too
@@ -107,6 +107,7 @@ requires recorded relationships.
 | Protocol, predictions and results, in order | `docs/research/2026-12-13-motive-system-protocol.md` |
 | Every reply from every run | `docs/research/data/` |
 | Probe code (test scope; real-model runs are gated by `-Drealmodel=true`) | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/realmodel/` |
+| The model client the probes and the kit call (`RealModel`), and the kit's runner | `cognitive-tck/src/main/java/io/casehub/neocortex/cognitive/tck/` |
 | The one-word tests | `NeedsAtom3Test`, `NeedsAtom4Test`, `NeedsAtom5Test` in that directory |
 | Scripted days for the probes | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/flow/motive/NeedsProbeScript.java` |
 | Labels and sources for every derivation term | `docs/research/provenance-register.yaml` |

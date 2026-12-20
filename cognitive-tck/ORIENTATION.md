@@ -26,7 +26,15 @@ from it and not from memory.
 | 7 | `README.md` | The rules: what an entry is, levels, how to add one, how to run, what a paper needs |
 
 Reference, when needed: `GB-*.yaml` (entries), `characters/` (who the people are: personality and memories),
-`results.yaml` (every run), `data/` (raw replies).
+`results.yaml` (every run), `data/` (raw replies), `roles.yaml` (which model runs which operation).
+
+## What the module does for you
+
+This folder is the Maven module `cognitive-tck`. Its code (under `src/`) loads and checks the files above, writes
+the table, builds the engine's own prompt for an entry, and runs one cell (an entry, an arm, a model) with one
+command that writes the data file, the result row and the table. Do not write a runner, a loader or a model client
+again: use these, and change them here when they fall short. The commands are in `README.md`, Running. None calls a
+model unless it is started with `-Drealmodel=true`.
 
 ## Still outside this folder
 
@@ -35,7 +43,7 @@ The project is being drawn into this folder. These are still elsewhere and are p
 | What | Where |
 |------|-------|
 | Every small claim, with status and numbers | `../docs/research/proof-matrix.yaml`, view `../docs/research/PROOF-MATRIX.md` |
-| The protocol: predictions written before each run, and results (sections 1 to 47) | `../docs/research/2026-12-13-motive-system-protocol.md` |
+| The protocol: predictions written before each run, and results (sections 1 to 48) | `../docs/research/2026-12-13-motive-system-protocol.md` |
 | Status of the wider needs-and-goals work | `../docs/research/STATUS.md` |
 | What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
 | Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
@@ -46,10 +54,12 @@ The project is being drawn into this folder. These are still elsewhere and are p
 
 1. Read the files above. Take the first open item in `TODO.md`.
 2. If it needs model calls: write the prediction in the protocol, commit and push it, then ask the owner once,
-   stating the number of calls. No calls without that go-ahead.
+   stating the number of calls (the command `run`, started without `-Drealmodel=true`, gives the number). No calls
+   without that go-ahead.
 3. Do that one item. Small: one entry, 20 per form.
-4. Record: the result in `results.yaml` and the matrix, a failed row in `DEAD-ENDS.md`, something that held in
-   `FINDINGS.md`, and tick or reorder `TODO.md`. At the end of a phase add a note to `NOTES.md`.
+4. Record: the command `run` writes the result to `results.yaml` and the table; by hand, the result in the protocol
+   and the matrix, a failed row in `DEAD-ENDS.md`, something that held in `FINDINGS.md`, and tick or reorder
+   `TODO.md`. At the end of a phase add a note to `NOTES.md`.
 5. Run the checks (`README.md`, Running), commit and push.
 
 ## Three things that are settled
