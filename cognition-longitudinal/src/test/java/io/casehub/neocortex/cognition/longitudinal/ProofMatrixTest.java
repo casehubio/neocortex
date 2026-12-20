@@ -120,6 +120,19 @@ class ProofMatrixTest {
         assertThat(inProgress).as("rows in progress at once").isLessThanOrEqualTo(MAX_IN_PROGRESS);
     }
 
+    /** A row that ended as not shown or measure failed is written up among the dead ends, so it is not tried again unawares. */
+    @Test
+    void everyFailedRowIsAmongTheDeadEnds() throws IOException {
+        String deadEnds = Files.readString(root.resolve("docs/research/cognitive-tck/DEAD-ENDS.md"), StandardCharsets.UTF_8);
+        var missing = new ArrayList<String>();
+        for (var r : rows) {
+            if (Set.of("not shown", "measure failed").contains(s(r, "status")) && !deadEnds.matches("(?s).*\\brows? [A-Z0-9, ]*\\b" + s(r, "id") + "\\b.*")) {
+                missing.add(s(r, "id"));
+            }
+        }
+        assertThat(missing).as("rows not shown or measure failed that docs/research/cognitive-tck/DEAD-ENDS.md does not name").isEmpty();
+    }
+
     static String view() {
         var sb = new StringBuilder("# Proof matrix: needs and goals\n\n")
                 .append("Generated from `").append(MATRIX).append("` by `ProofMatrixTest` (`-Dmatrix.write=true`). Do not edit by hand.\n")

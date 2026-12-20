@@ -32,13 +32,8 @@ Read in this order; it takes a few minutes.
 Then compare: for the next entry in the notes, what does the brief say that the cognitive system's prompt does not?
 That difference is the work. Record it as rows of the matrix before changing any code.
 
-Approaches already tried and found wanting, so they are not tried again without a new reason:
-
-- A model used as a yes/no coder of passages (unreliable; matrix D1).
-- Asking a model to label an act with no character in view, in category words (matrix E1).
-- Expecting the need to show in a passage from numbers and stock goal lines alone (matrix B2).
-- Predicting from the name of an act what a passage of it will show (protocol 45.3).
-- Long multi-day runs before the small pieces hold (matrix G2).
+Approaches already tried and found wanting are in `DEAD-ENDS.md`, each with what to do instead. Read it before
+proposing a method.
 
 ## What an entry is
 
@@ -62,6 +57,7 @@ The kit answers two questions, entry by entry and model by model:
 | `characters/*.yaml` | The people: who they are, their make-up, what they remember, whom they know. Entries name their characters, so a run can be reproduced and a character reused in other situations |
 | `results.yaml` | One row per entry, arm (briefed or emergent) and model, with counts, date, protocol section and data file |
 | `COGNITIVE-TCK.md` | The table, generated from the above. Never edited by hand |
+| `DEAD-ENDS.md` | What was tried and did not work, why, and what to do instead |
 | `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
 | `data/` | Every reply of every run made through the kit's runner |
 
