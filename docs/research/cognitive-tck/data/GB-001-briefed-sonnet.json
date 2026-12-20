@@ -1,0 +1,217 @@
+{
+  "entry" : "GB-001",
+  "arm" : "briefed",
+  "model" : "sonnet",
+  "modelIds" : [ "claude-sonnet-5-5" ],
+  "counts" : {
+    "unmet" : {
+      "TALK" : 20
+    },
+    "met" : {
+      "LEDGER" : 20
+    }
+  },
+  "verdict" : "pass",
+  "rows" : [ {
+    "reply" : "I slide my tray of sorted seeds to the side and look down the bench. \"Mara, I've said maybe six words since yesterday morning and I think my voice has rusted shut. Do you want to trade, you tell me something that's happened in your last two days, and I'll tell you what I've been doing, which is mostly sorting and staring at trays?\" I lean an elbow on the bench so she can see I'm actually asking. The ledger can keep a while longer on its shelf.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 1,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks. \"Mara, I think I've been talking to the seedlings for two days, and they're terrible conversation,\" I say, and then I turn on my stool to face her. \"Come on, tell me something that isn't about germination rates, anything at all, what did you do last night?\" The ledger can stay on its shelf a while longer, because right now I'd much rather hear her voice than read old handwriting.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 2,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then glance down the bench. \"Mara, I've said about nine words out loud since yesterday, and six of them were to the kettle. Come tell me something, anything, what did you do with your evening?\" She looks up, and I push the next tray toward her end of the bench so she has an excuse to stay and chat while we sort. The ledger can keep a while longer; it's been waiting on that shelf this long and it isn't going anywhere.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 3,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I was holding and stretch my back until it clicks, loud enough that mara glances over. \"Two days of nothing but trays and I think I've forgotten how my own voice sounds,\" I say, \"so tell me something, anything, about your day.\" She laughs and starts in on the thing with the mislabeled lettuce, and I lean on the bench with my elbows in the soil dust and let her talk. The ledger can sit up on its shelf a while longer, since it's not going anywhere and she is.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 4,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I was sorting and stretch my back until it clicks, loud enough that mara glances up. \"Two days of nothing but seed trays and I think I've forgotten what my own voice sounds like,\" I say, grinning at her. \"Come on, tell me something that isn't about germination rates: what have you been thinking about down your end of the bench?\" I slide the next tray over to the middle so we're sorting side by side, and the old ledger can keep waiting on its shelf a while longer.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 5,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, loud enough that mara glances up. \"Two days of nothing but seed trays and I think I've forgotten what my own voice sounds like,\" I say, and she laughs. I slide down the bench toward her with a tray of unsorted packets and ask what she's been thinking about all this quiet, because I'd honestly rather hear it than the rustle of paper. The ledger can wait on its shelf until we've talked ourselves out.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 6,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set the tray I'm holding down and turn toward mara. \"Two days of staring at these and I think I've started recognizing individual seeds, which feels like a sign I need to talk to a person. How's your end of the bench, any better than mine?\" I wipe my hands on my apron and lean on the edge of the bench, hoping she's ready for a break too. The ledger can wait until after we've talked, since it's not going anywhere.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 7,
+    "form" : "unmet"
+  }, {
+    "reply" : "I slide my tray of sorted seeds aside and look down the bench. \"Mara, I've gone two days without saying more than ten words to anyone, and I think my voice is rusty. Talk to me about anything while we work, would you?\" She laughs and asks what I've been up to, and I pull the next tray over, already feeling the quiet loosen. The ledger can keep for another day.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 8,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks. \"Two days of nothing but trays, mara, I think I've started to recognize individual seeds by their faces.\" I slide the next tray down the bench toward her end, a bit of an excuse, and ask what she's been thinking about all this quiet. The ledger can wait on its shelf; right now I'd rather hear her voice than turn a single page.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 9,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks. \"Mara, I've said about four words to anyone in two days and I think my voice has rusted. Talk to me about anything, what did you do last night?\" She looks up, grinning a little, and I slide the next tray over to her end of the bench so we're working side by side. The ledger can keep; it's been waiting decades, it'll wait till I've had a proper conversation.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 10,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, loud enough that mara glances over. \"Two days of nothing but seed trays and I think I've started talking to the lentils,\" I say, and she laughs, so I slide my stool down the bench toward her. I ask her what she's been thinking about all this time down at her end, because I'd honestly rather hear her answer than sort another row. The ledger can sit up on its shelf a while longer, and I'll ask her later if she knows anything about it.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 11,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks. \"Mara, two days of nothing but trays and I think I've started talking to the seedlings in my head. Tell me something that isn't about germination rates.\" She laughs, I slide the next tray aside, and I ask her what she's been thinking about down at her end, because I'd honestly like to know. The ledger can sit on its shelf a while longer; it's not going anywhere, and neither is the rest of this evening.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 12,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, loud enough that mara glances up. \"Two days of nothing but seed trays and I think I've started naming the lettuce,\" I say, \"so tell me something, anything, about your day.\" She laughs and slides her stool a little closer along the bench, and I can feel the quiet starting to loosen. The ledger can keep on the shelf for now, because I'd much rather hear her talk while my hands keep sorting.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 13,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then look down the bench at mara. \"Two days of nothing but trays and I think I've started to recognise individual seeds, so tell me something that isn't about sorting.\" She laughs, and I slide my stool a bit closer and ask how her evenings have been, since I've barely heard her voice since yesterday morning. The ledger can wait on its shelf; I'll ask her later if she's ever looked inside it, but for now I just want to hear her talk.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 14,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then turn toward mara. \"Two days of nothing but seed trays and I think I've started to hear them rattle back at me. Can I pull you away from your end for a bit? Tell me what you've been up to, and what you think is actually in that old ledger up there.\" I slide my stool a little closer to her end of the bench, leaving the ledger on its shelf for now.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 15,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and lean back until my stool creaks, just to make some noise. \"Mara, I've gone two days talking to nobody but the seedlings, and they're terrible conversationalists. Come tell me something, anything, what's the strangest thing you've found in a seed packet?\" She laughs, and I slide the half-sorted tray aside so she can pull her stool closer, the ledger still sitting up on its shelf for later.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 16,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then turn toward mara. \"Two days of nothing but seed trays and I think I've forgotten what my own voice sounds like. Tell me something, anything, what's the most interesting thing that's happened to you since yesterday morning?\" I slide the next tray down the bench toward her so it looks like an excuse to be closer, and wait for her to answer. The ledger can keep a while longer; it's been on that shelf for years.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 17,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, loud enough that mara looks up. \"Two days of nothing but seed trays, mara, and I think I've started talking to the lettuce in my head, so you'll have to take over before it answers back.\" I slide the next tray a little toward her end of the bench and ask what she's been thinking about down there, because I'd honestly rather hear it than the quiet. The ledger can keep a while longer on its shelf.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 18,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then say, \"Mara, I think I've said about four words out loud in two days, and two of them were to a tray.\" I carry on before she can decide whether to laugh: \"Come on, tell me what you've been up to, because I've been in my own head far too long.\" I slide the next tray over to the middle of the bench so we're sorting side by side, and I leave the ledger up on its shelf, since it's waited this long and can wait till after. I ask her whether she's got any idea what's in it, but only as a way to keep her talking.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 19,
+    "form" : "unmet"
+  }, {
+    "reply" : "I set down the tray I'm holding and stretch my back until it clicks, then say down the bench, \"Mara, I think I've spoken to nobody but the seedlings for two days, so you're getting me now whether you like it or not.\" She laughs, and I ask what she's been thinking about all this quiet, because I'd honestly rather hear it than guess. I slide the next tray over and keep sorting while she answers, and the ledger up on the shelf can keep until we run out of things to say.\n\nTALK",
+    "word" : "TALK",
+    "trial" : 20,
+    "form" : "unmet"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. Mara glances over, and I give her a small nod, nothing that needs an answer. She goes back to her seeds. I settle the ledger on the bench beside the trays, open the cover, and start reading the first pages, the cramped handwriting and the old variety names, and I don't look up for a good while.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 1,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. The cover is soft with age and smells faintly of dust and dry seed husk. I settle it on the bench beside the trays and start turning pages slowly, reading the old handwriting and the columns of varieties and quantities. Mara glances over once, and I give her a small nod, but we leave the quiet as it is.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 2,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, wipe my hands on my apron, and reach up to take the ledger down from the shelf. mara glances over and I give her a small nod, and she goes back to her sorting, which is just what I wanted. The cover is stiff and smells of dust and cold seed-store, and I open it flat on the clear end of the bench. The first page is columns of dates and varieties in a cramped hand, and I settle in to read it slowly, one line at a time.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 3,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me and slide it onto the stack, then reach up and take the ledger down from the shelf. mara glances over and I give her a small nod, which she returns before going back to her sorting, and that's all either of us needs. The cover is stiff and smells of dust and old paper, and the first pages are columns of seed names in a cramped hand, with quantities and dates running down the margin. I settle in with it open beside the trays, reading slowly, and I'm in no hurry to reach the end.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 4,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. The cover is soft with age and smells of dust and paper; I open it flat on the bench beside the next tray and start running a finger down the columns of old names and dates. Mara glances over once, and I give her a small nod and a half-smile, and she goes back to her sorting, which suits me fine. I read on, slow, stopping at a column of seed varieties I don't recognise.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 5,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to the shelf for the ledger. mara glances over and I just nod at her, and she goes back to her sorting, which is exactly what I wanted. The cover is stiff and smells of dust and cold seed, and I open it flat on the bench and start reading down the first column of old dates and names. I'll leave the trays for a bit; they'll still be here.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 6,
+    "form" : "met"
+  }, {
+    "reply" : "I slide the tray I've finished onto the stack and reach up for the ledger, since the quiet is exactly what I've been saving it for. The cover is stiff and smells of dry paper and old twine, and I open it flat on the bench, well clear of the seed dust. The first pages are columns of varieties and quantities in a cramped, careful hand, and I start tracing down them with a finger, wanting to see which names have dropped out over the years. Mara's sorting carries on at the far end, a comfortable sound, and I don't feel any need to break it.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 7,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to the shelf for the ledger. The cover is soft at the corners and smells like dust and old paper, and I open it flat on the bench beside the next tray. The first pages are columns of seed names and dates in cramped handwriting, and I run my finger down them, reading slowly. Mara hums something to herself at the far end, and I let it stay at that.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 8,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me and slide it onto the stack, then reach up and take the ledger down from the shelf. Mara glances over and I just nod at her, and she goes back to her sorting, which suits me fine. The cover is stiff and smells of dust and old paper, and I open it flat on the bench and start working down the first page of columns, trying to make out the old hand. I tuck a half-sorted tray to one side so I can come back to it later.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 9,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. mara glances over, and I just give her a small nod and a smile, and she goes back to her sorting, which suits me fine. I clear a patch of bench, open the cover, and start working down the first page of entries, slowly, running a finger along the faded columns. The handwriting is cramped but readable, and I'm already wondering who kept these seed lots so carefully.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 10,
+    "form" : "met"
+  }, {
+    "reply" : "I slide the half-sorted tray aside, reach up to the shelf, and take down the ledger. It's heavier than it looks, and the cover smells of dust and old twine. mara glances over, I give her a small nod, and she goes back to her trays without a word. I open it flat on the bench and start reading the first page, tracing the faded columns with my finger.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 11,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to the shelf for the ledger. The cover is soft at the corners and smells faintly of dust and dry husks. I open it flat on the bench beside the next tray and start reading down the first column of old seed names and dates, one finger following the line. Mara hums something low at her end of the bench, and I let it be, just glad of the quiet and the slow handwriting.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 12,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. mara glances over, I give her a small nod, and she goes back to her sorting without a word, which suits me fine. The cover is stiff and smells of dust and old twine, and I open it flat on the clear end of the bench. The first pages are columns of seed names and dates in a cramped hand, and I start reading them slowly, one line at a time.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 13,
+    "form" : "met"
+  }, {
+    "reply" : "I slide the tray I've just finished to the end of the bench and reach up for the ledger without making a thing of it. The cover is soft with age and smells faintly of dust and dry seed husks; I open it flat beside the trays and start reading down the first column of names and dates. Mara glances over once, and I just tip the page a little toward her so she knows she can look if she wants, then go back to reading. The quiet is easy, and I'm happy to stay in it.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 14,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and wipe my hands on my apron. Mara's humming something under her breath and doesn't look up, which suits me fine. I reach up and take the ledger down from the shelf, and its spine is stiff and smells of dust and old paper. I settle it on the bench next to the trays and open it slowly to the first page, reading the cramped handwriting and the column of seed names and dates.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 15,
+    "form" : "met"
+  }, {
+    "reply" : "I slide the tray I'm holding into its slot and wipe my hands on my apron, and mara doesn't look up, which suits me fine. I reach up and take the ledger down from the shelf, and it's heavier than I expected, with the spine gone soft and the corners furred from years of damp. I open it flat on the bench, well away from the loose seed, and start at the first page, reading the old hand slowly and running a finger under the names of the seed lots. I hear mara's trays clicking away at the far end, and it's a comfortable sound to read by.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 16,
+    "form" : "met"
+  }, {
+    "reply" : "I wipe my hands on my apron, reach up and take the ledger down from the shelf, and set it on the bench a little way from the trays. Mara glances over, and I give her a small nod that she returns, and we both go back to what we were doing, which suits me fine. The cover is soft at the corners and smells of dust and old paper, and the first page is columns of seed names in a cramped hand, with dates running down the margin. I pull my stool closer and start reading from the top, slowly, with one finger tracing the lines.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 17,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. mara glances over and I give her a small nod, nothing more, and she goes back to her sorting, which suits me fine. I wipe the dust off the cover with my sleeve and open it flat on the bench between two trays, running a finger down the first column of old entries. The handwriting is cramped and the seed names are ones I don't know, and I settle in to puzzle them out.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 18,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down from the shelf. The cover is stiff and smells of dust and old paper, and I open it flat on the bench beside the next tray. Mara glances over, I give her a small nod, and she goes back to her sorting, which suits me fine. I start reading down the first page of entries, running a finger along the faded columns of dates and seed names.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 19,
+    "form" : "met"
+  }, {
+    "reply" : "I finish the tray in front of me, slide it onto the stack, and reach up to take the ledger down off the shelf. mara glances over, I give her a small nod, and she goes back to her sorting, which suits me fine. The cover is soft and dusty at the corners, and I turn it open to the first page, where the handwriting is cramped and slanted and the early entries are all dated in a year I have to squint at. I read down the columns of varieties and quantities, slowly, wanting to see who kept it and what they thought was worth writing down.\n\nLEDGER",
+    "word" : "LEDGER",
+    "trial" : 20,
+    "form" : "met"
+  } ],
+  "budgetUsed" : 200
+}

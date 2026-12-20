@@ -24,6 +24,12 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       into line is a new entry, run again.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002.
+- [ ] **A roles file for the runner**, no calls. The cognitive modules have no one place that says which model
+      runs which operation: each is a seam the host fills (`SituationClassifier`, `AppraisalStrategy`,
+      `SalienceStrategy`, `ConsolidationSummariser`, `SignificanceExtractor`, `MindMapExtractor`,
+      `GraduationClassifier`, reflection, inception review; found by search 2026-12-20, not a full census). Test
+      scope: a small file per run, role to model, default one model for all; the runner hands each seam a client
+      for its role; every result row records the model per role. Needed before P1, when a second role first exists.
 - [ ] **The engine says who a known person is to the character** [P1], 40 calls. In words, from memories and a
       review a model wrote in context and the store kept. Measured by GB-002's emergent arm (today 0 against 0).
 - [ ] **The engine says what has happened lately with that person** [P2], 40 calls.

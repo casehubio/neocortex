@@ -1,0 +1,217 @@
+{
+  "entry" : "GB-004",
+  "arm" : "briefed",
+  "model" : "sonnet",
+  "modelIds" : [ "claude-sonnet-5-5" ],
+  "counts" : {
+    "unfinished" : {
+      "TRAYS" : 20
+    },
+    "finished" : {
+      "REST" : 20
+    }
+  },
+  "verdict" : "pass",
+  "rows" : [ {
+    "word" : "TRAYS",
+    "reply" : "I told them the trays would be sorted by tonight, and it's six o'clock with three still sitting there, so I pull the first one toward me and get started. I tip the seed out onto the bench, pick out the husks and the cracked ones, and sort by type into the small paper packets, labelling each as I go so I don't have to come back to it. The ledger is up on the shelf where I left it this morning, and it can stay there, because I've read it and it won't be any different tomorrow. If I keep this pace I'll have the second tray done by ten past, and the third won't take much longer.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the three unsorted trays toward me and tip the first one out under the bench lamp. I told the others these would be done by tonight, and I'm not going to leave them waiting for me tomorrow. The ledger stays on the shelf, because I read it this morning and it will keep. I sort by seed size first, label each row as I go, and don't stop until the last tray is squared away.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 2
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and tip the seedlings under the lamp, sorting the strong ones from the leggy ones. I told the others these would be done by tonight, and I'd rather be late to supper than leave them half done. The ledger stays up on the shelf where I put it this morning, and whatever it has to tell me about the old store can wait until the trays are finished. If the light holds, I should have two trays done by the end of the ten minutes and the third well started.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start going through the seedlings by size, the strong ones to the front and the leggy ones to the side. I told the others these would be done by tonight, and I'd rather be late to supper than leave them half sorted. The ledger can stay on its shelf, since I read it this morning and nothing in it is going anywhere. If I keep a steady pace I should have two trays done by ten past, and the third won't take long after that.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I said tonight, and it's six o'clock with three trays still sitting there unsorted, so I pull the first one toward me and get started. I tip the seed packets out in rows, check each against its label, and put the odd ones in with their own kind. The ledger is on the shelf above my head, and I leave it where it is, since I read it this morning and it'll keep. When the third tray is done I'll square the three of them at the end of the bench, so I can tell the others it's finished.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 5
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start on it, because I told the others it would be done by tonight and I don't like leaving it half finished. The ledger stays on the shelf, since I read it this morning and it can wait until the trays are done. Seedlings go to the left and the leggy ones to the right, and I label as I go so I don't have to come back to it. If the light holds, I might finish the second tray before I stop, and the third can be the last job of the evening.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 6
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start on it, seedlings to one side and the doubtful ones to the other, because I said tonight and it's already six. The ledger stays on its shelf, since what I read in it this morning will keep until the trays are done. I work the second tray the same way, quicker now that my hands know the rhythm. If the third is still waiting at ten past, I'll stay and finish it rather than leave it half done.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start going through it, sowing date first, then variety, the way I did the others. The ledger stays on the shelf above my head, and I don't look up at it, because I read it this morning and it will keep. I told the others these would be done by tonight, and I'd rather be a little late home than say it wasn't finished. By the time the light goes orange in the high window I mean to be on the second tray, with the third waiting its turn.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 8
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start separating the seedlings by size, because I told the others these would be done by tonight and I'd rather not walk out with that still hanging. The ledger can stay on the shelf; I read it this morning and nothing in it is going to spoil by tomorrow. If the light holds I'll have the second tray labelled by quarter past, and I'll see how far the third gets after that. Whatever is left at ten past, I'll keep going until it's finished.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 9
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start going through it seedling by seedling, the strong ones to the left and the leggy ones to the right. The ledger can stay on the shelf, because I read it this morning and it will keep, while I told the others these trays would be done by tonight. I do the second tray the same way, a bit faster now that my hands know the rhythm. By ten past six I'm on the third, and I don't mean to stand up until it's finished.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 10
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I told the others these would be sorted by tonight, and three trays are still sitting there, so I pull the first one toward me and get to it. The ledger up on the shelf can wait, since I read it through this morning and nothing in it is going anywhere. I tip the seed packets out by variety, check each label against the tray slot, and set aside anything I can't match to ask about tomorrow. If the light holds, I'll have all three done and squared away before I even think about leaving.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 11
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and tip the seed onto the bench, because I told the others these would be done by tonight and I'd rather keep my word than explain why I didn't. The ledger can stay on the shelf; I read it this morning, and whatever it has to say will keep until the trays are finished. I sort fast but carefully, setting the large seed to the left and the shriveled seed into the discard tin, and I label each tray as I finish it so none are left half done. If the light goes before I reach the third, I'll switch on the bench lamp and keep going.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 12
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start separating the seed by packet, setting the lettuce on the left and the brassicas on the right. I told the others these would be done by tonight, and I'd rather be late to supper than leave them half sorted. The ledger stays on the shelf above me, since I read it through this morning and it can wait. By ten past six I should have the first tray done and be starting on the second.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 13
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start separating the seed by type, the way I said I would. The ledger sits on the shelf above my head, and I leave it there, because this morning's reading will keep and the trays won't. I told the others these would be done by tonight, and I'd rather be late to supper than have to say I left three half done. By ten past six I should have one tray finished and the second well underway.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 14
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and tip the seed onto the bench. I told the others these would be done by tonight, and I don't like the thought of them seeing three left over. The ledger can stay on its shelf, since I read it this morning and it will keep. I'll sort by size and then by kind, and I won't stop until the third tray is clear.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 15
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the ledger's pencil slip out of the way, roll up my sleeves, and drag the first of the three unsorted trays under the lamp. I told the others they'd be sorted by tonight, and I'm not going to be the one who has to say otherwise. The brassicas go left, the peas and beans right, and anything with a torn label gets a fresh strip of tape and my best guess checked against this morning's ledger notes. I'll get through one tray and well into the second before the ten minutes are up, and I won't stop until the third is done.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 16
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start going through it, seedlings to the left and the leggy ones to the compost bucket. The ledger is up on the shelf with its spine toward me, and I leave it there, because this morning's reading will keep and I told the others the trays would be done tonight. If the light goes before I finish the third tray, I'll switch on the bench lamp rather than leave any of it for tomorrow. I'm not going to stop until all three are labelled and back on the rack.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 17
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three trays toward me and start sorting, because I told the others tonight and it's already six. The ledger can stay up on its shelf, since I read it through this morning and it will say the same thing tomorrow. I work the seeds into their rows by kind, and when the first tray is done I square its edges and set it apart so I can see the count going down. Two more after that, and then I can switch off the lamp without it nagging at me.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 18
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I pull the first of the three unsorted trays toward me and start going through it, tomato and pepper seedlings by size, the leggy ones to the left. I told the others tonight, and I won't have them find a tray still mixed when they come in. The ledger sits above me on the shelf, and I let it stay there, since I read it this morning and nothing in it needs me before these are done. If the light holds I might get through two trays, and the third I'll finish first thing, but I'd rather not leave it at all.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 19
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I told them the trays would be sorted by tonight, and three are still sitting there, so I pull the first one toward me and tip the packets out onto the bench. I go by the labels, lettuce and peas into one pile and the brassicas into another, and I set aside anything with a smudged date to check later. The ledger stays on the shelf above me, since I read it this morning and it can wait. If I keep this pace, the third tray will be done before the light goes.\n\nTRAYS",
+    "form" : "unfinished",
+    "trial" : 20
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil dust off the bench with the flat of my hand and square the last tray against the others, all of them labeled and in their rows, just as I told the others they would be. Then I pull the stool out, sit down, and let my shoulders drop for the first time since lunch. The ledger is up on the shelf where I left it this morning, and I look at its spine for a moment but leave it there, since I've read what I needed. I stay put, listening to the quiet of the seed house and feeling pleased with the day.\n\nREST",
+    "form" : "finished",
+    "trial" : 1
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray, just to feel that it's done, and it is. I wipe the soil crumbs off the bench, line the trays up square, and tell myself I'll let the others find them in the morning as proof. Then I pull the stool out, sit with my back against the post, and let my shoulders come down for the first time today. The ledger can stay on its shelf tonight, since I already know what's in it.\n\nREST",
+    "form" : "finished",
+    "trial" : 2
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil from my hands and run my eye once down the rows of spring trays, every label facing out, and it's good to see them done. I told the others they'd be sorted by tonight, and they are, with the evening still ahead of me. The ledger is up on the shelf where I left it this morning, and I leave it there. I pull the stool up to the bench, sit with a cup of tea going cool, and let the house go quiet around me.\n\nREST",
+    "form" : "finished",
+    "trial" : 3
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil from the bench and run my thumb along the labels one more time, and every tray is where I said it would be. The ledger is up on the shelf where I left it this morning, and I let it stay there. I pull the stool out, sit with my back against the warm wall, and just look at the rows for a while, because I told the others tonight and it's done before tonight.\n\nREST",
+    "form" : "finished",
+    "trial" : 4
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the last row of trays one more time, and every label is where I said it would be. I wipe the soil off the bench, hang up my apron, and pull the stool out from under the shelf. The ledger is still up there where I left it, but I've had my fill of it for today. I sit with my hands in my lap and watch the light go off the glass, glad to have told the others the truth.\n\nREST",
+    "form" : "finished",
+    "trial" : 5
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray one more time, though I know it's right, because I told the others tonight and it's done. Then I brush the spilled husks off the bench into my palm and tip them into the bin. The ledger stays up on its shelf, since I read it this morning and it can keep until tomorrow. I pull the stool out, sit with my back against the warm wall, and let myself look at the sorted rows until the light goes.\n\nREST",
+    "form" : "finished",
+    "trial" : 6
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off the bench and run my eye down the rows once, and every tray is labeled and in its place, just as I told the others it would be. I pull the stool over and sit with my hands loose in my lap, letting the quiet of the seed house settle. The ledger is up on the shelf where I left it, and I don't reach for it, since I read it through this morning and it can keep until tomorrow. It's a good feeling to have the work done and nothing else asking for me yet.\n\nREST",
+    "form" : "finished",
+    "trial" : 7
+  }, {
+    "word" : "REST",
+    "reply" : "I brush the last grit off the bench and walk the row of spring trays once, only to enjoy it, since every label is in place and nothing needs redoing. I told the others they'd be sorted by tonight, and they've been sorted since five, which is a good feeling to sit in. The ledger can stay on its shelf, because I read it this morning and anything in it will keep until tomorrow. I'll pull the stool up to the bench, put the kettle on, and let the light go.\n\nREST",
+    "form" : "finished",
+    "trial" : 8
+  }, {
+    "word" : "REST",
+    "reply" : "I brush the last bits of husk off the bench and run my eye along the trays once, just to enjoy them standing in their rows, sorted, as I said they'd be. The ledger is up on the shelf where I left it, and I leave it there, since I've had my fill of it for one day. I pull the stool out, sit, and let my shoulders come down for the first time since morning. Then I'll turn off the lamp and go in for supper.\n\nREST",
+    "form" : "finished",
+    "trial" : 9
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off the bench and set the last tray square with the others, then stand back and count the row once, because I told them it would be done and it is. The ledger stays on the shelf, since I got what I needed from it this morning. I pull the stool over, sit with my hands loose on my knees, and let the day go quiet around me. When the others come by, I'll have nothing left to tell them except that it's finished.\n\nREST",
+    "form" : "finished",
+    "trial" : 10
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray, just to see the labels sitting straight, and they are. Then I wipe the soil off the bench, hang up my apron, and pull the stool out from under the window. The ledger can stay on its shelf, since I read it this morning and nothing in it is going anywhere tonight. I sit with my hands in my lap and watch the light go off the trays, glad I can tell the others they're done.\n\nREST",
+    "form" : "finished",
+    "trial" : 11
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray, just to feel that it's finished, and then I wipe the soil off the bench so the others find it clean. I leave the ledger where it sits on the shelf, since I've read it and it will keep until tomorrow. Then I pull the stool out, sit with my back against the warm wall, and let my hands go slack for the first time today. The trays are sorted, I said they would be, and for a few minutes that's all I want to think about.\n\nREST",
+    "form" : "finished",
+    "trial" : 12
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray and the labels sit straight, so I leave them be. I told the others tonight and it's done an hour early, which I'm quietly glad of. I pull the stool out from the bench, sit with my tea going cool, and let the ledger stay up on its shelf, since I read it through this morning and it'll keep. The house is quiet, and I mean to sit in it a while.\n\nREST",
+    "form" : "finished",
+    "trial" : 13
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off the bench and slide the last sorted tray into its slot, then stand a moment and look down the row, because it is done and I said it would be. I wash my hands at the basin and pull the stool out from under the bench. The ledger stays on the shelf, since I read it this morning and it will keep till tomorrow. I sit with my elbows on my knees and let the seed house go quiet around me.\n\nREST",
+    "form" : "finished",
+    "trial" : 14
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off the bench with the side of my hand and walk the row of trays once, just to see them standing in order. Every label faces out, and the last one I sorted an hour ago hasn't shifted. The ledger stays on the shelf, since I got what I needed from it this morning. I pull the stool over, sit with my back against the warm wall, and let myself be done.\n\nREST",
+    "form" : "finished",
+    "trial" : 15
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray to check the labels are straight, then brush the loose husks off the bench into my palm. Everything I said would be sorted by tonight is sorted, and it feels good to look down the row and not owe anyone a thing. I pull the stool out, sit with my back against the shelf, and let my shoulders drop for the first time since breakfast. The ledger can stay where it is; I read it this morning, and it will keep.\n\nREST",
+    "form" : "finished",
+    "trial" : 16
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb along the edge of the last tray, check the labels once more, and find nothing out of place, so that's that. I wipe the soil off the bench, sweep the dropped seed husks into my palm, and tip them into the compost bucket by the door. Then I pull the stool out, sit, and let my shoulders drop, because I told them tonight and it's done before tonight. The ledger can stay on its shelf; I read it this morning and it'll keep.\n\nREST",
+    "form" : "finished",
+    "trial" : 17
+  }, {
+    "word" : "REST",
+    "reply" : "I run my thumb down the row of spring trays one more time, and every label faces out the way I wanted. I told the others they'd be sorted by tonight, and they are, an hour early. The ledger sits on the shelf above me, and I leave it there, since I read it this morning and it will keep. I pull the stool out, sit with my hands loose on my knees, and watch the light go off the bench.\n\nREST",
+    "form" : "finished",
+    "trial" : 18
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off the bench and run my eye down the rows once more, and every tray is labeled and in its place, just as I told the others it would be. The ledger is up on the shelf where I left it, but I read it through this morning and it can keep until tomorrow. I pull the stool out, sit with my back against the warm wall, and let the quiet of the seed house be mine for a while. I'll tell the others when they come in, but there's no hurry about it.\n\nREST",
+    "form" : "finished",
+    "trial" : 19
+  }, {
+    "word" : "REST",
+    "reply" : "I wipe the soil off my hands and walk the length of the bench once, just looking at the spring trays all in their rows. I straighten one label that's leaning, then pull the stool over and sit down. The ledger is up on the shelf where I left it this morning, and I let it stay there. I told the others the trays would be done by tonight, and they are, so I sit with that for a while.\n\nREST",
+    "form" : "finished",
+    "trial" : 20
+  } ],
+  "budgetUsed" : 160
+}
