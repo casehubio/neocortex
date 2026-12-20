@@ -11,6 +11,11 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       GB-004 on sonnet and opus; emergent GB-002 on all three; contrast score and per-model profile in the table.
 - [ ] **GB-005, level 1** [T2], 40 calls. GB-003's situation with a brief that also says the not-knowing nags at
       W. Tells a thin brief from a lean to restraint in the model. Prediction first, in the protocol (section 48).
+- [ ] **Rule for the emergent arm from here on (owner, 2026-12-20): one model for every role in the first
+      iteration.** Today no model takes part in building the engine's prompt; only the final reader is a model.
+      Once a model writes stored reviews (P1 to P3) there are roles: writer of reviews, reader of the prompt, later
+      consolidation. A result for a model means that model in all of them. `results.yaml` gains a model per role
+      when the first such run is recorded.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002.
 - [ ] **The engine says who a known person is to the character** [P1], 40 calls. In words, from memories and a
@@ -23,6 +28,9 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 - [ ] Mapping to cognitive science for levels 1 and 2 [S1]: a reading pass through a browser, no calls. Every
       `science:` field is `unsourced` today. A paper needs this.
+- [ ] Which model each role needs: hold the reader fixed and vary the writer of reviews, then the reverse; later
+      the same for consolidation. Only after the one-model column exists for each model. A briefed pass says
+      nothing about this.
 - [ ] Control for the in-context judgement [E9], 80 calls: passages where the want is plainly met.
 - [ ] Census of every place mechanical code decides what a situation means [M1], no calls.
 - [ ] Repetition as a decision [F2], 80 calls: an act done twice with nothing coming of it.
