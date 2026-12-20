@@ -17,6 +17,7 @@ import java.util.function.Function;
  * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="check"
  * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="table"
  * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="prompt GB-001 briefed"
+ * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="prompt GB-001 emergent"
  * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="run GB-001 briefed haiku 46.4"
  * mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="run GB-001 briefed haiku 46.4" -Drealmodel=true
  * </pre>
@@ -46,9 +47,15 @@ public final class Tck {
     private Tck() {}
 
     public static void main(String[] args) {
+        // The engine logs what it wired each time it is built; on the command line only warnings are of interest.
+        java.util.logging.Logger.getLogger("").setLevel(java.util.logging.Level.WARNING);
         Kit kit = Kit.open();
-        int status = run(kit, args, System.out, null);
-        if (status != 0) {System.exit(status);}
+        // Prompts are printed as written, whatever the console's own encoding.
+        var out = new PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out), true, StandardCharsets.UTF_8);
+        int status = run(kit, args, out, null);
+        out.flush();
+        // Exit and do not return: the engine's session pool keeps idle threads for a minute, and the JVM would wait for them.
+        System.exit(status);
     }
 
     /** Runs one command that calls no model ({@code check}, {@code table}); returns 0 when it succeeded. */
@@ -137,6 +144,10 @@ public final class Tck {
             out.println("dry run, nothing called: " + what);
             out.println("  calls this run would make: " + calls + " (" + (2 * Verdict.N - calls) + " of " + 2 * Verdict.N + " replies are held already)");
             out.println("  ask the owner for the go-ahead with that number, then add -Drealmodel=true");
+            if (given == null) {
+                runner.systems(entry, arm).stream().map(RealModel::argumentProblem).filter(java.util.Objects::nonNull).findFirst()
+                      .ifPresent(problem -> out.println("  as started, the run would be refused: " + problem));
+            }
             return 0;
         }
         out.println("running " + what + ": " + calls + " calls");
@@ -153,8 +164,8 @@ public final class Tck {
         return 0;
     }
 
-    /** The engine's prompt for the emergent arm, as the command line uses it. */
-    public static EmergentPrompt emergent(Kit kit) {return EmergentPrompt.NONE;}
+    /** The engine's prompt for the emergent arm, as the command line uses it: the cognitive engine itself. */
+    public static EmergentPrompt emergent(Kit kit) {return new io.casehub.neocortex.cognitive.tck.engine.EnginePrompt();}
 
     /**
      * The setup for real use: {@link RealModel} for every model, its cache in {@code -Drealmodel.dir} (by default

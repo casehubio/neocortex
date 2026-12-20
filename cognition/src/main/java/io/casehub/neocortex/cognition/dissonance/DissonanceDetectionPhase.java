@@ -75,7 +75,8 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
         this(store, config.isResolvable() ? config.get() : DissonanceDetectionConfig.defaults());
     }
 
-    DissonanceDetectionPhase(MindMapStore store, DissonanceDetectionConfig config) {
+    /** For a host that assembles the pipeline with no container and passes this to {@code CognitivePipelineBuilder.dissonance}. */
+    public DissonanceDetectionPhase(MindMapStore store, DissonanceDetectionConfig config) {
         this.store  = store;
         this.config = config;
     }

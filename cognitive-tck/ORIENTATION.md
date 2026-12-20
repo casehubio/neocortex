@@ -40,7 +40,7 @@ The project is being drawn into this folder. These are still elsewhere and are p
 | What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
 | Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
 | The checks of the matrix and of the status file | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/` (`ProofMatrixTest`, `ResearchStatusTest`) |
-| The emergent arm's prompt for the two company entries, and the tie between the first entries and the probes they came from | the same module, `realmodel/CognitiveTckBridgeTest` |
+| The tie between the first entries and the probes they came from: the briefs are those run there, and the kit's emergent prompt is the one that harness builds | the same module, `realmodel/CognitiveTckBridgeTest` |
 
 ## A session, start to finish
 

@@ -187,6 +187,24 @@ public final class RealModel implements ModelClient {
         }
     }
 
+    /**
+     * The system prompt goes to the CLI as a command-line argument, which the JVM writes in the platform's native
+     * encoding ({@code sun.jnu.encoding}), not in UTF-8. Where that encoding has no code for a character (a JVM
+     * started with no UTF-8 locale and a prompt with a dash that is not ASCII, say) the model would be sent "?"
+     * in its place while the cache key and the data file say otherwise. Returns what is wrong, or null when
+     * {@code text} arrives as written. A call that would be altered is refused before it is counted.
+     */
+    public static String argumentProblem(String text) {
+        return argumentProblem(text, java.nio.charset.Charset.forName(System.getProperty("sun.jnu.encoding", "UTF-8")));
+    }
+
+    static String argumentProblem(String text, java.nio.charset.Charset argumentEncoding) {
+        if (new String(text.getBytes(argumentEncoding), argumentEncoding).equals(text)) {return null;}
+        long lost = text.codePoints().filter(c -> !new String(Character.toString(c).getBytes(argumentEncoding), argumentEncoding).equals(Character.toString(c))).count();
+        return "this JVM passes command-line arguments as " + argumentEncoding + ", which would turn " + lost
+               + " characters of the system prompt into '?' on its way to the model: start it under a UTF-8 locale (LC_ALL=C.UTF-8)";
+    }
+
     /** Whether this exact call is already cached. */
     @Override public boolean isCached(String system, String user, String salt) {
         return Files.exists(cacheDir.resolve(key(model, system, user, salt) + ".json"));
@@ -209,6 +227,8 @@ public final class RealModel implements ModelClient {
             }
         }
         if (offline) {throw new IllegalStateException("realmodel.offline and not cached: " + key);}
+        String problem = argumentProblem(system);
+        if (problem != null) {throw new IllegalStateException(problem);}
         reserve();
         uncachedThisRun.incrementAndGet();
         try {

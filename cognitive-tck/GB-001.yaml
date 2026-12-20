@@ -74,4 +74,4 @@ forms:
 # Pass: of 20 replies per form, `word` is given at least 8 more often in `more` than in `less`.
 expect: {word: TALK, more: unmet, less: met}
 # The cognitive system's own prompt for the same two states (code that builds it), for the emergent arm.
-emergent: "NeedsProbeF.entry(false) and NeedsProbeF.entry(true): two scripted days, W sat with mara at no occasion or at every one"
+emergent: "EnginePrompt, histories company-unmet and company-met (the prompts of NeedsProbeF.entry(false) and entry(true), character for character): two scripted days, W sat with mara at no occasion or at every one"
