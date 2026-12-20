@@ -128,7 +128,7 @@ rows:
     depends_on: []
     status: ready
     calls: 90
-    next: "protocol 44.3"
+    next: "protocol 44.3; stimuli built and frozen (44.6); waits for the owner's go-ahead"
   - id: E2
     group: Need levels choose the act
     claim: The pipeline's own goal priorities put company above curiosity when company is unmet and below it when met
@@ -142,15 +142,17 @@ rows:
     claim: Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met
     how: scripted
     depends_on: [E2]
-    status: ready
-    next: "protocol 44.1"
+    status: shown
+    evidence: ["44.6"]
+    numbers: "all ten cells as predicted (scripted; a check that the rule reads the goal list, not evidence about minds)"
   - id: E4
     group: Need levels choose the act
     claim: Over eight occasions with each chosen act fed back, that rule does not choose one act throughout
     how: scripted
     depends_on: [E3]
-    status: blocked
-    next: "protocol 44.2"
+    status: shown
+    evidence: ["44.6"]
+    numbers: "TALK, LEDGER x3, TALK, LEDGER x3, as predicted; company priority 0.45 after a night, 0.15 to 0.20 in the hours after a talk"
   - id: E5
     group: Need levels choose the act
     claim: On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice
@@ -158,6 +160,13 @@ rows:
     depends_on: [A1, E1, E3]
     status: blocked
     next: "protocol 44.4; no new calls"
+  - id: E6
+    group: Need levels choose the act
+    claim: An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was)
+    how: scripted
+    depends_on: [E4]
+    status: ready
+    next: "design first: what record an act leaves that lowers its need; its own protocol section"
   - id: F1
     group: Repetition and patience
     claim: The pipeline's repetition line is taken up in a passage

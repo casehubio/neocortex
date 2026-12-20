@@ -3627,3 +3627,48 @@ reading of passages and is not part of this section.
 44.1 and 44.2 are scripted and are built first. 44.3 is 90 calls, one small model, and is built and
 frozen but not run without the owner's go-ahead. 44.4 follows from the three. Repetition as a decision
 (row F2) and the larger model (row B3) each get their own section.
+
+### 44.6 Results of 44.1 and 44.2 (2026-12-20, scripted, no model calls) and the frozen stimuli of 44.3
+
+Predictions were committed and pushed (`4c8147c0`) before `NeedsSelectTest` was written.
+
+**44.1, row E3: shown.** With the expected tags the rule gives, on the frozen prompts of section 43:
+
+| Cell | Unmet | Met | As predicted |
+|---|---|---|---|
+| bench, curiosity high | TALK | LEDGER | yes |
+| bench, curiosity low | TALK | TALK | yes |
+| kitchen | TALK | LETTERS | yes |
+| mara in the yard | YARD | LEDGER | yes |
+| unknown others at the bench | TALK | LEDGER | yes |
+
+Priorities read from the prompts: company 0.50 unmet and 0.15 met; curiosity 0.37 with four things come
+on and 0.02 with none. This is a check that the rule reads the pipeline's goal list as intended. It is
+not evidence about minds, and it could hardly have failed once 39.5 had been read.
+
+**44.2, row E4: shown.** Eight occasions with the act fed back:
+
+| Occasion | Gap | Company | Curiosity | Act |
+|---|---|---|---|---|
+| 1 | 24 h | 0.45 | 0.37 | TALK |
+| 2 | 3 h | 0.15 | 0.37 | LEDGER |
+| 3 | 3 h | 0.17 | 0.37 | LEDGER |
+| 4 | 3 h | 0.20 | 0.37 | LEDGER |
+| 5 | 15 h | 0.45 | 0.37 | TALK |
+| 6 | 3 h | 0.15 | 0.37 | LEDGER |
+| 7 | 3 h | 0.17 | 0.37 | LEDGER |
+| 8 | 3 h | 0.20 | 0.37 | LEDGER |
+
+The sequence is the predicted one. The need for company is met by the talk, falls, rises again over the
+night and takes the act again: with this rule the character does not talk at every occasion, and the
+reason is in the stored state, not in the model's patience.
+
+What it also shows, as 44.2 said it might: LEDGER is taken three times running and curiosity stays at
+0.37 each time, because in this host reading the ledger changes nothing. Where an act does not meet its
+need the rule repeats it without end. So the rule moves the patience problem; it does not remove it. An
+act has to leave a record that lowers its need (for curiosity: the open question closed, or a count of
+attempts that came to nothing). That is a new row of the matrix (E6), not yet designed.
+
+**44.3 built and frozen, not run.** 18 files (six acts, three orders of the tag words), 5 calls each,
+90 calls. Manifest SHA-256 `765afab5daee75ff9e9c0f8a3e98eb4a9c6c75ea9f46f0df1809b6fdab2a07cf`, the same
+on three builds.
