@@ -60,7 +60,8 @@ Small things, each proved, each built on the last. No long multi-day runs and no
 small pieces hold. Emotion layers are parked.
 
 The owner's decision of 2026-12-20: build both ways of picking the act and compare them (protocol
-section 44). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
+section 44). Result so far: the need levels choosing works when the host gives each act its tag (E3,
+E4) and fails when the model gives the tags (E1, E5); an act that does not meet its need repeats (E6). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
 as a decision (F2) and the passage form with a larger model (B3), each in its own protocol section. Each
 real-model run needs the owner's go-ahead with the call count stated, and its predictions committed first.
 

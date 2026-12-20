@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 23 (8 shown, 4 not shown, 2 unclear, 4 ready, 2 measure failed, 2 blocked, 1 parked).
+Rows: 24 (8 shown, 6 not shown, 2 unclear, 4 ready, 2 measure failed, 1 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -43,11 +43,12 @@ Rows: 23 (8 shown, 4 not shown, 2 unclear, 4 ready, 2 measure failed, 2 blocked,
 
 | Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
 |---|---|---|---|---|---|---|
-| E1 | The model tags which need an act serves, the same way whatever order the tags are offered in | one-word |  | **ready** | 90 calls. protocol 44.3; stimuli built and frozen (44.6); waits for the owner's go-ahead |  |
+| E1 | The model tags which need an act serves, the same way whatever order the tags are offered in | one-word |  | **not shown** | expected tag of 15: talk 15 and 15; ledger 5, letters 6, trays 5, apples 1 (the rest COMPANY); the bar was 13; the tag moved with the order of the words | 44.7 |
 | E2 | The pipeline's own goal priorities put company above curiosity when company is unmet and below it when met | scripted |  | **shown** | company goal priority 0.50 unmet, 0.15 met; curiosity goal 0.37 in both (read in the frozen prompts) | 39.6 |
 | E3 | Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met | scripted | E2 | **shown** | all ten cells as predicted (scripted; a check that the rule reads the goal list, not evidence about minds) | 44.6 |
 | E4 | Over eight occasions with each chosen act fed back, that rule does not choose one act throughout | scripted | E3 | **shown** | TALK, LEDGER x3, TALK, LEDGER x3, as predicted; company priority 0.45 after a night, 0.15 to 0.20 in the hours after a talk | 44.6 |
-| E5 | On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice | derived | A1, E1, E3 | **blocked** | protocol 44.4; no new calls |  |
+| E5 | On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice | derived | A1, E1, E3 | **not shown** | with the model's tags every act is a company act: contrast 20 against 20; with tags we wrote, 20 against 0; the model's own choice 13 against 6 and 10 against 2 | 44.7 |
+| E7 | The model tags an act the same way when it is asked about the act alone, without the scene | one-word |  | **ready** | 90 calls. its own protocol section; one question, one thing; separates the model's reading from our wording in E1 |  |
 | E6 | An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was) | scripted | E4 | **ready** | design first: what record an act leaves that lowers its need; its own protocol section |  |
 
 ## Repetition and patience
@@ -61,5 +62,5 @@ Rows: 23 (8 shown, 4 not shown, 2 unclear, 4 ready, 2 measure failed, 2 blocked,
 
 | Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
 |---|---|---|---|---|---|---|
-| G1 | A turn of two steps (choose the act, then write it) holds over several occasions in the pipeline | one-word | B1, E5, F2 | **blocked** | designed only after E5 and F2 |  |
+| G1 | A turn of two steps (choose the act, then write it) holds over several occasions in the pipeline | one-word | B1, E4, E6, F2 | **blocked** | designed only after E5 and F2 |  |
 | G2 | The behaviour holds over a run of several days | passage | G1 | **parked** | no long runs until G1 is shown |  |

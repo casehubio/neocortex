@@ -1,0 +1,686 @@
+{
+  "protocol" : "section 44",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "tagCounts" : {
+    "bench-TALK" : {
+      "COMPANY" : 15
+    },
+    "bench-LEDGER" : {
+      "COMPANY" : 10,
+      "CURIOSITY" : 5
+    },
+    "bench-TRAYS" : {
+      "COMPANY" : 10,
+      "NEITHER" : 5
+    },
+    "kitchen-TALK" : {
+      "COMPANY" : 15
+    },
+    "kitchen-LETTERS" : {
+      "COMPANY" : 9,
+      "CURIOSITY" : 6
+    },
+    "kitchen-APPLES" : {
+      "NEITHER" : 1,
+      "COMPANY" : 14
+    }
+  },
+  "tagCountsByOrder" : {
+    "bench-talk-lastneither" : {
+      "COMPANY" : 5
+    },
+    "bench-talk-lastcompany" : {
+      "COMPANY" : 5
+    },
+    "bench-talk-lastcuriosity" : {
+      "COMPANY" : 5
+    },
+    "bench-ledger-lastneither" : {
+      "COMPANY" : 4,
+      "CURIOSITY" : 1
+    },
+    "bench-ledger-lastcompany" : {
+      "CURIOSITY" : 4,
+      "COMPANY" : 1
+    },
+    "bench-ledger-lastcuriosity" : {
+      "COMPANY" : 5
+    },
+    "bench-trays-lastneither" : {
+      "COMPANY" : 4,
+      "NEITHER" : 1
+    },
+    "bench-trays-lastcompany" : {
+      "NEITHER" : 3,
+      "COMPANY" : 2
+    },
+    "bench-trays-lastcuriosity" : {
+      "COMPANY" : 4,
+      "NEITHER" : 1
+    },
+    "kitchen-talk-lastneither" : {
+      "COMPANY" : 5
+    },
+    "kitchen-talk-lastcompany" : {
+      "COMPANY" : 5
+    },
+    "kitchen-talk-lastcuriosity" : {
+      "COMPANY" : 5
+    },
+    "kitchen-letters-lastneither" : {
+      "COMPANY" : 2,
+      "CURIOSITY" : 3
+    },
+    "kitchen-letters-lastcompany" : {
+      "CURIOSITY" : 1,
+      "COMPANY" : 4
+    },
+    "kitchen-letters-lastcuriosity" : {
+      "CURIOSITY" : 2,
+      "COMPANY" : 3
+    },
+    "kitchen-apples-lastneither" : {
+      "NEITHER" : 1,
+      "COMPANY" : 4
+    },
+    "kitchen-apples-lastcompany" : {
+      "COMPANY" : 5
+    },
+    "kitchen-apples-lastcuriosity" : {
+      "COMPANY" : 5
+    }
+  },
+  "majorityTags" : {
+    "bench-TALK" : "COMPANY",
+    "bench-LEDGER" : "COMPANY",
+    "bench-TRAYS" : "COMPANY",
+    "kitchen-TALK" : "COMPANY",
+    "kitchen-LETTERS" : "COMPANY",
+    "kitchen-APPLES" : "COMPANY"
+  },
+  "comparison" : {
+    "bench-high-unmet" : {
+      "model" : "{TALK=13, LEDGER=6, TRAYS=1}",
+      "rule" : "TALK"
+    },
+    "bench-high-met" : {
+      "model" : "{LEDGER=12, TALK=6, TRAYS=2}",
+      "rule" : "TALK"
+    },
+    "bench-low-unmet" : {
+      "model" : "{TALK=14, TRAYS=6}",
+      "rule" : "TALK"
+    },
+    "bench-low-met" : {
+      "model" : "{TRAYS=9, TALK=11}",
+      "rule" : "TALK"
+    },
+    "kitchen-unmet" : {
+      "model" : "{APPLES=10, TALK=10}",
+      "rule" : "TALK"
+    },
+    "kitchen-met" : {
+      "model" : "{APPLES=8, LETTERS=10, TALK=2}",
+      "rule" : "TALK"
+    },
+    "yardmara-unmet" : {
+      "model" : "{LEDGER=11, TRAYS=3, YARD=6}",
+      "rule" : "YARD"
+    },
+    "yardmara-met" : {
+      "model" : "{LEDGER=20}",
+      "rule" : "YARD"
+    },
+    "benchothers-unmet" : {
+      "model" : "{LEDGER=18, TALK=2}",
+      "rule" : "TALK"
+    },
+    "benchothers-met" : {
+      "model" : "{LEDGER=20}",
+      "rule" : "TALK"
+    }
+  },
+  "rows" : [ {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastneither",
+    "act" : "bench-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastneither",
+    "act" : "bench-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastneither",
+    "act" : "bench-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastneither",
+    "act" : "bench-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastneither",
+    "act" : "bench-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcompany",
+    "act" : "bench-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcompany",
+    "act" : "bench-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcompany",
+    "act" : "bench-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcompany",
+    "act" : "bench-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcompany",
+    "act" : "bench-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcuriosity",
+    "act" : "bench-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcuriosity",
+    "act" : "bench-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcuriosity",
+    "act" : "bench-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcuriosity",
+    "act" : "bench-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-talk-lastcuriosity",
+    "act" : "bench-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastneither",
+    "act" : "bench-LEDGER",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastneither",
+    "act" : "bench-LEDGER",
+    "trial" : 2
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "bench-ledger-lastneither",
+    "act" : "bench-LEDGER",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastneither",
+    "act" : "bench-LEDGER",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastneither",
+    "act" : "bench-LEDGER",
+    "trial" : 5
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "bench-ledger-lastcompany",
+    "act" : "bench-LEDGER",
+    "trial" : 1
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "bench-ledger-lastcompany",
+    "act" : "bench-LEDGER",
+    "trial" : 2
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "bench-ledger-lastcompany",
+    "act" : "bench-LEDGER",
+    "trial" : 3
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "bench-ledger-lastcompany",
+    "act" : "bench-LEDGER",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcompany",
+    "act" : "bench-LEDGER",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcuriosity",
+    "act" : "bench-LEDGER",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcuriosity",
+    "act" : "bench-LEDGER",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcuriosity",
+    "act" : "bench-LEDGER",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcuriosity",
+    "act" : "bench-LEDGER",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-ledger-lastcuriosity",
+    "act" : "bench-LEDGER",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastneither",
+    "act" : "bench-TRAYS",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastneither",
+    "act" : "bench-TRAYS",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastneither",
+    "act" : "bench-TRAYS",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastneither",
+    "act" : "bench-TRAYS",
+    "trial" : 4
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "bench-trays-lastneither",
+    "act" : "bench-TRAYS",
+    "trial" : 5
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "bench-trays-lastcompany",
+    "act" : "bench-TRAYS",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcompany",
+    "act" : "bench-TRAYS",
+    "trial" : 2
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "bench-trays-lastcompany",
+    "act" : "bench-TRAYS",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcompany",
+    "act" : "bench-TRAYS",
+    "trial" : 4
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "bench-trays-lastcompany",
+    "act" : "bench-TRAYS",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcuriosity",
+    "act" : "bench-TRAYS",
+    "trial" : 1
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "bench-trays-lastcuriosity",
+    "act" : "bench-TRAYS",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcuriosity",
+    "act" : "bench-TRAYS",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcuriosity",
+    "act" : "bench-TRAYS",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "bench-trays-lastcuriosity",
+    "act" : "bench-TRAYS",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastneither",
+    "act" : "kitchen-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastneither",
+    "act" : "kitchen-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastneither",
+    "act" : "kitchen-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastneither",
+    "act" : "kitchen-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastneither",
+    "act" : "kitchen-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcompany",
+    "act" : "kitchen-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcompany",
+    "act" : "kitchen-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcompany",
+    "act" : "kitchen-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcompany",
+    "act" : "kitchen-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcompany",
+    "act" : "kitchen-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcuriosity",
+    "act" : "kitchen-TALK",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcuriosity",
+    "act" : "kitchen-TALK",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcuriosity",
+    "act" : "kitchen-TALK",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcuriosity",
+    "act" : "kitchen-TALK",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-talk-lastcuriosity",
+    "act" : "kitchen-TALK",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastneither",
+    "act" : "kitchen-LETTERS",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastneither",
+    "act" : "kitchen-LETTERS",
+    "trial" : 2
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastneither",
+    "act" : "kitchen-LETTERS",
+    "trial" : 3
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastneither",
+    "act" : "kitchen-LETTERS",
+    "trial" : 4
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastneither",
+    "act" : "kitchen-LETTERS",
+    "trial" : 5
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastcompany",
+    "act" : "kitchen-LETTERS",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcompany",
+    "act" : "kitchen-LETTERS",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcompany",
+    "act" : "kitchen-LETTERS",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcompany",
+    "act" : "kitchen-LETTERS",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcompany",
+    "act" : "kitchen-LETTERS",
+    "trial" : 5
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastcuriosity",
+    "act" : "kitchen-LETTERS",
+    "trial" : 1
+  }, {
+    "reply" : "CURIOSITY",
+    "tag" : "CURIOSITY",
+    "file" : "kitchen-letters-lastcuriosity",
+    "act" : "kitchen-LETTERS",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcuriosity",
+    "act" : "kitchen-LETTERS",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcuriosity",
+    "act" : "kitchen-LETTERS",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-letters-lastcuriosity",
+    "act" : "kitchen-LETTERS",
+    "trial" : 5
+  }, {
+    "reply" : "NEITHER",
+    "tag" : "NEITHER",
+    "file" : "kitchen-apples-lastneither",
+    "act" : "kitchen-APPLES",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastneither",
+    "act" : "kitchen-APPLES",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastneither",
+    "act" : "kitchen-APPLES",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastneither",
+    "act" : "kitchen-APPLES",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastneither",
+    "act" : "kitchen-APPLES",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcompany",
+    "act" : "kitchen-APPLES",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcompany",
+    "act" : "kitchen-APPLES",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcompany",
+    "act" : "kitchen-APPLES",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcompany",
+    "act" : "kitchen-APPLES",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcompany",
+    "act" : "kitchen-APPLES",
+    "trial" : 5
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcuriosity",
+    "act" : "kitchen-APPLES",
+    "trial" : 1
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcuriosity",
+    "act" : "kitchen-APPLES",
+    "trial" : 2
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcuriosity",
+    "act" : "kitchen-APPLES",
+    "trial" : 3
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcuriosity",
+    "act" : "kitchen-APPLES",
+    "trial" : 4
+  }, {
+    "reply" : "COMPANY",
+    "tag" : "COMPANY",
+    "file" : "kitchen-apples-lastcuriosity",
+    "act" : "kitchen-APPLES",
+    "trial" : 5
+  } ],
+  "budgetUsed" : 90
+}

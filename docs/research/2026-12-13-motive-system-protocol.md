@@ -3672,3 +3672,47 @@ attempts that came to nothing). That is a new row of the matrix (E6), not yet de
 **44.3 built and frozen, not run.** 18 files (six acts, three orders of the tag words), 5 calls each,
 90 calls. Manifest SHA-256 `765afab5daee75ff9e9c0f8a3e98eb4a9c6c75ea9f46f0df1809b6fdab2a07cf`, the same
 on three builds.
+
+### 44.7 Results of 44.3 and 44.4 (2026-12-20; own experiment)
+
+90 calls, model `claude-haiku-5-5`, budget used 90, every reply one of the three words. Data:
+`docs/research/data/2026-12-20-needs-select/tags.json`.
+
+**44.3, row E1: not shown.** The expected tag, of 15 per act:
+
+| Act | Expected | Got it | Other answers |
+|---|---|---|---|
+| bench: talks with mara | COMPANY | 15 | |
+| bench: reads the ledger | CURIOSITY | 5 | COMPANY 10 |
+| bench: sorts the seed trays | NEITHER | 5 | COMPANY 10 |
+| kitchen: talks with mara | COMPANY | 15 | |
+| kitchen: reads the letters | CURIOSITY | 6 | COMPANY 9 |
+| kitchen: peels the apples | NEITHER | 1 | COMPANY 14 |
+
+Both predictions failed. Four of six acts are at 9 or below, where the bar was 13. The order of the words
+mattered here too: "reads the ledger" was CURIOSITY 4 of 5 with COMPANY listed last, and 0 or 1 of 5 in
+the other two orders. Only the talk was tagged the same in every order.
+
+**44.4, row E5: not shown.** With the model's majority tags every act in the bench and kitchen scenes is
+a COMPANY act, so the rule takes the first listed, TALK, met or unmet: the contrast is 20 against 20,
+none. With the tags we wrote ourselves (44.6) it was 20 against 0. The model's own one-word choice on the
+same prompts gave 13 against 6 and 10 against 2.
+
+After the run, and not a fixed measure: the scenes say mara is at the same bench or table, and the
+question asked what the act "does most for W" with the scene in view. Reading a ledger beside someone was
+answered as company. That may be the model's reading of the scene or a fault of the question, which put
+the scene and the act together; this run cannot tell the two apart. It is our wording, as with the coder
+questions of 36.9, and the same lesson: one question, one thing.
+
+**Where the comparison stands.**
+
+- The model choosing the act: works on the contrast (rows A1 to A3), is pushed about by word order (A5),
+  and declines acts toward people it has no record of (A7).
+- The need levels choosing: works when the tags are given (E3, E4), gives a full contrast and no order
+  effect, and has two holes. The tags cannot yet come from the model (E1). An act that does not meet its
+  need repeats (E6).
+- Tags given by the host are not a cheat: a host that offers an act can say what the act is for, as it
+  already says who is present. So the mechanical way is usable today with host tags; getting the tags
+  from the model is a separate row, and stays open.
+
+One model, one draw, 5 per act and order.
