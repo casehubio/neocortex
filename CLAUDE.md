@@ -202,6 +202,8 @@ These cause silent failures — read before making changes in the relevant area.
 - **Content with no owner is visible to nobody.** A goal, node or memory an agent should see needs that agent as owner (`agent-id` on nodes, agent principal on memories) or `visibility=public`; unmarked content is silently invisible. Public content is written only by the host: no agent enriches, merges or retires it. See consumer-guide §What a host must call (Whose is it).
 - **`-Dsurefire.rerunFailingTestsCount=0` has no effect.** The parent POM sets `rerunFailingTestsCount` to 2 in the plugin configuration, which wins over the user property: a failing test is run three times.
 - **Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.
+- **Consolidation converges structurally in 3-5 passes; `totalMutations()` never reaches zero.** SchemaDiscoveryPhase always overwrites schema properties even when values haven't changed (#1412), reporting ~275 `nodesUpdated` per pass indefinitely. Use `PhaseOutcome.structuralMutations()` for convergence checks. Passes 0-2 are productive (node/edge creation); pass 3 is cleanup; passes 4+ produce zero structural change and zero quality improvement. See contributor-guide §Convergence Profile.
+- **`EngramSerializer` mangles memory attribute keys.** Converts `-` to `_` in attribute keys during serialization (#1409). This breaks idempotency guards that depend on specific key names (`sub-thought-graduated-*`, `source-memory-id`) on round-trip. Do not use EngramSerializer round-trip for convergence testing until fixed.
 
 ---
 
