@@ -372,6 +372,43 @@ class SubThoughtConsolidationPhaseTest {
     }
 
     @Test
+    void cursorLoss_graduatedFlagsPreventDuplicates() {
+        for (int i = 0; i < 3; i++) {
+            storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,
+                                      "Inference " + i, "Sarah");
+        }
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+
+        int nodeCount = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+        assertThat(nodeCount).as("first run graduates a node").isEqualTo(1);
+
+        // Reset cursor — simulates sentinel state loss
+        var sentinel = mindMapStore.search(
+                                           MindMapQuery.of(TENANT, 100).withType(io.casehub.neocortex.mindmap.SubgraphTypes.TYPE_SYSTEM))
+                                   .stream().filter(n -> n.name().contains("cursor")).findFirst();
+        assertThat(sentinel).as("sentinel exists").isPresent();
+        mindMapStore.updateNode(sentinel.get().id(),
+                                io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                       .withPropertiesToRemove(Set.of("graduation-cursor")),
+                                TENANT);
+
+        // Fresh phase re-reads all memories from the start
+        var freshPhase = new SubThoughtConsolidationPhase(memoryStore, mindMapStore, 3);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        int nodeCountAfter = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))).size();
+
+        assertThat(outcome.nodesAdded()).as("cursor-loss re-run adds no nodes").isZero();
+        assertThat(nodeCountAfter).as("node count unchanged after cursor loss").isEqualTo(nodeCount);
+    }
+
+
+    @Test
     void graduatedSubThought_noTranscriptRef_noRefAdded() {
         for (int i = 0; i < 3; i++) {
             storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,

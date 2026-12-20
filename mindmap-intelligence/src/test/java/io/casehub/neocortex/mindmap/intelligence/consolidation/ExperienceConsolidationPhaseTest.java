@@ -705,5 +705,34 @@ class ExperienceConsolidationPhaseTest {
         assertEquals(1, cognitiveNodes().size());
     }
 
+    @Test
+    void cursorLoss_absorbedSetPreventsDuplicates() {
+        storeExperience("a1", "observation", "same event",
+                        Map.of("subject", "A"), 0.8);
+        phase.run(TENANT, List.of());
+        assertEquals(1, cognitiveNodes().size());
+
+        // Reset cursor — simulates sentinel state loss
+        var sentinel = mindMapStore.search(
+                                           MindMapQuery.of(TENANT, 100).withType(io.casehub.neocortex.mindmap.SubgraphTypes.TYPE_SYSTEM))
+                                   .stream().filter(n -> "_consolidation-state".equals(n.name())).findFirst();
+        if (sentinel.isPresent()) {
+            mindMapStore.updateNode(sentinel.get().id(),
+                                    io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                           .withPropertiesToRemove(java.util.Set.of("graduation-cursor")),
+                                    TENANT);
+        }
+
+        // Fresh phase re-reads all memories from the start
+        var freshPhase = new ExperienceConsolidationPhase(
+                memoryStore, mindMapStore, scorer, classifier, 0.5, 20, 0);
+        freshPhase.beginTick();
+        var outcome = freshPhase.runWithOutcome(TENANT, List.of());
+
+        assertThat(outcome.nodesAdded()).as("cursor-loss re-run adds no nodes").isZero();
+        assertThat(outcome.edgesAdded()).as("cursor-loss re-run adds no edges").isZero();
+        assertEquals(1, cognitiveNodes().size());
+    }
+
 
 }
