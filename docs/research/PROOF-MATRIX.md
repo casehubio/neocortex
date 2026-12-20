@@ -1,0 +1,64 @@
+# Proof matrix: needs and goals
+
+Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix.write=true`). Do not edit by hand.
+What each status means, and the rule for reading the numbers, are at the top of that file.
+A row is built on only when it is shown.
+
+Rows: 22 (6 shown, 4 not shown, 2 unclear, 4 ready, 2 measure failed, 3 blocked, 1 parked).
+
+## Model chooses the act
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| A1 | The stored need for company decides a one-word choice of act, with a known person at hand | one-word |  | **shown** | TALK 17 of 20 unmet against 0 of 20 met; repeated 11 against 1; words reversed 17 against 0; both orders in one draw 13 against 6 (unclear on its own); four draws together 58 of 80 against 7 of 80 | 41.5, 42.5, 43.6 |
+| A2 | The same holds in a second scene | one-word | A1 | **shown** | kitchen: TALK 10 against 2 | 43.6 |
+| A3 | Stored curiosity raises the choice of the curious act | one-word |  | **shown** | LEDGER 12 against 0; earlier scene 11 against 3, and 0 with no stored state; kitchen LETTERS 10 against 0 | 39.6, 43.6 |
+| A4 | Low stored curiosity lowers the choice of the curious act | one-word | A3 | **not shown** | 14 against 11 | 43.6 |
+| A5 | The choice does not depend on the order the words are offered in | one-word | A1 | **not shown** | the word listed last gains 6 or 7 of 10; every one-word test is run in both orders | 43.6 |
+| A6 | A need for company sends the character to a known person who is somewhere else | one-word | A1 | **unclear** | mara in the yard: YARD 6 against 0 | 43.6 |
+| A7 | A need for company sends the character to people it has no record of | one-word | A1 | **not shown** | YARD 1 of 100; unknown others at the bench: TALK 2 against 0 | 39.6, 43.6 |
+
+## Writing the passage
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| B1 | Given the act, the written passage carries it out | passage |  | **shown** | 20 of 20 (quoted speech when the act is talk; none otherwise) | 43.6 |
+| B2 | Asked only for a passage, the small model shows the need in it | passage |  | **not shown** | TALK 0 of 40 with the person at the same bench | 40.5 |
+| B3 | Asked only for a passage, a larger model shows the need in it | passage |  | **ready** | 100 calls. its own protocol section with the model named and predictions first |  |
+| B4 | Choice and passage can be asked for in one reply | passage | A1 | **unclear** | 6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others | 42.5 |
+
+## Goal content
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| C1 | What a formed goal is about comes from memory, not from the printed level | passage |  | **shown** | 9 against 10, and 10 against 10: the level alone does not change the content | 34.2, 36.9 |
+
+## Measures
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| D1 | The small model can code passages yes or no as a blind reader does | passage |  | **measure failed** | agreement 10, 10, 18, 19, 10 and 14 of 20; the bar was 17 | 36.9, 37.5, 38.1 |
+
+## Need levels choose the act
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| E1 | The model tags which need an act serves, the same way whatever order the tags are offered in | one-word |  | **ready** | 90 calls. protocol 44.3 |  |
+| E2 | The pipeline's own goal priorities put company above curiosity when company is unmet and below it when met | scripted |  | **shown** | company goal priority 0.50 unmet, 0.15 met; curiosity goal 0.37 in both (read in the frozen prompts) | 39.6 |
+| E3 | Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met | scripted | E2 | **ready** | protocol 44.1 |  |
+| E4 | Over eight occasions with each chosen act fed back, that rule does not choose one act throughout | scripted | E3 | **blocked** | protocol 44.2 |  |
+| E5 | On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice | derived | A1, E1, E3 | **blocked** | protocol 44.4; no new calls |  |
+
+## Repetition and patience
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| F1 | The pipeline's repetition line is taken up in a passage | passage |  | **measure failed** | not readable: the question put to the coder was badly worded | 36.9 |
+| F2 | Having done one act twice with nothing coming of it, the model chooses a different act | one-word | A1 | **ready** | 80 calls. its own protocol section, both word orders, predictions first |  |
+
+## Putting it together
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| G1 | A turn of two steps (choose the act, then write it) holds over several occasions in the pipeline | one-word | B1, E5, F2 | **blocked** | designed only after E5 and F2 |  |
+| G2 | The behaviour holds over a run of several days | passage | G1 | **parked** | no long runs until G1 is shown |  |

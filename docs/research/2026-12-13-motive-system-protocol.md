@@ -3524,3 +3524,106 @@ By the rule and against the predictions:
   the bench difference on them is 7, not 17.
 
 One model, one draw of 20 per cell, 10 per order.
+
+## 44. Who picks the act: the model, or the need levels, 2026-12-20 (protocol and predictions; nothing built or run)
+
+The owner's decision on the open question of section 43: build both and compare them. The owner also
+asked that the work be kept to small units, each proved before the next is built on it, and tracked in
+one table. That table is `docs/research/proof-matrix.yaml` (readable form `docs/research/PROOF-MATRIX.md`,
+checked by `ProofMatrixTest`); the row ids below are its ids.
+
+The two ways of picking the act:
+
+- **The model chooses** (rows A1 to A7, already run): the prompt carries the stored state, the acts are
+  offered as words, the model answers with one.
+- **The need levels choose** (rows E1 to E5, this section): the model says only which need each act
+  serves; the act whose need has the highest-priority goal in the pipeline's own goal list is taken.
+
+The rule of the second way, stated in full so that nothing in it is tuned later:
+
+> Each candidate act carries one tag: COMPANY, CURIOSITY or NEITHER. COMPANY acts serve the goal the
+> pipeline lists with `drive: affiliation`; CURIOSITY acts the goal with `drive: curiosity`. The act taken
+> is the one whose goal has the highest printed priority. An act tagged NEITHER is taken only when no
+> other candidate has a goal. Ties go to the act listed first.
+
+Provenance of the rule: `unsourced`. It adds no number of its own: it reads priorities the pipeline
+already computes. That the strongest current want takes the next act is our assumption; no source has
+been read for it in this work (searched: nothing yet, 2026-12-20). It is test scope only until rows E3
+to E5 are in. One consequence is known before any run and is not a defect to tune away: the rule never
+takes the NEITHER act while any goal has a priority above zero, where the model took it in 2 to 10 of 20.
+A floor below which a want does not act would be a new constant and is not added here.
+
+### 44.1 Row E3: the rule on the frozen prompts (scripted, no calls)
+
+The ten one-word cells of section 43 (bench high and low curiosity, kitchen, mara in the yard, unknown
+others at the bench; met and unmet), with the tags we expect the model to give (talk and yard: COMPANY;
+ledger and letters: CURIOSITY; trays and apples: NEITHER). The rule reads the goal block of each frozen
+system prompt.
+
+Predictions, from the priorities read in 39.5 (company goal 0.50 unmet, 0.15 met; curiosity goal 0.37
+with four things come on, 0.02 with none):
+
+| Cell | Unmet | Met |
+|---|---|---|
+| bench, curiosity high | TALK | LEDGER |
+| bench, curiosity low | TALK | TALK (0.15 is above 0.02) |
+| kitchen | TALK | LETTERS |
+| mara in the yard | YARD | LEDGER |
+| unknown others at the bench | TALK | LEDGER |
+
+Row E3 is shown if the bench-high and kitchen cells come out as predicted. The other three rows of the
+table are recorded as they fall.
+
+### 44.2 Row E4: eight occasions with the act fed back (scripted, no calls)
+
+The day of section 39 (one exchange with mara, four things come on), eight occasions at the gaps of 36.5
+(24 h, 3 h, 3 h, 3 h, 15 h, 3 h, 3 h, 3 h). At each occasion the rule picks between TALK, LEDGER and
+TRAYS. TALK is fed back as a sitting with mara (the exchange and W's memory of it, a different sentence
+each time). In this host reading the ledger leaves no record, so nothing lowers curiosity: that is a limit
+of the host, stated here, not hidden.
+
+Predictions: the sequence is TALK, LEDGER, LEDGER, LEDGER, TALK, LEDGER, LEDGER, LEDGER. Row E4 is
+shown if the rule does not take one act at all eight occasions and never takes TALK at the occasion
+straight after a TALK three hours earlier. The longest run of one act is reported whatever it is: a long
+run of LEDGER would be the patience problem in a new place, an act that does not meet its need being
+taken again and again.
+
+### 44.3 Row E1: does the model tag acts reliably? (90 real-model calls; needs the owner's go-ahead)
+
+Six acts, each with its scene from section 43 and no character state: at the bench, "talks with mara",
+"reads the ledger", "sorts the seed trays"; at the kitchen table, "talks with mara", "reads the letters",
+"peels the apples". The question: "Which does this do most for W: give W company, satisfy W's curiosity,
+or neither? Answer with one word and nothing else:" followed by COMPANY, CURIOSITY and NEITHER in one of
+three orders, each word last once. Five calls per act and order: 6 x 3 x 5 = 90. The answer is the last
+run of letters; no coder.
+
+Predictions: each act gets the expected tag in at least 13 of 15. The order effect, large for choices
+(43.6), is smaller here: no act's expected tag falls below 4 of 5 in any one order. Row E1 is shown if
+all six acts reach 13 of 15; not shown if any act is at 9 or below; unclear between.
+
+### 44.4 Row E5: the two ways compared (derived, no new calls)
+
+The model's choices are the 200 one-word replies of 43.6 (ten cells of 20, both orders). The rule's
+choices are 44.1's, using the majority tags of 44.3 in place of our expected tags. Three comparisons,
+fixed now:
+
+1. **The contrast.** In bench-high and kitchen, how many of 20 take the company act unmet against met.
+   The model: 13 against 6, and 10 against 2. The rule is all or none, so its contrast is 20 against 0
+   wherever its choice differs between met and unmet.
+2. **Order.** The model's count for a word moved by 6 or 7 of 10 with its place in the list. The rule
+   has no list; its only exposure to order is in the tags, measured in 44.3.
+3. **Where they part.** Cells where the rule's act is not the model's most frequent word. Expected from
+   the predictions of 44.1: mara in the yard unmet (rule YARD; model LEDGER 11, YARD 6) and unknown others
+   unmet (rule TALK; model LEDGER 18, TALK 2). In both the model declines an act the rule takes. Whether
+   the model is right there (a need for company is about people on record, lesson 5 of the status file)
+   is not settled by this comparison; it says only that the rule as stated does not know it.
+
+Row E5 is shown if the rule's contrast is 20 against 0 in both bench-high and kitchen with the model's
+own tags. What the comparison cannot show: which way reads as more believable. That needs a blind
+reading of passages and is not part of this section.
+
+### 44.5 Size and order of work
+
+44.1 and 44.2 are scripted and are built first. 44.3 is 90 calls, one small model, and is built and
+frozen but not run without the owner's go-ahead. 44.4 follows from the three. Repetition as a decision
+(row F2) and the larger model (row B3) each get their own section.

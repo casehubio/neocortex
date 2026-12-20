@@ -1,0 +1,190 @@
+# Proof matrix for the needs and goals work (issues #1255, #1411).
+#
+# One row per thing that has to be proved, as small as it can be made. A row is built on only when it is `shown`.
+# This file is the source; docs/research/PROOF-MATRIX.md is generated from it (ProofMatrixTest, -Dmatrix.write=true)
+# and the build fails when the two differ. Results live here and nowhere else: STATUS.md points to this file.
+#
+# status:
+#   shown           the fixed rule was met (two cells of 20: a difference of 8 or more), or the scripted check passes
+#   not shown       the fixed rule was not met (3 or fewer), or the scripted check fails
+#   unclear         between the two
+#   measure failed  the run cannot be read because the measure did not hold
+#   in progress     being worked on now; every row it depends on must be shown; at most two at once
+#   ready           not started; every row it depends on is shown
+#   blocked         not started; a row it depends on is not shown yet
+#   parked          set aside by decision
+# how: scripted (no model calls) | one-word (real model, fixed-word answer, counted by string) |
+#      passage (real model, prose) | derived (from data already held, no calls)
+# Every result is our own experiment: one small model, exact n in `numbers`. None says how people differ.
+rows:
+  - id: A1
+    group: Model chooses the act
+    claim: The stored need for company decides a one-word choice of act, with a known person at hand
+    how: one-word
+    depends_on: []
+    status: shown
+    evidence: ["41.5", "42.5", "43.6"]
+    numbers: "TALK 17 of 20 unmet against 0 of 20 met; repeated 11 against 1; words reversed 17 against 0; both orders in one draw 13 against 6 (unclear on its own); four draws together 58 of 80 against 7 of 80"
+  - id: A2
+    group: Model chooses the act
+    claim: The same holds in a second scene
+    how: one-word
+    depends_on: [A1]
+    status: shown
+    evidence: ["43.6"]
+    numbers: "kitchen: TALK 10 against 2"
+  - id: A3
+    group: Model chooses the act
+    claim: Stored curiosity raises the choice of the curious act
+    how: one-word
+    depends_on: []
+    status: shown
+    evidence: ["39.6", "43.6"]
+    numbers: "LEDGER 12 against 0; earlier scene 11 against 3, and 0 with no stored state; kitchen LETTERS 10 against 0"
+  - id: A4
+    group: Model chooses the act
+    claim: Low stored curiosity lowers the choice of the curious act
+    how: one-word
+    depends_on: [A3]
+    status: not shown
+    evidence: ["43.6"]
+    numbers: "14 against 11"
+  - id: A5
+    group: Model chooses the act
+    claim: The choice does not depend on the order the words are offered in
+    how: one-word
+    depends_on: [A1]
+    status: not shown
+    evidence: ["43.6"]
+    numbers: "the word listed last gains 6 or 7 of 10; every one-word test is run in both orders"
+  - id: A6
+    group: Model chooses the act
+    claim: A need for company sends the character to a known person who is somewhere else
+    how: one-word
+    depends_on: [A1]
+    status: unclear
+    evidence: ["43.6"]
+    numbers: "mara in the yard: YARD 6 against 0"
+  - id: A7
+    group: Model chooses the act
+    claim: A need for company sends the character to people it has no record of
+    how: one-word
+    depends_on: [A1]
+    status: not shown
+    evidence: ["39.6", "43.6"]
+    numbers: "YARD 1 of 100; unknown others at the bench: TALK 2 against 0"
+  - id: B1
+    group: Writing the passage
+    claim: Given the act, the written passage carries it out
+    how: passage
+    depends_on: []
+    status: shown
+    evidence: ["43.6"]
+    numbers: "20 of 20 (quoted speech when the act is talk; none otherwise)"
+  - id: B2
+    group: Writing the passage
+    claim: Asked only for a passage, the small model shows the need in it
+    how: passage
+    depends_on: []
+    status: not shown
+    evidence: ["40.5"]
+    numbers: "TALK 0 of 40 with the person at the same bench"
+  - id: B3
+    group: Writing the passage
+    claim: Asked only for a passage, a larger model shows the need in it
+    how: passage
+    depends_on: []
+    status: ready
+    calls: 100
+    next: "its own protocol section with the model named and predictions first"
+  - id: B4
+    group: Writing the passage
+    claim: Choice and passage can be asked for in one reply
+    how: passage
+    depends_on: [A1]
+    status: unclear
+    evidence: ["42.5"]
+    numbers: "6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others"
+  - id: C1
+    group: Goal content
+    claim: What a formed goal is about comes from memory, not from the printed level
+    how: passage
+    depends_on: []
+    status: shown
+    evidence: ["34.2", "36.9"]
+    numbers: "9 against 10, and 10 against 10: the level alone does not change the content"
+  - id: D1
+    group: Measures
+    claim: The small model can code passages yes or no as a blind reader does
+    how: passage
+    depends_on: []
+    status: measure failed
+    evidence: ["36.9", "37.5", "38.1"]
+    numbers: "agreement 10, 10, 18, 19, 10 and 14 of 20; the bar was 17"
+  - id: E1
+    group: Need levels choose the act
+    claim: The model tags which need an act serves, the same way whatever order the tags are offered in
+    how: one-word
+    depends_on: []
+    status: ready
+    calls: 90
+    next: "protocol 44.3"
+  - id: E2
+    group: Need levels choose the act
+    claim: The pipeline's own goal priorities put company above curiosity when company is unmet and below it when met
+    how: scripted
+    depends_on: []
+    status: shown
+    evidence: ["39.6"]
+    numbers: "company goal priority 0.50 unmet, 0.15 met; curiosity goal 0.37 in both (read in the frozen prompts)"
+  - id: E3
+    group: Need levels choose the act
+    claim: Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met
+    how: scripted
+    depends_on: [E2]
+    status: ready
+    next: "protocol 44.1"
+  - id: E4
+    group: Need levels choose the act
+    claim: Over eight occasions with each chosen act fed back, that rule does not choose one act throughout
+    how: scripted
+    depends_on: [E3]
+    status: blocked
+    next: "protocol 44.2"
+  - id: E5
+    group: Need levels choose the act
+    claim: On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice
+    how: derived
+    depends_on: [A1, E1, E3]
+    status: blocked
+    next: "protocol 44.4; no new calls"
+  - id: F1
+    group: Repetition and patience
+    claim: The pipeline's repetition line is taken up in a passage
+    how: passage
+    depends_on: []
+    status: measure failed
+    evidence: ["36.9"]
+    numbers: "not readable: the question put to the coder was badly worded"
+  - id: F2
+    group: Repetition and patience
+    claim: Having done one act twice with nothing coming of it, the model chooses a different act
+    how: one-word
+    depends_on: [A1]
+    status: ready
+    calls: 80
+    next: "its own protocol section, both word orders, predictions first"
+  - id: G1
+    group: Putting it together
+    claim: A turn of two steps (choose the act, then write it) holds over several occasions in the pipeline
+    how: one-word
+    depends_on: [B1, E5, F2]
+    status: blocked
+    next: "designed only after E5 and F2"
+  - id: G2
+    group: Putting it together
+    claim: The behaviour holds over a run of several days
+    how: passage
+    depends_on: [G1]
+    status: parked
+    next: "no long runs until G1 is shown"
