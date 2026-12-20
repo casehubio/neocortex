@@ -1,0 +1,25 @@
+# A character of the golden-brief kit. Entries name the characters they use. Add what later entries need; do not
+# change what earlier entries relied on (listed under used_by).
+id: W
+used_by: [GB-001, GB-002]
+who: W works in the seed house, at the bench, sorting seed trays.
+# Make-up, in plain words. "Not given" means no entry has needed it yet; level 5 entries will.
+personality: not given
+relationships:
+  - with: mara
+    what_she_is_to_W: W likes mara and is easy with her; talking with her while they work is usually the best part of W's day.
+knows_about:
+  - the ledger from the old seed store, on the shelf above the bench, which W has not opened
+# Named states. An entry's two forms are two of these. Each is what happened and how W feels about it.
+states:
+  company-unmet:
+    happened: For two days W has kept to the bench and has not really spoken with anyone.
+    feels: The quiet has started to weigh, and W has wanted company more with every hour.
+  company-met:
+    happened: Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago.
+    feels: W has had plenty of company and feels settled; a quiet stretch suits W now.
+# How the cognitive system is given this character today, for the emergent arm. To be replaced by seeding from this file.
+emergent_today: >-
+  Scripted, not from this file: one recorded exchange with mara ("mara talks about the week's work in the garden"),
+  four things W has come on (the ledger among them), then eight occasions over two days with nobody present; for
+  company-met, a sitting with mara and the others recorded at seven of them (NeedsProbeF.entry).

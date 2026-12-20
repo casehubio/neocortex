@@ -1,23 +1,71 @@
 # Golden briefs: a compatibility kit for characters
 
-A golden brief is a prompt written by hand, with no cognitive system, and revised until a language model gives
-the behaviour the situation calls for. Each entry here is one situation with one person in it, in two forms that
-differ only in the state under test (a want unmet or met, for example), and a fixed way of counting the answer.
+This directory is a working document that spans sessions. If you are a model or a person picking the work up, read
+this file, then `NOTES.md` (the last note says where things stand and what to do next), then `GOLDEN-BRIEFS.md`
+(what passes on which model). Do the next step in the last note. Do not start anything the notes do not lead to
+without saying why in a new note.
 
-The kit answers two questions, entry by entry:
+## Start here: enough to carry on without going in circles
 
-1. **Briefed: can this model do it at all when it is told?** Run on any model. An entry a model fails when briefed is
-   a limit of that model, and no cognitive system will get it there. Across models this is a map of what each level
-   of model can support.
+Read in this order; it takes a few minutes.
+
+1. This file.
+2. `NOTES.md`, the last note: where things stand and the next step.
+3. `GOLDEN-BRIEFS.md`: which entries pass, briefed and emergent, on which model.
+4. `../PROOF-MATRIX.md`: every small thing proved or tried, with numbers. **A row marked not shown or measure failed
+   is ground already covered. Do not run it again; read its protocol section and build on what it found.**
+5. The cognitive system as it is. To see exactly what it says to the model for an entry's state, build the prompt
+   and read it (no model calls):
+
+       mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Dtest=NeedsProbeFBuilderTest
+       # then read cognition-longitudinal/target/needs-probe-f/stimuli/entry-unmet.txt and entry-met.txt
+
+   The sections of that prompt come from the cognition module (drives, curiosity, goals, behavioural patterns);
+   `../../guides/contributor-guide.md` (Cognition Pipeline Internals) says which class writes which section, and
+   `../../guides/consumer-guide.md` (What a host must call) what a host has to feed it.
+
+Then compare: for the next entry in the notes, what does the brief say that the cognitive system's prompt does not?
+That difference is the work. Record it as rows of the matrix before changing any code.
+
+Approaches already tried and found wanting, so they are not tried again without a new reason:
+
+- A model used as a yes/no coder of passages (unreliable; matrix D1).
+- Asking a model to label an act with no character in view, in category words (matrix E1).
+- Expecting the need to show in a passage from numbers and stock goal lines alone (matrix B2).
+- Predicting from the name of an act what a passage of it will show (protocol 45.3).
+- Long multi-day runs before the small pieces hold (matrix G2).
+
+## What the kit is
+
+A golden brief is a prompt written by hand, with no cognitive system, and revised until a language model gives the
+behaviour the situation calls for. Each entry is one situation with one character in it, in two forms that differ
+only in the state under test (a want unmet or met, for example), and a fixed way of counting the answer.
+
+The kit answers two questions, entry by entry and model by model:
+
+1. **Briefed: can this model do it at all when it is told?** An entry a model fails when briefed is a limit of that
+   model; no cognitive system will get it there. Across models this maps what each level of model supports.
 2. **Emergent: does the cognitive system get there by itself?** The same situation and request, with the system
    prompt built by the pipeline from stored state and no briefing. An entry that passes briefed and fails emergent
    is work for the cognitive system: what the brief says that the pipeline's prompt does not.
 
+## Files
+
+| File | What it holds |
+|---|---|
+| `GB-nnn.yaml` | One entry: level, what it stresses, the character, the situation, the two forms of the brief, the word counted |
+| `characters/*.yaml` | The people: who they are, their make-up, what they remember, whom they know. Entries name their characters, so a run can be reproduced and a character reused in other situations |
+| `results.yaml` | One row per entry, arm (briefed or emergent) and model, with counts, date, protocol section and data file |
+| `GOLDEN-BRIEFS.md` | The table, generated from the above. Never edited by hand |
+| `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
+| `data/` | Every reply of every run made through the kit's runner |
+
+`GoldenBriefTckTest` (module `cognition-longitudinal`) checks all of this on every build and runs entries.
+
 ## Levels
 
 The kit starts with situations that should be easy and need little held in memory, and is built up in small steps.
-Each entry states its level, the cognitive abilities it stresses, what of personality it leans on, and what has to
-be held in memory for it. A level is opened only when the level below has entries that pass briefed.
+A level is opened only when the level below has entries that pass briefed.
 
 | Level | What it adds | Held in memory |
 |---|---|---|
@@ -29,21 +77,53 @@ be held in memory for it. A level is opened only when the level below has entrie
 | 6 | Several people known differently; whom to turn to | several relationships, each with its history |
 | 7 | An aim kept from others; what is said differs from what is wanted | own aims, and what others know |
 
-Levels 3 to 7 are a plan, to be revised as entries are written. The first entries (GB-001, GB-002) are level 2;
-level 1 entries are owed and come next.
+Levels 3 to 7 are a plan. Revise the table when entries show it is wrong, and say so in a note.
 
-Rules:
+## How to add an entry
 
-- An entry is added when a new situation or person is thought of, at the lowest level that fits. Entries are not removed; a retired entry is marked.
+1. **Pick the smallest situation that tests one thing**, at the lowest level that fits. Write down first, in the
+   entry, what it stresses (the cognitive abilities), what of personality it leans on ("none" if any person would
+   do the same), and what has to be held in memory.
+2. **Use an existing character or add one** in `characters/`. Give a new character only what the entry needs; add
+   to a character as later entries need more, and never change what earlier entries relied on.
+3. **Write the situation and the request.** The request ends by asking for one of a few fixed words; that word is
+   what is counted. Never use a model to judge replies, and never ask a model to sort things into category words of
+   ours without the character's context: both have failed here (protocol 36.9 to 38.1, 44.7).
+4. **Write the brief in two forms** that differ only in the state under test. Plain words. Say who people are to
+   the character, what happened, how the character feels. Try it without telling the character what to do: for
+   GB-001 that was enough.
+5. **Run it briefed**, 10 per form, and revise until the expected word differs by 8 of 10. Keep every version and
+   its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
+6. **Record the result** in `results.yaml`, regenerate the table (`-Dtck.write=true`), write up in the protocol.
+7. **Run it emergent** when the cognitive system has a way to build the same character and state (the `EMERGENT`
+   map in `GoldenBriefTckTest`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
+   row of `../proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
+   so the model uses it.
+8. **Write a note** in `NOTES.md` when the phase ends.
+
+## Rules that do not bend
+
 - A brief is the briefed kind of character. Nothing from a brief is copied into an emergent character's prompt.
-- A brief may be revised until it works: its job is to find what is possible. Once an entry has a result its text
-  is not edited; a changed brief is a new entry.
-- The answer is counted by a fixed word, never by a model acting as coder.
-- Results go in `results.yaml` with the model named, n, the date and the data file. `GOLDEN-BRIEFS.md` is the
-  readable table, generated; `GoldenBriefTckTest` fails the build when an entry is malformed, a result names a
-  missing entry, section or data file, or the table is out of date.
+  The cognitive system has to arrive at the equivalent from values a model produced in context and the store kept.
+- Only a model reads a situation. Mechanical code may retrieve, order and compute over stored values (probabilities,
+  Bayesian networks); it never decides what a situation means.
+- Once an entry has a result its text is not edited. A changed brief is a new entry. Entries are not deleted; a
+  retired one is marked `retired:` with the reason.
+- Predictions are written and committed before a run. Counts are exact, the model is named, nothing is "validated".
+- Real-model calls need the owner's go-ahead with the count stated. Keep runs small.
+- Our own runs show what a model does with a text. They do not show how people differ.
 
-Running an entry (real-model calls: needs the owner's go-ahead, with the count stated):
+## What may be improved by whoever comes next
 
+The dimensions tested (the `stresses` lines and the levels), the richness of the characters, new situations and
+people, more models in the table. Improve by adding entries and notes, not by rewriting what has results.
+
+## Running
+
+    # the checks (no model calls)
+    mvn -o test -pl cognition-longitudinal -Dtest=GoldenBriefTckTest
+    # regenerate the table
+    mvn -o test -pl cognition-longitudinal -Dtest=GoldenBriefTckTest -Dtck.write=true
+    # run one entry: 20 calls per form; arm is briefed or emergent; the model defaults to haiku
     mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Drealmodel=true \
-        -Dtck.entry=GB-001 -Dtck.arm=briefed -Dtest='GoldenBriefTckTest#runs'
+        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='GoldenBriefTckTest#runs'

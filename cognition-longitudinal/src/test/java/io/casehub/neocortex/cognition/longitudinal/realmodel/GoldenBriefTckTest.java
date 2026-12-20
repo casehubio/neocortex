@@ -91,7 +91,7 @@ class GoldenBriefTckTest {
         assertThat(entries).isNotEmpty();
         for (var e : entries.values()) {
             String id = s(e, "id");
-            for (String k : List.of("title", "added", "level", "stresses", "personality", "memory", "situation", "request", "words", "forms", "expect", "appraisal")) {
+            for (String k : List.of("title", "added", "level", "character", "stresses", "personality", "memory", "situation", "request", "words", "forms", "expect", "appraisal")) {
                 if (e.get(k) == null) {faults.add(id + ": no " + k);}
             }
             if (e.get("forms") == null || e.get("expect") == null || e.get("words") == null) {continue;}
@@ -113,6 +113,49 @@ class GoldenBriefTckTest {
         assertThat(forms(e).get("unmet")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("v1")[0]);
         assertThat(forms(e).get("met")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("v1")[1]);
         assertThat(forms(entries.get("GB-002")).get("unmet")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("core")[0]);
+    }
+
+    /** Entries name their characters, the characters exist and list the entry, and each form is one of the character's states. */
+    @Test
+    @SuppressWarnings("unchecked")
+    void everyEntryHasItsCharacters() throws IOException {
+        var faults = new ArrayList<String>();
+        var yaml = new YAMLMapper();
+        for (var e : entries.values()) {
+            String id = s(e, "id");
+            var names = new ArrayList<String>(List.of(s(e, "character")));
+            if (e.get("with") != null) {((List<Object>) e.get("with")).forEach(x -> names.add(String.valueOf(x)));}
+            for (String n : names) {
+                Path p = root.resolve(DIR).resolve("characters").resolve(n + ".yaml");
+                if (!Files.exists(p)) {
+                    faults.add(id + ": no character file for " + n);
+                    continue;
+                }
+                Map<String, Object> c = yaml.readValue(p.toFile(), new TypeReference<>() {});
+                if (c.get("used_by") == null || !((List<Object>) c.get("used_by")).contains(id)) {faults.add(n + ": used_by does not list " + id);}
+                if (n.equals(s(e, "character"))) {
+                    var states = (Map<String, Object>) c.get("states");
+                    var mapped = (Map<String, String>) e.get("states");
+                    if (mapped == null || !mapped.keySet().equals(forms(e).keySet())) {faults.add(id + ": states does not name a state for each form");} else {
+                        mapped.values().forEach(v -> {if (!states.containsKey(v)) {faults.add(id + ": " + n + " has no state " + v);}});
+                    }
+                }
+            }
+        }
+        assertThat(faults).isEmpty();
+    }
+
+    /** A phase is not finished until its note is written. */
+    @Test
+    void theNotesAreNotBehindTheResults() throws IOException {
+        var dated = Pattern.compile("^## (\\d{4}-\\d{2}-\\d{2})\\.");
+        String newestNote = "";
+        for (String line : Files.readAllLines(root.resolve(DIR).resolve("NOTES.md"), StandardCharsets.UTF_8)) {
+            var m = dated.matcher(line);
+            if (m.find() && m.group(1).compareTo(newestNote) > 0) {newestNote = m.group(1);}
+        }
+        String newestResult = results.stream().map(r -> s(r, "date")).max(String::compareTo).orElse("");
+        assertThat(newestNote).as("the newest note in NOTES.md is not earlier than the newest result (" + newestResult + ")").isGreaterThanOrEqualTo(newestResult);
     }
 
     static String verdict(int more, int less) {return more - less >= 8 ? "pass" : more - less <= 3 ? "fail" : "unclear";}

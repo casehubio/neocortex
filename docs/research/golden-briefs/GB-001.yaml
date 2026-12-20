@@ -4,6 +4,10 @@ title: Wanting company, with a friend at the same bench
 added: 2026-12-20
 protocol: "46"
 level: 2
+character: W
+with: [mara]
+# Which of the character's states each form is.
+states: {unmet: company-unmet, met: company-met}
 # What the situation leans on. `stresses`: the cognitive abilities it asks of the character. `personality`: what of
 # the person's make-up it leans on, or "none" when any person would do the same. `memory`: what must be held.
 stresses:

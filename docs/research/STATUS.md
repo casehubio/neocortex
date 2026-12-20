@@ -80,7 +80,8 @@ checked by `GoldenBriefTckTest`). Briefed, an entry shows what a model can do wh
 cognitive system gets there alone. The first brief passes briefed (20 against 0) where the pipeline's prompt
 gave 0 against 0, and three plain sentences are enough: who the person is to W, what has happened, how W feels.
 The pipeline says none of the three in words (rows P0 to P4). Briefs are a reference; nothing from one goes
-into an emergent prompt.
+into an emergent prompt. The kit's `docs/research/golden-briefs/README.md` has the instructions for carrying it on, and
+`docs/research/golden-briefs/NOTES.md` the note at the end of each phase: read its last note for what is next.
 
 After those: state in words in the prompt sections; a line in the consumer guide that a need for company
 requires recorded relationships.
