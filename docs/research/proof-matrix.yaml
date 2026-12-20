@@ -128,7 +128,7 @@ rows:
     depends_on: []
     status: not shown
     evidence: ["44.7"]
-    numbers: "expected tag of 15: talk 15 and 15; ledger 5, letters 6, trays 5, apples 1 (the rest COMPANY); the bar was 13; the tag moved with the order of the words"
+    numbers: "expected tag of 15: talk 15 and 15; ledger 5, letters 6, trays 5, apples 1 (the rest COMPANY); the bar was 13; the tag moved with the order of the words; the method was at fault: no character context, asked in advance, category words (45)"
   - id: E2
     group: Need levels choose the act
     claim: The pipeline's own goal priorities put company above curiosity when company is unmet and below it when met
@@ -163,19 +163,19 @@ rows:
     numbers: "with the model's tags every act is a company act: contrast 20 against 20; with tags we wrote, 20 against 0; the model's own choice 13 against 6 and 10 against 2"
   - id: E7
     group: Need levels choose the act
-    claim: The model tags an act the same way when it is asked about the act alone, without the scene
+    claim: Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise
     how: one-word
     depends_on: []
     status: ready
-    calls: 90
-    next: "its own protocol section; one question, one thing; separates the model's reading from our wording in E1"
+    calls: 80
+    next: "protocol 45.1; replaces tagging in advance (E1), which had no context"
   - id: E6
     group: Need levels choose the act
     claim: An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was)
     how: scripted
-    depends_on: [E4]
-    status: ready
-    next: "design first: what record an act leaves that lowers its need; its own protocol section"
+    depends_on: [E4, E7]
+    status: blocked
+    next: "the record an act leaves is the judgement of E7, fed back into the level; designed once E7 is in"
   - id: F1
     group: Repetition and patience
     claim: The pipeline's repetition line is taken up in a passage

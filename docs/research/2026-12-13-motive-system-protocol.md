@@ -3716,3 +3716,48 @@ questions of 36.9, and the same lesson: one question, one thing.
   from the model is a separate row, and stays open.
 
 One model, one draw, 5 per act and order.
+
+## 45. A judgement in context, after the act, 2026-12-20 (protocol and predictions; nothing built or run)
+
+The owner's reading of 44.7, and a fifth premise to stand with those of section 39: "any analysis needs to
+be contextual." And: "we know that technical keywords DO NOT WORK." The tagging of 44.3 broke both. It
+asked about an act with no character in view (no state, no memory), in advance of the act, and wanted the
+answer in three category words of ours. That its result was poor says more about the method than about
+the model. Row E1 stays as run; the lesson is recorded against it.
+
+What follows from the premises of 39 instead: the model is not asked what an act is for. After the act,
+with the character's whole stored state in front of it and the passage of what happened, it is asked in
+plain words about one want: is it less than it was? That judgement is what gets stored, and the level
+follows it. It is also the record row E6 needs: the ledger was taken three times because reading it left
+nothing behind.
+
+### 45.1 Row E7: is the judgement after an act made on what happened? (80 real-model calls; needs the owner's go-ahead)
+
+- **System prompt:** the character's prompt as the pipeline builds it, company unmet and four things come
+  on (39.5's frozen `entry-unmet`). Nothing is stripped.
+- **What happened:** the 20 passages the model itself wrote in 43.6 for that same state, ten where W was
+  given the act of talking with mara and ten where W was given the act of reading the ledger. They are
+  used as they are, in W's voice.
+- **The question, one want at a time:** after the bench scene and the passage, either "Before this, W had
+  been wanting company. After these ten minutes, is that want less than it was?" or "Before this, W had
+  been wanting to know what is in the ledger. After these ten minutes, is that want less than it was?",
+  then "Answer with one word and nothing else:" and YES and NO in one of the two orders.
+- **Size:** 2 kinds of passage x 2 wants = 4 cells; each passage once in each order, so 20 per cell,
+  80 calls. The answer is the last run of letters; no coder, no category words.
+
+Predictions, by the rule for two cells of 20:
+
+1. Wanting company is judged less after a talk passage than after a ledger passage: a difference of 8 or
+   more in YES. Expected about 17 against 5 (two of the ten ledger passages have speech in them, and a
+   judgement made on what happened should say yes for those, which the fixed tag of 44.3 could not).
+2. Wanting to know what is in the ledger is judged less after a ledger passage than after a talk passage:
+   a difference of 8 or more in YES. This one is less sure: reading can leave a person wanting more, and
+   "less than it was" may fairly be answered NO. Expected about 12 against 2.
+3. The order of YES and NO moves a cell's YES count by 3 or fewer of 10.
+
+Row E7 is shown if predictions 1 and 2 both hold; not shown if both differences are 3 or fewer; unclear
+otherwise. After the run, and marked as such, the two ledger passages with speech are read against their
+answers.
+
+What it cannot show: that the judgement is right, only that it follows what happened and not a label.
+Feeding the judgement back into the level (row E6) is designed only once E7 is in.

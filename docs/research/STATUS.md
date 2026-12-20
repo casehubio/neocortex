@@ -1,6 +1,6 @@
 # Needs and goals in the cognitive pipeline: where the work stands
 
-Last revised: 2026-12-20. Covers the motive protocol through section 44.
+Last revised: 2026-12-20. Covers the motive protocol through section 45.
 
 **This file is replaced, not added to.** When a result changes what is below, rewrite the part it changes
 and move the date. It holds no history: the history is in the protocol and the diary. It may not grow past
@@ -45,7 +45,7 @@ Two cautions. The order of the words offered matters a great deal: the word list
 so every one-word test is run in both orders. And the bench result with both orders pooled was 13 against 6
 (unclear) in 43.6, though four draws pooled give 58 of 80 against 7 of 80.
 
-## Six lessons
+## Seven lessons
 
 1. The stored state acts on selection, not on content. Content comes from memory.
 2. It acts on a decision, not on a passage. Ask what the character does; do not expect prose to show it.
@@ -53,6 +53,8 @@ so every one-word test is run in both orders. And the bench result with both ord
 4. A need shows most clearly when it competes with another want.
 5. A need for company is about people on record. With no recorded relationship it has nothing to aim at.
 6. State said in words, more than once, works better than bare numbers. Bare numbers were the weakest form.
+7. A question put to the model about a character is put with that character's state in front of it, after
+   the event, about one thing, in plain words. A label asked for in the abstract failed (E1).
 
 ## Direction agreed with the owner (2026-12-19)
 
@@ -61,7 +63,9 @@ small pieces hold. Emotion layers are parked.
 
 The owner's decision of 2026-12-20: build both ways of picking the act and compare them (protocol
 section 44). Result so far: the need levels choosing works when the host gives each act its tag (E3,
-E4) and fails when the model gives the tags (E1, E5); an act that does not meet its need repeats (E6). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
+E4) and fails when the model gives the tags (E1, E5); an act that does not meet its need repeats (E6).
+The tagging failed for want of context. The owner's rule: any analysis is made in the character's context,
+in plain words, never by category keywords. Section 45 asks for the judgement after the act instead (E7). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
 as a decision (F2) and the passage form with a larger model (B3), each in its own protocol section. Each
 real-model run needs the owner's go-ahead with the call count stated, and its predictions committed first.
 
