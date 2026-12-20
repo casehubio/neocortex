@@ -1,6 +1,6 @@
 # The cognitive TCK: what passes, by model
 
-Generated from the entries and `results.yaml` in this directory by `CognitiveTckTest` (`-Dtck.write=true`). Do not edit by hand.
+Generated from the entries and `results.yaml` in this directory by `KitTable` (the command `table` writes it; see `README.md`, Running). Do not edit by hand.
 Briefed: the hand-written brief is the system prompt. Emergent: the cognitive system's own prompt, no briefing.
 A cell gives the verdict, the contrast, and the count of the expected word in the form where it should be more against the form where it should be less, of n per form.
 Contrast is the first count minus the second, over n: 1.00 is the behaviour always in the one form and never in the other. At n = 20, 0.40 or more is pass, 0.15 or less fail, between unclear. Two models differ on an entry when their first counts differ by 8 or more of 20.

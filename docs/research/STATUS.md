@@ -76,7 +76,7 @@ where the pipeline reads a situation mechanically (M1).
 
 Golden briefs (section 46, the owner's method): a hand-written prompt, no pipeline, revised until the behaviour
 appears. They are kept in the cognitive TCK, `cognitive-tck/` (table: `cognitive-tck/COGNITIVE-TCK.md`,
-checked by `CognitiveTckTest`). Briefed, an entry shows what a model can do when told; emergent, whether the
+checked by `CognitiveTckTest` in that module). Briefed, an entry shows what a model can do when told; emergent, whether the
 cognitive system gets there alone. The first brief passes briefed (20 against 0) where the pipeline's prompt
 gave 0 against 0, and three plain sentences are enough: who the person is to W, what has happened, how W feels.
 The pipeline says none of the three in words, and with them added to its own prompt it passes too
