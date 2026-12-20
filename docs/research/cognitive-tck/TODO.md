@@ -7,15 +7,12 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 ## Next, in order
 
-- [ ] **Three models and a degree** [B3], 440 calls, go-ahead given 2026-12-20 (protocol 48). Briefed GB-001 to
-      GB-004 on sonnet and opus; emergent GB-002 on all three; contrast score and per-model profile in the table.
-- [ ] **GB-005, level 1** [T2], 40 calls. GB-003's situation with a brief that also says the not-knowing nags at
-      W. Tells a thin brief from a lean to restraint in the model. Prediction first, in the protocol (section 48).
-- [ ] **Rule for the emergent arm from here on (owner, 2026-12-20): one model for every role in the first
-      iteration.** Today no model takes part in building the engine's prompt; only the final reader is a model.
-      Once a model writes stored reviews (P1 to P3) there are roles: writer of reviews, reader of the prompt, later
-      consolidation. A result for a model means that model in all of them. `results.yaml` gains a model per role
-      when the first such run is recorded.
+- [ ] **Emergent arm for GB-003 and GB-004**: seed the engine from `characters/` so briefed and emergent start
+      from the same person, add both entries to the runner's `EMERGENT` map, then run emergent on three models,
+      240 calls.
+- [ ] **Level 3 entries, briefed first on three models.** Two wants in conflict; a want just met by the last act
+      (does the character stop?); an act done twice with nothing coming of it [F2]. The four entries so far are at
+      the ceiling for sonnet and opus; these are where they may first fail. About 120 calls an entry.
 - [ ] **Audit the four briefs against the engine's constructs**, no calls (owner's rule, 2026-12-20; `README.md`,
       How to add an entry, step 4). For each sentence of GB-001 to GB-004: which construct of the engine it stands
       for, read from the code and not from memory, in what terms the engine and its sources describe it, and
@@ -34,10 +31,12 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       review a model wrote in context and the store kept. Measured by GB-002's emergent arm (today 0 against 0).
 - [ ] **The engine says what has happened lately with that person** [P2], 40 calls.
 - [ ] **The engine says how the character feels about a want** [P3], 40 calls.
-- [ ] **GB-001 and GB-002 pass emergent** [P4]. Waits on P1 to P3.
+- [ ] **GB-001 and GB-002 pass emergent on the small model** [P4]. Waits on P1 to P3. Sonnet and opus pass already.
 
 ## Open, not yet ordered
 
+- [ ] GB-005 [T2], 40 calls: GB-003 with a brief that says the not-knowing nags. Only of interest for the small
+      model now: sonnet and opus pass GB-003 as it is.
 - [ ] Mapping to cognitive science for levels 1 and 2 [S1]: a reading pass through a browser, no calls. Every
       `science:` field is `unsourced` today. A paper needs this.
 - [ ] Which model each role needs: hold the reader fixed and vary the writer of reviews, then the reverse; later
@@ -68,3 +67,5 @@ company had in full; nothing an act does lowers curiosity.
 - [x] 2026-12-20. Golden brief v1, GB-001: briefed pass, 20 against 0 (protocol 46.4). Ablations (46.6).
 - [x] 2026-12-20. GB-002 core, GB-003, GB-004 briefed; diagnosis P0 (protocol 47.4, `NOTES.md` phase 2).
 - [x] 2026-12-20. `DEAD-ENDS.md`, `FINDINGS.md`, `ORIENTATION.md`, this file.
+- [x] 2026-12-20. Three models and a degree [B3], 440 calls (protocol 48.4, `NOTES.md` phase 3): emergent passes on
+      sonnet and opus, 20 against 0; GB-003 briefed passes on both.

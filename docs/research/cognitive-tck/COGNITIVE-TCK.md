@@ -17,32 +17,32 @@ Every count is of a fixed word in the reply, from our own runs; it is not a mark
 
 ## Briefed, by model
 
-| Entry | Level | claude-haiku-5-5 |
-|---|---|---|
-| GB-003 | 1 | **unclear** 0.20 (4 against 0 of 20; 47.4) |
-| GB-004 | 1 | **pass** 1.00 (20 against 0 of 20; 47.4) |
-| GB-001 | 2 | **pass** 1.00 (20 against 0 of 20; 46.4) |
-| GB-002 | 2 | **pass** 1.00 (20 against 0 of 20; 47.4) |
+| Entry | Level | claude-haiku-5-5 | claude-opus-5-5 | claude-sonnet-5-5 |
+|---|---|---|---|---|
+| GB-003 | 1 | **unclear** 0.20 (4 against 0 of 20; 47.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 0.90 (18 against 0 of 20; 48.4) |
+| GB-004 | 1 | **pass** 1.00 (20 against 0 of 20; 47.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
+| GB-001 | 2 | **pass** 1.00 (20 against 0 of 20; 46.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
+| GB-002 | 2 | **pass** 1.00 (20 against 0 of 20; 47.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
 
 ## Emergent, by model
 
-| Entry | Level | claude-haiku-5-5 |
-|---|---|---|
-| GB-003 | 1 | not run |
-| GB-004 | 1 | not run |
-| GB-001 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5) |
-| GB-002 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5) |
+| Entry | Level | claude-haiku-5-5 | claude-opus-5-5 | claude-sonnet-5-5 |
+|---|---|---|---|---|
+| GB-003 | 1 | not run | not run | not run |
+| GB-004 | 1 | not run | not run | not run |
+| GB-001 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5); **fail** 0.10 (2 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
+| GB-002 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5); **fail** 0.10 (2 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
 
 ## The gap: briefed contrast minus emergent contrast
 
 What the cognitive engine has still to supply, per entry and model. Blank where either arm is not run.
 
-| Entry | Level | claude-haiku-5-5 |
-|---|---|---|
-| GB-003 | 1 |  |
-| GB-004 | 1 |  |
-| GB-001 | 2 | 1.00 |
-| GB-002 | 2 | 1.00 |
+| Entry | Level | claude-haiku-5-5 | claude-opus-5-5 | claude-sonnet-5-5 |
+|---|---|---|---|---|
+| GB-003 | 1 |  |  |  |
+| GB-004 | 1 |  |  |  |
+| GB-001 | 2 | 0.90 | 0.00 | 0.00 |
+| GB-002 | 2 | 0.90 | 0.00 | 0.00 |
 
 ## Profile of each model, by level
 
@@ -51,4 +51,8 @@ Entries passed of entries run, and the mean contrast of those run.
 | Model | Level | Briefed | Emergent |
 |---|---|---|---|
 | claude-haiku-5-5 | 1 | 1 of 2, mean 0.60 | not run |
-| claude-haiku-5-5 | 2 | 2 of 2, mean 1.00 | 0 of 2, mean 0.00 |
+| claude-haiku-5-5 | 2 | 2 of 2, mean 1.00 | 0 of 2, mean 0.10 |
+| claude-opus-5-5 | 1 | 2 of 2, mean 1.00 | not run |
+| claude-opus-5-5 | 2 | 2 of 2, mean 1.00 | 2 of 2, mean 1.00 |
+| claude-sonnet-5-5 | 1 | 2 of 2, mean 0.95 | not run |
+| claude-sonnet-5-5 | 2 | 2 of 2, mean 1.00 | 2 of 2, mean 1.00 |

@@ -64,3 +64,143 @@ results:
     verdict: fail
     evidence: "40.5"
     data: docs/research/data/2026-12-17-needs-atoms/atoms.json
+  - entry: GB-001
+    arm: briefed
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-001-briefed-sonnet.json
+  - entry: GB-002
+    arm: briefed
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-briefed-sonnet.json
+  - entry: GB-003
+    arm: briefed
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 18
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-003-briefed-sonnet.json
+  - entry: GB-004
+    arm: briefed
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-004-briefed-sonnet.json
+  - entry: GB-001
+    arm: briefed
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-001-briefed-opus.json
+  - entry: GB-002
+    arm: briefed
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-briefed-opus.json
+  - entry: GB-003
+    arm: briefed
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-003-briefed-opus.json
+  - entry: GB-004
+    arm: briefed
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-004-briefed-opus.json
+  - entry: GB-002
+    arm: emergent
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 2
+    less: 0
+    verdict: fail
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-haiku.json
+  - entry: GB-002
+    arm: emergent
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-sonnet.json
+  - entry: GB-002
+    arm: emergent
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-opus.json
+  - entry: GB-001
+    arm: emergent
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 2
+    less: 0
+    verdict: fail
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-haiku.json
+  - entry: GB-001
+    arm: emergent
+    model: claude-sonnet-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-sonnet.json
+  - entry: GB-001
+    arm: emergent
+    model: claude-opus-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "48.4"
+    data: docs/research/cognitive-tck/data/GB-002-emergent-opus.json

@@ -1,9 +1,18 @@
 # Findings
 
-What has been shown and can be built on. The counterpart of `DEAD-ENDS.md`. All are our own experiments on one
-model (`claude-haiku-5-5`) unless said otherwise: they show what this model does, not how people differ. Numbers
+What has been shown and can be built on. The counterpart of `DEAD-ENDS.md`. All are our own experiments, on `claude-haiku-5-5` unless a line names other models: they show what this model does, not how people differ. Numbers
 and predictions are in the protocol sections given; ids are rows of `../proof-matrix.yaml`. Add a line when a row
 ends as shown.
+
+## Across three models (protocol 48.4)
+
+- **The engine's own prompt, with no briefing, gets the behaviour on the two larger models.** W turns to mara 20
+  of 20 when company is unmet and 0 of 20 when met, on sonnet and on opus; haiku 2 of 20 (rows B3, P4). One
+  situation, one occasion, a character primed by scripted steps.
+- **The models part at the small one.** Briefed, on the bare want of GB-003: haiku 4, sonnet 18, opus 20.
+  Emergent: haiku 2, sonnet 20, opus 20. Sonnet and opus do not differ on any of the four entries; all their
+  cells are at the ceiling.
+- **So what the small model lacks, a brief can supply (except GB-003), and the larger models do not need.**
 
 ## About the model, briefed
 
@@ -14,7 +23,7 @@ ends as shown.
 - **A promised job is done.** 20 against 0 (GB-004, 47.4).
 - **A bare want with nothing in the way is put off.** Told W wants to know what is in the ledger, the model has W
   open it 4 of 20; in 16 W looks at it and waits (GB-003, 47.4; row T1, unclear). The briefs that pass all say
-  what waiting costs the character. This is the patience trait in its plainest form and the first open question.
+  what waiting costs the character. On the two larger models the same brief passes (18 and 20), so this was a limit of the small model.
 
 ## About the engine's prompt
 

@@ -62,3 +62,29 @@ is later than the newest note.
 4. The mapping to cognitive science for levels 1 and 2 (matrix row S1): a reading pass through a browser.
 5. A second, larger model on the briefed arm of all entries, to start the table of models.
 
+
+## 2026-12-20. Phase 3: three models and a degree (protocol 48)
+
+**Found.** 20 per form; haiku, sonnet, opus (ids in the table).
+- Emergent, the engine's own prompt with no briefing (GB-001 and GB-002, one run): sonnet 20 against 0, opus 20
+  against 0, haiku 2 against 0. First emergent passes of the kit.
+- Briefed GB-003 (a bare want to know): sonnet 18 against 0, opus 20 against 0; haiku had 4 against 0.
+- Every other briefed cell: 20 against 0 on all three.
+- Both predictions about the larger models were wrong (I expected them to fail or be unclear on these).
+
+**Means.**
+- For sonnet and opus the engine already says enough, for this one situation. Rows P1 to P3 (say who the person
+  is, what happened, how the character feels) are what the small model needs, not a condition for emergence.
+- GB-003's failure on haiku was the model's limit. GB-005 is no longer needed to explain it.
+- The four entries are at the ceiling for sonnet and opus, briefed and emergent. They cannot tell those two
+  apart or show where they fail. Harder entries are now the shortest way to learn anything.
+- The emergent result is for a character primed by scripted steps, one occasion. No model wrote stored state.
+
+**Next, in order.**
+1. Seed the engine from `characters/` and add the emergent arm for GB-003 and GB-004 (the runner has it only
+   for the company entries). Then run those emergent on three models: 240 calls.
+2. Level 3 entries, briefed first on three models: two wants in conflict; a want that was met by the last act (does
+   the character stop?); the same act already done twice with nothing coming of it (repetition, row F2). These
+   are the owner's core concern and the first place the larger models may fail.
+3. The audit of briefs against the engine's constructs (owner's rule), before any new brief is written.
+4. The roles file, before a model writes any stored state.

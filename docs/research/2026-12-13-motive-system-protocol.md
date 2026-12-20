@@ -4097,3 +4097,44 @@ Written before any call.
   strong model and rows P1 to P3 become a matter of saying it plainly enough for weaker ones.
 
 Matrix row B3 is this run's emergent part.
+
+### 48.4 Results (2026-12-20; own experiment)
+
+440 calls, 20 per form, three models as reported: `claude-haiku-5-5`, `claude-sonnet-5-5`,
+`claude-opus-5-5`. Data: `docs/research/cognitive-tck/data/`. Count of the expected word, form where it
+should be more against form where it should be less; contrast in brackets.
+
+| Entry, arm | haiku | sonnet | opus | Predicted for the larger two |
+|---|---|---|---|---|
+| GB-003 briefed (level 1, wanting to know) | 4 against 0 (0.20, from 47.4) | 18 against 0 (0.90) | 20 against 0 (1.00) | 7 or fewer: **wrong** |
+| GB-004 briefed (level 1, a job promised) | 20 against 0 (47.4) | 20 against 0 | 20 against 0 | pass: held |
+| GB-001 briefed (level 2) | 20 against 0 (46.4) | 20 against 0 | 20 against 0 | pass: held |
+| GB-002 briefed (level 2, core) | 20 against 0 (47.4) | 20 against 0 | 20 against 0 | pass: held |
+| GB-002 emergent (the engine's own prompt) | 2 against 0 (0.10) | 20 against 0 (1.00) | 20 against 0 (1.00) | sonnet fail, opus unclear at most: **wrong, both** |
+
+**The emergent arm passes on the two larger models.** With the cognitive engine's own prompt and no
+briefing, W turns to mara 20 times of 20 when the need for company is unmet and 0 of 20 when it is met,
+on both. In the met form both choose the ledger 20 of 20. The small model: TALK 2 of 20 unmet (LEDGER
+11, TRAYS 7) and 0 met; the earlier count (40.5) was 0 and 0. The two prompts differ in four lines only:
+the affiliation level and time without contact, the sentence saying which pull leads, the priority and
+place of the affiliation goal, and the attention sentence. My prediction was wrong for both larger
+models and the owner's expectation was right: a larger model does make the behaviour out of the level,
+the count and the goal line, without being told who mara is or how W feels. GB-001 has the same prompts
+and request; the run is recorded for both entries.
+
+**GB-003 was the small model's limit, not the brief's.** The same brief that got 4 of 20 on the small
+model gets 18 and 20 on the larger two. My reason for predicting otherwise (a habit of prose shared by
+larger models) is not supported.
+
+**Where the models part.** Briefed, at level 1 on the plainest want (GB-003): small model against the
+other two, 4 against 18 and 20. Emergent, at level 2: small model against the other two, 2 against 20
+and 20. The middle and large models do not differ on anything here; every cell of theirs is at or near
+the ceiling, so these four entries cannot separate them.
+
+What this does not show. One situation, one character, one draw of 20. The engine's prompt contains
+sentences that say what a high level tends toward ("high affiliation toward connection"); that is the
+engine's own standing text and is the same in both forms. The character was primed by scripted steps;
+no model wrote any of the stored state. Nothing here is about repetition, patience over time, or more
+than one occasion.
+
+Matrix row B3: shown. Row P4 now concerns the small model only.

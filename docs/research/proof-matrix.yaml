@@ -94,9 +94,9 @@ rows:
     claim: Asked only for a passage, a larger model shows the need in it
     how: passage
     depends_on: []
-    status: in progress
-    calls: 120
-    next: "protocol 48: GB-002's emergent arm on three models, 40 calls each"
+    status: shown
+    evidence: ["48.4"]
+    numbers: "the engine's own prompt, no briefing, GB-002's request: TALK 20 against 0 on claude-sonnet-5-5 and on claude-opus-5-5; 2 against 0 on claude-haiku-5-5"
   - id: B4
     group: Writing the passage
     claim: Choice and passage can be asked for in one reply
@@ -270,11 +270,11 @@ rows:
     next: "today a number and a stock goal line; curiosity has a felt sentence and company has none; design after P0"
   - id: P4
     group: What the pipeline must come to say (from the golden briefs)
-    claim: Golden brief GB-001 passes emergent - the cognitive system's own prompt, no briefing, shows the need in a passage
+    claim: Golden briefs GB-001 and GB-002 pass emergent on the small model - the cognitive system's own prompt, no briefing, shows the need in a passage
     how: passage
     depends_on: [P1, P2, P3]
     status: blocked
-    next: "the kit's emergent arm; today 0 against 0 (40.5)"
+    next: "the kit's emergent arm on claude-haiku-5-5; today 2 against 0 (48.4); the two larger models already pass (row B3)"
   - id: S1
     group: The mapping to cognitive science
     claim: Each entry of the cognitive TCK names the construct, the human measure, the personality profile and the brain systems it corresponds to, from sources read in full
