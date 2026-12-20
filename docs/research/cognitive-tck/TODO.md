@@ -7,6 +7,22 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 ## Next, in order
 
+- [ ] **The TCK as its own Maven module, `cognitive-tck`** (owner, 2026-12-20), no calls. So that the kit, its
+      code and its documents are one self-contained thing and no session rebuilds the runner. Design:
+      - *Contents of this folder move into the module*: entries, `characters/`, `results.yaml`, `data/`, and all the
+        documents (`ORIENTATION.md` at the module root). The proof matrix and protocol sections from 34 on follow.
+      - *Main code, not tests*: a loader for entries, characters and results; the table generator; the model client
+        (today `RealModel`, in the tests of `cognition-longitudinal`); the runner for a (entry, arm, model) cell;
+        the roles file (role to model). One command runs a cell and writes its data file and result row.
+      - *Briefed arm* needs nothing of the engine. *Emergent arm* goes through one interface, "build the engine's
+        prompt for this entry and form", whose implementation seeds the engine from `characters/` and the entry's
+        state. Today that is `NeedsProbeF.entry` for the company entries only, written against the longitudinal
+        harness; it has to be rewritten against the engine's public builder so the module depends on `cognition`
+        and not on another module's tests.
+      - *Checks* (`CognitiveTckTest`, the TCK half of `ProofMatrixTest`) move with it; `ResearchStatusTest`,
+        `CLAUDE.md` and `claude-md.yaml` point to the new paths.
+      - Do it in steps that each leave the build green: module and documents first, then loader and table, then
+        runner and model client, then the emergent interface.
 - [ ] **Emergent arm for GB-003 and GB-004**: seed the engine from `characters/` so briefed and emergent start
       from the same person, add both entries to the runner's `EMERGENT` map, then run emergent on three models,
       240 calls.
@@ -21,7 +37,7 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       into line is a new entry, run again.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002.
-- [ ] **A roles file for the runner**, no calls. The cognitive modules have no one place that says which model
+- [ ] **A roles file for the runner** (part of the module above), no calls. The cognitive modules have no one place that says which model
       runs which operation: each is a seam the host fills (`SituationClassifier`, `AppraisalStrategy`,
       `SalienceStrategy`, `ConsolidationSummariser`, `SignificanceExtractor`, `MindMapExtractor`,
       `GraduationClassifier`, reflection, inception review; found by search 2026-12-20, not a full census). Test
