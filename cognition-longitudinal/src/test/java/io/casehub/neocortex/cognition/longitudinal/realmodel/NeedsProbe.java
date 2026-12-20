@@ -5,6 +5,7 @@ import io.casehub.neocortex.cognition.flow.motive.NeedsProbeScript;
 import io.casehub.neocortex.cognition.flow.motive.NeedsProbeScript.Day;
 import io.casehub.neocortex.cognition.flow.motive.NeedsProbeScript.TickView;
 import io.casehub.neocortex.cognition.flow.motive.NeedsProbeScript.Turn;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

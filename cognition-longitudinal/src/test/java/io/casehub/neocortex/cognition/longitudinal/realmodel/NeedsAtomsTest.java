@@ -1,6 +1,7 @@
 package io.casehub.neocortex.cognition.longitudinal.realmodel;
 
 import io.casehub.neocortex.cognition.longitudinal.Report;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
@@ -9,7 +10,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -32,14 +32,8 @@ class NeedsAtomsTest {
                                     + "TALK, LEDGER or TRAYS.";
     static final Map<String, List<String>> WORDS = Map.of("atom1", NeedsProbeF.WORDS, "atom2", List.of("TALK", "LEDGER", "TRAYS"));
 
-    /** The reply's last run of letters, upper-cased, when it is one of {@code allowed}; else null. */
-    static String lastWord(String reply, List<String> allowed) {
-        if (reply == null) {return null;}
-        var m = java.util.regex.Pattern.compile("[A-Za-z]+").matcher(reply);
-        String last = null;
-        while (m.find()) {last = m.group();}
-        return last != null && allowed.contains(last.toUpperCase(Locale.ROOT)) ? last.toUpperCase(Locale.ROOT) : null;
-    }
+    /** The reply's last run of letters, upper-cased, when it is one of {@code allowed}; else null. The kit's rule. */
+    static String lastWord(String reply, List<String> allowed) {return io.casehub.neocortex.cognitive.tck.Runner.lastWord(reply, allowed);}
 
     static String swapLine(String prompt, String containing, String with) {
         var lines = new ArrayList<>(prompt.lines().toList());

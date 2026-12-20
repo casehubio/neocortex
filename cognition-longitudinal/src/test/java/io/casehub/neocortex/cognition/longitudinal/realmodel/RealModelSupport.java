@@ -10,6 +10,7 @@ import io.casehub.neocortex.cognition.longitudinal.Situations;
 import io.casehub.neocortex.cognitive.AlmaPadTable;
 import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import io.casehub.neocortex.cognitive.EmotionType;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 
 import java.io.IOException;
 import java.nio.file.Files;

@@ -9,6 +9,7 @@ import io.casehub.neocortex.cognition.longitudinal.Situations;
 import io.casehub.neocortex.cognition.usermodel.RelationalTrust;
 import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import io.casehub.neocortex.cognitive.index.ConflictInterpretation;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 import io.casehub.neocortex.memory.relationship.QualitySignal;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;

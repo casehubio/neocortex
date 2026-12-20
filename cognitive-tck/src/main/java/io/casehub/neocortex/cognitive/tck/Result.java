@@ -33,6 +33,17 @@ public record Result(Map<String, Object> raw) {
 
     public int less() {return Integer.parseInt(text("less"));}
 
+    /**
+     * The model of every role the run used, as the runner wrote it ({@link Roles}); empty for rows from before the
+     * runner recorded it, where {@link #model()} is the one model of the run.
+     */
+    @SuppressWarnings("unchecked")
+    public Map<String, String> roles() {
+        var out = new java.util.LinkedHashMap<String, String>();
+        if (raw.get("roles") instanceof Map<?, ?> m) {((Map<String, Object>) m).forEach((k, v) -> out.put(k, String.valueOf(v)));}
+        return out;
+    }
+
     /** The degree of the result: {@code more} minus {@code less}, over {@code n}. */
     public double contrast() {return Verdict.contrast(more(), less(), n());}
 

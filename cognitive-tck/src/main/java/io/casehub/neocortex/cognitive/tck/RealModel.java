@@ -1,4 +1,4 @@
-package io.casehub.neocortex.cognition.longitudinal.realmodel;
+package io.casehub.neocortex.cognitive.tck;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,7 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * A real language model called through the Claude Code CLI ({@code claude -p --model haiku}), with a disk
- * cache. Test-only; used by the real-model probe tests, which are skipped unless {@code -Drealmodel=true}.
+ * cache. The kit's {@link ModelClient}; also used by the real-model probe tests of {@code cognition-longitudinal}
+ * through {@link #shared()}. Nothing calls a model unless the run was given {@code -Drealmodel=true}.
  *
  * <p>Each call runs {@code claude -p --model <model> --system-prompt <system> --tools "" --no-session-persistence
  * --output-format json} from a scratch directory outside the repository, with the user message on stdin
@@ -33,14 +34,20 @@ import java.util.concurrent.atomic.AtomicInteger;
  * exceed {@code -Drealmodel.budget} (default 450) is refused ({@link BudgetExceeded}). At most
  * {@code -Drealmodel.parallel} (default 4) calls run at once.
  *
- * <p>Properties: {@code realmodel.dir} (default the session scratchpad path below), {@code realmodel.model}
- * (default {@code haiku}), {@code realmodel.budget}, {@code realmodel.parallel}, {@code realmodel.offline=true}
- * (cache only: an uncached call fails instead of calling the model).
+ * <p>Properties, read by {@link #shared()} and by the kit's command line: {@code realmodel.dir} (default
+ * {@link #DEFAULT_DIR}), {@code realmodel.model} (default {@code haiku}), {@code realmodel.budget},
+ * {@code realmodel.parallel}, {@code realmodel.offline=true} (cache only: an uncached call fails instead of
+ * calling the model).
  */
-public final class RealModel {
+public final class RealModel implements ModelClient {
 
-    public static final String DEFAULT_DIR =
-            "/tmp/claude-0/-home-user/e74a686b-dc65-5ea0-86ec-946dff6aa09c/scratchpad/realmodel";
+    /**
+     * Where the cache and the count of calls are kept unless {@code realmodel.dir} says otherwise: a directory
+     * outside the repository, under the system's temporary directory. Callers add a suffix per piece of work.
+     * (Until 2026-12-20 this was the scratchpad path of the session that made the first runs, a path that exists
+     * only in that session's container. The replies of every run are in the repository's data files.)
+     */
+    public static final String DEFAULT_DIR = Path.of(System.getProperty("java.io.tmpdir"), "casehub-neocortex-realmodel").toString();
 
     /** Thrown (and recorded) when an uncached call would exceed the budget. */
     public static final class BudgetExceeded extends RuntimeException {
@@ -67,13 +74,25 @@ public final class RealModel {
     private volatile String budgetError;
 
     private RealModel() {
-        this.dir = Path.of(System.getProperty("realmodel.dir", DEFAULT_DIR));
+        this(Path.of(System.getProperty("realmodel.dir", DEFAULT_DIR)), System.getProperty("realmodel.model", "haiku"),
+             Integer.getInteger("realmodel.budget", 450), Boolean.getBoolean("realmodel.offline"), parallelism());
+    }
+
+    /**
+     * @param dir      where the cache and the count of uncached calls are kept
+     * @param model    the model as the CLI is asked for it ({@code haiku}, {@code sonnet}, {@code opus}, or an id)
+     * @param budget   the most uncached calls ever counted in {@code dir}; one more is refused
+     * @param offline  cache only: an uncached call fails
+     * @param parallel the most calls running at once
+     */
+    public RealModel(Path dir, String model, int budget, boolean offline, int parallel) {
+        this.dir = dir;
         this.cacheDir = dir.resolve("cache");
         this.cwd = dir.resolve("cwd");
-        this.model = System.getProperty("realmodel.model", "haiku");
-        this.budget = Integer.getInteger("realmodel.budget", 450);
-        this.offline = Boolean.getBoolean("realmodel.offline");
-        this.parallel = new Semaphore(Integer.getInteger("realmodel.parallel", 4));
+        this.model = model;
+        this.budget = budget;
+        this.offline = offline;
+        this.parallel = new Semaphore(parallel);
         try {
             Files.createDirectories(cacheDir);
             Files.createDirectories(cwd);
@@ -91,9 +110,26 @@ public final class RealModel {
         return shared;
     }
 
+    /** Whether this JVM was told it may call a model: {@code -Drealmodel=true}. */
     public static boolean enabled() {return Boolean.getBoolean("realmodel");}
 
-    public String model() {return model;}
+    /** {@code -Drealmodel.parallel}, default 4. */
+    public static int parallelism() {return Integer.getInteger("realmodel.parallel", 4);}
+
+    /** The uncached calls counted in {@code dir} so far. */
+    public static int used(Path dir) {
+        try {
+            var f = dir.resolve("budget-used.txt");
+            return Files.exists(f) ? Integer.parseInt(Files.readString(f).trim()) : 0;
+        } catch (IOException | NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    @Override public String model() {return model;}
+
+    /** The model ids the CLI reported for the calls of this run, sorted. */
+    @Override public List<String> modelIds() {return log().stream().map(Call::modelId).distinct().sorted().toList();}
 
     public Path dir() {return dir;}
 
@@ -107,14 +143,7 @@ public final class RealModel {
 
     public String budgetError() {return budgetError;}
 
-    public synchronized int budgetUsed() {
-        try {
-            var f = dir.resolve("budget-used.txt");
-            return Files.exists(f) ? Integer.parseInt(Files.readString(f).trim()) : 0;
-        } catch (IOException | NumberFormatException e) {
-            return 0;
-        }
-    }
+    public synchronized int budgetUsed() {return used(dir);}
 
     private synchronized void reserve() {
         int used = budgetUsed();
@@ -159,12 +188,12 @@ public final class RealModel {
     }
 
     /** Whether this exact call is already cached. */
-    public boolean isCached(String system, String user, String salt) {
+    @Override public boolean isCached(String system, String user, String salt) {
         return Files.exists(cacheDir.resolve(key(model, system, user, salt) + ".json"));
     }
 
     /** The reply to (system, user); cached on disk. Returns null on a transport failure (after one retry). */
-    public String call(String system, String user, String salt) {
+    @Override public String call(String system, String user, String salt) {
         String key = key(model, system, user, salt);
         Path file = cacheDir.resolve(key + ".json");
         if (Files.exists(file)) {

@@ -7,6 +7,7 @@ import io.casehub.neocortex.cognition.longitudinal.Profiles;
 import io.casehub.neocortex.cognition.longitudinal.Report;
 import io.casehub.neocortex.cognition.longitudinal.ScriptedModel;
 import io.casehub.neocortex.cognition.longitudinal.Situations;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 

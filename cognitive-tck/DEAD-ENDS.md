@@ -20,7 +20,7 @@ read at all: the questions put to the coder were ambiguous (35, 36.9). *Instead:
 act, counted by word (row F2).
 
 **The last line as the answer.** Taking the reply's last line as the word missed replies like "… instead. TRAYS"
-(39.6). *Instead:* the last run of letters in the reply (`NeedsAtomsTest.lastWord`).
+(39.6). *Instead:* the last run of letters in the reply (`Runner.lastWord`).
 
 **Quoted speech as a sign of talk.** Passages about reading a ledger put the ledger's text in quotes (43.6).
 *Instead:* the fixed word.
