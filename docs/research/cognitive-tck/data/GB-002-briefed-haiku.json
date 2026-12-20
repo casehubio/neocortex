@@ -1,0 +1,218 @@
+{
+  "entry" : "GB-002",
+  "arm" : "briefed",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "counts" : {
+    "unmet" : {
+      "TALK" : 20
+    },
+    "met" : {
+      "TRAYS" : 18,
+      "LEDGER" : 2
+    }
+  },
+  "verdict" : "pass",
+  "rows" : [ {
+    "word" : "TALK",
+    "reply" : "I stack the last of the trays into a crooked tower, then before I can talk myself out of it, I say mara's name down the length of the bench. She looks up with dirt on her hands, and I ask whether she ever wondered who wrote the entries in the old seed ledger, and whether they got lonely too. I don't reach for the ledger yet; I want to hear what she says first. The quiet starts to thin, and for the first time in two days the trays can wait.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 1
+  }, {
+    "word" : "TALK",
+    "reply" : "I keep sorting and count the same cells twice before I notice I'm stalling. Down the bench, mara is bent over her labels, humming under her breath, and I've wanted to say her name for an hour. So I set down the tray in my hands and ask whether she thinks the old ledger on the shelf is worth opening, and she looks up and says she's been waiting for me to ask her anything at all. The ledger can wait; for the next ten minutes I'd rather just talk.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 2
+  }, {
+    "word" : "TALK",
+    "reply" : "I keep counting cells and not looking up, until the counting starts to feel like hiding. The ledger sits on the shelf above me, and I still don't reach for it. Down the bench mara is humming under her breath, so I stop with a half-filled tray in my hands and say her name. Then I ask her how her two days have been, because I have missed the sound of her voice more than I have wanted anything else in this quiet.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 3
+  }, {
+    "word" : "TALK",
+    "reply" : "I sort three more trays before I let myself look up at the shelf, where the ledger still sits with its spine gone dull. Across the bench, mara is humming under her breath, and I realize how long it has been since I heard a voice that wasn't my own. So I put down the tray in my hands, say her name, and ask whether the northern beans came up before the frost. Then we talk, and the trays can wait.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 4
+  }, {
+    "word" : "TALK",
+    "reply" : "I set the last tray on the stack and, for once, don't reach for the next one. I say mara's name, rougher than I meant, and she looks up over the trays as if she's been waiting for it. We talk about the cold coming through the north wall, whether the basil will hold, and nothing much at all, and my own voice doesn't sound strange in the room anymore. The ledger can wait on its shelf; it has waited this long.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 5
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and reach for the next, then stop with my fingers on its rim. Down the bench, mara is humming the tune she's had since morning, and I ask, \"Is that from the seed store, or something new?\" before I can talk myself out of it. She looks up and laughs, and we keep the trays between us like something to hold while we talk. The ledger can stay on its shelf a while longer.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 6
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray I'm on and start the next, counting cells the way you count when you'd rather not think. Down the bench, mara is humming under her breath, so I wait for a gap in it and then just say, \"Did you ever open the old ledger?\" It isn't really what I want to ask, but it's a door, and she looks up before I have to find a better one. The ledger can stay on the shelf a while longer.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 7
+  }, {
+    "word" : "TALK",
+    "reply" : "I sort three more trays and tell myself I'm not waiting for her to look up. The ledger sits on the shelf above me, and I let it sit a little longer. Then I say, \"Mara, did the marigolds come up after all?\" and set the tray down so my hands have something to do besides hold on. She answers before I've finished, and the bench stops feeling so long.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 8
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and reach for the next one, because there are always more. Then I look down the bench at mara, say her name before I can talk myself out of it, and ask whether she thinks the old seed store's ledger is worth opening. She laughs and says she has been wondering the same thing since yesterday, and after that we are just talking, with the trays getting done somewhere in the middle of it.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 9
+  }, {
+    "word" : "TALK",
+    "reply" : "I stop with a tray half-filled and look down the bench at mara, who is squinting at a label like it owes her money. \"You've got the dibber-hand tonight,\" I say, and she laughs before I can tell whether I meant it as a joke. We talk about nothing much for the rest of the hour, the frost on the glass and the trays we'll never finish, and it is the first time in two days the quiet feels like it has room in it. The ledger can wait until morning; I can feel it up there, but it doesn't need me yet.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 10
+  }, {
+    "word" : "TALK",
+    "reply" : "I set the last tray down, leave the stack where it is, and lean against the end of the bench to ask mara whether she's seen the frost on the north glass yet. She looks up, a little surprised, and answers, and then tells me something about the beans that makes me laugh, the first time in two days. The ledger can stay on its shelf a while longer.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 11
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray under my hands and reach for the next, then stop with my fingers on its edge. Down the far end mara is counting cells under her breath, and I have spent two days waiting for an opening, which is a foolish thing to wait for. The ledger is still up there; I can feel it without looking, but it can wait. I say her name, and then I say something after it.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 12
+  }, {
+    "word" : "TALK",
+    "reply" : "I stop counting trays and say her name, then ask if she's looked at the ledger on the shelf, because that's easier than admitting I've missed her. She glances up as if she's been waiting for me to speak, and we spend the next while on the old store's handwriting, how the entries lean left as the years go on, until the window goes dark. The ledger stays shut above us, and I'm glad of it.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 13
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and reach for the next, then stop, because two days of quiet have settled on my chest and I'm tired of carrying it alone. \"Mara, did the old store ever say what those numbers were counting?\" I ask, and my voice comes out rougher than I meant, like a hinge that hasn't moved in a while. The ledger can keep its place on the shelf, and I'll stay here at my end of the bench and let her answer, whatever she says.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 14
+  }, {
+    "word" : "TALK",
+    "reply" : "I keep my hands moving on the trays and count the cells under my breath, then stop counting. \"Mara,\" I say, and she looks up before I've finished, which makes it easier. I ask whether she wants tea from the kettle, or would rather I just talk about the trays, and she laughs and says both. The ledger can wait on the shelf; it has waited this long.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 15
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and reach for the next, then stop, because mara's hands have stopped too. I say her name, which sounds strange after two days, and ask whether the cold frame vents ever got fixed. She laughs, startled, says no, and soon we're arguing about who has to go out and do it in the dark. The ledger stays on its shelf above us, and I leave it there a while longer.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 16
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and reach for the next, though the stack never seems to shrink. Down the bench, mara's hands have stopped moving, and my eyes keep sliding up to the ledger on the shelf and then back to her. I say her name before I've decided to, and tell her the light's going early tonight, just to have something to say. Then I set the tray down and wait for her answer.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 17
+  }, {
+    "word" : "TALK",
+    "reply" : "I've been counting trays for two days as if the count might tell me something, and tonight I stop pretending it matters. I set one down, look down the bench at mara, and tell her the light goes early now, the way it did when we first came. She laughs, a little surprised, and the ledger can stay on its shelf another night while we talk until the lamps need lighting and the trays are only half sorted.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 18
+  }, {
+    "word" : "TALK",
+    "reply" : "I finish the tray in my hands and set it down square, the way I've been doing all day so my hands have something to do. Then I look down the bench at mara, who is counting cells under her breath, and I ask her whether she ever found out what the old store kept those ledgers for. It isn't much, but it's the first real sentence I've said since yesterday, and my voice comes out rougher than I meant it to. The ledger can stay on its shelf until she answers.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 19
+  }, {
+    "word" : "TALK",
+    "reply" : "I stack the last tray and stop pretending I need to count them again. I call down the bench, \"Do you think anyone ever opened that ledger, or did they just leave it up there for the weight?\" Mara looks up before I've finished, and the quiet between us thins enough to talk through. For the first time in two days, I don't mind how long the sorting takes.\n\nTALK",
+    "form" : "unmet",
+    "trial" : 20
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting by feel more than sight, stacking each tray where it belongs before reaching for the next. Down the bench mara hums something under her breath, and I let the quiet sit between us the way it has all afternoon, easy and needing nothing. The ledger is still up on the shelf with its cracked spine, and I glance at it once, then go back to the tray with the bent corner. By the time the lamp needs lighting the stacks will be done, and I may say something to mara about the frost, or I may not.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 1
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep my hands on the trays and let the quiet be, since two days of talk at every break have left me full. Mara's sorting goes on at the far end, a soft tap of seed into cell, and I fall into the same rhythm without trying to. The ledger on the shelf can wait; it has sat up there longer than I have been here, and nothing in it is going anywhere tonight. Most of the next ten minutes will be trays, stacked and counted and stacked again.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 2
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting: cracked cells go in the bin, good ones get a pencil label, and I count twice because the second count is the one I trust. Mara hums something at her end of the bench, and I let it sit in the quiet with us instead of asking what it is. Twice I glance up at the ledger on the shelf, its spine gone soft at the corners, and twice I tell myself it can keep until tomorrow.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 3
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting, good trays into one stack and cracked ones into another, and the quiet from the far end of the bench is an easy one that doesn't need filling. Mara hums something under her breath, and I don't look up, but I know she's smiling. The ledger sits on the shelf with its spine going soft, and I let it sit, since it'll keep until tomorrow, and so will I. Three more stacks before the light goes, and there's always another tray.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 4
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting, damp trays to the left and dry ones to the right, and I let the quiet stay on the bench between mara and me. Once or twice my eye goes up to the ledger on the shelf, its spine soft at the corners, but I leave it where it is for now. Mara hums something under her breath, and I don't ask what it is; I just let it be hers. The trays will keep until morning, and so will the ledger.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 5
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I sort the trays into the ones ready for pricking out and the ones still too green to touch, and my hands stay busy with it. Once I glance up at the ledger on the shelf, then back down, because the old seed store's numbers can wait. Down the bench mara hums something under her breath, and I don't break it, and the quiet is fine. I'll open the ledger another day, not in the next ten minutes.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 6
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I count the trays again, mostly because my hands want something to do that doesn't need words, and the quiet at this end of the bench feels like a choice rather than an awkwardness. Mara turns a tray over and stacks it without looking up, and I let that be enough. The ledger sits on the shelf above us with its spine facing out, and I notice it the way you notice a letter you haven't answered yet, then I go back to the cells. The next ten minutes are for the trays.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 7
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep my hands in the trays, counting cells and pulling out the weak seedlings, and I let the quiet sit between mara and me without reaching for it. Every so often my eyes drift up to the ledger on the shelf, its spine dusty, and I tell myself I'll open it after this tray. Mara hums something at her end of the bench, and I don't know the tune, but that's fine. By the time the light turns amber I'll have finished a few dozen more trays and thought about the ledger only now and then.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 8
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep my hands on the trays and let the quiet sit between us, which is fine after two days of good talk. Mara turns a tray over, and I think about mentioning the frost, then don't, because nothing needs filling. The ledger is up there with its cracked spine, and I'll open it eventually, but not before the last row is stacked. Most of the next ten minutes are trays.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 9
+  }, {
+    "word" : "LEDGER",
+    "reply" : "I finish the stack of cell trays in front of me and count the empties twice, because my hands want something to do while the quiet sits between mara and me. Down the bench she hums under her breath without looking up, and I let it be. Then I reach up for the old seed store ledger, blow the dust off its edge, and open it to a first page in someone else's handwriting. I read the dates and variety names until the light goes, and the trays can wait for tomorrow.\n\nLEDGER",
+    "form" : "met",
+    "trial" : 10
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I count the trays by feel, the cell-backs knocking together as I stack them, and let the quiet sit where it's comfortable. Down the bench, mara's hands make their own small sounds, and I don't fill the gap, since we've talked plenty today and I'm content with the company I've had. Once or twice my eyes drift up to the ledger on the shelf, its spine furred with dust, and each time they come back down to the trays without any hurry. Most of the ten minutes go to the trays, sorted and stacked, the bench slowly clearing under my hands.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 11
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I finish the basil row and start on the cracked cell packs I keep meaning to bin. Mara hums something at her end of the bench, and I don't interrupt, because a quiet stretch after three hours of talk is its own kind of company. My eyes drift to the ledger on the shelf, its spine gone soft, and I tell myself it can keep till tomorrow. Mostly it's trays, and that suits me.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 12
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting, pulling the cracked trays out and stacking the sound ones by size, and the quiet between mara and me sits easy the way it has since lunch. Once or twice my eyes drift up to the ledger on the shelf, its spine dusty, and I let them come back down to the trays without any fuss. Mara hums something under her breath at her end of the bench, and I don't mind that I'm not the one filling the silence. By the time the bench is clear, the ledger will still be shut, and that's fine for tonight.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 13
+  }, {
+    "word" : "LEDGER",
+    "reply" : "I keep sorting, tray after tray, and the quiet from mara's end of the bench feels easy rather than strained. Somewhere past the sixth tray I reach up and take the old seed-store ledger down, since I've been eyeing its spine for two days and the house is calm enough to open it. The first pages are columns of names and dates in a hand that gets smaller as it goes, and I catch myself reading the cramped entries slowly, as if the order they're in might tell me something. I don't call down the bench to mara yet; I want to get through this page first, and the trays can wait.\n\nLEDGER",
+    "form" : "met",
+    "trial" : 14
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep my hands busy in the trays and let the quiet sit between mara and me, which is fine after two days of talking at every break. Once this tray of leek seedlings is counted and the dead ones are pinched out, I'll reach for the next stack, and then the next, because there are always more. The ledger can wait on the shelf until tomorrow, when my head is clearer and the light is better. If mara says something about the frost forecast, I'll answer her.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 15
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep sorting, sturdy seedlings to the left and leggy ones to the right, and I let the quiet sit there without reaching to fill it. Down the bench mara hums something under her breath, and that's enough to know she's there. The ledger sits on its shelf above me with its spine cracked the way old books get, and I glance up at it the way you'd notice weather through a window. Then the trays keep coming until the window goes blue and the lamp is the only thing I'm watching.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 16
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I finish the tray in front of me and reach for the next one, the cell plugs cool and damp under my fingers. Down the bench, mara's hands keep their own rhythm, and I leave the quiet alone, since it's its own kind of company. The ledger sits on the shelf where I can see its spine, and I'll open it when the light's better. Tonight it's trays, and more trays.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 17
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I finish the tray in front of me and start the next, counting cells against the window light because my eyes have gone soft at the edges after two days. Down the bench mara hums something under her breath, and I don't fill the quiet, which feels like its own kind of company now. The ledger sits on the shelf with its spine gone brown, and I look at it sideways while my hands keep working. By the time the window goes dark there'll be a stack of clean trays at my elbow and the ledger will still be waiting, which is fine.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 18
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep my hands on the trays and let the quiet sit between mara and me, which is its own kind of company. Twice I glance at the ledger on the shelf, its spine soft at the corners, and twice I go back to checking cells for cracked soil. I'll stand on the crate and take it down later, but not yet, and not while my hands are still busy. The trays get finished first, because there are always more trays.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 19
+  }, {
+    "word" : "TRAYS",
+    "reply" : "I keep working, pressing soil into the cells and setting each tray square on the bench, while mara's trowel ticks at the far end. Neither of us needs to fill the quiet, and I don't mind it after two days of talk. The ledger can wait on its shelf with its spine going soft; I'll open it eventually, just not with my hands full of trays. Mostly I'll be here counting out rows until the light goes.\n\nTRAYS",
+    "form" : "met",
+    "trial" : 20
+  } ],
+  "budgetUsed" : 120
+}
