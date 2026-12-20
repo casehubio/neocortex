@@ -9,6 +9,7 @@ not exist, when the protocol has a section newer than the one named in the line 
 too long. So a new protocol section cannot be merged without this file being looked at again.
 
 A new session on issue #1255 starts here, then reads only what this file points to.
+The work is paused; issue #1411 (casehubio/neocortex) is the reminder to return to it and carries the same next steps.
 
 ## What the work is for
 
