@@ -79,7 +79,9 @@ appears. They are kept in the cognitive TCK, `docs/research/cognitive-tck/` (tab
 checked by `CognitiveTckTest`). Briefed, an entry shows what a model can do when told; emergent, whether the
 cognitive system gets there alone. The first brief passes briefed (20 against 0) where the pipeline's prompt
 gave 0 against 0, and three plain sentences are enough: who the person is to W, what has happened, how W feels.
-The pipeline says none of the three in words (rows P0 to P4). Briefs are a reference; nothing from one goes
+The pipeline says none of the three in words, and with them added to its own prompt it passes too
+(row P0), so the work is to make it say them itself (rows P1 to P4). A level 1 entry about wanting to know did
+not pass even briefed (row T1): the model wrote waiting. Briefs are a reference; nothing from one goes
 into an emergent prompt. The kit's `docs/research/cognitive-tck/README.md` has the instructions for carrying it on, and
 `docs/research/cognitive-tck/NOTES.md` the note at the end of each phase: read its last note for what is next.
 

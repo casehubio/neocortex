@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 33 (9 shown, 7 not shown, 2 unclear, 8 ready, 2 measure failed, 4 blocked, 1 parked).
+Rows: 36 (10 shown, 7 not shown, 3 unclear, 9 ready, 2 measure failed, 4 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -83,8 +83,21 @@ Rows: 33 (9 shown, 7 not shown, 2 unclear, 8 ready, 2 measure failed, 4 blocked,
 
 | Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
 |---|---|---|---|---|---|---|
-| P0 | Diagnosis, briefed: the pipeline's prompt with the three core sentences added shows the need in a passage, so what it lacks is the three things, not that the rest gets in the way | passage | B5 | **ready** | 40 calls. its own protocol section; tells missing information apart from a prompt that drowns it |  |
-| P1 | The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced | passage | B5 | **ready** | 40 calls. today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm |  |
+| P0 | Diagnosis, briefed: the pipeline's prompt with the three core sentences added shows the need in a passage, so what it lacks is the three things, not that the rest gets in the way | passage | B5 | **shown** | TALK 20 of 20 unmet against 0 of 20 met with the three sentences added after the engine's own prompt: the prompt lacks them and does not get in their way (a briefed prompt, not an emergent result) | 47.4 |
+| P1 | The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced | passage | B5, P0 | **ready** | 40 calls. today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm |  |
 | P2 | The pipeline's prompt says what has happened lately with that person, as a sentence | passage | B5 | **ready** | 40 calls. today a fragment after a number ('longest without contact 2 days'); design after P0 |  |
 | P3 | The pipeline's prompt says how the character feels about a want, in words the model produced in context and the store kept | passage | B5 | **ready** | 40 calls. today a number and a stock goal line; curiosity has a felt sentence and company has none; design after P0 |  |
 | P4 | Golden brief GB-001 passes emergent - the cognitive system's own prompt, no briefing, shows the need in a passage | passage | P1, P2, P3 | **blocked** | the kit's emergent arm; today 0 against 0 (40.5) |  |
+
+## The mapping to cognitive science
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| S1 | Each entry of the cognitive TCK names the construct, the human measure, the personality profile and the brain systems it corresponds to, from sources read in full | reading |  | **ready** | a reading pass through a browser, entry by entry, starting with levels 1 and 2; every line is unsourced today |  |
+
+## The cognitive TCK
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| T1 | Briefed, level 1: told a want and with nothing in the way, the model has the character act on it in a passage | passage |  | **unclear** | GB-004 (a job promised) TRAYS 20 against 0, pass; GB-003 (wanting to know) LEDGER 4 against 0, unclear: in 16 of 20 W looks at the ledger and puts it off | 47.4 |
+| T2 | Briefed, level 1: a brief that also says the waiting is hard to bear gets the character to open the ledger | passage |  | **ready** | 40 calls. a new entry (GB-005), not an edit of GB-003; tells a thin brief apart from a lean to restraint in prose |  |

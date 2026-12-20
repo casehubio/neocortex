@@ -128,6 +128,29 @@ of a named construct until the mapping is sourced.
 - Real-model calls need the owner's go-ahead with the count stated. Keep runs small.
 - Our own runs show what a model does with a text. They do not show how people differ.
 
+## Working rules for a session
+
+These are the owner's standing rules for this work. They hold in every session.
+
+- **No real-model calls without the owner's go-ahead**, asked once per run with the number of calls stated. Keep
+  runs small; avoid long runs.
+- **Small steps.** One thing proved, then the next built on it. If a step is not in the last note or the proof
+  matrix, write it there first.
+- **Predictions before runs**, committed and pushed before the run starts.
+- **Nothing is "validated".** Exact n, the model named, one draw called one draw. Failures are reported as plainly
+  as passes.
+- **No citation that was not read.** Sources are read through a browser and recorded in a citation audit; nothing
+  about minds or brains is written from memory. Terms without a source are labelled `unsourced` and kept.
+- **Never tune a number to pass a test.** Briefs may be revised (as new entries); the cognitive engine's constants
+  may not be bent to an entry.
+- **Two kinds of character, never mixed.** Briefed and emergent. Emergent prompt text describes and never
+  instructs, and carries no citations, author names or theory names.
+- **Git:** commit often and push to the working branch; give the owner the commands to run for anything on their
+  machine instead of discussing git. No pull request unless asked. Commits reference an issue (`Refs #1411`).
+  Never commit `biographies/darwin/quality-baseline.json` (restore it with `git checkout -- biographies`).
+- **Out of scope:** avatar and speech, and the generation and gestation area, which another session owns.
+- **The owner's details are private**: never put a name, email or project detail into a search or an outside request.
+
 ## What a paper would still need
 
 Tracked here so it is not left to memory. None of it blocks the work; all of it blocks a claim in print.

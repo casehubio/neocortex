@@ -34,3 +34,31 @@ is later than the newest note.
 3. Matrix row P0: the three core sentences added to the cognitive system's own prompt. Missing information, or a
    prompt that drowns it?
 4. Seed the cognitive system from `characters/` so both arms start from the same person; then rows P1 to P3.
+
+## 2026-12-20. Phase 2: level 1, the core, and a diagnosis (protocol 47)
+
+**Found.** One model (`claude-haiku-5-5`), 20 per form, each brief run as first written.
+- GB-002, the core of three sentences (who mara is to W, what happened, how W feels): briefed pass, 20 against 0.
+- The same three sentences added after the cognitive engine's own prompt: 20 against 0 (matrix row P0).
+- GB-004, level 1, a job promised for tonight: briefed pass, 20 against 0.
+- GB-003, level 1, wanting to know what is in a ledger: briefed unclear, 4 against 0. In 16 of 20 W looks at the
+  ledger and puts it off.
+
+**Means.**
+- The engine's prompt does not drown the behaviour; it lacks three plain things. That settles what to build.
+- The simplest entry failing is the patience trait in its plainest form: a want stated, nothing in the way, and
+  the model writes waiting. It may be the brief (it gives the want no cost of waiting) or the model.
+- The levels do not yet order difficulty. The entries that pass all say what waiting costs the character
+  ("the quiet has started to weigh", "it bothers W to leave a thing half done"); the one that fails does not.
+
+**Next, in order.** Each needs the owner's go-ahead for its calls.
+1. GB-005, level 1: GB-003's situation with a brief that says the not-knowing nags at W. 40 calls. Thin brief, or
+   a lean to restraint? (matrix row T2)
+2. Seed the cognitive engine from `characters/` so that briefed and emergent runs start from the same person. No
+   calls. Until this is done the emergent arm cannot be run for any entry but GB-001 and GB-002.
+3. Matrix rows P1 to P3 for GB-002, one at a time, smallest first: the engine comes to say who a known person is
+   to the character, what has happened lately, and how the character feels, each from a review a model wrote in
+   context and the store kept. Measured by GB-002's emergent arm (today 0 against 0).
+4. The mapping to cognitive science for levels 1 and 2 (matrix row S1): a reading pass through a browser.
+5. A second, larger model on the briefed arm of all entries, to start the table of models.
+

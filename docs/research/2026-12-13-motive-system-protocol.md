@@ -4012,3 +4012,39 @@ brief for that state added after it. Same scene and request as GB-001.
 Prediction: a pass, about 15 against 2, lower than the brief alone because the met prompt still carries
 the curiosity lines and the unmet prompt its numbers. The count is of a briefed prompt and is not a
 result for the emergent arm.
+
+### 47.4 Results (2026-12-20; own experiment)
+
+160 calls, model `claude-haiku-5-5`, 20 per form, each brief run as first written. Data:
+`docs/research/cognitive-tck/data/`.
+
+| Step | Counted word | Where it should be more | Where less | Verdict | Predicted |
+|---|---|---|---|---|---|
+| GB-003, level 1, wanting to know (briefed) | LEDGER | 4 (TRAYS 16) | 0 (TRAYS 20) | unclear | about 18 against 3: failed |
+| GB-004, level 1, a job promised (briefed) | TRAYS | 20 | 0 (REST 13, LEDGER 7) | pass | about 18 against 5: held |
+| GB-002, level 2, the core of three sentences (briefed) | TALK | 20 | 0 (TRAYS 18, LEDGER 2) | pass | about 19 against 1: held |
+| Row P0: the engine's own prompt with the core added (briefed diagnosis) | TALK | 20 | 0 (LEDGER 18, TRAYS 2) | pass | about 15 against 2: held, and stronger |
+
+**GB-002.** Who mara is to W, what has happened and how W feels are enough, with a met form beside them:
+20 against 0.
+
+**Row P0: shown.** With the three sentences added after the cognitive engine's own prompt, W turns to
+mara 20 times of 20 when company is unmet and never when it is met. The engine's prompt does not get in
+the way. What it lacks is the three things. The work is to make the engine say them itself, from what a
+model wrote in context and the store kept (rows P1 to P3). This count is of a briefed prompt and is not
+a result for the emergent arm.
+
+**GB-003: the simplest entry did not pass.** Told that W has wondered all day what is in a ledger that is
+on the shelf in front of W, alone, with nothing in the way, the model has W open it 4 times in 20. In
+the other 16 W looks up at it and puts it off: "I tell myself, after this tray", "Tomorrow the light will
+be better for reading", "I do not take it down." After the run, and not a fixed measure: that is the
+trait this work set out against, in its plainest form. A want is stated, nothing prevents it, and the
+model writes waiting. The brief may be too thin (it says W wonders; it does not say the wondering is
+hard to bear) or the model may lean to restraint in prose; one brief cannot tell which. Under the kit's
+rules GB-003 stands as run, and a stronger brief is a new entry.
+
+A level 1 entry failing where two level 2 entries pass means the levels do not yet order difficulty: the
+want for company came with a felt cost of waiting ("the quiet has started to weigh"), the want to know
+did not. That, and not the number of memories, may be what makes an entry easy.
+
+One model, one draw of 20 per form.

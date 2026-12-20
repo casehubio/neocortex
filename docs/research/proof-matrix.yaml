@@ -241,14 +241,14 @@ rows:
     claim: "Diagnosis, briefed: the pipeline's prompt with the three core sentences added shows the need in a passage, so what it lacks is the three things, not that the rest gets in the way"
     how: passage
     depends_on: [B5]
-    status: ready
-    calls: 40
-    next: "its own protocol section; tells missing information apart from a prompt that drowns it"
+    status: shown
+    evidence: ["47.4"]
+    numbers: "TALK 20 of 20 unmet against 0 of 20 met with the three sentences added after the engine's own prompt: the prompt lacks them and does not get in their way (a briefed prompt, not an emergent result)"
   - id: P1
     group: What the pipeline must come to say (from the golden briefs)
     claim: The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced
     how: passage
-    depends_on: [B5]
+    depends_on: [B5, P0]
     status: ready
     calls: 40
     next: "today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm"
@@ -282,3 +282,19 @@ rows:
     depends_on: []
     status: ready
     next: "a reading pass through a browser, entry by entry, starting with levels 1 and 2; every line is unsourced today"
+  - id: T1
+    group: The cognitive TCK
+    claim: "Briefed, level 1: told a want and with nothing in the way, the model has the character act on it in a passage"
+    how: passage
+    depends_on: []
+    status: unclear
+    evidence: ["47.4"]
+    numbers: "GB-004 (a job promised) TRAYS 20 against 0, pass; GB-003 (wanting to know) LEDGER 4 against 0, unclear: in 16 of 20 W looks at the ledger and puts it off"
+  - id: T2
+    group: The cognitive TCK
+    claim: "Briefed, level 1: a brief that also says the waiting is hard to bear gets the character to open the ledger"
+    how: passage
+    depends_on: []
+    status: ready
+    calls: 40
+    next: "a new entry (GB-005), not an edit of GB-003; tells a thin brief apart from a lean to restraint in prose"

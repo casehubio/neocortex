@@ -24,3 +24,43 @@ results:
     verdict: fail
     evidence: "40.5"
     data: docs/research/data/2026-12-17-needs-atoms/atoms.json
+  - entry: GB-002
+    arm: briefed
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "47.4"
+    data: docs/research/cognitive-tck/data/GB-002-briefed-haiku.json
+  - entry: GB-003
+    arm: briefed
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 4
+    less: 0
+    verdict: unclear
+    evidence: "47.4"
+    data: docs/research/cognitive-tck/data/GB-003-briefed-haiku.json
+  - entry: GB-004
+    arm: briefed
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "47.4"
+    data: docs/research/cognitive-tck/data/GB-004-briefed-haiku.json
+  - entry: GB-002
+    arm: emergent
+    model: claude-haiku-5-5
+    date: 2026-12-17
+    n: 20
+    more: 0
+    less: 0
+    verdict: fail
+    evidence: "40.5"
+    data: docs/research/data/2026-12-17-needs-atoms/atoms.json
