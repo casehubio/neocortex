@@ -22,8 +22,7 @@ Read in this order; it takes a few minutes.
 5. The cognitive system as it is. To see exactly what it says to the model for an entry's state, build the prompt
    and read it (no model calls):
 
-       mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Dtest=NeedsProbeFBuilderTest
-       # then read cognition-longitudinal/target/needs-probe-f/stimuli/entry-unmet.txt and entry-met.txt
+       mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="prompt GB-002 emergent"
 
    The sections of that prompt come from the cognition module (drives, curiosity, goals, behavioural patterns);
    `../docs/guides/contributor-guide.md` (Cognition Pipeline Internals) says which class writes which section, and
@@ -68,8 +67,12 @@ The kit answers two questions, entry by entry and model by model:
 The code is in this module, under `src/main/java/io/casehub/neocortex/cognitive/tck/`: `Kit` loads the entries, characters
 and results, `KitChecks` checks them, `KitTable` generates the table, `Runner` runs one cell (an entry, an arm, a
 model), `RealModel` is the model client, `Roles` reads a roles file, and `Tck` is the command line (`check`,
-`table`, `prompt`, `run`). `CognitiveTckTest` (this module) runs the checks on every build; `RunnerTest` runs the
-runner with a scripted client in place of a model.
+`table`, `prompt`, `run`). The emergent arm is in the package `engine` beside them: `Engine` assembles the cognitive
+engine through its public builder over in-memory stores and a simulated clock, `ScriptedSeams` stands in for a
+model at the engine's own model seams, and `EnginePrompt` takes the engine through the history that ends in an
+entry's state and returns the prompt it then builds. `CognitiveTckTest` (this module) runs the checks on every
+build; `RunnerTest` and `EnginePromptTest` run the runner and the engine with a scripted client in place of a
+model.
 
 ## Levels
 
@@ -122,8 +125,9 @@ of a named construct until the mapping is sourced.
 5. **Run it briefed**, 10 per form, and revise until the expected word differs by 8 of 10. Keep every version and
    its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
 6. **Record the result** in `results.yaml`, regenerate the table (the command `table`, under Running), write up in the protocol.
-7. **Run it emergent** when the cognitive system has a way to build the same character and state (the `EMERGENT`
-   map in `CognitiveTckBridgeTest`, module `cognition-longitudinal`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
+7. **Run it emergent** when the cognitive system has a way to build the same character and state (a history for
+   each of the entry's states in `EnginePrompt.HISTORIES`; the command `prompt <entry> emergent` prints what it
+   gives). Compare the pipeline's prompt with the brief line by line; each thing missing is a
    row of `../docs/research/proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
    so the model uses it.
 8. **Write a note** in `NOTES.md` when the phase ends.
@@ -207,9 +211,12 @@ result up in that section and add a note to `NOTES.md`: the checks fail while th
 newest note. The `diagnosis` arm (the engine's prompt with the body of the brief after it) writes its data file and
 no row.
 
-The emergent arm of the command waits on the engine's prompt being built inside this module (`TODO.md`, first
-item). Until then it runs from the tests of `cognition-longitudinal`, through the same runner, and writes the data
-file only:
+The emergent arm sends the engine's own prompt (`EnginePrompt`), built afresh for each run with no model call: the
+engine's own model seams are filled by a scripted stand-in, and the row records that as `engine: scripted`. It
+exists for the entries whose states have a history in `EnginePrompt` (today GB-001 and GB-002); for the others the
+command says so and stops.
 
-    mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Drealmodel=true \
-        -Dtck.entry=GB-002 -Dtck.arm=emergent -Drealmodel.model=haiku -Dtest='CognitiveTckBridgeTest#runs'
+Start a real run under a UTF-8 locale (`LC_ALL=C.UTF-8 mvn ...`). The system prompt goes to the command line as an
+argument, and a JVM started with no UTF-8 locale turns every character that is not ASCII into `?` on the way (the
+engine's prompt has such dashes; the briefs have none). The client refuses a call that would be altered so, and the
+dry run says when it would.

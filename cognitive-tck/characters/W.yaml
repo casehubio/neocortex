@@ -32,6 +32,7 @@ states:
     feels: W is pleased to have it done.
 # How the cognitive system is given this character today, for the emergent arm. To be replaced by seeding from this file.
 emergent_today: >-
-  Scripted, not from this file: one recorded exchange with mara ("mara talks about the week's work in the garden"),
-  four things W has come on (the ledger among them), then eight occasions over two days with nobody present; for
-  company-met, a sitting with mara and the others recorded at seven of them (NeedsProbeF.entry).
+  Scripted, not from this file: a neutral make-up; one recorded exchange with mara ("mara talks about the week's
+  work in the garden"), four things W has come on (the ledger among them), then eight occasions over two days with
+  nobody present; for company-met, a sitting with mara and the others recorded at seven of them (EnginePrompt in
+  this module's code, package engine; the same history as NeedsProbeF.entry of the first runs).
