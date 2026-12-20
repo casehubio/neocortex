@@ -23,6 +23,10 @@ working model the language model writes as it goes, so that a later decision rea
 whole history. If the stored values do not move behaviour, the fault is in the model of them, in what is
 retrieved, or in how the prompt tells the language model to use them.
 
+The division of work (protocol 45.2): only the language model reviews a situation, in the character's context;
+what it concludes is stored; the mechanical part retrieves and orders what is stored and never decides what a
+situation means.
+
 ## How to read the numbers
 
 Every result below is our own experiment: one small model (`claude-haiku-5-5`), 20 replies per cell, one

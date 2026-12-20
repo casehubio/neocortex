@@ -168,7 +168,14 @@ rows:
     depends_on: []
     status: ready
     calls: 80
-    next: "protocol 45.1; replaces tagging in advance (E1), which had no context"
+    next: "protocol 45.1; stimuli built and frozen (45.2); replaces tagging in advance (E1), which had no context"
+  - id: E8
+    group: Need levels choose the act
+    claim: The model's review of an act, stored with the memory of it, is brought to the front of the next prompt and read there
+    how: one-word
+    depends_on: [E7]
+    status: blocked
+    next: "the model reviews, the store keeps, the mechanical part only retrieves and orders (45.2); designed once E7 is in"
   - id: E6
     group: Need levels choose the act
     claim: An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was)

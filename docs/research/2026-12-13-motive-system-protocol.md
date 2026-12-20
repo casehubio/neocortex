@@ -3761,3 +3761,28 @@ answers.
 
 What it cannot show: that the judgement is right, only that it follows what happened and not a label.
 Feeding the judgement back into the level (row E6) is designed only once E7 is in.
+
+### 45.2 The division of work, in the owner's words, and the stimuli as frozen (2026-12-20; no model call made)
+
+The owner, while 45.1 was being built: "mechanical CANNOT review situation. what you can do is have an
+LLM review it and then store summaries and tags produced by an LLM. so it's pre-computed for an LLM to
+use next time. Mechnical can also use this to bring to the front appraisal information".
+
+So the division is:
+
+- **The model reviews.** Only the model reads a situation. It does so in the character's context, at the
+  time, and what it concludes (a summary, a tag, a judgement) is stored.
+- **The store keeps it.** The stored review is there for the model to read next time without rebuilding
+  it from the whole history.
+- **The mechanical part retrieves and orders.** It may use the stored reviews to bring the relevant
+  appraisal to the front of the next prompt, and to move a level. It never decides what a situation means.
+
+Against that division: 45.1 is the first step only (the model's review, as a yes or no about one want).
+The rule of section 44 is acceptable as ordering by stored priorities, and was wrong where it relied on a
+tag made without context (44.3). Two further rows follow and are not designed here: the review stored
+with the memory of the act and brought to the front of the next prompt (E8), and the level following it
+(E6).
+
+45.1 built and frozen, not run: 80 files, one call each (20 passages x 2 wants x 2 orders). The system
+prompt is 39.5's frozen `entry-unmet`, whole. Manifest SHA-256
+`97c41b53ddc79c5d205f446a67708132069c2b3cf5fea9457aac44d27f0f6277`, the same on three builds.

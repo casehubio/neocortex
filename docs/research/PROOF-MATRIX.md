@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 24 (8 shown, 6 not shown, 2 unclear, 3 ready, 2 measure failed, 2 blocked, 1 parked).
+Rows: 25 (8 shown, 6 not shown, 2 unclear, 3 ready, 2 measure failed, 3 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -48,7 +48,8 @@ Rows: 24 (8 shown, 6 not shown, 2 unclear, 3 ready, 2 measure failed, 2 blocked,
 | E3 | Choosing the act that serves the highest-priority goal gives talk when company is unmet and the curious act when it is met | scripted | E2 | **shown** | all ten cells as predicted (scripted; a check that the rule reads the goal list, not evidence about minds) | 44.6 |
 | E4 | Over eight occasions with each chosen act fed back, that rule does not choose one act throughout | scripted | E3 | **shown** | TALK, LEDGER x3, TALK, LEDGER x3, as predicted; company priority 0.45 after a night, 0.15 to 0.20 in the hours after a talk | 44.6 |
 | E5 | On the same prompts the rule with the model's tags gives the met and unmet contrast at least as clearly as the model's own choice | derived | A1, E1, E3 | **not shown** | with the model's tags every act is a company act: contrast 20 against 20; with tags we wrote, 20 against 0; the model's own choice 13 against 6 and 10 against 2 | 44.7 |
-| E7 | Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise | one-word |  | **ready** | 80 calls. protocol 45.1; replaces tagging in advance (E1), which had no context |  |
+| E7 | Asked in the character's context after an act, in plain words, the model judges a want less when the passage shows it met, and not otherwise | one-word |  | **ready** | 80 calls. protocol 45.1; stimuli built and frozen (45.2); replaces tagging in advance (E1), which had no context |  |
+| E8 | The model's review of an act, stored with the memory of it, is brought to the front of the next prompt and read there | one-word | E7 | **blocked** | the model reviews, the store keeps, the mechanical part only retrieves and orders (45.2); designed once E7 is in |  |
 | E6 | An act that does not meet its need is not taken without end (reading the ledger three times left curiosity where it was) | scripted | E4, E7 | **blocked** | the record an act leaves is the judgement of E7, fed back into the level; designed once E7 is in |  |
 
 ## Repetition and patience
