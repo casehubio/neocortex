@@ -5,6 +5,7 @@ import io.casehub.neocortex.cognition.longitudinal.LongRunPipeline;
 import io.casehub.neocortex.cognition.longitudinal.Profiles;
 import io.casehub.neocortex.cognition.longitudinal.Report;
 import io.casehub.neocortex.cognition.longitudinal.Situations;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;

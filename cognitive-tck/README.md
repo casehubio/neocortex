@@ -63,10 +63,13 @@ The kit answers two questions, entry by entry and model by model:
 | `DEAD-ENDS.md` | What was tried and did not work, why, and what to do instead |
 | `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
 | `data/` | Every reply of every run made through the kit's runner |
+| `roles.yaml` | Which model runs which operation in a run: role to model, one model for all by default |
 
 The code is in this module, under `src/main/java/io/casehub/neocortex/cognitive/tck/`: `Kit` loads the entries, characters
-and results, `KitChecks` checks them, `KitTable` generates the table, and `Tck` is the command line (`check`, `table`).
-`CognitiveTckTest` (this module) runs the checks on every build.
+and results, `KitChecks` checks them, `KitTable` generates the table, `Runner` runs one cell (an entry, an arm, a
+model), `RealModel` is the model client, `Roles` reads a roles file, and `Tck` is the command line (`check`,
+`table`, `prompt`, `run`). `CognitiveTckTest` (this module) runs the checks on every build; `RunnerTest` runs the
+runner with a scripted client in place of a model.
 
 ## Levels
 
@@ -187,6 +190,26 @@ people, more models in the table. Improve by adding entries and notes, not by re
     mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="check"
     # regenerate the table
     mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="table"
-    # run one entry: 20 calls per form; arm is briefed or emergent; the model defaults to haiku
+    # read what a cell would send: the two system prompts and the user message (no model calls)
+    mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="prompt GB-001 briefed"
+    # run one cell: entry, arm (briefed, emergent or diagnosis), model or roles file, protocol section of the prediction.
+    # As written it calls nothing and says how many calls the run would make: the number to ask the owner about.
+    mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="run GB-001 briefed haiku 46.4"
+    # the same with the go-ahead given: 20 calls per form, every reply to data/, the row to results.yaml, the table again
+    mvn -o -q -pl cognitive-tck compile exec:java -Dexec.args="run GB-001 briefed haiku 46.4" -Drealmodel=true
+
+A run is 20 calls per form with salts that name the entry, arm and trial, so the same cell asked for again makes no
+new calls while its replies are held (`-Drealmodel.dir`, by default a directory under the system's temporary
+directory: it does not outlive the machine, and the replies of every run are in `data/`). The client is the Claude
+Code command line (`claude -p`), which has to be installed and signed in on the machine that runs. A run refuses to
+start without a protocol section that exists, and makes no more calls than its dry run said. After a run, write the
+result up in that section and add a note to `NOTES.md`: the checks fail while the newest result is newer than the
+newest note. The `diagnosis` arm (the engine's prompt with the body of the brief after it) writes its data file and
+no row.
+
+The emergent arm of the command waits on the engine's prompt being built inside this module (`TODO.md`, first
+item). Until then it runs from the tests of `cognition-longitudinal`, through the same runner, and writes the data
+file only:
+
     mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Drealmodel=true \
-        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='CognitiveTckBridgeTest#runs'
+        -Dtck.entry=GB-002 -Dtck.arm=emergent -Drealmodel.model=haiku -Dtest='CognitiveTckBridgeTest#runs'

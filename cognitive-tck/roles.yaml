@@ -1,0 +1,9 @@
+# Which model runs which operation in a run of the kit. Give this file (or a copy of it for one run) to the
+# command `run` in place of a model name; see README.md, Running.
+#   default  the model of every role not named under roles
+#   roles    role to model. One role exists today:
+#              character  the model that is sent the system prompt and the situation and writes the passage
+# In the emergent arm the engine's own model seams are filled by scripted stand-ins today; a run records that as
+# "engine: scripted". When a model first writes stored state, that seam becomes a role here.
+default: haiku
+roles: {}

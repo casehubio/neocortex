@@ -3,6 +3,7 @@ package io.casehub.neocortex.cognition.longitudinal.realmodel;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.casehub.neocortex.cognition.flow.motive.NeedsProbeScript.Day;
 import io.casehub.neocortex.cognition.longitudinal.Report;
+import io.casehub.neocortex.cognitive.tck.RealModel;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
