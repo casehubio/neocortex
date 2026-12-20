@@ -1,0 +1,46 @@
+# Findings
+
+What has been shown and can be built on. The counterpart of `DEAD-ENDS.md`. All are our own experiments on one
+model (`claude-haiku-5-5`) unless said otherwise: they show what this model does, not how people differ. Numbers
+and predictions are in the protocol sections given; ids are rows of `../proof-matrix.yaml`. Add a line when a row
+ends as shown.
+
+## About the model, briefed
+
+- **Three plain sentences are enough.** Who the other person is to the character, what has happened lately, and
+  how the character feels about it: W turns to mara 20 of 20 when company is unmet and 0 of 20 when met (GB-002,
+  47.4). The longer first brief does the same (GB-001, 46.4), and every form with one part removed still gets
+  10 of 10 (46.6).
+- **A promised job is done.** 20 against 0 (GB-004, 47.4).
+- **A bare want with nothing in the way is put off.** Told W wants to know what is in the ledger, the model has W
+  open it 4 of 20; in 16 W looks at it and waits (GB-003, 47.4; row T1, unclear). The briefs that pass all say
+  what waiting costs the character. This is the patience trait in its plainest form and the first open question.
+
+## About the engine's prompt
+
+- **It lacks things; it does not drown them.** The engine's own prompt gets 0 against 0 (row B2, 40.5); the same
+  prompt with the three sentences added gets 20 against 0 (row P0, 47.4). So the work is to have the engine say
+  those three things from what it holds, not to cut the prompt down.
+- **The stored need does decide a one-word choice of act** when a known person is at hand, in two scenes (rows
+  A1, A2), and stored curiosity raises the curious act (row A3).
+- **Given the act, the passage carries it out** (row B1). Choice first, prose second, works.
+- **What a goal is about comes from memory, not from the printed level** (row C1).
+
+## About mechanical selection
+
+- **The engine's own goal priorities order the wants the right way**: company above curiosity when unmet, below
+  when met (row E2, 44.6, scripted).
+- **A rule over those priorities picks talk when unmet and the curious act when met, and does not pick one act
+  for ever** over eight occasions (rows E3, E4, 44.6, scripted). It works only on values already produced; where
+  the value is wrong (any exchange counts as company had in full; nothing lowers curiosity) it repeats (row E6).
+
+## Lessons that follow
+
+1. The stored state acts on which act is chosen, not on what the prose contains. Content comes from memory.
+2. Ask what the character does before asking for prose.
+3. A need shows most clearly when it competes with another want.
+4. A need for company is about people on record.
+5. State said in words works better than bare numbers.
+6. A question about a character is put to a model with that character's state in front of it, after the event,
+   about one thing, in plain words.
+7. A brief that passes says what waiting costs the character.

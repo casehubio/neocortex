@@ -133,6 +133,25 @@ class ProofMatrixTest {
         assertThat(missing).as("rows not shown or measure failed that docs/research/cognitive-tck/DEAD-ENDS.md does not name").isEmpty();
     }
 
+    /** Work that is ready is on the project's list, and the orientation page names every file a reader is sent to. */
+    @Test
+    void everyReadyRowIsOnTheTodoListAndTheOrientationNamesTheFiles() throws IOException {
+        var dir = root.resolve("docs/research/cognitive-tck");
+        String todo = Files.readString(dir.resolve("TODO.md"), StandardCharsets.UTF_8);
+        var missing = new ArrayList<String>();
+        for (var r : rows) {
+            if (Set.of("ready", "in progress").contains(s(r, "status")) && !todo.contains("[" + s(r, "id") + "]")) {
+                missing.add(s(r, "id"));
+            }
+        }
+        assertThat(missing).as("matrix rows ready or in progress that docs/research/cognitive-tck/TODO.md does not list as [id]").isEmpty();
+        String orientation = Files.readString(dir.resolve("ORIENTATION.md"), StandardCharsets.UTF_8);
+        try (var files = Files.list(dir)) {
+            var unnamed = files.map(f -> f.getFileName().toString()).filter(f -> f.endsWith(".md") && !orientation.contains("`" + f + "`")).toList();
+            assertThat(unnamed).as("markdown files in the cognitive TCK that ORIENTATION.md does not name").isEmpty();
+        }
+    }
+
     static String view() {
         var sb = new StringBuilder("# Proof matrix: needs and goals\n\n")
                 .append("Generated from `").append(MATRIX).append("` by `ProofMatrixTest` (`-Dmatrix.write=true`). Do not edit by hand.\n")

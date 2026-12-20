@@ -1,0 +1,62 @@
+# Orientation
+
+Read this first. It is one page and says what this project is, where everything is, and what to do in a session.
+
+## What the project is
+
+One question: **can a character's needs and goals, held by the cognitive engine, decide what a language model has
+the character do, with no briefing?** The cognitive TCK is how the question is answered, one small situation at a
+time. Each situation (an entry, `GB-nnn.yaml`) has a golden brief: a hand-written prompt, with no engine, that
+proves a model can handle the situation when told what it needs to know. The engine then has to reach the same
+mark by itself. Where a model fails even when briefed, that is a limit of the model, and worth recording as such.
+
+Tracked in issues #1255 and #1411. Everything a session learns goes into this folder, so the next session starts
+from it and not from memory.
+
+## Read, in this order
+
+| # | File | What it gives you |
+|---|------|-------------------|
+| 1 | `ORIENTATION.md` | This page |
+| 2 | `TODO.md` | What to do next, in order, and what is waiting on what |
+| 3 | `NOTES.md` (last note) | What the last phase found and what it means |
+| 4 | `COGNITIVE-TCK.md` | Which entries pass, briefed and emergent, on which model (generated) |
+| 5 | `FINDINGS.md` | What has been shown and can be built on |
+| 6 | `DEAD-ENDS.md` | What was tried and did not work, and what to do instead |
+| 7 | `README.md` | The rules: what an entry is, levels, how to add one, how to run, what a paper needs |
+
+Reference, when needed: `GB-*.yaml` (entries), `characters/` (who the people are: personality and memories),
+`results.yaml` (every run), `data/` (raw replies).
+
+## Still outside this folder
+
+The project is being drawn into this folder. These are still elsewhere and are pointed to, not copied:
+
+| What | Where |
+|------|-------|
+| Every small claim, with status and numbers | `../proof-matrix.yaml`, view `../PROOF-MATRIX.md` |
+| The protocol: predictions written before each run, and results (sections 1 to 47) | `../2026-12-13-motive-system-protocol.md` |
+| Status of the wider needs-and-goals work | `../STATUS.md` |
+| What was actually seen of each cited source | `../2026-11-29-citation-audit.md`, `../2026-12-12-citation-audit-2.md` |
+| Provenance labels and the rule for them | `../provenance-register.yaml`, `CLAUDE.md` at the repository root |
+| The tests that run and check all this | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/` (`realmodel/CognitiveTckTest`, `ProofMatrixTest`, `ResearchStatusTest`) |
+
+## A session, start to finish
+
+1. Read the files above. Take the first open item in `TODO.md`.
+2. If it needs model calls: write the prediction in the protocol, commit and push it, then ask the owner once,
+   stating the number of calls. No calls without that go-ahead.
+3. Do that one item. Small: one entry, 20 per form.
+4. Record: the result in `results.yaml` and the matrix, a failed row in `DEAD-ENDS.md`, something that held in
+   `FINDINGS.md`, and tick or reorder `TODO.md`. At the end of a phase add a note to `NOTES.md`.
+5. Run the checks (`README.md`, Running), commit and push.
+
+## Three things that are settled
+
+- **Division of work.** Only a model reviews a situation, with the character's state in front of it. What it
+  concludes is stored. Mechanical code retrieves, orders and computes over stored values (probabilities, Bayesian
+  networks); it never reads a situation itself. Category keywords do not work.
+- **Two kinds of character, never mixed.** Briefed (golden briefs) and emergent (the engine's own prompt). Nothing
+  from a brief is copied into an emergent prompt; emergent text describes and never instructs.
+- **Evidence.** Predictions before runs, exact n, the model named, nothing called validated. Nothing about minds
+  or brains from memory: cite only what was read, and say whether abstract or full text.

@@ -5,7 +5,7 @@ handle. Every entry carries a **golden brief**, a prompt written by hand with no
 does two jobs. It proves a language model is able to handle the situation at all when it is told what it needs to
 know; and it sets the mark the cognitive engine has to reach by itself, with no briefing.
 
-This directory is a working document that spans sessions. If you are a model or a person picking the work up, read
+**New here? Read `ORIENTATION.md` first, then `TODO.md`.** This directory is a working document that spans sessions. If you are a model or a person picking the work up, read
 this file, then `NOTES.md` (the last note says where things stand and what to do next), then `COGNITIVE-TCK.md`
 (what passes on which model). Do the next step in the last note. Do not start anything the notes do not lead to
 without saying why in a new note.
@@ -57,6 +57,9 @@ The kit answers two questions, entry by entry and model by model:
 | `characters/*.yaml` | The people: who they are, their make-up, what they remember, whom they know. Entries name their characters, so a run can be reproduced and a character reused in other situations |
 | `results.yaml` | One row per entry, arm (briefed or emergent) and model, with counts, date, protocol section and data file |
 | `COGNITIVE-TCK.md` | The table, generated from the above. Never edited by hand |
+| `ORIENTATION.md` | One page: what the project is, where everything is, how a session goes. Read first |
+| `TODO.md` | The work list across sessions, in order |
+| `FINDINGS.md` | What has been shown and can be built on |
 | `DEAD-ENDS.md` | What was tried and did not work, why, and what to do instead |
 | `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
 | `data/` | Every reply of every run made through the kit's runner |
