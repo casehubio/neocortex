@@ -1,6 +1,6 @@
 # Needs and goals in the cognitive pipeline: where the work stands
 
-Last revised: 2026-12-20. Covers the motive protocol through section 45.
+Last revised: 2026-12-20. Covers the motive protocol through section 46.
 
 **This file is replaced, not added to.** When a result changes what is below, rewrite the part it changes
 and move the date. It holds no history: the history is in the protocol and the diary. It may not grow past
@@ -72,7 +72,11 @@ E4) and fails when the model gives the tags (E1, E5); an act that does not meet 
 The tagging failed for want of context. The owner's rule: any analysis is made in the character's context,
 in plain words, never by category keywords. Section 45 asked for the judgement after the act instead (E7): not shown, because
 the passages did not show the want met; a control with passages that do is next (E9), with a census of
-where the pipeline reads a situation mechanically (M1). The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
+where the pipeline reads a situation mechanically (M1).
+
+The owner's method, taken up in section 46: a golden brief. A hand-written prompt, no pipeline, revised until
+the behaviour appears. It shows what the right text can do and what the pipeline must come to say on its own
+(row B5). It is briefed and stays a reference: nothing from it goes into an emergent prompt. The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
 as a decision (F2) and the passage form with a larger model (B3), each in its own protocol section. Each
 real-model run needs the owner's go-ahead with the call count stated, and its predictions committed first.
 

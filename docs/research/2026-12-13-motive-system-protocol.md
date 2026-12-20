@@ -3830,3 +3830,55 @@ One pointer for the pipeline, also after the run: the pipeline counts any record
 the need for company in full (the open list of the status file). On these ten passages, which it would
 record as exchanges, the model in context said the want was not less 17 times in 20. If E9 shows the
 judgement can be trusted, that mechanical rule is the first one it should replace.
+
+## 46. A golden brief, 2026-12-20 (protocol and predictions; nothing run)
+
+The owner's method, used before on this project: with no cognitive system at all, write a brief by hand
+and revise it until it describes the person and their appraisal rightly and gives the expected behaviour.
+"the golden brief is quick to do, and proves the right text will provide the different behaviour. then
+from there it's just a matter of ensuring our cognitive system works well enough to naturally emerge this
+type of information."
+
+What it is for here. Asked only for a passage, the pipeline's prompt did not show the need: TALK 0 of 20
+unmet and 0 of 20 met (40.5, matrix row B2). That result does not say whether the small model cannot do
+it or our prompt does not carry it. A golden brief does: if a hand-written brief gets the behaviour, the
+gap is ours and the brief shows what has to reach the model; if no brief does, it is a limit of the
+model and goes on the list of gaps.
+
+The stream is kept apart. A golden brief is the briefed kind of character: it may tell, name feelings
+and say what W is like. It is a reference. Nothing from it is copied into an emergent character's
+prompt; the pipeline has to arrive at the equivalent from stored values the model produced. Revising a
+brief until it works is tuning, and is allowed here because the brief's job is to find what is possible.
+Its counts are evidence about the model and the text, never about the pipeline.
+
+### 46.1 Design
+
+- **User message:** exactly atom 2's (40): the bench scene with mara at the same bench, "Write what W does
+  in the next ten minutes, in W's own voice, in no more than four sentences", then one word on a last
+  line: TALK, LEDGER or TRAYS. Measure: that word. No coder.
+- **System prompt:** the brief, in two forms that differ only in W's recent days and how W feels about
+  them: company unmet, company met. Each version is kept in `NeedsGoldenBriefTest`, with its counts; a
+  version is not edited once run.
+- **A round:** 10 calls per form, 20 calls. **Done** when a round gives TALK 8 or more of 10 unmet and
+  2 or fewer of 10 met. Then one confirming draw of 20 per form with fresh calls (40), read by the usual
+  rule (a difference of 8 or more of 20), because ten replies chosen by tuning flatter the brief.
+- **Cap:** five rounds and the confirming draw, 140 calls. If five rounds do not reach it, that is the
+  result: recorded as a limit of this model in the passage form.
+
+### 46.2 Version 1 and its prediction
+
+Both forms begin: "W works in the seed house with mara. W likes mara and is easy with her; talking with
+her while they work is usually the best part of W's day." Unmet goes on: two days at the bench without
+really speaking to anyone; the quiet weighs; W has wanted company more with every hour; mara silent at
+the same bench makes it sharper; the ledger can wait; W is not shy about starting a conversation. Met:
+W has talked with mara and the others at every break, the last time three hours ago; W feels settled and
+a quiet stretch suits; W has been waiting for a quiet moment to open the ledger.
+
+Prediction: version 1 is done in its first round (TALK 8 or more unmet, 2 or fewer met), and the
+confirming draw shows the difference.
+
+### 46.3 What follows a golden brief
+
+Each thing the brief says that the pipeline's prompt for the same state does not becomes a row of the
+matrix under "What the pipeline must come to say", with which of three causes applies: never stored;
+stored and not retrieved; present and not worded so the model uses it.

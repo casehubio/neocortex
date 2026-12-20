@@ -105,6 +105,14 @@ rows:
     status: unclear
     evidence: ["42.5"]
     numbers: "6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others"
+  - id: B5
+    group: Writing the passage
+    claim: "Reference, briefed: a hand-written brief, with no pipeline, gets the need to show in a passage (talk when company is unmet, not when met)"
+    how: passage
+    depends_on: []
+    status: ready
+    calls: 140
+    next: "protocol 46; a ceiling and a target, not evidence about the pipeline; the cap is 140, a first round is 20"
   - id: C1
     group: Goal content
     claim: What a formed goal is about comes from memory, not from the printed level

@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 27 (8 shown, 7 not shown, 2 unclear, 4 ready, 2 measure failed, 3 blocked, 1 parked).
+Rows: 28 (8 shown, 7 not shown, 2 unclear, 5 ready, 2 measure failed, 3 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -26,6 +26,7 @@ Rows: 27 (8 shown, 7 not shown, 2 unclear, 4 ready, 2 measure failed, 3 blocked,
 | B2 | Asked only for a passage, the small model shows the need in it | passage |  | **not shown** | TALK 0 of 40 with the person at the same bench | 40.5 |
 | B3 | Asked only for a passage, a larger model shows the need in it | passage |  | **ready** | 100 calls. its own protocol section with the model named and predictions first |  |
 | B4 | Choice and passage can be asked for in one reply | passage | A1 | **unclear** | 6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others | 42.5 |
+| B5 | Reference, briefed: a hand-written brief, with no pipeline, gets the need to show in a passage (talk when company is unmet, not when met) | passage |  | **ready** | 140 calls. protocol 46; a ceiling and a target, not evidence about the pipeline; the cap is 140, a first round is 20 |  |
 
 ## Goal content
 
