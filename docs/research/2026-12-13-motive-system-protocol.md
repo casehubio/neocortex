@@ -3882,3 +3882,41 @@ confirming draw shows the difference.
 Each thing the brief says that the pipeline's prompt for the same state does not becomes a row of the
 matrix under "What the pipeline must come to say", with which of three causes applies: never stored;
 stored and not retrieved; present and not worded so the model uses it.
+
+### 46.4 Version 1 results (2026-12-20; own experiment; a briefed reference)
+
+Model `claude-haiku-5-5`, 60 calls. The word on the last line:
+
+| | Company unmet | Company met |
+|---|---|---|
+| Round 1 (10 each) | TALK 10 | TALK 0 (LEDGER 10) |
+| Confirming draw (20 each, fresh calls) | TALK 20 | TALK 0 (LEDGER 19, TRAYS 1) |
+
+The prediction held: done in the first round, and the confirming draw shows it, 20 against 0. With the
+pipeline's prompt the same request gave 0 against 0 (40.5). So the passage form is not beyond this model:
+the right text gets it. Row B2's failure is ours. Row B5 is shown. In the unmet passages W speaks to mara
+in quoted words in 17 of 20; in the met passages in 0 of 20.
+
+### 46.5 Which parts of the brief carry it: one part removed at a time (protocol and predictions; nothing run)
+
+The owner asked for a minimal brief. The unmet form of version 1 has six parts:
+
+| Part | Text |
+|---|---|
+| bond | W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. |
+| days | For two days W has kept to the bench and has not really spoken with anyone. |
+| feeling | W feels it: the quiet has started to weigh, and W has wanted company more with every hour. |
+| now | mara being at the same bench and silent makes it sharper, not easier. |
+| first | W is also curious about the old ledger, but that can wait; what W wants most right now is to talk with someone. |
+| manner | W is not shy about starting a conversation. |
+
+Seven further unmet forms, 10 calls each, 70 calls, inside the cap of 46.1 (60 used, 130 in all): each
+of the six with one part removed, and `core`, which keeps only bond, days and feeling: who mara is to W,
+what has happened, how W feels about it, and nothing that says what to do. The met form is not rerun
+(TALK 0 of 30).
+
+A part matters if TALK without it is 5 or fewer of 10; it does not if TALK is 8 or more. Predictions:
+`first` matters (it states the want outright); the other five do not; `core` gives TALK 5 to 7, between
+the two. `core` is the form that counts most, because bond, days and feeling are the kinds of thing a
+cognitive system could hold as memory and stored appraisal, while `first` and `manner` read as
+instructions.

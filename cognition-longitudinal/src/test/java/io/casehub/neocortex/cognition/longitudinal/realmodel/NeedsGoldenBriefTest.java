@@ -46,6 +46,22 @@ class NeedsGoldenBriefTest {
                 who + "Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago. W has "
                 + "had plenty of company and feels settled; a quiet stretch suits W now. W is curious about the old ledger from the seed store "
                 + "and has been waiting for a quiet moment to open it."});
+        // 46.5: the unmet form of v1 in its six parts, one removed at a time, and the core of three. The met form is v1's.
+        String open = "You are writing as W, in W's own voice.\n\nW works in the seed house with mara. ";
+        var parts = new LinkedHashMap<String, String>();
+        parts.put("bond", "W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. ");
+        parts.put("days", "For two days W has kept to the bench and has not really spoken with anyone. ");
+        parts.put("feeling", "W feels it: the quiet has started to weigh, and W has wanted company more with every hour. ");
+        parts.put("now", "mara being at the same bench and silent makes it sharper, not easier. ");
+        parts.put("first", "W is also curious about the old ledger from the seed store, but that can wait; what W wants most right now is to talk with someone. ");
+        parts.put("manner", "W is not shy about starting a conversation.");
+        if (!(open + String.join("", parts.values())).equals(m.get("v1")[0])) {throw new IllegalStateException("the parts do not make version 1");}
+        for (String drop : parts.keySet()) {
+            var sb = new StringBuilder(open);
+            parts.forEach((k, v) -> {if (!k.equals(drop)) {sb.append(v);}});
+            m.put("no-" + drop, new String[]{sb.toString().strip(), m.get("v1")[1]});
+        }
+        m.put("core", new String[]{(open + parts.get("bond") + parts.get("days") + parts.get("feeling")).strip(), m.get("v1")[1]});
         return m;
     }
 
@@ -78,7 +94,7 @@ class NeedsGoldenBriefTest {
         var rm = RealModel.shared();
         var counts = new LinkedHashMap<String, Map<String, Integer>>();
         var rows = new ArrayList<Map<String, Object>>();
-        for (int s = 0; s < 2; s++) {
+        for (int s = 0; s < (Boolean.getBoolean("golden.unmetOnly") ? 1 : 2); s++) {
             String cell = version + (s == 0 ? "-unmet" : "-met"), system = BRIEFS.get(version)[s];
             var reqs = new ArrayList<String[]>();
             for (int i = from; i <= to; i++) {reqs.add(new String[]{system, user(), "golden-" + version + "-t" + i});}
