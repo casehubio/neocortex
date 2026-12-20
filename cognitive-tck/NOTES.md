@@ -88,3 +88,41 @@ is later than the newest note.
    are the owner's core concern and the first place the larger models may fail.
 3. The audit of briefs against the engine's constructs (owner's rule), before any new brief is written.
 4. The roles file, before a model writes any stored state.
+
+
+## 2026-12-20. The kit as its own module (no calls)
+
+**Found.** Nothing was run on a model.
+- The kit is the Maven module `cognitive-tck`. Its files and documents are at the module root; its code loads and
+  checks them, writes the table, and runs a cell with one command (`README.md`, Running). `run` calls nothing
+  until `-Drealmodel=true` is given: before that it says how many calls the run would make.
+- The emergent arm is built in the module through the engine's public builder (`Engine`, `EnginePrompt`). For
+  GB-001 and GB-002, both states, its prompt is character for character the one the first emergent runs were
+  built from (`CognitiveTckBridgeTest` in `cognition-longitudinal` compares them on every build).
+- One class of the engine could not be constructed by a host with no container, though the public builder takes
+  it (`DissonanceDetectionPhase`); its constructor is now public. Nothing else was missing.
+- The machine this was done on starts the JVM with no UTF-8 locale. Such a JVM writes "?" for every character of a
+  command-line argument that is not ASCII, and the system prompt goes to the model's command line as an argument.
+  The engine's prompt for GB-002 has 10 such characters in the unmet form and 11 in the met form, all the same
+  dash; the briefs, situations and requests of the four entries have none. Measured here with a two-line program
+  (a dash sent as an argument arrives as the byte 3f), not with a model.
+
+**Means.**
+- Briefed results are not touched by the last point: nothing in what they sent is outside ASCII, and the
+  situation goes by standard input as UTF-8.
+- For the emergent results (48.4) and the earlier runs that sent an engine prompt, the repository cannot say
+  whether the model received the dashes or "?" in their place: the data files keep the replies, not the bytes
+  sent, and the locale of those runs is not recorded. The counts stand for the prompt as it was received. Until
+  one run is repeated under a UTF-8 locale, a later emergent result must not be compared with them as if the
+  prompt were the same.
+- From now on a run cannot be altered this way without notice: the client refuses the call, the dry run says so,
+  and each data file records the SHA-256 of the prompts sent.
+- The emergent arm still starts from a scripted history and a neutral make-up, not from `characters/`. The
+  module made that visible in one place (`EnginePrompt`); it did not change it.
+
+**Next, in order.**
+1. Repeat GB-002 emergent on the three models under `LC_ALL=C.UTF-8`, prediction first: 120 calls, the owner's
+   go-ahead. Equal counts settle the question for this prompt; different counts mean the earlier engine-prompt
+   runs measured a slightly different text, to be said in the protocol.
+2. Then `TODO.md` as it stands: the engine seeded from `characters/` and the emergent arm for GB-003 and GB-004;
+   level 3 entries briefed; the audit of the briefs against the engine's constructs.

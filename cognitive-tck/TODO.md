@@ -7,25 +7,16 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 
 ## Next, in order
 
-- [ ] **The TCK as its own Maven module, `cognitive-tck`** (owner, 2026-12-20), no calls. So that the kit, its
-      code and its documents are one self-contained thing and no session rebuilds the runner. Design:
-      - *Contents of this folder move into the module*: entries, `characters/`, `results.yaml`, `data/`, and all the
-        documents (`ORIENTATION.md` at the module root). The proof matrix and protocol sections from 34 on follow.
-      - *Main code, not tests*: a loader for entries, characters and results; the table generator; the model client
-        (today `RealModel`, in the tests of `cognition-longitudinal`); the runner for a (entry, arm, model) cell;
-        the roles file (role to model). One command runs a cell and writes its data file and result row.
-      - *Briefed arm* needs nothing of the engine. *Emergent arm* goes through one interface, "build the engine's
-        prompt for this entry and form", whose implementation seeds the engine from `characters/` and the entry's
-        state. Today that is `NeedsProbeF.entry` for the company entries only, written against the longitudinal
-        harness; it has to be rewritten against the engine's public builder so the module depends on `cognition`
-        and not on another module's tests.
-      - *Checks* (`CognitiveTckTest`, the TCK half of `ProofMatrixTest`) move with it; `ResearchStatusTest`,
-        `CLAUDE.md` and `claude-md.yaml` point to the new paths.
-      - Do it in steps that each leave the build green: module and documents first, then loader and table, then
-        runner and model client, then the emergent interface.
+- [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
+      the module). A JVM started with no UTF-8 locale writes "?" for every character of a command-line argument that
+      is not ASCII; the system prompt is such an argument, and the engine's prompt has 10 or 11 dashes of that kind
+      (the briefs have none). The repository does not say under which locale the runs of 48.4 and the earlier engine
+      prompts were made. Write the prediction in the protocol, then run GB-002 emergent again on the three models
+      under `LC_ALL=C.UTF-8` and set it beside 48.4. Placed first by the session that found it, because every later
+      emergent run is compared with those; the owner may reorder.
 - [ ] **Emergent arm for GB-003 and GB-004**: seed the engine from `characters/` so briefed and emergent start
-      from the same person, add both entries to the runner's `EMERGENT` map, then run emergent on three models,
-      240 calls.
+      from the same person, give `EnginePrompt` a history for the states of both entries, then run emergent on
+      three models, 240 calls.
 - [ ] **Level 3 entries, briefed first on three models.** Two wants in conflict; a want just met by the last act
       (does the character stop?); an act done twice with nothing coming of it [F2]. The four entries so far are at
       the ceiling for sonnet and opus; these are where they may first fail. About 120 calls an entry.
@@ -36,13 +27,16 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       A sentence with no construct becomes a matrix row. Entries with results are not reworded: a brief brought
       into line is a new entry, run again.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
-      Until then the emergent arm runs only for GB-001 and GB-002.
-- [ ] **A roles file for the runner** (part of the module above), no calls. The cognitive modules have no one place that says which model
-      runs which operation: each is a seam the host fills (`SituationClassifier`, `AppraisalStrategy`,
-      `SalienceStrategy`, `ConsolidationSummariser`, `SignificanceExtractor`, `MindMapExtractor`,
-      `GraduationClassifier`, reflection, inception review; found by search 2026-12-20, not a full census). Test
-      scope: a small file per run, role to model, default one model for all; the runner hands each seam a client
-      for its role; every result row records the model per role. Needed before P1, when a second role first exists.
+      Until then the emergent arm runs only for GB-001 and GB-002, from a history scripted in `EnginePrompt` with a
+      neutral make-up.
+- [ ] **A model for each of the engine's seams**, no calls. The roles file exists (`roles.yaml`, `Roles`: role to
+      model, one model for all by default) and every row the runner writes records the model per role; one role
+      exists, `character`. What remains: the cognitive modules have no one place that says which model runs which
+      operation; each is a seam the host fills (`SituationClassifier`, `AppraisalStrategy`, `SalienceStrategy`,
+      `ConsolidationSummariser`, `SignificanceExtractor`, `MindMapExtractor`, `GraduationClassifier`, reflection,
+      inception review; found by search 2026-12-20, not a full census). In the emergent arm they are all filled by
+      `ScriptedSeams` and recorded as `engine: scripted`. The runner has to hand each seam a client for its role
+      in place of the stand-in. Needed before P1, when a second role first exists.
 - [ ] **The engine says who a known person is to the character** [P1], 40 calls. In words, from memories and a
       review a model wrote in context and the store kept. Measured by GB-002's emergent arm (today 0 against 0).
 - [ ] **The engine says what has happened lately with that person** [P2], 40 calls.
@@ -85,3 +79,10 @@ company had in full; nothing an act does lowers curiosity.
 - [x] 2026-12-20. `DEAD-ENDS.md`, `FINDINGS.md`, `ORIENTATION.md`, this file.
 - [x] 2026-12-20. Three models and a degree [B3], 440 calls (protocol 48.4, `NOTES.md` phase 3): emergent passes on
       sonnet and opus, 20 against 0; GB-003 briefed passes on both.
+- [x] 2026-12-20. The TCK as its own Maven module, `cognitive-tck`, no calls (`NOTES.md`, the module; `README.md`,
+      Files and Running). The kit's files and documents are at the module root. Main code: the loader (`Kit`), the
+      checks, the table generator, the model client (`RealModel`), the roles file, the runner for a cell and the
+      commands `check`, `table`, `prompt` and `run`; one command runs a cell and writes its data file and result
+      row. The emergent arm goes through `EmergentPrompt`; `EnginePrompt` builds it on the engine's public builder,
+      and for GB-001 and GB-002 it is the prompt of the first runs, character for character. The proof matrix and
+      the protocol are still in `docs/research` (the open item on drawing the rest in).
