@@ -82,7 +82,7 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | What a host must call (per tick, exchanges, experiences, consolidation, social, inner life) and switches | `docs/guides/consumer-guide.md` | §What a host must call |
 | Pipeline flow harness (scripted, both factory and builder paths, ~2 s) | `cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java` | — |
 | Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked | `docs/research/STATUS.md` | — |
-| Golden-brief kit (hand-written briefs as targets for emergent behaviour; instructions, levels, characters, notes between phases) | `docs/research/golden-briefs/README.md` | — |
+| Cognitive TCK (situations by level, each with a golden brief; briefed and emergent results by model; instructions, characters, notes between phases) | `docs/research/cognitive-tck/README.md` | — |
 | Provenance register (label and sources for every personality derivation term) | `docs/research/provenance-register.yaml` | — |
 | Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md` | — |
 | Agent save/restore/fork | `docs/guides/consumer-guide.md` | §Saving and restoring an agent |

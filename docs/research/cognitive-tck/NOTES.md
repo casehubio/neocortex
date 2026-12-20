@@ -1,7 +1,7 @@
 # Notes between phases
 
 One dated note at the end of each phase, newest last. Each has three parts: found, means, next. Keep a note short;
-the detail is in the protocol section it names. `GoldenBriefTckTest` fails when the newest result in `results.yaml`
+the detail is in the protocol section it names. `CognitiveTckTest` fails when the newest result in `results.yaml`
 is later than the newest note.
 
 ## 2026-12-20. Phase 1: the first golden brief (protocol 46)

@@ -1,4 +1,4 @@
-# Results of the golden-brief TCK. One row per entry, arm and model. Source for GOLDEN-BRIEFS.md (generated).
+# Results of the golden-brief TCK. One row per entry, arm and model. Source for COGNITIVE-TCK.md (generated).
 #   arm: briefed   the hand-written brief as the system prompt: can this model do it at all when told?
 #        emergent  the cognitive system's own prompt for the same states, no briefing: does it come out by itself?
 #   verdict: pass (a difference of 8 or more of 20) | fail (3 or fewer) | unclear (between)

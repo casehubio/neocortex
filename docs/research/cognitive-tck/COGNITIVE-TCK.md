@@ -1,6 +1,6 @@
-# Golden briefs: what passes, by model
+# The cognitive TCK: what passes, by model
 
-Generated from the entries and `results.yaml` in this directory by `GoldenBriefTckTest` (`-Dtck.write=true`). Do not edit by hand.
+Generated from the entries and `results.yaml` in this directory by `CognitiveTckTest` (`-Dtck.write=true`). Do not edit by hand.
 Briefed: the hand-written brief is the system prompt. Emergent: the cognitive system's own prompt, no briefing.
 A cell is the count of the expected word in the form where it should be more against the form where it should be less, of n per form.
 

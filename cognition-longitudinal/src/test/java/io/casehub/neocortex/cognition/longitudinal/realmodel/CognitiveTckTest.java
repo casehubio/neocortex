@@ -24,21 +24,21 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * The golden-brief kit ({@code docs/research/golden-briefs/}): one entry per situation, each a hand-written brief in
+ * The cognitive TCK ({@code docs/research/cognitive-tck/}): one entry per situation, each a hand-written brief in
  * two forms. Briefed, an entry shows whether a model can do the thing when told; emergent, whether the cognitive
  * system's own prompt gets there with no briefing. See the README in that directory.
  *
  * <p><b>What fails the build</b> (no model calls): an entry without its fields, with other than two forms, or whose
  * {@code expect} names a word or form it does not have; a result naming an entry, protocol section or data file that
- * does not exist, or with a verdict that does not follow from its counts; {@code GOLDEN-BRIEFS.md} differing from the
+ * does not exist, or with a verdict that does not follow from its counts; {@code COGNITIVE-TCK.md} differing from the
  * table generated from the entries and results ({@code -Dtck.write=true} writes it).
  *
  * <p>{@link #runs} makes real-model calls: {@code -Dtck.entry}, {@code -Dtck.arm} (briefed or emergent),
  * {@code -Drealmodel.model} for the model, 20 calls per form.
  */
-class GoldenBriefTckTest {
+class CognitiveTckTest {
 
-    static final String DIR = "docs/research/golden-briefs";
+    static final String DIR = "docs/research/cognitive-tck";
     static final int N = 20;
 
     /** The cognitive system's own system prompts for an entry's two forms, in the order of its {@code forms}. */
@@ -177,8 +177,8 @@ class GoldenBriefTckTest {
 
     static String view() {
         var models = results.stream().map(r -> s(r, "model")).distinct().sorted().toList();
-        var sb = new StringBuilder("# Golden briefs: what passes, by model\n\n")
-                .append("Generated from the entries and `results.yaml` in this directory by `GoldenBriefTckTest` (`-Dtck.write=true`). Do not edit by hand.\n")
+        var sb = new StringBuilder("# The cognitive TCK: what passes, by model\n\n")
+                .append("Generated from the entries and `results.yaml` in this directory by `CognitiveTckTest` (`-Dtck.write=true`). Do not edit by hand.\n")
                 .append("Briefed: the hand-written brief is the system prompt. Emergent: the cognitive system's own prompt, no briefing.\n")
                 .append("A cell is the count of the expected word in the form where it should be more against the form where it should be less, of n per form.\n\n")
                 .append("| Entry | Level | Situation | Stresses | Personality |");
@@ -201,9 +201,9 @@ class GoldenBriefTckTest {
 
     @Test
     void theReadableTableMatchesTheKit() throws IOException {
-        Path view = root.resolve(DIR).resolve("GOLDEN-BRIEFS.md");
+        Path view = root.resolve(DIR).resolve("COGNITIVE-TCK.md");
         if (Boolean.getBoolean("tck.write")) {Files.writeString(view, view(), StandardCharsets.UTF_8);}
-        assertThat(Files.exists(view)).as("GOLDEN-BRIEFS.md exists (write it with -Dtck.write=true)").isTrue();
+        assertThat(Files.exists(view)).as("COGNITIVE-TCK.md exists (write it with -Dtck.write=true)").isTrue();
         assertThat(Files.readString(view, StandardCharsets.UTF_8)).isEqualTo(view());
     }
 

@@ -46,8 +46,8 @@ documentation_index:
 - topic: Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked
   document: docs/research/STATUS.md
   section: —
-- topic: Golden-brief kit (hand-written briefs as targets for emergent behaviour; instructions, levels, characters, notes between phases)
-  document: docs/research/golden-briefs/README.md
+- topic: Cognitive TCK (situations by level, each with a golden brief; briefed and emergent results by model; instructions, characters, notes between phases)
+  document: docs/research/cognitive-tck/README.md
   section: —
 - topic: Provenance register (label and sources for every personality derivation term)
   document: docs/research/provenance-register.yaml

@@ -3974,14 +3974,14 @@ which LLMS and what level, can support what golden briefed TCK. from there you c
 system to wee which of the TCK entries it can pass with emergent behaviour." And: "I have found with
 LLMS. unless we have this structured approach, we go in circles."
 
-It is `docs/research/golden-briefs/`: one file per entry, `results.yaml`, a generated table
-`GOLDEN-BRIEFS.md`, and `GoldenBriefTckTest`, which checks the kit on every build and runs an entry,
+It is `docs/research/cognitive-tck/`: one file per entry, `results.yaml`, a generated table
+`COGNITIVE-TCK.md`, and `CognitiveTckTest`, which checks the kit on every build and runs an entry,
 briefed or emergent, on a named model. GB-001 is version 1 above, with two results: briefed pass
 (20 against 0, 46.4), emergent fail (0 against 0, 40.5).
 
 ## 47. The kit's second phase: level 1, the core, and a diagnosis, 2026-12-20 (protocol and predictions; nothing run)
 
-Three steps from the note that closed phase 1 (`docs/research/golden-briefs/NOTES.md`), 160 calls, model
+Three steps from the note that closed phase 1 (`docs/research/cognitive-tck/NOTES.md`), 160 calls, model
 `claude-haiku-5-5`, 20 per form. Each brief here is run as first written, with no tuning round; if one
 fails, it is recorded as failed and a revised brief is a new entry and a new go-ahead.
 

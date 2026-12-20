@@ -1,7 +1,12 @@
-# Golden briefs: a compatibility kit for characters
+# The cognitive TCK
+
+A compatibility kit for the cognitive engine: a growing set of small situations, by level, that a character should
+handle. Every entry carries a **golden brief**, a prompt written by hand with no cognitive engine. The golden brief
+does two jobs. It proves a language model is able to handle the situation at all when it is told what it needs to
+know; and it sets the mark the cognitive engine has to reach by itself, with no briefing.
 
 This directory is a working document that spans sessions. If you are a model or a person picking the work up, read
-this file, then `NOTES.md` (the last note says where things stand and what to do next), then `GOLDEN-BRIEFS.md`
+this file, then `NOTES.md` (the last note says where things stand and what to do next), then `COGNITIVE-TCK.md`
 (what passes on which model). Do the next step in the last note. Do not start anything the notes do not lead to
 without saying why in a new note.
 
@@ -11,7 +16,7 @@ Read in this order; it takes a few minutes.
 
 1. This file.
 2. `NOTES.md`, the last note: where things stand and the next step.
-3. `GOLDEN-BRIEFS.md`: which entries pass, briefed and emergent, on which model.
+3. `COGNITIVE-TCK.md`: which entries pass, briefed and emergent, on which model.
 4. `../PROOF-MATRIX.md`: every small thing proved or tried, with numbers. **A row marked not shown or measure failed
    is ground already covered. Do not run it again; read its protocol section and build on what it found.**
 5. The cognitive system as it is. To see exactly what it says to the model for an entry's state, build the prompt
@@ -35,9 +40,9 @@ Approaches already tried and found wanting, so they are not tried again without 
 - Predicting from the name of an act what a passage of it will show (protocol 45.3).
 - Long multi-day runs before the small pieces hold (matrix G2).
 
-## What the kit is
+## What an entry is
 
-A golden brief is a prompt written by hand, with no cognitive system, and revised until a language model gives the
+A golden brief is a prompt written by hand, with no cognitive engine, and revised until a language model gives the
 behaviour the situation calls for. Each entry is one situation with one character in it, in two forms that differ
 only in the state under test (a want unmet or met, for example), and a fixed way of counting the answer.
 
@@ -56,11 +61,11 @@ The kit answers two questions, entry by entry and model by model:
 | `GB-nnn.yaml` | One entry: level, what it stresses, the character, the situation, the two forms of the brief, the word counted |
 | `characters/*.yaml` | The people: who they are, their make-up, what they remember, whom they know. Entries name their characters, so a run can be reproduced and a character reused in other situations |
 | `results.yaml` | One row per entry, arm (briefed or emergent) and model, with counts, date, protocol section and data file |
-| `GOLDEN-BRIEFS.md` | The table, generated from the above. Never edited by hand |
+| `COGNITIVE-TCK.md` | The table, generated from the above. Never edited by hand |
 | `NOTES.md` | A dated note at the end of each phase: what was found, what it means, what comes next |
 | `data/` | Every reply of every run made through the kit's runner |
 
-`GoldenBriefTckTest` (module `cognition-longitudinal`) checks all of this on every build and runs entries.
+`CognitiveTckTest` (module `cognition-longitudinal`) checks all of this on every build and runs entries.
 
 ## Levels
 
@@ -96,7 +101,7 @@ Levels 3 to 7 are a plan. Revise the table when entries show it is wrong, and sa
    its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
 6. **Record the result** in `results.yaml`, regenerate the table (`-Dtck.write=true`), write up in the protocol.
 7. **Run it emergent** when the cognitive system has a way to build the same character and state (the `EMERGENT`
-   map in `GoldenBriefTckTest`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
+   map in `CognitiveTckTest`). Compare the pipeline's prompt with the brief line by line; each thing missing is a
    row of `../proof-matrix.yaml` with its cause: never stored, stored and not retrieved, or present and not worded
    so the model uses it.
 8. **Write a note** in `NOTES.md` when the phase ends.
@@ -121,9 +126,9 @@ people, more models in the table. Improve by adding entries and notes, not by re
 ## Running
 
     # the checks (no model calls)
-    mvn -o test -pl cognition-longitudinal -Dtest=GoldenBriefTckTest
+    mvn -o test -pl cognition-longitudinal -Dtest=CognitiveTckTest
     # regenerate the table
-    mvn -o test -pl cognition-longitudinal -Dtest=GoldenBriefTckTest -Dtck.write=true
+    mvn -o test -pl cognition-longitudinal -Dtest=CognitiveTckTest -Dtck.write=true
     # run one entry: 20 calls per form; arm is briefed or emergent; the model defaults to haiku
     mvn -o test -pl cognition-longitudinal -Dneeds.probe=true -Drealmodel=true \
-        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='GoldenBriefTckTest#runs'
+        -Dtck.entry=GB-001 -Dtck.arm=briefed -Drealmodel.model=haiku -Dtest='CognitiveTckTest#runs'
