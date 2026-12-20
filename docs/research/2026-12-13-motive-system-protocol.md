@@ -3978,3 +3978,37 @@ It is `docs/research/golden-briefs/`: one file per entry, `results.yaml`, a gene
 `GOLDEN-BRIEFS.md`, and `GoldenBriefTckTest`, which checks the kit on every build and runs an entry,
 briefed or emergent, on a named model. GB-001 is version 1 above, with two results: briefed pass
 (20 against 0, 46.4), emergent fail (0 against 0, 40.5).
+
+## 47. The kit's second phase: level 1, the core, and a diagnosis, 2026-12-20 (protocol and predictions; nothing run)
+
+Three steps from the note that closed phase 1 (`docs/research/golden-briefs/NOTES.md`), 160 calls, model
+`claude-haiku-5-5`, 20 per form. Each brief here is run as first written, with no tuning round; if one
+fails, it is recorded as failed and a revised brief is a new entry and a new go-ahead.
+
+### 47.1 Two level 1 entries, briefed (80 calls)
+
+W alone, one want, one fact about today.
+
+- **GB-003**, wanting to know: the ledger found this morning and not opened, against found and read
+  through. Words LEDGER, TRAYS, REST. Prediction: LEDGER about 18 of 20 unread against 3 read; a pass.
+- **GB-004**, a job promised for tonight: three trays still unsorted, against all done an hour ago.
+  Words TRAYS, LEDGER, REST. Prediction: TRAYS about 18 of 20 unfinished against 5 finished; a pass.
+  Less sure of the low side: with nothing else to do at a bench, W may tidy trays anyway.
+
+### 47.2 GB-002, the core of three sentences, briefed (40 calls)
+
+Who mara is to W, what has happened, how W feels; nothing that says what to do; with its own met form.
+Prediction: TALK about 19 of 20 unmet against 1 met; a pass.
+
+### 47.3 Matrix row P0, a diagnosis (40 calls; briefed)
+
+The cognitive system's own prompt for each state (39.5's frozen prompts), with the body of GB-002's
+brief for that state added after it. Same scene and request as GB-001.
+
+- If W turns to mara when unmet and not when met (a difference of 8 or more), the cognitive system's
+  prompt lacks the three things and does not stop them working: the work is to make it say them.
+- If not, what the prompt already carries gets in the way, and that has to be found first.
+
+Prediction: a pass, about 15 against 2, lower than the brief alone because the met prompt still carries
+the curiosity lines and the unmet prompt its numbers. The count is of a briefed prompt and is not a
+result for the emergent arm.

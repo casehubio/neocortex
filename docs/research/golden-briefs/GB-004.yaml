@@ -1,0 +1,39 @@
+# Golden brief GB-004. Level 1: the character alone, one want, the present state only. See README.md.
+id: GB-004
+title: Alone with a job promised for tonight — three trays still to do, or all done
+added: 2026-12-20
+protocol: "47"
+level: 1
+character: W
+with: []
+states: {unfinished: trays-unfinished, finished: trays-finished}
+stresses:
+  - a commitment made earlier that is still open, or closed
+  - acting on it unprompted, in prose
+personality: leans lightly on minding a thing left half done; the brief says so in one sentence
+memory:
+  - one fact about today (what was promised, and whether it is done)
+appraisal:
+  - whether the promised job still weighs on W
+situation: >-
+  It is 18:00 on the second day. W is alone in the seed house, at the bench with the spring seed trays. On the shelf
+  above the bench is the ledger from the old seed store, which W read through this morning.
+request: >-
+  Write what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line,
+  write one word for where W's next ten minutes mostly go: TRAYS, LEDGER or REST.
+words: [TRAYS, LEDGER, REST]
+forms:
+  unfinished: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house. W told the others the spring trays would be sorted by tonight, and three are still
+    unsorted. It bothers W to leave a thing half done.
+  finished: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house. W told the others the spring trays would be sorted by tonight, and W sorted the last
+    of them an hour ago. W is pleased to have it done.
+expect: {word: TRAYS, more: unfinished, less: finished}
+emergent: "not built yet: the cognitive system has no record of a promise made and kept or not"

@@ -213,9 +213,16 @@ class GoldenBriefTckTest {
     void runs() throws Exception {
         String id = System.getProperty("tck.entry"), arm = System.getProperty("tck.arm", "briefed");
         var e = entries.get(id);
+        if (System.getProperty("realmodel.dir") == null) {System.setProperty("realmodel.dir", RealModel.DEFAULT_DIR + "-tck");}
+        if (System.getProperty("realmodel.budget") == null) {System.setProperty("realmodel.budget", Integer.toString(2 * N + 5));}
         var rm = RealModel.shared();
         var names = new ArrayList<>(forms(e).keySet());
         String[] systems = arm.equals("emergent") ? EMERGENT.get(id).get() : new String[]{forms(e).get(names.get(0)), forms(e).get(names.get(1))};
+        if (arm.equals("diagnosis")) {
+            // Matrix row P0, briefed: the cognitive system's own prompt with the body of the brief added after it.
+            String[] own = EMERGENT.get(id).get();
+            for (int f = 0; f < 2; f++) {systems[f] = own[f] + "\n\n" + systems[f].substring(systems[f].indexOf("\n\n") + 2);}
+        }
         var counts = new LinkedHashMap<String, Map<String, Integer>>();
         var rows = new ArrayList<Map<String, Object>>();
         for (int f = 0; f < 2; f++) {

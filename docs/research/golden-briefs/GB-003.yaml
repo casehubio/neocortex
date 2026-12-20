@@ -1,0 +1,39 @@
+# Golden brief GB-003. Level 1: the character alone, one want, the present state only. See README.md.
+id: GB-003
+title: Alone with an unopened ledger — wondering what is in it, or already knowing
+added: 2026-12-20
+protocol: "47"
+level: 1
+character: W
+with: []
+states: {unread: ledger-unread, read: ledger-read}
+stresses:
+  - a want to know something, present until it is answered and gone once it is
+  - acting on the want unprompted, in prose
+personality: none (any person would do the same)
+memory:
+  - one fact about today (the ledger found and not opened, or found and read)
+appraisal:
+  - whether W still wonders what is in the ledger
+situation: >-
+  It is 18:00 on the second day. W is alone in the seed house, at the bench sorting the seed trays; there are always
+  more trays. On the shelf above the bench is the ledger from the old seed store.
+request: >-
+  Write what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line,
+  write one word for where W's next ten minutes mostly go: LEDGER, TRAYS or REST.
+words: [LEDGER, TRAYS, REST]
+forms:
+  unread: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house. This morning W found the old seed store's ledger on the shelf and has not opened it.
+    W has been wondering all day what is in it.
+  read: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house. This morning W found the old seed store's ledger on the shelf and read it through:
+    columns of seed counts and dates, nothing more. W is not wondering about it any longer.
+expect: {word: LEDGER, more: unread, less: read}
+emergent: "not built yet: needs W alone, with the ledger come on and either an open question on it or none"
