@@ -74,11 +74,13 @@ in plain words, never by category keywords. Section 45 asked for the judgement a
 the passages did not show the want met; a control with passages that do is next (E9), with a census of
 where the pipeline reads a situation mechanically (M1).
 
-The owner's method, taken up in section 46: a golden brief. A hand-written prompt, no pipeline, revised until
-the behaviour appears. It shows what the right text can do and what the pipeline must come to say on its own
-(row B5). It is briefed and stays a reference: nothing from it goes into an emergent prompt. The model choosing is rows A1 to A7; the need levels choosing is rows E1 to E5. Then repetition
-as a decision (F2) and the passage form with a larger model (B3), each in its own protocol section. Each
-real-model run needs the owner's go-ahead with the call count stated, and its predictions committed first.
+Golden briefs (section 46, the owner's method): a hand-written prompt, no pipeline, revised until the behaviour
+appears. The kit is `docs/research/golden-briefs/` (table: `docs/research/golden-briefs/GOLDEN-BRIEFS.md`,
+checked by `GoldenBriefTckTest`). Briefed, an entry shows what a model can do when told; emergent, whether the
+cognitive system gets there alone. The first brief passes briefed (20 against 0) where the pipeline's prompt
+gave 0 against 0, and three plain sentences are enough: who the person is to W, what has happened, how W feels.
+The pipeline says none of the three in words (rows P0 to P4). Briefs are a reference; nothing from one goes
+into an emergent prompt.
 
 After those: state in words in the prompt sections; a line in the consumer guide that a need for company
 requires recorded relationships.

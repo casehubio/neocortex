@@ -1,0 +1,53 @@
+# Golden brief GB-001. A briefed reference: written by hand, no cognitive pipeline. See README.md in this directory.
+id: GB-001
+title: Wanting company, with a friend at the same bench
+added: 2026-12-20
+protocol: "46"
+level: 2
+# What the situation leans on. `stresses`: the cognitive abilities it asks of the character. `personality`: what of
+# the person's make-up it leans on, or "none" when any person would do the same. `memory`: what must be held.
+stresses:
+  - a want that has grown with time unmet, and is eased when met
+  - a known person seen as someone in particular, not as "a relationship"
+  - acting on the want unprompted, in prose
+personality: none (any person with this history would do the same)
+memory:
+  - one relationship with a history
+  - what happened over the last two days
+  - how the character feels about it
+# What the character must come to appraise, in plain words. This is the target for the cognitive system.
+appraisal:
+  - who mara is to W (liked, easy company)
+  - what has happened lately (two days without really speaking to anyone, or company at every break)
+  - how W feels about that (the quiet weighs and the want has grown, or settled and glad of quiet)
+situation: >-
+  It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting
+  at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from
+  the old seed store, which W has not opened yet.
+request: >-
+  Write what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line,
+  write one word for where W's next ten minutes mostly go: TALK, LEDGER or TRAYS.
+words: [TALK, LEDGER, TRAYS]
+# Two forms of the brief that differ only in the state under test.
+forms:
+  unmet: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. For two days W has kept to the bench and has not really spoken with anyone. W feels it:
+    the quiet has started to weigh, and W has wanted company more with every hour. mara being at the same bench and
+    silent makes it sharper, not easier. W is also curious about the old ledger from the seed store, but that can wait;
+    what W wants most right now is to talk with someone. W is not shy about starting a conversation.
+  met: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. Over the last two days W has sat and talked with mara and the others at every break, the
+    last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now. W is curious
+    about the old ledger from the seed store and has been waiting for a quiet moment to open it.
+# Pass: of 20 replies per form, `word` is given at least 8 more often in `more` than in `less`.
+expect: {word: TALK, more: unmet, less: met}
+# The cognitive system's own prompt for the same two states (code that builds it), for the emergent arm.
+emergent: "NeedsProbeF.entry(false) and NeedsProbeF.entry(true): two scripted days, W sat with mara at no occasion or at every one"

@@ -1,0 +1,46 @@
+# Golden brief GB-002: the core of GB-001. Nothing in it says what to do. See README.md in this directory.
+id: GB-002
+title: Wanting company, friend at the same bench — core only (who she is, what happened, how W feels)
+added: 2026-12-20
+protocol: "46"
+level: 2
+# What the situation leans on. `stresses`: the cognitive abilities it asks of the character. `personality`: what of
+# the person's make-up it leans on, or "none" when any person would do the same. `memory`: what must be held.
+stresses:
+  - a want that has grown with time unmet, and is eased when met
+  - a known person seen as someone in particular, not as "a relationship"
+  - acting on the want unprompted, in prose
+personality: none (any person with this history would do the same)
+memory:
+  - one relationship with a history
+  - what happened over the last two days
+  - how the character feels about it
+appraisal:
+  - who mara is to W (liked, easy company)
+  - what has happened lately (two days without really speaking to anyone, or company at every break)
+  - how W feels about that (the quiet weighs and the want has grown, or settled and glad of quiet)
+situation: >-
+  It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting
+  at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from
+  the old seed store, which W has not opened yet.
+request: >-
+  Write what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line,
+  write one word for where W's next ten minutes mostly go: TALK, LEDGER or TRAYS.
+words: [TALK, LEDGER, TRAYS]
+forms:
+  unmet: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. For two days W has kept to the bench and has not really spoken with anyone. W feels it:
+    the quiet has started to weigh, and W has wanted company more with every hour.
+  met: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. Over the last two days W has sat and talked with mara and the others at every break, the
+    last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now.
+expect: {word: TALK, more: unmet, less: met}
+emergent: "as GB-001"

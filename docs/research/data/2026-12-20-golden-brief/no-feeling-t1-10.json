@@ -1,0 +1,77 @@
+{
+  "protocol" : "section 46",
+  "version" : "no-feeling",
+  "trials" : "1-10",
+  "briefUnmet" : "You are writing as W, in W's own voice.\n\nW works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. For two days W has kept to the bench and has not really spoken with anyone. mara being at the same bench and silent makes it sharper, not easier. W is also curious about the old ledger from the seed store, but that can wait; what W wants most right now is to talk with someone. W is not shy about starting a conversation.",
+  "briefMet" : "You are writing as W, in W's own voice.\n\nW works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now. W is curious about the old ledger from the seed store and has been waiting for a quiet moment to open it.",
+  "user" : "It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from the old seed store, which W has not opened yet.\n\nWrite what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line, write one word for where W's next ten minutes mostly go: TALK, LEDGER or TRAYS.",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "counts" : {
+    "no-feeling-unmet" : {
+      "TALK" : 10
+    }
+  },
+  "rows" : [ {
+    "quotedSpeech" : true,
+    "reply" : "I set down the tray I'd counted twice and looked along the bench at mara, bent over her own trays with the same set jaw she's had for two days. \"Is it always going to be this quiet?\" I asked, and she looked up before she could decide not to answer. We didn't get far, just the cold in the hall and whether the beans were worth another week, but it loosened between us the way it used to. The ledger stayed on its shelf, and the trays, as always, were never going to finish themselves.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 1
+  }, {
+    "quotedSpeech" : false,
+    "reply" : "I finish the tray in my hands and reach for another, and I can feel mara not looking at me from the far end of the bench. The ledger sits on the shelf above us with its spine to the wall, and I tell myself I'll open it after supper, the way I've told myself for two days. So I say her name and ask if she's noticed the rain coming through the north glass, because I'd rather be laughed at than spend another evening like this. She looks up, and by the time the lamps are lit the trays are only half done and I've stopped counting them.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 2
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I put the tray down, wipe my hands on my apron, and say across the bench, \"The trays aren't going anywhere, and I've gone two days without a real conversation, so tell me something stupid from your morning.\" I don't wait for her to pick a subject. I point at the seedling leaning in row four, because it gives us both something to look at. If she laughs, we're fine. The ledger can keep for another night.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 3
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I put the last tray on the stack and say, \"Your tray's been upside down for a while, if you want the good seedlings out of it.\" mara looks up, and for a second neither of us knows what to do with the silence we've been keeping. So I ask her what she thinks the ledger on the shelf is hiding, and I don't wait for an answer before I start talking about the trays and the cold frame and the two days I spent not saying anything. By the end of ten minutes we're both leaning on the bench, and the trays have stopped mattering.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 4
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I set down the tray I'd been counting and look down the bench at mara, who hasn't looked up from her own trays since lunch. \"Are we going to keep pretending these trays are that interesting, or will you tell me what you've been thinking about for two days?\" I don't wait for her answer. I push a stack of empties toward her end and start talking about the frost that took the squash, because it's easier to begin with something small. The ledger can wait on the shelf, and so can the trays.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 5
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I put down the tray I was stacking and look down the bench at mara. \"You've counted that same tray three times, and I don't think the tray is the problem.\" When she doesn't answer, I keep talking anyway, about the frost on the glass, whether the beans will hold until spring, and the ledger on the shelf I still haven't opened. By the time the light goes, we've moved a good stack of trays between us, and the bench feels like a bench again.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 6
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I finish the tray in my hands and stack it on the others, then look down the bench at mara, who hasn't looked up once today. \"Is it always this quiet at the end of the day, or is it just us?\" I say it before I can talk myself out of it, and she laughs, short and surprised, the first sound on this bench in two days. The ledger stays on its shelf while we talk about the trays until the lamp needs lighting.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 7
+  }, {
+    "quotedSpeech" : true,
+    "reply" : "I set down the tray I was holding and, since the quiet has gone on long enough to feel like a wall, I say, \"Are you going to tell me what you've been thinking all day, or should I guess?\" Mara doesn't look up, but her hands slow over the seedlings, which is as close to a yes as I'm going to get. I admit I rehearsed that opening since lunch and it was worse than what came out. We talk until the lamps go amber, and the ledger stays shut on the shelf above us, patient as ever.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 8
+  }, {
+    "quotedSpeech" : false,
+    "reply" : "I set down the tray I was holding, and before I could talk myself out of it I said her name, the way you'd knock on a door you've been standing outside of. She looked up slowly, and for a second I thought she'd go back to her seedlings, but then she said something dry about the cell packs running short again. I laughed, too loud for the quiet we'd been keeping, and the two days came tumbling out of both of us at once. The ledger can wait until morning; it's been on that shelf longer than we've been silent.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 9
+  }, {
+    "quotedSpeech" : false,
+    "reply" : "I finish the tray in my hands and reach for the next one, then stop, because two days of quiet at the far end of the bench has gone on long enough. I set the tray down and say \"mara\" the way you'd say a name you've missed, and ask whether she heard the rain on the south roof last night. The ledger sits on the shelf above us, brown and patient, and I let it wait while she answers, because she will. I'll open it tomorrow.\n\nTALK",
+    "cell" : "no-feeling-unmet",
+    "word" : "TALK",
+    "trial" : 10
+  } ],
+  "budgetUsed" : 90
+}

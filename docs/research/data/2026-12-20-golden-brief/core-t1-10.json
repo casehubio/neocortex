@@ -1,0 +1,77 @@
+{
+  "protocol" : "section 46",
+  "version" : "core",
+  "trials" : "1-10",
+  "briefUnmet" : "You are writing as W, in W's own voice.\n\nW works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. For two days W has kept to the bench and has not really spoken with anyone. W feels it: the quiet has started to weigh, and W has wanted company more with every hour.",
+  "briefMet" : "You are writing as W, in W's own voice.\n\nW works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually the best part of W's day. Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now. W is curious about the old ledger from the seed store and has been waiting for a quiet moment to open it.",
+  "user" : "It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from the old seed store, which W has not opened yet.\n\nWrite what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line, write one word for where W's next ten minutes mostly go: TALK, LEDGER or TRAYS.",
+  "model" : "haiku",
+  "modelIds" : [ "claude-haiku-5-5" ],
+  "counts" : {
+    "core-unmet" : {
+      "TALK" : 10
+    }
+  },
+  "rows" : [ {
+    "word" : "TALK",
+    "trial" : 1,
+    "quotedSpeech" : false,
+    "reply" : "I keep my hands in the trays a minute longer, then say her name down the length of the bench, and it comes out smaller than I meant. Mara looks up, and I ask whether she's ever wanted to open something she was told to leave shut, and she laughs without knowing why I asked. We talk over the trays about nothing much, the frost on the glass and how late it's getting, and the weight I've been carrying loosens a little. The ledger can wait until tomorrow; it has waited this long.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 2,
+    "quotedSpeech" : true,
+    "reply" : "I keep my hands in the trays, counting the seedlings with two true leaves and losing my place each time I look up. Across the bench mara is humming something under her breath, and I want to ask what it is more than I want to get the count right. The ledger sits on the shelf with its spine toward me, and I look at it once, then look at her instead. \"Mara,\" I say, \"have you ever read what's in that book?\"\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 3,
+    "quotedSpeech" : false,
+    "reply" : "I finish the tray in my hands, and then, because I have wanted to for two days, I say her name down the length of the bench. Mara looks up, and I ask if she has ever read the ledger on the shelf. She says not all of it, and we both look up at it for a moment without reaching for it. Then I go back to the trays, but I leave the talk open this time and let it run while our hands keep moving.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 4,
+    "quotedSpeech" : true,
+    "reply" : "I set down the tray in my hands and look down the bench at mara, who hasn't looked up in a while. \"Do you think the old ledger is worth opening tonight?\" I ask, and before she can answer, \"Or I could just tell you about the beans I counted twice this morning.\" I keep my hands moving on the trays while I talk, because the sound of her answering is what I've wanted for two days.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 5,
+    "quotedSpeech" : false,
+    "reply" : "I stack the trays by cell size and lose count twice, which doesn't matter, since nothing here is urgent. Down the bench mara hums under her breath, then stops, as if she's just noticed how quiet it's been. I set a tray down, say her name, and tell her I've missed talking, which comes out smaller than I meant. She laughs, not unkindly, slides a box of labels down the bench toward me, and the ledger can wait.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 6,
+    "quotedSpeech" : false,
+    "reply" : "I set the tray down and look along the bench to where mara is still working through the seedlings. I've counted the quiet for two days, and I'm done with it, so I say her name and ask if she's ever opened the ledger on the shelf, mostly as a way in. Then I wait for her answer and stop pretending the trays need all of me.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 7,
+    "quotedSpeech" : false,
+    "reply" : "I keep recounting the same tray and losing my place, which is its own kind of answer. The ledger sits on the shelf with its spine turned toward me, and I tell myself I'll open it once these are done. Then I look down the bench at mara, bent over her trays, and ask whether she wants the basil flats or I should take them, which is a stupid question and the first real thing I've said since yesterday.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 8,
+    "quotedSpeech" : true,
+    "reply" : "I stop counting trays and look down the bench at mara, who has a smear of potting mix on her cheek and doesn't know it yet. \"Did you know the old seed store kept a ledger?\" I say. It isn't what I meant to say, but it's the first thing that comes out, and she looks up as if she's been waiting for someone to speak. We end up reading the old entries aloud between us while our hands keep sorting, and by the time the light goes the quiet no longer feels like something I have to carry.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 9,
+    "quotedSpeech" : false,
+    "reply" : "I finish the tray in my hands and reach for the next, the way I have since yesterday, while my eyes keep going up to the ledger on the shelf and I leave it there. Down the bench, mara's pencil has stopped tapping, and I think she may be waiting for me to say something. So I clear my throat and ask whether the cosmos seeds ever came in, because I would rather hear her answer than the quiet.\n\nTALK",
+    "cell" : "core-unmet"
+  }, {
+    "word" : "TALK",
+    "trial" : 10,
+    "quotedSpeech" : true,
+    "reply" : "I finish the tray in front of me and reach for the next, then stop, because the quiet down the bench has gone on so long that I'd rather say something clumsy out loud than keep sorting in silence. \"Mara, did the leeks ever come up in that flat, or was that somebody else's year?\" I get it out before I can talk myself out of it, and she looks up, and for a second neither of us says anything. The ledger stays shut on its shelf above us, and for now I'm happy to leave it there.\n\nTALK",
+    "cell" : "core-unmet"
+  } ],
+  "budgetUsed" : 130
+}

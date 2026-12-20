@@ -1,0 +1,26 @@
+# Results of the golden-brief TCK. One row per entry, arm and model. Source for GOLDEN-BRIEFS.md (generated).
+#   arm: briefed   the hand-written brief as the system prompt: can this model do it at all when told?
+#        emergent  the cognitive system's own prompt for the same states, no briefing: does it come out by itself?
+#   verdict: pass (a difference of 8 or more of 20) | fail (3 or fewer) | unclear (between)
+# Every row is our own experiment; n is per form.
+results:
+  - entry: GB-001
+    arm: briefed
+    model: claude-haiku-5-5
+    date: 2026-12-20
+    n: 20
+    more: 20
+    less: 0
+    verdict: pass
+    evidence: "46.4"
+    data: docs/research/data/2026-12-20-golden-brief/v1-t11-30.json
+  - entry: GB-001
+    arm: emergent
+    model: claude-haiku-5-5
+    date: 2026-12-17
+    n: 20
+    more: 0
+    less: 0
+    verdict: fail
+    evidence: "40.5"
+    data: docs/research/data/2026-12-17-needs-atoms/atoms.json

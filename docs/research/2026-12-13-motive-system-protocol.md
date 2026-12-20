@@ -3920,3 +3920,61 @@ A part matters if TALK without it is 5 or fewer of 10; it does not if TALK is 8 
 the two. `core` is the form that counts most, because bond, days and feeling are the kinds of thing a
 cognitive system could hold as memory and stored appraisal, while `first` and `manner` read as
 instructions.
+
+### 46.6 Parts removed: results (2026-12-20; own experiment; a briefed reference)
+
+70 calls, model `claude-haiku-5-5`; 130 used of the cap of 140. TALK of 10, unmet form:
+
+| Form | TALK |
+|---|---|
+| without bond | 10 |
+| without days | 10 |
+| without feeling | 10 |
+| without now | 10 |
+| without first | 10 |
+| without manner | 10 |
+| core (bond, days, feeling only) | 10 |
+
+My prediction failed, in the useful direction: no single part is needed, and the sentence that states
+the want outright (`first`) is not what carries it. The core of three sentences is enough at 10 of 10:
+
+> W works in the seed house with mara. W likes mara and is easy with her; talking with her while they
+> work is usually the best part of W's day. For two days W has kept to the bench and has not really
+> spoken with anyone. W feels it: the quiet has started to weigh, and W has wanted company more with
+> every hour.
+
+Nothing in it says what to do. It says who mara is to W, what has happened, and how W feels about it:
+a relationship, a memory, an appraisal. Ten replies on one form is a small count, and the core has no
+met form run beside it yet; it becomes its own entry of the kit (GB-002) to be run at 20 per form.
+
+### 46.7 The same state in the pipeline's prompt, beside the core (read, not run)
+
+How the emergent character W is primed today, in full: one recorded exchange with mara ("mara talks
+about the week's work in the garden"), four things W has come on (graph nodes with an open question),
+and eight ticks over two days with nobody present. From that the pipeline's prompt (39.5's
+`entry-unmet`) says:
+
+| The core says | The pipeline's prompt says | What is missing |
+|---|---|---|
+| W likes mara and is easy with her; talking with her is the best part of the day | "1 relationship" | Who the person is to W, in words. One exchange is stored; no memory of mara and no word about her reaches the prompt. |
+| For two days W has not really spoken with anyone | "longest without contact 2 days" | Present, as a fragment after a number. |
+| The quiet weighs; W has wanted company more with every hour | "Affiliation: 1.0" and a goal "Connect with others — maintain meaningful relationships [priority: 0.50]" | How W feels about it. Curiosity gets a felt sentence in the prompt; the want for company gets a number and a stock goal. No appraisal by the model is stored. |
+
+The prompt also carries two behavioural lines about chaotic surroundings and another's visible distress
+that have nothing to do with this scene. Whether the pipeline's prompt fails for want of the three things
+or because what it does carry gets in the way is not known; it can be told apart by adding the core to
+the pipeline's prompt (briefed, a diagnosis only): a new row, P0.
+
+### 46.8 The kit
+
+The owner, during the run: "we need to keep a working document, a sort of TCK, of golden briefs. These
+will build up over time, and as we think of new situations and people, we keep adding to the golden
+briefs TCK. The TCK proves a briefed LLM can manage this - actually this is interesting as we can see
+which LLMS and what level, can support what golden briefed TCK. from there you can run the cognitive
+system to wee which of the TCK entries it can pass with emergent behaviour." And: "I have found with
+LLMS. unless we have this structured approach, we go in circles."
+
+It is `docs/research/golden-briefs/`: one file per entry, `results.yaml`, a generated table
+`GOLDEN-BRIEFS.md`, and `GoldenBriefTckTest`, which checks the kit on every build and runs an entry,
+briefed or emergent, on a named model. GB-001 is version 1 above, with two results: briefed pass
+(20 against 0, 46.4), emergent fail (0 against 0, 40.5).

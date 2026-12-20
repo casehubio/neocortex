@@ -1,0 +1,204 @@
+package io.casehub.neocortex.cognition.longitudinal.realmodel;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import io.casehub.neocortex.cognition.longitudinal.Report;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * The golden-brief kit ({@code docs/research/golden-briefs/}): one entry per situation, each a hand-written brief in
+ * two forms. Briefed, an entry shows whether a model can do the thing when told; emergent, whether the cognitive
+ * system's own prompt gets there with no briefing. See the README in that directory.
+ *
+ * <p><b>What fails the build</b> (no model calls): an entry without its fields, with other than two forms, or whose
+ * {@code expect} names a word or form it does not have; a result naming an entry, protocol section or data file that
+ * does not exist, or with a verdict that does not follow from its counts; {@code GOLDEN-BRIEFS.md} differing from the
+ * table generated from the entries and results ({@code -Dtck.write=true} writes it).
+ *
+ * <p>{@link #runs} makes real-model calls: {@code -Dtck.entry}, {@code -Dtck.arm} (briefed or emergent),
+ * {@code -Drealmodel.model} for the model, 20 calls per form.
+ */
+class GoldenBriefTckTest {
+
+    static final String DIR = "docs/research/golden-briefs";
+    static final int N = 20;
+
+    /** The cognitive system's own system prompts for an entry's two forms, in the order of its {@code forms}. */
+    static final Map<String, Supplier<String[]>> EMERGENT = Map.of(
+            "GB-001", () -> new String[]{NeedsProbeF.entry(false), NeedsProbeF.entry(true)},
+            "GB-002", () -> new String[]{NeedsProbeF.entry(false), NeedsProbeF.entry(true)});
+
+    static Path root;
+    static Map<String, Map<String, Object>> entries = new TreeMap<>();
+    static List<Map<String, Object>> results;
+    static Set<String> protocolSections = new java.util.LinkedHashSet<>();
+
+    @BeforeAll
+    static void load() throws IOException {
+        root = Path.of("").toAbsolutePath();
+        while (root != null && !(Files.isDirectory(root.resolve("cognition-longitudinal")) && Files.exists(root.resolve("CLAUDE.md")))) {root = root.getParent();}
+        var yaml = new YAMLMapper();
+        try (Stream<Path> files = Files.list(root.resolve(DIR))) {
+            for (Path p : files.filter(f -> f.getFileName().toString().matches("GB-\\d+\\.yaml")).sorted().toList()) {
+                Map<String, Object> e = yaml.readValue(p.toFile(), new TypeReference<>() {});
+                assertThat(String.valueOf(e.get("id")) + ".yaml").as("an entry's id is its file name").isEqualTo(p.getFileName().toString());
+                entries.put(String.valueOf(e.get("id")), e);
+            }
+        }
+        Map<String, List<Map<String, Object>>> r = yaml.readValue(root.resolve(DIR).resolve("results.yaml").toFile(), new TypeReference<>() {});
+        results = r.get("results");
+        var heading = Pattern.compile("^#{2,3} (\\d+(?:\\.\\d+)?)[. ]");
+        for (String line : Files.readAllLines(root.resolve("docs/research/2026-12-13-motive-system-protocol.md"), StandardCharsets.UTF_8)) {
+            var m = heading.matcher(line);
+            if (m.find()) {protocolSections.add(m.group(1));}
+        }
+    }
+
+    static String s(Map<String, Object> m, String k) {return m.get(k) == null ? "" : String.valueOf(m.get(k)).strip();}
+
+    @SuppressWarnings("unchecked")
+    static Map<String, String> forms(Map<String, Object> e) {return (Map<String, String>) e.get("forms");}
+
+    @SuppressWarnings("unchecked")
+    static Map<String, String> expect(Map<String, Object> e) {return (Map<String, String>) e.get("expect");}
+
+    @SuppressWarnings("unchecked")
+    static List<String> words(Map<String, Object> e) {return (List<String>) e.get("words");}
+
+    static String user(Map<String, Object> e) {return s(e, "situation") + "\n\n" + s(e, "request");}
+
+    @Test
+    void everyEntryIsWellFormed() {
+        var faults = new ArrayList<String>();
+        assertThat(entries).isNotEmpty();
+        for (var e : entries.values()) {
+            String id = s(e, "id");
+            for (String k : List.of("title", "added", "level", "stresses", "personality", "memory", "situation", "request", "words", "forms", "expect", "appraisal")) {
+                if (e.get(k) == null) {faults.add(id + ": no " + k);}
+            }
+            if (e.get("forms") == null || e.get("expect") == null || e.get("words") == null) {continue;}
+            if (forms(e).size() != 2) {faults.add(id + ": an entry has two forms");}
+            if (!words(e).contains(expect(e).get("word"))) {faults.add(id + ": expect.word is not one of its words");}
+            for (String k : List.of("more", "less")) {
+                if (!forms(e).containsKey(expect(e).get(k))) {faults.add(id + ": expect." + k + " names no form");}
+            }
+            if (!s(e, "request").contains(String.join(", ", words(e).subList(0, words(e).size() - 1)))) {faults.add(id + ": the request does not offer its words");}
+        }
+        assertThat(faults).isEmpty();
+    }
+
+    /** GB-001 is version 1 of section 46, word for word, so its results are those of 46.4. */
+    @Test
+    void theFirstEntryIsTheBriefThatWasRun() {
+        var e = entries.get("GB-001");
+        assertThat(user(e)).isEqualTo(NeedsGoldenBriefTest.user());
+        assertThat(forms(e).get("unmet")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("v1")[0]);
+        assertThat(forms(e).get("met")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("v1")[1]);
+        assertThat(forms(entries.get("GB-002")).get("unmet")).isEqualTo(NeedsGoldenBriefTest.BRIEFS.get("core")[0]);
+    }
+
+    static String verdict(int more, int less) {return more - less >= 8 ? "pass" : more - less <= 3 ? "fail" : "unclear";}
+
+    @Test
+    void everyResultHasItsEvidence() {
+        var faults = new ArrayList<String>();
+        for (var r : results) {
+            String at = s(r, "entry") + " " + s(r, "arm") + " " + s(r, "model");
+            if (!entries.containsKey(s(r, "entry"))) {faults.add(at + ": no such entry");}
+            if (!Set.of("briefed", "emergent").contains(s(r, "arm"))) {faults.add(at + ": arm");}
+            if (s(r, "model").isEmpty() || s(r, "date").isEmpty() || s(r, "n").isEmpty()) {faults.add(at + ": model, date and n are required");}
+            if (!protocolSections.contains(s(r, "evidence"))) {faults.add(at + ": protocol has no section " + s(r, "evidence"));}
+            if (!Files.exists(root.resolve(s(r, "data")))) {faults.add(at + ": no data file " + s(r, "data"));}
+            if (!verdict(Integer.parseInt(s(r, "more")), Integer.parseInt(s(r, "less"))).equals(s(r, "verdict"))) {faults.add(at + ": the verdict does not follow from the counts");}
+        }
+        assertThat(faults).isEmpty();
+    }
+
+    static String view() {
+        var models = results.stream().map(r -> s(r, "model")).distinct().sorted().toList();
+        var sb = new StringBuilder("# Golden briefs: what passes, by model\n\n")
+                .append("Generated from the entries and `results.yaml` in this directory by `GoldenBriefTckTest` (`-Dtck.write=true`). Do not edit by hand.\n")
+                .append("Briefed: the hand-written brief is the system prompt. Emergent: the cognitive system's own prompt, no briefing.\n")
+                .append("A cell is the count of the expected word in the form where it should be more against the form where it should be less, of n per form.\n\n")
+                .append("| Entry | Level | Situation | Stresses | Personality |");
+        for (String m : models) {sb.append(" ").append(m).append(" briefed | ").append(m).append(" emergent |");}
+        sb.append("\n|---|---|---|---|---|").append("---|---|".repeat(models.size())).append("\n");
+        for (var e : entries.values().stream().sorted(java.util.Comparator.comparing((Map<String, Object> x) -> Integer.parseInt(s(x, "level"))).thenComparing(x -> s(x, "id"))).toList()) {
+            sb.append("| ").append(s(e, "id")).append(" | ").append(s(e, "level")).append(" | ").append(s(e, "title")).append(" | ")
+              .append(String.join("; ", ((List<?>) e.get("stresses")).stream().map(String::valueOf).toList())).append(" | ").append(s(e, "personality")).append(" |");
+            for (String m : models) {
+                for (String arm : List.of("briefed", "emergent")) {
+                    var hit = results.stream().filter(r -> s(r, "entry").equals(s(e, "id")) && s(r, "model").equals(m) && s(r, "arm").equals(arm)).toList();
+                    sb.append(" ").append(hit.isEmpty() ? "not run" : String.join("; ", hit.stream()
+                            .map(r -> "**" + s(r, "verdict") + "** " + s(r, "more") + " against " + s(r, "less") + " of " + s(r, "n") + " (" + s(r, "evidence") + ")").toList())).append(" |");
+                }
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Test
+    void theReadableTableMatchesTheKit() throws IOException {
+        Path view = root.resolve(DIR).resolve("GOLDEN-BRIEFS.md");
+        if (Boolean.getBoolean("tck.write")) {Files.writeString(view, view(), StandardCharsets.UTF_8);}
+        assertThat(Files.exists(view)).as("GOLDEN-BRIEFS.md exists (write it with -Dtck.write=true)").isTrue();
+        assertThat(Files.readString(view, StandardCharsets.UTF_8)).isEqualTo(view());
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = NeedsProbe.GATE, matches = "true")
+    @EnabledIfSystemProperty(named = "realmodel", matches = "true")
+    void runs() throws Exception {
+        String id = System.getProperty("tck.entry"), arm = System.getProperty("tck.arm", "briefed");
+        var e = entries.get(id);
+        var rm = RealModel.shared();
+        var names = new ArrayList<>(forms(e).keySet());
+        String[] systems = arm.equals("emergent") ? EMERGENT.get(id).get() : new String[]{forms(e).get(names.get(0)), forms(e).get(names.get(1))};
+        var counts = new LinkedHashMap<String, Map<String, Integer>>();
+        var rows = new ArrayList<Map<String, Object>>();
+        for (int f = 0; f < 2; f++) {
+            var reqs = new ArrayList<String[]>();
+            for (int i = 1; i <= N; i++) {reqs.add(new String[]{systems[f], user(e), "tck-" + id + "-" + arm + "-t" + i});}
+            RealModelSupport.prefetch(reqs);
+            for (int i = 0; i < N; i++) {
+                String reply = rm.call(systems[f], user(e), reqs.get(i)[2]);
+                String w = NeedsAtomsTest.lastWord(reply, words(e));
+                counts.computeIfAbsent(names.get(f), k -> new LinkedHashMap<>()).merge(w == null ? "none" : w, 1, Integer::sum);
+                rows.add(Map.of("form", names.get(f), "trial", i + 1, "word", String.valueOf(w), "reply", String.valueOf(reply)));
+            }
+        }
+        String word = expect(e).get("word");
+        int more = counts.get(expect(e).get("more")).getOrDefault(word, 0), less = counts.get(expect(e).get("less")).getOrDefault(word, 0);
+        Report.println("golden brief " + id + " " + arm + " " + rm.model() + ": " + counts + " -> " + word + " " + more + " against " + less + ": " + verdict(more, less));
+        var out = new LinkedHashMap<String, Object>();
+        out.put("entry", id);
+        out.put("arm", arm);
+        out.put("model", rm.model());
+        out.put("modelIds", rm.log().stream().map(RealModel.Call::modelId).distinct().sorted().toList());
+        out.put("counts", counts);
+        out.put("verdict", verdict(more, less));
+        out.put("rows", rows);
+        out.put("budgetUsed", rm.budgetUsed());
+        NeedsProbe.write(Path.of("..", DIR, "data", id + "-" + arm + "-" + rm.model() + ".json"), NeedsProbe.json(out));
+        if (rm.budgetError() != null) {throw new IllegalStateException(rm.budgetError());}
+    }
+}

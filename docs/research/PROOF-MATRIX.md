@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 28 (8 shown, 7 not shown, 2 unclear, 5 ready, 2 measure failed, 3 blocked, 1 parked).
+Rows: 33 (9 shown, 7 not shown, 2 unclear, 8 ready, 2 measure failed, 4 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -26,7 +26,7 @@ Rows: 28 (8 shown, 7 not shown, 2 unclear, 5 ready, 2 measure failed, 3 blocked,
 | B2 | Asked only for a passage, the small model shows the need in it | passage |  | **not shown** | TALK 0 of 40 with the person at the same bench | 40.5 |
 | B3 | Asked only for a passage, a larger model shows the need in it | passage |  | **ready** | 100 calls. its own protocol section with the model named and predictions first |  |
 | B4 | Choice and passage can be asked for in one reply | passage | A1 | **unclear** | 6 against 0; all 6 that chose talk wrote quoted speech, 0 of 34 others | 42.5 |
-| B5 | Reference, briefed: a hand-written brief, with no pipeline, gets the need to show in a passage (talk when company is unmet, not when met) | passage |  | **ready** | 140 calls. protocol 46; a ceiling and a target, not evidence about the pipeline; the cap is 140, a first round is 20 |  |
+| B5 | Reference, briefed: a hand-written brief, with no pipeline, gets the need to show in a passage (talk when company is unmet, not when met) | passage |  | **shown** | TALK 20 of 20 unmet against 0 of 20 met (golden brief GB-001); with any one part removed, and with only who mara is, what happened and how W feels, still 10 of 10 | 46.4, 46.6 |
 
 ## Goal content
 
@@ -78,3 +78,13 @@ Rows: 28 (8 shown, 7 not shown, 2 unclear, 5 ready, 2 measure failed, 3 blocked,
 |---|---|---|---|---|---|---|
 | G1 | A turn of two steps (choose the act, then write it) holds over several occasions in the pipeline | one-word | B1, E4, E6, F2 | **blocked** | designed only after E5 and F2 |  |
 | G2 | The behaviour holds over a run of several days | passage | G1 | **parked** | no long runs until G1 is shown |  |
+
+## What the pipeline must come to say (from the golden briefs)
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| P0 | Diagnosis, briefed: the pipeline's prompt with the three core sentences added shows the need in a passage, so what it lacks is the three things, not that the rest gets in the way | passage | B5 | **ready** | 40 calls. its own protocol section; tells missing information apart from a prompt that drowns it |  |
+| P1 | The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced | passage | B5 | **ready** | 40 calls. today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm |  |
+| P2 | The pipeline's prompt says what has happened lately with that person, as a sentence | passage | B5 | **ready** | 40 calls. today a fragment after a number ('longest without contact 2 days'); design after P0 |  |
+| P3 | The pipeline's prompt says how the character feels about a want, in words the model produced in context and the store kept | passage | B5 | **ready** | 40 calls. today a number and a stock goal line; curiosity has a felt sentence and company has none; design after P0 |  |
+| P4 | Golden brief GB-001 passes emergent - the cognitive system's own prompt, no briefing, shows the need in a passage | passage | P1, P2, P3 | **blocked** | the kit's emergent arm; today 0 against 0 (40.5) |  |
