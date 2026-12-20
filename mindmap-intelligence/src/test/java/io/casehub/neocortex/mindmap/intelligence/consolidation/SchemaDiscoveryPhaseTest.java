@@ -167,11 +167,12 @@ class SchemaDiscoveryPhaseTest {
         Map<String, SchemaField> schemaAfterFirst    = registry.schemaFor("meeting", "t1");
 
         phase.beginTick();
-        phase.run("t1", List.of("meeting"));
+        var secondOutcome = phase.runWithOutcome("t1", List.of("meeting"));
 
         int                      nodeCountAfterSecond = store.search(MindMapQuery.of("t1", 1000)).size();
         Map<String, SchemaField> schemaAfterSecond    = registry.schemaFor("meeting", "t1");
 
+        assertThat(secondOutcome.structuralMutations()).as("zero structural mutations on re-run").isZero();
         assertThat(nodeCountAfterSecond).as("node count unchanged on re-run").isEqualTo(nodeCountAfterFirst);
         assertThat(schemaAfterSecond).as("schema values unchanged on re-run").isEqualTo(schemaAfterFirst);
     }

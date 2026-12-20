@@ -987,7 +987,7 @@ class DarwinGestationTest {
     class IdempotencyContract {
 
         @Test
-        void convergesWithinThreePasses() {
+        void structurallyConvergesWithinFivePasses() {
             var passes = convergenceResult.passes();
             assertThat(passes).as("at least 1 pass ran").isNotEmpty();
             int convergencePass = (int) passes.stream()
@@ -1038,17 +1038,37 @@ class DarwinGestationTest {
             for (var phase : gestationPhases) {
                 phase.beginTick();
                 var outcome = phase.runWithOutcome(TENANT, List.of());
-                assertThat(outcome.nodesAdded())
-                        .as("phase '%s' adds no nodes on extra pass", phase.name())
-                        .isZero();
-                assertThat(outcome.edgesAdded())
-                        .as("phase '%s' adds no edges on extra pass", phase.name())
-                        .isZero();
-                assertThat(outcome.nodesMerged())
-                        .as("phase '%s' merges no nodes on extra pass", phase.name())
+                assertThat(outcome.structuralMutations())
+                        .as("phase '%s' produces zero structural mutations on extra pass", phase.name())
                         .isZero();
             }
         }
+
+        @Test
+        void perPassDiagnostics() {
+            System.out.println("\n=== Per-pass structural breakdown ===");
+            for (var pass : convergenceResult.passes()) {
+                System.out.printf("  Pass %d: structural=%d, total=%d%n",
+                                  pass.passNumber(), pass.totalOutcome().structuralMutations(),
+                                  pass.totalMutations());
+                for (var entry : pass.perPhase().entrySet()) {
+                    var o = entry.getValue();
+                    if (o.structuralMutations() > 0) {
+                        System.out.printf("    %-30s nodes+=%d edges+=%d merged=%d removed=%d%n",
+                                          entry.getKey(), o.nodesAdded(), o.edgesAdded(),
+                                          o.nodesMerged(), o.nodesRemoved());
+                    }
+                }
+            }
+            System.out.println("\n=== Per-pass quality progression ===");
+            for (int i = 0; i < perPassQuality.size(); i++) {
+                var q = perPassQuality.get(i);
+                System.out.printf("  Pass %d: nodes=%d orphan%%=%.1f traits=%d contradictions=%d%n",
+                                  i, q.totalNodes, q.orphanRatio * 100, q.traitedNodeCount,
+                                  q.singletonContradictionCount);
+            }
+        }
+
     }
 
     @Nested

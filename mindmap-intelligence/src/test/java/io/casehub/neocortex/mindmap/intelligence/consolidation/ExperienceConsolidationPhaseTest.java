@@ -716,12 +716,11 @@ class ExperienceConsolidationPhaseTest {
         var sentinel = mindMapStore.search(
                                            MindMapQuery.of(TENANT, 100).withType(io.casehub.neocortex.mindmap.SubgraphTypes.TYPE_SYSTEM))
                                    .stream().filter(n -> "_consolidation-state".equals(n.name())).findFirst();
-        if (sentinel.isPresent()) {
-            mindMapStore.updateNode(sentinel.get().id(),
-                                    io.casehub.neocortex.mindmap.NodeUpdate.empty()
-                                                                           .withPropertiesToRemove(java.util.Set.of("graduation-cursor")),
-                                    TENANT);
-        }
+        assertThat(sentinel).as("sentinel exists").isPresent();
+        mindMapStore.updateNode(sentinel.get().id(),
+                                io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                       .withPropertiesToRemove(java.util.Set.of("graduation-cursor")),
+                                TENANT);
 
         // Fresh phase re-reads all memories from the start
         var freshPhase = new ExperienceConsolidationPhase(
