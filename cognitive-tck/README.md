@@ -52,7 +52,7 @@ The kit answers two questions, entry by entry and model by model:
 
 | File | What it holds |
 |---|---|
-| `GB-nnn.yaml` | One entry: level, what it stresses, the character, the situation, the two forms of the brief, the word counted |
+| `GB-nnn.yaml` | One entry: level, what it stresses, the character, the situation, the two forms of the brief, the word counted, and the brief set against the engine sentence by sentence (`constructs:`) |
 | `characters/*.yaml` | The people: who they are, their make-up, what they remember, whom they know. Entries name their characters, so a run can be reproduced and a character reused in other situations |
 | `results.yaml` | One row per entry, arm (briefed or emergent) and model, with counts, date, protocol section and data file |
 | `COGNITIVE-TCK.md` | The table, generated from the above. Never edited by hand |
@@ -72,7 +72,7 @@ engine through its public builder over in-memory stores and a simulated clock, `
 model at the engine's own model seams, and `EnginePrompt` takes the engine through the history that ends in an
 entry's state and returns the prompt it then builds. `CognitiveTckTest` (this module) runs the checks on every
 build; `RunnerTest` and `EnginePromptTest` run the runner and the engine with a scripted client in place of a
-model.
+model, and `EngineHoldsTest` pins what the entries' `constructs:` say the engine does with a thing today.
 
 ## Levels
 
@@ -122,6 +122,26 @@ of a named construct until the mapping is sourced.
    fact the engine has no place for. For each sentence, the entry records which construct of the engine it stands
    for (`constructs:`), and whether the engine holds that today. A sentence with no construct is either cut or
    raised as a gap in the engine, with a row in the matrix.
+   **What `constructs:` holds.** One item for each sentence of the brief, or for each part of a sentence that
+   stands for a thing of its own (`part:` gives the words). Read the engine's code for it; nothing is written from
+   memory. The build fails when a sentence has no item (`KitChecks.constructs`).
+
+   | Field | What it records |
+   |---|---|
+   | `sentence`, `forms` | The sentence as written, and the forms it is in |
+   | `construct` | What the sentence stands for, in plain words |
+   | `engine` | The classes of the engine that hold it, by full name. The build fails when one does not exist. Empty only when there is no place |
+   | `terms` | How the engine describes it: its own words, what it prints |
+   | `sources` | What the code cites for it, and what the citation audits record as seen of that. "None cited" when so |
+   | `held` | One of the five words below |
+   | `today` | What the engine's prompt says of it for this entry's history. If the history does not reach it, what the engine does when the thing is put in by hand, with the test that shows it (`EngineHoldsTest`) |
+   | `row` | The matrix row that tracks the gap. Required when there is no place |
+
+   `held` is one of: `said` (the engine's prompt says it in words); `said as a number` (it is there as a number or
+   a fragment, not a sentence); `held, not said` (stored in this history, and nothing of it reaches the prompt);
+   `place, not filled` (the engine has a place for it, and nothing in the kit's history, make-up or stand-in seams
+   puts a value there); `no place` (the engine has no construct for it). When the engine or an entry's history
+   changes, bring the items up to date in the same change.
 5. **Run it briefed**, 10 per form, and revise until the expected word differs by 8 of 10. Keep every version and
    its count in the protocol. Then run the final brief once at 20 per form with fresh calls: that is the result.
 6. **Record the result** in `results.yaml`, regenerate the table (the command `table`, under Running), write up in the protocol.

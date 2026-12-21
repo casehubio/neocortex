@@ -20,15 +20,11 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 - [ ] **Level 3 entries, briefed first on three models.** Two wants in conflict; a want just met by the last act
       (does the character stop?); an act done twice with nothing coming of it [F2]. The four entries so far are at
       the ceiling for sonnet and opus; these are where they may first fail. About 120 calls an entry.
-- [ ] **Audit the four briefs against the engine's constructs**, no calls (owner's rule, 2026-12-20; `README.md`,
-      How to add an entry, step 4). For each sentence of GB-001 to GB-004: which construct of the engine it stands
-      for, read from the code and not from memory, in what terms the engine and its sources describe it, and
-      whether the engine holds it today. Add `constructs:` to each entry and make `CognitiveTckTest` require it.
-      A sentence with no construct becomes a matrix row. Entries with results are not reworded: a brief brought
-      into line is a new entry, run again.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002, from a history scripted in `EnginePrompt` with a
-      neutral make-up.
+      neutral make-up. From the constructs audit (`NOTES.md`, 2026-12-21): the history has to give both forms the
+      same past with mara (today one exchange before the two days, and seven more in the met form only), and its
+      last tick has to have mara present, as the situation has her; without both, P1 cannot be measured.
 - [ ] **A model for each of the engine's seams**, no calls. The roles file exists (`roles.yaml`, `Roles`: role to
       model, one model for all by default) and every row the runner writes records the model per role; one role
       exists, `character`. What remains: the cognitive modules have no one place that says which model runs which
@@ -42,8 +38,26 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 - [ ] **The engine says what has happened lately with that person** [P2], 40 calls.
 - [ ] **The engine says how the character feels about a want** [P3], 40 calls.
 - [ ] **GB-001 and GB-002 pass emergent on the small model** [P4]. Waits on P1 to P3. Sonnet and opus pass already.
+- [ ] **The engine says a job taken on, by when, how it stands and how the character feels about it** [P5], 40
+      calls. After the emergent arm for GB-004. Today, put in by hand, an unfinished job is one more goal line with
+      nothing of the time, and a finished one is not printed (`EngineHoldsTest`).
 
 ## Open, not yet ordered
+
+- [ ] **Two things the briefs say that the engine has no place for** (constructs audit, 2026-12-21). For each the
+      kit's rule leaves a choice, and it is the owner's: cut the words in a new entry, or build the record.
+      - A promise made to other people [N1]: GB-004, "W told the others". Suggested: cut it in a new level 1
+        entry (a job W set itself, the same goal with a time to finish by), and keep the row for the level at
+        which what is owed to others is the thing under test.
+      - An act put off until its occasion [N2]: GB-001, met form, "has been waiting for a quiet moment to open
+        it". Suggested: park the row. GB-002 is the same brief without those words.
+- [ ] **Should the emergent arm send the engine's own system prompt?** (constructs audit, 2026-12-21.) The engine
+      has one for a character that is not briefed (`CognitiveSystemPromptRenderer`: the name as a heading, the
+      disposition profile, a description of the mind). The arm sends the prompt sections only, as the first
+      emergent runs did, so nothing in it names W. Sending it makes a new emergent prompt: the cells would be run
+      again, about 120 calls for GB-002 on three models.
+- [ ] **New entries for the briefs brought into line with the engine**, when the choices above are made: each a
+      new entry, run again briefed. The entries with results are not reworded.
 
 - [ ] GB-005 [T2], 40 calls: GB-003 with a brief that says the not-knowing nags. Only of interest for the small
       model now: sonnet and opus pass GB-003 as it is.
@@ -86,3 +100,9 @@ company had in full; nothing an act does lowers curiosity.
       row. The emergent arm goes through `EmergentPrompt`; `EnginePrompt` builds it on the engine's public builder,
       and for GB-001 and GB-002 it is the prompt of the first runs, character for character. The proof matrix and
       the protocol are still in `docs/research` (the open item on drawing the rest in).
+- [x] 2026-12-21. The four briefs audited against the engine's constructs, no calls (`NOTES.md`, the briefs set
+      against the engine). Each entry has `constructs:`, one item for each sentence or part of one: what it stands
+      for, the engine's classes and terms, what the code cites and what was seen of it, whether the engine holds
+      it, and what its prompt says of it today. `CognitiveTckTest` requires it (`KitChecks.constructs`);
+      `EngineHoldsTest` pins what the audit says the engine does. Two parts have no place in the engine (rows N1,
+      N2); a job taken on has a place that nothing fills and the prompt does not say (row P5).

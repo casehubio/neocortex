@@ -4,7 +4,7 @@ Generated from `docs/research/proof-matrix.yaml` by `ProofMatrixTest` (`-Dmatrix
 What each status means, and the rule for reading the numbers, are at the top of that file.
 A row is built on only when it is shown.
 
-Rows: 36 (11 shown, 7 not shown, 3 unclear, 2 measure failed, 8 ready, 4 blocked, 1 parked).
+Rows: 39 (11 shown, 7 not shown, 3 unclear, 2 measure failed, 11 ready, 4 blocked, 1 parked).
 
 ## Model chooses the act
 
@@ -84,10 +84,18 @@ Rows: 36 (11 shown, 7 not shown, 3 unclear, 2 measure failed, 8 ready, 4 blocked
 | Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
 |---|---|---|---|---|---|---|
 | P0 | Diagnosis, briefed: the pipeline's prompt with the three core sentences added shows the need in a passage, so what it lacks is the three things, not that the rest gets in the way | passage | B5 | **shown** | TALK 20 of 20 unmet against 0 of 20 met with the three sentences added after the engine's own prompt: the prompt lacks them and does not get in their way (a briefed prompt, not an emergent result) | 47.4 |
-| P1 | The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced | passage | B5, P0 | **ready** | 40 calls. today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm |  |
+| P1 | The pipeline's prompt says who a known person is to the character, in words, from memories and a review the model produced | passage | B5, P0 | **ready** | 40 calls. today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm. Constructs audit (2026-12-21): the profile is held and its section prints only for a person present at a tick after an exchange; with mara present it says 'You barely know mara.' (unmet) and 'You know mara a little and feel some warmth toward them.' (met), so the scripted history has to give the two forms the same past with mara before this row can be measured (EngineHoldsTest) |  |
 | P2 | The pipeline's prompt says what has happened lately with that person, as a sentence | passage | B5 | **ready** | 40 calls. today a fragment after a number ('longest without contact 2 days'); design after P0 |  |
 | P3 | The pipeline's prompt says how the character feels about a want, in words the model produced in context and the store kept | passage | B5 | **ready** | 40 calls. today a number and a stock goal line; curiosity has a felt sentence and company has none; design after P0 |  |
 | P4 | Golden briefs GB-001 and GB-002 pass emergent on the small model - the cognitive system's own prompt, no briefing, shows the need in a passage | passage | P1, P2, P3 | **blocked** | the kit's emergent arm on claude-haiku-5-5; today 2 against 0 (48.4); the two larger models already pass (row B3) |  |
+| P5 | The pipeline's prompt says a job the character has taken on - by when, how it stands (unfinished or done) and how the character feels about it | passage |  | **ready** | 40 calls. from the constructs audit of GB-004 (2026-12-21, no calls). The engine has the place (a goal node with a status and a target date) and nothing in the kit's engine fills it. Put in by hand: an unfinished job is one more goal line ('[HOPEFUL] Sort the spring trays by tonight [priority: 0.25]') with nothing of the time or of what is left; a finished one is not printed, since only active and blocked goals are brought up (EngineHoldsTest). Needs the emergent arm for GB-004 first |  |
+
+## What the golden briefs say that the engine has no place for (constructs audit)
+
+| Id | To prove | How | Rests on | Status | Numbers, or what is next | Protocol |
+|---|---|---|---|---|---|---|
+| N1 | The engine holds a promise made to other people - to whom, and whether it was kept - and its prompt says it | scripted |  | **ready** | from GB-004, 'W told the others' (2026-12-21). A goal node has an owner and nobody it was promised to. First the choice the kit's rule leaves: cut the words in a new entry (a job W set for itself), or build the record |  |
+| N2 | The engine holds an act put off until its occasion, and its prompt says it | scripted |  | **ready** | from GB-001, met form, 'has been waiting for a quiet moment to open it' (2026-12-21). The prompt says 'Curiosity is the dominant pull right now.' and keeps no record that the act was put off. First the choice the kit's rule leaves: cut the words in a new entry, or build the record |  |
 
 ## The mapping to cognitive science
 

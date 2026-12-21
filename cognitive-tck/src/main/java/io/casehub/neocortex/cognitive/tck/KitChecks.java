@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +28,32 @@ public final class KitChecks {
     public static final Set<String> LABELS = Set.of("published model", "published finding", "first principles", "own experiment",
                                                     "contested", "unsourced", "engineering choice");
 
+    /**
+     * Whether the engine holds what a sentence of a brief stands for, and how far it gets toward saying it: the
+     * {@code held} of an item of {@code constructs}. The last three are the causes a missing thing can have
+     * (README.md, How to add an entry, step 7), from the nearest to the farthest.
+     * <ul>
+     *   <li>{@code said}: the engine holds it and its prompt says it in words.</li>
+     *   <li>{@code said as a number}: it is in the engine's prompt as a number or a fragment, not as a sentence
+     *       (present and not worded so the model uses it).</li>
+     *   <li>{@code held, not said}: the engine stores it in the entry's history and nothing of it reaches the
+     *       prompt (stored and not retrieved).</li>
+     *   <li>{@code place, not filled}: the engine has a place for it, and nothing in the kit's history, make-up or
+     *       stand-in seams puts a value there.</li>
+     *   <li>{@code no place}: the engine has no construct for it (never stored). The item names a matrix row.</li>
+     * </ul>
+     */
+    public static final List<String> HELD = List.of("said", "said as a number", "held, not said", "place, not filled", "no place");
+    static final String NO_PLACE = "no place";
+    static final List<String> CONSTRUCT_TEXTS = List.of("sentence", "construct", "terms", "sources", "held", "today");
+
     /** Every check by name, in the order a reader would fix them. A check that cannot run reports why, as its fault. */
     public static Map<String, List<String>> all(Kit kit) {
         var checks = new LinkedHashMap<String, Function<Kit, List<String>>>();
         checks.put("every entry is well formed", KitChecks::entries);
         checks.put("every entry has its characters", KitChecks::characters);
         checks.put("every entry states its mapping to cognitive science", KitChecks::science);
+        checks.put("every sentence of every brief names its construct of the engine", KitChecks::constructs);
         checks.put("every result has its evidence", KitChecks::results);
         checks.put("the notes are not behind the results", KitChecks::notes);
         checks.put("every failed matrix row is among the dead ends", KitChecks::deadEnds);
@@ -113,6 +134,82 @@ public final class KitChecks {
             }
         }
         return faults;
+    }
+
+    /**
+     * Every sentence of every brief is set against the engine, under {@code constructs} (README.md, How to add an
+     * entry, step 4). What fails:
+     * <ul>
+     *   <li>An entry with no {@code constructs}; a sentence of a form with no item that names that form; an item
+     *       whose {@code sentence} is not a sentence of a form it names, or whose {@code part} is not in its
+     *       sentence.</li>
+     *   <li>An item without {@code sentence}, {@code forms}, {@code construct}, {@code terms} (how the engine
+     *       describes the thing), {@code sources} (what the code cites, and what was seen of it), {@code held} or
+     *       {@code today} (what the engine's prompt says of it today); a {@code held} that is not one of
+     *       {@link #HELD}.</li>
+     *   <li>An item that claims a place in the engine and names no class of it under {@code engine}, or names a
+     *       class that does not exist: the engine is read from the code, and a class renamed or removed is found
+     *       here.</li>
+     *   <li>An item with {@code held: no place} and no {@code row}, or a {@code row} that is no row of the proof
+     *       matrix: a sentence with no construct is raised as a gap, not left in the brief unremarked.</li>
+     * </ul>
+     * The check does not judge whether the construct named is the right one.
+     */
+    public static List<String> constructs(Kit kit) {
+        var faults = new ArrayList<String>();
+        var rows = new HashSet<String>();
+        kit.matrixRows().forEach(r -> rows.add(Kit.text(r, "id")));
+        for (Entry e : kit.entries().values()) {
+            String id = e.id();
+            if (e.constructs().isEmpty()) {
+                faults.add(id + ": no constructs");
+                continue;
+            }
+            var audited = new LinkedHashMap<String, Set<String>>();
+            e.formNames().forEach(f -> audited.put(f, new HashSet<>()));
+            int n = 0;
+            for (var item : e.constructs()) {
+                String at = id + " constructs[" + ++n + "]";
+                for (String k : CONSTRUCT_TEXTS) {
+                    if (Kit.text(item, k).isEmpty()) {faults.add(at + ": no " + k);}
+                }
+                String sentence = Entry.oneLine(Kit.text(item, "sentence")), held = Kit.text(item, "held");
+                List<String> forms = item.get("forms") instanceof List<?> ? Kit.list(item, "forms") : List.of();
+                if (forms.isEmpty()) {faults.add(at + ": no forms");}
+                for (String form : forms) {
+                    if (!audited.containsKey(form)) {
+                        faults.add(at + ": the entry has no form " + form);
+                    } else if (!e.sentences(form).contains(sentence)) {
+                        faults.add(at + ": not a sentence of the form " + form + ": " + sentence);
+                    } else {
+                        audited.get(form).add(sentence);
+                    }
+                }
+                if (!Kit.text(item, "part").isEmpty() && !sentence.contains(Entry.oneLine(Kit.text(item, "part")))) {faults.add(at + ": part is not in its sentence");}
+                if (!held.isEmpty() && !HELD.contains(held)) {faults.add(at + ": held '" + held + "'");}
+                List<String> classes = item.get("engine") instanceof List<?> ? Kit.list(item, "engine") : List.of();
+                if (classes.isEmpty() && !held.equals(NO_PLACE)) {faults.add(at + ": names no class of the engine");}
+                classes.stream().filter(c -> !exists(c)).forEach(c -> faults.add(at + ": the engine has no class " + c));
+                String row = Kit.text(item, "row");
+                if (held.equals(NO_PLACE) && row.isEmpty()) {faults.add(at + ": no place in the engine and no matrix row");}
+                if (!row.isEmpty() && !rows.contains(row)) {faults.add(at + ": the proof matrix has no row " + row);}
+            }
+            for (String form : e.formNames()) {
+                e.sentences(form).stream().filter(s -> !audited.get(form).contains(s))
+                 .forEach(s -> faults.add(id + ": no construct for a sentence of the form " + form + ": " + s));
+            }
+        }
+        return faults;
+    }
+
+    /** Whether a class of this name is on the class path. It is not initialised. */
+    private static boolean exists(String className) {
+        try {
+            Class.forName(className, false, KitChecks.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
+        }
     }
 
     /** A result names an entry, a protocol section and a data file that exist, and its verdict follows from its counts. */

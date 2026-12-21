@@ -35,6 +35,18 @@ ends as shown.
 - **Given the act, the passage carries it out** (row B1). Choice first, prose second, works.
 - **What a goal is about comes from memory, not from the printed level** (row C1).
 
+## About what the engine holds (read from the code, no calls)
+
+- **All but two things the four briefs say have a place in the engine** (constructs audit, 2026-12-21; each
+  entry's `constructs:`). The two with none: a promise made to other people, and an act put off until its
+  occasion (rows N1, N2).
+- **Who a person is to the character is held, and is said in words only for a person present at the tick**
+  (`EngineHoldsTest`). The scripted history of GB-001 never has mara present after the first exchange.
+- **A felt sentence comes from a model reading the situation** (the appraisal seam), or not at all: the need for
+  company is otherwise a number and a stock goal line.
+- **A goal that is finished is not printed**; an unfinished one is a goal line with nothing of its time
+  (`EngineHoldsTest`, row P5).
+
 ## About mechanical selection
 
 - **The engine's own goal priorities order the wants the right way**: company above curiosity when unmet, below

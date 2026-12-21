@@ -55,6 +55,26 @@ public record Entry(Map<String, Object> raw) {
         return new Expect(e.get("word"), e.get("more"), e.get("less"));
     }
 
+    /**
+     * The audit of the brief against the engine: one item for each sentence of the brief, or for each part of a
+     * sentence that stands for a thing of its own. Empty when the file has none. {@link KitChecks#constructs} says
+     * what an item must record.
+     */
+    @SuppressWarnings("unchecked")
+    public List<Map<String, Object>> constructs() {
+        return raw.get("constructs") == null ? List.of() : (List<Map<String, Object>>) raw.get("constructs");
+    }
+
+    /** The sentences of the brief in one form, in order, each with its line breaks taken out. */
+    public List<String> sentences(String form) {
+        String text = forms().get(form);
+        if (text == null || text.isBlank()) {return List.of();}
+        return java.util.Arrays.stream(text.strip().split("(?<=[.!?])\\s+")).map(Entry::oneLine).toList();
+    }
+
+    /** A text with every run of spaces and line breaks made one space. */
+    public static String oneLine(String text) {return text.strip().replaceAll("\\s+", " ");}
+
     /** A field as stripped text; empty when the file does not have it. */
     public String text(String key) {return Kit.text(raw, key);}
 

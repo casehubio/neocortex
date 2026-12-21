@@ -126,3 +126,68 @@ is later than the newest note.
    runs measured a slightly different text, to be said in the protocol.
 2. Then `TODO.md` as it stands: the engine seeded from `characters/` and the emergent arm for GB-003 and GB-004;
    level 3 entries briefed; the audit of the briefs against the engine's constructs.
+
+## 2026-12-21. The briefs set against the engine (no calls)
+
+**Found.** Nothing was run on a model. Every sentence of GB-001 to GB-004 was set against the engine's code, and
+each entry now records the result under `constructs:` (34 items: a sentence, or a part of one where a sentence
+stands for two things). The build requires it (`KitChecks.constructs`), and `EngineHoldsTest` pins what the items
+say the engine does.
+- **All but two things the briefs say have a place in the engine.** By how far the engine gets with each item:
+  said in words 3, said as a number or a fragment 8, held and not said 6, a place that nothing fills 14, no place
+  3. The 3 with no place are two things: a promise made to other people (GB-004, "W told the others", in both
+  forms) and an act put off until its occasion (GB-001, met form, "has been waiting for a quiet moment to open
+  it"). They are rows N1 and N2.
+- **The three core sentences are where rows P1 to P3 said they were, and the code gives the cause of each.** Who
+  mara is to W: the engine holds a profile of her and has a section that says it in words ("You know mara a
+  little and feel some warmth toward them."), and that section prints only for a person present at a tick after
+  an exchange with them. In the scripted history mara is present at the first tick only, so it never prints. What
+  has happened: the time since the last exchange is printed as a fragment; the sittings are stored as experience
+  memories and no section prints a memory. How W feels: a number and a stock goal line; a felt sentence would
+  come from the appraisal of the situation by a model, and in the kit's engine that seam is a stand-in that says
+  nothing. The mood section is left out while appraisal runs.
+- **Once the relationship is said, the two forms will differ in it.** With mara present at the last tick the
+  engine says "You barely know mara." in the unmet form and "You know mara a little and feel some warmth toward
+  them." in the met form: the history gives one exchange before the two days and seven more in the met form only.
+  The brief has the same sentence in both forms, and it is of a friendship, which one exchange is not.
+- **The history ends with nobody present; the situation has mara at the bench.**
+- **The emergent arm sends the engine's prompt sections and not its system prompt.** The engine has a system
+  prompt for a character that is not briefed: the name as a heading, the disposition profile as terms with
+  weights, and a description of the mind. Nothing the arm sends names W; the request does, in both arms.
+- **GB-004, a job taken on: the place is a goal with a status and a time to finish by, and nothing in the kit's
+  engine writes one.** Put in by hand, an unfinished job is one more goal line ("[HOPEFUL] Sort the spring trays
+  by tonight [priority: 0.25]") with nothing of the time or of what is left. A finished one is not printed at
+  all: only active and blocked goals are brought up, so the label the prompt has for a goal reached is never
+  shown. Row P5.
+- **GB-003, wanting to know: the place is a thing with an open question.** Taken off by hand, the thing is no
+  longer named under curiosity. Nothing in the engine takes it off when the thing is read, and the engine has no
+  sentence for a want that has gone.
+- **GB-001's two forms differ in more than the state.** The unmet form has a sentence of personality ("W is not
+  shy about starting a conversation.") and one of the situation ("mara being at the same bench and silent makes
+  it sharper") that the met form lacks, and the entry says `personality: none`. GB-002 has neither sentence and
+  the same counts on all three models.
+- **Of the sources the code cites for these constructs, none is recorded as read in full.** The need to belong
+  (Baumeister & Leary 1995) is among the citations not checked; the information gap (Loewenstein 1994) is a
+  bibliographic record; mere exposure (Zajonc 1968) is in neither citation audit. One finding was read in part,
+  for a want that rises while thwarted and falls when met (the protocol's B1). Each item says what was seen.
+
+**Means.**
+- By the rule that a brief says only what the engine could come to say, the four briefs stand except for the two
+  things above. They are not reworded: a brief without them is a new entry, run again.
+- P1 cannot be measured with the history as it is. Both forms need the same past with mara, long enough to be the
+  friendship the brief states, and mara present at the last tick. That belongs with seeding the engine from
+  `characters/`.
+- How W feels has a place only where a model reads the situation (the appraisal seam). So P3 waits on a model for
+  that seam, not on a new mechanism: the item "a model for each of the engine's seams".
+- The emergent arm for GB-004 needs three things the engine does not do today: a goal written from what W took
+  on, the time to finish by in the prompt, and a finished goal brought up with its feeling.
+- The sonnet and opus passes of 48.4 were got with the need as a number and what happened as a fragment, and
+  with no word of who mara is. What the small model lacks is the wording, as P0 said.
+
+**Next, in order.**
+1. `TODO.md` as it stands: the repeat of GB-002 emergent under a UTF-8 locale is still first.
+2. Two choices for the owner, in `TODO.md` (Open, not yet ordered), each with a suggestion: what to do with the
+   two things that have no place (cut in a new entry, or build), and whether the emergent arm should send the
+   engine's own system prompt.
+3. When an entry gets a history, or the engine changes, its `constructs:` are brought up to date in the same
+   change: `EngineHoldsTest` fails when what they say of the engine stops being so.

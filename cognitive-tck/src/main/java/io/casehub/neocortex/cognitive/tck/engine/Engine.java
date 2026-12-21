@@ -120,7 +120,8 @@ import java.util.stream.Collectors;
  * stops being the one that module's factory-path harness builds for the same script.
  *
  * <p>The methods are what a host does, and nothing else is done to the engine: {@link #tick}, {@link #exchange},
- * {@link #comesOn}, {@link #prompt}.
+ * {@link #tickBeside}, {@link #comesOn}, {@link #prompt}. No script of the kit puts anything into the stores by hand;
+ * {@code EngineHoldsTest} does, to show what the engine does with a thing no script reaches yet.
  */
 public final class Engine {
 
@@ -304,6 +305,12 @@ public final class Engine {
         exchange(partner, observation, experience, said);
     }
 
+    /** Time passes and the engine ticks with {@code partner} present, nothing observed and nothing said. */
+    public void tickBeside(Duration after, String partner) {
+        clock.advance(after);
+        core.tick(agent, TENANT, descriptor, (a, t) -> Set.of(partner), null, partner, null);
+    }
+
     /** An exchange with {@code partner}, and the experience it leaves, recorded with no tick. The core records no experience; a host does. */
     public void exchange(String partner, String observation, String experience, String said) {
         core.recordInteraction(agent, TENANT, partner, observation, said);
@@ -335,6 +342,12 @@ public final class Engine {
 
     /** How many calls each of the engine's model seams made to the scripted stand-in. */
     public Map<String, Integer> seamCalls() {return seams.calls();}
+
+    /** The character's graph, for a test of this package that puts a thing into the engine by hand: no script of the kit does. */
+    InMemoryMindMapStore mindMap() {return mindMap;}
+
+    /** The engine's time now, for the same tests. */
+    Instant now() {return clock.instant();}
 
     private static CurrentPrincipal principal() {
         return new CurrentPrincipal() {

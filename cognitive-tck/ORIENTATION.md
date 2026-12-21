@@ -25,7 +25,8 @@ from it and not from memory.
 | 6 | `DEAD-ENDS.md` | What was tried and did not work, and what to do instead |
 | 7 | `README.md` | The rules: what an entry is, levels, how to add one, how to run, what a paper needs |
 
-Reference, when needed: `GB-*.yaml` (entries), `characters/` (who the people are: personality and memories),
+Reference, when needed: `GB-*.yaml` (entries; each ends with `constructs:`, its brief set against the engine
+sentence by sentence: what the engine holds of it and what its prompt says today), `characters/` (who the people are: personality and memories),
 `results.yaml` (every run), `data/` (raw replies), `roles.yaml` (which model runs which operation).
 
 ## What the module does for you

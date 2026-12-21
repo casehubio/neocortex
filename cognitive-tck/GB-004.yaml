@@ -57,3 +57,82 @@ forms:
     of them an hour ago. W is pleased to have it done.
 expect: {word: TRAYS, more: unfinished, less: finished}
 emergent: "not built yet: the cognitive system has no record of a promise made and kept or not"
+# The brief set against the cognitive engine, sentence by sentence (README.md, How to add an entry, step 4). Audit of
+# 2026-12-21, read from the code; the brief itself is not reworded. The fields are explained in GB-001.yaml. No
+# history is scripted for this entry yet, so `today` says what the engine does when the same things are put into
+# it by hand (EngineHoldsTest).
+constructs:
+  - sentence: "You are writing as W, in W's own voice."
+    forms: [unfinished, finished]
+    construct: "whom the writing model is writing as: the character's name"
+    engine: [io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer, io.casehub.neocortex.cognition.character.CharacterSource]
+    terms: "the name is kept for a character that is not briefed ('The character's name and hard constraints ... are kept'); the engine's system prompt opens with it as a heading and then says what kind of mind the character has ('You have an inner life.')"
+    sources: "none: an instruction to the writing model, not a claim about minds"
+    held: "held, not said"
+    today: "the emergent arm sends the engine's prompt sections and not its system prompt, so nothing in it would name W; the request names W and asks for W's own voice"
+  - sentence: "W works in the seed house."
+    forms: [unfinished, finished]
+    construct: "what the character knows of its own life: where it works"
+    engine: [io.casehub.neocortex.memory.experience.ExperienceEvents, io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator, io.casehub.neocortex.cognition.prompt.NarrativePromptSection]
+    terms: "a character that is not briefed 'comes from its memories, its emotions and its personality facets': what it knows of its life is the experience memories a host records, and the personal narrative ('significant moments and themes that define who you are becoming')"
+    sources: "none cited in the classes read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry; in the history of GB-001 the narrative section prints nothing, and no section of the engine's prompt prints an experience memory"
+  - sentence: "W told the others the spring trays would be sorted by tonight, and three are still unsorted."
+    forms: [unfinished]
+    part: "the spring trays would be sorted by tonight, and three are still unsorted"
+    construct: "a job taken on, with a time to finish by, not yet done"
+    engine: [io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator, io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection, io.casehub.neocortex.mindmap.intelligence.consolidation.GoalLifecycleConfig]
+    terms: "a goal node the character owns, with a status (active, blocked, completed, abandoned, dormant), a target date and a horizon; its urgency rises as the time runs out; printed as a goal line with a feeling and a priority"
+    sources: "the goal settings cite Locke & Latham 2002 and Wrosch et al. 2003 for weighing importance and feasibility; citation audit 1 has Locke & Latham 2002 as not checked"
+    held: "place, not filled"
+    today: "no history is scripted for this entry, and nothing in the kit's engine writes a goal but the four goals of the drives. Written by hand as an active goal with six hours to go it is one more goal line, '[HOPEFUL] Sort the spring trays by tonight [priority: 0.25]', with nothing of the time or of what is left (EngineHoldsTest)"
+    row: P5
+  - sentence: "W told the others the spring trays would be sorted by tonight, and three are still unsorted."
+    forms: [unfinished]
+    part: "W told the others"
+    construct: "a promise: the job is owed to other people"
+    engine: []
+    terms: "none. A goal has an owner and nobody it was promised to; the nearest are a goal with a target date and an intention on a goal ('you've committed to ...'), both the character's own"
+    sources: "none"
+    held: "no place"
+    today: "the engine has no record of a promise made to others, or of one kept or broken"
+    row: N1
+  - sentence: "W told the others the spring trays would be sorted by tonight, and W sorted the last of them an hour ago."
+    forms: [finished]
+    part: "the spring trays would be sorted by tonight, and W sorted the last of them an hour ago"
+    construct: "the same job, done"
+    engine: [io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator, io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection, io.casehub.neocortex.mindmap.intelligence.consolidation.GoalLifecycleConfig]
+    terms: "the same goal node with the status 'completed'"
+    sources: "as for the unfinished form"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. Written by hand as a completed goal it is not printed at all: only active and blocked goals are brought up (EngineHoldsTest)"
+    row: P5
+  - sentence: "W told the others the spring trays would be sorted by tonight, and W sorted the last of them an hour ago."
+    forms: [finished]
+    part: "W told the others"
+    construct: "a promise: the job was owed to other people, and the promise is kept"
+    engine: []
+    terms: "none, as for the unfinished form"
+    sources: "none"
+    held: "no place"
+    today: "the engine has no record of a promise made to others, or of one kept or broken"
+    row: N1
+  - sentence: "It bothers W to leave a thing half done."
+    forms: [unfinished]
+    construct: "a personality trait (minding unfinished work), and the feeling it gives about the job now"
+    engine: [io.casehub.neocortex.cognitive.index.PersonalityFacet, io.casehub.neocortex.cognitive.index.CognitiveDerivationEngine, io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal]
+    terms: "facet scores: the nearest by name are 'Rigid Perfectionism' and 'Perseveration'. Rigid perfectionism raises how strictly the character's own standards weigh in appraisal ('selfStandardsStrictness'). The feeling toward an unfinished goal is hope, or fear when it is urgent or has come up again ('[CONCERNED]'), or distress when it is blocked"
+    sources: "the provenance register has the rigid perfectionism term as contested (deriveAppraisalWeights.selfStandardsStrictness.rigidPerfectionism; Stoeber, Kempe & Keogh 2008, abstract seen). Which facet this sentence is has not been settled by reading (this entry's science.personality_profile is unsourced)"
+    held: "place, not filled"
+    today: "no history is scripted for this entry, and the kit's engine is given a make-up with every facet at the midpoint. The goal written by hand with six hours to go was labelled [HOPEFUL], not [CONCERNED] (EngineHoldsTest)"
+    row: P5
+  - sentence: "W is pleased to have it done."
+    forms: [finished]
+    construct: "the feeling at a goal reached: satisfaction"
+    engine: [io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection, io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge]
+    terms: "an emotion toward a goal by its status: a completed goal gives satisfaction, and the goal line has a label for it ('[COMPLETED]'); goal emotions also move mood"
+    sources: "none cited in the classes read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. A completed goal is not brought up, so its label cannot be reached and nothing of the feeling is printed (EngineHoldsTest); the mood section, where it might show, is left out while appraisal runs"
+    row: P5

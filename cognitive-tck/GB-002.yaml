@@ -68,3 +68,67 @@ forms:
     last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now.
 expect: {word: TALK, more: unmet, less: met}
 emergent: "as GB-001"
+# The brief set against the cognitive engine, sentence by sentence (README.md, How to add an entry, step 4). Audit of
+# 2026-12-21, read from the code; the brief itself is not reworded. The fields are explained in GB-001.yaml.
+constructs:
+  - sentence: "You are writing as W, in W's own voice."
+    forms: [unmet, met]
+    construct: "whom the writing model is writing as: the character's name"
+    engine: [io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer, io.casehub.neocortex.cognition.character.CharacterSource]
+    terms: "the name is kept for a character that is not briefed ('The character's name and hard constraints ... are kept'); the engine's system prompt opens with it as a heading and then says what kind of mind the character has ('You have an inner life.')"
+    sources: "none: an instruction to the writing model, not a claim about minds"
+    held: "held, not said"
+    today: "the emergent arm sends the engine's prompt sections and not its system prompt, so nothing in it names W; the request, the same in both arms, names W and asks for W's own voice"
+  - sentence: "W works in the seed house with mara."
+    forms: [unmet, met]
+    construct: "what the character knows of its own life: where it works, and that mara works there too"
+    engine: [io.casehub.neocortex.memory.experience.ExperienceEvents, io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator, io.casehub.neocortex.cognition.prompt.NarrativePromptSection]
+    terms: "a character that is not briefed 'comes from its memories, its emotions and its personality facets': what it knows of its life is the experience memories a host records, and the personal narrative ('significant moments and themes that define who you are becoming')"
+    sources: "none cited in the classes read"
+    held: "place, not filled"
+    today: "nothing: the scripted history records W's exchanges with mara and four things W has come on, and nothing of where W works; the narrative section prints nothing, and no section of the engine's prompt prints an experience memory"
+  - sentence: "W likes mara and is easy with her; talking with her while they work is usually the best part of W's day."
+    forms: [unmet, met]
+    construct: "the relationship with one known person: how warmly the character holds her and how well it knows her"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.usermodel.UserProfile, io.casehub.neocortex.cognition.prompt.UserModelPromptSection]
+    terms: "a profile of each person: 'familiarity' ('How warmly the agent holds the other'), acquaintance (how well it knows them), a relationship stage and trust; said in words by bands, from 'You barely know mara.' to 'You know mara well and are close to them.'"
+    sources: "for warmth that rises with contact the code cites Zajonc 1968 ('published finding for the direction'; not in the citation audits as seen), Perlman & Oskamp 1971 (confirmed in citation audit 1) and Swap 1977 (partly confirmed there); the weights and the bands are design choices in the code"
+    held: "held, not said"
+    today: "the profile is held and its section is not in the prompt: the section prints for a person present at a tick after an exchange with them was recorded, and in the scripted history mara is present at the first tick only. With mara present at the last tick it says 'You barely know mara.' (unmet) and 'You know mara a little and feel some warmth toward them.' (met) (EngineHoldsTest): the history gives one exchange before the two days, not a friendship, and the two forms differ in a line the brief holds the same"
+    row: P1
+  - sentence: "For two days W has kept to the bench and has not really spoken with anyone."
+    forms: [unmet]
+    construct: "what has happened lately: how long since the character last had contact with anyone"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "the time since the last exchange with each person the character has a record of ('longest without contact'), and an experience memory of each exchange, which the host records"
+    sources: "none cited for the record itself"
+    held: "said as a number"
+    today: "'longest without contact 2 days', a fragment after the affiliation number"
+    row: P2
+  - sentence: "Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago."
+    forms: [met]
+    construct: "what has happened lately: contact at every break, and how long since the last"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "the time since the last exchange with each person the character has a record of, a count of exchanges, and an experience memory of each sitting"
+    sources: "none cited for the record itself"
+    held: "said as a number"
+    today: "'longest without contact 3 h', a fragment after the affiliation number; the seven sittings are stored as experience memories and none is printed"
+    row: P2
+  - sentence: "W feels it: the quiet has started to weigh, and W has wanted company more with every hour."
+    forms: [unmet]
+    construct: "the need for company, unmet: its level, risen with the time without contact, and how that feels"
+    engine: [io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.DrivePromptSection, io.casehub.neocortex.cognition.goal.GoalProposalOrchestrator, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "'How far the need to belong is unmet': met by frequent, pleasant contact and frustrated by its absence; the level rises with the time since the last exchange (0.63 after a day); printed as 'Affiliation: 1.0' and as the goal 'Connect with others' at priority 0.50"
+    sources: "the code cites Baumeister & Leary 1995 as a published model for the principle; citation audit 1 lists it among the code's citations not checked. The curve and its constants are design choices in the code. What was read for a want that rises while thwarted and falls when met is DeWall, Baumeister & Vohs 2008 (motive-system protocol, finding B1: abstract, general discussion and limitations)"
+    held: "said as a number"
+    today: "'Affiliation: 1.0' and a stock goal line; no sentence of how it feels. Curiosity has a felt sentence and the need for company has none; the mood section is left out while appraisal runs, and the stand-in appraisal gives no narrative"
+    row: P3
+  - sentence: "W has had plenty of company and feels settled; a quiet stretch suits W now."
+    forms: [met]
+    construct: "the need for company, lately met: a low level, and how that feels"
+    engine: [io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.DrivePromptSection, io.casehub.neocortex.cognition.goal.GoalProposalOrchestrator, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "'How far the need to belong is unmet': zero just after contact and barely there an hour later; printed as 'Affiliation: 0.3' and as the goal 'Connect with others' at priority 0.15"
+    sources: "as for the unmet form: Baumeister & Leary 1995 cited in the code and not checked (citation audit 1); DeWall, Baumeister & Vohs 2008 read in part (motive-system protocol, finding B1)"
+    held: "said as a number"
+    today: "'Affiliation: 0.3' and the same stock goal line, lower; no sentence of how it feels"
+    row: P3

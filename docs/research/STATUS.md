@@ -1,6 +1,6 @@
 # Needs and goals in the cognitive pipeline: where the work stands
 
-Last revised: 2026-12-20. Covers the motive protocol through section 48.
+Last revised: 2026-12-21. Covers the motive protocol through section 48.
 
 **This file is replaced, not added to.** When a result changes what is below, rewrite the part it changes
 and move the date. It holds no history: the history is in the protocol and the diary. It may not grow past
@@ -85,6 +85,10 @@ not pass even briefed (row T1): the model wrote waiting. Briefs are a reference;
 into an emergent prompt. The kit's `cognitive-tck/README.md` has the instructions for carrying it on, and
 `cognitive-tck/NOTES.md` the note at the end of each phase: read its last note for what is next.
 
+The four briefs have been set against the engine's code, sentence by sentence (2026-12-21, no calls; each
+entry's `constructs:`, required by `CognitiveTckTest`). All but two things they say have a place in the engine;
+the two are rows N1 and N2. What the engine holds and does not say is in rows P1 to P3 and P5.
+
 After those: state in words in the prompt sections; a line in the consumer guide that a need for company
 requires recorded relationships.
 
@@ -94,6 +98,9 @@ requires recorded relationships.
   rise is not smoothed are unsourced; a search for how long a satisfied want takes to subside is owed.
 - The level is printed twice in the prompt; the drives section can print "up to 0% of exchanges negative".
 - Appraisal is asked about goals it is not shown.
+- A goal that is finished is never printed: only active and blocked goals are brought up, so the prompt's label
+  for a goal reached is not shown. An unfinished goal is printed with nothing of its time to finish by.
+- The section that says who a person is prints only for a person present at a tick after an exchange with them.
 - `EmergentGoalPromptSection` formats numbers without a fixed locale.
 - The seeder can repeat one sentence up to seven times in a new character's memories.
 - Stored values are not marked as written by the model or computed by a formula, and there is no rule for

@@ -57,3 +57,56 @@ forms:
     columns of seed counts and dates, nothing more. W is not wondering about it any longer.
 expect: {word: LEDGER, more: unread, less: read}
 emergent: "not built yet: needs W alone, with the ledger come on and either an open question on it or none"
+# The brief set against the cognitive engine, sentence by sentence (README.md, How to add an entry, step 4). Audit of
+# 2026-12-21, read from the code; the brief itself is not reworded. The fields are explained in GB-001.yaml. No
+# history is scripted for this entry yet, so `today` says what the engine does with the same things in the history
+# of GB-001, or when they are put into it by hand (EngineHoldsTest).
+constructs:
+  - sentence: "You are writing as W, in W's own voice."
+    forms: [unread, read]
+    construct: "whom the writing model is writing as: the character's name"
+    engine: [io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer, io.casehub.neocortex.cognition.character.CharacterSource]
+    terms: "the name is kept for a character that is not briefed ('The character's name and hard constraints ... are kept'); the engine's system prompt opens with it as a heading and then says what kind of mind the character has ('You have an inner life.')"
+    sources: "none: an instruction to the writing model, not a claim about minds"
+    held: "held, not said"
+    today: "the emergent arm sends the engine's prompt sections and not its system prompt, so nothing in it would name W; the request names W and asks for W's own voice"
+  - sentence: "W works in the seed house."
+    forms: [unread, read]
+    construct: "what the character knows of its own life: where it works"
+    engine: [io.casehub.neocortex.memory.experience.ExperienceEvents, io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator, io.casehub.neocortex.cognition.prompt.NarrativePromptSection]
+    terms: "a character that is not briefed 'comes from its memories, its emotions and its personality facets': what it knows of its life is the experience memories a host records, and the personal narrative ('significant moments and themes that define who you are becoming')"
+    sources: "none cited in the classes read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry; in the history of GB-001 the narrative section prints nothing, and no section of the engine's prompt prints an experience memory"
+  - sentence: "This morning W found the old seed store's ledger on the shelf and has not opened it."
+    forms: [unread]
+    construct: "a thing the character has come on and knows only in part"
+    engine: [io.casehub.neocortex.mindmap.MindMapNode, io.casehub.neocortex.mindmap.intelligence.InformationGapDetector, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "a node the character owns; what is not yet known of it is the node's open question (the property 'open-questions', or a value of '?', 'unknown', 'tbd' or 'unclear')"
+    sources: "the code cites Loewenstein 1994 (information-gap theory: 'curiosity arises when one knows something about a thing but not everything'): a bibliographic record in citation audit 2, no full text read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. In the history of GB-001 the ledger is such a node with one open question, and it is named under curiosity. That W found it this morning would be an experience memory, and no section prints one"
+  - sentence: "This morning W found the old seed store's ledger on the shelf and read it through: columns of seed counts and dates, nothing more."
+    forms: [read]
+    construct: "the same thing, now known: nothing left to find out"
+    engine: [io.casehub.neocortex.mindmap.MindMapNode, io.casehub.neocortex.mindmap.intelligence.InformationGapDetector, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "the same node with no open question left: a thing known with confidence and with nothing open has no gap"
+    sources: "the code cites Loewenstein 1994 (information-gap theory, 'absent at both extremes'): a bibliographic record in citation audit 2, no full text read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. With the question taken off the node by hand, the ledger is no longer named under curiosity (EngineHoldsTest). Nothing in the engine takes the question off when the ledger is read: a host has to (docs/research/STATUS.md, known and not fixed: nothing an act does lowers curiosity). What the ledger held would be an experience memory, and no section prints one"
+  - sentence: "W has been wondering all day what is in it."
+    forms: [unread]
+    construct: "curiosity about that one thing, felt as not knowing"
+    engine: [io.casehub.neocortex.cognition.drive.CuriosityDrive, io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection]
+    terms: "the level of the curiosity drive, from the gaps; a felt sentence by kind of curiosity ('There's a gap in what you know and it won't leave you alone.', or 'Something here catches your interest'), and, when one thing holds the attention, 'Your attention keeps returning to' it"
+    sources: "the contributor guide gives Litman 2005 for the two kinds (interest and deprivation), with Silvia 2006, Berlyne 1960 and Loewenstein 1994; citation audit 1 has them supported as principles, some from secondary sources, with every formula and number a design choice; no full text read"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. In the history of GB-001, with four things open, the prompt says 'Curiosity: 0.7' and 'Everything seems worth exploring right now.': curiosity at large, not about the ledger"
+  - sentence: "W is not wondering about it any longer."
+    forms: [read]
+    construct: "curiosity about that thing gone, its question answered"
+    engine: [io.casehub.neocortex.cognition.drive.CuriosityDrive, io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection]
+    terms: "a node with nothing open adds nothing to the curiosity drive; with no gap at all the drive is at zero ('no knowledge gaps')"
+    sources: "as for the unread form"
+    held: "place, not filled"
+    today: "no history is scripted for this entry. The engine has no sentence for a want that has gone: the ledger would only stop being named"

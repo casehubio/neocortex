@@ -27,6 +27,9 @@ class CognitiveTckTest {
     void everyEntryStatesItsMappingToCognitiveScience() {assertThat(KitChecks.science(kit)).isEmpty();}
 
     @Test
+    void everySentenceOfEveryBriefNamesItsConstructOfTheEngine() {assertThat(KitChecks.constructs(kit)).isEmpty();}
+
+    @Test
     void everyResultHasItsEvidence() {assertThat(KitChecks.results(kit)).isEmpty();}
 
     @Test

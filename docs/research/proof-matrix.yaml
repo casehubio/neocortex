@@ -251,7 +251,7 @@ rows:
     depends_on: [B5, P0]
     status: ready
     calls: 40
-    next: "today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm"
+    next: "today the prompt says '1 relationship'; design after P0; measured by the kit's emergent arm. Constructs audit (2026-12-21): the profile is held and its section prints only for a person present at a tick after an exchange; with mara present it says 'You barely know mara.' (unmet) and 'You know mara a little and feel some warmth toward them.' (met), so the scripted history has to give the two forms the same past with mara before this row can be measured (EngineHoldsTest)"
   - id: P2
     group: What the pipeline must come to say (from the golden briefs)
     claim: The pipeline's prompt says what has happened lately with that person, as a sentence
@@ -275,6 +275,28 @@ rows:
     depends_on: [P1, P2, P3]
     status: blocked
     next: "the kit's emergent arm on claude-haiku-5-5; today 2 against 0 (48.4); the two larger models already pass (row B3)"
+  - id: P5
+    group: What the pipeline must come to say (from the golden briefs)
+    claim: The pipeline's prompt says a job the character has taken on - by when, how it stands (unfinished or done) and how the character feels about it
+    how: passage
+    depends_on: []
+    status: ready
+    calls: 40
+    next: "from the constructs audit of GB-004 (2026-12-21, no calls). The engine has the place (a goal node with a status and a target date) and nothing in the kit's engine fills it. Put in by hand: an unfinished job is one more goal line ('[HOPEFUL] Sort the spring trays by tonight [priority: 0.25]') with nothing of the time or of what is left; a finished one is not printed, since only active and blocked goals are brought up (EngineHoldsTest). Needs the emergent arm for GB-004 first"
+  - id: N1
+    group: What the golden briefs say that the engine has no place for (constructs audit)
+    claim: The engine holds a promise made to other people - to whom, and whether it was kept - and its prompt says it
+    how: scripted
+    depends_on: []
+    status: ready
+    next: "from GB-004, 'W told the others' (2026-12-21). A goal node has an owner and nobody it was promised to. First the choice the kit's rule leaves: cut the words in a new entry (a job W set for itself), or build the record"
+  - id: N2
+    group: What the golden briefs say that the engine has no place for (constructs audit)
+    claim: The engine holds an act put off until its occasion, and its prompt says it
+    how: scripted
+    depends_on: []
+    status: ready
+    next: "from GB-001, met form, 'has been waiting for a quiet moment to open it' (2026-12-21). The prompt says 'Curiosity is the dominant pull right now.' and keeps no record that the act was put off. First the choice the kit's rule leaves: cut the words in a new entry, or build the record"
   - id: S1
     group: The mapping to cognitive science
     claim: Each entry of the cognitive TCK names the construct, the human measure, the personality profile and the brain systems it corresponds to, from sources read in full

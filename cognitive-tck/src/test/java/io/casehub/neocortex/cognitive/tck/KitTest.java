@@ -122,6 +122,48 @@ class KitTest {
     }
 
     @Test
+    void readsTheSentencesOfABriefAndItsConstructs() {
+        Entry e = Kit.open().entry("GB-003");
+        assertThat(e.sentences("unread")).containsExactly(
+                "You are writing as W, in W's own voice.", "W works in the seed house.",
+                "This morning W found the old seed store's ledger on the shelf and has not opened it.",
+                "W has been wondering all day what is in it.");
+        assertThat(e.sentences("no such form")).isEmpty();
+        assertThat(e.constructs()).hasSize(6).first().satisfies(item -> assertThat(Kit.text(item, "held")).isIn(KitChecks.HELD));
+    }
+
+    @Test
+    void aSentenceOfABriefWithNoConstructIsReported(@TempDir Path tmp) throws IOException {
+        Kit kit = copy(tmp);
+        edit(kit, "GB-003.yaml", "W has been wondering all day what is in it.\n  read: >-", "W has been wondering all day what is in it. W slept badly.\n  read: >-");
+        edit(kit, "GB-004.yaml", "\nconstructs:\n", "\nconstructs_set_aside:\n");
+        assertThat(KitChecks.constructs(Kit.open(kit.dir()))).containsExactly(
+                "GB-003: no construct for a sentence of the form unread: W slept badly.", "GB-004: no constructs");
+    }
+
+    @Test
+    void aConstructThatDoesNotHoldUpIsReported(@TempDir Path tmp) throws IOException {
+        Kit kit = copy(tmp);
+        edit(kit, "GB-001.yaml", "    row: N2\n", "");
+        edit(kit, "GB-002.yaml", "io.casehub.neocortex.cognition.prompt.NarrativePromptSection", "io.casehub.neocortex.cognition.prompt.NoSuchSection");
+        edit(kit, "GB-003.yaml", "held: \"held, not said\"", "held: \"somewhere\"");
+        edit(kit, "GB-004.yaml", "sentence: \"It bothers W to leave a thing half done.\"", "sentence: \"It bothers W to leave things half done.\"");
+        assertThat(KitChecks.constructs(Kit.open(kit.dir()))).containsExactly(
+                "GB-001 constructs[13]: no place in the engine and no matrix row",
+                "GB-002 constructs[2]: the engine has no class io.casehub.neocortex.cognition.prompt.NoSuchSection",
+                "GB-003 constructs[1]: held 'somewhere'",
+                "GB-004 constructs[7]: not a sentence of the form unfinished: It bothers W to leave things half done.",
+                "GB-004: no construct for a sentence of the form unfinished: It bothers W to leave a thing half done.");
+    }
+
+    @Test
+    void aConstructThatNamesNoRowOfTheMatrixIsReported(@TempDir Path tmp) throws IOException {
+        Kit kit = copy(tmp);
+        edit(kit, "GB-001.yaml", "    row: N2\n", "    row: Z9\n");
+        assertThat(KitChecks.constructs(Kit.open(kit.dir()))).containsExactly("GB-001 constructs[13]: the proof matrix has no row Z9");
+    }
+
+    @Test
     void aResultWithoutItsEvidenceIsReported(@TempDir Path tmp) throws IOException {
         Kit kit = copy(tmp);
         edit(kit, "results.yaml", "    more: 4\n    less: 0\n    verdict: unclear\n    evidence: \"47.4\"", "    more: 4\n    less: 0\n    verdict: pass\n    evidence: \"99.9\"");
