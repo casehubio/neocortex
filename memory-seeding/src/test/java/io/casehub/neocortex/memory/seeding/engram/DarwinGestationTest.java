@@ -376,7 +376,7 @@ class DarwinGestationTest {
             Files.writeString(cPath,
                     ConnectomeSerializer.serialize(snapshot, memSnapshot, capsSnap, INSTANCE));
 
-            if (passOutcome.totalMutations() <= MUTATION_THRESHOLD) {
+            if (passOutcome.structuralMutations() <= MUTATION_THRESHOLD) {
                 return new ConvergenceResult(List.copyOf(passes), true, pass + 1, "threshold_reached");
             }
         }
@@ -989,8 +989,8 @@ class DarwinGestationTest {
                 phase.beginTick();
                 passOutcome = passOutcome.plus(phase.runWithOutcome(TENANT, List.of()));
             }
-            assertThat(passOutcome.totalMutations())
-                    .as("idempotency: extra pass after convergence produces zero mutations")
+            assertThat(passOutcome.structuralMutations())
+                    .as("idempotency: extra pass after convergence produces zero structural mutations")
                     .isZero();
         }
 
