@@ -46,8 +46,6 @@ About the entries that exist:
 - [ ] **Q11. N2, the put-off act** (under Open, below). Recommended: park the row.
 - [ ] **Q12. The first item under Next** (the repeat under a UTF-8 locale, 120 calls): keep it first and give
       the go-ahead, or reorder. Recommended: keep it first; every emergent comparison rests on it.
-- [ ] **Q13. The strongest model class on the four entries,** 240 calls (briefed 160; the engine's prompt for
-      GB-001 and GB-002, 80). Recommended: after Q12, as the first reading of that class.
 
 Housekeeping:
 
@@ -86,6 +84,12 @@ Housekeeping:
 - [ ] **Level 3 entries, briefed first on three models.** Two wants in conflict; a want just met by the last act
       (does the character stop?); an act done twice with nothing coming of it [F2]. The four entries so far are at
       the ceiling for sonnet and opus; these are where they may first fail. About 120 calls an entry.
+      Decision D14 (2026-12-22): the ceilings are found from the bottom up. Harder briefed steps are added
+      until sonnet stops and then until opus stops, so the three classes are parted from each other; a class
+      that has failed a scale is not run on its harder steps, bar an occasional check. The strongest class is
+      run only after that, on the steps opus fails and a few below them. Each role has its own ceiling (the
+      model that reads the moment, the model that writes the reply, and each other model step), because the
+      cognitive system is several model calls and a host may give each a different class.
 - [ ] **Seed the engine from `characters/`**, no calls. Briefed and emergent runs must start from the same person.
       Until then the emergent arm runs only for GB-001 and GB-002, from a history scripted in `EnginePrompt` with a
       neutral make-up. From the constructs audit (`NOTES.md`, 2026-12-21): the history has to give both forms the
@@ -114,7 +118,7 @@ Housekeeping:
       golden to an entry; rows taken from the engine's own models and behaviours; arms and checks, the no-call
       ones first; several settings (this seed house, everyday ones, a hidden-role game house); a plain-history
       arm. GB-001 to GB-004 are unchanged and become its far corner. The aims are set (`ORIENTATION.md`, What it
-      is for) and decisions D1 to D13 are recorded; the design text has had one review and is not yet rewritten
+      is for) and decisions D1 to D14 are recorded; the design text has had one review and is not yet rewritten
       on D13. What has to be in place, in order, and what is open with the owner: `NOTES.md`, 2026-12-22. Until
       the design is agreed nothing else in this file, `README.md` or `ORIENTATION.md` changes:
       `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`, with its decisions in
@@ -178,6 +182,9 @@ company had in full; nothing an act does lowers curiosity.
 
 ## Done
 
+- [x] 2026-12-22. Q13 answered: the strongest class is not run on the four entries now. Sonnet and opus pass
+      all four, so it would pass too and part nothing. First find where sonnet and opus stop (decision D14;
+      the item on level 3 entries under Next).
 - [x] 2026-12-20. Golden brief v1, GB-001: briefed pass, 20 against 0 (protocol 46.4). Ablations (46.6).
 - [x] 2026-12-20. GB-002 core, GB-003, GB-004 briefed; diagnosis P0 (protocol 47.4, `NOTES.md` phase 2).
 - [x] 2026-12-20. `DEAD-ENDS.md`, `FINDINGS.md`, `ORIENTATION.md`, this file.

@@ -198,7 +198,7 @@ say the engine does.
 - **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
   ceiling of each model class and keep what none passes; be a public test model makers can aim at; foundations
   first.
-- **How the kit is to be built** (decisions D1 to D13). From the smallest unit up, in layers. One moment and one
+- **How the kit is to be built** (decisions D1 to D14). From the smallest unit up, in layers. One moment and one
   hand-written golden to an entry. The brief first, with no engine; then the engine, primed with what happened
   and never with what it means, reading both the prose and the engine's own values. Rows are derived and counted
   from the engine's code, not picked. Where a model is in the path, what gets run is chosen from measured data.
@@ -239,7 +239,8 @@ say the engine does.
 3. Each model class is measured as an instrument, for each role: what its readings reach and what it holds on
    repeats. Only haiku data exists.
 4. Scales whose easy steps pass.
-5. Steps the strongest class fails when briefed.
+5. Briefed steps that part the classes: where the small model stops, then sonnet, then opus, for each role.
+   The strongest class is run only after that, on the steps opus fails (decision D14).
 6. A second maker's model.
 7. A round procedure: a fresh batch each round, rules and predictions published before the run.
 

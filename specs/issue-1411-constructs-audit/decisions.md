@@ -165,3 +165,16 @@ All twelve were reached in discussion, with no written exploration and no outsid
 **Sources:** `docs/specs/issue-1411-constructs-audit/2026-12-22-engine-inventory.md` sections 6.2, 6.7 and 13; `cognitive-tck/results.yaml` (the engine's prompt fails on the small model and passes on the two larger; the strongest class not yet run); `docs/research/2026-12-22-citation-audit-3.md` source 1 (read in full: paired comparisons that change one thing, effect size beside rank agreement, variance between characters against variance within one, limits stated).
 **Exploration:** quick
 **Status:** captured
+
+## D14: Ceilings are found from the bottom up, for each role; the strongest class comes last
+
+**Choice:** Harder briefed steps are added on each scale until sonnet stops and then until opus stops, so the three classes in hand are parted from each other and from the small one. A class that has failed a scale is not run on that scale's harder steps, bar an occasional check. The strongest class is run only after that, on the steps opus fails or leaves unclear and a few below them as controls. A ceiling is recorded for each role: the model that reads the moment, the model that writes the reply, and each of the engine's other model steps.
+**Alternatives:**
+- Run the strongest class now on the four entries (240 calls) — sonnet and opus pass all four, so it would pass too; the calls part nothing.
+- One ceiling per model class — the cognitive system is several model calls, and a host may give each a different class; one figure hides which role needs the stronger model.
+**Rationale:** The kit cannot yet tell sonnet from opus on anything: all their cells are at the top. Where each class stops when briefed is the result with the most use: it is the public test's content, it says which class a role needs, and it gives the engine's arm a ceiling to be measured against on each class.
+**Trade-offs:** The harder steps have to be written before any class can fail them, and a step is only believed when the easier ones on its scale pass. Results for a role through the engine wait on real model clients for the engine's seams, which are scripted stand-ins today. The strongest class's ceiling is known last.
+**Depends on:** D9, D13
+**Sources:** `cognitive-tck/FINDINGS.md` (briefed GB-003: small model 4, sonnet 18, opus 20; sonnet and opus do not differ on any of the four entries); `cognitive-tck/roles.yaml` (one role today, `character`; the engine's seams scripted); `cognitive-tck/TODO.md` (the items on level 3 entries, on a model for each of the engine's seams, and on which model each role needs).
+**Exploration:** quick
+**Status:** captured
