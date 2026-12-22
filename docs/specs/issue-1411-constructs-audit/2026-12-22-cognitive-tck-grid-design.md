@@ -528,7 +528,7 @@ before any change made because of it. A case **passes** when arm E passes: pair,
 stricter than the "holds" of section 6, which opens a composite. The share reported for every batch is the cases
 that pass, out of the cases drawn less those arm A excluded, for each model on its own. Beside it stand the
 share that passes B (no model) and the share that passes P (no engine) over the same cases. A case that fails,
-is unclear, did not repeat or could not be run (waiting on #1427) does not pass; the number of each, and of the
+is unclear, is unreadable, did not repeat or could not be run (waiting on an open issue) does not pass; the number of each, and of the
 excluded, is stated with the share. A cell replaced because arm A failed, and run at the same commit, stands
 for its case; no other replacement does. A case first run at a later commit is reported with that commit and
 does not change its batch's share. The claim this supports is "passed at first run on this many new settings
@@ -628,10 +628,10 @@ unreadable. The 2 is an engineering choice.
 |---|---|---|---|
 | pass, fail, unclear, did not repeat | By the rules of this section | yes | no |
 | excluded | A fails, is unclear or its control moves at that model | yes | no |
-| stopped | An earlier arm it depends on (section 4) failed, was unclear, excluded the cell or was unreadable | yes | no |
+| stopped | An earlier arm it depends on (section 4) failed, was unclear, did not repeat, excluded the cell or was unreadable | yes | no |
 | unreadable | A pair or a control is over the `none` limit in both draws | yes | no: new words are a new entry |
 | no result | A form is short of 20 after its redraws | no | yes: nothing was measured |
-| void | A check of the kit failed (a precondition, an undeclared call, a reading not delivered) | no | once the kit is fixed |
+| void | A check of the kit failed (a precondition, an undeclared call, a reading not delivered), or an engine failure did not come back on replay (section 2) | no | once the kit is fixed; at once for a failure that did not come back |
 | not run | The entry names an open issue that blocks it | no | when the issue closes |
 
 An arm behind one that is `no result`, `void` or `not run` takes the same outcome. Only a check of the kit
@@ -694,7 +694,9 @@ two runs, so out of 40 a form. A side **passes** when it passed and repeated.
 The comparison a claim rests on is **E against P**: both start from the same record. Where E did not run
 because B or D failed, the engine side did not pass. Where D was unclear or did not repeat, E did not run and
 nothing was settled: if P passes, the cell is "unclear", not a loss. A D that did not repeat is not a fail
-here, since one of its two runs passed. The gates can only count against the engine (E might
+here, since one of its two runs passed. A side that is unreadable gives no gain, so the cell is "unclear" if the
+other side passed and "not answered" if not. A cell with a side that is void, not run or without a result is in
+none of the five rows and is counted beside them. The gates can only count against the engine (E might
 have passed on the model's narrative where D failed), which is the side an error should fall on; each tier
 reports how many cells each gate stopped. The same table read for D against P says what the
 engine would add if its model steps were answered correctly. It is not reported for a past, make-up or time
@@ -777,8 +779,9 @@ the engine's model calls (arms R and E), and the encoding re-run, which is place
    the post-hoc mark. `characters/` is shared with the GB
    entries; `level:` stays with them.
 3. Checks for cells in `KitChecks`: forms differ in the flipped thing only, for the pair and the control; a
-   reading has all ten checks, each on the scale; every assertion is of one of the four kinds; every model step
-   has a declared answer; basis recorded, for hand replies too; the plain-history template renders every field
+   reading has all ten checks, each on the scale; an asking has no reading; every assertion is of one of the four
+   kinds; the control is built in a way that suits what it claims (section 8); every model step has a declared
+   answer; basis recorded, for hand replies too; the plain-history template renders every field
    that primes the engine;
    the golden brief carries `constructs:`; a replaced cell is retired with a reason; a replacement whose
    reading, psyche or expected words changed after an engine result is marked post-hoc; tier counts and
