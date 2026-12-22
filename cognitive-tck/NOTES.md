@@ -275,10 +275,14 @@ say the engine does.
   credentials. For OpenAI and Gemini the agent provider already has backends that call the maker directly;
   Claude is the one maker reached only through a command line. A direct call is stateless, so for Claude on
   that route there is no session to pool or clear: every trial starts from nothing by construction.
-- The small model the account answers to is Haiku 4.5, not the 5.5 the stored results carry. Which names it
-  answers to for the middle and large classes is not established. Results on the new route are new results on
-  named models, set beside the old ones and not merged with them. Which account the stored runs were made on
-  is not recorded.
+- The small model the account answers to is Haiku 4.5, not the 5.5 the stored results carry, and the middle
+  and large classes are likewise served in earlier versions (known for the account; shown by a call for the
+  small class only, and the names for the other two are not established). Results on the new route are new
+  results on named models. No stored result can be one side of a comparison with them, since route, account
+  and model would change together: both sides of every comparison are run on one route and one model. The
+  planned repeat of the first emergent runs therefore cannot be a repeat. Nothing about the newest models
+  can be claimed from this account until it serves them. Which account the stored runs were made on is not
+  recorded.
 
 **Next, in order.** Each step rests on the one before.
 1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27

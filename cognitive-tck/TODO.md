@@ -89,8 +89,9 @@ About the method:
       Measured with one call, on the go-ahead (`NOTES.md`, 2026-12-22): the Messages API on Vertex called
       directly, a one-letter system prompt and a one-letter message, was charged 9 input tokens, against
       71,894 for the same two letters through the command line. `claude-haiku-4-5` answered;
-      `claude-haiku-5-5` was not found on the account. Left with the owner: (a) the names the account answers
-      to for the middle and large classes: the platform's catalogue gives `claude-sonnet-5` and
+      `claude-haiku-5-5` was not found on the account. Known for the account: none of the three classes is
+      served in its latest version (shown by a call for the small class only). Left with the owner: (a) the
+      names the account answers to for the middle and large classes: the platform's catalogue gives `claude-sonnet-5` and
       `claude-opus-5` for Vertex, but a list is not evidence here, and a model named wrongly can be answered
       as a quota error, so a quota error does not show that quota is spent or that a model is disallowed;
       only a call that answers shows a name is right (one call a name); (b) where the direct route is built:
@@ -106,7 +107,11 @@ About the entries that exist:
 - [ ] **Q11. N2, the put-off act** (under Open, below). Recommended: park the row.
 - [ ] **Q12. The first item under Next** (the repeat under a UTF-8 locale, 120 calls): keep it first and give
       the go-ahead, or reorder. Recommended: keep it first, but not before the route is clean (Q22); every
-      emergent comparison rests on it.
+      emergent comparison rests on it. Changed 2026-12-22 by what the account serves: on the clean route all
+      three classes are earlier versions than the 5.5 models the stored results carry, so a repeat can no
+      longer be set beside the stored runs (route, account and model would change together). Recommended
+      now: drop the repeat as a repeat; the stored emergent results keep the mark "prompt as received not
+      known"; the first run on the clean route puts both sides of its comparison on one route and one model.
 
 Housekeeping:
 
@@ -152,6 +157,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       prompts were made. Write the prediction in the protocol, then run GB-002 emergent again on the three models
       under `LC_ALL=C.UTF-8` and set it beside 48.4. Placed first by the session that found it, because every later
       emergent run is compared with those; the owner may reorder.
+      2026-12-22: a repeat cannot answer this any more. Those runs were on the 5.5 models; the clean route
+      (D17) serves earlier versions of all three classes, so a new run differs from 48.4 in route, account
+      and model at once. The question stays open for the stored runs, which carry the caution in
+      `FINDINGS.md`; no later run is compared with them. See Q12.
 - [ ] **Emergent arm for GB-003 and GB-004**: seed the engine from `characters/` so briefed and emergent start
       from the same person, give `EnginePrompt` a history for the states of both entries, then run emergent on
       three models, 240 calls.
