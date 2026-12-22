@@ -2,24 +2,30 @@
 
 **Issue:** casehubio/neocortex#1418
 **Date:** 2026-12-22
-**Status:** in progress. Counted from the code and the provenance register; no model was called. Section 7 lists what is not counted yet.
+**Status:** in progress. Counted from the code, the type hierarchy and the provenance register; no model was
+called. Section 11 lists what is not counted yet.
 
 The cognitive TCK is to be exhaustive in layers. That needs a denominator at each layer, taken from the engine
-itself and not from a list of scenes. This file is that denominator as far as it has been counted.
+itself and not from a list of scenes. This file is that denominator as far as it has been counted. "Exact" below
+means taken from the type hierarchy or from a list the engine or the build keeps; anything else says how it was
+found.
 
-## 1. The space is four spaces joined end to end
+## 1. The space is several spaces joined end to end
 
-The engine never reads words; only a model does. The words of a scene therefore matter at two steps only, and
-the combinations are counted separately for each space.
+Mechanical code never reads words; only a model does. The words of a scene therefore matter only where a model
+is called, and the combinations are counted separately for each space.
 
 | Space | Its combinations come from | Exhaustive means | Cost |
 |---|---|---|---|
 | The engine alone | Its capabilities, their input ranges, the flows between them, the register's terms | Every capability over its whole range; every flow; every term; every path | No calls |
-| Reading a moment | Kinds of moment, worlds, and the state the reader is shown | Every kind of moment in every family of world | One call a scene |
+| One model step inside the engine | What that step is shown, and what it must return | Every kind of input the step can be shown, in every family of world | One call an input |
 | Saying and responding | Every sentence the engine's prompt can produce, and what is asked | Every sentence form alone, then the pairs the design says compete | 40 to 80 calls a cell |
-| The whole path | Joins of the three above | Each join predicted from its parts | 80 or more a cell |
+| The whole path | Joins of the above | Each join predicted from its parts | 80 or more a cell |
 
-## 2. Capabilities: 55
+The second row is not one step. 28 classes in the engine call a model (section 4); reading the moment is two of
+them. The design under review has an arm for one (the appraisal).
+
+## 2. Capabilities: 55 (exact)
 
 The engine lists its own capabilities at run time (`CognitionCore.capabilityManifest()`), so a kit check can read
 the list and require a cell, or a stated reason for having none, for each.
@@ -40,7 +46,58 @@ dissonance; interaction dynamics; social inference; anticipation.
 | Supplied by the host (5) | character-nodes; action-emotions; group-narrative; corpus-knowledge-section; recurrence-expansion |
 | How the pipeline is set (2) | character-source (emergent or briefed); emergent-lint |
 
-## 3. Personality terms: 284 in 50 methods
+## 3. Steps and renderers (exact, from the type hierarchy)
+
+**Steps on a tick: 18** (implementations of `CognitionTickParticipant`). Fifteen named as participants: gut
+feeling; cognitive profile; domain activation; drive-goal bridge; search budget; appraisal; dissonance; proactive
+regulation; emotion-regulation goal; emotion regulation; CAPS settlement; sub-thought; interaction dynamics;
+situational personality; anticipation. Three not named so: `GoalEmotionMoodBridge`, `SocialBeliefs`,
+`CognitiveGoalOrchestrator`.
+
+**Consolidation phases: 37** (implementations of `ConsolidationPhase`).
+
+- 29 in `mindmap-intelligence`: access frequency; behavioural synthesis; community summary; concern application;
+  confidence calibration; contradiction resolution; curiosity description generation; curiosity refresh; drive
+  description generation; drive profile derivation; edge inference; experience consolidation; goal affect; goal
+  prioritisation; goal recognition; goal resolution; knowledge enrichment; merge detection; other-model
+  derivation; priority signature derivation; quality inspection; quality remediation; recurring thought;
+  retokenisation; schema discovery; search-budget description generation; self-standard derivation; sub-thought
+  consolidation; surfacing aggregation.
+- 8 in `cognition`: belief revision; disposition evolution; dissonance detection; drive adaptation; hygiene
+  adaptation; relational schema evolution; relationship stage; situational deformation.
+
+**Prompt renderers: 43** (implementations of `CognitionPromptRenderer`).
+
+- 32 sections in `cognition`. Thirty named as prompt sections: anticipation; appraisal; attention; behavioural;
+  channel emphasis; character drive; consolidation; constraint; corpus knowledge; curiosity; dissonance; domain
+  activation; drive; emergent goal; entity knowledge; interaction dynamics; mental model; mood; narrative; needs
+  pyramid; other model; reflection; search budget; shadow archetype; social beliefs; social comparison; strategy;
+  sub-thought; temporal focus; user model. Two not named so: `EntityRenderingSection`, `DirectiveSection`.
+- 1 wrapper in `cognition`: `EmergentLintGate.LintedSection`.
+- 10 in `cognitive-runtime`: appraisal; briefing; consolidation; disposition; entity knowledge; goal; inner
+  thoughts; memory; needs; temporal.
+
+## 4. Steps that call a model: 28 classes
+
+Found as every class in the main sources that holds a session pipeline directly, less ten that only wire one. A
+class that reaches a model through one of these is covered by it. Grouped by name and package; when each is
+called has not been traced.
+
+| Group | Classes |
+|---|---|
+| Reading the moment (2) | `LlmAppraisalStrategy`; `LlmSituationClassifier` |
+| Forming a response inside the engine (7) | `LlmDeductiveGoalFormationStrategy`; `LlmCrossAxisGoalEnricher`; `EmotionRegulationGenerationPhase`; `CopingGenerationPhase`; `MentalModelOrchestrator`; `UserModelOrchestrator`; `StrategyLearningOrchestrator` |
+| Remembering and reflecting (4) | `NarrativeContentSummariser`; `LlmReflectionSynthesizer`; `InnerLifeOrchestrator`; `LlmConsolidationSummariser` |
+| Goals in the graph (3) | `LlmGoalInvoker`; `LlmCognitiveGoalDecomposer`; `LlmCognitiveGoalRecognizer` |
+| Consolidation phases (12) | search-budget description; self-standard derivation; other-model derivation; curiosity description; drive description; priority signature; community summary; belief revision; dissonance detection; edge inference; contradiction resolution; knowledge enrichment |
+
+The reply itself is a further model step, made by the host. Local models (the ONNX inference modules) are not in
+this count.
+
+The kit's stand-in (`ScriptedSeams`) knows five of these by their system prompt: appraisal, goal formation,
+regulation, coping, and the extraction of beliefs, desires and intentions. Any other call gets `{}`.
+
+## 5. Personality terms: 284 in 50 places (exact, from the register)
 
 Each live term in `docs/research/provenance-register.yaml` is one claim: a part of the make-up moves one setting
 in one direction. Checked in both directions that is 568 checks on the engine alone. Labels: u unsourced, pf
@@ -83,7 +140,7 @@ The 24 single-term places: `CognitiveDerivationEngine#derivePersonality`;
 
 236 of the 284 sit in `CognitiveDerivationEngine`, which turns a make-up into settings.
 
-## 4. Readings
+## 6. Readings
 
 The reading of a moment is ten numbers: relevance, conduciveness, controllability, novelty, urgency, internal
 standards, external standards, self-agency, other-agency, still-to-come. `EmotionMapper` turns them into emotions
@@ -96,42 +153,120 @@ The emotion type has 23 values. `EmotionMapper` produces 15; fears-confirmed com
 has a producer that no caller reaches (issue #1422). For gloating and gratification no producer was found. The
 rest are not traced yet.
 
-## 5. Worlds
+## 7. Flows the build already checks: 22
+
+`PipelineFlowTest` runs one scripted arc on both assembly paths and checks, besides one "wired" case for each
+capability, these flows: appraisal to felt emotion to mood; mood to the next appraisal prompt; a repeated insult
+to irritation to an anger floor; exchanges to trust; trust to relational schema to the appraisal prompt;
+appraisal to CAPS settlement; regulation to the resource pool; regulation outcome to a CAPS learning step;
+appraisal to theory of mind; search budget; a dated node to anticipation to a standing mood bias to the prompt;
+an accusation to exposure to mood bias to CAPS input to the prompt; drives to goal proposals; a recorded
+experience to consolidation to a node; three on memory hygiene; inner life observed and ticked; cognitive goals
+wired; a save point restored to an identical continuation; world capture complete; one default producer for each
+injected type.
+
+`SignalCensusTest` is the other half: what is written and never read, read and never written, configured and
+never honoured, across 21 modules, with a reasoned allow-list. Neither test lists every flow between
+capabilities; that list does not exist yet (section 11).
+
+## 8. What writes words into the stores
+
+**Memory records, seven families** (each with a `toMemoryInput`): experience (four kinds: observation, action,
+outcome, formative); mood; affect; engagement; reflection; relationship; CBR case. Among experiences only a
+formative one carries a feeling (pleasure, arousal, dominance); observations, actions and outcomes carry none.
+The gut-feeling step searches experiences and keeps only those that carry one.
+
+**Graph nodes: 71 places** in the main sources create a node with `NodeInput.of`; a node made or changed another
+way is not in this count.
+
+| Where | Places |
+|---|---|
+| The pipeline at run time (`cognition`) | 13 |
+| Consolidation and graph services (`mindmap-intelligence`) | 30 |
+| Seeding (`memory-seeding`): biography 13, backstory 1, cold-start 4, import 4 | 22 |
+| `generation-pipeline` | 3 |
+| `knowledge-pipeline` | 2 |
+| The kit's own engine (a thing that comes on the scene) | 1 |
+
+**Who composes the words** has four answers: the host gives them (an event's text); a model writes them at one
+of the steps of section 4; they are fixed in the code; or they are an identifier built from values
+(`drive-profile-competence`), which is not prose. The 71 places and the memory writers have not each been sorted
+into these four yet. Fixed prose that lands in a store, found so far, is all in cold-start seeding:
+
+| Fixed text | Count | Where |
+|---|---|---|
+| A first-person memory and a belief for each pair of category and tendency ("I find myself drawn to new people readily. …") | 20 pairs and 1 fallback | `TemplateTextGenerator` |
+| A goal for each of the four drives, the same for every character ("Connect with others — maintain meaningful relationships") | 4 | `SyntheticGraphWriter#DRIVE_GOAL_TEXT` |
+| A goal phrase for a declared affinity that has no text of its own | 2 | `SyntheticGraphWriter#writeAffinityGoals` |
+
+## 9. The kit's engine as it stands
+
+The kit's engine switches cold-start seeding on (`Engine`: `coldStartEnabled(true)` with the shipped seeder and
+its default settings). On a character's first tick, before anything has happened to it, the seeder:
+
+1. takes two situations from each category of the CAPS network (the first and last input node by id), each with
+   the description written on that node;
+2. settles the network on each for this make-up and keeps the strongest tendency, if its strength is 0.15 or
+   more (at most 24 in all);
+3. stores for each a formative memory and a belief in the fixed wording for that category and tendency, with
+   pleasure, arousal and dominance derived from the tendency, and a behavioural node when the strength is 0.3 or
+   more;
+4. stores six mood points for the past week and the four drive goals.
+
+So every character of the kit starts with memories of nothing that happened, in words fixed in the code, chosen
+by its make-up. In the kit these are the only experiences that carry a feeling, since the script's own events
+are stored as observations.
+
+**What the emergent prompt holds today.** Printed for GB-002 with the kit's own command (no model): 5 of the 43
+renderers produce anything.
+
+| Section | What it says | Where the words come from |
+|---|---|---|
+| Behavioural | Two lines, the same in both forms: "You have an emerging pull toward turning your attention elsewhere in moments of chaotic or volatile environment where anything could happen without warning. You have an emerging pull toward settling down together with someone in moments of observable distress in another agent — crying, trembling, visible anguish." | Cold-start behavioural nodes; the situation wording is the description on the CAPS node |
+| Drives | Two levels with facts: "Affiliation: 1.0 — 1 relationship; longest without contact 2 days; up to 0% of exchanges negative" | Computed from the scripted history; the things named were given by the script |
+| Curiosity | Four sentences | Fixed sentences chosen by computed values |
+| Goals | The four drive goals with a priority each | Cold-start goal text; the priority is computed |
+| Search budget | Two sentences | Fixed sentences chosen by computed values |
+
+No memory's text is in the prompt, seeded or scripted, and there is no emotion and no mood line (the stand-in
+appraisal finds every situation of little relevance). The two forms differ in the affiliation level and its
+fact, the last curiosity sentence, the order of the first two goals with the affiliation goal's priority, and
+the search-budget sentences.
+
+## 10. Worlds
 
 The thirteen dimensions of `2026-12-22-worlds-moments-people.md` have 5, 11, 5, 2, 6, 4, 5, 4, 3, 3, 2, 3 and 2
 values: 28,512,000 combinations. Covering every pair of values needs at least 66 worlds (the two largest
 dimensions multiplied). The lists in that file were written by thinking of cases, not derived: the kinds of
-moment are to be derived from section 4 (one for each distinct way of reaching each emotion) and the written
+moment are to be derived from section 6 (one for each distinct way of reaching each emotion) and the written
 list mapped onto the derived one to find the gaps in each.
 
-## 6. Counted by class name only
+## 11. Not counted yet
 
-Not censuses: a class named differently is missed.
-
-- Tick steps: 15 classes named `*Participant` in `cognition` (gut feeling, cognitive profile, domain activation,
-  drive-goal bridge, search budget, appraisal, dissonance, proactive regulation, emotion-regulation goal, emotion
-  regulation, CAPS settlement, sub-thought, interaction dynamics, situational personality, anticipation).
-- Prompt sections: 30 classes named `*PromptSection` in `cognition`, 10 in `cognitive-runtime`.
-
-## 7. Not counted yet
-
-- Signals and flows between capabilities: to be taken from `SignalCensusTest` and `PipelineFlowTest`, which the
-  build already checks.
-- The sentence forms each prompt section can produce.
+- Every flow between capabilities (section 7 has only those the build checks).
+- The sentence forms each of the 43 renderers can produce.
+- For each of the 28 model steps: what it is shown, what it returns, when it is called.
 - The state a test can read after a tick (emotions, mood, drives, goals, prospects, habituation, how each other
   person is held, beliefs, what was recalled).
 - What a host can give the engine on a tick and between ticks.
-- The steps that call a model.
-- Every place that writes a memory or a node's text, and who composes the words. To be read first: the cold-start
-  seeding the kit's engine wires in, where the register names `TemplateTextGenerator#TEMPLATES`,
-  `SyntheticGraphWriter#writeFormativeMemory` and `SyntheticGraphWriter#DRIVE_GOAL_TEXT`.
-- Every place where mechanical code decides what a situation means (M1 in `cognitive-tck/TODO.md`); the register
-  names `SituationDeriver#CATEGORY_TO_DOMAIN`.
+- The 71 node-writing places and the memory writers, sorted by who composes the words.
+- Every place where mechanical code decides what a situation means (M1 in `cognitive-tck/TODO.md`). Candidates
+  from this pass: `SituationDeriver` (which situations stand for a category), `TemplateTextGenerator` (which
+  words stand for a tendency).
+- Whether recall can fire on the kit's in-memory store (issue #1426): not checked here.
 
 ## References
 
 - `cognition/src/main/java/io/casehub/neocortex/cognition/core/CognitionCore.java` (`capabilityManifest`) — section 2.
-- `docs/research/provenance-register.yaml` — section 3 (292 entries: 284 live, 8 removed and kept with their proof).
-- `cognition/src/main/java/io/casehub/neocortex/cognition/appraisal/EmotionMapper.java` — section 4.
-- `2026-12-22-worlds-moments-people.md` — section 5.
+- Type hierarchy of `CognitionTickParticipant`, `ConsolidationPhase`, `CognitionPromptRenderer` (IDE index) — section 3.
+- Imports of the session pipeline in the main sources (IDE search) — section 4.
+- `docs/research/provenance-register.yaml` — section 5 (292 entries: 284 live, 8 removed and kept with their proof).
+- `cognition/src/main/java/io/casehub/neocortex/cognition/appraisal/EmotionMapper.java` — section 6.
+- `cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java`, `SignalCensusTest.java` — section 7.
+- `memory-seeding/src/main/java/io/casehub/neocortex/memory/seeding/synthetic/` (`TemplateTextGenerator`,
+  `SyntheticGraphWriter`, `SituationDeriver`, `SeedContentPlanner`, `GenerationConfig`, `CognitiveGraphGenerator`,
+  `CognitiveGraphColdStartSeeder`) — sections 8 and 9.
+- `cognitive-tck/src/main/java/io/casehub/neocortex/cognitive/tck/engine/Engine.java`, `ScriptedSeams.java`; the
+  kit's command `prompt GB-002 emergent` — sections 4 and 9.
+- `2026-12-22-worlds-moments-people.md` — section 10.
 - `specs/issue-1411-constructs-audit/decisions.md` — D10 to D12.
