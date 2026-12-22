@@ -10,6 +10,45 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 Collected 2026-12-22 from the whole discussion of the grid, so that none is lost. Each has a recommendation;
 answer by number. Nothing here has been built or run. When one is answered, move it to **Done** with the answer.
 
+**Checked independently, 2026-12-22.** A second reviewer, working from the code and not shown the
+recommendations below, answered Q1 to Q19 (the record:
+`../docs/specs/issue-1411-constructs-audit/2026-12-22-independent-recommendations.md`). Its answers to Q10 and
+Q11 were not independent. Where the two differ, the line here replaces the recommendation under the item.
+
+- **Same:** Q2, Q3, Q5, Q6, Q7, Q10, Q11, Q14, Q17.
+- **Q1, changed.** The kit already reports the size of a difference. Keep pass, unclear and fail as they are;
+  add the 95% interval of the difference and a mark "at ceiling" or "at floor". A row at its ceiling stays a
+  pass and is left out of any comparison between arms or classes, which prints "no comparison" and not 0.00.
+- **Q2, added.** With seeding off the goals section disappears: a goal for each drive exists only because the
+  seeder wrote it. That is an engine finding to file.
+- **Q4, changed.** 300 calls a class (10 checks, 6 settings, 5 steps); two more draws only on checks that kept
+  their order; the next class only on what the class below failed.
+- **Q5, sharper.** The measure is the largest set of characters in which every pair is kept apart, by size of
+  difference and by role. Characters are not cast by archetype.
+- **Q7, added.** The switch is measured once as a cell of its own on the small model, and every result names
+  the configuration it was made with.
+- **Q8, corrected.** (a) stands, but four pieces of mechanical code on the same path do read a situation's
+  words, and the kit wires one of them. (b) was too broad: the stock descriptions are used three ways and two
+  break the rules (matching by keyword; printing a description to the writing model as the character's own
+  pattern). Only the third, a fixed list that a model chooses from, is for the owner to allow or not. (c)
+  stands; D11 says so itself.
+- **Q9, changed.** All four aims are reworded; the wording is in the record. Aim 2 as written (one ceiling for
+  a class) is at odds with D14.
+- **Q12, changed.** The fault cannot occur on this machine; it belongs to wherever the earlier runs were made.
+  Not 120 calls: mark the affected results "prompt as received not known" now, then 40 calls on the small
+  model, as the control of the first new emergent run, on a clean route.
+- **Q15, done.** Every claim checked holds. Keep all fifteen; merge #1425 into #1431; a scale and a complexity
+  for each are in the record.
+- **Q16, done.** All seven hold. To file: hard cuts left after the ramp fix (two findings as one); five of
+  seven derived weights reach no live appraisal; the path from an event to a feeling is outside the provenance
+  register (remorse beside joy goes in as an entry of that); "rejection" offered and never produced; the
+  archetype profiles, in eidos.
+- **Q18, changed.** Land the branch on main through the work lifecycle at the end of this session, after a
+  squash review, leaving #1411 and #1418 open. Until then a day's design work is on one disk and sessions on
+  main do not see the kit's aims. Landing does not claim the design is agreed.
+- **Q19, changed.** The catalogue stays its own file, cut to its lists; its two sections of rules move into the
+  design.
+
 About the method:
 
 - [ ] **Q1. The measure reports the size of a difference.** Every reply going one way becomes its own result,
@@ -39,16 +78,14 @@ About the method:
       means fixed wording in what a character remembers; a fixed sentence form that states a computed value in
       the prompt is allowed.
 - [ ] **Q9. The aims as worded** in `ORIENTATION.md`, What it is for: correct or confirm.
-- [ ] **Q22. The route to a model has to change before any new run.** Measured 2026-12-22 with one call (the
-      small model; a one-letter system prompt and a one-letter message, sent the way the kit sends): 71,894
-      input tokens, of which the kit wrote about two, and 143 of the 214 output tokens were thinking. The
-      rest is the calling machine's own Claude Code setup: the command's options list hooks, instruction
-      files, memory, skills, plugins and tool servers as loaded unless switched off. Recommended, in this
-      order: (1) the kit records the provider's input and thinking token counts for every call and refuses a
-      run in which the input exceeds what the prompt accounts for; (2) the command is given the options that
-      switch those sources off, checked by one or two calls that must come back near zero; (3) a client that
-      calls a maker's interface directly, for the public test and any other maker. The repeat under Next
-      (Q12) is then made on the clean route, where it settles both doubts at once.
+- [ ] **Q22. Which backend gives a clean call to a Claude model.** Decided 2026-12-22 (D16): the kit reaches
+      every model through the platform's agent provider, not a client of its own. Left to decide: the
+      platform's `claude` backend is the same command line run as a subprocess, so it may add the same text
+      (not measured; one call through it would measure it), and its direct backend needs an API key.
+      Recommended: measure the `claude` backend with one call; if it adds text, that is fixed in the
+      platform, for every consumer; the public test uses the direct backend. What led here: 71,894 input
+      tokens for a two-letter prompt on the kit's old route (`NOTES.md`, 2026-12-22). The repeat under Next
+      (Q12) is made on the clean route, where it settles both doubts at once.
 
 About the entries that exist:
 
@@ -90,7 +127,8 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 
 ## Next, in order
 
-- [ ] **Make the route to a model clean, and check it on every call** (Q22). Nothing below that calls a model
+- [ ] **Make the route to a model clean, and check it on every call** (Q22; D16, through the platform's agent
+      provider). Nothing below that calls a model
       is run before this. The kit's data files gain the provider's input and thinking token counts for each
       call, and a run is refused when the input exceeds what its prompt accounts for.
 - [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
@@ -142,13 +180,24 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       golden to an entry; rows taken from the engine's own models and behaviours; arms and checks, the no-call
       ones first; several settings (this seed house, everyday ones, a hidden-role game house); a plain-history
       arm. GB-001 to GB-004 are unchanged and become its far corner. The aims are set (`ORIENTATION.md`, What it
-      is for) and decisions D1 to D15 are recorded; the design text has had one review and is not yet rewritten
+      is for) and decisions D1 to D16 are recorded; the design text has had one review and is not yet rewritten
       on D13. What has to be in place, in order, and what is open with the owner: `NOTES.md`, 2026-12-22. Until
       the design is agreed nothing else in this file, `README.md` or `ORIENTATION.md` changes:
       `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`, with its decisions in
       `specs/issue-1411-constructs-audit/decisions.md`; the other files of this work are listed in
       `ORIENTATION.md` (Still outside this folder). `docs/HANDOVER.md` section 8 names the game as where
       emergence is to be proved; this folder had not said so.
+- [ ] **Found by the independent check, to act on** (no calls; the record names file and line for each).
+      (1) The kit's assembly of the engine wires a keyword classifier (`Engine`, line 248), which the factory
+      does not and the rules forbid; the emergent results were made with it. (2) The kit's configuration also
+      turns on the directive prefaces, so the recorded emergent prompts are not the bare sections. (3)
+      `COGNITIVE-TCK.md` prints 0.00 as what the engine has still to supply for two pairs that are both at
+      their ceiling. (4) `FINDINGS.md`, `results.yaml` and the table carry no note of either doubt about how
+      the prompts arrived. (5) Corrections to the inventory: 1,754 distinct stored readings, not 1,704; some
+      may have been made with two signs replaced by "?"; joy with no pull to approach runs from above 0.1 to
+      0.3; four more pieces of mechanical code read a situation's words; an archetype sets no resting facets.
+      (6) `decisions.md` says "all twelve" and has sixteen; D3 lists six arms and the design seven; the README
+      says commits cite #1411.
 - [ ] **Derive the game's requirements from its rules** (no calls; decision D15, issue #1419). Each event the
       rules of a hidden-role game produce, for each role, and what a character has to do in it; each becomes
       a named row of the kit or is shown to be one already. Replaces the first draft of seven in the issue.
@@ -162,8 +211,11 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
-- [ ] **A client that calls a maker's interface directly** (no calls to build; found 2026-12-22 from the code
-      and the stored records). (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
+- [ ] **Move the kit onto the platform's agent provider** (decision D16; no calls to build). `RealModel` goes;
+      a role's model becomes an entry of `agent-config.yaml`; every trial starts from nothing (a single-shot
+      call, or a pool cleared on every call); the token counts each call returns are stored and checked.
+      eidos can supply routing and rendered briefs if a later tier needs them. Found 2026-12-22 from the code
+      and the stored records, before that decision: (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
       holds the cache, the count of calls and the command-line call in one class; the first two are split out
       before a second client is written. (3) A model is chosen by name alone (`Tck`, `Roles`), so a name needs
       a maker. (4) The command sets no sampling settings and records none. (5) The command line adds

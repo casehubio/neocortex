@@ -71,9 +71,10 @@ The project is being drawn into this folder. These are still elsewhere and are p
 | What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
 | Published tests of emotion and persona in models, and what was seen of each (one in full, six abstracts) | `../docs/research/2026-12-22-citation-audit-3.md` |
 | The design for the kit as a grid: for review, not agreed, not yet rewritten on decision D13 | `../docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md` |
-| The decisions behind that design, D1 to D15, each with what was given up | `../specs/issue-1411-constructs-audit/decisions.md` |
+| The decisions behind that design, D1 to D16, each with what was given up | `../specs/issue-1411-constructs-audit/decisions.md` |
 | What the engine holds, counted from the code, and where a model's stored readings fall | `../docs/specs/issue-1411-constructs-audit/2026-12-22-engine-inventory.md` |
 | The settings, moments and people the design draws on | `../docs/specs/issue-1411-constructs-audit/2026-12-22-worlds-moments-people.md` |
+| An independent check of the open questions, from the code: a recommendation and the evidence for each, the fifteen review issues checked one by one, and corrections to the inventory | `../docs/specs/issue-1411-constructs-audit/2026-12-22-independent-recommendations.md` |
 | Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
 | The checks of the matrix and of the status file | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/` (`ProofMatrixTest`, `ResearchStatusTest`) |
 | The tie between the first entries and the probes they came from: the briefs are those run there, and the kit's emergent prompt is the one that harness builds | the same module, `realmodel/CognitiveTckBridgeTest` |

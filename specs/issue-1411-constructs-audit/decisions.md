@@ -192,3 +192,16 @@ All twelve were reached in discussion, with no written exploration and no outsid
 **Sources:** issue #1419 (the requirements written out); `docs/HANDOVER.md` section 8, threads 1 and 6; `cognitive-tck/TODO.md` (Q5, telling characters apart; Q21, what the game is and where its host lives).
 **Exploration:** quick
 **Status:** captured
+
+## D16: The kit reaches every model through the platform's agent provider
+
+**Choice:** The kit's own client (`RealModel`, a hand-written call of the Claude Code command line) is replaced by the platform's `AgentProvider` (`casehub-platform-agent-api`), for the character's reply and for the engine's model steps alike. Which model serves which role, pooling, and when a session is cleared are stated in `agent-config.yaml`. Every trial starts from nothing: a single-shot call, or a pool cleared on every call. The kit keeps one check of its own: it stores the token counts each call returns and refuses a run in which the input exceeds what the prompt accounts for.
+**Alternatives:**
+- Write a direct client in the kit — duplicates what the platform already has (backends for several makers, sampling settings, token counts, pools, rate limits), against the rule that work goes in the repository that owns it.
+- Keep the kit's command and add options to it — mends one maker's route only, and leaves the kit on a different route from the engine it tests.
+**Rationale:** The engine under test already reaches models through this interface (`cognition/pom.xml` depends on the agent API; the consolidation phases use `SessionPipeline`), so the kit was the odd one out. One route gives other makers' models, stated sampling settings and token counts on every result, and turns the table of role against model class (D14) into configuration.
+**Trade-offs:** This does not by itself give a clean call to a Claude model. The platform's `claude` backend is the same command line run as a subprocess, from the JVM's working directory; it passes on the system prompt and the model but not the sampling settings (`ClaudeAgentClient`, lines 163 to 190). What it adds to a call has not been measured. A clean call needs either the platform's direct backend (`AnthropicNativeChatModel`, which needs an API key) or a change to the `claude` backend, made in the platform for every consumer. A session that keeps its conversation would be a second memory beside the engine's and would hide whether the engine's memory works, so no pool that keeps turns is used for a character. The kit takes on a dependency it did not have, and the stored results were obtained on the old route.
+**Depends on:** D14
+**Sources:** platform `agent-api` (`AgentProvider`, `AgentSessionConfig`, `ModelParameters`, `AgentInvocationResult`); platform `agent-claude-core` (`ClaudeAgentClient`); platform `docs/guides/consumer-guide.md` (Agent infrastructure; pool configuration and clearing policies); `cognition/pom.xml`; `cognitive-tck/NOTES.md` 2026-12-22 (the one-call measurement).
+**Exploration:** quick
+**Status:** captured

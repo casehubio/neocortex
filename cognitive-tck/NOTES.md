@@ -198,7 +198,7 @@ say the engine does.
 - **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
   ceiling of each model class and keep what none passes; be a public test model makers can aim at; foundations
   first.
-- **How the kit is to be built** (decisions D1 to D15). From the smallest unit up, in layers. One moment and one
+- **How the kit is to be built** (decisions D1 to D16). From the smallest unit up, in layers. One moment and one
   hand-written golden to an entry. The brief first, with no engine; then the engine, primed with what happened
   and never with what it means, reading both the prose and the engine's own values. Rows are derived and counted
   from the engine's code, not picked. Where a model is in the path, what gets run is chosen from measured data.
@@ -244,6 +244,11 @@ say the engine does.
   is still due to the form; whether a result would be the same on a clean route is not known. Results stand as
   recorded, with how they were sent. No new run is made until the route is clean and the size of every call's
   input is recorded and checked.
+- The kit was the odd one out: the engine it tests already reaches models through the platform's agent provider,
+  which has backends for several makers, sampling settings, token counts on every result, pools and clearing
+  policies. The kit moves onto it (decision D16). That does not by itself give a clean call to a Claude model:
+  the platform's `claude` backend is the same command line run as a subprocess, and what it adds is not yet
+  measured.
 
 **Next, in order.** Each step rests on the one before.
 1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27
