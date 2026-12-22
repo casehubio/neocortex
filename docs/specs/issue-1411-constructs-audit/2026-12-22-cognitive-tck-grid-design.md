@@ -257,6 +257,10 @@ assertion about the engine and counts for or against it.
 
 In R and E a model reads every moment the engine is shown, past events included.
 
+The engine's prompt may quote a remembered event word for word, and plain history holds the same words. That is
+the engine's recall at work, so it stays in D and E and is not treated as a fault of the comparison; C records
+which sentences of the prompt quote an event.
+
 ### 4.2 Chains in R and E
 
 Each trial is its own chain: a fresh engine, the same priming, its own readings by the model (fresh samples,
@@ -361,6 +365,11 @@ question, so a memory comes back only if it holds every word of the moment. A ce
 expected to fail B until that is settled. Such a cell is run on a deployed store, never on the in-memory
 substring double, and the store is named with the result.
 
+**Mood is not said.** With an appraisal step configured the engine prints no mood section
+(`CognitionCore.promptSectionsInternal`), so once the emotions of an event have faded nothing in the prompt
+carries it (#1429). A row whose forms then differ only in mood, mood decay among them, is expected to pass B
+and fail C and D.
+
 ### 5.2 The other mechanisms
 
 Listed by the rationale's sections, with the tier where each is enumerated when that tier opens, not before.
@@ -430,8 +439,11 @@ Tiers, in the order their parts depend on each other:
 moment shown, and so is not arm D. The emergent results of GB-001 and GB-002 were obtained with seven
 hand-written memory lines (`EnginePrompt.SITS`); they stand as recorded and are labelled so. None of the four
 counts in a tier's denominator. When tier 8 opens, grid versions are written as new cells with a four-part
-golden. The levels table in `cognitive-tck/README.md` counts how many things are held; in the grid it is the
-"how many at once" axis.
+golden. They are not rewritten into the grid's form: an entry with a result is not edited, and a golden written
+after the results would be post-hoc. The loader, the arm names and the results table are shared. The levels
+table in `cognitive-tck/README.md` counts how many things are held, which in the grid is the "how many at once"
+axis; the known person, personality and hidden aims that its levels also name are behaviours and make-up here,
+so a cell has no `level:`.
 
 ## 7. Settings and casts
 
@@ -509,7 +521,10 @@ need for company in full, and nothing an act does lowers curiosity. A cell that 
 
 ## 8. Measurement and analysis
 
-A reply ends in one of a few fixed words; that is what is counted. No model judges a reply.
+A reply ends in one of a few fixed words; that is what is counted. No model judges a reply. The word is the
+kit's measuring instrument, not the engine's act-selection step, so #1411's open decision does not change how
+tiers 1 to 3 are counted. If #1411 has the need levels choose the act, tier 4 gains a step between psyche and
+response that is checked with no model call, and its pass rule is written then.
 
 **Arm B passes** when every assertion of the golden psyche holds in both forms. There is no "unclear". There
 are four kinds of assertion, and the build rejects any other.
@@ -577,8 +592,10 @@ hundreds of cells some pass by chance. So that a gain is always taken from equal
 sides being compared passes its first run, the other side's pair is run a second time as well. That second run
 adds to the gain and cannot turn a fail into a pass. Nothing else is run again.
 
-**A fresh sample is a different call.** The draw number and the word order are part of the key a reply is
-cached under, of the data file's name and of the result row. A data file is never overwritten, a failed call
+**A fresh sample is a different call.** The form, the trial number, the draw number and the word order are part
+of the key a reply is cached under, and the draw number and the word order of the data file's name and of the
+result row. Without the form in the key, two forms that happen to send one prompt share their replies and read
+as exactly alike. The request holds its words in one marked place, which the runner fills in either order. A data file is never overwritten, a failed call
 is never cached, runs that write results take a lock, and a repeat made the same day is recorded and not
 dropped as a duplicate. Each row carries the date the reply was given, not the date the row was written. The
 runner does none of this today.
@@ -596,7 +613,9 @@ two runs, so out of 40 a form. A side **passes** when it passed and repeated.
 
 The comparison a claim rests on is **E against P**: both start from the same record. Where E did not run
 because B or D failed, the engine side did not pass. Where D was unclear, E did not run and nothing was
-measured: if P passes, the cell is "unclear", not a loss. The same table read for D against P says what the
+measured: if P passes, the cell is "unclear", not a loss. The gates can only count against the engine (E might
+have passed on the model's narrative where D failed), which is the side an error should fall on; each tier
+reports how many cells each gate stopped. The same table read for D against P says what the
 engine would add if its moments were read correctly. It is not reported where the reading of the moment under
 test differs between the forms of a past, make-up or time flip, since D was handed the difference. A tier's
 result is the number of its cells in each of the five rows, and the prediction of section 9 is that "adds"
@@ -660,8 +679,11 @@ the engine's model calls (arms R and E), and the encoding re-run, which is place
 
 **To build, in this order. None of it needs a model call.**
 
-1. Seed the engine from `characters/`: make-up values, people, facts known, and no memory or feeling.
-   Briefed, engine and plain-history arms then start from one person.
+1. Seed the engine from `characters/`: make-up values and names, and no memory, fact or feeling. What a
+   character knows, of people or things, comes from past events (section 4.1); the prose on relationships and
+   `knows_about` and the `feels` lines in a character file are for the brief only. `W.yaml` gives no
+   personality yet, and a cell cannot use a character until it does. Briefed, engine and plain-history arms then
+   start from one person.
 2. `behaviours.yaml`, and a cell entry under `cognitive-tck/cells/`: behaviour, world and person, things held,
    what is asked, character, past events (when, what happened, who was there), what is dated ahead, the moment,
    when it is asked about and who is present, request and words, the two forms, the control with the way it is
@@ -674,7 +696,8 @@ the engine's model calls (arms R and E), and the encoding re-run, which is place
    reading, psyche or expected words changed after an engine result is marked post-hoc; tier counts and
    register coverage.
 4. The kit's engine as a host: the operations of section 4.1, which `Engine` does not have (it records an
-   exchange with every moment it is told of); the rules for model calls of section 2; the whole prompt; a record of
+   exchange with every moment it is told of); its model steps taken as a constructor argument (it builds
+   `ScriptedSeams` itself today); the rules for model calls of section 2; the whole prompt; a record of
    what the store returned; and an embedded deployed store (`SqliteMemoryStore` can be built only by CDI today
    and needs a constructor). Then a probe of this path with no model, on a scratch case that will never be a
    cell.
@@ -729,8 +752,8 @@ method finds things.
 - Fixing what the cells find in the engine. Each fault gets its own issue when found. Those found while
   checking this design: #1422 (pity never fires), #1423 (the narrative replaces the computed emotions), #1424
   (the appraisal is shown no memory), #1425 (a failed appraisal looks like an irrelevant moment), #1426
-  (recall into the moment), #1428 (relief on unrelated news). #1427 (no memory writer) is a dependency, listed
-  in section 10.
+  (recall into the moment), #1428 (relief on unrelated news), #1429 (mood is not said). #1427 (no memory
+  writer) is a dependency, listed in section 10.
 
 ## References
 
