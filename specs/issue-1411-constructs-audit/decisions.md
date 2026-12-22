@@ -74,6 +74,7 @@ All twelve were reached in discussion, with no written exploration and no outsid
 **Sources:** `docs/HANDOVER.md` section 8; `cognitive-tck/characters/W.yaml`.
 **Exploration:** quick
 **Status:** captured; the held-out setting is replaced by D10
+**Amended:** the settings are a range, chosen to differ on stated dimensions: company (alone, one other, a group); tie (stranger, colleague, friend, kin); who has say over whom (nobody, they over me, I over them); what is at stake; whether anything is hidden; how long the shared past is. The range includes a workplace team, a circle of friends and a family outing as well as people who work alone and the game house. The first draft's everyday settings were almost all people working alone, which suits the tiers with one person and one event and left ties between people to the game alone. Family and friendship scenes carry strong defaults in a model (people are kind to their children, friends forgive), so the rule for the game's roles holds there too: a cell whose golden is what anyone would do shows nothing.
 
 ## D7: Additions for outside review
 
