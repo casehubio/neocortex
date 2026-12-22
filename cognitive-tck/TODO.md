@@ -69,6 +69,23 @@ Housekeeping:
 - [ ] **Q19. Fold `2026-12-22-worlds-moments-people.md` into the design** when it is rewritten. Recommended:
       yes.
 
+About the game the kit leads to (`ORIENTATION.md`, Where it leads):
+
+- [ ] **Q20. What "good enough" means before a whole game is played.** Recommended, all four on the model
+      class used for each role: (1) the behaviours a game exercises are a named list in the kit: what is held
+      differing from what is shown; trust and suspicion of a known person moving on an event; a feeling about
+      a coming vote or night; a loss; recall of who did what; a want against a fear; make-up showing in how
+      each person takes the same event. (2) Each holds through the engine at or near the brief's mark. (3)
+      The cast is no larger than the number of characters that class keeps apart (Q5). (4) The game's host
+      runs end to end on scripted stand-ins and passes its flow checks before any model call. Then a short
+      game first (few players, few days), with predictions written before it and the number of calls worked
+      out from the host's design.
+- [ ] **Q21. What the game is and where it lives.** Recommended: our own hidden-role game in that genre
+      (secret roles, losses by night, votes by day), with its own name, setting and cast, and not a
+      television format's name, branding or signature look, the more so as it is to be shown publicly. Its
+      host is an application built on the engine, so it belongs in an example or application repository, not
+      in this one; #1419 and #1420 then keep only what the engine has to provide.
+
 ## Next, in order
 
 - [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,

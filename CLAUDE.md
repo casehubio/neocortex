@@ -200,6 +200,10 @@ aims, not results.
    learn by rote.
 4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
 
+Where it leads: when the kit shows the engine is good enough on the behaviours a game needs, a whole
+hidden-role game is played by emergent characters. What "good enough" means is a named list of the kit's
+behaviours, still to be set (`cognitive-tck/TODO.md`, Q20).
+
 **One home.** Start at `cognitive-tck/ORIENTATION.md`: one page with the aims, the reading order and every
 file of this work, inside that folder and outside it. What a session learns, or a discussion settles, goes
 into that folder's existing files as it happens: aims in `ORIENTATION.md`, a dated note in `NOTES.md`, the

@@ -26,6 +26,13 @@ Aims, set 2026-12-22. They are aims, not results; the reasoning is in `NOTES.md`
    learn by rote.
 4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
 
+**Where it leads.** When the kit shows the engine is good enough on the behaviours a game needs, a whole
+hidden-role game is played by emergent characters: several people, secret roles, votes and losses over days
+(`../docs/HANDOVER.md` section 8; issues #1419 and #1420). The game is the far test of whether the parts
+compose. It is one setting among several and never the only proof. What "good enough" means is not yet set
+(`TODO.md`, Q20): it is to be a named list of the kit's behaviours that hold on the model class used, not a
+judgement by feel.
+
 ## Read, in this order
 
 | # | File | What it gives you |
