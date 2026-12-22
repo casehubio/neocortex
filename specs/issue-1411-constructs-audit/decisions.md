@@ -1,7 +1,7 @@
 # Decisions — the cognitive TCK as a grid (#1411)
 
 Design: `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`.
-All nine were reached in discussion, with no written exploration and no outside search, so each is marked `quick`.
+All ten were reached in discussion, with no written exploration and no outside search, so each is marked `quick`.
 
 ## D1: The unit is one moment with one golden
 
@@ -73,7 +73,7 @@ All nine were reached in discussion, with no written exploration and no outside 
 **Trade-offs:** Three casts to write and keep. Whether the game house is the held-out one or a development one is the owner's call (`docs/HANDOVER.md` section 8 thread 1 names it as where emergence is to be proved).
 **Sources:** `docs/HANDOVER.md` section 8; `cognitive-tck/characters/W.yaml`.
 **Exploration:** quick
-**Status:** captured
+**Status:** captured; the held-out setting is replaced by D10
 
 ## D7: Additions for outside review
 
@@ -85,7 +85,7 @@ All nine were reached in discussion, with no written exploration and no outside 
 **Depends on:** D3, D6
 **Sources:** `docs/research/provenance-register.yaml` (284 terms; 207 unsourced, counted 2026-12-22); `cognitive-tck/README.md` ("What a paper would still need").
 **Exploration:** quick
-**Status:** captured
+**Status:** captured; held-out cells are replaced by D10
 
 ## D8: The game's own words may be used
 
@@ -108,5 +108,18 @@ All nine were reached in discussion, with no written exploration and no outside 
 **Trade-offs:** Slow to reach the composites that matter most to the product.
 **Depends on:** D1, D2
 **Sources:** `cognitive-tck/README.md` ("Levels"); `CLAUDE.md` (Provenance of Cognitive Rules and Constants).
+**Exploration:** quick
+**Status:** captured
+
+## D10: Generality is shown by first runs on new batches, not by one held-out setting
+
+**Choice:** The kit keeps growing in batches of new situations and new people. Each case's first result, against an engine that has never been run on it, is recorded with the engine's commit and is never overwritten. The share of a new batch that passes at its first run is the measure of generality, reported for every batch. A fix made after a failure is stated as a general rule and is confirmed on cases written after it, not on the case that failed. No setting is withheld; the game house is developed on like the others.
+**Alternatives:**
+- One setting held out, as in D6 and D7 — it answers the question once; after the first look and the first fix it is spent.
+- Growth without a first-run record — a case that fails, is fixed and then shows as a pass is a larger set to build against, which is the complaint itself.
+**Rationale:** "Built against its own tests" is true of any engine developed with a test kit. What answers it is how the engine does on cases it has not met. A growing kit supplies those without end, provided the first meeting is what is counted.
+**Trade-offs:** Cases written by someone who knows the engine lean towards what it can do. Batches are therefore drawn from the grid by a rule stated first, with settings and people not used before; cases from someone who has not seen the engine, or from published vignettes, would be stronger still. No number of cases shows the engine is universal: the claim is "held at first run on this many new settings and people". It is still a claim about following our goldens, not about people.
+**Depends on:** D2, D9
+**Sources:** `cognitive-tck/README.md` ("Rules that do not bend": only a model reads a situation; a result's entry is not edited); `cognitive-tck/TODO.md` (the census of mechanical code that decides what a situation means, M1).
 **Exploration:** quick
 **Status:** captured
