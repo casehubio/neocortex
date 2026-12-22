@@ -189,7 +189,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       emergence is to be proved; this folder had not said so.
 - [ ] **Found by the independent check, to act on** (no calls; the record names file and line for each).
       (1) The kit's assembly of the engine wires a keyword classifier (`Engine`, line 248), which the factory
-      does not and the rules forbid; the emergent results were made with it. (2) The kit's configuration also
+      does not and the rules forbid; the emergent results were made with it. It was added 2026-12-20 with no
+      reason given, and it is to come out: that step is filled by a model through the agent provider, or left
+      empty and reported as not wired, and the emergent results get a note. Line 180 wires a rule-based
+      extractor of sub-thoughts, not yet checked against what the factory does. (2) The kit's configuration also
       turns on the directive prefaces, so the recorded emergent prompts are not the bare sections. (3)
       `COGNITIVE-TCK.md` prints 0.00 as what the engine has still to supply for two pairs that are both at
       their ceiling. (4) `FINDINGS.md`, `results.yaml` and the table carry no note of either doubt about how
