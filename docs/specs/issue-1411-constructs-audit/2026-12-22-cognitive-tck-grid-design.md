@@ -300,10 +300,10 @@ which sentences of the prompt quote an event.
 
 ### 4.2 Chains in R and E
 
-Each trial is its own chain: a fresh engine, the same priming, its own readings and other model replies (fresh
-samples, never cached ones) and, in E, its own reply. A form has 20 chains, not one reading sent 20 times. Every raw
-reading is kept with the values it produced. A reading whose call fails, that is malformed or that lacks a
-check is not a reading: the chain is void, never "nothing felt". The first two are known as section 2 says.
+Each trial is its own chain: a fresh engine, the same priming, its own readings and other model replies, sampled
+for that chain and shared with no other, and, in E, its own reply to the chain R made (section 8). A form has 20
+chains, not one reading sent 20 times. Every raw reading is kept with the values it produced. A reading whose
+call fails, that is malformed or that lacks a check is not a reading: the chain is void, never "nothing felt". The first two are known as section 2 says.
 That all ten checks are there is the kit's own check, since the engine fills in what is missing (section 3.1).
 The budget is checked before the run, and running out stops the run.
 
@@ -613,12 +613,15 @@ Feelings the golden does not name are reported and not judged.
 
 - In each form, at least 16 of the 20 chains leave a psyche that meets every assertion about one form alone:
   felt or not, recalled or not, held ahead or not, and higher, lower or level than before the moment.
-- Every assertion that sets one form against the other holds between the two forms' medians: the median of each
-  form's 20 values, a feeling or a dread or hope that is not held counting as zero, compared as arm B compares
-  two values. The two forms' chains are independent samples, so no chain is paired with another.
+- Every assertion that sets one form against the other holds over every pairing of a chain of one form with a
+  chain of the other, 400 pairs. Each pair is compared as arm B compares two values, a feeling or a dread or hope
+  that is not held counting as zero. The share is the pairs in which the first form is higher, plus half of those
+  that are level. At 0.7 or more the first form is higher, at 0.3 or less it is lower, and in between the two are
+  level. The two forms' chains are independent samples, so no one pairing is singled out.
 
-How often each check of a reading matched the golden's level is reported and does not gate. The 16 and the
-median are engineering choices.
+Where the readings do not vary, the second rule gives arm B's answer. For a yes-or-no value its 0.7 is a
+difference of 8 chains in 20, the bar a pair of replies has to clear. How often each check of a reading matched
+the golden's level is reported and does not gate. The 16, the 0.7 and the 0.3 are engineering choices.
 
 **Arm C passes** when the engine's prompt says in words (`said`, the constructs audit's term) every assertion
 that differs between the forms, and says nothing the golden denies. A person judges it and records the words
@@ -688,14 +691,26 @@ sides being compared passes its first run, the other side's pair is run a second
 adds to the gain and cannot turn a fail into a pass. Nothing else is run again to score a cell. The emphasis
 measure of section 6 makes runs of its own.
 
-**A fresh sample is a different call.** The arm, the form, the trial number, the call's place in its chain, the
-draw number and the word order are part of the key a reply is cached under; the arm, the draw number and the
-word order are part of the data file's name and of the result row. Without the form or the arm in the key, two
-forms or two arms that happen to send one prompt share their replies and read as exactly alike, and without the
-place in the chain the first and the thirtieth meeting of one event can share a reading. The request holds its words in one marked place, which the runner fills in either order. A data file is never overwritten, a failed call
-is never cached, runs that write results take a lock, and a repeat made the same day is recorded and not
-dropped as a duplicate. Each row carries the date the reply was given, not the date the row was written. The
-runner does none of this today.
+**A fresh sample is a different call.** A chain's calls and the reply that ends it are cached under different
+keys.
+
+| Call | Key | New draw |
+|---|---|---|
+| In a chain (a reading, another model step) | entry, form, who reads the moment (hand or model), trial number, place in the chain, chain draw. No arm and no word order | for a void chain, and for a repeat |
+| The reply | arm, entry, form, trial number, word order, reply draw | for a reply lost in transport, a spoiled pair, and a repeat |
+
+So E replies on the very chains R judged. A spoiled pair keeps its chains, since the `none` limit is about reply
+words. A repeat of E draws new chains, and R's assertions are computed on them and reported; they change no R
+outcome. The control's two forms are not the pair's. Without the form in a key, or the arm in a reply's, two
+that happen to send one prompt share their answers and read as exactly alike; without the entry, two cells with
+one moment share readings and are not two pieces of evidence; and without the place in the chain the first and
+the thirtieth meeting of one event can share a reading.
+
+The arm, the reply draw and the word order are part of the name of a reply's data file and of its result row,
+the chain draw of a chain's, and a reply's row names the chain it answered. The request holds its words in one marked place, which the runner fills in either
+order. A data file is never overwritten, a failed call is never cached, runs that write results take a lock, and
+a repeat made the same day is recorded and not dropped as a duplicate. Each row carries the date the reply was
+given, not the date the row was written. The runner does none of this today.
 
 **The engine against plain history.** The gain is the engine arm's difference minus P's, each summed over its
 two runs, so out of 40 a form. A side **passes** when it passed and repeated.
@@ -844,6 +859,10 @@ method finds things.
 - **A cell can stay closed on noise.** At 20 a form a true difference of 0.40 passes a little over half the
   time, and passes twice running about a third of the time (normal approximation to the binomial). The gate
   errs on the side of caution; the tally says how many cells did not repeat.
+- **What arm R can see.** In simulation (normal values on a 0.05 grid, spreads assumed and not measured from a
+  model), two forms with no real difference read as level 97 times in 100 and as higher 1 or 2 in 100. A real
+  difference as large as the spread of the readings is read as higher 3 times in 4, one of two thirds the spread
+  4 in 10. A working engine whose readings vary more than it moves them fails R.
 - **Calls.** Tier 1 is 18 cells: 3,600 calls a model for the four pairs if every cell clears every gate, and
   12,960 with every control and repeat. Tier 2 is 26 cells: 5,200 and 18,720. Past events read by a model add
   to both. The kit's default budget is 450. A run plan names its cells, so the owner sees the number first.
