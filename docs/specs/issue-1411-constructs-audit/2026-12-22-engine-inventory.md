@@ -386,7 +386,9 @@ runs (`cognition-longitudinal/realmodel-runs/`, 2026-11-29 to 2026-12-02). Count
 
 **Readings use a small part of the space.** Over the nine checks every run has there are 51,840 regions; the
 readings fall in 273. Half of them are in 18 regions, 80% in 69, 95% in 188. The mapper makes 65 distinct sets
-of emotions of them.
+of emotions of them: 5 sets hold half the readings, 16 hold 80%, 31 hold 95%. One situation read for different
+characters, moods and repeats spreads over many regions: 58 for an ambiguous remark ("interesting choice"), 34
+for a plain insult.
 
 **How well a cut is held.** Where one prompt was asked more than once (415 prompts, 2,137 pairs of readings),
 the share of pairs that fell on different sides of a cut:
@@ -400,7 +402,8 @@ held are the ones that sit 0.1 apart or in the middle of where the readings clus
 values and 68% of novelty values are within 0.05 of a cut.
 
 **One side barely reached.** Relevance below 0.2: 12 readings of 1,704. Novelty above 0.5: 37. Conduciveness
-above 0.6: 64. Urgency above 0.7: 84. Self-agency above 0.5: 140.
+above 0.6: 64. Urgency above 0.7: 84. Self-agency above 0.5: 140. A cut like these counts as held in the table
+above only because almost nothing is on its far side.
 
 **The checks move together.** 11 of the 36 pairs of checks correlate at 0.5 or more (conduciveness with
 external standards 0.86; relevance with urgency 0.80).
