@@ -229,6 +229,12 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       decide what a session carries within a trial. Filed for the engine: #1451, the eleven steps clear
       before every call, as the reading step does, or say why not; #1452, a consolidation session is not
       shared between characters; #1453, the inner-life step's changing instructions reach the model.
+      Queued in this order: #1452 first (the only one where one character's content reaches another, and it
+      needs no platform change: a task can clear its session before its query), then #1451, then #1453 on
+      top of #1451 (same file). Whichever is first builds the recording pipeline the other two reuse; each
+      starts with a test that confirms or refutes what was read. casehubio/platform#1201 is at the end of
+      the platform's queue, cut from main; it gates the kit's first real-model run through the agent
+      provider and is pulled forward when that run is near.
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
