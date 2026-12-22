@@ -392,7 +392,8 @@ people are listed with tier 5, and the expected result of arm B for them today i
 question, so a memory comes back only if it holds every word of the moment, and on SQLite a full stop, a
 comma or an apostrophe makes the search throw. A cell that needs recall is **not run**, blocked by #1426 and
 #1427. When it runs, it runs on a deployed store, never on the in-memory substring double, and the store is
-named with the result.
+named with the result. Until #1426 is fixed every other cell runs on the in-memory stores: on SQLite the search
+would throw at any punctuated moment, and by section 2 the arm would fail for that whatever its behaviour.
 
 **Mood is not said.** With an appraisal step configured the engine prints no mood section
 (`CognitionCore.promptSectionsInternal`), so once the emotions of an event have faded nothing in the prompt
