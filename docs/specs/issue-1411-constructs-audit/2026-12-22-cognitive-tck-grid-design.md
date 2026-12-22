@@ -862,7 +862,7 @@ method finds things.
 - **What arm R can see.** In simulation (normal values on a 0.05 grid, spreads assumed and not measured from a
   model), two forms with no real difference read as level 97 times in 100 and as higher 1 or 2 in 100. A real
   difference as large as the spread of the readings is read as higher 3 times in 4, one of two thirds the spread
-  4 in 10. A working engine whose readings vary more than it moves them fails R.
+  4 in 10. A working engine that moves them by two thirds of their spread or less mostly fails R.
 - **Calls.** Tier 1 is 18 cells: 3,600 calls a model for the four pairs if every cell clears every gate, and
   12,960 with every control and repeat. Tier 2 is 26 cells: 5,200 and 18,720. Past events read by a model add
   to both. The kit's default budget is 450. A run plan names its cells, so the owner sees the number first.
