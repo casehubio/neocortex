@@ -235,7 +235,9 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       provider and is pulled forward when that run is near. Last in the queue, on top of #1453 because it
       touches the same classes: #1456, the sample replies in the instructions of five steps carry content
       (a real person's life in the step that reads what another said; a sample situation and numbers in
-      four others) where every other sample has placeholders.
+      four others) where every other sample has placeholders. After it, the kit's own: #1457, the check on
+      the constructs map reports a class that fails to link as "no class" (from the review of #1454; no
+      known case).
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
