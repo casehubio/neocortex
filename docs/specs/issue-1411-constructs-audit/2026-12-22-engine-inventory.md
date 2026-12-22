@@ -280,7 +280,12 @@ internal step: a trial is independent of the last one only if no session outlive
   entries about one real inventor (free energy for all, recognition for work on alternating current, a named
   tower). The mood instructions give an example reply with numbers and the cause "mutual intellectual
   recognition". An example in instructions is text a model can echo, and the first is knowledge of a person
-  inside the engine. Whether a reply has ever carried either was not looked for.
+  inside the engine. Whether a reply has ever carried either was not looked for. Three more sample replies
+  carry numbers where the rest carry placeholders: the model of another's mind (confidences 0.8, 0.7 and
+  0.5 beside the valences neutral, cooperative and hostile), coping (a drive change of -0.2) and strategy
+  learning (style changes of -0.1 and 0.05). A search of the main sources for a list of well-known names
+  found no second case of a person; the seven classes on the second route were not read for samples.
+  Filed as #1456.
 
 ## 5. Personality terms: 284 in 50 places (exact, from the register)
 

@@ -232,7 +232,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       top of #1451 (same file). Whichever is first builds the recording pipeline the other two reuse; each
       starts with a test that confirms or refutes what was read. casehubio/platform#1201 is at the end of
       the platform's queue, cut from main; it gates the kit's first real-model run through the agent
-      provider and is pulled forward when that run is near.
+      provider and is pulled forward when that run is near. Last in the queue, on top of #1453 because it
+      touches the same classes: #1456, the sample replies in the instructions of five steps carry content
+      (a real person's life in the step that reads what another said; a sample situation and numbers in
+      four others) where every other sample has placeholders.
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
