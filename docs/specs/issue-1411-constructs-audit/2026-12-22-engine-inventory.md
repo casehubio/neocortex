@@ -22,7 +22,7 @@ is called, and the combinations are counted separately for each space.
 | Saying and responding | Every sentence the engine's prompt can produce, and what is asked | Every sentence form alone, then the pairs the design says compete | 40 to 80 calls a cell |
 | The whole path | Joins of the above | Each join predicted from its parts | 80 or more a cell |
 
-The second row is not one step. 25 classes in the engine call a model through its session pipeline, with 26
+The second row is not one step. 26 classes in the engine call a model through its session pipeline, with 28
 sets of instructions, and seven more reach one another way (section 4); reading the moment is two of
 them. The design under review has an arm for one (the appraisal).
 
@@ -108,6 +108,10 @@ regulation, coping, and the extraction of beliefs, desires and intentions. Any o
   drive-description class has a second, for telling two drives apart. The situation classifier also swaps in a
   different system prompt for a character whose dispositions pull against each other (built by
   `PersonalityPromptBuilder`, not read).
+- **One of the ten set aside as wiring calls a model itself** (`CognitionCore`, two sets of instructions): the
+  mood of an exchange, and what another person said sorted into beliefs, desires and intentions. So by the
+  session pipeline it is 26 classes and 28 sets of instructions. These two were found by searching for the
+  calls that open a session; the first count searched for the classes that hold a pipeline.
 - **One is a helper** (`LlmGoalInvoker`): it makes the call for goal decomposition and goal recognition.
 - **One holds a pipeline and never calls a model** (`CommunitySummaryPhase`). The name of a summary it writes is
   a fixed form: "Summary: " and up to three member names.
@@ -120,6 +124,8 @@ regulation, coping, and the extraction of beliefs, desires and intentions. Any o
   character's path: knowledge enrichment calls it, and so does a host that turns text into graph nodes. Which of
   the other six a character's recall or a host's seeding reaches was not traced, and none of the seven has a
   record below.
+- **One more class opens a session** through a session registry: `NetworkElicitor` (inference-bayes-llm). It
+  is outside the cognitive modules and was not read.
 
 ### 4.2 The record of each step
 
@@ -141,6 +147,13 @@ is in section 6.1.
 | Strategy learning (`StrategyLearningOrchestrator`) | On a tick and on `reflect`, once a set number of conversation cases exists | The present strategy dimensions and guidelines; engagement trends; reflective insights; engagement by person; memories, cut to 120 characters | Ranked guidelines; changes to named dimensions, within a range the instructions state and the character's make-up sets |
 | Narrative (`NarrativeContentSummariser`) | When the narrative part of a tick hands it reflections (condition not traced) | Existing episodes with their valence; existing theme labels; the new reflections; memories, cut to 120 characters | New episodes (description, valence, tags, the reflections they come from); themes (label, salience, tags, a weight on each of four drive axes) |
 | Reflection (`LlmReflectionSynthesizer`) | By the reflection part of a tick (condition not traced) | Experience trajectories: the case, how it ended, and each step's event type, turn, text, status and result; entities that recur; insights already held | One to five rules of the form "when X, do or avoid Y", each naming its source cases and turns |
+
+**When an exchange is recorded** (`recordInteraction`)
+
+| Step | Called | Shown | Returns |
+|---|---|---|---|
+| Mood of an exchange (`CognitionCore`) | Only when mood is on, the host gave no mood signal with the exchange, and appraisal is off | What the other person said and what the agent answered, each cut to 200 characters | Three numbers from -0.3 to 0.3 (pleasure, arousal, dominance) and a cause |
+| What the other said (`CognitionCore`) | When the mental model is on; also `deferredBdiExtraction`, called by the host | The other person's id and what they said, cut to 500 characters | Beliefs, desires and intentions, each a short key, a text and a type. This is the fifth step the kit's stand-in knows |
 
 **Called by the host**
 
@@ -184,26 +197,40 @@ observed in a run.
 | One for each thread, cleared before every call | Merging memories | Nothing |
 | One for each thread, released after the call | Reflection | Nothing |
 | A new one for every call, never released | Situation classifier | Nothing. The sessions stay open until idle for five minutes |
-| One for each character and step, default policy, never released | Goal formation, compound goal, regulation, coping, another person's mind, profile of a person, strategy learning, narrative, inner life (9) | That step's earlier calls for that character. For coping, the earlier rounds of the same tick. For the two steps about other people, the calls about every other person |
+| One for each character and step, default policy, never released | Goal formation, compound goal, regulation, coping, another person's mind, profile of a person, strategy learning, narrative, inner life, mood of an exchange, what the other said (11) | That step's earlier calls for that character. For coping, the earlier rounds of the same tick. For the steps about other people, the calls about every other person |
 | Up to six for each run of a phase, named by the phase and not by the character, shared by the run's tasks, released at its end | The eleven sets of instructions run in consolidation; goal decomposition and recognition | Earlier tasks of the same run |
 
 What follows from it:
 
-1. **A step's reply does not depend only on what its message is built from.** For nine steps it also depends
+1. **A step's reply does not depend only on what its message is built from.** For eleven steps it also depends
    on that step's earlier calls, and on how long ago they were: the same state gives the model different input
    when five minutes lie between two ticks than when they do not.
 2. **The carried text is outside the engine's state.** A session's conversation is held by the pipeline and
    the backend; no step reads it back. A restored character's steps start from empty sessions while the
    character it was saved from goes on with full ones. Not checked against the fields of the save point.
 3. **In consolidation one character's task can run in a session that has just served another's.** Read for
-   drive description: the tasks of every character go into one list and run on up to six sessions; from the
-   seventh task on, a session has an earlier task's message and reply before it, with that character's
-   formation memories. What one character may see is otherwise decided node by node (consumer guide, Whose is
-   it); this route passes that rule by. Whether a reply ever shows it is not known. The task lists of the
-   other phases were not read.
+   seven sets of instructions (drive description, telling two drives apart, self-standard, model of another,
+   priority signature, search disposition, curiosity): the tasks of every character go into one list and run
+   on up to six sessions; from the seventh task on, a session has an earlier task's message and reply before
+   it, which for five of the seven carries that character's formation memories. What one character may see
+   is otherwise decided node by node (consumer guide, Whose is it); this route passes that rule by. Whether a
+   reply ever shows it is not known. The task lists of belief revision, dissonance, edge inference and
+   contradiction resolution were not read.
 4. **The inner-life step's instructions can change between calls and the session keeps the first.** Its
    system prompt carries host sections rendered from the present state, and it opens its session under a
-   fixed key. As the code reads, the later text does not reach the model while the session lives.
+   fixed key. As the code reads, the later text does not reach the model while the session lives. With no
+   host sections the instructions are constant and this does not arise. Strategy learning writes one
+   number into its instructions the same way; that number moves only when the character's derived defaults
+   do.
+
+An earlier audit (issue #935, closed 2026-11-13) found the steps on the tick sharing one session among all
+characters, called it a correctness fault, and gave each character its own session for each step. It also
+asked, for each step, whether earlier calls in a session should be before the model at all, to be decided
+step by step; its close records no such decision. Its table listed the consolidation phases as still to be
+looked at. Points 1 and 3 above are those two questions, still open.
+
+Filed 2026-12-22: #1451 (point 1, the eleven steps), #1452 (point 3, consolidation), #1453 (point 4, the
+inner-life instructions). A direct Claude backend for the platform's agent provider: casehubio/platform#1201.
 
 None of this touches the kit's stored results: the kit's engine runs these steps on a stand-in and makes only
 the reply through a model, one process for each call. It matters the first time a real model is put behind an
@@ -249,6 +276,11 @@ internal step: a trial is independent of the last one only if no session outlive
   bring in the model's own knowledge. Whether an emergent character's pipeline runs it was not traced.
 - **A list written by hand.** The dissonance instructions name ten CAPS node ids and "etc."; they are not read
   from the topology, as the classifier's are.
+- **Worked examples with content.** The instructions for sorting what another person said give three example
+  entries about one real inventor (free energy for all, recognition for work on alternating current, a named
+  tower). The mood instructions give an example reply with numbers and the cause "mutual intellectual
+  recognition". An example in instructions is text a model can echo, and the first is knowledge of a person
+  inside the engine. Whether a reply has ever carried either was not looked for.
 
 ## 5. Personality terms: 284 in 50 places (exact, from the register)
 
@@ -707,8 +739,8 @@ to 9 here. Each point below is something to carry into it; none is changed there
 | The hand reading has two levels, 0.1 and 0.9, for nine checks (its section 3.1) | The cuts make up to four intervals a check. The scale reaches 2,560 of the 103,680 regions and 111 of the 210 sets of emotions; it cannot place control between 0.4 and 0.6, so two of the 19 ways cannot be written | 6.2 |
 | "Update the psyche" is one link | On the appraisal path alone it is seven mechanical stages after the reading, each named for tracing and each testable over its own range with no call | 6.3 |
 | Relief and the other three prospect emotions are tier 2 rows judged by a pair | Their settling uses hard cuts at values where a model's replies cluster; a reading exactly on ±0.20 gives no relief | 6.3 |
-| Model steps named: appraisal, goal formation, regulation, coping, theory of mind "and others" | 25 classes call a model through the session pipeline, with 26 sets of instructions; seven more reach one through the agent provider | 4 |
-| A model step inside the engine is checked over what it is shown (also assumed in section 1 here) | Nine steps keep one session for each character and do not clear it between calls, so the model also has that step's earlier calls before it; consolidation shares sessions among the tasks of a run. A trial is independent only if no session outlives it | 4.3 |
+| Model steps named: appraisal, goal formation, regulation, coping, theory of mind "and others" | 26 classes call a model through the session pipeline, with 28 sets of instructions; seven more reach one through the agent provider | 4 |
+| A model step inside the engine is checked over what it is shown (also assumed in section 1 here) | Eleven steps keep one session for each character and do not clear it between calls, so the model also has that step's earlier calls before it; consolidation shares sessions among the tasks of a run. A trial is independent only if no session outlives it | 4.3 |
 | The rule on remembered text: no fixed wording | Two consolidation phases write fixed sentences when the model gives nothing; the regulation message carries fixed passages chosen by thresholds | 4.4 |
 | Each tier is sampled, and a world is drawn by a rule | Every region of a mechanism with no model in it can be checked exhaustively (19,665,072 readings for fourteen emotions); sampling is needed only where a model reads words | 1, 6.2 |
 

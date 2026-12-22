@@ -98,7 +98,7 @@ About the method:
       in the platform the agent provider's only Claude backend is the command line, and the direct Anthropic
       client is on the separate chat-model route with an API key only. Recommended: a Claude backend for the
       agent provider that calls the maker directly, as OpenAI and Gemini already have, taking Vertex
-      credentials; raised as an issue in the platform (not filed). The repeat that was first under Next is
+      credentials; filed as casehubio/platform#1201. The repeat that was first under Next is
       dropped as a repeat (Q12, under Done): the first run on the clean route is on the models the account
       serves, with both sides of its comparison on one route and one model.
 
@@ -221,14 +221,14 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       regulation, coping and drive description; the ranges of the two interaction stages; the sentence forms
       of the other prompt sections; the 71 places that write a node, by who composes the words.
 - [ ] **A trial starts with no live session behind any step** (no calls; found 2026-12-22, inventory 4.3).
-      Nine of the engine's steps keep one model session for each character and never clear or release it;
+      Eleven of the engine's steps keep one model session for each character and never clear or release it;
       consolidation shares sessions among the tasks of a run. The kit's engine runs these on a stand-in
       today, so nothing stored is touched. Before a real model is put behind an internal step: the kit
       releases every session between trials (or builds a pipeline for each trial) and checks it by the input
-      token count of each step's first call. Three things for the engine, each to be raised as an issue (not
-      filed): the nine steps clear before every call, as the reading step does, or say why not; a
-      consolidation session is not shared between characters; the inner-life step's session is reopened when
-      its instructions change.
+      token count of each step's first call. This holds whatever becomes of the engine's issues, which only
+      decide what a session carries within a trial. Filed for the engine: #1451, the eleven steps clear
+      before every call, as the reading step does, or say why not; #1452, a consolidation session is not
+      shared between characters; #1453, the inner-life step's changing instructions reach the model.
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.

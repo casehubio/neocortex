@@ -238,16 +238,19 @@ say the engine does.
   What they show together is the size of what the command line adds on this machine, not a comparison of
   models.
 - **The engine's model steps, read one by one** (the inventory, sections 4.1 to 4.4; no call). The first count
-  of 28 was of classes that hold a session pipeline. 25 of them call a model, with 26 sets of instructions;
-  one is a helper, one never calls, one calls through the extractor; and seven more classes reach a model
-  through the agent provider directly and had not been counted. Each step now has a record of when it runs,
+  of 28 was of classes that hold a session pipeline. 25 of them call a model, and so does the core itself,
+  which had been set aside as wiring: 26 classes and 28 sets of instructions. Of the other three, one is a
+  helper, one never calls and one calls through the extractor. Seven more classes reach a model through the
+  agent provider directly and had not been counted. Each step now has a record of when it runs,
   what it is shown and what it returns.
 - **Most of those steps keep a model session and do not clear it** (read from the engine's and the
-  platform's code; not observed in a run). The reading step clears its session before every call. Nine steps
-  on the tick open one session for each character and never clear or release it: the model has that step's
+  platform's code; not observed in a run). The reading step clears its session before every call. Eleven
+  other steps open one session for each character and never clear or release it: the model has that step's
   earlier calls before it until the session passes a size limit or sits unused for five minutes. The
   consolidation steps share up to six sessions among the tasks of a run, named by the phase and not by the
-  character; for drive description one run holds the tasks of every character.
+  character; for seven of them one run holds the tasks of every character. An earlier audit (issue #935) had
+  given each character its own session on the tick, and left open both whether earlier calls belong before
+  the model and what consolidation does.
 - **Fixed wording reaches a character by two routes not listed before.** Two consolidation phases write
   fixed sentences in the second person into the character's graph when the model gives nothing. The
   regulation message carries up to a dozen fixed passages chosen by thresholds over stored values, several
@@ -292,7 +295,7 @@ say the engine does.
   interface, so the kit's own call for a reply starts from nothing when it is made as one call. That does not
   cover the engine's own steps: they reach the model through sessions, and a session is a conversation
   whatever backend is under it.
-- A model step inside the engine is not a function of what its message is built from. For nine steps the
+- A model step inside the engine is not a function of what its message is built from. For eleven steps the
   reply can also depend on that step's earlier calls for the character and on how long ago they were, and
   that carried text is outside the engine's state: a restored character starts with empty sessions. So when a
   real model is first put behind an internal step, a trial is independent of the last one only if no session
@@ -302,6 +305,11 @@ say the engine does.
   one's formation memories still before the model. Whether a reply ever shows it is not known. In a
   hidden-role game that would be one character's private past in the room while another's self-description is
   written; it is to be closed or measured before such a game is played by emergent characters.
+- Filed: #1451 (the eleven steps clear before every call, or say why not), #1452 (no consolidation session
+  shared between characters), #1453 (the inner-life step's changing instructions reach the model), and
+  casehubio/platform#1201 (a Claude backend for the agent provider that calls the maker directly, with
+  Vertex credentials). The kit's own rule does not wait on them: a trial starts with no live session behind
+  any step.
 - The small model the account answers to is Haiku 4.5, not the 5.5 the stored results carry, and the middle
   and large classes are likewise served in earlier versions (known for the account; shown by a call for the
   small class only, and the names for the other two are not established). Results on the new route are new
