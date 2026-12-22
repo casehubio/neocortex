@@ -144,8 +144,8 @@ The 24 single-term places: `CognitiveDerivationEngine#derivePersonality`;
 
 236 of the 284 sit in `CognitiveDerivationEngine`, which turns a make-up into settings.
 
-**What the register does not cover.** Its 292 keys fall in 27 areas: 22 derivation methods, `seed`, `drive`,
-`habituation`, `regulation` and one habit term. All are about how a make-up sets a character's parameters, or
+**What the register does not cover.** Its 292 keys fall in 27 areas: 20 derivation methods, `seed`, `drive`,
+`habituation`, `regulation`, two entries on the order of regulation and one habit term. All are about how a make-up sets a character's parameters, or
 about seeding. The rules by which an observed event becomes a feeling and is put in words are not in it: the 23
 cuts and two ramp widths of the emotion mapping, the thresholds and floor of the prospect settling, the cut-offs
 for "mild" and "strong", and the calibration lines in the reading step's instructions (section 6). Where the
