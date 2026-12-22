@@ -45,12 +45,15 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 ## Open, not yet ordered
 
 - [ ] **A design for the kit as a grid, for review; not agreed** (2026-12-22, no calls). One moment and one
-      golden to an entry; rows taken from the engine's own models and behaviours; six arms and checks, the
-      no-call ones first; three settings (this seed house, everyday ones, a hidden-role game house), one held
-      out; a plain-history arm. GB-001 to GB-004 are unchanged and become its far corner. Nothing in this file,
-      `README.md` or `ORIENTATION.md` changes until it is agreed:
+      golden to an entry; rows taken from the engine's own models and behaviours; arms and checks, the no-call
+      ones first; several settings (this seed house, everyday ones, a hidden-role game house); a plain-history
+      arm. GB-001 to GB-004 are unchanged and become its far corner. The aims are set (`ORIENTATION.md`, What it
+      is for) and decisions D1 to D13 are recorded; the design text has had one review and is not yet rewritten
+      on D13. What has to be in place, in order, and what is open with the owner: `NOTES.md`, 2026-12-22. Until
+      the design is agreed nothing else in this file, `README.md` or `ORIENTATION.md` changes:
       `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`, with its decisions in
-      `specs/issue-1411-constructs-audit/decisions.md`. `docs/HANDOVER.md` section 8 names the game as where
+      `specs/issue-1411-constructs-audit/decisions.md`; the other files of this work are listed in
+      `ORIENTATION.md` (Still outside this folder). `docs/HANDOVER.md` section 8 names the game as where
       emergence is to be proved; this folder had not said so.
 - [ ] **Two things the briefs say that the engine has no place for** (constructs audit, 2026-12-21). For each the
       kit's rule leaves a choice, and it is the owner's: cut the words in a new entry, or build the record.

@@ -191,3 +191,57 @@ say the engine does.
    engine's own system prompt.
 3. When an entry gets a history, or the engine changes, its `constructs:` are brought up to date in the same
    change: `EngineHoldsTest` fails when what they say of the engine stops being so.
+
+## 2026-12-22. What the kit is for, and what has to be in place first (no calls)
+
+**Found.**
+- **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
+  ceiling of each model class and keep what none passes; be a public test model makers can aim at; foundations
+  first.
+- **How the kit is to be built** (decisions D1 to D13). From the smallest unit up, in layers. One moment and one
+  hand-written golden to an entry. The brief first, with no engine; then the engine, primed with what happened
+  and never with what it means, reading both the prose and the engine's own values. Rows are derived and counted
+  from the engine's code, not picked. Where a model is in the path, what gets run is chosen from measured data.
+  Several settings and casts (a workplace, friends, a family outing, a hidden-role game), none the only one.
+  Nothing a character remembers is authored.
+- **Counted from the code** (the inventory). The reading of an event becomes 15 feelings through 23 cuts: 103,680
+  regions, 210 distinct sets of feelings.
+- **Where a small model's readings fall** (1,704 stored readings, all haiku, no new call). 273 of 51,840 regions
+  are reached, and 31 sets of feelings hold 95% of the readings. Five cuts are not held when the same prompt is
+  read again: 14% to 18% of repeat pairs fall on different sides.
+- **People.** The 48 archetypes in eidos give 16 distinct disposition profiles when a character is declared by
+  archetype alone.
+- **The kit has nothing hard enough.** All four entries pass briefed on sonnet and opus. The strongest class has
+  not been run.
+- **Published tests of models were read** (`../docs/research/2026-12-22-citation-audit-3.md`: one in full, six
+  abstracts). They test a model given a persona or a situation in its prompt, most against human data; none
+  tests an architecture that holds state. The one read in full reports that a model given many attributes at
+  once keeps the most salient and drops the rest; that the models most faithful to an assigned trait exaggerate
+  it far beyond how people differ; and that it ran no frontier model.
+
+**Means.**
+- A count from the code is the size of a mechanical check. It is not a list of cells to put to a model.
+- A fail has three possible owners: the engine, the model, the item. Brief against engine on one model separates
+  the first two. An ordered scale separates the third: a hard step is believed only when the easier ones pass.
+- The measure rewards the largest split (20 against 0 is its best score). So it cannot tell a faithful character
+  from an exaggerated one, and on a strong model brief and engine both pass with no room to differ.
+- Taken from the published work: change one thing per comparison; the size of a difference beside pass or fail;
+  variance between characters set against variance within one; prompts, exclusions and limits printed. Not
+  taken: human reference data. Nothing here says how people respond.
+- The kit reaches a model one way, the Claude Code command line. A public test needs a second maker's model and
+  stated sampling settings.
+
+**Next, in order.** Each step rests on the one before.
+1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27
+   of 28 model steps are still to be recorded in the inventory.
+2. The measure reports size. Open with the owner: report the size of the difference, and treat every reply going
+   one way as its own result, not as the best pass.
+3. Each model class is measured as an instrument, for each role: what its readings reach and what it holds on
+   repeats. Only haiku data exists.
+4. Scales whose easy steps pass.
+5. Steps the strongest class fails when briefed.
+6. A second maker's model.
+7. A round procedure: a fresh batch each round, rules and predictions published before the run.
+
+Also open with the owner: whether new cells run with start-up memories switched off. The design text is not yet
+rewritten on D13 and stays "for review, not agreed" (`TODO.md`, Open).

@@ -10,8 +10,21 @@ time. Each situation (an entry, `GB-nnn.yaml`) has a golden brief: a hand-writte
 proves a model can handle the situation when told what it needs to know. The engine then has to reach the same
 mark by itself. Where a model fails even when briefed, that is a limit of the model, and worth recording as such.
 
-Tracked in issues #1255 and #1411. Everything a session learns goes into this folder, so the next session starts
-from it and not from memory.
+Tracked in issues #1255, #1411 and #1418. Everything a session learns goes into this folder, so the next session
+starts from it and not from memory.
+
+## What it is for
+
+Aims, set 2026-12-22. They are aims, not results; the reasoning is in `NOTES.md`, the note of that date.
+
+1. **Show how far the architecture takes a model.** On one model and one moment: the brief is what the model can
+   do when told plainly; the engine's own prompt against the brief is where the architecture falls short; the
+   engine's prompt against the same past given as plain text is what the architecture adds.
+2. **Find the ceiling of each model class.** A situation that no current model handles, even briefed, stays in
+   the kit and is reported as such. The kit does not set out to fix what models cannot yet do.
+3. **Be a public test that model makers can aim at.** Open, run the same way on any maker's model, and hard to
+   learn by rote.
+4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
 
 ## Read, in this order
 
@@ -47,6 +60,11 @@ The project is being drawn into this folder. These are still elsewhere and are p
 | The protocol: predictions written before each run, and results (sections 1 to 48) | `../docs/research/2026-12-13-motive-system-protocol.md` |
 | Status of the wider needs-and-goals work | `../docs/research/STATUS.md` |
 | What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
+| Published tests of emotion and persona in models, and what was seen of each (one in full, six abstracts) | `../docs/research/2026-12-22-citation-audit-3.md` |
+| The design for the kit as a grid: for review, not agreed, not yet rewritten on decision D13 | `../docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md` |
+| The decisions behind that design, D1 to D13, each with what was given up | `../specs/issue-1411-constructs-audit/decisions.md` |
+| What the engine holds, counted from the code, and where a model's stored readings fall | `../docs/specs/issue-1411-constructs-audit/2026-12-22-engine-inventory.md` |
+| The settings, moments and people the design draws on | `../docs/specs/issue-1411-constructs-audit/2026-12-22-worlds-moments-people.md` |
 | Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
 | The checks of the matrix and of the status file | `cognition-longitudinal/src/test/java/io/casehub/neocortex/cognition/longitudinal/` (`ProofMatrixTest`, `ResearchStatusTest`) |
 | The tie between the first entries and the probes they came from: the briefs are those run there, and the kit's emergent prompt is the one that harness builds | the same module, `realmodel/CognitiveTckBridgeTest` |
