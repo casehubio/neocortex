@@ -84,16 +84,21 @@ About the method:
       call: the Google credentials load and Vertex answers. The platform's Vertex route is the same command
       line, started with Vertex settings, so it changes who is billed and not what is sent. The platform has
       no backend that calls a Claude model on Vertex directly. Token counting is refused on the account used,
-      so what a model was sent is read from each call's own record. The project variable that the machine's
-      agent configuration names was not set in the session that checked; the credentials' own default project
-      was used. Left with the owner: (a) the go-ahead for one call (the small model on Vertex, called
-      directly, a one-letter system prompt and a one-letter message) to read what a direct call is charged
-      for and whether that model is allowed; (b) which Claude models the account allows: the platform's
-      catalogue lists Opus 5, Sonnet 5 and Haiku 4.5 on Vertex, and the kit's results are on the 5.5 models;
-      (c) a backend in the platform that calls the Messages API on Vertex directly, to be raised as an issue
-      there (not filed). What led here: 71,894 input tokens for a two-letter prompt on the kit's old route
-      (`NOTES.md`, 2026-12-22). The repeat under Next (Q12) is made on the clean route, where it settles both
-      doubts at once.
+      so what a model was sent is read from each call's own record. The project and region are the ones the
+      machine's shell profile sets for Vertex; a session started on the other account does not carry them.
+      Measured with one call, on the go-ahead (`NOTES.md`, 2026-12-22): the Messages API on Vertex called
+      directly, a one-letter system prompt and a one-letter message, was charged 9 input tokens, against
+      71,894 for the same two letters through the command line. `claude-haiku-4-5` answered;
+      `claude-haiku-5-5` was not found on the account. Left with the owner: (a) the names the account answers
+      to for the middle and large classes: the platform's catalogue gives `claude-sonnet-5` and
+      `claude-opus-5` for Vertex, but a list is not evidence here, and a model named wrongly can be answered
+      as a quota error, so a quota error does not show that quota is spent or that a model is disallowed;
+      only a call that answers shows a name is right (one call a name); (b) where the direct route is built:
+      in the platform the agent provider's only Claude backend is the command line, and the direct Anthropic
+      client is on the separate chat-model route with an API key only. Recommended: a Claude backend for the
+      agent provider that calls the maker directly, as OpenAI and Gemini already have, taking Vertex
+      credentials; raised as an issue in the platform (not filed). The repeat under Next (Q12) is made on
+      the clean route, where it settles both doubts at once; on this account that repeat is on Haiku 4.5.
 
 About the entries that exist:
 
@@ -228,11 +233,17 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       cleared on every call (fast re-use: the platform sends the running process a clear and restarts it only
       if that fails), checked by the input token count being the same on every trial; the token counts each
       call returns are stored and checked.
-      For Claude models the route is Vertex (D17). The platform's Vertex route is the command line started
-      with Vertex settings, so the kit needs a backend there that calls the Messages API on Vertex directly;
+      For Claude models the route is Vertex (D17). A direct call is stateless: on that route there is no
+      session to pool or clear, and every trial starts from nothing by construction; the pooled, cleared
+      session is needed only where the backend is a command line. The platform's Vertex route is the command
+      line started with Vertex settings, so the kit needs a backend there that calls the Messages API on
+      Vertex directly (measured 2026-12-22: 9 input tokens for a two-letter prompt, against 71,894);
       the Anthropic client library the platform builds against publishes a Vertex module at the pinned
       version (`anthropic-java-vertex` 2.40.1), and the platform's direct client takes an API key only. The
-      platform's catalogue also lacks the 5.5 models on Vertex.
+      platform's catalogue lists no 5.5 model on Vertex, which is not evidence of what the account serves
+      (D17). A model named wrongly can come back as a quota error: a run stops at a quota error and reports
+      it as a possible wrong name, with no retry, and each result records the model name its reply carried.
+      A backend that backs off and retries on a quota error would loop on a wrong name.
       eidos can supply routing and rendered briefs if a later tier needs them. Found 2026-12-22 from the code
       and the stored records, before that decision: (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
       holds the cache, the count of calls and the command-line call in one class; the first two are split out

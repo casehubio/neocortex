@@ -192,7 +192,7 @@ say the engine does.
 3. When an entry gets a history, or the engine changes, its `constructs:` are brought up to date in the same
    change: `EngineHoldsTest` fails when what they say of the engine stops being so.
 
-## 2026-12-22. What the kit is for, and what has to be in place first (no calls)
+## 2026-12-22. What the kit is for, and what has to be in place first (no kit run; two one-letter calls to measure the route)
 
 **Found.**
 - **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
@@ -228,6 +228,15 @@ say the engine does.
   none of sixteen tell-tale words (session, assistant, prompt and the like), so the answers stayed in
   character; that does not show the text was absent. The command sets no sampling or thinking settings and
   records none.
+- **Called directly, the same two letters are 9 input tokens** (one call, 2026-12-22, made with the owner's
+  go-ahead: the Messages API on Vertex AI, through the Anthropic Python client 1.11.0, no command line).
+  `claude-haiku-5-5` was not found on the account, in its configured region or the global one; those two
+  requests reached no model. `claude-haiku-4-5` answered, as `claude-haiku-4-5-20251001`: 9 input tokens, 46
+  output tokens, nothing written to a cache and nothing read from one, 1.8 seconds, and no thinking. Counting
+  the same request without running it was refused by a rule of the account, so the 9 is the call's own
+  record. The two measurements differ in three things at once: the route, the account and the model version.
+  What they show together is the size of what the command line adds on this machine, not a comparison of
+  models.
 
 **Means.**
 - A count from the code is the size of a mechanical check. It is not a list of cells to put to a model.
@@ -255,7 +264,21 @@ say the engine does.
   has no backend that calls a Claude model on Vertex directly, and its catalogue lists Opus 5, Sonnet 5 and
   Haiku 4.5 there, not the 5.5 models the kit's results are on. Token counting is refused on the account used
   (a rule on which models may be called), so what a model was sent can only be read from each call's own
-  record. Which Claude models the account allows is not established.
+  record. Which Claude models the account serves is not established, and a list cannot establish it: lists
+  for Vertex are not reliable, and a model named wrongly can be answered as a quota error (known from earlier
+  use of the account, not reproduced here). Only a call that answers shows a name is right.
+- The command line is not the lowest level. Under it is the model's own interface, which takes the system
+  prompt and the message it is sent and nothing else; the direct call above is at that level. The platform
+  holds two libraries for Claude. Its agent provider's only Claude backend (`ClaudeAgentProvider`) uses the
+  one that starts the command line as a subprocess. The one that calls the interface directly is used only on
+  the platform's separate chat-model route (`AnthropicNativeChatModel`), with an API key and not with Vertex
+  credentials. For OpenAI and Gemini the agent provider already has backends that call the maker directly;
+  Claude is the one maker reached only through a command line. A direct call is stateless, so for Claude on
+  that route there is no session to pool or clear: every trial starts from nothing by construction.
+- The small model the account answers to is Haiku 4.5, not the 5.5 the stored results carry. Which names it
+  answers to for the middle and large classes is not established. Results on the new route are new results on
+  named models, set beside the old ones and not merged with them. Which account the stored runs were made on
+  is not recorded.
 
 **Next, in order.** Each step rests on the one before.
 1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27
