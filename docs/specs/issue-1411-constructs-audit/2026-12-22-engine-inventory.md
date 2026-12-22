@@ -377,6 +377,40 @@ never crossed. The other 16 are crossed, but not one at a time: with a scale of 
 every cut on its check together (three on controllability, three on novelty), and "good or bad" crosses all
 four on conduciveness.
 
+### 6.7 Where a model's readings actually fall
+
+The regions of section 6.2 are what the mapper can tell apart. What a model's reading can tell apart is a
+separate question, and the repository already holds data on it: the cached replies of six earlier real-model
+runs (`cognition-longitudinal/realmodel-runs/`, 2026-11-29 to 2026-12-02). Counted 2026-12-22 with no model call:
+1,704 readings, all from haiku, over 713 distinct prompts and 36 situation texts.
+
+**Readings use a small part of the space.** Over the nine checks every run has there are 51,840 regions; the
+readings fall in 273. Half of them are in 18 regions, 80% in 69, 95% in 188. The mapper makes 65 distinct sets
+of emotions of them.
+
+**How well a cut is held.** Where one prompt was asked more than once (415 prompts, 2,137 pairs of readings),
+the share of pairs that fell on different sides of a cut:
+
+| Held (under 4%) | Middling (4 to 8%) | Not held (14 to 18%) |
+|---|---|---|
+| relevance 0.2; conduciveness −0.2, 0, 0.2, 0.6; urgency 0.7; external standards 0.7; self-agency 0.5; other-agency 0.3; novelty 0.5 | relevance 0.3, 0.5; controllability 0.6; novelty 0.4; urgency 0.3; internal standards 0.5; external standards 0.5; other-agency 0.5 | controllability 0.4, 0.5; novelty 0.3; internal standards 0.6; still-to-come 0.5 |
+
+The spread of one check within a prompt is small (mean standard deviation 0.02 to 0.03). The cuts that are not
+held are the ones that sit 0.1 apart or in the middle of where the readings cluster: 63% of controllability
+values and 68% of novelty values are within 0.05 of a cut.
+
+**One side barely reached.** Relevance below 0.2: 12 readings of 1,704. Novelty above 0.5: 37. Conduciveness
+above 0.6: 64. Urgency above 0.7: 84. Self-agency above 0.5: 140.
+
+**The checks move together.** 11 of the 36 pairs of checks correlate at 0.5 or more (conduciveness with
+external standards 0.86; relevance with urgency 0.80).
+
+**What this data cannot say.** The situations were written for other tests: 554 of the readings are of one
+situation, and most are a slight by another person. So a side that is barely reached may never have been shown,
+and the ties between checks are partly ties between these situations. The runs used earlier versions of the
+reading step's instructions, and 826 readings have no still-to-come. One model only. The numbers are from a
+scratch script over the cache files; regions are counted with each cut taken at its centre.
+
 ## 7. Flows the build already checks: 22
 
 `PipelineFlowTest` runs one scripted arc on both assembly paths and checks, besides one "wired" case for each
