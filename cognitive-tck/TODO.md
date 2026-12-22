@@ -5,6 +5,72 @@ item is done move it to **Done** with the date and where the result is. Ids in b
 `../docs/research/proof-matrix.yaml`; "calls" are real-model calls and need the owner's go-ahead, asked once per run.
 `CognitiveTckTest` fails the build when a matrix row that is ready or in progress is not listed here.
 
+## Waiting on the owner
+
+Collected 2026-12-22 from the whole discussion of the grid, so that none is lost. Each has a recommendation;
+answer by number. Nothing here has been built or run. When one is answered, move it to **Done** with the answer.
+
+About the method:
+
+- [ ] **Q1. The measure reports the size of a difference.** Every reply going one way becomes its own result,
+      not the best pass. Changes decision D4. Recommended: yes. Without it a faithful character and an
+      exaggerated one score the same, and on a strong model brief and engine have no room to differ.
+- [ ] **Q2. Start-up memories.** New cells run with the engine's seeding switched off; GB-001 to GB-004 keep
+      their results with a note that they ran with it on. Recommended: off. Later, as an engine change: keep
+      what is computed and drop the fixed wording.
+- [ ] **Q3. The public test is the briefed ladder alone;** results with the engine go in a separate table.
+      Recommended: yes, so no model maker can say the engine was fitted to one model.
+- [ ] **Q4. A probe of the reading step, written into the design.** One check at a time, the same moment in
+      five graded steps, several settings, repeats. About 1,000 calls for the small model and the same again
+      for each class. Recommended: write it in with exact counts; the calls are asked for separately.
+- [ ] **Q5. Telling characters apart, written into the design.** First what the engine's numbers can separate
+      (no calls), then what a model shows when told plainly, then through the engine; characters are added
+      farthest apart first until the count stops rising. About 2,000 calls an arm and model for 12 characters
+      and 8 moments. Recommended: yes, starting with the no-call step.
+- [ ] **Q6. What is taken from the published work:** variance between characters set against variance within
+      one; a check that a result does not depend on the sample size; no human reference data. Recommended: as
+      listed.
+- [ ] **Q7. Should the engine's arm send the engine's own system prompt?** (Also under Open, below.)
+      Recommended: yes for new cells, because the claim is about the architecture as a host would run it; the
+      cells already run stay as they are.
+- [ ] **Q8. Three readings of standing rules, acted on and not confirmed.** (a) A model turning a situation
+      into the engine's ten numbers is allowed under "only a model reads a situation". (b) The engine's stock
+      situation descriptions are a general catalogue, not knowledge of any test's situation. (c) "Templated"
+      means fixed wording in what a character remembers; a fixed sentence form that states a computed value in
+      the prompt is allowed.
+- [ ] **Q9. The aims as worded** in `ORIENTATION.md`, What it is for: correct or confirm.
+
+About the entries that exist:
+
+- [ ] **Q10. N1, the promise** (under Open, below). Recommended: cut it in a new level 1 entry.
+- [ ] **Q11. N2, the put-off act** (under Open, below). Recommended: park the row.
+- [ ] **Q12. The first item under Next** (the repeat under a UTF-8 locale, 120 calls): keep it first and give
+      the go-ahead, or reorder. Recommended: keep it first; every emergent comparison rests on it.
+- [ ] **Q13. The strongest model class on the four entries,** 240 calls (briefed 160; the engine's prompt for
+      GB-001 and GB-002, 80). Recommended: after Q12, as the first reading of that class.
+
+Housekeeping:
+
+- [ ] **Q14. Which issue this work sits under.** Commits since the design review cite #1418, not #1411.
+      Recommended: keep #1418.
+- [ ] **Q15. Fifteen issues the design review opened, none labelled** (#1418 to #1431, and #1446).
+      Recommended: each engine fault is checked against the code (no calls), then labelled or closed; #1419 to
+      #1421 stay as placeholders for work the design leaves out.
+- [ ] **Q16. Findings in the inventory that are not issues.** Relief and disappointment settled by hard cuts
+      where a model's readings cluster; five of seven derived appraisal weights unread on the path of an
+      observed event; the mapper's cuts and the reading step's calibration lines outside the provenance
+      register; five cuts a small model does not hold on repeats; remorse and shame firing beside joy; a
+      tendency offered to the reading model that the mapping never produces; joy with no pull to approach in
+      one band; 48 archetypes giving 16 profiles (eidos). Recommended: check them against the fifteen for
+      duplicates, then file; the last belongs to eidos.
+- [ ] **Q17. The cross-check between the three reviews** (about $20 to $35). Recommended: hold it until the
+      design is rewritten.
+- [ ] **Q18. The branch.** `issue-1411-constructs-audit` holds the finished constructs audit and all of the
+      design work, none of it pushed, and the audit is not marked done in the work queue. Recommended: stay on
+      this branch until the design is agreed.
+- [ ] **Q19. Fold `2026-12-22-worlds-moments-people.md` into the design** when it is rewritten. Recommended:
+      yes.
+
 ## Next, in order
 
 - [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
@@ -55,6 +121,19 @@ item is done move it to **Done** with the date and where the result is. Ids in b
       `specs/issue-1411-constructs-audit/decisions.md`; the other files of this work are listed in
       `ORIENTATION.md` (Still outside this folder). `docs/HANDOVER.md` section 8 names the game as where
       emergence is to be proved; this folder had not said so.
+- [ ] **Rewrite the design on decision D13** (no calls). The scales, the result by model class and role, and
+      the layers from the engine alone up to the whole path; the layers are not yet a recorded decision. The
+      parts on the measure and the arms wait on Q1 to Q3.
+- [ ] **Finish the inventory** (no calls; its section 11): a record for 27 of the 28 model steps (what each is
+      shown, what it returns, when it is called); the ranges of the two interaction stages; the sentence forms
+      of the other prompt sections; the 71 places that write a node, by who composes the words.
+- [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
+      nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
+      as new before this.
+- [ ] **How much work a second maker's model is** (no calls). The kit reaches a model one way, `RealModel`,
+      through the Claude Code command line.
+- [ ] **Where an archetype's resting facet scores come from** in eidos (no calls), and so whether two
+      archetypes with one disposition profile can still differ.
 - [ ] **Two things the briefs say that the engine has no place for** (constructs audit, 2026-12-21). For each the
       kit's rule leaves a choice, and it is the owner's: cut the words in a new entry, or build the record.
       - A promise made to other people [N1]: GB-004, "W told the others". Suggested: cut it in a new level 1
