@@ -408,6 +408,13 @@ above only because almost nothing is on its far side.
 **The checks move together.** 11 of the 36 pairs of checks correlate at 0.5 or more (conduciveness with
 external standards 0.86; relevance with urgency 0.80).
 
+**Characters in this data.** The cache holds ten character definitions (trait list and disposition), five of
+them with no trait list, and they are tangled with the version of the instructions and with mood. It cannot say
+how many characters a model tells apart. A rough look, by a criterion chosen for this look (means of some check
+differ by 0.1 or more and by more than twice the spread within a character): on one situation, of five to seven
+characters, the largest set in which every pair is told apart is four (six in one case), and most of the
+difference between characters sits in one check, controllability.
+
 **What this data cannot say.** The situations were written for other tests: 554 of the readings are of one
 situation, and most are a slight by another person. So a side that is barely reached may never have been shown,
 and the ties between checks are partly ties between these situations. The runs used earlier versions of the
