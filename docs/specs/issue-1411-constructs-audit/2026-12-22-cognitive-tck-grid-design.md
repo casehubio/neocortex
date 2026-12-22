@@ -2,7 +2,10 @@
 
 **Issue:** casehubio/neocortex#1418
 **Date:** 2026-12-22
-**Status:** design for review. Nothing here is built. No model was called to write it.
+**Status:** design for review, and out of date. It was written before decisions D13 to D17 and before the
+engine inventory recorded the model steps (its sections 4.1 to 4.4), and is to be rewritten on them. Where
+this text and `specs/issue-1411-constructs-audit/decisions.md` disagree, the decisions hold. Nothing here is
+built. No model was called to write it.
 
 #1411 (needs and goals) holds an open owner decision on the act-selection step: the model answers with one
 word, or the need levels choose mechanically. Tiers 1 to 3 here ask for a feeling and do not depend on it. The
