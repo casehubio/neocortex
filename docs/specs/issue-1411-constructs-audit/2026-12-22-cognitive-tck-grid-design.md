@@ -59,7 +59,9 @@ likewise returned as an empty one (#1425). So:
 
 - A cell names who answers each model step it reaches: **hand** (an authored reply, part of the golden),
   **model**, or **empty** (a reply that says nothing). No subsystem is switched off. Below the tier that tests
-  them, regulation, coping, goal formation and theory of mind answer empty, and the record says so.
+  them, regulation, coping, goal formation and theory of mind answer empty, and the record says so. An empty
+  answer takes away the model's part only: what the engine does with no reply (coping's direct effects among
+  them) still happens and is part of what is tested.
 - The stand-in records every call, and every call with no declared answer, before it returns or throws. The kit
   fails the run on an undeclared call by its own check, never by an exception the engine can catch.
 - A model step whose call fails or whose reply does not parse voids the trial. A void trial is counted apart
@@ -176,7 +178,8 @@ moment, in the words the engine is shown it), then the question and its fixed wo
 the plain history for P, the engine's prompt for D and E. Neither the brief nor the plain history repeats what
 the user message holds. Where the question is asked some time after the event, the event is by then part of the
 past: the user message holds only what is there at the asking, and the plain history gives the event with its
-time.
+time. The message belongs to a form (a make-up, a past and a moment), so a flip of the moment or of the time
+can give two; `Entry.user()` today holds one for both forms.
 
 **Plain history** is rendered by one template, written once and used for every cell, from the same entry
 fields that prime the engine: the character's name and make-up values, each past event (when, what happened,
@@ -195,13 +198,14 @@ take these names and no others.
 | Outcome | It means |
 |---|---|
 | A fails, is unclear, or its control moves | The question, the words or the model cannot show this. The cell is excluded at that model and listed as excluded. |
-| B fails | The engine's update, keeping or recall is not what the golden says. No call is needed to know it. The cell counts against the engine. |
+| B fails | The engine's update, keeping or recall is not what the golden says. No call is needed to know it. The cell counts against the engine. B tests the engine given the reading, so an author's error in the reading lands here too; the reading changes only as section 3.3 allows. |
 | C fails | The engine holds it and does not say it, or says it as a number or a fragment. It does not stop D, since a model can read a number: GB-001 passes on sonnet and opus with the level of the want for company printed as a number. |
 | D fails, B passes, C fails | What the engine holds did not reach the model. |
 | D fails, B and C pass, the diagnosis passes | The rest of the prompt competed with the words under test. |
 | D fails, B and C pass, the diagnosis fails | The model does not follow the engine's words. |
 | D passes, E fails, R fails | The reading step: misread, or not shown what it needs. |
 | D passes, E fails, R passes | The readings left the right psyche, so the loss came after them: most likely the model's narrative printed in place of the engine's words. |
+| E passes, R fails | The reply came out right without the state the golden claims, carried by the narrative or by the moment itself. The E pass is reported with R's fail beside it and is no evidence for the engine's state. |
 
 E differs from D in two ways. A model returns a narrative and the engine then prints it instead of its own
 words (#1423). The appraisal step is also shown no memory of the character's (#1424), so a past that has to
@@ -268,16 +272,24 @@ Here a *mechanism* is one of the engine's cognitive models, and *model* means th
 
 | Axis | Values | Source |
 |---|---|---|
-| Mechanism | Appraisal, mood, the CAPS network, regulation and coping, dissonance, situational personality, theory of mind, memory and knowledge, curiosity and recurring thought, goals | `2026-11-28-cognitive-model-rationale.md`, sections 2 to 11 |
-| Behaviour | Each thing a mechanism is meant to do | The rationale's own statements |
-| What flips | The moment; the past; the make-up; the time | Section 2 above |
+| Behaviour | Each thing a mechanism is meant to do, with the one flip that tests it | The rationale's own statements (sections 2 to 11) |
 | How many at once | One; two that agree; two that conflict; many over time | |
 | What is asked | A feeling; a choice; an unprompted act; what changes after it | |
 | World and person | Seed house; a range of worlds and people; the game house | Section 7 |
 
-A **cell** is one point on these axes. A scene is one sample of a cell. The arm (section 4) and the model
-(haiku, sonnet, opus; `cognitive-tck/roles.yaml`) are how a cell is run, not part of what it is, and are not
-counted in the denominator.
+A behaviour belongs to one mechanism (appraisal, mood, the CAPS network, regulation and coping, dissonance,
+situational personality, theory of mind, memory and knowledge, curiosity and recurring thought, goals) and is
+tested by one of the four flips of section 2. Both are therefore columns of the behaviour, as its tier is, and
+not axes of their own; a behaviour tested by two flips is two rows.
+
+Three words, used in this sense throughout:
+
+- A **cell** is one point on these axes. It is what the denominator counts.
+- An **entry** is one written sample of a cell. A sampled cell has one, so the text often says "cell" for the
+  entry written for it; a second wording of a cell (section 7) is a second entry of the same cell.
+- A **run** is one entry on one arm, with a source of the reading, a model, a word order and a draw. These say
+  how a cell is run, not what it is, and are not counted in the denominator. The models are haiku, sonnet and
+  opus (`cognitive-tck/roles.yaml`).
 
 **Behaviours are a file** (`behaviours.yaml`): id, tier, mechanism, the statement, the flip that tests it, the
 register terms it exercises, and the four `science:` lines an entry carries today. Cells name a behaviour, and
