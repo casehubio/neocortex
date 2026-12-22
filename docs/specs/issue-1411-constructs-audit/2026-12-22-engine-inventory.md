@@ -144,6 +144,14 @@ The 24 single-term places: `CognitiveDerivationEngine#derivePersonality`;
 
 236 of the 284 sit in `CognitiveDerivationEngine`, which turns a make-up into settings.
 
+**What the register does not cover.** Its 292 keys fall in 27 areas: 22 derivation methods, `seed`, `drive`,
+`habituation`, `regulation` and one habit term. All are about how a make-up sets a character's parameters, or
+about seeding. The rules by which an observed event becomes a feeling and is put in words are not in it: the 23
+cuts and two ramp widths of the emotion mapping, the thresholds and floor of the prospect settling, the cut-offs
+for "mild" and "strong", and the calibration lines in the reading step's instructions (section 6). Where the
+code labels these it calls them design choices, which is not one of the seven labels. So the register is the
+denominator for make-up, and there is none yet for the rest.
+
 ## 6. Readings
 
 ### 6.1 The step that makes the reading
@@ -290,7 +298,41 @@ Three things follow.
   (`AppraisalTickParticipant`, `CopingMicroLoop`). Goal appraisal is a different interface with three callers,
   not traced here.
 
-Stages five to seven were read only as far as this table says; their ranges are not derived yet.
+**Habituation** (`HabituationResponse`, read in full): what remains is (1 − share) to the power of the
+repetitions that still count. The share is 0.017 for an emotion whose pleasure is negative and 0.04 for a
+positive one, times the character's rate over 0.2. Repetitions halve every 30 minutes without the stimulus. The
+stimulus is the situation's words (with the partner's name when interaction dynamics is live), so a reworded
+event is a new one.
+
+**Reactivity** (`ReactivityGain`, read in full): an intensity i becomes 1 − (1 − i) to the power of the gain,
+with one gain for negative emotions and one for positive. The four prospect outcomes are left alone.
+
+The two interaction stages were read only as far as the table says; their ranges are not derived yet.
+
+### 6.4 From what is felt to the prompt
+
+`AppraisalPromptSection`, read in full, prints one of three things:
+
+1. the narrative a regulation step left, as given (a model's words);
+2. else the reading's narrative, as given (a model's words; issue #1423);
+3. else a computed sentence: "You feel" and each emotion of the result, joined by commas and "and". Each is the
+   emotion's name in lower case, with "mild" in front at 0.4 or less and "strong" above 0.7. Then one fixed
+   sentence for each tendency above 0.3: nine with no target ("You want to get away.") and eight more that name
+   one ("You want to get away from …").
+
+On this path that is 16 emotion names (the 12 of the mapper that survive and the 4 prospect outcomes) in 3
+strengths, 48 phrases, and 17 tendency sentences. With a reading given by hand and no narrative, the third form
+is what a model is shown; with a model's reading it never is. Whether a faint emotion is dropped before it
+reaches this section was not checked. The three cut-offs are prompt settings (`PromptRenderingConfig`).
+
+### 6.5 What make-up can change on this path
+
+Of the seven appraisal weights derived from make-up, the path of an observed event reads two: the gains on
+negative and positive emotions. Fear onset, urgency weight and relationship weight are read by goal appraisal
+(`HeuristicGoalAppraisal`) and by `MoodCongruentGoalAppraisal`, which is left unwired on purpose. The two
+standards strictnesses are read only by `HeuristicActionAppraisal`, also unwired on purpose, and by the metadata
+enricher (search of the main sources, 2026-12-22). So on an observed event make-up acts in three ways: through
+what the model makes of the traits it is shown, through the two gains, and through the habituation rate.
 
 ## 7. Flows the build already checks: 22
 
