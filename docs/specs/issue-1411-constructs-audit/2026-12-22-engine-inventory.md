@@ -370,11 +370,12 @@ expectation of how it would be read, not something the engine decides.
   smallest case there is (relevance, the one check every emotion reads).
 
 **The 23 cuts against the design's nine tier 1 rows.** A cut is the smallest flip there is: two readings that
-differ in one check, on either side of one cut. The nine rows flip 9 of the 23: conduciveness −0.2 and 0.2
-(together), still-to-come 0.5, other-agency 0.3 and 0.5, self-agency 0.5 (together with other-agency),
-controllability 0.5, external standards 0.5, novelty 0.5. Never flipped: relevance 0.2, 0.3, 0.5;
-conduciveness 0 and 0.6; controllability 0.4 and 0.6; novelty 0.3 and 0.4; urgency 0.3 and 0.7; internal
-standards 0.5 and 0.6; external standards 0.7. Two of the nine rows flip two checks at once.
+differ in one check, on either side of one cut. The nine rows flip 7 of the ten checks: conduciveness (twice),
+still-to-come (twice), other-agency, self-agency together with other-agency, controllability, external
+standards and novelty. They never flip relevance, urgency or internal standards, so the 7 cuts on those are
+never crossed. The other 16 are crossed, but not one at a time: with a scale of low and high, a flip crosses
+every cut on its check together (three on controllability, three on novelty), and "good or bad" crosses all
+four on conduciveness.
 
 ## 7. Flows the build already checks: 22
 
