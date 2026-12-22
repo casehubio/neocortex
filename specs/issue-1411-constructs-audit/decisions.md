@@ -1,7 +1,7 @@
 # Decisions — the cognitive TCK as a grid (#1411)
 
 Design: `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`.
-All ten were reached in discussion, with no written exploration and no outside search, so each is marked `quick`.
+All twelve were reached in discussion, with no written exploration and no outside search, so each is marked `quick`. D11 and D12 followed a reading of the code named in their sources.
 
 ## D1: The unit is one moment with one golden
 
@@ -61,7 +61,7 @@ All ten were reached in discussion, with no written exploration and no outside s
 **Trade-offs:** Needs a line drawn for each entry between event and reading; the emergent lint already refuses authored prose on character nodes.
 **Sources:** `CLAUDE.md` (Critical Gotchas, character drives); `cognitive-tck/README.md` (two kinds of character).
 **Exploration:** quick
-**Status:** captured
+**Status:** captured; tightened by D11 (the past is given as what happened only; how it felt is derived)
 
 ## D6: Setting and cast are an axis; nothing replaces the seed house
 
@@ -121,5 +121,32 @@ All ten were reached in discussion, with no written exploration and no outside s
 **Trade-offs:** Cases written by someone who knows the engine lean towards what it can do. Batches are therefore drawn from the grid by a rule stated first, with settings and people not used before; cases from someone who has not seen the engine, or from published vignettes, would be stronger still. No number of cases shows the engine is universal: the claim is "held at first run on this many new settings and people". It is still a claim about following our goldens, not about people.
 **Depends on:** D2, D9
 **Sources:** `cognitive-tck/README.md` ("Rules that do not bend": only a model reads a situation; a result's entry is not edited); `cognitive-tck/TODO.md` (the census of mechanical code that decides what a situation means, M1).
+**Exploration:** quick
+**Status:** captured
+
+## D11: The engine writes its own memories by one rule; nothing remembered is authored
+
+**Choice:** An engine change is allowed when it is a rule that applies the same to any person and any event. Nothing in the engine, the kit's host or a character file carries knowledge of a kind of person or a kind of situation, and no remembered text is hand-written, slot-filled or scripted. A past is given as events only: when, what happened and who was there, as an onlooker would put it. Each event is put through the engine at its time, and the engine records it by one rule: the event as given, with what was felt at it taken from that moment's appraisal. The same writer serves a past given at the start and an event met during a test. A fixed record structure, and a fixed sentence that states a value the engine computed, count as rules and not as templates.
+**Alternatives:**
+- Prime with hand-written memories that carry a hand-set feeling (D5 as first written; the kit's `EnginePrompt` today) — the author's words and reading become the character's memory, so the engine's arm is partly briefed.
+- A model writes each memory in the character's own words — no template, but a model call for every event, and a no-call arm would need a scripted stand-in for it. To be tried as a cell of its own (the same past stored as given, or in the character's words) before it is adopted.
+- Seed from the experience-to-behaviour catalogue (`FormativeExperience`) — its entries are clinical patterns tied to situation types, with optional prose templates: a briefed route, not one for an emergent character.
+**Rationale:** If a memory is authored, a pass shows only that an author can brief through the memory store. One writer that knows nothing of content is what lets a new person or a new situation be given to the engine unchanged (D10).
+**Trade-offs:** The engine has no such writer today. A host stores the text, and an ordinary event is stored with no feeling: `ExperienceEvents.toMemoryInput` sets pleasure, arousal and dominance only for a formative experience, which requires a catalogue entry and situation types, while the gut-feeling step keeps only memories that have a pleasure value. Cells about the past cannot be run by this rule until the writer exists. A distant past put through the engine at its date has to survive years of simulated forgetting, which is a test of its own. The emergent results of GB-001 and GB-002 were obtained with seven hand-written memory lines (`EnginePrompt.SITS`); they stand as recorded and are to be labelled so. Not yet surveyed: every other place that writes a memory or a node's text, and who composes it.
+**Depends on:** D5, D10
+**Sources:** `cognitive-tck/src/main/java/io/casehub/neocortex/cognitive/tck/engine/EnginePrompt.java` and `Engine.java` (`exchange`); `memory-api/src/main/java/io/casehub/neocortex/memory/experience/ExperienceEvents.java`, `ExperienceEvent.java`, `FormativeExperience.java`; `memory-api/src/main/java/io/casehub/neocortex/memory/mood/MoodEvents.java`; `cognition/src/main/java/io/casehub/neocortex/cognition/gut/GutFeelingParticipant.java` (the query and the pleasure filter); `docs/guides/contributor-guide.md` (Experience-to-Behaviour Catalogue; Agent Memory Event Streams).
+**Exploration:** quick
+**Status:** captured
+
+## D12: Three kinds of engine change, each found by its own check; emphasis is measured, not judged
+
+**Choice:** A fault is placed before it is fixed. (1) Propagation: a value the engine holds does not reach a later step or the prompt; found by arms B and C, no calls. (2) Composition: the value is in the prompt as a number, out of order or buried among the rest; found by C, then D. (3) Emphasis: the prompt says it plainly and the model still does not act on it; found by A against D. Emphasis is changed only for (3). For each facet a pair flips that facet alone: arm A gives what the model can show when told plainly, arm D what survives the engine's wording. An emphasis change is a rule over a facet for every character, never over a situation; it is written with its prediction before the run, stops when D reaches A, and is confirmed at first run on new cases (D10). D above A, or a control cell moving, is too much. It is recorded for each model as `own experiment`.
+**Alternatives:**
+- Raise a facet until the failing cell passes — tuning to the test, and it hides a propagation or composition fault under a louder prompt.
+- No emphasis changes at all — a facet a model under-reads then has no effect, and the engine's arm fails for a reason that is not the engine's psychology.
+**Rationale:** What a facet is worth in a reply depends on the reader as well as on the value held. That is a fact about the model, not about minds, so it is measured against the brief arm and kept apart from the psychological terms, which are never fitted.
+**Trade-offs:** Emphasis that suits a small model may overdrive a large one, so emphasis and results are per model. A change to how the prompt is composed can move other facets: check C is rerun for every entry (no calls), the model arms for a stated sample. A facet that arm A cannot show cannot be judged in arm D with that question.
+**Depends on:** D3, D4, D10
+**Sources:** the constructs audit's counts for GB-001 to GB-004 (34 items: 14 with a place that nothing filled, 8 said as a number, 6 held and not said); `cognitive-tck/results.yaml` (emergent GB-001 and GB-002: the small model fails, the two larger pass); `CLAUDE.md` (provenance labels; never tune a number to make a test pass).
 **Exploration:** quick
 **Status:** captured
