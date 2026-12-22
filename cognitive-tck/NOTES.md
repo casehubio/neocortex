@@ -218,10 +218,16 @@ say the engine does.
   tests an architecture that holds state. The one read in full reports that a model given many attributes at
   once keeps the most salient and drops the rest; that the models most faithful to an assigned trait exaggerate
   it far beyond how people differ; and that it ran no frontier model.
-- **The command-line route appears to add text of its own to every call** (stored records, no new call). Over
-  1,459 stored haiku calls the input tokens the provider counted fit 1,317 + 0.38 for each character the kit
-  sent (r squared 0.993). The 1,317 is an extrapolation and approximate; the records do not say what the text
-  is. The command also sets no sampling settings and records none.
+- **The route to a model adds text the kit did not write, and how much depends on the machine** (one call,
+  2026-12-22, `claude-haiku-5-5`, command line 2.1.354, made with the owner's go-ahead). A one-letter system
+  prompt and a one-letter message came back as 71,894 input tokens; 143 of the 214 output tokens were
+  thinking. The reply spoke of "this session" and "another session". In 1,459 stored haiku calls of late
+  November and early December the added amount fits about 1,300 (input tokens = 1,317 + 0.38 for each
+  character sent, r squared 0.993; an extrapolation). For the kit's own results it is not known: the data
+  files hold no token counts and the call records are not on this machine. The kit's 600 stored replies show
+  none of sixteen tell-tale words (session, assistant, prompt and the like), so the answers stayed in
+  character; that does not show the text was absent. The command sets no sampling or thinking settings and
+  records none.
 
 **Means.**
 - A count from the code is the size of a mechanical check. It is not a list of cells to put to a model.
@@ -234,6 +240,10 @@ say the engine does.
   taken: human reference data. Nothing here says how people respond.
 - The kit reaches a model one way, the Claude Code command line. A public test needs a second maker's model and
   stated sampling settings.
+- No arm has yet been shown to send a model the brief alone. A difference between two forms sent the same way
+  is still due to the form; whether a result would be the same on a clean route is not known. Results stand as
+  recorded, with how they were sent. No new run is made until the route is clean and the size of every call's
+  input is recorded and checked.
 
 **Next, in order.** Each step rests on the one before.
 1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27

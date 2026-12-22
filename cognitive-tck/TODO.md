@@ -39,18 +39,24 @@ About the method:
       means fixed wording in what a character remembers; a fixed sentence form that states a computed value in
       the prompt is allowed.
 - [ ] **Q9. The aims as worded** in `ORIENTATION.md`, What it is for: correct or confirm.
-- [ ] **Q22. What the command line adds to every prompt** (the item on a direct client, under Open). One call
-      with a near-empty prompt measures it: the input tokens it reports are the added text. Recommended: that
-      one call on the small model, then a client that calls the maker's interface directly, used for every
-      new run, so that the brief's arm sends the brief and nothing else. Results so far stand as recorded,
-      with a note of how they were sent.
+- [ ] **Q22. The route to a model has to change before any new run.** Measured 2026-12-22 with one call (the
+      small model; a one-letter system prompt and a one-letter message, sent the way the kit sends): 71,894
+      input tokens, of which the kit wrote about two, and 143 of the 214 output tokens were thinking. The
+      rest is the calling machine's own Claude Code setup: the command's options list hooks, instruction
+      files, memory, skills, plugins and tool servers as loaded unless switched off. Recommended, in this
+      order: (1) the kit records the provider's input and thinking token counts for every call and refuses a
+      run in which the input exceeds what the prompt accounts for; (2) the command is given the options that
+      switch those sources off, checked by one or two calls that must come back near zero; (3) a client that
+      calls a maker's interface directly, for the public test and any other maker. The repeat under Next
+      (Q12) is then made on the clean route, where it settles both doubts at once.
 
 About the entries that exist:
 
 - [ ] **Q10. N1, the promise** (under Open, below). Recommended: cut it in a new level 1 entry.
 - [ ] **Q11. N2, the put-off act** (under Open, below). Recommended: park the row.
 - [ ] **Q12. The first item under Next** (the repeat under a UTF-8 locale, 120 calls): keep it first and give
-      the go-ahead, or reorder. Recommended: keep it first; every emergent comparison rests on it.
+      the go-ahead, or reorder. Recommended: keep it first, but not before the route is clean (Q22); every
+      emergent comparison rests on it.
 
 Housekeeping:
 
@@ -84,6 +90,9 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 
 ## Next, in order
 
+- [ ] **Make the route to a model clean, and check it on every call** (Q22). Nothing below that calls a model
+      is run before this. The kit's data files gain the provider's input and thinking token counts for each
+      call, and a run is refused when the input exceeds what its prompt accounts for.
 - [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
       the module). A JVM started with no UTF-8 locale writes "?" for every character of a command-line argument that
       is not ASCII; the system prompt is such an argument, and the engine's prompt has 10 or 11 dashes of that kind
@@ -157,12 +166,13 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       and the stored records). (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
       holds the cache, the count of calls and the command-line call in one class; the first two are split out
       before a second client is written. (3) A model is chosen by name alone (`Tck`, `Roles`), so a name needs
-      a maker. (4) The command sets no sampling settings and records none. (5) The stored records are
-      consistent with the command line adding about 1,300 tokens of its own to every call: over 1,459 stored
-      haiku calls, input tokens = 1,317 + 0.38 for each character the kit sent, r squared 0.993. The 1,317 is
-      an extrapolation and approximate, and the records do not say what the text is. Both arms carry it, so
-      comparisons on one model stand; but no arm has yet sent a model the brief alone, and a model called
-      directly would not get it. See Q22.
+      a maker. (4) The command sets no sampling settings and records none. (5) The command line adds
+      text of its own to every call, and how much depends on the machine: 71,894 input tokens for a
+      two-letter prompt on 2026-12-22 (one call); about 1,300 in 1,459 stored haiku calls of late November
+      and early December (input tokens = 1,317 + 0.38 for each character sent, r squared 0.993, an
+      extrapolation); not known for the kit's own results, whose data files hold no token counts. A
+      difference between two forms sent the same way is still due to the form. What is not known is whether
+      any result would be the same with the brief alone. See Q22.
 - [ ] **Where an archetype's resting facet scores come from** in eidos (no calls), and so whether two
       archetypes with one disposition profile can still differ.
 - [ ] **Two things the briefs say that the engine has no place for** (constructs audit, 2026-12-21). For each the
