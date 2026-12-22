@@ -550,8 +550,38 @@ to 9 here. Each point below is something to carry into it; none is changed there
 | Model steps named: appraisal, goal formation, regulation, coping, theory of mind "and others" | 28 classes call a model | 4 |
 | Each tier is sampled, and a world is drawn by a rule | Every region of a mechanism with no model in it can be checked exhaustively (19,665,072 readings for fourteen emotions); sampling is needed only where a model reads words | 1, 6.2 |
 
+## 13. People: the archetypes declared in eidos
+
+Read 2026-12-22 in the eidos repository (read only), with no model call.
+
+- **48 archetypes**: 12 families of 4 (`archetypes.yaml`). eidos's own write-up gives the set's source as a
+  book on archetypes in branding (Hartwell and Chen, 2012); that source was not read here.
+- **What an archetype carries**: a label, a description, adjectives that fit and that do not, and lists of
+  personality types it has an affinity with. The rest of this section calls those "type codes": four-letter codes
+  and numbered types from two typologies.
+- **Where its numbers come from**: a character declared by archetype alone gets its disposition from the first
+  four-letter code in the archetype's list (`ArchetypeDeriver#deriveDispositionFromArchetype`), and the five
+  disposition axes are sums over that code's four letters.
+- **So 48 archetypes give 16 disposition profiles.** Six archetypes share one (advocate, liberator, matchmaker,
+  activist, mentor, ambassador); five share another. Four pairs are the same even when the family is counted:
+  angel and healer; dreamer and idealist; clown and entertainer; engineer and scientist. Counting family and
+  first code together there are 44 distinct combinations.
+- **Family adds numbers only under a situational mode**: 632 facet shifts over 60 pairs of family and mode
+  (stress, flow, three social modes), every one marked `estimated`.
+- **Not traced**: where an archetype's resting facet scores come from (the 25 facets of `AmpdFacets`), and so
+  whether two archetypes with one disposition profile can still differ in facets.
+
+Beyond those numbers, what separates one archetype from another is its words. In an emergent character, authored
+words on a character are briefing. So before any model is asked, the number of people that archetypes alone can
+make different through the engine's numbers is 16 on disposition, and at most 44 once a situational mode is
+active.
+
 ## References
 
+- `/Users/mdproctor/claude/casehub/eidos`: `vocab/src/main/resources/META-INF/eidos/archetypes.yaml`,
+  `archetype-situational-profiles.yaml`, `runtime/.../registrar/ArchetypeDeriver.java`,
+  `api/.../AmpdFacets.java`, `docs/blog/2026-09-21-mdp58-from-combinations-to-archetypes.md` — section 13.
+- `cognition-longitudinal/realmodel-runs/` (cache files of six runs) — section 6.7.
 - `cognition/src/main/java/io/casehub/neocortex/cognition/core/CognitionCore.java` (`capabilityManifest`) — section 2.
 - Type hierarchy of `CognitionTickParticipant`, `ConsolidationPhase`, `CognitionPromptRenderer` (IDE index) — section 3.
 - Imports of the session pipeline in the main sources (IDE search) — section 4.
