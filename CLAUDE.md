@@ -84,7 +84,7 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked | `docs/research/STATUS.md` | — |
 | Cognitive TCK (situations by level, each with a golden brief; briefed and emergent results by model; instructions, characters, notes between phases) | `cognitive-tck/ORIENTATION.md` | — |
 | Provenance register (label and sources for every personality derivation term) | `docs/research/provenance-register.yaml` | — |
-| Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md` | — |
+| Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md`; published tests of models: `docs/research/2026-12-22-citation-audit-3.md` | — |
 | Agent save/restore/fork | `docs/guides/consumer-guide.md` | §Saving and restoring an agent |
 | Consumer configuration | `docs/guides/consumer-guide.md` | §Configuration |
 | Pipeline defaults | `cognition/src/main/resources/cognitive-pipeline-defaults.properties` | — |
@@ -162,7 +162,8 @@ value that nothing reads yet: it is unfinished wiring to track, not dead code to
    different measure counts neither for nor against it.
 2. Search and read the sources — full text where it can be had, through a browser (Playwright), never from
    memory. Cite only what was seen in the session or is recorded as seen in the citation audits
-   (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`).
+   (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`,
+   `docs/research/2026-12-22-citation-audit-3.md`).
 3. List the published findings the model must reproduce for that process (benchmark findings), each with
    what was seen.
 4. Write the predictions down, then test the candidates in the scripted pipeline (seconds, no model
