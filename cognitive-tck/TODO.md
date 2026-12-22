@@ -86,7 +86,9 @@ Housekeeping:
       the ceiling for sonnet and opus; these are where they may first fail. About 120 calls an entry.
       Decision D14 (2026-12-22): the ceilings are found from the bottom up. Harder briefed steps are added
       until sonnet stops and then until opus stops, so the three classes are parted from each other; a class
-      that has failed a scale is not run on its harder steps, bar an occasional check. The strongest class is
+      that has failed a scale is not run on its harder steps, bar an occasional check. For now a cell is run
+      from the smallest class up and stops at the first pass; the classes above are recorded as not run, never
+      as passed, and a later sweep runs them to catch a stronger model doing worse. The strongest class is
       run only after that, on the steps opus fails and a few below them. Each role has its own ceiling (the
       model that reads the moment, the model that writes the reply, and each other model step), because the
       cognitive system is several model calls and a host may give each a different class.
