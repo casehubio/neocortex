@@ -146,16 +146,77 @@ The 24 single-term places: `CognitiveDerivationEngine#derivePersonality`;
 
 ## 6. Readings
 
-The reading of a moment is ten numbers: relevance, conduciveness, controllability, novelty, urgency, internal
-standards, external standards, self-agency, other-agency, still-to-come. `EmotionMapper` turns them into emotions
-by graded conditions with stated thresholds (relevance 0.2; conduciveness plus or minus 0.2; controllability 0.5
-and 0.4; other-agency 0.3; urgency 0.6; novelty 0.5). It is a pure function, so it can be run over a whole lattice:
-three levels on each dimension is 59,049 readings. A golden at this layer is a rule over a region (no fear when
-the event is not obstructive; fear rises as control falls), not one case.
+### 6.1 The step that makes the reading
 
-The emotion type has 23 values. `EmotionMapper` produces 15; fears-confirmed comes from `ProspectEmotions`; pity
-has a producer that no caller reaches (issue #1422). For gloating and gratification no producer was found. The
-rest are not traced yet.
+`LlmAppraisalStrategy`, read in full. It is the first of the 28 model steps to have its record written.
+
+- **Shown** (nine blocks): the drives with their levels; the situation in the host's words; mood as three
+  numbers; the disposition's five axes; personality traits with scores; the situational mode; how the exchange
+  with this person has gone; what the character was already carrying; the relationship (trust, intimacy,
+  utility, a description).
+- **Not shown:** remembered events (issue #1424), goals as such, the time.
+- **Returns:** a first-person narrative of two or three sentences; ten numbers; what each action tendency is
+  aimed at.
+- **Its instructions hold fixed claims** about situations and traits: seven calibration lines ("an active crisis
+  with ongoing harm: urgency ≥ 0.8, conduciveness ≤ -0.5"), two lines on traits (callousness, grandiosity), two on
+  modes (stress, flow). Whether the provenance register covers them has not been checked.
+- The code records that a real model's values sat on a 0.05 grid in an earlier run.
+
+### 6.2 From the reading to emotions
+
+The reading is ten numbers: relevance, conduciveness, controllability, novelty, urgency, internal standards,
+external standards, self-agency, other-agency, still-to-come. `EmotionMapper.mapEmotions`, read in full, is a
+pure function of them. Every condition is a ramp of half-width 0.10 centred on its threshold (0.20 for
+still-to-come); nothing is felt unless relevance is above 0.2.
+
+| Emotion | Conditions besides relevance |
+|---|---|
+| Fear | bad (conduciveness below −0.2); low control (below 0.4, or below 0.6 when urgency is above 0.7); still to come |
+| Anger | bad; control above 0.5; no self-blame (internal standards not below 0.5); someone caused it (other-agency above 0.3) |
+| Distress | bad; whatever share is neither fear nor anger |
+| Joy | good (conduciveness above 0.2) |
+| Hope | good; novelty above 0.4; still to come |
+| Interest | novelty above 0.5; conduciveness above 0; relevance above 0.3 |
+| Remorse | internal standards below 0.5; control above 0.5 |
+| Shame | internal standards below 0.5; control not above 0.5 |
+| Reproach | external standards below 0.5; someone caused it |
+| Pride | internal standards above 0.6; conduciveness above 0.6; self-agency above 0.5 |
+| Relief | conduciveness above 0.6; urgency above 0.3 |
+| Gratitude | good; someone caused it (or, with no attribution given, control below 0.4) |
+| Admiration | external standards above 0.7; conduciveness above 0.6; other-agency above 0.5 |
+| Satisfaction | conduciveness above 0.6; novelty below 0.3 |
+| Disappointment | conduciveness below 0; relevance above 0.5 |
+
+**The cuts, by dimension** (23 ramp centres): relevance 0.2, 0.3, 0.5; conduciveness −0.2, 0, 0.2, 0.6;
+controllability 0.4, 0.5, 0.6; novelty 0.3, 0.4, 0.5; urgency 0.3, 0.7; internal standards 0.5, 0.6; external
+standards 0.5, 0.7; self-agency 0.5; other-agency 0.3, 0.5; still-to-come 0.5. Self-agency, other-agency and
+still-to-come may also be left out by the reading step, and each has its own rule for that.
+
+**Ways of reaching an emotion: 19.** Twelve emotions have one way. Fear has two (low control; middling control
+under high urgency). Gratitude has two (someone caused it; no attribution and low control). Distress has three
+outside the ramps (a bad event with low control that has already happened; a bad, controllable event that is
+one's own fault; a bad, controllable event nobody caused). These 19 are the kinds of moment for "a feeling from
+an event", derived from the mapping. The list in `2026-12-22-worlds-moments-people.md` has not yet been set
+against them.
+
+**Combinations.** A sweep of 131,220 readings (levels placed on either side of every cut: 3, 5, 3, 3, 3, 3, 3
+for the first seven dimensions, and 3, 4, 3 with "not given" for the last three) gives 516 distinct sets of
+emotions; 48,843 readings give none. Nine emotions can be felt alone (anger, disappointment, distress, fear,
+interest, joy, remorse, reproach, shame); six never are (admiration, gratitude, hope, pride, relief,
+satisfaction). 36 of the 105 pairs never occur together outside the ramps. Remorse and shame do not depend on
+whether the event is good or bad, so they appear beside joy. These counts come from a scratch restatement of the
+conditions above, not from the mapper; a sweep of the mapper itself replaces them when the kit has one.
+
+A golden at this layer is a rule over a region (no fear when the event is not bad; fear rises as control falls;
+half weight exactly on a cut), checked on every point, not one case.
+
+**Tendencies.** `mapTendencies` produces seven of the eight kinds the appraisal instructions name; it never
+produces rejection (whether anything else does was not checked). It uses hard cuts, at other values than the
+emotions' ramps (conduciveness ±0.3 against ±0.2): between 0.2 and 0.3 there is joy with no approach.
+
+**Other producers.** The emotion type has 23 values. `EmotionMapper` produces the 15 above; fears-confirmed comes
+from `ProspectEmotions`; pity has a producer that no caller reaches (issue #1422). For gloating and
+gratification no producer was found. The rest are not traced yet.
 
 ## 7. Flows the build already checks: 22
 
