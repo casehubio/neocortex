@@ -39,6 +39,11 @@ About the method:
       means fixed wording in what a character remembers; a fixed sentence form that states a computed value in
       the prompt is allowed.
 - [ ] **Q9. The aims as worded** in `ORIENTATION.md`, What it is for: correct or confirm.
+- [ ] **Q22. What the command line adds to every prompt** (the item on a direct client, under Open). One call
+      with a near-empty prompt measures it: the input tokens it reports are the added text. Recommended: that
+      one call on the small model, then a client that calls the maker's interface directly, used for every
+      new run, so that the brief's arm sends the brief and nothing else. Results so far stand as recorded,
+      with a note of how they were sent.
 
 About the entries that exist:
 
@@ -148,8 +153,16 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
-- [ ] **How much work a second maker's model is** (no calls). The kit reaches a model one way, `RealModel`,
-      through the Claude Code command line.
+- [ ] **A client that calls a maker's interface directly** (no calls to build; found 2026-12-22 from the code
+      and the stored records). (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
+      holds the cache, the count of calls and the command-line call in one class; the first two are split out
+      before a second client is written. (3) A model is chosen by name alone (`Tck`, `Roles`), so a name needs
+      a maker. (4) The command sets no sampling settings and records none. (5) The stored records are
+      consistent with the command line adding about 1,300 tokens of its own to every call: over 1,459 stored
+      haiku calls, input tokens = 1,317 + 0.38 for each character the kit sent, r squared 0.993. The 1,317 is
+      an extrapolation and approximate, and the records do not say what the text is. Both arms carry it, so
+      comparisons on one model stand; but no arm has yet sent a model the brief alone, and a model called
+      directly would not get it. See Q22.
 - [ ] **Where an archetype's resting facet scores come from** in eidos (no calls), and so whether two
       archetypes with one disposition profile can still differ.
 - [ ] **Two things the briefs say that the engine has no place for** (constructs audit, 2026-12-21). For each the

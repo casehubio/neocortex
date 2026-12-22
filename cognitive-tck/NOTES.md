@@ -218,6 +218,10 @@ say the engine does.
   tests an architecture that holds state. The one read in full reports that a model given many attributes at
   once keeps the most salient and drops the rest; that the models most faithful to an assigned trait exaggerate
   it far beyond how people differ; and that it ran no frontier model.
+- **The command-line route appears to add text of its own to every call** (stored records, no new call). Over
+  1,459 stored haiku calls the input tokens the provider counted fit 1,317 + 0.38 for each character the kit
+  sent (r squared 0.993). The 1,317 is an extrapolation and approximate; the records do not say what the text
+  is. The command also sets no sampling settings and records none.
 
 **Means.**
 - A count from the code is the size of a mechanical check. It is not a list of cells to put to a model.
