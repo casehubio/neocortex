@@ -77,6 +77,10 @@ situational personality; anticipation. Three not named so: `GoalEmotionMoodBridg
 - 10 in `cognitive-runtime`: appraisal; briefing; consolidation; disposition; entity knowledge; goal; inner
   thoughts; memory; needs; temporal.
 
+Three of the sections hold no text of their own (drive, narrative, strategy): their sentences are written by
+classes they call. So the sentences a renderer can produce cannot be counted from the section classes alone;
+each has to be traced to where its words are written (section 11).
+
 ## 4. Steps that call a model: 28 classes
 
 Found as every class in the main sources that holds a session pipeline directly, less ten that only wire one. A
@@ -168,6 +172,14 @@ injected type.
 `SignalCensusTest` is the other half: what is written and never read, read and never written, configured and
 never honoured, across 21 modules, with a reasoned allow-list. Neither test lists every flow between
 capabilities; that list does not exist yet (section 11).
+
+**Stages the engine names itself.** `SignalTracer` records a named hop, with the numbers passed, where a signal
+goes through a stage. 19 places in the main sources record one. Sixteen names are written at those places:
+`reply.goal-formation`, `reply.coping`, `reply.regulation`, `reply.mood-appraisal`, `goal-emotion`,
+`anticipation.pull`, `mood.signal`, `mood.deferred`, `mood.bias`, `mood.tick`, `social.exposure`,
+`regulation.input`, `regulation.outcome`, `coping.outcome`, `caps.learning`, `relational.schema`. Two places pass
+a name held elsewhere (the appraisal step; the core's push of emotions on mood, which includes
+`mood.push.action`). These are the points where a check with no model can read what one stage handed the next.
 
 ## 8. What writes words into the stores
 
