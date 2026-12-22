@@ -198,7 +198,7 @@ say the engine does.
 - **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
   ceiling of each model class and keep what none passes; be a public test model makers can aim at; foundations
   first.
-- **How the kit is to be built** (decisions D1 to D14). From the smallest unit up, in layers. One moment and one
+- **How the kit is to be built** (decisions D1 to D15). From the smallest unit up, in layers. One moment and one
   hand-written golden to an entry. The brief first, with no engine; then the engine, primed with what happened
   and never with what it means, reading both the prose and the engine's own values. Rows are derived and counted
   from the engine's code, not picked. Where a model is in the path, what gets run is chosen from measured data.

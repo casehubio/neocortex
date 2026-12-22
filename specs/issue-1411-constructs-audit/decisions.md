@@ -178,3 +178,17 @@ All twelve were reached in discussion, with no written exploration and no outsid
 **Sources:** `cognitive-tck/FINDINGS.md` (briefed GB-003: small model 4, sonnet 18, opus 20; sonnet and opus do not differ on any of the four entries); `cognitive-tck/roles.yaml` (one role today, `character`; the engine's seams scripted); `cognitive-tck/TODO.md` (the items on level 3 entries, on a model for each of the engine's seams, and on which model each role needs).
 **Exploration:** quick
 **Status:** captured
+
+## D15: The game is a demonstration; its requirements are a named slice of the kit, proven first
+
+**Choice:** A whole hidden-role game is played by emergent characters once four things hold on the model class used for each role. (1) The behaviours the game needs are a named list of the kit's rows, derived from the game's rules: each event the rules produce, for each role, and what a character has to do in it. (2) Each holds through the engine at or near the mark its hand-written brief sets. (3) The cast is no larger than the number of characters that class keeps apart, as the kit measures it. (4) The game's host runs end to end on scripted stand-ins and passes its flow checks before any model call. A short game comes first, with predictions written before it. The game is a demonstration, meant to be fun and to draw attention; the kit stays the evidence. Stated generally: what an application needs is written as a list of the kit's rows with a model class and a cast size, and the kit proves it.
+**Alternatives:**
+- Play the game when the kit feels far enough along — a poor game then says nothing about which part failed.
+- Make the game the proof — it has no brief to compare against and no counted measure, and a result in one setting may be about that setting's wording (D6).
+- Wait for the whole kit to hold — the game needs a slice of it; waiting for every row delays the game for behaviours it never uses.
+**Rationale:** A kit of this kind exists to prove that an implementation meets stated requirements. Naming the game's requirements turns "good enough" into a list that can be checked, sets the cast size and the model class for each role from measurement, and lets a failed game be traced to a row.
+**Trade-offs:** The list is derived from the game's rules by argument, so it can miss a behaviour; whatever a played game shows was missing goes back to the kit as a new row. Rows that hold one at a time do not show that they compose over days with several people: only the game and the multi-agent work (#1420) show that. The kit's rows are not chosen to suit the game, which remains one setting among several.
+**Depends on:** D6, D13, D14
+**Sources:** issue #1419 (the requirements written out); `docs/HANDOVER.md` section 8, threads 1 and 6; `cognitive-tck/TODO.md` (Q5, telling characters apart; Q21, what the game is and where its host lives).
+**Exploration:** quick
+**Status:** captured

@@ -180,8 +180,9 @@ repo_sections:
     4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
 
     Where it leads: when the kit shows the engine is good enough on the behaviours a game needs, a whole
-    hidden-role game is played by emergent characters. What "good enough" means is a named list of the kit's
-    behaviours, still to be set (`cognitive-tck/TODO.md`, Q20).
+    hidden-role game is played by emergent characters, as a demonstration; the kit stays the evidence. "Good
+    enough" is the game's requirements, a named list of the kit's behaviours, which the kit proves first
+    (issue #1419).
 
     **One home.** Start at `cognitive-tck/ORIENTATION.md`: one page with the aims, the reading order and every
     file of this work, inside that folder and outside it. What a session learns, or a discussion settles, goes

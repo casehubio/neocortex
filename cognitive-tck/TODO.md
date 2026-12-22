@@ -71,15 +71,6 @@ Housekeeping:
 
 About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 
-- [ ] **Q20. What "good enough" means before a whole game is played.** Recommended, all four on the model
-      class used for each role: (1) the behaviours a game exercises are a named list in the kit: what is held
-      differing from what is shown; trust and suspicion of a known person moving on an event; a feeling about
-      a coming vote or night; a loss; recall of who did what; a want against a fear; make-up showing in how
-      each person takes the same event. (2) Each holds through the engine at or near the brief's mark. (3)
-      The cast is no larger than the number of characters that class keeps apart (Q5). (4) The game's host
-      runs end to end on scripted stand-ins and passes its flow checks before any model call. Then a short
-      game first (few players, few days), with predictions written before it and the number of calls worked
-      out from the host's design.
 - [ ] **Q21. What the game is and where it lives.** Recommended: our own hidden-role game in that genre
       (secret roles, losses by night, votes by day), with its own name, setting and cast, and not a
       television format's name, branding or signature look, the more so as it is to be shown publicly. Its
@@ -137,13 +128,17 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       golden to an entry; rows taken from the engine's own models and behaviours; arms and checks, the no-call
       ones first; several settings (this seed house, everyday ones, a hidden-role game house); a plain-history
       arm. GB-001 to GB-004 are unchanged and become its far corner. The aims are set (`ORIENTATION.md`, What it
-      is for) and decisions D1 to D14 are recorded; the design text has had one review and is not yet rewritten
+      is for) and decisions D1 to D15 are recorded; the design text has had one review and is not yet rewritten
       on D13. What has to be in place, in order, and what is open with the owner: `NOTES.md`, 2026-12-22. Until
       the design is agreed nothing else in this file, `README.md` or `ORIENTATION.md` changes:
       `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`, with its decisions in
       `specs/issue-1411-constructs-audit/decisions.md`; the other files of this work are listed in
       `ORIENTATION.md` (Still outside this folder). `docs/HANDOVER.md` section 8 names the game as where
       emergence is to be proved; this folder had not said so.
+- [ ] **Derive the game's requirements from its rules** (no calls; decision D15, issue #1419). Each event the
+      rules of a hidden-role game produce, for each role, and what a character has to do in it; each becomes
+      a named row of the kit or is shown to be one already. Replaces the first draft of seven in the issue.
+      Wants Q21 answered first only for the game's own wording, not for the list.
 - [ ] **Rewrite the design on decision D13** (no calls). The scales, the result by model class and role, and
       the layers from the engine alone up to the whole path; the layers are not yet a recorded decision. The
       parts on the measure and the arms wait on Q1 to Q3.
@@ -201,6 +196,9 @@ company had in full; nothing an act does lowers curiosity.
 
 ## Done
 
+- [x] 2026-12-22. Q20 answered: "good enough" is the game's requirements, four conditions on the model class
+      used for each role, which the kit proves before a whole game is played (decision D15; written out in
+      issue #1419). The game is a demonstration, for fun and to draw attention; the kit stays the evidence.
 - [x] 2026-12-22. Q13 answered: the strongest class is not run on the four entries now. Sonnet and opus pass
       all four, so it would pass too and part nothing. First find where sonnet and opus stop (decision D14;
       the item on level 3 entries under Next).

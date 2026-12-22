@@ -28,10 +28,12 @@ Aims, set 2026-12-22. They are aims, not results; the reasoning is in `NOTES.md`
 
 **Where it leads.** When the kit shows the engine is good enough on the behaviours a game needs, a whole
 hidden-role game is played by emergent characters: several people, secret roles, votes and losses over days
-(`../docs/HANDOVER.md` section 8; issues #1419 and #1420). The game is the far test of whether the parts
-compose. It is one setting among several and never the only proof. What "good enough" means is not yet set
-(`TODO.md`, Q20): it is to be a named list of the kit's behaviours that hold on the model class used, not a
-judgement by feel.
+(`../docs/HANDOVER.md` section 8; issues #1419 and #1420). The game is a demonstration, for fun and to
+draw attention; the kit is the evidence. It is one setting among several and never the only proof. "Good
+enough" is the game's requirements, which the kit proves first (decision D15; written out in issue #1419):
+a named list of the behaviours the game needs, derived from its rules; each holding through the engine near
+the mark its brief sets; a cast no larger than the model class keeps apart; and the game's host passing on
+scripted stand-ins. Any application can state what it needs the same way, as a list of the kit's rows.
 
 ## Read, in this order
 
@@ -69,7 +71,7 @@ The project is being drawn into this folder. These are still elsewhere and are p
 | What was actually seen of each cited source | `../docs/research/2026-11-29-citation-audit.md`, `../docs/research/2026-12-12-citation-audit-2.md` |
 | Published tests of emotion and persona in models, and what was seen of each (one in full, six abstracts) | `../docs/research/2026-12-22-citation-audit-3.md` |
 | The design for the kit as a grid: for review, not agreed, not yet rewritten on decision D13 | `../docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md` |
-| The decisions behind that design, D1 to D14, each with what was given up | `../specs/issue-1411-constructs-audit/decisions.md` |
+| The decisions behind that design, D1 to D15, each with what was given up | `../specs/issue-1411-constructs-audit/decisions.md` |
 | What the engine holds, counted from the code, and where a model's stored readings fall | `../docs/specs/issue-1411-constructs-audit/2026-12-22-engine-inventory.md` |
 | The settings, moments and people the design draws on | `../docs/specs/issue-1411-constructs-audit/2026-12-22-worlds-moments-people.md` |
 | Provenance labels and the rule for them | `../docs/research/provenance-register.yaml`, `CLAUDE.md` at the repository root |
