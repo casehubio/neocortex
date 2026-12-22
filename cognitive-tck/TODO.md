@@ -123,9 +123,6 @@ Housekeeping:
       duplicates, then file; the last belongs to eidos.
 - [ ] **Q17. The cross-check between the three reviews** (about $20 to $35). Recommended: hold it until the
       design is rewritten.
-- [ ] **Q18. The branch.** `issue-1411-constructs-audit` holds the finished constructs audit and all of the
-      design work, none of it pushed, and the audit is not marked done in the work queue. Recommended: stay on
-      this branch until the design is agreed.
 - [ ] **Q19. Fold `2026-12-22-worlds-moments-people.md` into the design** when it is rewritten. Recommended:
       yes.
 
@@ -211,7 +208,8 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       rules of a hidden-role game produce, for each role, and what a character has to do in it; each becomes
       a named row of the kit or is shown to be one already. Replaces the first draft of seven in the issue.
       Wants Q21 answered first only for the game's own wording, not for the list.
-- [ ] **Rewrite the design on decision D13** (no calls). The scales, the result by model class and role, and
+- [ ] **Rewrite the design on decision D13** (no calls; issue #1455, second in the work queue, on its own
+      branch after this one lands; D14 to D17 and the inventory's sections 4.1 to 4.4 go in with it). The scales, the result by model class and role, and
       the layers from the engine alone up to the whole path; the layers are not yet a recorded decision. The
       parts on the measure and the arms wait on Q1 to Q3.
 - [ ] **Finish the inventory** (no calls; its section 11). Done 2026-12-22: a record for each model step
@@ -229,7 +227,7 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       decide what a session carries within a trial. Filed for the engine: #1451, the eleven steps clear
       before every call, as the reading step does, or say why not; #1452, a consolidation session is not
       shared between characters; #1453, the inner-life step's changing instructions reach the model.
-      Queued in this order: #1452 first (the only one where one character's content reaches another, and it
+      Queued after #1454 and #1455, in this order: #1452 first (the only one where one character's content reaches another, and it
       needs no platform change: a task can clear its session before its query), then #1451, then #1453 on
       top of #1451 (same file). Whichever is first builds the recording pipeline the other two reuse; each
       starts with a test that confirms or refutes what was read. casehubio/platform#1201 is at the end of
@@ -321,6 +319,12 @@ company had in full; nothing an act does lowers curiosity.
 
 ## Done
 
+- [x] 2026-12-22. Q18 answered: the branch `issue-1411-constructs-audit` lands now, as a finished slice with
+      its own issue (#1454: the constructs audit, the engine inventory and the decisions record), so that
+      #1411 and #1418 stay open. Landing does not claim the design is agreed: the design text is marked out
+      of date at its top and its rewrite is #1455. The work queue, in order: #1454 (active, to land), #1455
+      (the design rewrite), then the three engine faults #1452, #1451, #1453, the first of them cut from main
+      so that the fixes do not wait on the design.
 - [x] 2026-12-22. Q12 answered: the kit proceeds on the models the account serves on the clean route, which
       are earlier versions than the 5.5 models of the stored results. The repeat of the first emergent runs
       is dropped as a repeat and moved to Waiting on something else. Both sides of every comparison are run
