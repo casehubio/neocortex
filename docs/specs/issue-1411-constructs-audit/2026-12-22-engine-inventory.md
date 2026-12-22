@@ -334,6 +334,48 @@ standards strictnesses are read only by `HeuristicActionAppraisal`, also unwired
 enricher (search of the main sources, 2026-12-22). So on an observed event make-up acts in three ways: through
 what the model makes of the traits it is shown, through the two gains, and through the habituation rate.
 
+### 6.6 The derived kinds set against the written lists
+
+**The 19 ways against the catalogue's 16 moments** for "a feeling from an event"
+(`2026-12-22-worlds-moments-people.md`, section 3). Which way a written moment belongs to is the author's
+expectation of how it would be read, not something the engine decides.
+
+| Way (section 6.2) | Written moments that fit |
+|---|---|
+| Joy | A gain; a windfall nobody earned |
+| Fear, low control | none |
+| Fear, some control and urgent | none |
+| Anger | A setback someone caused; a slight; blame that is not deserved |
+| Distress, low control, already happened | A loss |
+| Distress, some control, not urgent | none |
+| Distress, own fault | Blame that is deserved; one's own mistake |
+| Distress, nobody caused it | A setback nobody caused |
+| Hope | none |
+| Interest | Something new |
+| Remorse, shame | Blame that is deserved; one's own mistake, seen or unseen |
+| Reproach | A rule broken by another; blame that is not deserved |
+| Pride | Praise |
+| Gratitude | A favour |
+| Admiration | none |
+| Relief, satisfaction, disappointment from the mapper | Discarded on the path (section 6.3) |
+
+- **Ways with no written moment: 5.** A threat still to come; an urgent threat one can partly do something
+  about; a bad turn one could partly handle; good news of something still ahead; another person doing
+  something fine.
+- **Written moments with no way of their own: 4.** A near miss (relief needs a fear held before) and the same
+  thing again (habituation) belong to the next tier. A windfall is the "no pride, no gratitude" side of a pair.
+  One's own mistake seen or unseen differs in something none of the ten checks holds; the mapping splits
+  remorse from shame by whether one could have done otherwise.
+- **Not in either list:** an event that does not matter to the character, which gives nothing. It is the
+  smallest case there is (relevance, the one check every emotion reads).
+
+**The 23 cuts against the design's nine tier 1 rows.** A cut is the smallest flip there is: two readings that
+differ in one check, on either side of one cut. The nine rows flip 9 of the 23: conduciveness −0.2 and 0.2
+(together), still-to-come 0.5, other-agency 0.3 and 0.5, self-agency 0.5 (together with other-agency),
+controllability 0.5, external standards 0.5, novelty 0.5. Never flipped: relevance 0.2, 0.3, 0.5;
+conduciveness 0 and 0.6; controllability 0.4 and 0.6; novelty 0.3 and 0.4; urgency 0.3 and 0.7; internal
+standards 0.5 and 0.6; external standards 0.7. Two of the nine rows flip two checks at once.
+
 ## 7. Flows the build already checks: 22
 
 `PipelineFlowTest` runs one scripted arc on both assembly paths and checks, besides one "wired" case for each
