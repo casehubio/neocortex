@@ -1,7 +1,7 @@
 # Decisions — the cognitive TCK as a grid (#1411)
 
 Design: `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`.
-All sixteen were reached in discussion, with no written exploration, so each is marked `quick`. D1 to D12 used no outside search; D13 followed the reading recorded in `docs/research/2026-12-22-citation-audit-3.md`. D11, D12 and D16 followed a reading of the code named in their sources.
+All seventeen were reached in discussion, with no written exploration, so each is marked `quick`. D1 to D12 used no outside search; D13 followed the reading recorded in `docs/research/2026-12-22-citation-audit-3.md`. D11, D12, D16 and D17 followed a reading of the code named in their sources; D17 also rests on a check of the account made with no model call.
 
 ## D1: The unit is one moment with one golden
 
@@ -203,5 +203,18 @@ All sixteen were reached in discussion, with no written exploration, so each is 
 **Trade-offs:** This does not by itself give a clean call to a Claude model. The platform's `claude` backend is the same command line run as a subprocess, from the JVM's working directory; it passes on the system prompt and the model but not the sampling settings (`ClaudeAgentClient`, lines 163 to 190). What it adds to a call has not been measured. A clean call needs either the platform's direct backend (`AnthropicNativeChatModel`, which needs an API key) or a change to the `claude` backend, made in the platform for every consumer. A session that keeps its conversation would be a second memory beside the engine's and would hide whether the engine's memory works, so no pool that keeps turns is used for a character. The kit takes on a dependency it did not have, and the stored results were obtained on the old route.
 **Depends on:** D14
 **Sources:** platform `agent-api` (`AgentProvider`, `AgentSessionConfig`, `ModelParameters`, `AgentInvocationResult`); platform `agent-claude-core` (`ClaudeAgentClient`); platform `docs/guides/consumer-guide.md` (Agent infrastructure; pool configuration and clearing policies); `cognition/pom.xml`; `cognitive-tck/NOTES.md` 2026-12-22 (the one-call measurement).
+**Exploration:** quick
+**Status:** captured
+
+## D17: Claude models are reached on Vertex AI, with the machine's Google credentials
+
+**Choice:** For Claude models the kit's route is Anthropic on Google Vertex AI. It signs in with the machine's Google application default credentials; the project and region come from the platform's agent configuration (`vendor: vertex`). No Anthropic API key is used. The call the kit needs is a direct one to the Messages API on Vertex: the system prompt and the user message the kit wrote, and nothing else.
+**Alternatives:**
+- An Anthropic API key with the platform's direct Anthropic client — no key is held for this work.
+- The logged-in Claude Code account — the route on which a two-letter prompt was charged as 71,894 input tokens.
+**Rationale:** It is the account this work is billed on, and the platform already knows the vendor: its agent configuration takes a `vertex` provider and its catalogue lists Claude models on Vertex (platform issue #376).
+**Trade-offs:** Choosing Vertex does not by itself give a clean call. The platform's Vertex route today is the Claude command line started with Vertex settings (`ClaudeVertexBackendFactory` sets three environment variables for the subprocess): it changes who is billed, not what is sent. A clean call needs a backend in the platform that calls the Messages API on Vertex directly. The platform builds against the Anthropic Java client (`anthropic-java-client-okhttp` 2.40.1) and has a direct client that takes an API key only (`AnthropicNativeChatModel`); it has no Vertex one. The client library publishes a Vertex module at that same version (`anthropic-java-vertex` 2.40.1, seen on Maven Central 2026-12-22), which the platform does not yet build against. That is platform work, not kit work. Token counting is refused on the account used here (an organisation rule on which models may be called), so what a model was sent can only be read from each call's own usage record, after the call. Which Claude models the account allows is not established: the platform's catalogue lists Opus 5, Sonnet 5 and Haiku 4.5 on Vertex, and the kit's results were recorded on the 5.5 models. The machine's agent configuration names one region; whether the newer models are served in a single region or only from the global one was not checked by a call. Someone else running the public test uses whatever route they have: the kit's check is on the token counts, not on the vendor.
+**Depends on:** D16
+**Sources:** platform `docs/specs/issue-376-gcp-adc-vertex/2026-09-21-gcp-adc-vertex-transport-design.md`; platform `agent-claude` (`ClaudeVertexBackendFactory`); platform `llm-config-vertex` (`VertexClient`); platform `agent-claude-core` (`AnthropicNativeChatModel`); platform `pom.xml` line 298 and `platform/src/main/resources/models/seed-catalog.yaml` (Anthropic via Vertex AI); the shape of the machine's agent configuration, values not read; a check of the account on 2026-12-22 with no model call (`cognitive-tck/NOTES.md`).
 **Exploration:** quick
 **Status:** captured

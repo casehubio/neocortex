@@ -78,14 +78,22 @@ About the method:
       means fixed wording in what a character remembers; a fixed sentence form that states a computed value in
       the prompt is allowed.
 - [ ] **Q9. The aims as worded** in `ORIENTATION.md`, What it is for: correct or confirm.
-- [ ] **Q22. Which backend gives a clean call to a Claude model.** Decided 2026-12-22 (D16): the kit reaches
-      every model through the platform's agent provider, not a client of its own. Left to decide: the
-      platform's `claude` backend is the same command line run as a subprocess, so it may add the same text
-      (not measured; one call through it would measure it), and its direct backend needs an API key.
-      Recommended: measure the `claude` backend with one call; if it adds text, that is fixed in the
-      platform, for every consumer; the public test uses the direct backend. What led here: 71,894 input
-      tokens for a two-letter prompt on the kit's old route (`NOTES.md`, 2026-12-22). The repeat under Next
-      (Q12) is made on the clean route, where it settles both doubts at once.
+- [ ] **Q22. Which backend gives a clean call to a Claude model.** Decided 2026-12-22: the kit reaches every
+      model through the platform's agent provider, not a client of its own (D16), and Claude models on Vertex
+      AI with the machine's Google credentials, with no API key (D17). Checked the same day with no model
+      call: the Google credentials load and Vertex answers. The platform's Vertex route is the same command
+      line, started with Vertex settings, so it changes who is billed and not what is sent. The platform has
+      no backend that calls a Claude model on Vertex directly. Token counting is refused on the account used,
+      so what a model was sent is read from each call's own record. The project variable that the machine's
+      agent configuration names was not set in the session that checked; the credentials' own default project
+      was used. Left with the owner: (a) the go-ahead for one call (the small model on Vertex, called
+      directly, a one-letter system prompt and a one-letter message) to read what a direct call is charged
+      for and whether that model is allowed; (b) which Claude models the account allows: the platform's
+      catalogue lists Opus 5, Sonnet 5 and Haiku 4.5 on Vertex, and the kit's results are on the 5.5 models;
+      (c) a backend in the platform that calls the Messages API on Vertex directly, to be raised as an issue
+      there (not filed). What led here: 71,894 input tokens for a two-letter prompt on the kit's old route
+      (`NOTES.md`, 2026-12-22). The repeat under Next (Q12) is made on the clean route, where it settles both
+      doubts at once.
 
 About the entries that exist:
 
@@ -128,9 +136,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 ## Next, in order
 
 - [ ] **Make the route to a model clean, and check it on every call** (Q22; D16, through the platform's agent
-      provider). Nothing below that calls a model
+      provider; D17, to Claude models on Vertex, called directly). Nothing below that calls a model
       is run before this. The kit's data files gain the provider's input and thinking token counts for each
-      call, and a run is refused when the input exceeds what its prompt accounts for.
+      call, and a run is refused when the input exceeds what its prompt accounts for. The count comes from
+      the call's own record: counting before the call is refused on the account used.
 - [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
       the module). A JVM started with no UTF-8 locale writes "?" for every character of a command-line argument that
       is not ASCII; the system prompt is such an argument, and the engine's prompt has 10 or 11 dashes of that kind
@@ -180,7 +189,7 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       golden to an entry; rows taken from the engine's own models and behaviours; arms and checks, the no-call
       ones first; several settings (this seed house, everyday ones, a hidden-role game house); a plain-history
       arm. GB-001 to GB-004 are unchanged and become its far corner. The aims are set (`ORIENTATION.md`, What it
-      is for) and decisions D1 to D16 are recorded; the design text has had one review and is not yet rewritten
+      is for) and decisions D1 to D17 are recorded; the design text has had one review and is not yet rewritten
       on D13. What has to be in place, in order, and what is open with the owner: `NOTES.md`, 2026-12-22. Until
       the design is agreed nothing else in this file, `README.md` or `ORIENTATION.md` changes:
       `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`, with its decisions in
@@ -219,6 +228,11 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       cleared on every call (fast re-use: the platform sends the running process a clear and restarts it only
       if that fails), checked by the input token count being the same on every trial; the token counts each
       call returns are stored and checked.
+      For Claude models the route is Vertex (D17). The platform's Vertex route is the command line started
+      with Vertex settings, so the kit needs a backend there that calls the Messages API on Vertex directly;
+      the Anthropic client library the platform builds against publishes a Vertex module at the pinned
+      version (`anthropic-java-vertex` 2.40.1), and the platform's direct client takes an API key only. The
+      platform's catalogue also lacks the 5.5 models on Vertex.
       eidos can supply routing and rendered briefs if a later tier needs them. Found 2026-12-22 from the code
       and the stored records, before that decision: (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
       holds the cache, the count of calls and the command-line call in one class; the first two are split out

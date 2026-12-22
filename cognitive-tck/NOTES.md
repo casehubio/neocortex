@@ -198,7 +198,7 @@ say the engine does.
 - **The aims are set** (`ORIENTATION.md`, What it is for): show how far the architecture takes a model; find the
   ceiling of each model class and keep what none passes; be a public test model makers can aim at; foundations
   first.
-- **How the kit is to be built** (decisions D1 to D16). From the smallest unit up, in layers. One moment and one
+- **How the kit is to be built** (decisions D1 to D17). From the smallest unit up, in layers. One moment and one
   hand-written golden to an entry. The brief first, with no engine; then the engine, primed with what happened
   and never with what it means, reading both the prose and the engine's own values. Rows are derived and counted
   from the engine's code, not picked. Where a model is in the path, what gets run is chosen from measured data.
@@ -249,6 +249,13 @@ say the engine does.
   policies. The kit moves onto it (decision D16). That does not by itself give a clean call to a Claude model:
   the platform's `claude` backend is the same command line run as a subprocess, and what it adds is not yet
   measured.
+- Claude models are to be reached on Vertex AI with the machine's Google credentials (decision D17). Checked
+  the same day with no model call: the credentials load and Vertex answers. The platform's Vertex route is the
+  command line started with Vertex settings, so it changes who is billed and not what is sent; the platform
+  has no backend that calls a Claude model on Vertex directly, and its catalogue lists Opus 5, Sonnet 5 and
+  Haiku 4.5 there, not the 5.5 models the kit's results are on. Token counting is refused on the account used
+  (a rule on which models may be called), so what a model was sent can only be read from each call's own
+  record. Which Claude models the account allows is not established.
 
 **Next, in order.** Each step rests on the one before.
 1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27
