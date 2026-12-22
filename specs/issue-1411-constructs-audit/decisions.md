@@ -1,7 +1,7 @@
 # Decisions — the cognitive TCK as a grid (#1411)
 
 Design: `docs/specs/issue-1411-constructs-audit/2026-12-22-cognitive-tck-grid-design.md`.
-All twelve were reached in discussion, with no written exploration and no outside search, so each is marked `quick`. D11 and D12 followed a reading of the code named in their sources.
+All sixteen were reached in discussion, with no written exploration, so each is marked `quick`. D1 to D12 used no outside search; D13 followed the reading recorded in `docs/research/2026-12-22-citation-audit-3.md`. D11, D12 and D16 followed a reading of the code named in their sources.
 
 ## D1: The unit is one moment with one golden
 

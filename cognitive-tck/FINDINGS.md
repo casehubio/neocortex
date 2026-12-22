@@ -4,6 +4,23 @@ What has been shown and can be built on. The counterpart of `DEAD-ENDS.md`. All 
 and predictions are in the protocol sections given; ids are rows of `../docs/research/proof-matrix.yaml`. Add a line when a row
 ends as shown.
 
+## Read these with four cautions (added 2026-12-22)
+
+Nothing below is withdrawn. Each line stands as recorded. This is what is now known about how the runs were made.
+
+- **What the model was sent is not fully known.** The kit reached the model through the Claude Code command
+  line, which adds text of its own to every call: about 1,300 tokens in stored calls of late November and early
+  December, 71,894 in one call made on 2026-12-22. For the runs below the amount was not recorded. A difference
+  between two forms sent the same way is still due to the form. Whether a line would hold with the prompt alone
+  is not known (`NOTES.md`, 2026-12-22; `TODO.md`, Q22).
+- **The emergent runs had a keyword classifier in the path.** The kit's own assembly of the engine wires it; the
+  engine's factory does not. The directive prefaces were also switched on. Those runs show the engine as the kit
+  assembled it.
+- **The first emergent runs may have been sent a damaged prompt.** A JVM with no UTF-8 locale replaces
+  characters that are not ASCII in a command-line argument (`TODO.md`, under Next).
+- **Two cells at their ceiling are no comparison.** Where the brief and the engine's prompt both give 20 against
+  0, the 0.00 in the generated table does not show that the engine has nothing left to supply.
+
 ## Across three models (protocol 48.4)
 
 - **The engine's own prompt, with no briefing, gets the behaviour on the two larger models.** W turns to mara 20
