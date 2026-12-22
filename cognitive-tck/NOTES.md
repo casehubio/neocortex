@@ -237,6 +237,21 @@ say the engine does.
   record. The two measurements differ in three things at once: the route, the account and the model version.
   What they show together is the size of what the command line adds on this machine, not a comparison of
   models.
+- **The engine's model steps, read one by one** (the inventory, sections 4.1 to 4.4; no call). The first count
+  of 28 was of classes that hold a session pipeline. 25 of them call a model, with 26 sets of instructions;
+  one is a helper, one never calls, one calls through the extractor; and seven more classes reach a model
+  through the agent provider directly and had not been counted. Each step now has a record of when it runs,
+  what it is shown and what it returns.
+- **Most of those steps keep a model session and do not clear it** (read from the engine's and the
+  platform's code; not observed in a run). The reading step clears its session before every call. Nine steps
+  on the tick open one session for each character and never clear or release it: the model has that step's
+  earlier calls before it until the session passes a size limit or sits unused for five minutes. The
+  consolidation steps share up to six sessions among the tasks of a run, named by the phase and not by the
+  character; for drive description one run holds the tasks of every character.
+- **Fixed wording reaches a character by two routes not listed before.** Two consolidation phases write
+  fixed sentences in the second person into the character's graph when the model gives nothing. The
+  regulation message carries up to a dozen fixed passages chosen by thresholds over stored values, several
+  ending in "Choose" and a strategy.
 
 **Means.**
 - A count from the code is the size of a mechanical check. It is not a list of cells to put to a model.
@@ -273,8 +288,20 @@ say the engine does.
   one that starts the command line as a subprocess. The one that calls the interface directly is used only on
   the platform's separate chat-model route (`AnthropicNativeChatModel`), with an API key and not with Vertex
   credentials. For OpenAI and Gemini the agent provider already has backends that call the maker directly;
-  Claude is the one maker reached only through a command line. A direct call is stateless, so for Claude on
-  that route there is no session to pool or clear: every trial starts from nothing by construction.
+  Claude is the one maker reached only through a command line. A direct call is stateless at the model's
+  interface, so the kit's own call for a reply starts from nothing when it is made as one call. That does not
+  cover the engine's own steps: they reach the model through sessions, and a session is a conversation
+  whatever backend is under it.
+- A model step inside the engine is not a function of what its message is built from. For nine steps the
+  reply can also depend on that step's earlier calls for the character and on how long ago they were, and
+  that carried text is outside the engine's state: a restored character starts with empty sessions. So when a
+  real model is first put behind an internal step, a trial is independent of the last one only if no session
+  outlives it, and a difference between two arms is the engine's only if the sessions were empty in both.
+  None of this touches the stored results, where the internal steps ran on a stand-in.
+- In consolidation a session that has served one character's task can serve another's next, with the first
+  one's formation memories still before the model. Whether a reply ever shows it is not known. In a
+  hidden-role game that would be one character's private past in the room while another's self-description is
+  written; it is to be closed or measured before such a game is played by emergent characters.
 - The small model the account answers to is Haiku 4.5, not the 5.5 the stored results carry, and the middle
   and large classes are likewise served in earlier versions (known for the account; shown by a call for the
   small class only, and the names for the other two are not established). Results on the new route are new
@@ -285,8 +312,9 @@ say the engine does.
   recorded.
 
 **Next, in order.** Each step rests on the one before.
-1. The engine's own values are right with no model in the path: mechanical checks over the counted regions; 27
-   of 28 model steps are still to be recorded in the inventory.
+1. The engine's own values are right with no model in the path: mechanical checks over the counted regions.
+   The model steps are now recorded in the inventory (its sections 4.1 to 4.4); seven callers and the classes
+   that reach a model by the second route are not.
 2. The measure reports size. Open with the owner: report the size of the difference, and treat every reply going
    one way as its own result, not as the best pass.
 3. Each model class is measured as an instrument, for each role: what its readings reach and what it holds on

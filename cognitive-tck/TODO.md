@@ -214,9 +214,21 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 - [ ] **Rewrite the design on decision D13** (no calls). The scales, the result by model class and role, and
       the layers from the engine alone up to the whole path; the layers are not yet a recorded decision. The
       parts on the measure and the arms wait on Q1 to Q3.
-- [ ] **Finish the inventory** (no calls; its section 11): a record for 27 of the 28 model steps (what each is
-      shown, what it returns, when it is called); the ranges of the two interaction stages; the sentence forms
+- [ ] **Finish the inventory** (no calls; its section 11). Done 2026-12-22: a record for each model step
+      (when it runs, what it is shown, what it returns; its sections 4.1 to 4.4). Left: the seven callers not
+      traced; `PersonalityPromptBuilder`; the seven classes that reach a model through the agent provider
+      directly; whether the register covers the fixed passages and rules of thumb in the instructions of
+      regulation, coping and drive description; the ranges of the two interaction stages; the sentence forms
       of the other prompt sections; the 71 places that write a node, by who composes the words.
+- [ ] **A trial starts with no live session behind any step** (no calls; found 2026-12-22, inventory 4.3).
+      Nine of the engine's steps keep one model session for each character and never clear or release it;
+      consolidation shares sessions among the tasks of a run. The kit's engine runs these on a stand-in
+      today, so nothing stored is touched. Before a real model is put behind an internal step: the kit
+      releases every session between trials (or builds a pipeline for each trial) and checks it by the input
+      token count of each step's first call. Three things for the engine, each to be raised as an issue (not
+      filed): the nine steps clear before every call, as the reading step does, or say why not; a
+      consolidation session is not shared between characters; the inner-life step's session is reopened when
+      its instructions change.
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
@@ -225,9 +237,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       cleared on every call (fast re-use: the platform sends the running process a clear and restarts it only
       if that fails), checked by the input token count being the same on every trial; the token counts each
       call returns are stored and checked.
-      For Claude models the route is Vertex (D17). A direct call is stateless: on that route there is no
-      session to pool or clear, and every trial starts from nothing by construction; the pooled, cleared
-      session is needed only where the backend is a command line. The platform's Vertex route is the command
+      For Claude models the route is Vertex (D17). A direct call is stateless at the model's interface, so
+      the kit's own call for a reply starts from nothing when made as one call. The engine's own steps reach
+      the model through sessions, which are conversations whatever the backend (the item on live sessions,
+      above). The platform's Vertex route is the command
       line started with Vertex settings, so the kit needs a backend there that calls the Messages API on
       Vertex directly (measured 2026-12-22: 9 input tokens for a two-letter prompt, against 71,894);
       the Anthropic client library the platform builds against publishes a Vertex module at the pinned
