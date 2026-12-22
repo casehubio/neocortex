@@ -212,8 +212,10 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
 - [ ] **Move the kit onto the platform's agent provider** (decision D16; no calls to build). `RealModel` goes;
-      a role's model becomes an entry of `agent-config.yaml`; every trial starts from nothing (a single-shot
-      call, or a pool cleared on every call); the token counts each call returns are stored and checked.
+      a role's model becomes an entry of `agent-config.yaml`; every trial starts from nothing, by a pooled session
+      cleared on every call (fast re-use: the platform sends the running process a clear and restarts it only
+      if that fails), checked by the input token count being the same on every trial; the token counts each
+      call returns are stored and checked.
       eidos can supply routing and rendered briefs if a later tier needs them. Found 2026-12-22 from the code
       and the stored records, before that decision: (1) `ModelClient` is four methods, so a second client is small. (2) `RealModel`
       holds the cache, the count of calls and the command-line call in one class; the first two are split out
