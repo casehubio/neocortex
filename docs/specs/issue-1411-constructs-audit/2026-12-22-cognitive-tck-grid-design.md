@@ -68,22 +68,25 @@ likewise returned as an empty one (#1425). So:
 - The stand-in records every call, and every call with no declared answer, before it returns or throws. The kit
   fails the run on an undeclared call by its own check, never by an exception the engine can catch.
 - A model step ends in one of three ways, and the engine has to report which: **answered**, **declined** (the
-  reply says there is nothing to do, which is what an empty answer sends) or **unreadable**. A failed call or
-  an unreadable reply voids the trial: it is counted apart and drawn again, and is not a misread. A declined
-  step is a result like any other and voids nothing. The kit takes the calls and their failures from the
-  stand-in and what became of each reply from the engine, never from a log. The engine cannot say this today:
-  coping and regulation have no reply that declines, and return the same nothing for "no strategy" as for a
-  reply they cannot read (#1446). A reply of the kit's own that comes back unreadable is a fault of the kit.
+  reply says there is nothing to do, which is what an empty answer sends) or **malformed** (the reply is not in
+  the step's form). A failed call or a malformed reply voids the trial: it is counted apart and drawn again,
+  and is not a misread. A declined step is a result like any other and voids nothing. The kit takes the calls
+  and their failures from the stand-in and what became of each reply from the engine, never from a log. The
+  engine cannot say this today: coping and regulation have no reply that declines, and return the same nothing
+  for "no strategy" as for a reply they cannot read (#1446). A reply of the kit's own that comes back malformed
+  is a fault of the kit.
 - The number of calls to each step is recorded with every result.
 - A hand reply is keyed to the situation the call is given: the moment, each past event, and a coping
   re-appraisal (which goes through the appraisal step with the engine's own interpretation as the situation)
   are keyed apart. There is no default reply.
 - Failures are taken from the engine's own report of them, per instance and naming the step, never from its
   logs. The engine has no such report: it logs and carries on, in some places at a level nobody sees (#1431).
-  Where a failure happened decides what it means. In a model step the trial is void, as above. In any other
-  step the engine's own code failed, and the arm **fails**, with the step and the exception on its row. That
-  stands when the same inputs, replayed with the stored replies at no call cost, fail again; a failure that
-  does not come back voids the run.
+  A failure is classed by its cause, never by where it was caught: one model step holds the engine's own code
+  as well as the call and the reply. A failed call or a malformed reply voids the trial, as above. Every other
+  exception the engine reports is the engine's own, wherever it was thrown, and the arm **fails**, with the
+  step and the exception on its row. That stands when the same inputs, replayed with the stored replies at no
+  call cost, fail again; a failure that does not come back voids the run. What the kit itself throws, on an
+  undeclared call among others, never counts against the engine, though the engine catches and reports it.
 - A reading that did not reach the engine as written voids the run.
 
 ## 3. The golden
@@ -299,10 +302,10 @@ which sentences of the prompt quote an event.
 
 Each trial is its own chain: a fresh engine, the same priming, its own readings and other model replies (fresh
 samples, never cached ones) and, in E, its own reply. A form has 20 chains, not one reading sent 20 times. Every raw
-reading is kept with the values it produced. A reading that fails, cannot be parsed or lacks a check is not a
-reading: the chain is void, never "nothing felt". The engine turns a failed reading into an empty one, so the
-harness detects it at the call to the model. The budget is checked before the run, and running out stops the
-run.
+reading is kept with the values it produced. A reading whose call fails, that is malformed or that lacks a
+check is not a reading: the chain is void, never "nothing felt". The first two are known as section 2 says.
+That all ten checks are there is the kit's own check, since the engine fills in what is missing (section 3.1).
+The budget is checked before the run, and running out stops the run.
 
 ## 5. The grid
 
@@ -639,7 +642,7 @@ unreadable. The 2 is an engineering choice.
 
 | Outcome | When | Counts towards done | Run again on the same engine |
 |---|---|---|---|
-| pass, fail, unclear, did not repeat | By the rules of this section | yes | no |
+| pass, fail, unclear, did not repeat | By the rules of this section; fail also on an engine failure (section 2) | yes | no |
 | excluded | A fails, is unclear or its control moves at that model | yes | no |
 | stopped | An earlier arm it depends on (section 4) failed, was unclear, did not repeat, excluded the cell or was unreadable | yes | no |
 | unreadable | A pair or a control is over the `none` limit in both draws | yes | no: new words are a new entry |
@@ -773,7 +776,7 @@ hidden roles; anticipation of dated events.
 - A writer for the engine's own memories and dated events (#1427). It is an engine change, not part of the kit,
   and cells whose past must be remembered or that look ahead to a date wait for it.
 - A report of the failures the engine catches (#1431), and of each model step as answered, declined or
-  unreadable, with a reply that declines for coping and regulation (#1446). They are engine changes too, and
+  malformed, with a reply that declines for coping and regulation (#1446). They are engine changes too, and
   every run of B waits for them: without them a step that failed looks like a step with nothing to say.
 
 **Also depends on** open items of `TODO.md`: seeding from `characters/` (item 1 below), a model for each of
