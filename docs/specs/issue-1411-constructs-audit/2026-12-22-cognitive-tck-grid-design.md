@@ -58,16 +58,22 @@ throw is caught and logged (`EmotionRegulationGenerationPhase`, `CognitionCore.s
 likewise returned as an empty one (#1425). So:
 
 - A cell names who answers each model step it reaches: **hand** (an authored reply, part of the golden),
-  **model**, or **empty** (a reply that says nothing). A hand reply stands in for the model on arms B and D
-  only, as the hand reading does: on R and E the model answers every step that is not empty, so nothing
+  **model**, or **empty** (the reply that declines, below). A hand reply stands in for the model on arms B and
+  D only, as the hand reading does: on R and E the model answers every step that is not empty, so nothing
   authored reaches the arms a claim rests on. No subsystem is switched off. Below the tier that tests
-  them, regulation, coping, goal formation and theory of mind answer empty, and the record says so. An empty
-  answer takes away the model's part only: what the engine does with no reply (coping's direct effects among
-  them) still happens and is part of what is tested.
+  them, regulation, coping, goal formation and theory of mind answer empty, and the record says so. For
+  regulation and coping that means neither acts: coping's direct effects too need a strategy from the reply.
+  So a cell below tier 6 tests the engine with no regulation and no coping, and a pass says nothing about a
+  character that does either. Their own code still runs, and a failure in it still counts.
 - The stand-in records every call, and every call with no declared answer, before it returns or throws. The kit
   fails the run on an undeclared call by its own check, never by an exception the engine can catch.
-- A model step whose call fails or whose reply does not parse voids the trial. A void trial is counted apart
-  and drawn again. It is not a misread. A reply of the kit's own that does not parse is a fault of the kit.
+- A model step ends in one of three ways, and the engine has to report which: **answered**, **declined** (the
+  reply says there is nothing to do, which is what an empty answer sends) or **unreadable**. A failed call or
+  an unreadable reply voids the trial: it is counted apart and drawn again, and is not a misread. A declined
+  step is a result like any other and voids nothing. The kit takes the calls and their failures from the
+  stand-in and what became of each reply from the engine, never from a log. The engine cannot say this today:
+  coping and regulation have no reply that declines, and return the same nothing for "no strategy" as for a
+  reply they cannot read (#1446). A reply of the kit's own that comes back unreadable is a fault of the kit.
 - The number of calls to each step is recorded with every result.
 - A hand reply is keyed to the situation the call is given: the moment, each past event, and a coping
   re-appraisal (which goes through the appraisal step with the engine's own interpretation as the situation)
@@ -200,11 +206,11 @@ given and nothing the engine derived, so a flip of the make-up or the past shows
 entry field that primes the engine is not rendered. Nothing is composed by hand, and no reading or feeling is
 included.
 
-**Names in code.** The letters are this document's. Results are recorded under one set of names: B and R as the
-check `psyche`, with the reading's source `hand` or `model`; C as the check `prompt`; A as `briefed`; P as
-`plain`; D and E as `emergent`, with the source `hand` or `model`. The `emergent` results held today have the
-source `stand-in`. The diagnosis run of a cell is recorded as `diagnosis`. `KitChecks` and the results table
-take these names and no others.
+**Names in code.** The letters are this document's. Each arm has one recorded name of its own: B `psyche`, C
+`prompt`, R `reading`, A `briefed`, P `plain`, D `engine`, E `whole`, and the diagnosis run `diagnosis`. The
+name says who read the moment (the author's hand for B and D, the model for R and E), so no second field does.
+`emergent` stays the name of the GB entries' engine arm and its results, which is none of these: its reading is
+a stand-in and it is shown no moment. `KitChecks` and the results table take these names and no others.
 
 **Reading an outcome.** The pass rules are in section 8.
 
@@ -319,7 +325,7 @@ Three words, used in this sense throughout:
 - A **cell** is one point on these axes. It is what the denominator counts.
 - An **entry** is one written sample of a cell. A sampled cell has one, so the text often says "cell" for the
   entry written for it; a second wording of a cell (section 7) is a second entry of the same cell.
-- A **run** is one entry on one arm, with a source of the reading, a model, a word order and a draw. These say
+- A **run** is one entry on one arm, with a model, a word order and a draw. These say
   how a cell is run, not what it is, and are not counted in the denominator. The models are haiku, sonnet and
   opus (`cognitive-tck/roles.yaml`).
 
@@ -482,7 +488,7 @@ Tiers, in the order their parts depend on each other:
 
 **GB-001 to GB-004 are not cells of the grid and are not changed.** They keep the two arms they have: briefed
 (arm A) and emergent, which is the engine's prompt after a scripted history with a stand-in reading and no
-moment shown, and so is not arm D. The emergent results of GB-001 and GB-002 were obtained with seven
+moment shown, and so is neither arm D nor arm E. The emergent results of GB-001 and GB-002 were obtained with seven
 hand-written memory lines (`EnginePrompt.SITS`); they stand as recorded and are labelled so. None of the four
 counts in a tier's denominator. When tier 8 opens, grid versions are written as new cells with a four-part
 golden. They are not rewritten into the grid's form: an entry with a result is not edited, and a golden written
@@ -600,10 +606,16 @@ are four kinds of assertion, and the build rejects any other.
 
 Feelings the golden does not name are reported and not judged.
 
-**Arm R passes** when, in each form, at least 16 of the 20 chains leave a psyche that meets every assertion
-of the golden. An assertion that compares the two forms is checked between the chains of the same draw number.
-How often each check of a reading matched the golden's level is reported and does not gate. The 16 is an
-engineering choice.
+**Arm R passes** when both of these hold.
+
+- In each form, at least 16 of the 20 chains leave a psyche that meets every assertion about one form alone:
+  felt or not, recalled or not, held ahead or not, and higher, lower or level than before the moment.
+- Every assertion that sets one form against the other holds between the two forms' medians: the median of each
+  form's 20 values, a feeling or a dread or hope that is not held counting as zero, compared as arm B compares
+  two values. The two forms' chains are independent samples, so no chain is paired with another.
+
+How often each check of a reading matched the golden's level is reported and does not gate. The 16 and the
+median are engineering choices.
 
 **Arm C passes** when the engine's prompt says in words (`said`, the constructs audit's term) every assertion
 that differs between the forms, and says nothing the golden denies. A person judges it and records the words
@@ -643,7 +655,7 @@ flip's bearing on what is claimed. The **claimed difference** is the assertions 
 differ between its forms. The control has its own golden (brief, reading, psyche and response, written and
 committed with the pair's). For each assertion of the claimed difference it says what both of the control's
 forms show instead ("no relief", "distress level"), so the difference does not arise. Other things may differ
-between its forms, and are not judged. It is built in one of three ways, and the cell says which:
+between its forms, and are not judged. It is built in one of four ways, and the cell says which:
 
 | The flip acts | The control | Example |
 |---|---|---|
@@ -661,7 +673,7 @@ fail their control on B until that is settled.
 
 On B the control passes when its golden psyche holds, at no cost, and a cell whose pair passes B with a
 control that fails has failed B. On the model arms the control is run when the pair passes. On R it holds when
-at least 16 of 20 chains a form leave the control's golden psyche. On A, P, D and E a difference of 3 or fewer
+the control's golden psyche passes by arm R's rule. On A, P, D and E a difference of 3 or fewer
 either way **holds**, 8 or more **moves**, between is unclear. An arm passes only when its pair passes and its
 control holds. A control that moves makes the arm "not specific", which is a fail. A passing pair with an
 unclear control leaves the arm unclear.
@@ -673,10 +685,11 @@ sides being compared passes its first run, the other side's pair is run a second
 adds to the gain and cannot turn a fail into a pass. Nothing else is run again to score a cell. The emphasis
 measure of section 6 makes runs of its own.
 
-**A fresh sample is a different call.** The form, the trial number, the draw number and the word order are part
-of the key a reply is cached under, and the draw number and the word order of the data file's name and of the
-result row. Without the form in the key, two forms that happen to send one prompt share their replies and read
-as exactly alike. The request holds its words in one marked place, which the runner fills in either order. A data file is never overwritten, a failed call
+**A fresh sample is a different call.** The arm, the form, the trial number, the call's place in its chain, the
+draw number and the word order are part of the key a reply is cached under; the arm, the draw number and the
+word order are part of the data file's name and of the result row. Without the form or the arm in the key, two
+forms or two arms that happen to send one prompt share their replies and read as exactly alike, and without the
+place in the chain the first and the thirtieth meeting of one event can share a reading. The request holds its words in one marked place, which the runner fills in either order. A data file is never overwritten, a failed call
 is never cached, runs that write results take a lock, and a repeat made the same day is recorded and not
 dropped as a duplicate. Each row carries the date the reply was given, not the date the row was written. The
 runner does none of this today.
@@ -759,8 +772,9 @@ hidden roles; anticipation of dated events.
   cannot answer.
 - A writer for the engine's own memories and dated events (#1427). It is an engine change, not part of the kit,
   and cells whose past must be remembered or that look ahead to a date wait for it.
-- A report of the failures the engine catches (#1431). It is an engine change too, and every run of B waits for
-  it: without it a step that failed looks like a step with nothing to say.
+- A report of the failures the engine catches (#1431), and of each model step as answered, declined or
+  unreadable, with a reply that declines for coping and regulation (#1446). They are engine changes too, and
+  every run of B waits for them: without them a step that failed looks like a step with nothing to say.
 
 **Also depends on** open items of `TODO.md`: seeding from `characters/` (item 1 below), a model for each of
 the engine's model calls (arms R and E), and the encoding re-run, which is placed first.
@@ -790,7 +804,8 @@ the engine's model calls (arms R and E), and the encoding re-run, which is place
 4. The kit's engine as a host: the operations of section 4.1, which `Engine` does not have (it records an
    exchange with every moment it is told of); its model steps taken as a constructor argument (it builds
    `ScriptedSeams` itself today); the rules for model calls of section 2; the whole prompt; a record of
-   what the store returned and of what the engine reports as failed; and an embedded deployed store. For that,
+   what the store returned, of what the engine reports as failed and of how each model step ended; and an
+   embedded deployed store. For that,
    `SqliteMemoryStore` needs a constructor (only CDI can build it) and an injected clock and id source, as
    `InMemoryMemoryStore` has: it stamps records with the machine's time, so a dated past would be stored as
    written today. Then a probe of this path with no model, on a scratch case that will never be a cell.
@@ -849,8 +864,8 @@ method finds things.
   checking this design: #1422 (pity never fires), #1423 (the narrative replaces the computed emotions), #1424
   (the appraisal is shown no memory), #1425 (a failed appraisal looks like an irrelevant moment), #1426
   (recall into the moment), #1428 (relief on unrelated news), #1429 (mood is not said), #1430 (a new
-  observation erases what the last event left). #1427 (no memory writer) and #1431 (failures are only logged)
-  are dependencies, listed in section 10.
+  observation erases what the last event left). #1427 (no memory writer), #1431 (failures are only logged) and
+  #1446 (a model step cannot say it declined) are dependencies, listed in section 10.
 
 ## References
 
