@@ -82,9 +82,10 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | What a host must call (per tick, exchanges, experiences, consolidation, social, inner life) and switches | `docs/guides/consumer-guide.md` | §What a host must call |
 | Pipeline flow harness (scripted, both factory and builder paths, ~2 s) | `cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java` | — |
 | Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked | `docs/research/STATUS.md` | — |
-| Cognitive TCK (situations by level, each with a golden brief; briefed and emergent results by model; instructions, characters, notes between phases) | `cognitive-tck/ORIENTATION.md` | — |
+| Cognitive TCK — start here: what it is for, the reading order, and every file of that work (situations by level, each with a golden brief; briefed and emergent results by model; notes between phases) | `cognitive-tck/ORIENTATION.md` | — |
 | Provenance register (label and sources for every personality derivation term) | `docs/research/provenance-register.yaml` | — |
-| Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md`; published tests of models: `docs/research/2026-12-22-citation-audit-3.md` | — |
+| Citation audits (what was actually seen for each cited source) | `docs/research/2026-12-12-citation-audit-2.md` | — |
+| Citation audit of published tests of emotion and persona in models (one read in full, six abstracts) | `docs/research/2026-12-22-citation-audit-3.md` | — |
 | Agent save/restore/fork | `docs/guides/consumer-guide.md` | §Saving and restoring an agent |
 | Consumer configuration | `docs/guides/consumer-guide.md` | §Configuration |
 | Pipeline defaults | `cognition/src/main/resources/cognitive-pipeline-defaults.properties` | — |
@@ -181,6 +182,30 @@ characters, which carries no citations, author names or theory names.
 
 `ProvenanceRegisterTest` (`cognitive-index`) fails the build when a personality derivation term has no
 register entry, or an entry lacks what its label must record.
+
+
+---
+
+## Cognitive TCK: what it is for, and where its record lives
+
+The cognitive TCK (`cognitive-tck/`, issues #1255, #1411, #1418) has four aims, set 2026-12-22. They are
+aims, not results.
+
+1. **Show how far the architecture takes a model.** The engine's own prompt against a hand-written brief
+   is where the architecture falls short; against the same past given as plain text it is what the
+   architecture adds.
+2. **Find the ceiling of each model class.** A situation no current model handles, even briefed, stays in
+   the kit and is reported as such. The kit does not set out to fix what models cannot yet do.
+3. **Be a public test that model makers can aim at.** Open, run the same way on any maker's model, hard to
+   learn by rote.
+4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
+
+**One home.** Start at `cognitive-tck/ORIENTATION.md`: one page with the aims, the reading order and every
+file of this work, inside that folder and outside it. What a session learns, or a discussion settles, goes
+into that folder's existing files as it happens: aims in `ORIENTATION.md`, a dated note in `NOTES.md`, the
+order of work and what is open with the owner in `TODO.md`, what held in `FINDINGS.md`, what failed in
+`DEAD-ENDS.md`. Do not create another markdown file for this work when one of these is its home. A new
+file that is really needed is named on the orientation page in the same change.
 
 
 ---

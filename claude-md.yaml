@@ -43,10 +43,10 @@ documentation_index:
 - topic: Pipeline flow harness (scripted, both factory and builder paths, ~2 s)
   document: cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java
   section: —
-- topic: Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked
+- topic: "Needs and goals work (#1255, #1411) — current status; start here, one living file, build-checked"
   document: docs/research/STATUS.md
   section: —
-- topic: Cognitive TCK (situations by level, each with a golden brief; briefed and emergent results by model; instructions, characters, notes between phases)
+- topic: "Cognitive TCK — start here: what it is for, the reading order, and every file of that work (situations by level, each with a golden brief; briefed and emergent results by model; notes between phases)"
   document: cognitive-tck/ORIENTATION.md
   section: —
 - topic: Provenance register (label and sources for every personality derivation term)
@@ -54,6 +54,9 @@ documentation_index:
   section: —
 - topic: Citation audits (what was actually seen for each cited source)
   document: docs/research/2026-12-12-citation-audit-2.md
+  section: —
+- topic: Citation audit of published tests of emotion and persona in models (one read in full, six abstracts)
+  document: docs/research/2026-12-22-citation-audit-3.md
   section: —
 - topic: Agent save/restore/fork
   document: docs/guides/consumer-guide.md
@@ -143,7 +146,8 @@ repo_sections:
        different measure counts neither for nor against it.
     2. Search and read the sources — full text where it can be had, through a browser (Playwright), never from
        memory. Cite only what was seen in the session or is recorded as seen in the citation audits
-       (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`).
+       (`docs/research/2026-11-29-citation-audit.md`, `docs/research/2026-12-12-citation-audit-2.md`,
+       `docs/research/2026-12-22-citation-audit-3.md`).
     3. List the published findings the model must reproduce for that process (benchmark findings), each with
        what was seen.
     4. Write the predictions down, then test the candidates in the scripted pipeline (seconds, no model
@@ -161,6 +165,26 @@ repo_sections:
 
     `ProvenanceRegisterTest` (`cognitive-index`) fails the build when a personality derivation term has no
     register entry, or an entry lacks what its label must record.
+- title: "Cognitive TCK: what it is for, and where its record lives"
+  content: |
+    The cognitive TCK (`cognitive-tck/`, issues #1255, #1411, #1418) has four aims, set 2026-12-22. They are
+    aims, not results.
+
+    1. **Show how far the architecture takes a model.** The engine's own prompt against a hand-written brief
+       is where the architecture falls short; against the same past given as plain text it is what the
+       architecture adds.
+    2. **Find the ceiling of each model class.** A situation no current model handles, even briefed, stays in
+       the kit and is reported as such. The kit does not set out to fix what models cannot yet do.
+    3. **Be a public test that model makers can aim at.** Open, run the same way on any maker's model, hard to
+       learn by rote.
+    4. **Foundations first.** Nothing is claimed about a strong model until the steps below that claim hold.
+
+    **One home.** Start at `cognitive-tck/ORIENTATION.md`: one page with the aims, the reading order and every
+    file of this work, inside that folder and outside it. What a session learns, or a discussion settles, goes
+    into that folder's existing files as it happens: aims in `ORIENTATION.md`, a dated note in `NOTES.md`, the
+    order of work and what is open with the owner in `TODO.md`, what held in `FINDINGS.md`, what failed in
+    `DEAD-ENDS.md`. Do not create another markdown file for this work when one of these is its home. A new
+    file that is really needed is named on the orientation page in the same change.
 critical_gotchas:
 - '**`inference-api` is zero-dep.** No casehub imports, no Quarkus. Shared with Hortora.'
 - '**CDI decorator ordering matters.** The priority chain is documented in contributor-guide §CDI Decorator Priority Chain
@@ -190,5 +214,7 @@ critical_gotchas:
 - '**`-Dsurefire.rerunFailingTestsCount=0` has no effect.** The parent POM sets `rerunFailingTestsCount` to 2 in the plugin
   configuration, which wins over the user property: a failing test is run three times.'
 - '**Cognition config records require non-empty defaults.** SmallRye Config rejects `@WithDefault("")` on non-Optional fields.'
+- '**Consolidation converges structurally in 3-5 passes; `totalMutations()` never reaches zero.** SchemaDiscoveryPhase always overwrites schema properties even when values haven''t changed (#1412), reporting ~275 `nodesUpdated` per pass indefinitely. Use `PhaseOutcome.structuralMutations()` for convergence checks. Passes 0-2 are productive (node/edge creation); pass 3 is cleanup; passes 4+ produce zero structural change and zero quality improvement. See contributor-guide §Convergence Profile.'
+- '**`EngramSerializer` mangles memory attribute keys.** Converts `-` to `_` in attribute keys during serialization (#1409). This breaks idempotency guards that depend on specific key names (`sub-thought-graduated-*`, `source-memory-id`) on round-trip. Do not use EngramSerializer round-trip for convergence testing until fixed.'
 repo_key: neocortex
 project_type: java
