@@ -189,34 +189,108 @@ still-to-come); nothing is felt unless relevance is above 0.2.
 
 **The cuts, by dimension** (23 ramp centres): relevance 0.2, 0.3, 0.5; conduciveness −0.2, 0, 0.2, 0.6;
 controllability 0.4, 0.5, 0.6; novelty 0.3, 0.4, 0.5; urgency 0.3, 0.7; internal standards 0.5, 0.6; external
-standards 0.5, 0.7; self-agency 0.5; other-agency 0.3, 0.5; still-to-come 0.5. Self-agency, other-agency and
-still-to-come may also be left out by the reading step, and each has its own rule for that.
+standards 0.5, 0.7; self-agency 0.5; other-agency 0.3, 0.5; still-to-come 0.5.
 
-**Ways of reaching an emotion: 19.** Twelve emotions have one way. Fear has two (low control; middling control
-under high urgency). Gratitude has two (someone caused it; no attribution and low control). Distress has three
-outside the ramps (a bad event with low control that has already happened; a bad, controllable event that is
-one's own fault; a bad, controllable event nobody caused). These 19 are the kinds of moment for "a feeling from
-an event", derived from the mapping. The list in `2026-12-22-worlds-moments-people.md` has not yet been set
-against them.
+**A check the reading leaves out.** Five checks then behave unlike any value they could have been given:
+conduciveness (interest needs no valence, disappointment cannot fire), controllability (taken as 0.5 with a
+strict comparison: no anger, no remorse, no gratitude from low control), and self-agency, other-agency and
+still-to-come (each counts as met). The other five take a value: relevance, novelty and urgency 0; the two
+standards 1.
 
-**Combinations.** A sweep of 131,220 readings (levels placed on either side of every cut: 3, 5, 3, 3, 3, 3, 3
-for the first seven dimensions, and 3, 4, 3 with "not given" for the last three) gives 516 distinct sets of
-emotions; 48,843 readings give none. Nine emotions can be felt alone (anger, disappointment, distress, fear,
-interest, joy, remorse, reproach, shame); six never are (admiration, gratitude, hope, pride, relief,
-satisfaction). 36 of the 105 pairs never occur together outside the ramps. Remorse and shame do not depend on
-whether the event is good or bad, so they appear beside joy. These counts come from a scratch restatement of the
-conditions above, not from the mapper; a sweep of the mapper itself replaces them when the kit has one.
+**Ways of reaching an emotion: 19, when all ten checks are given** and each cut is taken at its centre.
+Thirteen emotions have the one condition in the table. Fear has two: control below 0.4; control up to 0.6 when
+urgency is above 0.7. Distress has four, by control: low control and the event has already happened; middling
+control (above the fear limit, not above 0.5), whatever else; high control and one's own fault; high control
+and nobody caused it. With urgency high and control between 0.5 and 0.6, fear and anger come together. These 19
+are the kinds of moment for "a feeling from an event", derived from the mapping. A left-out check adds variants
+(gratitude from low control when no attribution is given; fear under high urgency when control is not given):
+they belong to what the reading step can get wrong, not to kinds of moment. The list in
+`2026-12-22-worlds-moments-people.md` has not yet been set against the 19.
+
+**Regions and combinations.** The cuts divide the ten checks into 4, 5, 4, 4, 3, 3, 3, 2, 3 and 2 intervals:
+103,680 regions when all ten are given, 466,560 with the left-out states. Taking each cut at its centre:
+
+| | All ten given | With left-out states |
+|---|---|---|
+| Regions | 103,680 | 466,560 |
+| Distinct sets of emotions | 210 | 290 |
+| Regions where nothing is felt | 38,016 | 184,680 |
+| Most emotions at once | 7 | 7 |
+
+Nine emotions can be felt alone (anger, disappointment, distress, fear, interest, joy, remorse, reproach,
+shame). Six never are: admiration, gratitude, hope, pride, relief and satisfaction each need a good event, which
+gives joy. 42 of the 105 pairs never come together. Remorse and shame do not depend on whether the event is good
+or bad, so they appear beside joy.
+
+**Ramps.** The mapper blends across each cut (half-width 0.10) instead of switching, and several cuts sit 0.1
+apart (relevance 0.2 and 0.3; controllability 0.4, 0.5, 0.6; novelty 0.3, 0.4, 0.5; internal standards 0.5 and
+0.6), so some regions hold no reading at which every weight is 0 or 1. Blends give sets the cuts do not: at
+relevance 0.20, conduciveness 0.15, novelty 1.0 and still to come, hope is 0.016 and joy falls under the 0.01
+floor, so hope stands alone. An earlier figure in this section (516 sets from 131,220 readings) came from a
+sweep with three of its levels inside ramps; it mixed the two and is withdrawn.
+
+**Size on a real model's grid.** A model's values sat on a 0.05 grid (section 6.1). That is 21 values a check
+(41 for conduciveness), and one more for each left-out state that differs: 40,182,456,881,952 readings in all,
+which cannot be swept. But no emotion reads all ten checks:
+
+| Emotion | Checks it reads | Readings |
+|---|---|---|
+| Joy, disappointment | 2 | 882 each |
+| Remorse, shame, reproach | 3 | 9,702 each |
+| Interest, relief, satisfaction | 3 | 18,522 each |
+| Hope, pride, admiration | 4 | 407,484 each |
+| Gratitude | 4 | 426,888 |
+| Fear, anger | 5 | 8,964,648 each |
+| Distress | 7 | 4,141,667,376 |
+
+The fourteen emotions other than distress have 19,665,072 readings between them, few enough to check every one
+in a build. Distress is defined as the share of a bad event that is neither fear nor anger.
+
+All counts in this section come from a scratch restatement of the conditions above, not from the mapper; a
+sweep of the mapper itself replaces them when the kit has one.
 
 A golden at this layer is a rule over a region (no fear when the event is not bad; fear rises as control falls;
-half weight exactly on a cut), checked on every point, not one case.
+half weight exactly on a cut), checked on every reading the emotion can be given, not one case.
 
 **Tendencies.** `mapTendencies` produces seven of the eight kinds the appraisal instructions name; it never
 produces rejection (whether anything else does was not checked). It uses hard cuts, at other values than the
 emotions' ramps (conduciveness ±0.3 against ±0.2): between 0.2 and 0.3 there is joy with no approach.
 
-**Other producers.** The emotion type has 23 values. `EmotionMapper` produces the 15 above; fears-confirmed comes
-from `ProspectEmotions`; pity has a producer that no caller reaches (issue #1422). For gloating and
-gratification no producer was found. The rest are not traced yet.
+**Other producers.** The emotion type has 23 values. `EmotionMapper` produces the 15 above. `ProspectEmotions`
+produces relief, fears-confirmed, satisfaction and disappointment from what was feared or hoped before (section
+6.3). Pity has a producer that no caller reaches (issue #1422). For gloating and gratification no producer was
+found. The rest are not traced yet.
+
+### 6.3 The path of an observed event
+
+`AppraisalTickParticipant` takes the reading through eight stages and names each one for tracing, so a check
+with no model can read what each stage handed the next.
+
+| Stage | What happens |
+|---|---|
+| `appraisal.context` | What the reading step is given (section 6.1) |
+| `appraisal.raw` | The reading, the emotions the mapper made of it, and which checks were left out |
+| `appraisal.prospect` | Relief, fears-confirmed, satisfaction and disappointment are settled from the fear or hope held before: what is left of the previous appraisal's, or one held about a dated event, whichever is larger. The mapper's own relief, satisfaction and disappointment are discarded here |
+| `appraisal.interaction-shift` | With a partner: impatience lowers conduciveness and raises other-agency and urgency, boredom lowers relevance, and the mapper runs again. Only anger, its family and distress are taken from the second mapping |
+| `appraisal.habituation` | Each earlier meeting with the same words (from the same person) that still counts takes a share of every emotion; a provoking act weakens the decrement |
+| `appraisal.reactivity` | The make-up's gain on negative and on positive emotions |
+| `appraisal.interaction-amplify` | With a partner: irritation and depletion raise the anger family, with a floor |
+| `appraisal.felt` | What is felt |
+
+Three things follow.
+
+- **On this path the mapper's relief, satisfaction and disappointment never survive.** They are felt only when a
+  fear or hope was held. The reading step is also called by the coping loop (`CopingMicroLoop`), where nothing
+  settles prospects and the mapper's three stand.
+- **The settling uses hard cuts where the mapper uses ramps**: a held fear or hope above 0.2, conduciveness
+  beyond ±0.2, relevance at least 0.2, and a floor of 0.05 against the mapper's 0.01. The mapper's ramps were
+  added because a real model's conduciveness sat exactly on ±0.20 in one reply in ten; at exactly 0.20, joy is
+  at half weight and relief does not fire. Not filed as an issue.
+- **The mapper has two callers** (`LlmAppraisalStrategy`, `InteractionModulation`) and the reading step two
+  (`AppraisalTickParticipant`, `CopingMicroLoop`). Goal appraisal is a different interface with three callers,
+  not traced here.
+
+Stages five to seven were read only as far as this table says; their ranges are not derived yet.
 
 ## 7. Flows the build already checks: 22
 
@@ -239,8 +313,9 @@ goes through a stage. 19 places in the main sources record one. Sixteen names ar
 `reply.goal-formation`, `reply.coping`, `reply.regulation`, `reply.mood-appraisal`, `goal-emotion`,
 `anticipation.pull`, `mood.signal`, `mood.deferred`, `mood.bias`, `mood.tick`, `social.exposure`,
 `regulation.input`, `regulation.outcome`, `coping.outcome`, `caps.learning`, `relational.schema`. Two places pass
-a name held elsewhere (the appraisal step; the core's push of emotions on mood, which includes
-`mood.push.action`). These are the points where a check with no model can read what one stage handed the next.
+a name held elsewhere: the appraisal step, which passes the eight names of section 6.3, and the core's push of
+emotions on mood, which includes `mood.push.action`. That is at least 25 named stages. These are the points
+where a check with no model can read what one stage handed the next.
 
 ## 8. What writes words into the stores
 
@@ -318,7 +393,9 @@ list mapped onto the derived one to find the gaps in each.
 
 - Every flow between capabilities (section 7 has only those the build checks).
 - The sentence forms each of the 43 renderers can produce.
-- For each of the 28 model steps: what it is shown, what it returns, when it is called.
+- For 27 of the 28 model steps: what each is shown, what it returns, when it is called (the reading step is in
+  section 6.1).
+- The ranges of the later stages of the appraisal path (habituation, reactivity, the two interaction stages).
 - The state a test can read after a tick (emotions, mood, drives, goals, prospects, habituation, how each other
   person is held, beliefs, what was recalled).
 - What a host can give the engine on a tick and between ticks.
@@ -328,13 +405,32 @@ list mapped onto the derived one to find the gaps in each.
   words stand for a tendency).
 - Whether recall can fire on the kit's in-memory store (issue #1426): not checked here.
 
+## 12. Where the reviewed design and this inventory differ
+
+The design (`2026-12-22-cognitive-tck-grid-design.md`, after three review rounds) was written before sections 6
+to 9 here. Each point below is something to carry into it; none is changed there yet.
+
+| Design says | The engine has | Section here |
+|---|---|---|
+| A cell's first tick runs cold-start seeding (its section 4.1) | Seeding stores memories and beliefs in fixed wording, which the rule on remembered text forbids. Open decision | 8, 9 |
+| Tier 1 is 9 behaviours, taken from the rationale | 19 ways of reaching the mapper's 15 emotions. The nine rows cover 13. Not covered: fear from urgency at middling control; distress at middling control; distress from one's own fault. The other three (the mapper's relief, satisfaction, disappointment) never survive the path | 6.2, 6.3 |
+| One row for "gratitude or admiration" | Two emotions with different conditions (gratitude: good, other-agency above 0.3; admiration: conduciveness above 0.6, external standards above 0.7, other-agency above 0.5) | 6.2 |
+| The hand reading has two levels, 0.1 and 0.9, for nine checks (its section 3.1) | The cuts make up to four intervals a check. The scale reaches 2,560 of the 103,680 regions and 111 of the 210 sets of emotions; it cannot place control between 0.4 and 0.6, so two of the 19 ways cannot be written | 6.2 |
+| "Update the psyche" is one link | On the appraisal path alone it is seven mechanical stages after the reading, each named for tracing and each testable over its own range with no call | 6.3 |
+| Relief and the other three prospect emotions are tier 2 rows judged by a pair | Their settling uses hard cuts at values where a model's replies cluster; a reading exactly on ±0.20 gives no relief | 6.3 |
+| Model steps named: appraisal, goal formation, regulation, coping, theory of mind "and others" | 28 classes call a model | 4 |
+| Each tier is sampled, and a world is drawn by a rule | Every region of a mechanism with no model in it can be checked exhaustively (19,665,072 readings for fourteen emotions); sampling is needed only where a model reads words | 1, 6.2 |
+
 ## References
 
 - `cognition/src/main/java/io/casehub/neocortex/cognition/core/CognitionCore.java` (`capabilityManifest`) — section 2.
 - Type hierarchy of `CognitionTickParticipant`, `ConsolidationPhase`, `CognitionPromptRenderer` (IDE index) — section 3.
 - Imports of the session pipeline in the main sources (IDE search) — section 4.
 - `docs/research/provenance-register.yaml` — section 5 (292 entries: 284 live, 8 removed and kept with their proof).
-- `cognition/src/main/java/io/casehub/neocortex/cognition/appraisal/EmotionMapper.java` — section 6.
+- `cognition/src/main/java/io/casehub/neocortex/cognition/appraisal/EmotionMapper.java`, `ProspectEmotions.java`
+  (both in full), `LlmAppraisalStrategy.java` (instructions and message), `AppraisalTickParticipant.java` (lines
+  296 to 462), `cognition/.../interaction/InteractionModulation.java` (`shiftAppraisal`) — section 6.
+- `2026-12-22-cognitive-tck-grid-design.md`, read in full after the review — section 12.
 - `cognition/src/test/java/io/casehub/neocortex/cognition/flow/PipelineFlowTest.java`, `SignalCensusTest.java` — section 7.
 - `memory-seeding/src/main/java/io/casehub/neocortex/memory/seeding/synthetic/` (`TemplateTextGenerator`,
   `SyntheticGraphWriter`, `SituationDeriver`, `SeedContentPlanner`, `GenerationConfig`, `CognitiveGraphGenerator`,
