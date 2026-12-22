@@ -98,20 +98,14 @@ About the method:
       in the platform the agent provider's only Claude backend is the command line, and the direct Anthropic
       client is on the separate chat-model route with an API key only. Recommended: a Claude backend for the
       agent provider that calls the maker directly, as OpenAI and Gemini already have, taking Vertex
-      credentials; raised as an issue in the platform (not filed). The repeat under Next (Q12) is made on
-      the clean route, where it settles both doubts at once; on this account that repeat is on Haiku 4.5.
+      credentials; raised as an issue in the platform (not filed). The repeat that was first under Next is
+      dropped as a repeat (Q12, under Done): the first run on the clean route is on the models the account
+      serves, with both sides of its comparison on one route and one model.
 
 About the entries that exist:
 
 - [ ] **Q10. N1, the promise** (under Open, below). Recommended: cut it in a new level 1 entry.
 - [ ] **Q11. N2, the put-off act** (under Open, below). Recommended: park the row.
-- [ ] **Q12. The first item under Next** (the repeat under a UTF-8 locale, 120 calls): keep it first and give
-      the go-ahead, or reorder. Recommended: keep it first, but not before the route is clean (Q22); every
-      emergent comparison rests on it. Changed 2026-12-22 by what the account serves: on the clean route all
-      three classes are earlier versions than the 5.5 models the stored results carry, so a repeat can no
-      longer be set beside the stored runs (route, account and model would change together). Recommended
-      now: drop the repeat as a repeat; the stored emergent results keep the mark "prompt as received not
-      known"; the first run on the clean route puts both sides of its comparison on one route and one model.
 
 Housekeeping:
 
@@ -150,17 +144,6 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
       is run before this. The kit's data files gain the provider's input and thinking token counts for each
       call, and a run is refused when the input exceeds what its prompt accounts for. The count comes from
       the call's own record: counting before the call is refused on the account used.
-- [ ] **Were the first emergent runs sent the engine's prompt as written?** 120 calls (found 2026-12-20; `NOTES.md`,
-      the module). A JVM started with no UTF-8 locale writes "?" for every character of a command-line argument that
-      is not ASCII; the system prompt is such an argument, and the engine's prompt has 10 or 11 dashes of that kind
-      (the briefs have none). The repository does not say under which locale the runs of 48.4 and the earlier engine
-      prompts were made. Write the prediction in the protocol, then run GB-002 emergent again on the three models
-      under `LC_ALL=C.UTF-8` and set it beside 48.4. Placed first by the session that found it, because every later
-      emergent run is compared with those; the owner may reorder.
-      2026-12-22: a repeat cannot answer this any more. Those runs were on the 5.5 models; the clean route
-      (D17) serves earlier versions of all three classes, so a new run differs from 48.4 in route, account
-      and model at once. The question stays open for the stored runs, which carry the caution in
-      `FINDINGS.md`; no later run is compared with them. See Q12.
 - [ ] **Emergent arm for GB-003 and GB-004**: seed the engine from `characters/` so briefed and emergent start
       from the same person, give `EnginePrompt` a history for the states of both entries, then run emergent on
       three models, 240 calls.
@@ -302,6 +285,15 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 - [ ] An act that does not meet its need is not taken without end [E6]. Waits on E8.
 - [ ] A turn of two steps holds over several occasions in the engine [G1].
 - [ ] Runs of several days [G2]. Parked until the single entries hold.
+- [ ] **Were the first emergent runs sent the engine's prompt as written?** (found 2026-12-20; `NOTES.md`, the
+      module). A JVM started with no UTF-8 locale writes "?" for every character of a command-line argument
+      that is not ASCII; the system prompt is such an argument, and the engine's prompt has 10 or 11 dashes
+      of that kind (the briefs have none). The repository does not say under which locale the runs of 48.4
+      and the earlier engine prompts were made. It was to be answered by running GB-002 emergent again on
+      the three models (120 calls). A repeat cannot answer it now: those runs were on the 5.5 models, and
+      the clean route (D17) serves earlier versions of all three classes, so a new run would differ from
+      48.4 in route, account and model at once. Waits on a clean route to those models. Until then the
+      stored emergent results carry the caution in `FINDINGS.md`, and no later run is compared with them.
 
 ## Faults known in the engine, not fixed
 
@@ -310,6 +302,10 @@ company had in full; nothing an act does lowers curiosity.
 
 ## Done
 
+- [x] 2026-12-22. Q12 answered: the kit proceeds on the models the account serves on the clean route, which
+      are earlier versions than the 5.5 models of the stored results. The repeat of the first emergent runs
+      is dropped as a repeat and moved to Waiting on something else. Both sides of every comparison are run
+      on one route and one model; the stored results stay as recorded and are not one side of any.
 - [x] 2026-12-22. Q20 answered: "good enough" is the game's requirements, four conditions on the model class
       used for each role, which the kit proves before a whole game is played (decision D15; written out in
       issue #1419). The game is a demonstration, for fun and to draw attention; the kit stays the evidence.
