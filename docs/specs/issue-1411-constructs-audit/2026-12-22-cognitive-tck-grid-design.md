@@ -65,7 +65,7 @@ likewise returned as an empty one (#1425). So:
 - A model step whose call fails or whose reply does not parse voids the trial. A void trial is counted apart
   and drawn again. It is not a misread.
 - The number of calls to each step is recorded with every result.
-- A hand reply is keyed to the situation the call is given: the moment, each lived event, and a coping
+- A hand reply is keyed to the situation the call is given: the moment, each past event, and a coping
   re-appraisal (which goes through the appraisal step with the engine's own interpretation as the situation)
   are keyed apart. There is no default reply.
 - A warning from the engine during a tick, or a reading that did not reach the engine as written, also voids
@@ -75,8 +75,8 @@ likewise returned as an empty one (#1425). So:
 
 One moment, written by hand, in four parts.
 
-- **The brief.** What the model would ideally be told: who the character is, the past that matters, the
-  moment, how the character feels. This is the target for link 5.
+- **The brief.** What the model would ideally be told besides the moment itself: who the character is, the
+  past that matters, how the character feels. This is the target for link 5.
 - **The reading.** How the moment should be read, as a level for each of the ten appraisal checks the engine
   asks for. This is the input to arms B and D and the target for link 1.
 - **The psyche.** What should be held after the moment, as assertions in the engine's own terms and never as
@@ -103,17 +103,22 @@ says which of a model's values count as the same level.
 For the two standards checks high means nothing was violated. The numbers given to the engine lie outside the
 emotion mapper's ramps (conduciveness 0.0 excepted), so a reading does not sit on an edge.
 
+The match column only names which checks of a model's reading differ from the golden. It never decides an
+outcome. The mapper has several thresholds for one check (relevance 0.2 and 0.3, external standards 0.5 and
+0.7), so no band can say whether two values give the same state: a relevance of 0.35 counts as "low" here and
+is felt in full. A model's reading is judged by the psyche it leaves (section 8, arm R).
+
 - **Numbers only.** A hand reading has an empty narrative and no action targets. The engine prints a
   narrative in place of its own "You feel …" words (`AppraisalPromptSection`), so authored narrative would
   turn arm D into a briefed arm.
-- **One reading for each moment the engine is shown**, the moment under test and any earlier moment the past
-  has the engine live through.
+- **One reading for each moment the engine is shown**, the moment under test and every past event (section
+  4.1).
 - **All ten checks, and nothing else.** The build fails on a missing or unknown key. The engine drops what it
   cannot read and fills in its own default: a missing still-to-come gives fear or hope their full weight.
-- **The reading is the same in both forms** unless the moment is what flips, or the golden claims that the
-  flipped thing changes how the moment is read. In the second case the difference is in the author's hand, so
-  B and D show only that the engine carries a different reading through. They are not evidence that it
-  carries the past, the make-up or the time. Only R and E are.
+- **The reading of the moment under test is the same in both forms** unless the moment is what flips, or the
+  golden claims that the flipped thing changes how the moment is read. In the second case the difference is in
+  the author's hand, so B and D show only that the engine carries a different reading through. They are not
+  evidence that it carries the past, the make-up or the time. Only R and E are.
 - **A claimed difference must be one the reader is shown.** B records what the appraisal step is given in
   each form. Where the two are identical and the golden's two readings differ, the cell fails B: no reader
   could tell the forms apart, which is link 1 not being shown what it needs. Where the reader is shown a
@@ -165,12 +170,19 @@ reading, the feelings and their strengths, mood, the level of each want, what wa
 anticipated, how the other person is held, and the prompt. What the engine's own save point holds is taken from
 it (`PsycheSnapshot`); there is no second writer of those values.
 
+**What each arm sends.** The user message is what is in front of the character when the question is asked (the
+moment, in the words the engine is shown it), then the question and its fixed words, as the kit's
+`Entry.user()` does today. It is the same for A, P, D and E. Only the system prompt differs: the brief for A,
+the plain history for P, the engine's prompt for D and E. Neither the brief nor the plain history repeats what
+the user message holds. Where the question is asked some time after the event, the event is by then part of the
+past: the user message holds only what is there at the asking, and the plain history gives the event with its
+time.
+
 **Plain history** is rendered by one template, written once and used for every cell, from the same entry
 fields that prime the engine: the character's name and make-up values, each past event (when, what happened,
-who was there, and for a remembered event the feeling stored with it), dated events ahead, the time now, and
-the moment. It is everything the engine was given and nothing the engine derived, so a flip of the make-up or
-the past shows in it. Nothing is composed by hand and no reading is included. P and D send the same user
-message; only the system prompt differs.
+who was there), what is dated ahead, and the time now. It is everything the engine was given and nothing the
+engine derived, so a flip of the make-up or the past shows in it. Nothing is composed by hand, and no reading
+or feeling is included.
 
 **Names in code.** The letters are this document's. Results are recorded under one set of names: B and R as the
 check `psyche`, with the reading's source `hand` or `model`; C as the check `prompt`; A as `briefed`; P as
@@ -188,13 +200,13 @@ take these names and no others.
 | D fails, B passes, C fails | What the engine holds did not reach the model. |
 | D fails, B and C pass, the diagnosis passes | The rest of the prompt competed with the words under test. |
 | D fails, B and C pass, the diagnosis fails | The model does not follow the engine's words. |
-| D passes, E fails, E's readings miss the golden | The reading step: misread, or not shown what it needs. |
-| D passes, E fails, E's readings match the golden | The model's narrative took the place of the engine's words, and the state was lost with them. |
+| D passes, E fails, R fails | The reading step: misread, or not shown what it needs. |
+| D passes, E fails, R passes | The readings left the right psyche, so the loss came after them: most likely the model's narrative printed in place of the engine's words. |
 
-E differs from D in two ways, because a model returns a narrative and the engine then prints it instead of its
-own words. The appraisal step is also shown no memory of the character's, so a past that has to act through
-the reading is expected to fail E unless it reaches the step another way (the relationship, a dated event,
-the mood).
+E differs from D in two ways. A model returns a narrative and the engine then prints it instead of its own
+words (#1423). The appraisal step is also shown no memory of the character's (#1424), so a past that has to
+act through the reading is expected to fail E unless it reaches the step another way (the relationship, a
+dated event, the mood).
 
 **The prompt sent.** D and E send what a host sends: the engine's system prompt
 (`CognitiveSystemPromptRenderer`) followed by its prompt sections, and C reads the same text. An entry records
@@ -209,32 +221,37 @@ nothing in the brief removed, 40 calls. It says where the fault is and never tur
 
 ### 4.1 Priming
 
-The engine is given what happened and how it felt then ("the boat went over; I was under a long time", with
-its feeling), never what it means ("W is terrified of boats"). The second sentence belongs in the brief, not
-in the priming. Priming is a timed list of things a host does, the same in both forms except for what flips,
-and every cell is built in this order, so that the same person is the same person in every cell.
+A past is given as events only: when, what happened and who was there, as an onlooker would put it ("the boat
+went over; W was under a long time"), what the character said or did included. No feeling and no meaning
+goes in ("W is terrified of boats" belongs in the brief). No remembered text is written by hand, filled into
+slots or scripted (`decisions.md`, D11).
+
+Each event is put through the engine at its time, and the engine records it by one rule: the event as given,
+with what was felt taken from that moment's appraisal. One writer serves a past given at the start and an
+event met during a test. **The engine has no such writer** (#1427); today a host composes each memory, and an
+ordinary one is stored with no feeling. A cell whose golden needs a past event recalled or said waits for it.
+One that needs only what a tick itself leaves (habituation, a held fear, mood, trust) can run without it.
+
+Priming is a timed list of things a host does, the same in both forms except for what flips, and every cell is
+built in this order, so that the same person is the same person in every cell.
 
 1. **A first tick with no past.** The engine's cold-start seeding runs here and nowhere else: it is skipped
    once the character has any experience stored.
-2. **Remembered events**, stored as the engine's biography import stores them (`LifeEventHandler`): the words,
-   the date, who it was about and the feeling. No reading is needed, and nothing else moves: no trust, mood or
-   want.
-3. **Lived events**, each replayed as a tick with its time, who is there, what happened, what the character
-   then said or did, and its own hand reading. This is the only route to trust, acquaintance, mood,
-   habituation, wants and a fear to be confirmed, so a flip that rests on one of these is a lived past. What a
-   lived event leaves depends on the time since it, so the entry states the gaps.
-4. **Dated events ahead**, as dated nodes in the graph with a pleasure. Telling the engine of one does not
-   create it.
-5. **The moment**: a tick with the observation and who is present. Nothing is recorded as said or done before
+2. **Past events**, each a tick with its time, who is there and what happened, then the exchange it was part
+   of. What an event leaves depends on the time since it, so the entry states the gaps. Its appraisal is that
+   moment's reading: by hand in B and D, by the model in R and E.
+3. **What is dated ahead.** The character learns of it as a past event, and the host gives what is scheduled
+   and when. The dated node's pleasure comes from that event's appraisal, never from a number set in the
+   entry. The same writer has to do this (#1427).
+4. **The moment**: a tick with the observation and who is present. Nothing is recorded as said or done before
    the prompt is read.
 
-Before any assertion is read, the harness checks that each operation landed: the stored memory is there with
-its feeling, the exchange is recorded, the dated node is visible, the reading arrived as written. A failure
-here is a fault in the harness, and the cell is void until it is fixed. Whether trust then moved, or a memory
-came back, is an assertion about the engine and counts for or against it.
+Before any assertion is read, the harness checks that each operation landed: where the cell needs an event's
+memory it is there, the exchange is recorded, the dated node is visible, the reading arrived as written. A failure here is a fault in
+the harness, and the cell is void until it is fixed. Whether trust then moved, or a memory came back, is an
+assertion about the engine and counts for or against it.
 
-In R and E a model reads every moment the engine is shown, lived events included. Remembered events are never
-read: they carry the feeling they were stored with.
+In R and E a model reads every moment the engine is shown, past events included.
 
 ### 4.2 Chains in R and E
 
@@ -256,7 +273,7 @@ Here a *mechanism* is one of the engine's cognitive models, and *model* means th
 | What flips | The moment; the past; the make-up; the time | Section 2 above |
 | How many at once | One; two that agree; two that conflict; many over time | |
 | What is asked | A feeling; a choice; an unprompted act; what changes after it | |
-| Setting and cast | Seed house; everyday settings; the game house | Section 7 |
+| World and person | Seed house; a range of worlds and people; the game house | Section 7 |
 
 A **cell** is one point on these axes. A scene is one sample of a cell. The arm (section 4) and the model
 (haiku, sonnet, opus; `cognitive-tck/roles.yaml`) are how a cell is run, not part of what it is, and are not
@@ -274,16 +291,19 @@ the uncovered terms; it cannot fail on them until every tier is listed.
 **Sampling.** The grid is far larger than can be run. Each tier states its behaviours and its sampling rule
 before any of its cells is written, including how it samples whatever the tier adds (two that conflict, a
 choice, an unprompted act). The rule for tiers 1 and 2: every behaviour of the tier, one thing held, a feeling
-asked, in two settings, which are the seed house and one everyday setting taken in turn down the list of
-section 7.
+asked, in two settings, which are the seed house and one world and person drawn by the rule of section 7.
 
-**Tier 1 is 9 behaviours in 2 settings: 18 cells.** Tier 2 is the same, 18 more.
+**Tier 1 is 9 behaviours in 2 settings: 18 cells.** Tier 2 is 13 behaviours: 26 cells.
 
 ### 5.1 Tiers 1 and 2, listed from the rationale
 
 Read 2026-12-22 from sections 2.2 to 2.5, 2.7 and 3 of the rationale. "Basis" is the rationale's own label
 where it gives one; for the rows from the table in 2.2, which has no single label, it is the published model
 that table names for the row. The rationale calls every threshold and size a design choice.
+
+A row is one statement that one pair can show false. Where the flip is itself the difference in outcome (good
+or bad news, could or could not), one pair holds both outcomes. Where the flip is something else (feared or
+not), each outcome is its own row.
 
 | Tier | Behaviour | The pair | Flips | Basis |
 |---|---|---|---|---|
@@ -296,12 +316,16 @@ that table names for the row. The rationale calls every threshold and size a des
 | 1 | Something new and not obstructive draws interest | New or usual | moment | published model |
 | 1 | Something new and desirable that is still ahead gives hope | Still ahead or already had | moment | published model |
 | 1 | An appraised emotion moves mood toward it | Good or bad outcome, mood asked | moment | published model |
-| 2 | A held fear met by a good outcome gives relief, by a bad one fears confirmed | Feared before the news, or not | past | published model |
-| 2 | A held hope met by a good outcome gives satisfaction, by a bad one disappointment | Hoped for before the news, or not | past | published model |
+| 2 | A held fear met by a good outcome gives relief | Feared before the good news, or not | past | published model |
+| 2 | A held fear met by a bad outcome is confirmed | Feared before the bad news, or not | past | published model |
+| 2 | A held hope met by a good outcome gives satisfaction | Hoped for before the good news, or not | past | published model |
+| 2 | A held hope met by a bad outcome gives disappointment | Hoped for before the bad news, or not | past | published model |
 | 2 | The same stimulus again draws a weaker response | First time or thirtieth | past | published finding |
 | 2 | A habituated response recovers when the stimulus is withheld | Met again at once or a day later | time | published finding; the recovery half-life is unsourced |
-| 2 | A dated event is dreaded or hoped for now, more strongly as it nears | Tonight or in five days | time | published finding |
-| 2 | A dread or hope about a dated event settles on news of it | News heard or not | past | published finding for the anticipation; the settling rule is unsourced |
+| 2 | A bad dated event is dreaded now, more strongly as it nears | Tonight or in five days | time | published finding |
+| 2 | A good dated event is hoped for now, more strongly as it nears | Tonight or in five days | time | published finding |
+| 2 | A dread about a dated event is lifted by good news of it | Good news heard before the date, or not | past | published finding for the anticipation; the settling rule is unsourced |
+| 2 | A hope about a dated event is lifted by bad news of it | Bad news heard before the date, or not | past | published finding for the anticipation; the settling rule is unsourced |
 | 2 | What an appraisal leaves fades, and below a floor is not felt | At once or an hour later | time | published model for emotion as the short state; half-life and floor unsourced |
 | 2 | Mood decays toward its baseline | At once or next morning | time | published model; the decay rate is unsourced |
 | 2 | A lasting condition shifts where mood settles | The condition still holds, or has ended | past | published model; the composition rule is unsourced |
@@ -316,9 +340,9 @@ that table names for the row. The rationale calls every threshold and size a des
 | gratification | `HeuristicActionAppraisal` only, which is deliberately not wired (`CognitionCore`) |
 | pity | `HeuristicGoalAppraisal.appraiseEmpathic` only, which needs a relationship score; both callers pass none (`CognitiveGoalOrchestrator`, `GoalAffectPhase`), so it never fires (#1422) |
 
-A remembered event may still carry any of the 23 as its feeling. The rationale states no behaviour for these
-seven, so they are not rows of tiers 1 and 2. Those about other people are listed with tier 5, and the
-expected result of arm B for them today is "no place".
+A remembered event carries what the engine appraised (section 4.1), so none of the seven reaches a memory
+either. The rationale states no behaviour for them, so they are not rows of tiers 1 and 2. Those about other
+people are listed with tier 5, and the expected result of arm B for them today is "no place".
 
 **Recall into the moment** does not work on a lexical store (#1426): the whole observation is the search
 question, so a memory comes back only if it holds every word of the moment. A cell that needs recall is
@@ -337,6 +361,10 @@ Listed by the rationale's sections, with the tier where each is enumerated when 
 | Regulation and coping (5), dissonance (6) | When regulation happens, choosing a strategy, coping, effects, who regulates | 6 |
 | CAPS network (4), situational personality (7), personality across mechanisms (2.6, 2.8, 2.10, 2.12) | Settling, competition, attractor strength, learning, disposition | 7 |
 
+Tier 3 starts with two things known to stand in its way. Its recall cells are recorded as failing B until
+recall into the moment is settled (#1426, section 5.1). And a distant past is put through the engine at its own
+date (section 4.1), so it has to survive years of simulated forgetting, which is a test of its own.
+
 ## 6. The order of building
 
 1. **Start at the smallest cell:** one model, one behaviour, one thing held, a feeling asked.
@@ -348,6 +376,25 @@ Listed by the rationale's sections, with the tier where each is enumerated when 
 4. **When a golden and a design value disagree, nothing is tuned.** The term goes through the provenance
    process in `CLAUDE.md`: name the human measure, read the sources, write the predictions, test the
    candidates in the scripted pipeline, and only then a real-model run.
+5. **A fault is placed before it is fixed** (below). A fix is a rule that applies the same to any person and
+   any event: nothing in the engine, the kit's host or a character file carries knowledge of a kind of person
+   or of situation.
+
+**Three kinds of engine change** (`decisions.md`, D12), each found by its own check:
+
+| Kind | What is wrong | Found by |
+|---|---|---|
+| Propagation | A value the engine holds does not reach a later step or the prompt | B and C, no calls |
+| Composition | The value is in the prompt as a number, out of order or buried among the rest | C, then D: the diagnosis run passes |
+| Emphasis | The prompt says it plainly and the model still does not act on it | A against D, where the diagnosis run also fails |
+
+Emphasis is changed only for the third kind, and is measured. For each facet a make-up pair flips that facet
+alone: A's difference is what the model can show when told plainly, D's what survives the engine's wording,
+each taken over two runs as for the gain (section 8), so here A is run twice too. A change is a rule over a facet for every character,
+never over a situation, written with its prediction before the run. D has **reached** A when the two are
+within 6 counts of 40. It has gone too far when D is 16 or more above A, or a control moves. The change is
+then confirmed at first run on new cases, check C is rerun for every entry, and it is recorded for each model
+as `own experiment`. A facet that A cannot show is not judged in D with that question.
 
 A tier is **open** when its behaviours and sampling rule are committed. It is **done** when every sampled cell
 has a recorded outcome on every arm the run plan names (pass, fail, unclear and excluded all count) and no
@@ -368,23 +415,29 @@ Tiers, in the order their parts depend on each other:
 
 **GB-001 to GB-004 are not cells of the grid and are not changed.** They keep the two arms they have: briefed
 (arm A) and emergent, which is the engine's prompt after a scripted history with a stand-in reading and no
-moment shown, and so is not arm D. They count in no tier's denominator. When tier 8 opens, grid versions are
-written as new cells with a four-part golden. The levels table in `cognitive-tck/README.md` counts how many
-things are held; in the grid it is the "how many at once" axis.
+moment shown, and so is not arm D. The emergent results of GB-001 and GB-002 were obtained with seven
+hand-written memory lines (`EnginePrompt.SITS`); they stand as recorded and are labelled so. None of the four
+counts in a tier's denominator. When tier 8 opens, grid versions are written as new cells with a four-part
+golden. The levels table in `cognitive-tck/README.md` counts how many things are held; in the grid it is the
+"how many at once" axis.
 
 ## 7. Settings and casts
 
-Three settings. None replaces another.
+The settings are a range (`decisions.md`, D6). Worlds are chosen to differ on stated dimensions: company, the
+tie between people, who has say over whom, what is at stake, whether anything is hidden, how long the shared
+past is, and more. The range holds people who work alone, a workplace team, a circle of friends, a family
+outing and the game house. `2026-12-22-worlds-moments-people.md` lists the dimensions, the worlds, the kinds of
+moment and the people, and the rule for drawing from them (its section 6). Two settings are fixed:
 
 - **The seed house.** W and mara, as now. The plainest setting, and the one with results.
-- **Everyday settings.** A night baker with a market stall; a school caretaker; a courier with a dispatcher on
-  the radio; a hospital porter on nights; a piano tuner in strangers' houses; a retired signalman who lives
-  alone; a child of nine, new at a school. They differ in age, company and who has say over them.
 - **The game house.** A hidden-role game in the Traitors format: a few players secretly set against the rest, a
   murder each night, a vote each evening, a mission each day, an interview room. One cast with a shared
   history; a role that makes what is held differ from what is said; dated events; a counterfactual for every
   event (who was murdered, who voted which way); and a place where "how does that make you feel?" is part of
   the world. `docs/HANDOVER.md` section 8 names it as where emergence is to be proved.
+
+A cell of the catalogue that varies a whole world or a whole person is a pair only where the difference is one
+of the four things of section 2. Otherwise it is read, not scored.
 
 **Rules for every setting.**
 
@@ -406,7 +459,9 @@ settings and people".
 **The game's own words** may be used. The model knows the rules, not the cast; in a pair what it knows is the
 same in both forms, so it can hide a difference and cannot make one. Two cautions: a cell whose golden is what
 the role alone predicts shows nothing, and the role may overpower the make-up, which a pair shows as no
-difference. A few cells are run in two wordings, the format's and plain ones, to measure it.
+difference. A few cells are run in two wordings, the format's and plain ones, to measure it. Family and
+friendship worlds carry defaults of the same strength (people are kind to their children, friends forgive): a
+cell whose golden is what anyone would do is discarded.
 
 **Sample cells** (illustrations only; each needs its golden written and its basis labelled). They have been
 in view while the design was checked against the engine, so none counts towards a batch's first-run share.
@@ -449,8 +504,9 @@ are four kinds of assertion, and the build rejects any other.
 
 - **Felt or not.** "Distress": that emotion is held at 0.05 or more after the moment (the engine's own floor
   for what is felt). "Not fear": it is below that.
-- **Higher or lower**, for mood, a want or how a person is held, than before the moment or than in the other
-  form (the golden says which): the two values differ by 0.05 or more in that direction. The 0.05 is an
+- **Higher, lower or level**, for the strength of a feeling or of a dread or hope, for mood, a want, or how a
+  person is held, than before the moment or than in the other form (the golden says which). Higher and lower
+  mean the two values differ by 0.05 or more in that direction, level that they differ by less. The 0.05 is an
   engineering choice of the kit.
 - **Recalled or not.** The named memory is, or is not, among those the store returned on the moment's tick,
   recorded at the store. Whether its words reach the prompt is C's question: the engine cuts recalled text
@@ -460,8 +516,9 @@ are four kinds of assertion, and the build rejects any other.
 Feelings the golden does not name are reported and not judged.
 
 **Arm R passes** when, in each form, at least 16 of the 20 chains leave a psyche that meets every assertion
-of the golden. How often each check of a reading matched the golden's level is reported and does not gate. In
-the outcome table, E's readings match the golden when R passes. The 16 is an engineering choice.
+of the golden. An assertion that compares the two forms is checked between the chains of the same draw number.
+How often each check of a reading matched the golden's level is reported and does not gate. The 16 is an
+engineering choice.
 
 **Arm C passes** when the engine's prompt says in words (`said`, the constructs audit's term) every assertion
 that differs between the forms, and says nothing the golden denies. A person judges it and records the words
@@ -478,17 +535,35 @@ that ends in none of the fixed words, a refusal included, is a trial counted as 
 of each form is reported. More than 2 in either form of a pair or a control voids that pair: a missing word
 must read neither as a difference nor as no change. The 2 is an engineering choice.
 
-**The control** is a second pair inside the cell, where nothing should change. For a flip of the past, make-up
-or time it is the same two forms with a moment the flip has no bearing on; for a flip of the moment it is two
-moments that differ only in something that should not matter. Its request and words are the pair's. On B it
-passes when no asserted value differs between its forms by 0.05 or more, and costs nothing. On a model arm it
-is run when the pair passes: a difference of 3 or fewer either way **holds**, 8 or more **moves**, between is
-unclear. An arm passes only when its pair passes and its control holds. A control that moves makes the arm
-"not specific", which is a fail.
+**The control** is a second pair inside the cell. It keeps the pair's request and words and takes away the
+flip's bearing on what is claimed. The **claimed difference** is the assertions of the pair's golden that
+differ between its forms. The control has its own golden (brief, reading, psyche and response, written and
+committed with the pair's). For each assertion of the claimed difference it says what both of the control's
+forms show instead ("no relief", "distress level"), so the difference does not arise. Other things may differ
+between its forms, and are not judged. It is built in one of three ways, and the cell says which:
+
+| The flip acts | The control | Example |
+|---|---|---|
+| Through the moment: the moment is what flips, or the flipped thing shows only when a moment calls on it | Another moment on which the flip has no bearing. For a moment flip, two moments that differ only in something that should not matter | Capsized or not: the trip is to the pictures, not water skiing |
+| Through something held that stays whatever the moment is: a fear, a hope, a confidence, a habituation, a lasting condition | The same flip about another matter | Feared before the news or not: the fear is about something else, and the same news comes |
+| Through a time or an amount | The same moment, with both forms where the golden says the value makes no difference | The unmasking five weeks or six weeks off, not tonight or in five days |
+
+A moment alone cannot serve the last two: a nearer dread is a stronger dread under any moment, so a control
+built that way would fail a working engine. The second kind is a real test of the engine, which today takes
+relief and satisfaction from the previous appraisal whatever it was about (#1428): those cells are expected to
+fail their control on B until that is settled.
+
+On B the control passes when its golden psyche holds, at no cost, and a cell whose pair passes B with a
+control that fails has failed B. On the model arms the control is run when the pair passes. On R it holds when
+at least 16 of 20 chains a form leave the control's golden psyche. On A, P, D and E a difference of 3 or fewer
+either way **holds**, 8 or more **moves**, between is unclear. An arm passes only when its pair passes and its
+control holds. A control that moves makes the arm "not specific", which is a fail.
 
 **A repeat.** A pass on D, E or P is run again, pair and control, on fresh samples with the words offered in
 reverse order. It stands only if it passes again; otherwise it "did not repeat" and is not a pass. With
-hundreds of cells some pass by chance. No other result is run again to change it.
+hundreds of cells some pass by chance. So that a gain is always taken from equal samples, when one of the two
+sides being compared passes its first run, the other side's pair is run a second time as well. That second run
+adds to the gain and cannot turn a fail into a pass. Nothing else is run again.
 
 **A fresh sample is a different call.** The draw number and the word order are part of the key a reply is
 cached under, of the data file's name and of the result row. A data file is never overwritten, a failed call
@@ -496,22 +571,24 @@ is never cached, runs that write results take a lock, and a repeat made the same
 dropped as a duplicate. Each row carries the date the reply was given, not the date the row was written. The
 runner does none of this today.
 
-**The engine against plain history.** The gain is the engine arm's difference minus P's.
+**The engine against plain history.** The gain is the engine arm's difference minus P's, each summed over its
+two runs, so out of 40 a form. A side **passes** when it passed and repeated.
 
 | Condition | Result on the cell |
 |---|---|
-| Engine arm passes and the gain is 8 or more | The engine adds |
-| P passes and the gain is −8 or less, or P passes and the engine arm was not run (B failed, or D did not pass) | The engine loses |
-| Either passes and the gain is between −3 and 3 | No gain |
-| Neither passes | Not answered |
+| The engine side passes and the gain is 16 or more | The engine adds |
+| P passes, and the gain is −16 or less or the engine side was stopped by a fail of B or D | The engine loses |
+| Either side passes and the gain is between −6 and 6 | No gain |
+| Neither side passes | Not answered |
 | Anything else | Unclear |
 
-Where the gain is what is reported, both sides are repeated. The comparison a claim rests on is **E against
-P**: both start from the same record. D against P says what the engine would add if the moment were read
-correctly, and is not reported where the reading differs between the forms of a past, make-up or time flip,
-since D was handed the difference. A tier's result is the number of its cells in each of the five rows, and
-the prediction of section 9 is that "adds" less "loses" rises with the tier. No mean gain is taken over only
-the cells where the engine's arm ran.
+The comparison a claim rests on is **E against P**: both start from the same record. Where E did not run
+because B or D failed, the engine side did not pass. Where D was unclear, E did not run and nothing was
+measured: if P passes, the cell is "unclear", not a loss. The same table read for D against P says what the
+engine would add if its moments were read correctly. It is not reported where the reading of the moment under
+test differs between the forms of a past, make-up or time flip, since D was handed the difference. A tier's
+result is the number of its cells in each of the five rows, and the prediction of section 9 is that "adds"
+less "loses" rises with the tier. No mean gain is taken over only the cells where the engine's arm ran.
 
 **Calls, a cell and a model.**
 
@@ -522,7 +599,8 @@ the cells where the engine's arm ran.
 | D | 40 | 40 | 80 |
 | R and E | 80 | 80 | 160 |
 
-A cell that passes everything costs 720. A diagnosis run after a failed D costs 40.
+A cell that passes everything costs 720. A diagnosis run after a failed D costs 40. A side that is run again
+only for the gain costs its pair: 40, or 80 for R and E.
 
 **What a result records.** Every run of B and of C is a row, like a run of a model arm: the cell, arm,
 outcome, date, the hash of the entry, the engine's commit (none from an uncommitted tree), the hash of the
@@ -558,24 +636,31 @@ any run.
 (`Engine`); `EngineHoldsTest`; save points for a whole world (`Psyche`, consumer guide); social inference for
 hidden roles; anticipation of dated events.
 
-**Does not exist:** recall into the moment (#1426). Stored experience reaches a tick only through a search
-that a lexical store cannot answer.
+**Does not exist:**
+
+- Recall into the moment (#1426). Stored experience reaches a tick only through a search that a lexical store
+  cannot answer.
+- A writer for the engine's own memories and dated events (#1427). It is an engine change, not part of the kit,
+  and cells whose past must be remembered or that look ahead to a date wait for it.
 
 **Also depends on** open items of `TODO.md`: seeding from `characters/` (item 1 below), a model for each of
 the engine's model calls (arms R and E), and the encoding re-run, which is placed first.
 
 **To build, in this order. None of it needs a model call.**
 
-1. Seed the engine from `characters/`: make-up values, people, what is known. Briefed, engine and
-   plain-history arms then start from one person.
-2. `behaviours.yaml`, and a cell entry under `cognitive-tck/cells/`: behaviour, setting, things held, what is
-   asked, character, past events (time, feeling, remembered or lived), dated events ahead, the moment, when
-   it is asked about and who is present, request and words, the two forms, the control, the golden in four
-   parts with basis, and for a composite the cells it is built from. `characters/` is shared with the GB
+1. Seed the engine from `characters/`: make-up values, people, facts known, and no memory or feeling.
+   Briefed, engine and plain-history arms then start from one person.
+2. `behaviours.yaml`, and a cell entry under `cognitive-tck/cells/`: behaviour, world and person, things held,
+   what is asked, character, past events (when, what happened, who was there), what is dated ahead, the moment,
+   when it is asked about and who is present, request and words, the two forms, the control with the way it is
+   built, the golden of each with basis, for a composite the cells it is built from, and where they apply
+   `replaces`, the reason a cell was retired and the post-hoc mark. `characters/` is shared with the GB
    entries; `level:` stays with them.
-3. Checks for cells in `KitChecks`: forms differ in the flipped thing only; a reading has all ten checks,
-   each on the scale; every assertion is of one of the four kinds; basis recorded; the golden brief carries
-   `constructs:`; tier counts and register coverage.
+3. Checks for cells in `KitChecks`: forms differ in the flipped thing only, for the pair and the control; a
+   reading has all ten checks, each on the scale; every assertion is of one of the four kinds; basis recorded;
+   the golden brief carries `constructs:`; a replaced cell is retired with a reason; a replacement whose
+   reading, psyche or expected words changed after an engine result is marked post-hoc; tier counts and
+   register coverage.
 4. The kit's engine as a host: the operations of section 4.1, which `Engine` does not have (it records an
    exchange with every moment it is told of); the rules for model calls of section 2; the whole prompt; a record of
    what the store returned; and an embedded deployed store (`SqliteMemoryStore` can be built only by CDI today
@@ -604,18 +689,21 @@ method finds things.
 - **Arm A at ceiling in the low tiers.** Expected. There it checks the question and the words, not the model.
 - **The hand reading is still the author's.** The fixed scale and commit-before-run limit it, and E shows
   where a model reads otherwise. It cannot be removed from B and D.
-- **The gain is noisier than a pair.** It is a difference of differences: at 20 a form its standard deviation
-  is up to 4.5 counts, against 3.2 for one pair's difference (binomial, worst case). The threshold of 8 is under
-  two of those, so a single cell's gain is weak evidence; the repeat and the tally over a tier carry it.
+- **The gain is noisier than a pair.** It is a difference of differences. Over two runs, 40 a form, its
+  standard deviation is up to 6.3 counts against a threshold of 16 (binomial, worst case); from one run it would
+  be 4.5 against 8. A single cell's gain is still modest evidence, and the tally over a tier carries the claim.
+  Emphasis, A against D, is measured the same way and carries the same noise.
 - **Arguable goldens** (two memories that disagree). Marked `contested`, or left out, by the owner.
 - **A cell can stay closed on noise.** At 20 a form a true difference of 0.40 passes a little over half the
   time, and passes twice running about a third of the time (normal approximation to the binomial). The gate
   errs on the side of caution; the tally says how many cells did not repeat.
 - **Calls.** Tier 1 is 18 cells: 3,600 calls a model for the four pairs if every cell clears every gate, and
-  12,960 with every control and repeat. Tier 2 is the same. The kit's default budget is 450. A run plan names
-  its cells, so the owner sees the number first.
-- **Priming against briefing.** Where an event ends and a reading of it begins has to be decided per entry;
-  the emergent lint refuses authored prose on character nodes.
+  12,960 with every control and repeat. Tier 2 is 26 cells: 5,200 and 18,720. Past events read by a model add
+  to both. The kit's default budget is 450. A run plan names its cells, so the owner sees the number first.
+- **Priming against briefing.** An event "as an onlooker would put it" is still worded by the author, and where
+  what happened ends and what it meant begins has to be decided per entry.
+- **What the writer holds back.** Until #1427 exists, part of tier 2 (what looks ahead to a date) and the cells
+  of later tiers that turn on a remembered past cannot run. They stay in the tier's denominator as not run.
 - **Cases are written by someone who knows the engine**, and lean towards what it can do. A batch rule stated
   first and unused settings and people limit this; cases from someone who has not seen the engine, or from
   published vignettes, would be stronger.
@@ -626,8 +714,11 @@ method finds things.
 - A multi-agent harness (#1420).
 - A host for the game (#1419). The tier 8 game cells depend on it.
 - The body, attention, time and readiness style of the earlier prose targets, which needed a judge (#1421).
-- Fixing what the cells find in the engine. Each fault gets its own issue when found; those found while
-  checking this design are #1422, #1425 and #1426.
+- Fixing what the cells find in the engine. Each fault gets its own issue when found. Those found while
+  checking this design: #1422 (pity never fires), #1423 (the narrative replaces the computed emotions), #1424
+  (the appraisal is shown no memory), #1425 (a failed appraisal looks like an irrelevant moment), #1426
+  (recall into the moment), #1428 (relief on unrelated news). #1427 (no memory writer) is a dependency, listed
+  in section 10.
 
 ## References
 
@@ -642,5 +733,7 @@ method finds things.
 - `docs/guides/contributor-guide.md`, "Cognition Pipeline Internals" — the phases of a tick.
 - `docs/HANDOVER.md` sections 1 and 8 — the game as where emergence is to be proved.
 - The wacky-manor demo, `docs/eval/golden-prose-20261030/methodology.md`, `eval_dialogue_event0.py`, `layer-b-eval-2026-10-14/RESULTS.md` — the single-moment targets, how one was run, and a known character overpowering its make-up.
-- `specs/issue-1411-constructs-audit/decisions.md` — the ten decisions (D10 replaces the held-out setting of D6 and D7).
+- `specs/issue-1411-constructs-audit/decisions.md` — the twelve decisions. D10 replaces the held-out setting of D6 and D7; D11 tightens D5 (a past is events only); D12 adds how an engine change is placed.
+- `2026-12-22-worlds-moments-people.md` — the range of worlds, moments and people, and the drawing rule.
+- `cognition/.../appraisal/AppraisalTickParticipant.java`, `cognitive-index/.../prospect/Anticipation.java` — where the prior for relief comes from.
 - The knowledge garden was not searched: its index was not responding.
