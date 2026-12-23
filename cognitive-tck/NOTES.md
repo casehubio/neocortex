@@ -336,6 +336,63 @@ say the engine does.
 Also open with the owner: whether new cells run with start-up memories switched off. The design text is not yet
 rewritten on D13 and stays "for review, not agreed" (`TODO.md`, Open).
 
+## 2026-12-23. The route to a model, checked against LangChain4j (no calls)
+
+The platform's agent provider is to be re-designed: casehubio/platform#1201 has grown from one backend into
+how the platform's agent layer sits on LangChain4j. The route proposed for the kit meanwhile is LangChain4j
+itself, configured for Claude models on Vertex with prompt caching on and selected in `agent-config.yaml`.
+Checked the same day with no model call. Each line says what was read.
+
+**Found.**
+- **LangChain4j has a module for Claude on Vertex, separate from its module for Anthropic's own API.**
+  `dev.langchain4j:langchain4j-vertex-ai-anthropic`, on Maven Central from 1.9.0-beta16 to 1.25.0-beta35
+  (the repository's version list). This repo builds on LangChain4j 1.19.0, inherited from the parent (the
+  kit's last test run had `langchain4j-core-1.19.0.jar`; `CLAUDE.md` said 1.14.1 and is corrected); the
+  module that goes with it is `1.19.0-beta29`. It is not in the local Maven store and the parent does not
+  manage its version.
+- **What that module sends and reports** (read from the class files of the 1.19.0-beta29 jar, not from its
+  documentation, and not seen in a call). `VertexAiAnthropicChatModel` takes a project, a location, a model
+  name, Google credentials, a maximum of output tokens (4,096 when not given), temperature, top-p, top-k,
+  stop sequences, logging of requests and responses, listeners, and one caching switch
+  (`enablePromptCaching`). The request it builds holds the API version (`vertex-2023-10-16`), the system
+  text, the messages, tools, and those settings: no field adds text of its own, and none carries thinking or
+  effort. It calls Vertex through Google's `google-cloud-aiplatform` 3.63.0 client. That it uses the
+  machine's default Google credentials when given none was not seen in its own code. It reports one input
+  count, the sum of uncached, cache-written and cache-read tokens, and it rewrites a returned model id that
+  ends in a date (the date is kept).
+- **The caching settings named with the proposal belong to the other module.** `cacheSystemMessages` and
+  `cacheTools` are on `AnthropicChatModel` (`langchain4j-anthropic`), which signs in with an API key; D17
+  has none. `cacheAutomatically` is on neither that model's builder nor its request settings at 1.19.0
+  (later versions not read). On the Vertex module the one switch marks the last system block and one
+  message, with five-minute entries only.
+- **What caching changes here.** It is not what removes the 71,894 tokens: that was text the command line
+  adds, and a direct call carried 9. Caching lowers the price of a repeated opening and does not change
+  what the model is shown. An opening shorter than the model's minimum is not cached, and no error says so:
+  4,096 tokens on Haiku 4.5, 1,024 on Sonnet 4.5 and 4.6 (the Claude API reference bundled with the command
+  line, cached 2026-11-03; not read on the live site). The four entries are 9 to 19 thousand characters as
+  whole files, so one system prompt of the kit is under the Haiku 4.5 minimum; the instruction sets of the
+  engine's steps were not measured. Because the module adds cached tokens into the input count, the kit's
+  check on the size of a first call still holds, and whether anything was cached cannot be told from the
+  reply object.
+- **The bridge named with the proposal is not in the platform.** `agent-langchain4j-core` and
+  `agent-langchain4j` (`ChatModelAgentProvider`, `AgentProviderChatModel`) were removed on 2026-10-18
+  (platform commit `df70f6cc3`, its #638); the folders hold build output only, and a jar of 21 October is
+  still in the local Maven store. No backend of the agent provider is keyed for LangChain4j, and the
+  manifest's Vertex provider builds the command line started with Vertex settings (the platform's design for
+  its #376). So `agent-config.yaml` cannot today select a direct call to a Claude model, through LangChain4j
+  or any other way. The platform's own design notes for #1201, as they stood this day, choose a backend
+  keyed `claude-api` on Anthropic's Java client with its Vertex module, and then open the larger question.
+- **The kit needs two different things, and only one of them waits.** (1) Its own reply call
+  (`ModelClient`: one system prompt, one user message, one reply) needs no session and no agent provider:
+  a LangChain4j chat model behind it is one small class, starts from nothing on every call by construction,
+  and is the same seam a second maker's model fits. (2) The engine's own steps reach a model through the
+  platform's agent provider (26 classes through the session pipeline, seven directly). A real model behind
+  them needs a backend or bridge the platform does not have today; in the kit they run on a stand-in, so
+  the three comparisons at the reply can be run without it.
+
+**Open with the owner** (`TODO.md`, Q22): how D16 is reworded now that the agent provider cannot give a
+direct call; and that a run records, for each call, whether anything was cached.
+
 ## 2026-12-26. The hidden-role game: people, situations, and what they cannot bring out (issue #1419; `GAME.md`)
 
 No model calls. Predictions were committed before the run; three of eight failed and one held by no more than chance.

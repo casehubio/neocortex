@@ -1,6 +1,6 @@
 name: casehub-neocortex
 description: "Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality), biographical pipeline (Inventory/Authoring/Extraction/Gestation/Assembly)"
-stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.14.1, ONNX Runtime JVM
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.19.0, ONNX Runtime JVM
 github: casehubio/neocortex
 work_tracking: true
 documentation_index:

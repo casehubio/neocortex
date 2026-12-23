@@ -50,7 +50,7 @@ CI syncs local guides into parent's copies automatically.
 ## Project Type
 
 **Type:** java
-**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.14.1, ONNX Runtime JVM
+**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.19.0, ONNX Runtime JVM
 
 ---
 

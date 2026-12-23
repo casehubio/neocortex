@@ -101,6 +101,19 @@ About the method:
       credentials; filed as casehubio/platform#1201. The repeat that was first under Next is
       dropped as a repeat (Q12, under Done): the first run on the clean route is on the models the account
       serves, with both sides of its comparison on one route and one model.
+      **2026-12-23, open again.** The platform's agent provider is to be re-designed, and
+      casehubio/platform#1201 has grown into how that layer sits on LangChain4j. The route proposed for the
+      kit meanwhile is LangChain4j configured for Claude on Vertex, with prompt caching on, selected in
+      `agent-config.yaml`. Checked with no call (`NOTES.md`, 2026-12-23): the module exists
+      (`langchain4j-vertex-ai-anthropic` 1.19.0-beta29, not yet a dependency) and its request carries only
+      what it is given; but the platform has no bridge from the agent provider to a LangChain4j model (removed
+      2026-10-18) and its Vertex provider is the command line, so the manifest cannot select a direct call
+      today. For the owner: (a) whether the kit's own reply call goes straight to a LangChain4j model behind
+      `ModelClient` now, with the engine's steps left on the stand-in until the platform has a direct backend
+      (recommended), or the kit also carries its own bridge, or waits for the platform; D16 is reworded
+      to match the answer; (b) caching is switched on, and a run records for each call whether anything was
+      cached: under the model's minimum nothing is (4,096 tokens on Haiku 4.5), and the module's reply
+      object gives one input count with cached tokens added in.
 
 About the entries that exist:
 
@@ -245,7 +258,9 @@ About the game the kit leads to (`ORIENTATION.md`, Where it leads):
 - [ ] **Read in full the six papers seen only as abstracts** (through a browser; citation audit 3), the two
       nearest first: emotion concepts in models and people, and the situations benchmark. Nothing is claimed
       as new before this.
-- [ ] **Move the kit onto the platform's agent provider** (decision D16; no calls to build). `RealModel` goes;
+- [ ] **Move the kit onto the platform's agent provider** (decision D16; no calls to build). 2026-12-23: waits
+      on Q22, open again; the agent provider is being re-designed and has no backend today that calls a
+      Claude model directly. `RealModel` goes;
       a role's model becomes an entry of `agent-config.yaml`; every trial starts from nothing, by a pooled session
       cleared on every call (fast re-use: the platform sends the running process a clear and restarts it only
       if that fails), checked by the input token count being the same on every trial; the token counts each
