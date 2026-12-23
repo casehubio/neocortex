@@ -1,12 +1,8 @@
 package io.casehub.neocortex.generation;
 
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
+import dev.langchain4j.model.chat.ChatModel;
 
-import java.time.Duration;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 public class EntityFirstGenerator {
 
@@ -77,10 +73,10 @@ public class EntityFirstGenerator {
             (posthumous memorials, modern projects, entities they never knew about)
             11. Respond with valid JSON only — no markdown fences, no commentary""";
 
-    private final AgentProvider agentProvider;
+    private final ChatModel chatModel;
 
-    public EntityFirstGenerator(AgentProvider agentProvider) {
-        this.agentProvider = agentProvider;
+    public EntityFirstGenerator(ChatModel chatModel) {
+        this.chatModel = chatModel;
     }
 
     public String generateInventory(String subjectName) {
@@ -93,26 +89,13 @@ public class EntityFirstGenerator {
 
     private String invokeLlm(String systemPrompt, String userPrompt) {
         try {
-            var events = agentProvider.invoke(AgentSessionConfig.of(systemPrompt, userPrompt))
-                    .collect().asList()
-                    .await().atMost(Duration.ofMinutes(10));
-
-            boolean hasError = events.stream()
-                    .filter(AgentEvent.InvocationComplete.class::isInstance)
-                    .map(AgentEvent.InvocationComplete.class::cast)
-                    .anyMatch(AgentEvent.InvocationComplete::isError);
-            if (hasError) {
-                LOG.warning("LLM invocation completed with error");
-                return null;
-            }
-
-            String text = events.stream()
-                    .filter(AgentEvent.TextDelta.class::isInstance)
-                    .map(AgentEvent.TextDelta.class::cast)
-                    .map(AgentEvent.TextDelta::text)
-                    .collect(Collectors.joining());
-
-            return text.isEmpty() ? null : text;
+            var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+            messages.add(dev.langchain4j.data.message.SystemMessage.from(systemPrompt));
+            messages.add(dev.langchain4j.data.message.UserMessage.from(userPrompt));
+            var response = chatModel.chat(dev.langchain4j.model.chat.request.ChatRequest.builder()
+                                                                                        .messages(messages).build());
+            String text = response.aiMessage().text();
+            return text == null || text.isEmpty() ? null : text;
         } catch (Exception e) {
             LOG.warning("LLM invocation failed: " + e.getMessage());
             return null;

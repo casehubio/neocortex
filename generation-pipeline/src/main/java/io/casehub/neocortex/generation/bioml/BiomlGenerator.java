@@ -4,9 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import io.casehub.platform.agent.AgentProvider;
-
-import java.time.Duration;
+import dev.langchain4j.model.chat.ChatModel;
 
 public class BiomlGenerator {
 
@@ -77,10 +75,10 @@ public class BiomlGenerator {
                                               Respond with valid BioML only — no markdown fences, \
                                               no commentary. Output the BioML document directly.""";
 
-    private final AgentProvider agentProvider;
+    private final ChatModel chatModel;
 
-    public BiomlGenerator(AgentProvider agentProvider) {
-        this.agentProvider = agentProvider;
+    public BiomlGenerator(ChatModel chatModel) {
+        this.chatModel = chatModel;
     }
 
     public String generateBioml(String inventoryJson, String period) {
@@ -98,9 +96,12 @@ public class BiomlGenerator {
         boolean lastTruncated = false;
 
         for (int attempt = 1; attempt <= 3; attempt++) {
-            var result = agentProvider.invokeBlocking(BIOML_SYSTEM_PROMPT, userPrompt,
-                                                      Duration.ofMinutes(15));
-            String text = result.text();
+            var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+            messages.add(dev.langchain4j.data.message.SystemMessage.from(BIOML_SYSTEM_PROMPT));
+            messages.add(dev.langchain4j.data.message.UserMessage.from(userPrompt));
+            var chatResponse = chatModel.chat(dev.langchain4j.model.chat.request.ChatRequest.builder()
+                .messages(messages).build());
+            String text = chatResponse.aiMessage().text();
 
             if (text == null || text.isEmpty()) {
                 lastResponse  = text;

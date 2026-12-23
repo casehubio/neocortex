@@ -1,10 +1,12 @@
 package io.casehub.neocortex.mindmap.intelligence;
 
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults;
+import io.casehub.neocortex.mindmap.AgentScopedMindMapStore;
 import io.casehub.neocortex.mindmap.AnnotatedPassage;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.EdgeTypeDefinition;
@@ -13,25 +15,20 @@ import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.NodeOwnership;
-import io.casehub.neocortex.mindmap.AgentScopedMindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeActivity;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.NodeOwnership;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.ResolvedEntity;
 import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
 import io.casehub.platform.api.identity.PrincipalId;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -43,7 +40,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 @Singleton
 public class MindMapExtractor {
@@ -208,7 +204,7 @@ public class MindMapExtractor {
 
 
     private final MindMapStore store;
-    private final Instance<AgentProvider> agentProviderInstance;
+    private final Instance<ChatModel> chatModelInstance;
     private final TypeRegistry typeRegistry;
     private final Map<String, Map<String, String>> subgraphCache = new ConcurrentHashMap<>();
     private final FuzzyNodeResolver                fuzzyResolver;
@@ -218,30 +214,30 @@ public class MindMapExtractor {
 
 
     @Inject
-    public MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
+    public MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance,
                             Instance<TypeRegistry> typeRegistryInstance,
                             Instance<FuzzyNodeResolver> fuzzyResolverInstance,
                             Instance<EffectiveCognitiveDefaults> effectiveDefaultsInstance) {
         this.store                 = store;
-        this.agentProviderInstance = agentProviderInstance;
+        this.chatModelInstance = chatModelInstance;
         this.typeRegistry          = typeRegistryInstance.isResolvable() ? typeRegistryInstance.get() : null;
         this.fuzzyResolver         = fuzzyResolverInstance.isResolvable() ? fuzzyResolverInstance.get() : null;
         this.effectiveDefaults     = effectiveDefaultsInstance.isResolvable() ? effectiveDefaultsInstance.get() : null;
     }
 
-    MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance) {
+    MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance) {
         this(store, agentProviderInstance, (TypeRegistry) null, (EffectiveCognitiveDefaults) null);
     }
 
-    MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
+    MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance,
                      TypeRegistry typeRegistry) {
         this(store, agentProviderInstance, typeRegistry, (EffectiveCognitiveDefaults) null);
     }
 
-    MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
+    MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance,
                      TypeRegistry typeRegistry, EffectiveCognitiveDefaults effectiveDefaults) {
         this.store                 = store;
-        this.agentProviderInstance = agentProviderInstance;
+        this.chatModelInstance = chatModelInstance;
         this.typeRegistry          = typeRegistry;
         this.fuzzyResolver         = null;
         this.effectiveDefaults     = effectiveDefaults;
@@ -767,28 +763,15 @@ public class MindMapExtractor {
     }
 
     private String invokeLlm(String systemPrompt, String userPrompt) {
-        AgentProvider provider = agentProviderInstance.get();
+        var chatModel = chatModelInstance.get();
         try {
-            var events = provider.invoke(AgentSessionConfig.of(systemPrompt, userPrompt))
-                .collect().asList()
-                .await().atMost(Duration.ofMinutes(2));
-
-            boolean hasError = events.stream()
-                .filter(AgentEvent.InvocationComplete.class::isInstance)
-                .map(AgentEvent.InvocationComplete.class::cast)
-                .anyMatch(AgentEvent.InvocationComplete::isError);
-            if (hasError) {
-                LOG.warning("LLM invocation completed with error flag");
-                return null;
-            }
-
-            String text = events.stream()
-                .filter(AgentEvent.TextDelta.class::isInstance)
-                .map(AgentEvent.TextDelta.class::cast)
-                .map(AgentEvent.TextDelta::text)
-                .collect(Collectors.joining());
-
-            return text.isEmpty() ? null : text;
+            var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+            messages.add(dev.langchain4j.data.message.SystemMessage.from(systemPrompt));
+            messages.add(dev.langchain4j.data.message.UserMessage.from(userPrompt));
+            var response = chatModel.chat(dev.langchain4j.model.chat.request.ChatRequest.builder()
+                                                                                        .messages(messages).build());
+            String text = response.aiMessage().text();
+            return text == null || text.isEmpty() ? null : text;
         } catch (Exception e) {
             LOG.warning("LLM invocation failed: " + e.getMessage());
             return null;

@@ -1,8 +1,5 @@
 package io.casehub.neocortex.rag.expansion;
 
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
 import io.casehub.neocortex.rag.QueryExpander;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import io.quarkus.arc.properties.IfBuildProperty;
@@ -15,7 +12,6 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.stream.Collectors;
 
 @ApplicationScoped
 @IfBuildProperty(name = "casehub.rag.expansion.mode", stringValue = "llm")
@@ -24,25 +20,25 @@ public class LlmQueryExpander implements QueryExpander {
     private static final Duration TIMEOUT = Duration.ofMinutes(1);
 
     static final String DEFAULT_SYSTEM_PROMPT =
-        "You are a document author. Write a short passage (3-5 sentences) "
+            "You are a document author. Write a short passage (3-5 sentences) "
             + "that would directly answer the user's question. Write as if the passage "
             + "comes from an authoritative document. Do not include the question itself.";
 
-    private final AgentProvider agentProvider;
-    private final ExpansionConfig config;
+    private final dev.langchain4j.model.chat.ChatModel chatModel;
+    private final ExpansionConfig                      config;
 
     @Inject
-    public LlmQueryExpander(AgentProvider agentProvider, ExpansionConfig config) {
-        this.agentProvider = agentProvider;
-        this.config = config;
+    public LlmQueryExpander(dev.langchain4j.model.chat.ChatModel chatModel, ExpansionConfig config) {
+        this.chatModel = chatModel;
+        this.config    = config;
     }
 
     @Override
     public List<RetrievalQuery> expand(final RetrievalQuery query) {
         final int n = config.hypotheticalCount();
         final String systemPrompt = config.promptTemplate()
-                .map(t -> t.contains("%s") ? t.formatted("the user's question") : t)
-                .orElse(DEFAULT_SYSTEM_PROMPT);
+                                          .map(t -> t.contains("%s") ? t.formatted("the user's question") : t)
+                                          .orElse(DEFAULT_SYSTEM_PROMPT);
 
         if (n == 1) {
             String hypothetical = callLlm(systemPrompt, query.text());
@@ -74,13 +70,11 @@ public class LlmQueryExpander implements QueryExpander {
     }
 
     private String callLlm(String systemPrompt, String userPrompt) {
-        var events = agentProvider.invoke(AgentSessionConfig.of(systemPrompt, userPrompt, TIMEOUT))
-                .collect().asList()
-                .await().atMost(TIMEOUT.plusSeconds(5));
-        return events.stream()
-                .filter(AgentEvent.TextDelta.class::isInstance)
-                .map(AgentEvent.TextDelta.class::cast)
-                .map(AgentEvent.TextDelta::text)
-                .collect(Collectors.joining());
+        var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+        messages.add(dev.langchain4j.data.message.SystemMessage.from(systemPrompt));
+        messages.add(dev.langchain4j.data.message.UserMessage.from(userPrompt));
+        var response = chatModel.chat(dev.langchain4j.model.chat.request.ChatRequest.builder()
+                                                                                    .messages(messages).build());
+        return response.aiMessage().text();
     }
 }
