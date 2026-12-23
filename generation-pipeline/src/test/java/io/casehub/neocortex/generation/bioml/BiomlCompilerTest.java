@@ -476,4 +476,76 @@ class BiomlCompilerTest {
         assertEquals("introvert", profile.path("disposition").path("socialOrient").asText());
         assertEquals(65, profile.path("frameworks").path("ampd").path("anxiousness").asInt());
     }
+
+    @Test
+    void compilesPersonalityToCognitiveDefaults() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test-source
+                       
+                       @personality darwin
+                         disposition-socialOrient: introvert
+                         disposition-ruleFollowing: strict
+                         disposition-riskAppetite: cautious
+                         disposition-autonomy: autonomous
+                         disposition-conflictMode: avoiding
+                         facet-anxiousness: 65
+                         facet-withdrawal: 55
+                         facet-rigid_perfectionism: 70
+                         facet-risk_taking: 25
+                         facet-impulsivity: 20
+                         facet-hostility: 15
+                       """;
+        var doc      = BiomlParser.parse(bioml);
+        var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT,
+                                           registry, "agent-darwin");
+
+        assertTrue(result.personalityDerived());
+        var defaults = registry.forAgent("agent-darwin");
+        assertTrue(defaults.isPresent(), "Cognitive defaults should be registered");
+        assertEquals("introvert", defaults.get().descriptor().disposition().socialOrient());
+    }
+
+    @Test
+    void noPersonality_personalityDerivedIsFalse() throws Exception {
+        var doc      = BiomlParser.parse(loadFixture("sulivan-minimal.bioml"));
+        var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT,
+                                           registry, "agent-sulivan");
+
+        assertFalse(result.personalityDerived());
+        assertTrue(registry.forAgent("agent-sulivan").isEmpty());
+    }
+
+    @Test
+    void personalityFacetsNormalized0to1() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @personality test
+                         disposition-socialOrient: extrovert
+                         disposition-ruleFollowing: flexible
+                         disposition-riskAppetite: bold
+                         disposition-autonomy: collaborative
+                         disposition-conflictMode: competing
+                         facet-anxiousness: 80
+                       """;
+        var doc      = BiomlParser.parse(bioml);
+        var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT, registry, "agent-test");
+
+        var defaults = registry.forAgent("agent-test").orElseThrow();
+        var anxiousness = defaults.descriptor().personalityFacets().stream()
+                                  .filter(f -> f.facet().equals("Anxiousness")).findFirst();
+        assertTrue(anxiousness.isPresent());
+        assertEquals(0.80, anxiousness.get().score(), 0.001);
+    }
 }
