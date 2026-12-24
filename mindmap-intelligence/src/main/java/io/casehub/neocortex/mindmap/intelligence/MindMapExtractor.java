@@ -74,10 +74,17 @@ public class MindMapExtractor {
                                                    - Extract entities and relationships explicitly or strongly implied in the text
                                                    - EVERY entity MUST have at least one relationship. If you cannot find a \
                                                    relationship for an entity, do not extract it
+                                                   - Extract GOAL entities for stated aims, motivations, research questions, \
+                                                   life ambitions, practical objectives, and intellectual pursuits. \
+                                                   Link each goal to the person who pursues it
+                                                   - Extract PSYCHOLOGICAL_STATE entities for recurring emotional patterns, \
+                                                   cognitive tendencies, and personality traits observed in the text
+                                                   - Extract BEHAVIORAL_PATTERN entities for habitual actions, coping strategies, \
+                                                   and characteristic responses
                                                    - Create cross-type relationships: person→concept (influenced-by), \
                                                    person→project (created, contributed-to), person→place (lived-in, visited), \
                                                    person→organisation (member-of), person→goal (pursues, enables, blocks), \
-                                                person→psychological_state (exhibits, develops)
+                                                   person→psychological_state (exhibits, develops)
                                                    - Use existing graph context to avoid duplicates
                                                    - Use recently mentioned entities to resolve pronouns
                                                    - Report every mention (including pronouns and definite descriptions)
