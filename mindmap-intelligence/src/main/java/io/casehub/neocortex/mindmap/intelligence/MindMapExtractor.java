@@ -58,7 +58,7 @@ public class MindMapExtractor {
                                                    Respond with a JSON object:
                                                    {
                                                      "entities": [
-                                                       {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL|PLACE|ACTIVITY", \
+                                                       {"name": "...", "type": "PERSON|PROJECT|RESEARCH_AREA|ORGANISATION|CONCEPT|GENERAL|PLACE|ACTIVITY|GOAL|PSYCHOLOGICAL_STATE|BEHAVIORAL_PATTERN", \
                                                    "confidence": "STATED|INFERRED|SPECULATED"}
                                                      ],
                                                      "relationships": [
@@ -76,7 +76,8 @@ public class MindMapExtractor {
                                                    relationship for an entity, do not extract it
                                                    - Create cross-type relationships: person→concept (influenced-by), \
                                                    person→project (created, contributed-to), person→place (lived-in, visited), \
-                                                   person→organisation (member-of), person→goal (pursues)
+                                                   person→organisation (member-of), person→goal (pursues, enables, blocks), \
+                                                person→psychological_state (exhibits, develops)
                                                    - Use existing graph context to avoid duplicates
                                                    - Use recently mentioned entities to resolve pronouns
                                                    - Report every mention (including pronouns and definite descriptions)
@@ -138,6 +139,35 @@ public class MindMapExtractor {
                                                     Only include relationships you are confident about based on the entity \
                                                     names, types, and your knowledge of the subject. Do not fabricate \
                                                     relationships without reasonable basis.""";
+    private static final String EDGE_PROMPT       = """
+                                                    You are a knowledge graph relationship extraction agent. Given a text passage \
+                                                    and a list of entities already identified in it, extract RELATIONSHIPS between them.
+                                                    
+                                                    Focus on finding connections the entity extraction may have missed:
+                                                    - Causal relationships: causes, enables, blocks, requires
+                                                    - Temporal: concurrent-with, precedes, follows
+                                                    - Social: collaborated-with, influenced-by, mentored, rivalled
+                                                    - Spatial: at, lives-at, visited, located-in
+                                                    - Goal-related: pursues, achieves, abandons, decomposes-into
+                                                    - Intellectual: derived-from, contradicts, exemplifies, contributes-to
+                                                    - Organisational: member-of, founded, led
+                                                    - Emotional: embodies, fears, admires
+                                                    
+                                                    Respond with a JSON object:
+                                                    {
+                                                      "entities": [],
+                                                      "relationships": [
+                                                        {"source": "entity name", "target": "entity name", "type": "relationship-type", \
+                                                    "confidence": "STATED|INFERRED|SPECULATED"}
+                                                      ],
+                                                      "mentions": []
+                                                    }
+                                                    
+                                                    Rules:
+                                                    - Only use entity names from the provided list as source and target
+                                                    - Find ALL relationships supported by the text, not just obvious ones
+                                                    - Prefer specific relationship types over generic ones
+                                                    - Respond with valid JSON only""";
 
     private static final int MAX_SYNTHESIS_ENTITIES = 500;
 
@@ -231,6 +261,10 @@ public class MindMapExtractor {
 
     static String resolveSubgraphType(String normalizedType) {
         if (COGNITIVE_TYPES.contains(normalizedType)) {return SubgraphTypes.COGNITIVE;}
+        if ("goal".equals(normalizedType)) {return SubgraphTypes.GOAL;}
+        if ("psychological_state".equals(normalizedType) || "behavioral_pattern".equals(normalizedType)) {
+            return SubgraphTypes.COGNITIVE;
+        }
         return normalizedType;
     }
 
@@ -429,6 +463,32 @@ public class MindMapExtractor {
         }
 
         String llmResponse = invokeLlm(SYNTHESIS_PROMPT, sb.toString());
+        if (llmResponse == null) {return null;}
+        return ExtractionJsonParser.parse(llmResponse);
+    }
+
+    public ParsedExtraction parseEdges(String passageText, List<String> entityNames,
+                                       String tenantId) {
+        if (passageText == null || passageText.isBlank()) {return null;}
+        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (entityNames.isEmpty()) {return null;}
+
+        var sb = new StringBuilder();
+        sb.append("Text passage:\n").append(passageText).append("\n\n");
+        sb.append("Entities identified in this passage:\n");
+        for (String name : entityNames) {
+            sb.append("- ").append(name).append("\n");
+        }
+
+        List<EdgeTypeDefinition> edgeTypes = store.registeredEdgeTypes();
+        if (!edgeTypes.isEmpty()) {
+            sb.append("\nRegistered relationship types (prefer these):\n");
+            for (EdgeTypeDefinition def : edgeTypes) {
+                sb.append("- ").append(def.canonical()).append("\n");
+            }
+        }
+
+        String llmResponse = invokeLlm(EDGE_PROMPT, sb.toString());
         if (llmResponse == null) {return null;}
         return ExtractionJsonParser.parse(llmResponse);
     }

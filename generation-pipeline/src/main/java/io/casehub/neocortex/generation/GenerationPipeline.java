@@ -91,6 +91,13 @@ public class GenerationPipeline {
                     List<String> entityNames = structure.entities().stream()
                                                         .map(io.casehub.neocortex.mindmap.intelligence.ParsedEntity::name)
                                                         .toList();
+
+                    var edgeResult = extractor.parseEdges(passage.text(), entityNames, tenantId);
+                    if (edgeResult != null) {
+                        var applied = extractor.apply(edgeResult, tenantId);
+                        edges += applied.relationships().size();
+                    }
+
                     var enrichment = extractor.parseEnrichment(passage.text(), entityNames, tenantId);
                     if (enrichment != null) {
                         applyEnrichment(enrichment, tenantId);
