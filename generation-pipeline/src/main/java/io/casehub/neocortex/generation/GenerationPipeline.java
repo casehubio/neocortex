@@ -103,7 +103,7 @@ public class GenerationPipeline {
 
                     accumulatedNames.addAll(entityNames);
 
-                    var edgeResult = extractor.parseEdges(passage.text(), accumulatedNames, tenantId);
+                    var edgeResult = extractor.parseEdges(passage.text(), entityNames, tenantId);
                     if (edgeResult != null) {
                         var applied = extractor.apply(edgeResult, tenantId);
                         edges += applied.relationships().size();
