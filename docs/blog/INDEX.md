@@ -98,3 +98,4 @@
 | [2026-12-22-mdp02-the-compiler-that-forgot.md](2026-12-22-mdp02-the-compiler-that-forgot.md) | 2026-12-22 | BiomlCompiler was only extracting memories from event participants — fixed to extract from all cognitive content (57 → 377 memories) |
 | [2026-12-23-mdp01-aliases-with-no-audience.md](2026-12-23-mdp01-aliases-with-no-audience.md) | 2026-12-23 | Alias registration extended to all entity types; 4 consumer wiring gaps fixed across RetokenisationPhase, ExperienceConsolidation, EdgeInference, and EntityEnrichment |
 | [2026-12-23-mdp02-same-starting-line.md](2026-12-23-mdp02-same-starting-line.md) | 2026-12-23 | Apples-to-apples parity comparison, personality compilation, goal extraction, dedicated edge prompt |
+| [2026-12-25-mdp01-same-starting-line.md](2026-12-25-mdp01-same-starting-line.md) | 2026-12-25 | Pipeline terminology alignment and edge extraction gap — naming the five stages, fixing dead code that silently disabled edge extraction |
