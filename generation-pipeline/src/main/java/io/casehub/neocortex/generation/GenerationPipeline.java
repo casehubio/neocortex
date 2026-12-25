@@ -77,7 +77,7 @@ public class GenerationPipeline {
         var trieProvider = new MindMapNameTrieProvider(
                 mindMap, Duration.ZERO, Clock.systemUTC());
         var window            = new ArrayDeque<Set<String>>();
-        var accumulatedNames  = new java.util.ArrayList<String>();
+
         int entities = 0;
         int edges    = 0;
         int memories = 0;
@@ -100,8 +100,6 @@ public class GenerationPipeline {
                     List<String> entityNames = structure.entities().stream()
                                                         .map(io.casehub.neocortex.mindmap.intelligence.ParsedEntity::name)
                                                         .toList();
-
-                    accumulatedNames.addAll(entityNames);
 
                     var edgeResult = extractor.parseEdges(passage.text(), entityNames, tenantId);
                     if (edgeResult != null) {
