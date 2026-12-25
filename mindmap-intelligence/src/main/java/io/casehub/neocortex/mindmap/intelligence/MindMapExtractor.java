@@ -158,15 +158,23 @@ public class MindMapExtractor {
                                                     You are a knowledge graph relationship extraction agent. Given a text passage \
                                                     and a list of entities already identified in it, extract RELATIONSHIPS between them.
                                                     
-                                                    Focus on finding connections the entity extraction may have missed:
-                                                    - Causal relationships: causes, enables, blocks, requires
-                                                    - Temporal: concurrent-with, precedes, follows
-                                                    - Social: collaborated-with, influenced-by, mentored, rivalled
-                                                    - Spatial: at, lives-at, visited, located-in
-                                                    - Goal-related: pursues, achieves, abandons, decomposes-into
-                                                    - Intellectual: derived-from, contradicts, exemplifies, contributes-to
+                                                    Connect every pair of entities that have a relationship in the passage. \
+                                                    Be thorough: if two entities appear in the same context, there is likely \
+                                                    a relationship.
+                                                    
+                                                    Relationship vocabulary:
+                                                    - Kinship: child-of, sibling-of, parent-of
+                                                    - Romantic: married-to, affair-with, divorced-from
+                                                    - Professional: treated-by, taught-by, championed, collaborated-with
+                                                    - Goal: pursues, enables, blocks, requires, contributes-to, decomposes-into
+                                                    - Spatial: lives-at, located-in, at, visited
+                                                    - Creative: inspired-by, created-by, depicted-in
+                                                    - Conceptual: embodies, exemplifies, contradicts, influenced-by
+                                                    - Activity: participated, occasion
+                                                    - Temporal: preceded-by, concurrent-with, succeeded-by
+                                                    - Causal: caused-by, resulted-in, motivated-by
                                                     - Organisational: member-of, founded, led
-                                                    - Emotional: embodies, fears, admires
+                                                    - Emotional: fears, admires
                                                     
                                                     Respond with a JSON object:
                                                     {
@@ -175,11 +183,20 @@ public class MindMapExtractor {
                                                         {"source": "entity name", "target": "entity name", "type": "relationship-type", \
                                                     "confidence": "STATED|INFERRED|SPECULATED"}
                                                       ],
-                                                      "mentions": []
+                                                      "mentions": [],
+                                                      "standalone": [
+                                                        {"entity": "name", "reason": "why no relationship was found"}
+                                                      ]
                                                     }
                                                     
-                                                    Rules:
-                                                    - Only use entity names from the provided list as source and target
+                                                    CRITICAL RULES:
+                                                    - Use ONLY entity names from the provided list as source and target
+                                                    - Every entity should have at least one edge. If an entity is genuinely \
+                                                    standalone, add it to the "standalone" array with a justification
+                                                    - A typical passage with 5 entities should produce 4-8 edges
+                                                    - Create cross-type relationships: person→goal (pursues), person→concept \
+                                                    (influenced-by), activity→place (at), person→project (created-by), \
+                                                    goal→goal (requires, decomposes-into)
                                                     - Find ALL relationships supported by the text, not just obvious ones
                                                     - Prefer specific relationship types over generic ones
                                                     - Respond with valid JSON only""";
@@ -307,12 +324,12 @@ public class MindMapExtractor {
     }
 
     MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance) {
-        this(store, agentProviderInstance, (TypeRegistry) null, (EffectiveCognitiveDefaults) null);
+        this(store, chatModelInstance, (TypeRegistry) null, (EffectiveCognitiveDefaults) null);
     }
 
     MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance,
                      TypeRegistry typeRegistry) {
-        this(store, agentProviderInstance, typeRegistry, (EffectiveCognitiveDefaults) null);
+        this(store, chatModelInstance, typeRegistry, (EffectiveCognitiveDefaults) null);
     }
 
     MindMapExtractor(MindMapStore store, Instance<ChatModel> chatModelInstance,
@@ -382,7 +399,7 @@ public class MindMapExtractor {
     public ParsedExtraction parse(String conversationText, String tenantId,
                                   List<String> recentEntityNames, PrincipalId principalId) {
         if (conversationText == null || conversationText.isBlank()) {return null;}
-        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (chatModelInstance.isUnsatisfied()) {return null;}
 
         String agentId = agentIdOf(principalId);
         MindMapStore view = agentId != null
@@ -399,7 +416,7 @@ public class MindMapExtractor {
 
     public ParsedExtraction parseStructure(AnnotatedPassage annotated, String tenantId) {
         if (annotated == null || annotated.originalText().isBlank()) {return null;}
-        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (chatModelInstance.isUnsatisfied()) {return null;}
 
         String enrichedText = buildAnnotatedPrompt(annotated);
         List<String> recentEntityNames = annotated.trieMatches().stream()
@@ -415,7 +432,7 @@ public class MindMapExtractor {
     public EnrichmentResult parseEnrichment(String passageText, List<String> entityNames,
                                             String tenantId) {
         if (passageText == null || passageText.isBlank()) {return null;}
-        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (chatModelInstance.isUnsatisfied()) {return null;}
 
         var sb = new StringBuilder();
         sb.append("Text passage:\n").append(passageText).append("\n\n");
@@ -453,7 +470,7 @@ public class MindMapExtractor {
     public ParsedExtraction parseSynthesis(Map<String, List<String>> entitiesByType,
                                            String subjectName, String tenantId) {
         if (entitiesByType.isEmpty()) {return null;}
-        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (chatModelInstance.isUnsatisfied()) {return null;}
 
         var sb = new StringBuilder();
         sb.append("Subject: ").append(subjectName).append("\n\n");
@@ -485,14 +502,22 @@ public class MindMapExtractor {
     public ParsedExtraction parseEdges(String passageText, List<String> entityNames,
                                        String tenantId) {
         if (passageText == null || passageText.isBlank()) {return null;}
-        if (agentProviderInstance.isUnsatisfied()) {return null;}
+        if (chatModelInstance.isUnsatisfied()) {return null;}
         if (entityNames.isEmpty()) {return null;}
 
         var sb = new StringBuilder();
         sb.append("Text passage:\n").append(passageText).append("\n\n");
         sb.append("Entities identified in this passage:\n");
         for (String name : entityNames) {
-            sb.append("- ").append(name).append("\n");
+            sb.append("- ").append(name);
+            MindMapNode node = store.resolveNode(name, null, tenantId);
+            if (node != null && node.subgraphType() != null) {
+                sb.append(" (").append(node.subgraphType());
+                String kind = node.property("cognitiveKind").orElse(null);
+                if (kind != null) {sb.append(", ").append(kind);}
+                sb.append(")");
+            }
+            sb.append("\n");
         }
 
         List<EdgeTypeDefinition> edgeTypes = store.registeredEdgeTypes();
@@ -872,7 +897,7 @@ public class MindMapExtractor {
     public MemoryExtractionResult parseMemories(String passageText, List<String> entityNames,
                                                 String subjectName, String tenantId) {
         if (passageText == null || passageText.isBlank()) return null;
-        if (agentProviderInstance.isUnsatisfied()) return null;
+        if (chatModelInstance.isUnsatisfied()) return null;
 
         var sb = new StringBuilder();
         sb.append("Subject: ").append(subjectName).append("\n\n");
