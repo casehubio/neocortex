@@ -69,7 +69,7 @@ class MindMapExtractorAnnotatedTest {
              "relationships": [{"source": "Charles Darwin", "target": "Henslow", "type": "mentor", "confidence": "INFERRED"}],
              "mentions": []}
             """;
-        var provider = new MindMapExtractorTest.TestAgentProvider(mockResponse);
+        var provider = new MindMapExtractorTest.TestChatModel(mockResponse);
         var extractor = new MindMapExtractor(store, MindMapExtractorTest.stubInstance(provider));
 
         var annotated = new AnnotatedPassage(
@@ -113,6 +113,6 @@ class MindMapExtractorAnnotatedTest {
     private MindMapExtractor createExtractor(String cannedResponse) {
         return new MindMapExtractor(store,
                 MindMapExtractorTest.stubInstance(
-                        new MindMapExtractorTest.TestAgentProvider(cannedResponse)));
+                        new MindMapExtractorTest.TestChatModel(cannedResponse)));
     }
 }

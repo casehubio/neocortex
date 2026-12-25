@@ -9,7 +9,7 @@ class LlmQueryClassifierTest {
 
     @Test
     void parsesTextSearchResponse() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse(
             "{\"type\":\"TEXT\",\"query\":\"Italian food\"}",
             "location");
@@ -22,7 +22,7 @@ class LlmQueryClassifierTest {
 
     @Test
     void parsesCategorySearchResponse() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse(
             "{\"type\":\"CATEGORY\",\"category\":\"restaurant\",\"radius\":1000}",
             "location");
@@ -32,7 +32,7 @@ class LlmQueryClassifierTest {
 
     @Test
     void nearbyWithLocationButNoGeocodingFallsBackToTextSearch() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse(
             "{\"type\":\"NEARBY\",\"location\":\"King's Cross, London\",\"radius\":500}",
             "location");
@@ -44,7 +44,7 @@ class LlmQueryClassifierTest {
 
     @Test
     void nearbyWithoutLocationReturnsEmpty() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse(
             "{\"type\":\"NEARBY\",\"radius\":500}",
             "location");
@@ -53,21 +53,21 @@ class LlmQueryClassifierTest {
 
     @Test
     void invalidJsonReturnsEmpty() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse("not json", "location");
         assertThat(result).isEmpty();
     }
 
     @Test
     void blankResponseReturnsEmpty() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.parseResponse("", "location");
         assertThat(result).isEmpty();
     }
 
     @Test
-    void noAgentProviderReturnsEmpty() {
-        var classifier = new LlmQueryClassifier((io.casehub.platform.agent.AgentProvider) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
+    void noChatModelReturnsEmpty() {
+        var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.classify("find pizza near me", "location");
         assertThat(result).isEmpty();
     }

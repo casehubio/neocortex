@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
+import io.casehub.neocortex.generation.bioml.BiomlBlock;
 import io.casehub.neocortex.generation.bioml.BiomlCompiler;
 import io.casehub.neocortex.generation.bioml.BiomlParser;
 import io.casehub.neocortex.generation.bioml.InventoryCompiler;
@@ -46,6 +47,8 @@ class DarwinJavaPipelineTest {
     private InventoryCompiler.CompileResult inventoryResult;
     private BiomlCompiler.CompileResult bioml1Result;
     private BiomlCompiler.CompileResult bioml2Result;
+    private BiomlBlock.Personality bioml1Personality;
+    private BiomlBlock.Personality bioml2Personality;
     private InMemoryMindMapStore mindMap;
     private InMemoryMemoryStore memory;
     private int totalNodes, totalEdges, totalMemories;
@@ -72,10 +75,12 @@ class DarwinJavaPipelineTest {
         if (Files.exists(bioml1Path)) {
             var doc1 = BiomlParser.parse(Files.readString(bioml1Path));
             bioml1Result = BiomlCompiler.compile(doc1, mindMap, memory, TENANT);
+            bioml1Personality = doc1.personality();
         }
         if (Files.exists(bioml2Path)) {
             var doc2 = BiomlParser.parse(Files.readString(bioml2Path));
             bioml2Result = BiomlCompiler.compile(doc2, mindMap, memory, TENANT);
+            bioml2Personality = doc2.personality();
         }
 
         totalNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)).size();
@@ -85,10 +90,11 @@ class DarwinJavaPipelineTest {
 
         // Phase 3: Build personality profile from compiled BioML
         JsonNode personalityJson = null;
-        if (bioml2Result != null && bioml2Result.personality() != null) {
-            personalityJson = PersonalityProfileBuilder.toJson(bioml2Result.personality());
-        } else if (bioml1Result != null && bioml1Result.personality() != null) {
-            personalityJson = PersonalityProfileBuilder.toJson(bioml1Result.personality());
+        // CompileResult no longer carries the personality block (413123a59); read it from the document.
+        if (bioml2Personality != null) {
+            personalityJson = PersonalityProfileBuilder.toJson(bioml2Personality);
+        } else if (bioml1Personality != null) {
+            personalityJson = PersonalityProfileBuilder.toJson(bioml1Personality);
         }
 
         // Phase 4: Serialize to engram format
