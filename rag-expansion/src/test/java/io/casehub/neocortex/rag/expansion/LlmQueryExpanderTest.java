@@ -1,12 +1,11 @@
 package io.casehub.neocortex.rag.expansion;
 
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
-import io.casehub.platform.agent.AgentSessionInit;
-import io.casehub.platform.agent.AgentSession;
-import io.casehub.platform.agent.AgentEvent;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.response.ChatResponse;
 import io.casehub.neocortex.rag.RetrievalQuery;
-import io.smallrye.mutiny.Multi;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
@@ -23,7 +22,7 @@ class LlmQueryExpanderTest {
     @Test
     void expandCallsChatModelWithDefaultPrompt() {
         var capturedPrompt = new String[1];
-        AgentProvider mockProvider = stubAgentProvider(prompt -> {
+        ChatModel mockProvider = stubChatModel(prompt -> {
             capturedPrompt[0] = prompt;
             return "Diabetes is a chronic condition characterized by elevated blood sugar.";
         });
@@ -41,7 +40,7 @@ class LlmQueryExpanderTest {
 
     @Test
     void expandUsesCustomPromptTemplate() {
-        AgentProvider mockProvider = stubAgentProvider(prompt -> "custom response");
+        ChatModel mockProvider = stubChatModel(prompt -> "custom response");
         var expander = new LlmQueryExpander(mockProvider,
             stubConfig(Optional.of("Custom: %s")));
         var results = expander.expand(RetrievalQuery.of("test query"));
@@ -52,7 +51,7 @@ class LlmQueryExpanderTest {
 
     @Test
     void expandPreservesOriginalText() {
-        AgentProvider mockProvider = stubAgentProvider(prompt -> "hypothetical passage");
+        ChatModel mockProvider = stubChatModel(prompt -> "hypothetical passage");
         var expander = new LlmQueryExpander(mockProvider, stubConfig(Optional.empty()));
 
         var query = RetrievalQuery.of("my question");
@@ -64,14 +63,15 @@ class LlmQueryExpanderTest {
         assertThat(result.searchText()).isEqualTo("hypothetical passage");
     }
 
-    private static AgentProvider stubAgentProvider(Function<String, String> handler) {
-        return new AgentProvider() {
-            @Override public Multi<AgentEvent> invoke(AgentSessionConfig config) {
-                String response = handler.apply(config.userPrompt());
-                return Multi.createFrom().items(new AgentEvent.TextDelta(response));
-            }
-            @Override public AgentSession openSession(AgentSessionInit init) {
-                throw new UnsupportedOperationException();
+    private static ChatModel stubChatModel(Function<String, String> handler) {
+        return new ChatModel() {
+            @Override public ChatResponse doChat(ChatRequest request) {
+                String prompt = request.messages().stream()
+                    .filter(m -> m instanceof UserMessage)
+                    .map(m -> ((UserMessage) m).singleText())
+                    .reduce((first, last) -> last)
+                    .orElse("");
+                return ChatResponse.builder().aiMessage(AiMessage.from(handler.apply(prompt))).build();
             }
         };
     }
@@ -79,7 +79,7 @@ class LlmQueryExpanderTest {
     @Test
     void expandReturnsMultipleHypotheticals() {
         var callCount = new AtomicInteger();
-        AgentProvider provider = stubAgentProvider(prompt -> "hypothetical " + callCount.incrementAndGet());
+        ChatModel provider = stubChatModel(prompt -> "hypothetical " + callCount.incrementAndGet());
         var expander = new LlmQueryExpander(provider, stubConfig(Optional.empty(), 3));
         var result = expander.expand(RetrievalQuery.of("test query"));
 
@@ -94,7 +94,7 @@ class LlmQueryExpanderTest {
 
     @Test
     void expandDefaultCountIsOne() {
-        AgentProvider provider = stubAgentProvider(prompt -> "single hypothetical");
+        ChatModel provider = stubChatModel(prompt -> "single hypothetical");
         var expander = new LlmQueryExpander(provider, stubConfig(Optional.empty(), 1));
         var result = expander.expand(RetrievalQuery.of("test"));
 
@@ -108,7 +108,7 @@ class LlmQueryExpanderTest {
         var allStarted = new CountDownLatch(n);
         var proceed = new CountDownLatch(1);
 
-        AgentProvider provider = stubAgentProvider(prompt -> {
+        ChatModel provider = stubChatModel(prompt -> {
             allStarted.countDown();
             try {
                 proceed.await(5, TimeUnit.SECONDS);

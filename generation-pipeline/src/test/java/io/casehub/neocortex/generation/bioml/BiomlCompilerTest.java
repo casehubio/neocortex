@@ -392,7 +392,7 @@ class BiomlCompilerTest {
     }
 
     @Test
-    void compileReturnsPersonalityFromDocument() {
+    void documentCarriesParsedPersonality() {
         String bioml = """
                        @bioml
                          version: 1
@@ -413,10 +413,10 @@ class BiomlCompilerTest {
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
 
-        assertNotNull(result.personality(), "Personality should be returned in CompileResult");
-        assertEquals("introvert", result.personality().disposition().get("socialOrient"));
-        assertEquals(65, result.personality().facets().get("anxiousness"));
-        assertEquals("secure-anxious", result.personality().attachment().get("style"));
+        assertNotNull(doc.personality(), "Personality should be parsed from the document");
+        assertEquals("introvert", doc.personality().disposition().get("socialOrient"));
+        assertEquals(65, doc.personality().facets().get("anxiousness"));
+        assertEquals("secure-anxious", doc.personality().attachment().get("style"));
     }
 
     @Test
@@ -440,7 +440,7 @@ class BiomlCompilerTest {
                        """;
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
-        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+        var profileJson = PersonalityProfileBuilder.toJson(doc.personality());
 
         assertNotNull(profileJson);
         assertEquals("introvert", profileJson.path("disposition").path("socialOrient").asText());
@@ -464,7 +464,7 @@ class BiomlCompilerTest {
                        """;
         var doc = BiomlParser.parse(bioml);
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
-        var profileJson = PersonalityProfileBuilder.toJson(result.personality());
+        var profileJson = PersonalityProfileBuilder.toJson(doc.personality());
 
         var caps = new io.casehub.neocortex.caps.testing.InMemoryCapsEngine();
         var registry = new io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry();

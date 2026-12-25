@@ -7,6 +7,7 @@ import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.platform.agent.AgentProvider;
 import io.casehub.platform.agent.claude.ClaudeAgentClient;
 import io.casehub.platform.agent.claude.ClaudeAgentProperties;
@@ -153,7 +154,7 @@ class DarwinGenerationTest {
             @Override public io.smallrye.mutiny.Multi<io.casehub.platform.agent.AgentEvent> invoke(io.casehub.platform.agent.AgentSessionConfig config) { return backend.invoke(config); }
             @Override public io.casehub.platform.agent.AgentSession openSession(io.casehub.platform.agent.AgentSessionInit init) { return backend.openSession(init); }
         };
-        Instance<AgentProvider> agentInstance = satisfiedInstance(provider);
+        Instance<ChatModel> agentInstance = satisfiedInstance(new AgentProviderChatModel(provider));
         return new MindMapExtractor(store, agentInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
     }

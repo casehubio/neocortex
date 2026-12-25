@@ -1,5 +1,6 @@
 package io.casehub.neocortex.generation.bioml;
 
+import io.casehub.neocortex.generation.AgentProviderChatModel;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
@@ -57,7 +58,7 @@ class DarwinBiomlSpikeTest {
         System.out.printf("Relationship edges: %d%n", inventoryResult.edges());
 
         // Phase 2: LLM generates cognitive content for a specific period
-        var generator = new BiomlGenerator(provider);
+        var generator = new BiomlGenerator(new AgentProviderChatModel(provider));
         String bioml = generator.generateBioml(inventory,
                                                "Beagle South America (1832-1835)");
         assumeTrue(bioml != null && !bioml.isBlank(), "LLM returned empty");

@@ -67,8 +67,8 @@ class InspectionFindingTest {
     }
 
     @Test
-    void allEightFindingCategoriesExist() {
-        assertThat(FindingCategory.values()).hasSize(8);
+    void allFindingCategoriesExist() {
+        assertThat(FindingCategory.values()).hasSize(12);
         assertThat(FindingCategory.valueOf("ORPHANED_NODE")).isNotNull();
         assertThat(FindingCategory.valueOf("NOISE_NODE")).isNotNull();
         assertThat(FindingCategory.valueOf("KNOWLEDGE_GAP")).isNotNull();
@@ -77,5 +77,9 @@ class InspectionFindingTest {
         assertThat(FindingCategory.valueOf("CONFIDENCE_CLUSTERING")).isNotNull();
         assertThat(FindingCategory.valueOf("MISSING_REFERENCE")).isNotNull();
         assertThat(FindingCategory.valueOf("STRUCTURAL_ANOMALY")).isNotNull();
+        assertThat(FindingCategory.valueOf("THIN_INNER_LIFE")).isNotNull();
+        assertThat(FindingCategory.valueOf("MISSING_AFFECT")).isNotNull();
+        assertThat(FindingCategory.valueOf("PERIOD_SKEW")).isNotNull();
+        assertThat(FindingCategory.valueOf("COGNITIVE_TYPE_GAP")).isNotNull();
     }
 }

@@ -8,6 +8,7 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.platform.agent.AgentEvent;
 import io.casehub.platform.agent.AgentProvider;
 import io.casehub.platform.agent.AgentSession;
@@ -105,18 +106,19 @@ class ExtractionParityTest {
         var registry = new CognitiveDefaultsRegistry();
 
         @SuppressWarnings("unchecked")
-        Instance<AgentProvider> providerInstance = new Instance<>() {
-            @Override public AgentProvider get() { return provider; }
+        ChatModel chatModel = new AgentProviderChatModel(provider);
+        Instance<ChatModel> providerInstance = new Instance<>() {
+            @Override public ChatModel get() { return chatModel; }
             @Override public boolean isUnsatisfied() { return false; }
             @Override public boolean isResolvable() { return true; }
             @Override public boolean isAmbiguous() { return false; }
-            @Override public void destroy(AgentProvider i) {}
-            @Override public Instance.Handle<AgentProvider> getHandle() { return null; }
-            @Override public Iterable<Instance.Handle<AgentProvider>> handles() { return null; }
-            @Override public Instance<AgentProvider> select(java.lang.annotation.Annotation... q) { return this; }
-            @Override public <U extends AgentProvider> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { return null; }
-            @Override public <U extends AgentProvider> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { return null; }
-            @Override public java.util.Iterator<AgentProvider> iterator() { return List.of(provider).iterator(); }
+            @Override public void destroy(ChatModel i) {}
+            @Override public Instance.Handle<ChatModel> getHandle() { return null; }
+            @Override public Iterable<Instance.Handle<ChatModel>> handles() { return null; }
+            @Override public Instance<ChatModel> select(java.lang.annotation.Annotation... q) { return this; }
+            @Override public <U extends ChatModel> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { return null; }
+            @Override public <U extends ChatModel> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { return null; }
+            @Override public java.util.Iterator<ChatModel> iterator() { return List.of(chatModel).iterator(); }
         };
 
         var extractor = new MindMapExtractor(mindMap, providerInstance,

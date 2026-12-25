@@ -15,7 +15,14 @@ import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhas
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
-import io.casehub.platform.agent.AgentProvider;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.response.ChatResponse;
+import io.casehub.platform.agent.AgentEvent;
+import io.casehub.platform.agent.AgentSessionConfig;
 import io.casehub.platform.agent.claude.ClaudeAgentClient;
 import io.casehub.platform.agent.claude.ClaudeAgentProperties;
 import io.casehub.platform.agent.claude.ClaudeAgentProvider;
@@ -35,6 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static io.casehub.neocortex.memory.seeding.engram.EngramImporterTest.PRINCIPAL;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -273,13 +281,28 @@ class DarwinFullGestationTest {
                 "ANTHROPIC_VERTEX_REGION", System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
         var client = new ClaudeAgentClient(props, env);
         var backend = new ClaudeAgentProvider(client);
-        AgentProvider provider = new AgentProvider() {
-            @Override public io.smallrye.mutiny.Multi<io.casehub.platform.agent.AgentEvent> invoke(
-                    io.casehub.platform.agent.AgentSessionConfig config) { return backend.invoke(config); }
-            @Override public io.casehub.platform.agent.AgentSession openSession(
-                    io.casehub.platform.agent.AgentSessionInit init) { return backend.openSession(init); }
+        // Adapt the Vertex-backed AgentProvider to the ChatModel that MindMapExtractor now takes.
+        ChatModel chatModel = new ChatModel() {
+            @Override public ChatResponse doChat(ChatRequest request) {
+                String system = request.messages().stream()
+                        .filter(m -> m instanceof SystemMessage)
+                        .map(m -> ((SystemMessage) m).text())
+                        .collect(Collectors.joining("\n"));
+                String user = request.messages().stream()
+                        .filter(m -> m instanceof UserMessage)
+                        .map(m -> ((UserMessage) m).singleText())
+                        .collect(Collectors.joining("\n"));
+                String text = backend.invoke(AgentSessionConfig.of(system, user))
+                        .collect().asList()
+                        .await().atMost(Duration.ofMinutes(2))
+                        .stream()
+                        .filter(AgentEvent.TextDelta.class::isInstance)
+                        .map(e -> ((AgentEvent.TextDelta) e).text())
+                        .collect(Collectors.joining());
+                return ChatResponse.builder().aiMessage(AiMessage.from(text)).build();
+            }
         };
-        Instance<AgentProvider> agentInstance = satisfiedInstance(provider);
+        Instance<ChatModel> agentInstance = satisfiedInstance(chatModel);
         return new MindMapExtractor(store, agentInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
     }
