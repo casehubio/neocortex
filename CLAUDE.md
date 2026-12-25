@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality)
+**This repo:** Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality), biographical pipeline (Inventory/Authoring/Extraction/Gestation/Assembly)
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -95,6 +95,10 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Entity tokenisation pipeline | `docs/guides/consumer-guide.md` | §Inline Entity Tokenisation |
 | Knowledge lifecycle | `docs/guides/consumer-guide.md` | §Knowledge Lifecycle |
 | Corpus management & web capture | `docs/guides/consumer-guide.md` | §Web Capture Pipeline |
+| Biographical pipeline — five stages (Inventory/Authoring/Extraction/Gestation/Assembly) | `biographies/docs/quickstart.md` | §Five Pipeline Stages |
+| Extraction methodology (checklist, NLP baseline, enrichment phases) | `biographies/docs/cognitive-extraction-methodology.md` | — |
+| Biography authoring (three-agent quality pipeline, richness dimensions) | `biographies/docs/biography-authoring.md` | — |
+| Biographical pipeline module (`GenerationPipeline`, `BiomlGenerator`) | `docs/guides/contributor-guide.md` | §Biographical Pipeline Module |
 
 ---
 
@@ -112,13 +116,14 @@ mvn test -pl api                          # single module
 
 ---
 
-## Five Capability Areas
+## Six Capability Areas
 
 1. **Neural Text Inference** (`inference-*`) — ONNX inference for NLI, classification, SPLADE, cross-encoder. Shared with Hortora.
 2. **RAG Integration** (`rag-*`) — LangChain4j RAG pipeline with hybrid dense+sparse+BM25 search via RRF fusion.
 3. **CBR Memory** (`memory-*`) — Agent memory SPI + all backends (in-memory, JPA, SQLite, Mem0, Graphiti) + CBR record store.
 4. **MindMap** (`mindmap-*`) — Structural knowledge graph SPI for cognitive subsystem integration.
 5. **Cognition** (`cognition-api`, `cognition`) — Single-agent cognitive stack (CARMA appraisal, BDI, mood, drives, personality).
+6. **Biographical Pipeline** (`generation-pipeline`, `biographies/`) — Five-stage pipeline: Inventory (catalog), Authoring (write prose), Extraction (structured data), Gestation (consolidation), Assembly (serialize). "Generation" must not be used as a stage name (#1460).
 
 
 ---

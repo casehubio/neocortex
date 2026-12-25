@@ -27,6 +27,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
+/**
+ * Performs the <b>Extraction</b> stage of the five-stage pipeline
+ * (Inventory → Authoring → Extraction → Gestation → Assembly):
+ * LLM produces structured data (entities, edges, memories) from authored passages.
+ *
+ * <p>The class name predates the agreed terminology. "Generation" must not be used
+ * as a stage name — it is ambiguous between Authoring and Extraction. See #1460.
+ */
 public class GenerationPipeline {
 
     private static final Logger LOG = Logger.getLogger(

@@ -6,6 +6,14 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import dev.langchain4j.model.chat.ChatModel;
 
+/**
+ * Performs the <b>Authoring</b> stage of the five-stage pipeline
+ * (Inventory → Authoring → Extraction → Gestation → Assembly):
+ * LLM writes biography prose (BioML documents) guided by the entity inventory.
+ *
+ * <p>The class name uses "Generator" but the stage is Authoring, not "generation."
+ * See #1460 for terminology alignment.
+ */
 public class BiomlGenerator {
 
     static final String BIOML_SYSTEM_PROMPT = """

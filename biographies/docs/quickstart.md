@@ -1,6 +1,8 @@
 # Biography Corpus Quickstart
 
-End-to-end guide: from "I have a subject" to "I have an engram."
+**Pipeline stages: all five** — Inventory, Authoring, Extraction, Gestation, Assembly.
+
+End-to-end guide: from "I have a subject" to "I have an engram." This document covers the full five-stage pipeline.
 
 ## Prerequisites
 
@@ -8,19 +10,31 @@ End-to-end guide: from "I have a subject" to "I have an engram."
 - Anthropic API credentials (direct or Vertex AI)
 - spaCy model: `python3 -m spacy download en_core_web_lg`
 
+## Five Pipeline Stages
+
+| Stage | Verb | What happens | Input → Output |
+|-------|------|-------------|----------------|
+| **Inventory** | Catalog | LLM produces exhaustive entity catalog | Source material → entity inventory |
+| **Authoring** | Write | LLM writes biography prose guided by inventory | Inventory + sources → biography.md → passages |
+| **Extraction** | Extract | LLM produces structured data from passages | Passages → entities, edges, memories |
+| **Gestation** | Mature | Consolidation phases enrich and repair | Engram → connectome |
+| **Assembly** | Package | Serialize, validate, deduplicate | Stores → engram.json |
+
+> **Note:** "Generation" must not be used as a stage name — it is ambiguous between Authoring and Extraction.
+
 ## The Process
 
 ```
-1. Author writes biography + omissions manifest
-2. Adversary reviews (blind scan → manifest challenge)
-3. Judge scores gaps and decides inclusions
-4. Author incorporates INCLUDE items
-5. Second adversarial pass (quality gate)
-6. Pipeline extraction (automated)
+1. Author writes biography + omissions manifest       (Authoring stage)
+2. Adversary reviews (blind scan → manifest challenge) (Authoring stage)
+3. Judge scores gaps and decides inclusions             (Authoring stage)
+4. Author incorporates INCLUDE items                    (Authoring stage)
+5. Second adversarial pass (quality gate)               (Authoring stage)
+6. Pipeline extraction (automated)                      (Extraction + Gestation + Assembly stages)
 ```
 
-Steps 1–5 follow `biography-authoring.md` §0.7.
-Step 6 follows `cognitive-extraction-methodology.md`.
+Steps 1–5 follow `biography-authoring.md` §0.7 (Authoring stage).
+Step 6 follows `cognitive-extraction-methodology.md` (Extraction stage), then Gestation and Assembly.
 
 ## Step-by-Step
 

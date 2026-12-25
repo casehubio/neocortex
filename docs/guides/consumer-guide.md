@@ -145,6 +145,8 @@ Five related capabilities in one repo:
 | **Psyche** | The complete runtime synthetic agent — personality, memories, knowledge, drives, mood, goals |
 | **Cerebrum** | The structural substrate within the psyche — the knowledge graph wiring |
 
+**Biographical pipeline stages:** Inventory → Authoring → Extraction → Gestation → Assembly. "Generation" must not be used as a stage name — it is ambiguous between Authoring and Extraction (#1460). `GenerationPipeline` performs the Extraction stage; `BiomlGenerator` performs the Authoring stage. See `biographies/docs/quickstart.md` for the full pipeline.
+
 ### Two kinds of character: emergent and briefed
 
 There are two kinds of character in neocortex. Pick one per agent and keep them apart.

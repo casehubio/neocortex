@@ -1,8 +1,12 @@
 # Cognitive Extraction Methodology
 
+**Pipeline stage: Extraction** — LLM produces structured data (entities, edges, memories) from authored passages.
+
 A prescriptive, checklist-driven methodology for extracting a complete cognitive model from biographical source material. This document defines the process — what to do, in what order, with what checklist. It is designed to be executable by a subagent with no prior context.
 
 **Companion document:** `cognitive-model-reference.md` — defines the model types and values referenced here.
+
+**Pipeline context:** This document covers the **Extraction** stage of the five-stage pipeline (Inventory → Authoring → **Extraction** → Gestation → Assembly). It also references Phase 0 (NLP baseline) which runs before Extraction, and Phases 2–3 (cognitive enrichment) which run after structural extraction. For the Authoring stage, see `biography-authoring.md`. For the full pipeline, see `quickstart.md`.
 
 ---
 

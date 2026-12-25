@@ -1,8 +1,12 @@
 # Biography Source Authoring
 
+**Pipeline stage: Authoring** — LLM writes biography prose guided by the entity inventory.
+
 Prescriptive guidance for authoring biography source documents for the cognitive extraction pipeline. This document defines the three-agent authoring quality pipeline: Author, Adversary, and Judge.
 
-**Companion document:** `cognitive-extraction-methodology.md` — defines the extraction process that consumes these biographies.
+**Companion document:** `cognitive-extraction-methodology.md` — defines the Extraction stage that consumes these biographies.
+
+**Pipeline context:** This document covers the **Authoring** stage of the five-stage pipeline (Inventory → **Authoring** → Extraction → Gestation → Assembly). The Authoring stage produces the biography source text that the Extraction stage processes into structured data. For the Inventory stage, see the entity catalog step in `quickstart.md`. For the full pipeline, see `quickstart.md`.
 
 ---
 

@@ -41,6 +41,14 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
+/**
+ * Real-time LLM-driven entity and relationship extraction from conversation text.
+ *
+ * <p>This is <b>not</b> the biographical pipeline's Extraction stage (see
+ * {@code GenerationPipeline}). This class handles live conversation extraction
+ * into the MindMap knowledge graph. The biographical Extraction stage uses its
+ * own Python scripts ({@code extract_structure.py}, {@code enrich_entity.py}).
+ */
 @Singleton
 public class MindMapExtractor {
 

@@ -125,6 +125,15 @@
 | `social-inference/` | `casehub-neocortex-social-inference` | Pure Java | Observer-relative Bayesian inference over hidden roles for social-deduction play; no CDI, no LLM |
 | `memory-seeding/` | `casehub-neocortex-memory-seeding` | JVM library | Backstory seeding (catalogue-driven formative experiences); packages `biography` (profile import), `engram` (`EngramImporter`, import quality gate), `synthetic` (`CognitiveGraphGenerator`: graph from a disposition profile) |
 
+### Biographical Pipeline Module
+
+The biographical pipeline has five stages: **Inventory** (catalog entities), **Authoring** (write biography prose), **Extraction** (produce structured data from passages), **Gestation** (consolidation enriches and repairs), **Assembly** (serialize, validate, deduplicate). "Generation" must not be used as a stage name — it is ambiguous between Authoring and Extraction (#1460).
+
+| Module | artifactId | Type | Purpose |
+|--------|-----------|------|---------|
+| `generation-pipeline/` | `casehub-neocortex-generation-pipeline` | JVM library | `GenerationPipeline` (performs the **Extraction** stage — LLM produces structured data from passages), `BiomlGenerator` (performs the **Authoring** stage — LLM writes BioML biography prose guided by the entity inventory), `GenerationConfig`. The module name predates the agreed terminology |
+| `biographies/` | — | Python scripts + docs | Python extraction scripts (`extract_structure.py`, `enrich_entity.py`, `assemble_corpus.py`, `run_pipeline.sh`), biography source material, extraction methodology docs. See `biographies/docs/quickstart.md` for the full pipeline |
+
 ### Examples and Evaluation
 
 | Module | Type | Purpose |

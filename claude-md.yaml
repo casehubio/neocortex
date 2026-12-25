@@ -1,5 +1,5 @@
 name: casehub-neocortex
-description: "Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality)"
+description: "Neural inference, RAG, CBR case reasoning, agent memory (5 backends), knowledge graph, cognitive pipeline (CARMA appraisal, BDI, CAPS personality), biographical pipeline (Inventory/Authoring/Extraction/Gestation/Assembly)"
 stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3, LangChain4j 1.14.1, ONNX Runtime JVM
 github: casehubio/neocortex
 work_tracking: true
@@ -85,6 +85,18 @@ documentation_index:
 - topic: Corpus management & web capture
   document: docs/guides/consumer-guide.md
   section: §Web Capture Pipeline
+- topic: "Biographical pipeline — five stages (Inventory/Authoring/Extraction/Gestation/Assembly)"
+  document: biographies/docs/quickstart.md
+  section: §Five Pipeline Stages
+- topic: Extraction methodology (checklist, NLP baseline, enrichment phases)
+  document: biographies/docs/cognitive-extraction-methodology.md
+  section: —
+- topic: Biography authoring (three-agent quality pipeline, richness dimensions)
+  document: biographies/docs/biography-authoring.md
+  section: —
+- topic: "Biographical pipeline module (GenerationPipeline, BiomlGenerator)"
+  document: docs/guides/contributor-guide.md
+  section: §Biographical Pipeline Module
 build:
   commands:
   - 'mvn clean install                        # build all modules'
@@ -93,7 +105,7 @@ build:
   notes:
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
 repo_sections:
-- title: Five Capability Areas
+- title: Six Capability Areas
   content: '1. **Neural Text Inference** (`inference-*`) — ONNX inference for NLI, classification, SPLADE, cross-encoder.
     Shared with Hortora.
 
@@ -105,6 +117,8 @@ repo_sections:
     4. **MindMap** (`mindmap-*`) — Structural knowledge graph SPI for cognitive subsystem integration.
 
     5. **Cognition** (`cognition-api`, `cognition`) — Single-agent cognitive stack (CARMA appraisal, BDI, mood, drives, personality).
+
+    6. **Biographical Pipeline** (`generation-pipeline`, `biographies/`) — Five-stage pipeline: Inventory (catalog), Authoring (write prose), Extraction (structured data), Gestation (consolidation), Assembly (serialize). "Generation" must not be used as a stage name (#1460).
 
     '
 - title: Generator-First Annotation Hygiene
