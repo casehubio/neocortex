@@ -1,5 +1,7 @@
 package io.casehub.neocortex.generation;
 
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
@@ -7,10 +9,7 @@ import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.claude.ClaudeAgentClient;
-import io.casehub.platform.agent.claude.ClaudeAgentProperties;
-import io.casehub.platform.agent.claude.ClaudeAgentProvider;
+import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,9 +18,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.io.IOException;
-import java.time.Duration;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -135,26 +131,13 @@ class DarwinGenerationTest {
 
     private MindMapExtractor createExtractorOrSkip(
             InMemoryMindMapStore store) {
-        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
-        if (projectId == null || projectId.isBlank()) return null;
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) return null;
 
-        var props = new ClaudeAgentProperties() {
-            @Override public Optional<String> binaryPath() { return Optional.empty(); }
-            @Override public Duration defaultTimeout() { return Duration.ofMinutes(5); }
-            @Override public int maxConcurrentSessions() { return 10; }
-        };
-        var env = Map.of(
-                "CLAUDE_CODE_USE_VERTEX", "1",
-                "ANTHROPIC_VERTEX_PROJECT_ID", projectId,
-                "ANTHROPIC_VERTEX_REGION", System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
-        var client = new ClaudeAgentClient(props, env);
-        var backend = new ClaudeAgentProvider(client);
-        AgentProvider provider = new AgentProvider() {
-            @Override public io.smallrye.mutiny.Multi<io.casehub.platform.agent.AgentEvent> invoke(io.casehub.platform.agent.AgentSessionConfig config) { return backend.invoke(config); }
-            @Override public io.casehub.platform.agent.AgentSession openSession(io.casehub.platform.agent.AgentSessionInit init) { return backend.openSession(init); }
-        };
-        Instance<AgentProvider> agentInstance = satisfiedInstance(provider);
-        return new MindMapExtractor(store, agentInstance,
+        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
+        ChatModel chatModel = new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        Instance<ChatModel> chatModelInstance = satisfiedInstance(chatModel);
+        return new MindMapExtractor(store, chatModelInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
     }
 

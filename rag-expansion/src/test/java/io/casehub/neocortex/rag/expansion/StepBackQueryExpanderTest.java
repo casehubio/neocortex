@@ -1,11 +1,10 @@
 package io.casehub.neocortex.rag.expansion;
 
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSessionConfig;
-import io.casehub.platform.agent.AgentSessionInit;
-import io.casehub.platform.agent.AgentSession;
-import io.casehub.platform.agent.AgentEvent;
-import io.smallrye.mutiny.Multi;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.response.ChatResponse;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +17,7 @@ class StepBackQueryExpanderTest {
 
     @Test
     void expandReturnsOriginalAndAbstract() {
-        AgentProvider provider = stubAgentProvider(prompt -> "What are NSAIDs?");
+        ChatModel provider = stubChatModel(prompt -> "What are NSAIDs?");
         var expander = new StepBackQueryExpander(provider, stubConfig(Optional.empty()));
         var result = expander.expand(RetrievalQuery.of("side effects of ibuprofen for liver patients"));
 
@@ -31,7 +30,7 @@ class StepBackQueryExpanderTest {
     @Test
     void expandUsesDefaultPromptTemplate() {
         var capturedPrompt = new String[1];
-        AgentProvider provider = stubAgentProvider(prompt -> {
+        ChatModel provider = stubChatModel(prompt -> {
             capturedPrompt[0] = prompt;
             return "abstract question";
         });
@@ -43,7 +42,7 @@ class StepBackQueryExpanderTest {
 
     @Test
     void expandUsesCustomPromptTemplate() {
-        AgentProvider provider = stubAgentProvider(prompt -> "custom abstract");
+        ChatModel provider = stubChatModel(prompt -> "custom abstract");
         var expander = new StepBackQueryExpander(provider,
             stubConfig(Optional.of("Step back from: %s")));
         var result = expander.expand(RetrievalQuery.of("specific question"));
@@ -54,7 +53,7 @@ class StepBackQueryExpanderTest {
 
     @Test
     void expandPreservesOriginalExpansion() {
-        AgentProvider provider = stubAgentProvider(prompt -> "abstract");
+        ChatModel provider = stubChatModel(prompt -> "abstract");
         var expander = new StepBackQueryExpander(provider, stubConfig(Optional.empty()));
         var query = new RetrievalQuery("original", "prior expansion", java.util.Map.of());
         var result = expander.expand(query);
@@ -64,14 +63,15 @@ class StepBackQueryExpanderTest {
         assertThat(result.get(1).text()).isEqualTo("abstract");
     }
 
-    private static AgentProvider stubAgentProvider(Function<String, String> handler) {
-        return new AgentProvider() {
-            @Override public Multi<AgentEvent> invoke(AgentSessionConfig config) {
-                String response = handler.apply(config.userPrompt());
-                return Multi.createFrom().items(new AgentEvent.TextDelta(response));
-            }
-            @Override public AgentSession openSession(AgentSessionInit init) {
-                throw new UnsupportedOperationException();
+    private static ChatModel stubChatModel(Function<String, String> handler) {
+        return new ChatModel() {
+            @Override public ChatResponse doChat(ChatRequest request) {
+                String userText = request.messages().stream()
+                        .filter(m -> m instanceof UserMessage)
+                        .map(m -> ((UserMessage) m).singleText())
+                        .findFirst().orElse("");
+                String response = handler.apply(userText);
+                return ChatResponse.builder().aiMessage(AiMessage.from(response)).build();
             }
         };
     }

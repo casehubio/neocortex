@@ -15,10 +15,9 @@ import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhas
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.claude.ClaudeAgentClient;
-import io.casehub.platform.agent.claude.ClaudeAgentProperties;
-import io.casehub.platform.agent.claude.ClaudeAgentProvider;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.chat.ChatModel;
+import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Nested;
@@ -29,11 +28,8 @@ import org.junit.jupiter.api.TestInstance;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import static io.casehub.neocortex.memory.seeding.engram.EngramImporterTest.PRINCIPAL;
@@ -78,8 +74,8 @@ class DarwinFullGestationTest {
         var engramPath = resolveEngramPath();
         assumeTrue(Files.exists(engramPath), "Darwin engram not found at " + engramPath);
 
-        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
-        assumeTrue(projectId != null && !projectId.isBlank(), "ANTHROPIC_VERTEX_PROJECT_ID not set");
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        assumeTrue(apiKey != null && !apiKey.isBlank(), "ANTHROPIC_API_KEY not set");
 
         mindMap = new InMemoryMindMapStore();
         memory = new InMemoryMemoryStore(PRINCIPAL);
@@ -106,7 +102,7 @@ class DarwinFullGestationTest {
         }
 
         // LLM-backed extractor
-        var extractor = createExtractor(mindMap, projectId);
+        var extractor = createExtractor(mindMap, apiKey);
 
         // Consolidation — full pipeline including LLM phases
         var accessFrequency = InceptionConsolidationFactory.accessFrequency(mindMap);
@@ -261,26 +257,11 @@ class DarwinFullGestationTest {
     // LLM provider wiring
     // ===========================
 
-    static MindMapExtractor createExtractor(InMemoryMindMapStore store, String projectId) {
-        var props = new ClaudeAgentProperties() {
-            @Override public Optional<String> binaryPath() { return Optional.empty(); }
-            @Override public Duration defaultTimeout() { return Duration.ofMinutes(5); }
-            @Override public int maxConcurrentSessions() { return 10; }
-        };
-        var env = Map.of(
-                "CLAUDE_CODE_USE_VERTEX", "1",
-                "ANTHROPIC_VERTEX_PROJECT_ID", projectId,
-                "ANTHROPIC_VERTEX_REGION", System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
-        var client = new ClaudeAgentClient(props, env);
-        var backend = new ClaudeAgentProvider(client);
-        AgentProvider provider = new AgentProvider() {
-            @Override public io.smallrye.mutiny.Multi<io.casehub.platform.agent.AgentEvent> invoke(
-                    io.casehub.platform.agent.AgentSessionConfig config) { return backend.invoke(config); }
-            @Override public io.casehub.platform.agent.AgentSession openSession(
-                    io.casehub.platform.agent.AgentSessionInit init) { return backend.openSession(init); }
-        };
-        Instance<AgentProvider> agentInstance = satisfiedInstance(provider);
-        return new MindMapExtractor(store, agentInstance,
+    static MindMapExtractor createExtractor(InMemoryMindMapStore store, String apiKey) {
+        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
+        ChatModel chatModel = new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        Instance<ChatModel> chatModelInstance = satisfiedInstance(chatModel);
+        return new MindMapExtractor(store, chatModelInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
     }
 

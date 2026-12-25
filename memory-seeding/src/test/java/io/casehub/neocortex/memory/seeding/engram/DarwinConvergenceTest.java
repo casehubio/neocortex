@@ -35,8 +35,8 @@ class DarwinConvergenceTest {
         var engramPath = DarwinGestationTest.resolveEngramPath();
         assumeTrue(Files.exists(engramPath), "Darwin engram not found");
 
-        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
-        assumeTrue(projectId != null && !projectId.isBlank(), "ANTHROPIC_VERTEX_PROJECT_ID not set");
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        assumeTrue(apiKey != null && !apiKey.isBlank(), "ANTHROPIC_API_KEY not set");
 
         var cycleMutations = new ArrayList<Integer>();
 
@@ -55,7 +55,7 @@ class DarwinConvergenceTest {
             System.out.printf("=== Convergence cycle %d/%d ===%n", cycle + 1, CYCLES);
 
             initCaps(caps, registry);
-            var extractor = DarwinFullGestationTest.createExtractor(mindMap, projectId);
+            var extractor = DarwinFullGestationTest.createExtractor(mindMap, apiKey);
             var phases    = wireGestationPhases(mindMap, memory, caps, registry, extractor);
 
             int totalStructural = 0;

@@ -1,21 +1,20 @@
 package io.casehub.neocortex.mindmap.intelligence;
 
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.response.ChatResponse;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
-import io.casehub.platform.api.identity.PrincipalId;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSession;
-import io.casehub.platform.agent.AgentSessionConfig;
-import io.casehub.platform.agent.AgentSessionInit;
-import io.smallrye.mutiny.Multi;
+import io.casehub.platform.api.identity.PrincipalId;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -119,13 +118,13 @@ class MindMapExtractorTest {
                 {"name": "Alice", "type": "PERSON", "properties": {"mood": "excited"}, "confidence": "INFERRED"}
             ], "relationships": [], "contradictions": []}
             """;
-        var agent = new TestAgentProvider(response);
-        var extractor = new MindMapExtractor(store, stubInstance(agent));
+        var model = new TestChatModel(response);
+        var extractor = new MindMapExtractor(store, stubInstance(model));
 
         extractor.extract("She seemed really excited", TENANT, List.of("Alice", "Acme"));
 
-        assertThat(agent.lastUserPrompt).contains("Alice");
-        assertThat(agent.lastUserPrompt).contains("Acme");
+        assertThat(model.lastUserPrompt).contains("Alice");
+        assertThat(model.lastUserPrompt).contains("Acme");
     }
 
     @Test
@@ -138,16 +137,8 @@ class MindMapExtractorTest {
     }
 
     @Test
-    void noOpAgentProviderReturnsEmpty() {
-        var noOp = new AgentProvider() {
-            @Override public Multi<AgentEvent> invoke(AgentSessionConfig config) {
-                return Multi.createFrom().empty();
-            }
-            @Override public AgentSession openSession(AgentSessionInit init) {
-                throw new UnsupportedOperationException();
-            }
-        };
-        var extractor = new MindMapExtractor(store, stubInstance(noOp));
+    void noOpChatModelReturnsEmpty() {
+        var extractor = createExtractor("");
 
         ExtractionResult result = extractor.extract("Hello world", TENANT);
 
@@ -226,13 +217,13 @@ class MindMapExtractorTest {
         String response = """
             {"entities": [], "relationships": [], "contradictions": []}
             """;
-        var agent = new TestAgentProvider(response);
-        var extractor = new MindMapExtractor(store, stubInstance(agent));
+        var model = new TestChatModel(response);
+        var extractor = new MindMapExtractor(store, stubInstance(model));
 
         extractor.extract("Alice mentioned her project", TENANT, List.of("Alice"));
 
-        assertThat(agent.lastUserPrompt).contains("Alice");
-        assertThat(agent.lastUserPrompt).contains("works-at");
+        assertThat(model.lastUserPrompt).contains("Alice");
+        assertThat(model.lastUserPrompt).contains("works-at");
     }
 
     @Test
@@ -288,18 +279,18 @@ class MindMapExtractorTest {
                 .withProperties(Map.of("agent-id", "ava")), TENANT);
         store.addNode(io.casehub.neocortex.mindmap.NodeInput.of("Alice of the manor", people)
                 .withProperties(Map.of("visibility", "public")), TENANT);
-        var agent = new TestAgentProvider("{\"entities\": [], \"relationships\": [], \"contradictions\": []}");
-        var extractor = new MindMapExtractor(store, stubInstance(agent));
+        var model = new TestChatModel("{\"entities\": [], \"relationships\": [], \"contradictions\": []}");
+        var extractor = new MindMapExtractor(store, stubInstance(model));
 
         extractor.parse("Alice is here", TENANT, List.of("Alice forged the will"),
                         io.casehub.platform.api.identity.PrincipalId.agent("ava"));
 
-        assertThat(agent.lastUserPrompt).contains("Alice the gardener").contains("Alice of the manor")
+        assertThat(model.lastUserPrompt).contains("Alice the gardener").contains("Alice of the manor")
                 .doesNotContain("- Alice forged the will").doesNotContain("hiding place").doesNotContain("nobody's note");
 
         // a host or tenant-level caller (no agent) still gets the tenant-wide context
         extractor.parse("Alice is here", TENANT, List.of());
-        assertThat(agent.lastUserPrompt).contains("Alice forged the will");
+        assertThat(model.lastUserPrompt).contains("Alice forged the will");
     }
 
     @Test
@@ -549,47 +540,43 @@ class MindMapExtractorTest {
     // --- Test helpers ---
 
     private MindMapExtractor createExtractor(String cannedResponse) {
-        return new MindMapExtractor(store, stubInstance(new TestAgentProvider(cannedResponse)));
+        return new MindMapExtractor(store, stubInstance(new TestChatModel(cannedResponse)));
     }
 
-    static Instance<AgentProvider> stubInstance(AgentProvider provider) {
+    static Instance<ChatModel> stubInstance(ChatModel model) {
         return new Instance<>() {
-            @Override public AgentProvider get() { return provider; }
+            @Override public ChatModel get() { return model; }
             @Override public boolean isUnsatisfied() { return false; }
             @Override public boolean isResolvable() { return true; }
             @Override public boolean isAmbiguous() { return false; }
-            @Override public void destroy(AgentProvider instance) {}
-            @Override public Handle<AgentProvider> getHandle() { return null; }
-            @Override public Iterable<Handle<AgentProvider>> handles() { return null; }
-            @Override public Instance<AgentProvider> select(java.lang.annotation.Annotation... qualifiers) { return this; }
-            @Override public <U extends AgentProvider> Instance<U> select(Class<U> subtype, java.lang.annotation.Annotation... qualifiers) { return null; }
-            @Override public <U extends AgentProvider> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> subtype, java.lang.annotation.Annotation... qualifiers) { return null; }
-            @Override public Iterator<AgentProvider> iterator() { return List.of(provider).iterator(); }
+            @Override public void destroy(ChatModel instance) {}
+            @Override public Handle<ChatModel> getHandle() { return null; }
+            @Override public Iterable<Handle<ChatModel>> handles() { return null; }
+            @Override public Instance<ChatModel> select(java.lang.annotation.Annotation... qualifiers) { return this; }
+            @Override public <U extends ChatModel> Instance<U> select(Class<U> subtype, java.lang.annotation.Annotation... qualifiers) { return null; }
+            @Override public <U extends ChatModel> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> subtype, java.lang.annotation.Annotation... qualifiers) { return null; }
+            @Override public Iterator<ChatModel> iterator() { return List.of(model).iterator(); }
         };
     }
 
-    static class TestAgentProvider implements AgentProvider {
+    static class TestChatModel implements ChatModel {
         private final String response;
         int invocationCount = 0;
         String lastUserPrompt;
 
-        TestAgentProvider(String response) { this.response = response; }
+        TestChatModel(String response) { this.response = response; }
 
         @Override
-        public Multi<AgentEvent> invoke(AgentSessionConfig config) {
+        public ChatResponse doChat(ChatRequest request) {
             invocationCount++;
-            lastUserPrompt = config.userPrompt();
-            if (response == null || response.isEmpty()) {
-                return Multi.createFrom().empty();
+            for (var msg : request.messages()) {
+                if (msg instanceof UserMessage um) {
+                    lastUserPrompt = um.singleText();
+                }
             }
-            return Multi.createFrom().items(
-                new AgentEvent.TextDelta(response),
-                new AgentEvent.InvocationComplete(100, 50, 0, 0, 0, 0.001, 500L, 400L, "test", 1, false, null, null));
-        }
-
-        @Override
-        public AgentSession openSession(AgentSessionInit init) {
-            throw new UnsupportedOperationException();
+            return ChatResponse.builder()
+                    .aiMessage(AiMessage.from(response != null ? response : ""))
+                    .build();
         }
     }
 }

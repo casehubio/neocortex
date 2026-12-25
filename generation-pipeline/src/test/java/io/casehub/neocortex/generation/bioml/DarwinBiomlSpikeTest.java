@@ -1,26 +1,17 @@
 package io.casehub.neocortex.generation.bioml;
 
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSession;
-import io.casehub.platform.agent.AgentSessionConfig;
-import io.casehub.platform.agent.AgentSessionInit;
-import io.casehub.platform.agent.claude.ClaudeAgentClient;
-import io.casehub.platform.agent.claude.ClaudeAgentProperties;
-import io.casehub.platform.agent.claude.ClaudeAgentProvider;
+import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import io.casehub.platform.api.identity.CurrentPrincipal;
-import io.smallrye.mutiny.Multi;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -40,8 +31,8 @@ class DarwinBiomlSpikeTest {
 
     @Test
     void generateAndCompileBioml() throws Exception {
-        AgentProvider provider = createProviderOrSkip();
-        assumeTrue(provider != null, "No Vertex credentials");
+        ChatModel provider = createChatModelOrSkip();
+        assumeTrue(provider != null, "No ANTHROPIC_API_KEY");
 
         Path projectRoot = Path.of("").toAbsolutePath().getParent();
         String inventory = Files.readString(
@@ -171,29 +162,11 @@ class DarwinBiomlSpikeTest {
     }
 
 
-    private AgentProvider createProviderOrSkip() {
-        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
-        if (projectId == null || projectId.isBlank()) return null;
+    private ChatModel createChatModelOrSkip() {
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) return null;
 
-        var props = new ClaudeAgentProperties() {
-            @Override public Optional<String> binaryPath() { return Optional.empty(); }
-            @Override public Duration defaultTimeout() { return Duration.ofMinutes(10); }
-            @Override public int maxConcurrentSessions() { return 1; }
-        };
-        var env = Map.of(
-                "CLAUDE_CODE_USE_VERTEX", "1",
-                "ANTHROPIC_VERTEX_PROJECT_ID", projectId,
-                "ANTHROPIC_VERTEX_REGION",
-                    System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
-        var client = new ClaudeAgentClient(props, env);
-        var backend = new ClaudeAgentProvider(client);
-        return new AgentProvider() {
-            @Override public Multi<AgentEvent> invoke(AgentSessionConfig config) {
-                return backend.invoke(config);
-            }
-            @Override public AgentSession openSession(AgentSessionInit init) {
-                return backend.openSession(init);
-            }
-        };
+        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
+        return new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
     }
 }

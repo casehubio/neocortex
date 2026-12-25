@@ -69,8 +69,8 @@ class MindMapExtractorAnnotatedTest {
              "relationships": [{"source": "Charles Darwin", "target": "Henslow", "type": "mentor", "confidence": "INFERRED"}],
              "mentions": []}
             """;
-        var provider = new MindMapExtractorTest.TestAgentProvider(mockResponse);
-        var extractor = new MindMapExtractor(store, MindMapExtractorTest.stubInstance(provider));
+        var model = new MindMapExtractorTest.TestChatModel(mockResponse);
+        var extractor = new MindMapExtractor(store, MindMapExtractorTest.stubInstance(model));
 
         var annotated = new AnnotatedPassage(
                 "Darwin was mentored by Henslow.",
@@ -79,8 +79,8 @@ class MindMapExtractorAnnotatedTest {
         var result = extractor.parseStructure(annotated, TENANT);
 
         assertThat(result).isNotNull();
-        assertThat(provider.lastUserPrompt).contains("KNOWN ENTITIES");
-        assertThat(provider.lastUserPrompt).contains("Charles Darwin");
+        assertThat(model.lastUserPrompt).contains("KNOWN ENTITIES");
+        assertThat(model.lastUserPrompt).contains("Charles Darwin");
     }
 
 
@@ -113,6 +113,6 @@ class MindMapExtractorAnnotatedTest {
     private MindMapExtractor createExtractor(String cannedResponse) {
         return new MindMapExtractor(store,
                 MindMapExtractorTest.stubInstance(
-                        new MindMapExtractorTest.TestAgentProvider(cannedResponse)));
+                        new MindMapExtractorTest.TestChatModel(cannedResponse)));
     }
 }

@@ -1,5 +1,7 @@
 package io.casehub.neocortex.generation;
 
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
@@ -8,16 +10,8 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
-import io.casehub.platform.agent.AgentEvent;
-import io.casehub.platform.agent.AgentProvider;
-import io.casehub.platform.agent.AgentSession;
-import io.casehub.platform.agent.AgentSessionConfig;
-import io.casehub.platform.agent.AgentSessionInit;
-import io.casehub.platform.agent.claude.ClaudeAgentClient;
-import io.casehub.platform.agent.claude.ClaudeAgentProperties;
-import io.casehub.platform.agent.claude.ClaudeAgentProvider;
+import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import io.casehub.platform.api.identity.CurrentPrincipal;
-import io.smallrye.mutiny.Multi;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -25,11 +19,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.io.IOException;
-import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -95,8 +86,8 @@ class ExtractionParityTest {
 
     @BeforeAll
     void generateFromPassages() throws IOException {
-        AgentProvider provider = createProviderOrSkip();
-        assumeTrue(provider != null, "No Vertex credentials");
+        ChatModel chatModel = createChatModelOrSkip();
+        assumeTrue(chatModel != null, "No ANTHROPIC_API_KEY");
 
         mindMap = new InMemoryMindMapStore();
         var memory = new InMemoryMemoryStore(PRINCIPAL);
@@ -105,21 +96,21 @@ class ExtractionParityTest {
         var registry = new CognitiveDefaultsRegistry();
 
         @SuppressWarnings("unchecked")
-        Instance<AgentProvider> providerInstance = new Instance<>() {
-            @Override public AgentProvider get() { return provider; }
+        Instance<ChatModel> chatModelInstance = new Instance<>() {
+            @Override public ChatModel get() { return chatModel; }
             @Override public boolean isUnsatisfied() { return false; }
             @Override public boolean isResolvable() { return true; }
             @Override public boolean isAmbiguous() { return false; }
-            @Override public void destroy(AgentProvider i) {}
-            @Override public Instance.Handle<AgentProvider> getHandle() { return null; }
-            @Override public Iterable<Instance.Handle<AgentProvider>> handles() { return null; }
-            @Override public Instance<AgentProvider> select(java.lang.annotation.Annotation... q) { return this; }
-            @Override public <U extends AgentProvider> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { return null; }
-            @Override public <U extends AgentProvider> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { return null; }
-            @Override public java.util.Iterator<AgentProvider> iterator() { return List.of(provider).iterator(); }
+            @Override public void destroy(ChatModel i) {}
+            @Override public Instance.Handle<ChatModel> getHandle() { return null; }
+            @Override public Iterable<Instance.Handle<ChatModel>> handles() { return null; }
+            @Override public Instance<ChatModel> select(java.lang.annotation.Annotation... q) { return this; }
+            @Override public <U extends ChatModel> Instance<U> select(Class<U> s, java.lang.annotation.Annotation... q) { return null; }
+            @Override public <U extends ChatModel> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> s, java.lang.annotation.Annotation... q) { return null; }
+            @Override public java.util.Iterator<ChatModel> iterator() { return List.of(chatModel).iterator(); }
         };
 
-        var extractor = new MindMapExtractor(mindMap, providerInstance,
+        var extractor = new MindMapExtractor(mindMap, chatModelInstance,
                 unsatisfied(), unsatisfied(), unsatisfied());
         var config = new GenerationConfig(TENANT, "darwin",
                 "Charles Darwin", "darwin", 0, true, false);
@@ -193,29 +184,11 @@ class ExtractionParityTest {
                 .isGreaterThanOrEqualTo(5);
     }
 
-    private AgentProvider createProviderOrSkip() {
-        String projectId = System.getenv("ANTHROPIC_VERTEX_PROJECT_ID");
-        if (projectId == null || projectId.isBlank()) return null;
+    private ChatModel createChatModelOrSkip() {
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) return null;
 
-        var props = new ClaudeAgentProperties() {
-            @Override public Optional<String> binaryPath() { return Optional.empty(); }
-            @Override public Duration defaultTimeout() { return Duration.ofMinutes(10); }
-            @Override public int maxConcurrentSessions() { return 1; }
-        };
-        var env = Map.of(
-                "CLAUDE_CODE_USE_VERTEX", "1",
-                "ANTHROPIC_VERTEX_PROJECT_ID", projectId,
-                "ANTHROPIC_VERTEX_REGION",
-                System.getenv().getOrDefault("ANTHROPIC_VERTEX_REGION", "us-east5"));
-        var client = new ClaudeAgentClient(props, env);
-        var backend = new ClaudeAgentProvider(client);
-        return new AgentProvider() {
-            @Override public Multi<AgentEvent> invoke(AgentSessionConfig config) {
-                return backend.invoke(config);
-            }
-            @Override public AgentSession openSession(AgentSessionInit init) {
-                return backend.openSession(init);
-            }
-        };
+        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
+        return new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
     }
 }
