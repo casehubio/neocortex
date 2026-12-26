@@ -965,6 +965,8 @@ Quality plateaus at pass 2 (orphan ratio 33%, 944 traited nodes, 0 contradiction
 
 **Safe pass cap:** 3-4 passes for biographical engrams. The `DarwinGestationTest` convergence contract asserts structural convergence within 5 passes.
 
+**Convergence invariant:** A phase that overwrites unchanged data must report `nodesUpdated`, never `nodesAdded` or `edgesAdded`. The convergence check is `structuralMutations() == 0` — any phase that inflates structural counts for no-op writes will prevent convergence. `PhaseOutcomeTest` and `ConvergenceResultTest` enforce this invariant (#1436).
+
 #### AccessFrequencyPhase (Priority 10)
 
 Flushes write-behind `storageStrength` counters from `RetrievalAccessTracker` to MindMap node properties.
