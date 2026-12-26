@@ -14,7 +14,7 @@ import java.util.Optional;
 public class FuzzyNodeResolver {
 
     private static final java.util.regex.Pattern LEADING_ARTICLE =
-            java.util.regex.Pattern.compile("^(?:the|a|an|on the|on)\\s+", java.util.regex.Pattern.CASE_INSENSITIVE);
+            java.util.regex.Pattern.compile("^(?:on the|the|a|an)\\s+", java.util.regex.Pattern.CASE_INSENSITIVE);
 
     public Optional<MindMapNode> resolve(MindMapStore store, String name,
             double threshold, String subgraphId, String tenantId) {
