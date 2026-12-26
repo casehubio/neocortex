@@ -288,6 +288,12 @@ public class MindMapExtractor {
         "Its", "Our", "Their", "And", "But", "Or", "So", "If", "When",
         "Where", "How", "What", "Who", "Which", "Not", "No", "Yes",
         "Also", "Just", "Now", "Then", "Here", "There");
+    private static boolean isCommonWord(String word) {
+        if (word.isEmpty()) return false;
+        String titleCase = Character.toUpperCase(word.charAt(0)) + word.substring(1).toLowerCase();
+        return COMMON_WORDS.contains(titleCase);
+    }
+
     private static final Set<String> COGNITIVE_TYPES = Set.of(
             "belief", "intention", "prediction", "judgment", "fear", "desire");
 
@@ -582,10 +588,12 @@ public class MindMapExtractor {
     List<String> extractCandidateTerms(String text) {
         List<String> terms = new ArrayList<>();
         String[] words = text.split("\\s+");
+        List<String> cleanWords = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         for (String word : words) {
             String clean = word.replaceAll("[^a-zA-Z0-9'-]", "");
             if (clean.isEmpty()) continue;
+            cleanWords.add(clean);
             if (Character.isUpperCase(clean.charAt(0)) && !COMMON_WORDS.contains(clean)) {
                 if (!current.isEmpty()) current.append(' ');
                 current.append(clean);
@@ -597,6 +605,16 @@ public class MindMapExtractor {
             }
         }
         if (!current.isEmpty()) terms.add(current.toString());
+
+        for (int i = 0; i < cleanWords.size() - 1; i++) {
+            String w1 = cleanWords.get(i);
+            String w2 = cleanWords.get(i + 1);
+            if (Character.isLowerCase(w1.charAt(0)) && Character.isLowerCase(w2.charAt(0))
+                    && !isCommonWord(w1) && !isCommonWord(w2)
+                    && w1.length() >= 3 && w2.length() >= 3) {
+                terms.add(w1 + " " + w2);
+            }
+        }
         return terms;
     }
 
@@ -866,7 +884,7 @@ public class MindMapExtractor {
         if (node != null) {return node.id();}
 
         if (fuzzyResolver != null && name.length() >= 4) {
-            Optional<MindMapNode> fuzzy = fuzzyResolver.resolve(store, name, 0.95, null, tenantId);
+            Optional<MindMapNode> fuzzy = fuzzyResolver.resolve(store, name, 0.90, null, tenantId);
             if (fuzzy.isPresent()) {
                 LOG.fine("Fuzzy-resolved '" + name + "' to '" + fuzzy.get().name() + "'");
                 return fuzzy.get().id();

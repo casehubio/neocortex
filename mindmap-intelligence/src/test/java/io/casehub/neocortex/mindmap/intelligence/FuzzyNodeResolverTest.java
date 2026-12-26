@@ -89,4 +89,22 @@ class FuzzyNodeResolverTest {
         assertThat(resolver.resolve(store, "   ", 0.85, subgraphId, TENANT)).isEmpty();
         assertThat(resolver.resolve(store, null, 0.85, subgraphId, TENANT)).isEmpty();
     }
+
+    @Test
+    void resolve_caseInsensitive_matchesExistingNode() {
+        store.addNode(NodeInput.of("Natural Selection", subgraphId), TENANT);
+        Optional<MindMapNode> result = resolver.resolve(store, "natural selection",
+            0.90, subgraphId, TENANT);
+        assertThat(result).isPresent();
+        assertThat(result.get().name()).isEqualTo("Natural Selection");
+    }
+
+    @Test
+    void resolve_articleVariant_matchesTitleWithDifferentArticle() {
+        store.addNode(NodeInput.of("On the Origin of Species", subgraphId), TENANT);
+        Optional<MindMapNode> result = resolver.resolve(store, "The Origin of Species",
+            0.90, subgraphId, TENANT);
+        assertThat(result).isPresent();
+        assertThat(result.get().name()).isEqualTo("On the Origin of Species");
+    }
 }

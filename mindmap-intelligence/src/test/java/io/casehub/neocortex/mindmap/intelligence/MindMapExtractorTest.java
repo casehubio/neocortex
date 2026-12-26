@@ -537,6 +537,30 @@ class MindMapExtractorTest {
         assertThat(node.dominance()).isEqualTo(0.7);
     }
 
+    // --- extractCandidateTerms ---
+
+    @Test
+    void extractCandidateTerms_capturesCapitalisedRuns() {
+        var extractor = new MindMapExtractor(store, null);
+        var terms = extractor.extractCandidateTerms("Charles Darwin sailed on HMS Beagle");
+        assertThat(terms).contains("Charles Darwin", "HMS Beagle");
+    }
+
+    @Test
+    void extractCandidateTerms_capturesLowercaseBigrams() {
+        var extractor = new MindMapExtractor(store, null);
+        var terms = extractor.extractCandidateTerms("the theory of natural selection was proposed");
+        assertThat(terms).contains("natural selection");
+    }
+
+    @Test
+    void extractCandidateTerms_lowercaseBigramsSkipCommonWords() {
+        var extractor = new MindMapExtractor(store, null);
+        var terms = extractor.extractCandidateTerms("she was not very happy about the result");
+        assertThat(terms.stream().noneMatch(t -> t.contains("she") || t.contains("was")))
+                .as("Common words should not appear in bigrams").isTrue();
+    }
+
     // --- Test helpers ---
 
     private MindMapExtractor createExtractor(String cannedResponse) {
