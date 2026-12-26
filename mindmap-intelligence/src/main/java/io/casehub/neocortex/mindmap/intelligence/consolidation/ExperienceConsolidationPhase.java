@@ -685,8 +685,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         GraduationResult result = cluster.result();
         int              n      = cluster.members().size();
         String           anchor = cluster.identity() != null ? cluster.identity().anchor() : null;
-        int              mentions = anchor != null
-                ? mentionCache.getOrDefault(anchor.toLowerCase(java.util.Locale.ROOT), 0) : 0;
+        int              mentions = lookupMentions(anchor);
         int              rels     = entityRelationshipCount(anchor, tenantId);
         double           score  = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId, mentions, rels)) : cluster.score();
 

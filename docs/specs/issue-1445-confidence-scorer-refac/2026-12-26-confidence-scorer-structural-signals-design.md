@@ -91,7 +91,7 @@ public record GraduationContext(
 
 The phase already has access to `MindMapStore` and `CaseMemoryStore`. Two additions:
 
-1. **Mention count cache:** Build a `Map<String, Integer>` of entity name → mention count across all experience memories at the start of the phase. Same approach as `ConfidenceCalibrationPhase.buildMentionCache()` — scan experience memories, count `related_entities` attribute values.
+1. **Mention count cache:** Build a `Map<String, Integer>` of entity name → mention count across all experience memories at the start of the phase. Scans `subject`, `goal`, `target`, `result`, `capability`, `related-entities`, `related_entities`, and `mentioned-entities` attributes — these are the fields that `Identity.anchorOf()` resolves from, plus entity lists. For compound anchors (`capability:subject`), `lookupMentions` falls back to checking both halves.
 
 2. **Relationship count:** For each memory being graduated, look up the entity's existing edges via `store.neighbors(nodeId, tenantId).size()`. For novel entities with no existing node, this is 0.
 
