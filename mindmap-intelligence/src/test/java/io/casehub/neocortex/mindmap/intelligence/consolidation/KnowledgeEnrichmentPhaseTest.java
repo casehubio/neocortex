@@ -37,6 +37,30 @@ class KnowledgeEnrichmentPhaseTest {
     }
 
     @Test
+    void runWithOutcomeReportsZeroWhenNoWork() {
+        String sgId = store.createSubgraph(new SubgraphInput("persons", "person", null), TENANT);
+        store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+
+        phase.beginTick();
+        var outcome = phase.runWithOutcome(TENANT, List.of());
+
+        assertThat(outcome.nodesAdded()).isZero();
+        assertThat(outcome.edgesAdded()).isZero();
+        assertThat(outcome.structuralMutations()).isZero();
+    }
+
+    @Test
+    void beginTickResetsMutationCounters() {
+        phase.beginTick();
+        var outcome1 = phase.runWithOutcome(TENANT, List.of());
+        assertThat(outcome1.structuralMutations()).isZero();
+
+        phase.beginTick();
+        var outcome2 = phase.runWithOutcome(TENANT, List.of());
+        assertThat(outcome2.structuralMutations()).isZero();
+    }
+
+    @Test
     void nameIsKnowledgeEnrichment() {
         assertThat(phase.name()).isEqualTo("knowledge-enrichment");
     }

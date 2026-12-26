@@ -42,6 +42,8 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
     private final int maxPerPass;
     private SessionPipeline sessionPipeline;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
+    private int lastNodesAdded;
+    private int lastEdgesAdded;
 
     @Inject
     KnowledgeEnrichmentPhase(
@@ -87,6 +89,17 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
         this.progressScope = scope;
     }
 
+    @Override
+    public void beginTick() {
+        lastNodesAdded = 0;
+        lastEdgesAdded = 0;
+    }
+
+    @Override
+    public PhaseOutcome runWithOutcome(String tenantId, List<String> subgraphPriority) {
+        run(tenantId, subgraphPriority);
+        return new PhaseOutcome(lastNodesAdded, 0, lastEdgesAdded, 0, 0);
+    }
 
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
@@ -158,7 +171,11 @@ public class KnowledgeEnrichmentPhase implements ConsolidationPhase {
 
         var forced = forceSpeculated(parsed);
         var result = extractor.apply(forced, tenantId);
-        LOG.info("  " + type + ": " + result.entities().size() + " entities, "
+        int newEntities = (int) result.entities().stream().filter(e -> e.created()).count();
+        lastNodesAdded += newEntities;
+        lastEdgesAdded += result.relationships().size();
+        LOG.info("  " + type + ": " + result.entities().size() + " entities ("
+                 + newEntities + " new), "
                  + result.relationships().size() + " relationships");
 
         for (var entity : result.entities()) {
