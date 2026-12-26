@@ -50,8 +50,8 @@ class ExperienceConsolidationPhaseTest {
     void setUp() {
         memoryStore = new InMemoryMemoryStore(principal);
         mindMapStore = new InMemoryMindMapStore();
-        // No corroboration required for the basic tests (corroboration counts other memories).
-        scorer = new DefaultGraduationScorer(0);
+        // No corroboration required; low saturation so a single mention gives evidence=0.5.
+        scorer = new DefaultGraduationScorer(0, 0.5, 0.5, 1, 1);
         classifier = new DefaultGraduationClassifier();
         phase = new ExperienceConsolidationPhase(
             memoryStore, mindMapStore, scorer, classifier, 0.5, 20, 0);
@@ -125,8 +125,9 @@ class ExperienceConsolidationPhaseTest {
 
     @Test
     void scoreBelowThreshold_notGraduated() {
+        // No subject attribute → mentionCount=0 → evidence=0 → below threshold.
         storeExperience("a1", "observation", "trivial event",
-            Map.of("subject", "X"), 0.1);
+            Map.of(), 0.1);
 
         phase.run(TENANT, List.of());
 
@@ -294,7 +295,7 @@ class ExperienceConsolidationPhaseTest {
                         Map.of("subject", "Bob"), 0.8);
 
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 20, 3);
         corroboratingPhase.run(TENANT, List.of());
 
@@ -313,7 +314,7 @@ class ExperienceConsolidationPhaseTest {
                         Map.of("subject", "Bob"), 0.9);
 
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 20, 3);
         corroboratingPhase.run(TENANT, List.of());
 
@@ -334,12 +335,12 @@ class ExperienceConsolidationPhaseTest {
                         Map.of("subject", "Bob"), 0.8);
 
         // Each memory has exactly one other: enough for minCorroboration 1, not for 2.
-        new ExperienceConsolidationPhase(memoryStore, mindMapStore, new DefaultGraduationScorer(2),
+        new ExperienceConsolidationPhase(memoryStore, mindMapStore, new DefaultGraduationScorer(2, 0.5, 0.5, 1, 1),
                                          classifier, 0.5, 20, 2).run(TENANT, List.of());
         assertEquals(0, cognitiveNodes().size());
 
         var other = new InMemoryMindMapStore();
-        new ExperienceConsolidationPhase(memoryStore, other, new DefaultGraduationScorer(1),
+        new ExperienceConsolidationPhase(memoryStore, other, new DefaultGraduationScorer(1, 0.5, 0.5, 1, 1),
                                          classifier, 0.5, 20, 1).run(TENANT, List.of());
         var graduated = other.search(MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.COGNITIVE));
         assertEquals(1, graduated.size());
@@ -355,7 +356,7 @@ class ExperienceConsolidationPhaseTest {
                             Map.of("subject", "Bob"), 0.8);
         }
 
-        new ExperienceConsolidationPhase(memoryStore, mindMapStore, new DefaultGraduationScorer(2),
+        new ExperienceConsolidationPhase(memoryStore, mindMapStore, new DefaultGraduationScorer(2, 0.5, 0.5, 1, 1),
                                          classifier, 0.5, 20, 2).run(TENANT, List.of());
 
         var graduatedAgents = cognitiveNodes().stream().map(n -> n.property("agent-id").orElse("")).toList();
@@ -373,7 +374,7 @@ class ExperienceConsolidationPhaseTest {
                         Map.of("subject", "Charlie"), 0.8);
 
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 20, 3);
         corroboratingPhase.run(TENANT, List.of());
 
@@ -388,7 +389,7 @@ class ExperienceConsolidationPhaseTest {
                         Map.of("subject", "Bob"), 0.8);
 
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 20, 3);
         corroboratingPhase.run(TENANT, List.of());
         assertEquals(0, cognitiveNodes().size());
@@ -400,7 +401,7 @@ class ExperienceConsolidationPhaseTest {
 
         // A fresh instance: the pending set lives on the sentinel node, not in memory.
         var freshPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 20, 3);
         freshPhase.run(TENANT, List.of());
         assertEquals(1, cognitiveNodes().size());
@@ -470,7 +471,7 @@ class ExperienceConsolidationPhaseTest {
                             Map.of("subject", "common"), 0.8);
         }
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(3),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(3, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 3, 3);
 
         // Window of 3: the blocked memory and two common ones; the cursor must still move on.
@@ -492,7 +493,7 @@ class ExperienceConsolidationPhaseTest {
             storeExperience("a1", "observation", "filler " + i, Map.of("subject", "filler-" + i), 0.8);
         }
         var corroboratingPhase = new ExperienceConsolidationPhase(
-                memoryStore, mindMapStore, new DefaultGraduationScorer(2),
+                memoryStore, mindMapStore, new DefaultGraduationScorer(2, 0.5, 0.5, 1, 1),
                 classifier, 0.5, 10, 2);
         for (int tick = 0; tick < 12; tick++) {
             corroboratingPhase.run(TENANT, List.of());
@@ -525,14 +526,14 @@ class ExperienceConsolidationPhaseTest {
     @Test
     void graduatedNodeName_intentionIncludesCapability() {
         storeExperience("a1", "action", "used persuade ability on target",
-                        Map.of("capability", "persuade"), 0.9);
+                        Map.of("capability", "persuade", "subject", "target"), 0.9);
         phase.run(TENANT, List.of());
 
         var nodes = cognitiveNodes();
         assertEquals(1, nodes.size());
         assertEquals("used persuade ability on target", nodes.get(0).name());
 
-        storeExperience("a1", "action", "talked the guard round", Map.of("capability", "deceive"), 0.9);
+        storeExperience("a1", "action", "talked the guard round", Map.of("capability", "deceive", "subject", "guard"), 0.9);
         phase.run(TENANT, List.of());
         assertTrue(cognitiveNodes().stream().anyMatch(n -> n.name().equals("deceive: talked the guard round")),
                    "anchor prefixed when the sentence does not mention it");

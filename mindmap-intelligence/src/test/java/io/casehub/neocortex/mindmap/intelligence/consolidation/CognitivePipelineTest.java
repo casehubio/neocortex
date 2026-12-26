@@ -85,7 +85,7 @@ class CognitivePipelineTest {
 
         var graduationPhase = new ExperienceConsolidationPhase(
             memoryStore, mindMapStore,
-            new DefaultGraduationScorer(1), new DefaultGraduationClassifier(),
+            new DefaultGraduationScorer(1, 0.5, 0.5, 1, 1), new DefaultGraduationClassifier(),
             0.5, 20, 1);
         graduationPhase.run(TENANT, List.of());
 
@@ -205,7 +205,7 @@ class CognitivePipelineTest {
     private void runGraduation() {
         var phase = new ExperienceConsolidationPhase(
             memoryStore, mindMapStore,
-            new DefaultGraduationScorer(1), new DefaultGraduationClassifier(),
+            new DefaultGraduationScorer(1, 0.5, 0.5, 1, 1), new DefaultGraduationClassifier(),
             0.5, 20, 1);
         phase.run(TENANT, List.of());
     }

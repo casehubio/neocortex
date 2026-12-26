@@ -52,7 +52,7 @@ class GraduationIdentityTest {
     }
 
     private ExperienceConsolidationPhase phase(TextSimilarityCorroborator ts) {
-        var p = new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(2),
+        var p = new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(2, 0.5, 0.5, 1, 1),
                                                  new DefaultGraduationClassifier(), 0.3, 50, 2, ts);
         p.setClock(CLOCK);
         return p;

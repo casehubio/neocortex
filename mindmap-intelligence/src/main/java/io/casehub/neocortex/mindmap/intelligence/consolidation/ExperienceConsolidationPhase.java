@@ -71,6 +71,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private final TextSimilarityCorroborator textSimilarity;
     private final io.casehub.neocortex.cognition.memory.ConsolidationSummariser summariser;
     private volatile io.casehub.neocortex.cognition.progress.ProgressScope progressScope;
+    private Map<String, Integer> mentionCache = Map.of();
 
 
     @Inject
@@ -210,6 +211,15 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
      */
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
+        this.mentionCache = buildMentionCache(tenantId);
+        try {
+            runGraduation(tenantId);
+        } finally {
+            this.mentionCache = Map.of();
+        }
+    }
+
+    private void runGraduation(String tenantId) {
         String cursor = loadCursor(tenantId);
 
         List<Memory> window = memoryStore.scan(
@@ -322,10 +332,14 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                 }
                 PendingKey key = PendingKey.of(memory);
                 String memoryAgentId = memory.subject() != null ? memory.subject().id() : null;
+                String entityName = identity != null ? identity.anchor() : null;
+                int mentions = lookupMentions(entityName);
+                int relationships = entityRelationshipCount(entityName, tenantId);
                 GraduationContext context = key != null
                         ? new GraduationContext(cluster.size() - 1, textSimilarity != null ? cluster.size() - 1 : 0,
-                                                tenantId, memoryAgentId)
-                        : new GraduationContext(Integer.MAX_VALUE, 0, tenantId, memoryAgentId);
+                                                mentions, relationships, tenantId, memoryAgentId)
+                        : new GraduationContext(Integer.MAX_VALUE, 0, mentions, relationships,
+                                                tenantId, memoryAgentId);
                 double score = scorer.score(memory, context);
                 if (score < threshold) {
                     if (key != null && wouldGraduateWithCorroboration(memory, tenantId, memoryAgentId)) {
@@ -494,6 +508,51 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     /** A corroboration count above any configured gate. */
     static final int AMPLE_CORROBORATION = 1_000;
 
+    private Map<String, Integer> buildMentionCache(String tenantId) {
+        Map<String, Integer> cache = new HashMap<>();
+        String cursor = null;
+        while (true) {
+            var request = new MemoryScanRequest(tenantId, ExperienceEvents.DOMAIN.name(),
+                    null, null, 500, cursor);
+            List<Memory> page = memoryStore.scan(request);
+            if (page.isEmpty()) break;
+            for (Memory mem : page) {
+                for (String key : new String[]{ExperienceAttributeKeys.SUBJECT, "goal", "target", ExperienceAttributeKeys.RESULT, ExperienceAttributeKeys.CAPABILITY, "related-entities", "related_entities", "mentioned-entities"}) {
+                    String value = mem.attributes().getOrDefault(key, "");
+                    if (value.isBlank()) continue;
+                    for (String part : value.split(",")) {
+                        String name = part.strip().toLowerCase(java.util.Locale.ROOT);
+                        if (!name.isEmpty()) {
+                            cache.merge(name, 1, Integer::sum);
+                        }
+                    }
+                }
+            }
+            cursor = page.getLast().memoryId();
+        }
+        return cache;
+    }
+
+    private int lookupMentions(String entityName) {
+        if (entityName == null || entityName.isBlank()) return 0;
+        String key = entityName.toLowerCase(java.util.Locale.ROOT);
+        int direct = mentionCache.getOrDefault(key, 0);
+        if (direct > 0) return direct;
+        int colon = key.indexOf(':');
+        if (colon > 0) {
+            return Math.max(mentionCache.getOrDefault(key.substring(0, colon), 0),
+                            mentionCache.getOrDefault(key.substring(colon + 1), 0));
+        }
+        return 0;
+    }
+
+    private int entityRelationshipCount(String entityName, String tenantId) {
+        if (entityName == null || entityName.isBlank()) return 0;
+        MindMapNode resolved = mindMapStore.resolveNode(entityName, null, tenantId);
+        if (resolved == null) return 0;
+        return mindMapStore.neighbors(resolved.id(), tenantId).size();
+    }
+
     /** Design choice: how many recent source memory ids a node keeps (the count is kept separately). */
     static final int MAX_RECENT_SOURCES = 10;
     /** Design choice: how many not-yet-learned observations a node keeps for CAPS learning. */
@@ -625,7 +684,11 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         Memory           memory = cluster.seed();
         GraduationResult result = cluster.result();
         int              n      = cluster.members().size();
-        double           score  = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId)) : cluster.score();
+        String           anchor = cluster.identity() != null ? cluster.identity().anchor() : null;
+        int              mentions = anchor != null
+                ? mentionCache.getOrDefault(anchor.toLowerCase(java.util.Locale.ROOT), 0) : 0;
+        int              rels     = entityRelationshipCount(anchor, tenantId);
+        double           score  = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId, mentions, rels)) : cluster.score();
 
         Map<String, String> properties = new HashMap<>(result.properties());
         properties.put("source-memory-id", memory.memoryId());
@@ -708,10 +771,12 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
 
     /** The scorer's score for a memory backed by {@code n} observations in all; 0 when it fails. */
-    private double safeScore(Memory memory, int n, String tenantId) {
+    private double safeScore(Memory memory, int n, String tenantId,
+                              int mentionCount, int relationshipCount) {
         try {
             String agentId = memory.subject() != null ? memory.subject().id() : null;
-            return scorer.score(memory, new GraduationContext(n - 1, textSimilarity != null ? n - 1 : 0, tenantId, agentId));
+            return scorer.score(memory, new GraduationContext(n - 1, textSimilarity != null ? n - 1 : 0,
+                    mentionCount, relationshipCount, tenantId, agentId));
         } catch (RuntimeException e) {
             return 0.0;
         }
@@ -729,7 +794,10 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         int n = previous + memories.size();
         Memory latest = memories.get(memories.size() - 1);
         double oldScore = node.property("graduation-score").map(ExperienceConsolidationPhase::parseDouble).orElse(0.0);
-        double score = Math.max(oldScore, safeScore(latest, n, tenantId));
+        String anchor = node.property(IDENTITY_ANCHOR).orElse(null);
+        int mentions = lookupMentions(anchor);
+        int relationships = mindMapStore.neighbors(node.id(), tenantId).size();
+        double score = Math.max(oldScore, safeScore(latest, n, tenantId, mentions, relationships));
 
         Map<String, String> props = new HashMap<>(activity.propertiesToSet());
         props.put(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT, String.valueOf(n));

@@ -59,7 +59,7 @@ class ExperienceConsolidationIsolationTest {
             sourceAgent.put(store(memory, "ava", ava[i][0], ava[i][1], ava[i][2]), "ava");
             if (withBen) sourceAgent.put(store(memory, "ben", ben[i][0], ben[i][1], ben[i][2]), "ben");
         }
-        new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(0), new DefaultGraduationClassifier(),
+        new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(0, 0.5, 0.5, 1, 1), new DefaultGraduationClassifier(),
                                          0.5, 20, 0).run(TENANT, List.of());
         var nodes = mindMap.search(MindMapQuery.of(TENANT, 1000).withType(SubgraphTypes.COGNITIVE));
         out.addAll(nodes);

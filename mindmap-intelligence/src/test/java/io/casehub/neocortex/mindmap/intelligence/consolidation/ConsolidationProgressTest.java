@@ -55,7 +55,7 @@ class ConsolidationProgressTest {
         // corroboration 2: three about sam graduate together; one about lena waits for evidence
         for (int i = 0; i < 3; i++) {store(memory, "sam", "Sam helped me with the harvest (" + i + ")");}
         store(memory, "lena", "Lena welcomed me to her table");
-        var phase = new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(2),
+        var phase = new ExperienceConsolidationPhase(memory, mindMap, new DefaultGraduationScorer(2, 0.5, 0.5, 1, 1),
                                                      new DefaultGraduationClassifier(), 0.3, 50, 2);
         phase.run(TENANT, List.of());
         var progress = ExperienceConsolidationPhase.progress(mindMap, TENANT);
