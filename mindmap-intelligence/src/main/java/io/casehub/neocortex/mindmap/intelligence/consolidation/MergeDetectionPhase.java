@@ -203,12 +203,17 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                     double combined = nameWeight() * aliasResult.bestSim
                                       + neighborWeight() * neighborOverlap;
 
-                    if (aliasResult.exactMatch) {
+                    int  totalNeighborCount = neighborsA.size() + neighborsB.size();
+                    long sharedCount        = neighborsA.stream().filter(neighborsB::contains).count();
+
+                    if (aliasResult.exactMatch && sharedCount >= 2) {
+                        combined = Math.max(combined, 0.9);
+                    } else if (aliasResult.exactMatch && totalNeighborCount > 0 && sharedCount < 2) {
+                        combined = Math.max(combined, reviewThreshold());
+                    } else if (aliasResult.exactMatch) {
                         combined = Math.max(combined, 0.9);
                     }
 
-                    int  totalNeighborCount = neighborsA.size() + neighborsB.size();
-                    long sharedCount        = neighborsA.stream().filter(neighborsB::contains).count();
                     boolean thinEvidence = !aliasResult.exactMatch
                                            && aliasResult.bestSim < 0.95
                                            && sharedCount < 2 && totalNeighborCount > 0;

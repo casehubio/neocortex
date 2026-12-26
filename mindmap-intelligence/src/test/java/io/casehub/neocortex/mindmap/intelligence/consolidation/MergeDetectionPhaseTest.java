@@ -287,6 +287,54 @@ class MergeDetectionPhaseTest {
     }
 
     @Test
+    void aliasExactMatch_noSharedNeighbors_doesNotAutoMerge() {
+        // Father's name matches son's alias, but they have different social circles.
+        // The alias shortcut must not bypass the neighbor overlap check.
+        String father = store.addNode(NodeInput.of("Robert Darwin", subgraphId), "t1");
+        String son    = store.addNode(NodeInput.of("Charles Robert Darwin", subgraphId), "t1");
+        store.addAlias(son, "Robert Darwin", "t1");
+
+        // Different neighbors — no overlap
+        String fatherFriend = store.addNode(NodeInput.of("Wedgwood Sr", subgraphId), "t1");
+        String sonFriend    = store.addNode(NodeInput.of("HMS Beagle", subgraphId), "t1");
+        store.addEdge(EdgeInput.of(father, fatherFriend, "knows"), "t1");
+        store.addEdge(EdgeInput.of(son, sonFriend, "related-to"), "t1");
+
+        phase.beginTick();
+        phase.run("t1", List.of());
+
+        assertThat(store.getNode(father, "t1")).as("Father node must survive").isNotNull();
+        assertThat(store.getNode(son, "t1")).as("Son node must survive").isNotNull();
+    }
+
+    @Test
+    void aliasExactMatch_withSharedNeighbors_stillAutoMerges() {
+        // Name matches alias AND they share neighbors — genuinely the same entity.
+        String id1 = store.addNode(NodeInput.of("Charles Darwin", subgraphId)
+                                            .withProperties(Map.of("storageStrength", "10")), "t1");
+        String id2 = store.addNode(NodeInput.of("C. R. Darwin", subgraphId)
+                                            .withProperties(Map.of("storageStrength", "1")), "t1");
+        store.addAlias(id2, "Charles Darwin", "t1");
+
+        // Shared neighbors — strong evidence of same entity
+        String shared1 = store.addNode(NodeInput.of("Evolution", subgraphId), "t1");
+        String shared2 = store.addNode(NodeInput.of("HMS Beagle", subgraphId), "t1");
+        store.addEdge(EdgeInput.of(id1, shared1, "related-to"), "t1");
+        store.addEdge(EdgeInput.of(id2, shared1, "related-to"), "t1");
+        store.addEdge(EdgeInput.of(id1, shared2, "related-to"), "t1");
+        store.addEdge(EdgeInput.of(id2, shared2, "related-to"), "t1");
+
+        phase.beginTick();
+        phase.run("t1", List.of());
+
+        var nodes = store.nodesIn(subgraphId, "t1");
+        long darwinCount = nodes.stream()
+                                .filter(n -> n.name().contains("Darwin"))
+                                .count();
+        assertThat(darwinCount).as("Shared alias + shared neighbors = merge").isEqualTo(1);
+    }
+
+    @Test
     void name_returnsMergeDetection() {
         assertThat(phase.name()).isEqualTo("merge-detection");
     }
