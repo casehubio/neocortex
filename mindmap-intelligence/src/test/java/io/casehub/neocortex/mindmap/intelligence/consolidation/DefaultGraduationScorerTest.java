@@ -16,7 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DefaultGraduationScorerTest {
 
-    private final DefaultGraduationScorer scorer = new DefaultGraduationScorer(3);
+    private final DefaultGraduationScorer scorer = new DefaultGraduationScorer(3,
+            0.5, 0.5, 5, 10);
 
     private Memory memory(double confidence) {
         return new Memory("m1", Subject.of("person", "alice"),
@@ -28,63 +29,111 @@ class DefaultGraduationScorerTest {
     @Test
     void belowCorroborationThreshold_returnsZero() {
         assertEquals(0.0, scorer.score(memory(0.9),
-            new GraduationContext(2, "t1")));
+            new GraduationContext(2, 0, 5, 3, "t1", null)));
     }
 
     @Test
-    void atCorroborationThreshold_combinesConfidenceWithCorroboration() {
-        // Noisy-OR of the memory's confidence and three corroborations (review 2 calibration).
-        assertEquals(DefaultGraduationScorer.expected(0.9, 3, 1.0), scorer.score(memory(0.9),
-            new GraduationContext(3, "t1")), 1e-12);
+    void atCorroborationThreshold_combinesEvidenceWithCorroboration() {
+        double evidence = scorer.computeEvidence(5, 3);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 3, 1.0), scorer.score(memory(0.9),
+            new GraduationContext(3, 0, 5, 3, "t1", null)), 1e-12);
     }
 
     @Test
     void aboveCorroborationThreshold_moreCorroborationRaisesTheScore() {
-        assertEquals(DefaultGraduationScorer.expected(0.8, 5, 1.0), scorer.score(memory(0.8),
-            new GraduationContext(5, "t1")), 1e-12);
-        assertTrue(scorer.score(memory(0.8), new GraduationContext(5, "t1"))
-                   > scorer.score(memory(0.8), new GraduationContext(3, "t1")));
+        double evidence = scorer.computeEvidence(5, 3);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 5, 1.0), scorer.score(memory(0.8),
+            new GraduationContext(5, 0, 5, 3, "t1", null)), 1e-12);
+        assertTrue(scorer.score(memory(0.8), new GraduationContext(5, 0, 5, 3, "t1", null))
+                   > scorer.score(memory(0.8), new GraduationContext(3, 0, 5, 3, "t1", null)));
     }
 
     @Test
-    void nullConfidence_returnsDefaultWhenCorroborated() {
+    void nullConfidence_scoresFromStructuralEvidence() {
         var mem = new Memory("m1", Subject.of("person", "alice"),
             new MemoryDomain("experience"), "t1", null,
             "text", Map.of(), Instant.now(),
             null, null, null, null, null, Set.of());
-        assertEquals(DefaultGraduationScorer.expected(0.5, 3, 1.0), scorer.score(mem, new GraduationContext(3, "t1")), 1e-12);
+        double evidence = scorer.computeEvidence(5, 3);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 3, 1.0),
+            scorer.score(mem, new GraduationContext(3, 0, 5, 3, "t1", null)), 1e-12);
     }
 
     @Test
     void zeroCorroboration_returnsZero() {
         assertEquals(0.0, scorer.score(memory(0.9),
-            new GraduationContext(0, "t1")));
+            new GraduationContext(0, 0, 5, 3, "t1", null)));
     }
 
     @Test
     void textSimilarityAboveThreshold_countsAsCorroboration() {
-        assertEquals(DefaultGraduationScorer.expected(0.9, 4, 1.0), scorer.score(memory(0.9),
-                                       new GraduationContext(1, 4, "t1")), 1e-12);
+        double evidence = scorer.computeEvidence(5, 3);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 4, 1.0), scorer.score(memory(0.9),
+                                       new GraduationContext(1, 4, 5, 3, "t1", null)), 1e-12);
     }
 
     @Test
     void textSimilarityBelowThreshold_returnsZero() {
         assertEquals(0.0, scorer.score(memory(0.9),
-                                       new GraduationContext(1, 2, "t1")));
+                                       new GraduationContext(1, 2, 5, 3, "t1", null)));
     }
 
     @Test
     void bothBelowThreshold_returnsZero() {
         assertEquals(0.0, scorer.score(memory(0.9),
-                                       new GraduationContext(2, 2, "t1")));
+                                       new GraduationContext(2, 2, 5, 3, "t1", null)));
     }
 
     @Test
     void eitherAboveThreshold_passes() {
-        assertEquals(DefaultGraduationScorer.expected(0.7, 3, 1.0), scorer.score(memory(0.7),
-                                       new GraduationContext(3, 0, "t1")), 1e-12);
-        assertEquals(DefaultGraduationScorer.expected(0.7, 3, 1.0), scorer.score(memory(0.7),
-                                       new GraduationContext(0, 3, "t1")), 1e-12);
+        double evidence = scorer.computeEvidence(5, 3);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 3, 1.0), scorer.score(memory(0.7),
+                                       new GraduationContext(3, 0, 5, 3, "t1", null)), 1e-12);
+        assertEquals(DefaultGraduationScorer.expected(evidence, 3, 1.0), scorer.score(memory(0.7),
+                                       new GraduationContext(0, 3, 5, 3, "t1", null)), 1e-12);
+    }
+
+    @Test
+    void mentionCountRaisesEvidence() {
+        var ctx = new GraduationContext(3, 0, 5, 0, "t1", null);
+        double score = scorer.score(memory(0.9), ctx);
+        assertEquals(DefaultGraduationScorer.expected(0.25, 3, 1.0), score, 1e-12);
+    }
+
+    @Test
+    void relationshipCountRaisesEvidence() {
+        var ctx = new GraduationContext(3, 0, 0, 3, "t1", null);
+        double score = scorer.score(memory(0.9), ctx);
+        assertEquals(DefaultGraduationScorer.expected(0.3, 3, 1.0), score, 1e-12);
+    }
+
+    @Test
+    void combinedMentionAndRelationshipEvidence() {
+        var ctx = new GraduationContext(3, 0, 5, 3, "t1", null);
+        double score = scorer.score(memory(0.9), ctx);
+        assertEquals(DefaultGraduationScorer.expected(0.55, 3, 1.0), score, 1e-12);
+    }
+
+    @Test
+    void zeroStructuralEvidenceWithCorroboration() {
+        var ctx = new GraduationContext(3, 0, 0, 0, "t1", null);
+        double score = scorer.score(memory(0.9), ctx);
+        assertEquals(DefaultGraduationScorer.expected(0.0, 3, 1.0), score, 1e-12);
+    }
+
+    @Test
+    void saturationCapsEvidence() {
+        var ctx = new GraduationContext(3, 0, 20, 10, "t1", null);
+        double score = scorer.score(memory(0.9), ctx);
+        assertEquals(DefaultGraduationScorer.expected(1.0, 3, 1.0), score, 1e-12);
+    }
+
+    @Test
+    void confidenceValueIgnored() {
+        var ctx = new GraduationContext(3, 0, 5, 3, "t1", null);
+        double scoreHigh = scorer.score(memory(0.9), ctx);
+        double scoreLow = scorer.score(memory(0.1), ctx);
+        assertEquals(scoreHigh, scoreLow, 1e-12);
     }
 
     private Memory formativeMemory(Double confidence, double salience) {

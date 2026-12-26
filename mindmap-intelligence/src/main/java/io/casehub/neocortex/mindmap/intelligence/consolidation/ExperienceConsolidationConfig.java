@@ -21,6 +21,12 @@ public interface ExperienceConsolidationConfig {
     @WithDefault("false")
     boolean llmNaming();
 
+    // Provenance: engineering choice — structural evidence weights for graduation scoring (F12).
+    @WithDefault("0.5") double evidenceEdgeWeight();
+    @WithDefault("0.5") double evidenceMentionWeight();
+    @WithDefault("5")   int evidenceEdgeSaturation();
+    @WithDefault("10")  int evidenceMentionSaturation();
+
     TextSimilarity textSimilarity();
 
     interface TextSimilarity {
