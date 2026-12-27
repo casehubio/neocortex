@@ -134,3 +134,68 @@ No candidate reproduces both that and EMA. It is recorded as contested, not sett
 - P7 and P8 decide nothing. They tell the owner how firm the steer is, and what it costs.
 - No boundary is moved to make a prediction hold.
 - What a real model does with a family in place of one name is not tested here. That needs a run, and the owner's go-ahead.
+
+## 9. Amendment: the conditions checked from first principles (2026-12-27, before any candidate was run)
+
+The owner agreed to C2 and asked for everything to be checked from first principles first. The check asked two things of
+each condition: *what does this strategy act on, and is that thing there?* and *does the check mean what the condition
+needs it to mean?* C2 fails in six places.
+
+1. **"Preferred" is not "possible".** EMA's conditions say when a strategy is preferred; C2 uses them to close
+   strategies. Between 0.3 and 0.6 that shuts the whole reinterpretation and acceptance families and most of avoidance,
+   so nearly everybody would plan or ask for help. Today nothing is closed there. EMA gives no numbers, so where "low"
+   ends is ours; shutting a strategy in the middle would be a new claim with nothing behind it. A strategy should be
+   closed only when what it acts on is missing, or a source sets it against high control. Preference is the person's part.
+2. **Control does not always look forward.** The appraisal step is told that for a wrong the character has done, control
+   says "whether they had a choice". For a thing that is over, high control does not mean that anything can still be
+   changed, so it must not close the ways of living with it.
+3. **AVOIDANCE does not depend on control.** One can stay away from a thing one could have dealt with; that is what makes
+   a person avoidant. The only finding read (Hunter & Boyle) shows no effect of control. Under C2 an avoidant person
+   would never avoid a problem that can be solved.
+4. **DENIAL is not only for what is over.** The 2004 paper's example denies a *coming* effect, and gives no condition on
+   control. "Over" was an invention.
+5. **SHIFT_RESPONSIBILITY needs something to shift.** If the character had no part, blaming the other is a plain reading
+   of events, not coping. It needs a part of one's own as well as the other's.
+6. **RESIGNATION needs something to give up.** For a thing that is over, that is ACCEPTANCE.
+
+Two smaller ones. EMA asks for an unknown *and* a surprise before SEEK_INFORMATION; either leaves something to find out.
+And comparing a member's own tendency with its family's would deny confrontation to somebody at 0.85 because their
+planful score is 0.90; 0.5, the neutral value of the derivation, is a sounder line, and it applies in the same way to all
+three members that have a tendency of their own.
+
+**C3**, which replaces C2 as the rule proposed. "Can surely be changed" is control above 0.6 and not over.
+
+| Strategy | Closed when | Rests on |
+|---|---|---|
+| PLANNING, SEEK_INSTRUMENTAL_SUPPORT | control low | published model |
+| ACTIVE_CONFRONTATION | control low; own tendency below 0.5 | first principles (an act on the source needs some hold on it); the tendency unsourced |
+| SEEK_INFORMATION | control low; neither pending nor new (each at least 0.7) | published model for the direction; "either" is first principles |
+| POSITIVE_REINTERPRETATION | can surely be changed | published model |
+| MENTAL_DISENGAGEMENT | can surely be changed; own tendency below 0.5 | published model and finding (direction only); the tendency unsourced |
+| WISHFUL_THINKING | can surely be changed; over | contested, as in section 5 |
+| SUPPRESS_INFORMATION | can surely be changed | published model |
+| PROCRASTINATION | can surely be changed; over | published model for control; changeability has no input |
+| SHIFT_RESPONSIBILITY | can surely be changed; own part or the other's below 0.3 | published model; own part is first principles |
+| AVOIDANCE | over | contested: the model ties it to low control, the finding does not |
+| DENIAL | never | published model (2004): no condition given |
+| RESIGNATION | control not low; over | published model; "over" is first principles |
+| ACCEPTANCE | control not low, unless over | published model (2004: "unavoidable") |
+| SEEK_EMOTIONAL_SUPPORT | never | first principles: it acts on the feeling, and coping starts only from a strong one |
+| SUPPRESSION | own tendency below 0.5 | first principles, as above; the tendency unsourced |
+
+A check that was not stated counts as in the middle, and an unstated part in the cause as none.
+
+**Predictions for C3.** P1, P3 to P7, P9 and P10 stand for C3 as written for C2. P2 is about C1 and stands. In place of P8:
+
+| # | Prediction | Fails if |
+|---|---|---|
+| P8a | C2's cost is real: P8 as written | as P8 |
+| P8b | C3 removes it: a person led by avoidance keeps that family at every level of control | ever given another, with no load and nothing tried yet |
+| P11 | C3 has a cost elsewhere: a person led by acceptance, at control from 0.3 up and with the thing not over, is always given another family | ever given ACCEPTANCE |
+| P12 | Half of C3's answers list three strategies or fewer | the median is above three |
+| P13 | WISHFUL_THINKING is never named alone, since DENIAL is always open beside it: it can be offered, not steered to | ever named alone on a first try |
+
+C3 is adopted if P1, P3, P4, P6, P8b, P9, P10 and the wishful half of P5 hold.
+
+P13 matters for reading P1. "Asked for" includes being one of several listed. It shows that a way of coping is open to
+the character, not that the character will take it.
