@@ -71,6 +71,13 @@ public class DefaultGraduationScorer implements GraduationScorer {
         return edgeWeight * edgeScore + mentionWeight * mentionScore;
     }
 
+    /** Reliability assumed for a memory that carries no confidence: uninformative (0.5). */
+    static final double NEUTRAL_CONFIDENCE = 0.5;
+
+    private static double ownConfidence(Memory memory) {
+        return memory.confidence() != null ? memory.confidence().value() : NEUTRAL_CONFIDENCE;
+    }
+
     static double expected(double evidence, int n, double rc) {
         return (1.0 - (1.0 - evidence) * Math.pow(DOUBT_RETAINED, n)) * (0.5 + 0.5 * rc);
     }
@@ -86,7 +93,9 @@ public class DefaultGraduationScorer implements GraduationScorer {
      * combination of normalised mention count and relationship count, and {@code n} is the number
      * of corroborating observations. Each corroboration removes a quarter of remaining doubt.
      * A context count of {@link Integer#MAX_VALUE} marks a memory with no entity to corroborate;
-     * it is exempt from the gate and gets no corroboration boost ({@code p = evidence}).
+     * it is exempt from the gate and gets no corroboration boost ({@code p = evidence}). When nothing
+     * could be counted for it either (no mentions, no relationships), its own confidence stands in, 0.5
+     * when it has none: absent evidence is not evidence against it.
      *
      * <p><b>Capacity.</b> Cattell's (1971) investment theory: {@code relationalComplexity} (Halford
      * 1998) scales the quality of what is abstracted from experience by
@@ -103,7 +112,9 @@ public class DefaultGraduationScorer implements GraduationScorer {
         double evidence = computeEvidence(context.mentionCount(), context.relationshipCount());
         double support;
         if (context.corroboratingCount() == Integer.MAX_VALUE) {
-            support = evidence;
+            // No entity: nothing was counted, which is not a count of zero.
+            boolean counted = context.mentionCount() > 0 || context.relationshipCount() > 0;
+            support = counted ? evidence : ownConfidence(memory);
         } else {
             int effectiveCorroboration = Math.max(context.corroboratingCount(), context.textSimilarityCount());
             if (effectiveCorroboration < minCorroboration) { return 0.0; }

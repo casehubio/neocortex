@@ -122,6 +122,19 @@ class DefaultGraduationScorerTest {
     }
 
     @Test
+    void noEntityToCount_fallsBackToTheMemorysOwnConfidence() {
+        var ctx = new GraduationContext(Integer.MAX_VALUE, 0, 0, 0, "t1", null);
+        assertEquals(0.9, scorer.score(memory(0.9), ctx), 1e-12);
+        assertEquals(0.2, scorer.score(memory(0.2), ctx), 1e-12);
+    }
+
+    @Test
+    void noEntityButSomethingCounted_usesTheCount() {
+        var ctx = new GraduationContext(Integer.MAX_VALUE, 0, 5, 0, "t1", null);
+        assertEquals(scorer.computeEvidence(5, 0), scorer.score(memory(0.9), ctx), 1e-12);
+    }
+
+    @Test
     void saturationCapsEvidence() {
         var ctx = new GraduationContext(3, 0, 20, 10, "t1", null);
         double score = scorer.score(memory(0.9), ctx);
