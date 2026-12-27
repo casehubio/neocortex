@@ -66,16 +66,12 @@ class InspectionFindingTest {
         assertThat(report.delta()).isNull();
     }
 
+    /** The names are stored as node properties and read back with {@code valueOf}, so none may be renamed or dropped. */
     @Test
-    void allEightFindingCategoriesExist() {
-        assertThat(FindingCategory.values()).hasSize(8);
-        assertThat(FindingCategory.valueOf("ORPHANED_NODE")).isNotNull();
-        assertThat(FindingCategory.valueOf("NOISE_NODE")).isNotNull();
-        assertThat(FindingCategory.valueOf("KNOWLEDGE_GAP")).isNotNull();
-        assertThat(FindingCategory.valueOf("UNRESOLVED_CONTRADICTION")).isNotNull();
-        assertThat(FindingCategory.valueOf("WEAK_EDGE")).isNotNull();
-        assertThat(FindingCategory.valueOf("CONFIDENCE_CLUSTERING")).isNotNull();
-        assertThat(FindingCategory.valueOf("MISSING_REFERENCE")).isNotNull();
-        assertThat(FindingCategory.valueOf("STRUCTURAL_ANOMALY")).isNotNull();
+    void everyStoredFindingCategoryNameStillResolves() {
+        assertThat(FindingCategory.values()).extracting(Enum::name).containsExactlyInAnyOrder(
+                "ORPHANED_NODE", "NOISE_NODE", "KNOWLEDGE_GAP", "UNRESOLVED_CONTRADICTION",
+                "WEAK_EDGE", "CONFIDENCE_CLUSTERING", "MISSING_REFERENCE", "STRUCTURAL_ANOMALY",
+                "THIN_INNER_LIFE", "MISSING_AFFECT", "PERIOD_SKEW", "COGNITIVE_TYPE_GAP");
     }
 }
