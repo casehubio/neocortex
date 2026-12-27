@@ -170,7 +170,8 @@ this measures only the derived numbers.
 |---|---|---|
 | Nothing produces gloating, resentment, hate, love or being happy for someone | A rival's fall is felt as plain joy. Pleasure at a rival's misfortune is well attested in people (Cikara et al. 2011; van Dijk et al. 2006) | S11, S23, S25 |
 | Pity needs a goal that names whom it affects; gratification needs a part left unwired | Comforting the one you hurt brings shame, no pity | S15, S23 |
-| 9 of 16 ways of coping are never asked for. For 7 the rules and the CAPS network have no route at all, among them denial, shifting blame and holding back information | The three a hidden player lives by. The model is handed one of the others by name | S05, S14, S15 |
+| 9 of 16 ways of coping are never asked for. For 7 the rules and the CAPS network have no route at all, among them denial and shifting blame | Two that an accused hidden player is likely to reach for. The model is handed one of the others by name | S05, S14, S15 |
+| Nothing says that a thing held is being kept from somebody (one text search of the code, 2026-12-27) | A secret cannot come to mind as a secret, cost anything to keep, or shape what is said | S14, S16, S18 |
 | No event for recruitment, an unknown number of hidden ones, the end game vote, work and money, or a shield handed on | Social inference is blind to these turns. Knight 2026 leaves recruitment and the end game open too | S03, S13, S22, S23, S25 |
 | Two of nine kinds of readiness, rejection and indifference, are never produced | Being cut dead gives no pull to cut back | S20 |
 | The engine's "competitive" mode came on only for being left out (S20), not for any vote | A vote is not treated as a contest, at the inputs set here | S03, S17 |
@@ -221,6 +222,10 @@ Each stage waits for the one before, and each run for a go-ahead that names its 
   abstracts. `evidence.yaml` says which.
 
 ## Appendix. The predictions as committed
+
+Correction, 2026-12-27: prediction 6 reads the strategy `SUPPRESS_INFORMATION` as holding something back from others.
+In the engine it means to stop watching a threat. Keeping a thing from others is no way of coping there at all; that
+is a gap of its own (section 6).
 
 No model is called. The runs ask what the engine's own arithmetic can reach.
 

@@ -347,8 +347,8 @@ No model calls. Predictions were committed before the run; three of eight failed
   1,000 random casts. They reach 80% on only 26 of 86 values; 75 was predicted.
 - Callousness, manipulativeness and deceitfulness, all high, move the derived numbers about a fifth as far as
   anxiousness alone. Grandiosity, submissiveness and unusual beliefs move none.
-- The engine never asks for 9 of its 16 ways of coping. For 7 there is no route at all, among them denial, shifting
-  blame and holding back information. It never produces gloating, resentment, hate, love or being happy for someone.
+- The engine never asks for 9 of its 16 ways of coping. For 7 there is no route at all, among them denial and
+  shifting blame. It never produces gloating, resentment, hate, love or being happy for someone.
 
 **Means.**
 - The engine is weakest where a hidden role asks most: lying, hiding, and feelings about a rival. Better casting
@@ -357,3 +357,13 @@ No model calls. Predictions were committed before the run; three of eight failed
 
 **Next, in order.** The owner settles the list and the gaps (`TODO.md`); then six briefed rows, 240 calls, on a
 go-ahead.
+
+## 2026-12-27. A correction to yesterday's note, and the gaps filed as issues
+
+**Found.** Yesterday `SUPPRESS_INFORMATION` was read as holding something back from others. The engine means by it to
+stop watching a threat. The count (9 of 16 never asked for) stands; the reading of that one does not.
+
+**Means.** The gap is larger than a missing way of coping: nothing in the engine says that a thing held is being kept
+from somebody. `GAME.md` section 6 now has it as a row of its own.
+
+**Next.** The gaps are filed as issues under one epic; the order of work is there.
