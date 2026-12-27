@@ -69,6 +69,7 @@ class PsycheSnapshotCompletenessTest {
     static final Map<String, String> DERIVED = Map.ofEntries(
             Map.entry("EffectiveCognitiveDefaults.baseVersions", "version counters; restore re-derives every slot from the saved base views"),
             Map.entry("ExperienceConsolidationPhase.pendingSignals", "filled by a pass and drained by the scheduler after it; empty between passes, which is when a save point is taken"),
+            Map.entry("ExperienceConsolidationPhase.mentionCache", "counted from the stored experiences at the start of each pass and emptied at its end, also when the pass fails"),
             Map.entry("RecurringThoughtPhase.cache", "recomputed for every agent at the start of each pass, before the phases after it read it"),
             Map.entry("RecurringThoughtPhase.pendingSignals", "filled by a pass and drained after it"),
             Map.entry("RecurringThoughtPhase.pendingArtifacts", "filled by a pass and drained after it"),
