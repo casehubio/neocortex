@@ -18,6 +18,8 @@ import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 
+import org.jspecify.annotations.Nullable;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -31,10 +33,15 @@ public class BiomlCompiler {
     private static final MemoryDomain RELATIONSHIP = new MemoryDomain("relationship");
     private static final MemoryDomain MOOD = new MemoryDomain("mood");
 
+    /**
+     * @param personalityDerived whether cognitive defaults were derived and registered, which needs a registry
+     * @param personality        the document's own personality block, null when it has none
+     */
     public record CompileResult(
         int nodes, int edges, int memories,
         Map<String, String> entityNodeIds,
-        boolean personalityDerived
+        boolean personalityDerived,
+        BiomlBlock.@Nullable Personality personality
     ) {}
 
     public static CompileResult compile(
@@ -78,7 +85,7 @@ public class BiomlCompiler {
         boolean personalityDerived = compilePersonality(doc.personality(), ctx);
 
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
-                                 Map.copyOf(ctx.entityNodeIds), personalityDerived);
+                                 Map.copyOf(ctx.entityNodeIds), personalityDerived, doc.personality());
     }
 
 
