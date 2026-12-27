@@ -1,6 +1,6 @@
 package io.casehub.neocortex.generation;
 
-import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
@@ -9,7 +9,6 @@ import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
-import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
@@ -134,8 +133,13 @@ class DarwinGenerationTest {
         String apiKey = System.getenv("ANTHROPIC_API_KEY");
         if (apiKey == null || apiKey.isBlank()) return null;
 
-        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
-        ChatModel chatModel = new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        ChatModel chatModel = AnthropicChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("claude-sonnet-4-20250514")
+                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
+                .cacheSystemMessages(true)
+                .cacheTools(true)
+                .build();
         Instance<ChatModel> chatModelInstance = satisfiedInstance(chatModel);
         return new MindMapExtractor(store, chatModelInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());

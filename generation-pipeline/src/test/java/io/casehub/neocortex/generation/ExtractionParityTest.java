@@ -1,6 +1,6 @@
 package io.casehub.neocortex.generation;
 
-import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.caps.engine.RuleBasedSituationClassifier;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
@@ -10,7 +10,6 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.MindMapExtractor;
-import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
@@ -188,7 +187,12 @@ class ExtractionParityTest {
         String apiKey = System.getenv("ANTHROPIC_API_KEY");
         if (apiKey == null || apiKey.isBlank()) return null;
 
-        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
-        return new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        return AnthropicChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("claude-sonnet-4-20250514")
+                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
+                .cacheSystemMessages(true)
+                .cacheTools(true)
+                .build();
     }
 }

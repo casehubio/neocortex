@@ -1,13 +1,12 @@
 package io.casehub.neocortex.generation;
 
-import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.request.ChatRequest;
-import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -133,7 +132,12 @@ class DarwinInventorySpikeTest {
         String apiKey = System.getenv("ANTHROPIC_API_KEY");
         if (apiKey == null || apiKey.isBlank()) return null;
 
-        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
-        return new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        return AnthropicChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("claude-sonnet-4-20250514")
+                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
+                .cacheSystemMessages(true)
+                .cacheTools(true)
+                .build();
     }
 }

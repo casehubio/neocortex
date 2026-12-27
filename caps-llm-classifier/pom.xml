@@ -65,8 +65,8 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>io.casehub</groupId>
-      <artifactId>casehub-platform-agent-claude</artifactId>
+      <groupId>dev.langchain4j</groupId>
+      <artifactId>langchain4j-anthropic</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>

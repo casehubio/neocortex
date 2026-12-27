@@ -2,6 +2,7 @@ package io.casehub.neocortex.caps.llm.eval;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import io.casehub.neocortex.caps.CapsTopology;
 import io.casehub.neocortex.caps.engine.CapsTopologyLoader;
 import io.casehub.platform.agent.AgentBackend;
@@ -11,9 +12,6 @@ import io.casehub.platform.agent.AgentSession;
 import io.casehub.platform.agent.AgentSessionConfig;
 import io.casehub.platform.agent.AgentSessionInit;
 import io.casehub.platform.agent.BackendInstanceRegistry;
-import io.casehub.platform.agent.claude.ClaudeAgentClient;
-import io.casehub.platform.agent.claude.ClaudeAgentProperties;
-import io.casehub.platform.agent.claude.ClaudeAgentProvider;
 import io.casehub.platform.agent.config.PoolDeclaration;
 import io.casehub.platform.agent.gate.AimdAdmissionStrategy;
 import io.casehub.platform.agent.session.SessionLifecycleManager;
@@ -32,7 +30,11 @@ import java.util.stream.Collectors;
 
 final class EvalTestSupport {
 
-    private static volatile ClaudeAgentClient sharedClient;
+    /** Overridden with {@code -Deval.model=...}. The model the other real-model tests of this repository use. */
+    private static final String DEFAULT_MODEL     = "claude-sonnet-4-20250514";
+    /** LangChain4j's own default is 1024, which cuts long replies short. */
+    private static final int    MAX_OUTPUT_TOKENS = 8192;
+
     private static volatile AgentBackend sharedBackend;
 
     static CapsTopology loadTopology() {
@@ -43,25 +45,39 @@ final class EvalTestSupport {
         if (sharedBackend == null) {
             synchronized (EvalTestSupport.class) {
                 if (sharedBackend == null) {
-                    ClaudeAgentProperties props = new ClaudeAgentProperties() {
-                        @Override public java.util.Optional<String> binaryPath() { return java.util.Optional.empty(); }
-                        @Override public java.time.Duration defaultTimeout() { return java.time.Duration.ofMinutes(5); }
-                        @Override public int maxConcurrentSessions() { return 10; }
-                    };
-                    sharedClient = new ClaudeAgentClient(props);
-                    sharedBackend = new ClaudeAgentProvider(sharedClient);
-                    Runtime.getRuntime().addShutdownHook(new Thread(EvalTestSupport::shutdown, "eval-agent-cleanup"));
+                    sharedBackend = new ChatModelAgentBackend(claude(), EvalTestSupport::modelName);
                 }
             }
         }
         return sharedBackend;
     }
 
-    static void shutdown() {
-        var client = sharedClient;
-        if (client != null) {
-            client.shutdown();
+    private static AnthropicChatModel claude() {
+        String apiKey = System.getenv("ANTHROPIC_API_KEY");
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException("The llm-eval tests call a real model: set ANTHROPIC_API_KEY");
         }
+        return AnthropicChatModel.builder()
+                                 .apiKey(apiKey)
+                                 .modelName(System.getProperty("eval.model", DEFAULT_MODEL))
+                                 .maxTokens(MAX_OUTPUT_TOKENS)
+                                 .timeout(Duration.ofMinutes(5))
+                                 .cacheSystemMessages(true)
+                                 .build();
+    }
+
+    /**
+     * The evals ask for some models by a short name ("haiku", "opus"), which the API does not know. Which model
+     * a short name stood for has to be stated by whoever runs the eval, since the result depends on it.
+     */
+    static String modelName(String asked) {
+        if (asked.startsWith("claude-")) {return asked;}
+        String full = System.getProperty("eval.model." + asked);
+        if (full == null || full.isBlank()) {
+            throw new IllegalStateException("This eval asks for the model \"" + asked + "\": name it with -Deval.model."
+                                            + asked + "=<full model id>");
+        }
+        return full;
     }
 
     static AgentProvider agentProvider() {

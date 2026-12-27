@@ -15,9 +15,8 @@ import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhas
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ContradictionResolutionPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
 import io.casehub.neocortex.mindmap.runtime.MindMapAnalyzer;
-import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.model.chat.ChatModel;
-import io.casehub.platform.agent.claude.AnthropicNativeChatModel;
 import jakarta.enterprise.inject.Instance;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Nested;
@@ -258,8 +257,13 @@ class DarwinFullGestationTest {
     // ===========================
 
     static MindMapExtractor createExtractor(InMemoryMindMapStore store, String apiKey) {
-        var client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
-        ChatModel chatModel = new AnthropicNativeChatModel(client, "claude-sonnet-4-20250514");
+        ChatModel chatModel = AnthropicChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("claude-sonnet-4-20250514")
+                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
+                .cacheSystemMessages(true)
+                .cacheTools(true)
+                .build();
         Instance<ChatModel> chatModelInstance = satisfiedInstance(chatModel);
         return new MindMapExtractor(store, chatModelInstance,
                 unsatisfiedInstance(), unsatisfiedInstance(), unsatisfiedInstance());
