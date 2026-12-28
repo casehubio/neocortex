@@ -39,6 +39,8 @@ L2: Reflections, relationships — per-subject discovery → per-item prose
 
 Developmental dimensions (`@wound`, `@tension`, `@drive`, `@muse`) are NOT generated in the seed. They are discovered by gestation cycles 1-2 from the compiled connectome graph (BioML spec D15 — preserved). The enriched seed gives gestation a richer graph to discover from.
 
+**Behavior change from current pipeline:** The existing `BiomlGenerator.BIOML_SYSTEM_PROMPT` explicitly asks for `@wound`, `@tension`, `@drive`, `@muse` blocks. The orchestrator drops these from seed generation. Rationale: the BioML spec (D15) always intended these to be discovered from the compiled connectome graph, not generated in the seed. The current implementation pre-empted D15 by generating them monolithically; this spec corrects that by enforcing the intended boundary. Existing BioML documents with seed-generated developmental dimensions remain valid — they'll be superseded by graph-discovered versions in gestation cycles 1-2.
+
 ### Why three layers
 
 Each layer depends on the previous layer's output. Events (L0) ground inner states (L1). Inner states ground reflections and relationship dynamics (L2). Collapsing layers loses this dependency chain — L2 reflections are richer when their briefs include the actual L1 inner states, not parametric guesses.
@@ -76,12 +78,24 @@ Input:
 - Source passages relevant to this period (see §Passage Routing)
 - Period identifier and date range
 
-Output (skeleton):
-- Event ID, one-line description, when, where
-- Participant list (entity refs from inventory)
-- Confidence (stated/inferred/speculated)
+Output format: **JSON array.** The LLM is instructed to return a JSON array of event objects. JSON provides off-the-shelf parsing (`ObjectMapper.readTree()`) and eliminates format drift. Schema per event:
+
+```json
+{
+  "id": "slavery-argument",
+  "description": "Darwin and FitzRoy clash over slavery",
+  "when": "1833",
+  "where": "HMS Beagle",
+  "participants": ["charles-darwin", "robert-fitzroy"],
+  "confidence": "stated"
+}
+```
+
+If discovery output is malformed JSON or missing required fields (`id`, `description`, `participants`), retry up to 3 attempts — same as prose calls.
 
 The discovery call combines all three knowledge sources: passages (what the text describes), inventory (relationships imply interactions), and LLM parametric knowledge (known historical events). The call is in analytical mode — its system prompt frames enumeration as the task.
+
+**Inventory condensation for discovery calls** includes relationships and aliases (unlike the existing `condenseInventory()` which strips to `{id, name, type}` only). The orchestrator uses a richer condensation: `{id, name, type, aliases, relationships: [{target, type}]}`. The full alias map is also retained separately in memory for passage routing.
 
 **Prose call (one per event):**
 
@@ -153,7 +167,7 @@ Output (skeleton):
 
 The LLM selects which relationships from the inventory's full list are significant enough for detailed treatment. Significance is a judgment call — relationships matter psychologically even without explicit event co-occurrence (e.g., a deceased parent).
 
-Note: the decision review (R1-09) flagged that combining reflection discovery (holistic pattern recognition) and relationship significance judgment (enumerative) in one call may introduce task interference. If quality testing shows measurably thinner output from the combined call, split into two discovery calls. The cost is one additional LLM call and seconds of latency.
+**Two discovery calls, not one.** The spec review (R1-07) identified that combining reflection discovery (holistic pattern recognition) and relationship significance judgment (enumerative) in one call introduces the same mode contamination the spec exists to solve. Reflections and relationships are discovered in separate calls — one for each. The cost is one additional LLM call and seconds of latency; the benefit is consistency with the spec's core design principle.
 
 **Prose call (one per item):**
 
@@ -209,7 +223,7 @@ event:<id> | <when> | <description>
 
 ~4-5 lines per event. For a Darwin-scale subject with 75 events: ~375 lines (~10-15k tokens).
 
-**Selection criterion for psych items:** Top 3 `felt` items by evidence-weight (if available), falling back to document order. First `pattern` and first `mechanism` by document order. This addresses the condensation bias concern (R1-06) — evidence-weight is a semantic signal, not a production-order artifact.
+**Selection criterion for psych items:** First 3 `felt` items, first `pattern`, first `mechanism` — all by document order. Evidence-weight is unavailable at seed time (computed overlays are cycle 3's job per D16), so document order is the only available criterion. This is a known limitation: the LLM's output ordering introduces a production-order bias into what the next layer's discovery call sees. In practice, LLMs tend to list the most salient felt states first, so document order is a reasonable approximation — but not a semantic signal.
 
 ### L0+L1 → L2 condensation (events + inner states → pattern discovery)
 
@@ -229,10 +243,14 @@ L0 condensation (same as above) plus per L1 item:
 
 **System prompts differ between discovery and prose calls.** Discovery calls receive an analytical system prompt ("enumerate all events for this period..."). Prose calls receive a narrative system prompt (the existing `BIOML_SYSTEM_PROMPT` adapted for single-item generation).
 
+**Fragment parsing:** Prose calls return bare BioML blocks (e.g., a single `@event` block), not complete BioML documents. `BiomlParser.parse()` requires a `@bioml` header. The orchestrator wraps each fragment in a synthetic `@bioml` header before parsing for quality checks, then strips the wrapper before merge assembly. This avoids instructing the LLM to include headers in every call (noise and cost) and avoids writing a separate fragment parser.
+
 **Retry logic:** Per-call retry up to 3 attempts on:
-- Invalid BioML (fails `BiomlParser.validate()`)
+- Invalid BioML (fails fragment parse after synthetic wrapper)
 - Empty or null response
 - Minimum-content quality check failure (see §Quality Checks)
+
+**Partial failure strategy:** If a prose call fails after 3 retries, the item is skipped and logged. The orchestrator proceeds with partial output. The merged document is valid but incomplete — missing items are gaps for the import loop to fill. The generation is considered successful if at least one event per period was generated; otherwise it fails entirely.
 
 ---
 
@@ -312,7 +330,7 @@ L0 is naturally checkpointable per period — each period's events are independe
 
 L1 and L2 calls are individually independent — each prose call can be retried without affecting others. Re-running discovery after a crash produces equivalent items (same events/goals/beliefs, possibly with minor wording differences — the LLM is non-deterministic, but the structural output is stable given the same input).
 
-The orchestrator maintains in-memory state: which calls are complete, which are in-flight, which failed. For long-running subjects, this state can be serialised to disk at layer boundaries (after L0 complete, after L1 complete) for crash recovery.
+The orchestrator maintains in-memory state: which calls are complete, which are in-flight, which failed. At Darwin-scale (~49s total), crash recovery is simply re-running — disk serialisation is not justified for sub-minute generation. If generation for larger subjects exceeds 5 minutes, add layer-boundary disk checkpoints as a follow-up.
 
 ---
 
@@ -335,13 +353,13 @@ public class OrchestratedBiomlGenerator {
                     List<Passage> sourcePassages)
 }
 
-record PeriodSpec(String id, String dateRange, String description) {
+record PeriodSpec(String id, LocalDate start, LocalDate end, String description) {
 }
 ```
 
 Returns: a complete BioML document (events + cognitive entries + reflections + relationships) for the subject. The caller no longer iterates over periods — the orchestrator handles period decomposition internally.
 
-The old `BiomlGenerator` is retained for backward compatibility and testing (single-period monolithic generation). The orchestrator delegates to it only if configured to do so (feature flag for A/B comparison).
+The old `BiomlGenerator` is retained for testing only — quality comparison tests (extending `ModeSeparationSpikeTest`) run both and compare output. No production feature flag; no backward-compatibility shim. Once the orchestrator proves richer output, `BiomlGenerator` becomes a test utility.
 
 ---
 
