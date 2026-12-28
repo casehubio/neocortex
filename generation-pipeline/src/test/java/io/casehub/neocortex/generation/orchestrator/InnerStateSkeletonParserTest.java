@@ -14,7 +14,7 @@ class InnerStateSkeletonParserTest {
                 [{"id":"earn-father-approval","type":"goal",
                   "content":"Earn father's approval and respect",
                   "holder":"charles-darwin","scope":"life",
-                  "relatedEvents":["ev-beagle-departure","ev-origin-publication"]}]""";
+                  "relatedEventIds":["ev-beagle-departure","ev-origin-publication"]}]""";
         List<InnerStateSkeleton> items = DiscoveryParser.parseInnerStates(json);
         assertEquals(1, items.size());
         InnerStateSkeleton s = items.get(0);
@@ -32,7 +32,7 @@ class InnerStateSkeletonParserTest {
                   "content":"Species are immutable creations",
                   "holder":"charles-darwin","scope":"period",
                   "periodRef":"pre-beagle",
-                  "relatedEvents":["ev-cambridge-studies"]}]""";
+                  "relatedEventIds":["ev-cambridge-studies"]}]""";
         List<InnerStateSkeleton> items = DiscoveryParser.parseInnerStates(json);
         assertEquals("period", items.get(0).scope());
         assertEquals("pre-beagle", items.get(0).periodRef());
@@ -44,7 +44,7 @@ class InnerStateSkeletonParserTest {
                 [{"id":"slavery-abomination","type":"belief",
                   "content":"Slavery is a moral abomination",
                   "holder":"charles-darwin","scope":"life",
-                  "relatedEvents":["ev-slavery-argument","ev-brazil-slavery"]}]""";
+                  "relatedEventIds":["ev-slavery-argument","ev-brazil-slavery"]}]""";
         List<InnerStateSkeleton> items = DiscoveryParser.parseInnerStates(json);
         assertEquals(List.of("ev-slavery-argument", "ev-brazil-slavery"),
                 items.get(0).relatedEventIds());

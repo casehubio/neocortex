@@ -37,7 +37,7 @@ public class DiscoveryParser {
                     nullableText(node, "holder"),
                     nullableText(node, "scope"),
                     nullableText(node, "periodRef"),
-                    stringList(node, "relatedEvents")));
+                    stringList(node, "relatedEventIds")));
         }
         return results;
     }
@@ -49,8 +49,8 @@ public class DiscoveryParser {
             String id = requireField(node, "id");
             results.add(new ReflectionSkeleton(id,
                     nullableText(node, "patternDescription"),
-                    stringList(node, "relatedEvents"),
-                    stringList(node, "relatedInnerStates")));
+                    stringList(node, "relatedEventIds"),
+                    stringList(node, "relatedInnerStateIds")));
         }
         return results;
     }
@@ -63,7 +63,7 @@ public class DiscoveryParser {
             String entityB = requireField(node, "entityB");
             results.add(new RelationshipSkeleton(entityA, entityB,
                     nullableText(node, "type"),
-                    stringList(node, "keyEvents"),
+                    stringList(node, "keyEventIds"),
                     nullableText(node, "arcDescription")));
         }
         return results;

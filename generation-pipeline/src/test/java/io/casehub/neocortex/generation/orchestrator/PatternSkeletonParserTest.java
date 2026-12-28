@@ -12,8 +12,8 @@ class PatternSkeletonParserTest {
     void parsesReflectionWithRelatedEventsAndInnerStates() {
         String json = """
                 [{"id":"geographical-replacement","patternDescription":"Species replace each other geographically",
-                  "relatedEvents":["ev-galapagos","ev-patagonia"],
-                  "relatedInnerStates":["species-fixity"]}]""";
+                  "relatedEventIds":["ev-galapagos","ev-patagonia"],
+                  "relatedInnerStateIds":["species-fixity"]}]""";
         List<ReflectionSkeleton> reflections = DiscoveryParser.parseReflections(json);
         assertEquals(1, reflections.size());
         ReflectionSkeleton r = reflections.get(0);
@@ -28,7 +28,7 @@ class PatternSkeletonParserTest {
         String json = """
                 [{"entityA":"charles-darwin","entityB":"robert-fitzroy",
                   "type":"captain-subordinate",
-                  "keyEvents":["ev-slavery-argument","ev-beagle-departure"],
+                  "keyEventIds":["ev-slavery-argument","ev-beagle-departure"],
                   "arcDescription":"Collaboration deteriorating into conflict over moral values"}]""";
         List<RelationshipSkeleton> rels = DiscoveryParser.parseRelationships(json);
         assertEquals(1, rels.size());

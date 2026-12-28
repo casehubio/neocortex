@@ -56,10 +56,17 @@ public class OrchestratedBiomlGenerator {
             List<String> fragments = executeProseCallsParallel(
                     skeletons.stream().map(s -> buildEventBrief(s, inventoryJson, skeletons, passages)).toList(),
                     "event", subject);
-            eventFragmentsByPeriod.put(period.id(), fragments);
-            for (int i = 0; i < Math.min(skeletons.size(), fragments.size()); i++) {
-                allEventProse.put(skeletons.get(i).id(), fragments.get(i));
+            var nonNullFragments = new ArrayList<String>();
+            for (int i = 0; i < fragments.size(); i++) {
+                String frag = fragments.get(i);
+                if (frag != null) {
+                    nonNullFragments.add(frag);
+                    if (i < skeletons.size()) {
+                        allEventProse.put(skeletons.get(i).id(), frag);
+                    }
+                }
             }
+            eventFragmentsByPeriod.put(period.id(), nonNullFragments);
         }
 
         String condensedEvents = condenseEvents(allEventSkeletons, allEventProse);
@@ -69,7 +76,7 @@ public class OrchestratedBiomlGenerator {
         List<String> cognitiveFragments = executeProseCallsParallel(
                 innerStates.stream().map(s -> buildInnerStateBrief(s, condensedEvents, inventoryJson, passages)).toList(),
                 innerStates.stream().map(InnerStateSkeleton::type).toList(),
-                subject);
+                subject).stream().filter(Objects::nonNull).toList();
 
         String condensedInnerStates = condenseInnerStates(innerStates);
 
@@ -77,12 +84,12 @@ public class OrchestratedBiomlGenerator {
         List<ReflectionSkeleton> reflections = discoverReflections(condensedInventory, condensedEvents, condensedInnerStates, passages);
         List<String> reflectionFragments = executeProseCallsParallel(
                 reflections.stream().map(s -> buildReflectionBrief(s, condensedEvents, condensedInnerStates, inventoryJson, passages)).toList(),
-                "reflection", subject);
+                "reflection", subject).stream().filter(Objects::nonNull).toList();
 
         List<RelationshipSkeleton> relationships = discoverRelationships(condensedInventory, condensedEvents, condensedInnerStates, passages);
         List<String> relationshipFragments = executeProseCallsParallel(
                 relationships.stream().map(s -> buildRelationshipBrief(s, condensedEvents, condensedInnerStates, inventoryJson, passages)).toList(),
-                "relationship", subject);
+                "relationship", subject).stream().filter(Objects::nonNull).toList();
 
         return BiomlMergeAssembler.merge(subject, periods, eventFragmentsByPeriod,
                 cognitiveFragments, reflectionFragments, relationshipFragments);
@@ -95,28 +102,16 @@ public class OrchestratedBiomlGenerator {
                 "Enumerate all significant events for the " + period.id() + " period (" +
                         period.start() + " to " + period.end() + ": " + period.description() + ").",
                 condensedInventory, passages);
-        String response = callWithRetry(DiscoveryPrompts.L0_SYSTEM, userPrompt);
-        if (response == null || response.isBlank()) return List.of();
-        try {
-            return DiscoveryParser.parseEvents(response);
-        } catch (DiscoveryParseException e) {
-            LOG.warning("L0 discovery parse failed: " + e.getMessage());
-            return List.of();
-        }
+        return discoverWithRetry(DiscoveryPrompts.L0_SYSTEM, userPrompt, "L0",
+                DiscoveryParser::parseEvents);
     }
 
     private List<InnerStateSkeleton> discoverInnerStates(String condensedInventory, String condensedEvents, List<Passage> passages) {
         String userPrompt = buildDiscoveryUserPrompt(
                 "Enumerate all goals, beliefs, and fears held by the subject.\n\nEvents discovered so far:\n" + condensedEvents,
                 condensedInventory, passages);
-        String response = callWithRetry(DiscoveryPrompts.L1_SYSTEM, userPrompt);
-        if (response == null || response.isBlank()) return List.of();
-        try {
-            return DiscoveryParser.parseInnerStates(response);
-        } catch (DiscoveryParseException e) {
-            LOG.warning("L1 discovery parse failed: " + e.getMessage());
-            return List.of();
-        }
+        return discoverWithRetry(DiscoveryPrompts.L1_SYSTEM, userPrompt, "L1",
+                DiscoveryParser::parseInnerStates);
     }
 
     private List<ReflectionSkeleton> discoverReflections(String condensedInventory, String condensedEvents,
@@ -125,14 +120,8 @@ public class OrchestratedBiomlGenerator {
                 "Enumerate all reflections and meta-cognitive patterns.\n\nEvents:\n" + condensedEvents +
                         "\n\nInner states:\n" + condensedInnerStates,
                 condensedInventory, passages);
-        String response = callWithRetry(DiscoveryPrompts.L2_REFLECTION_SYSTEM, userPrompt);
-        if (response == null || response.isBlank()) return List.of();
-        try {
-            return DiscoveryParser.parseReflections(response);
-        } catch (DiscoveryParseException e) {
-            LOG.warning("L2 reflection discovery parse failed: " + e.getMessage());
-            return List.of();
-        }
+        return discoverWithRetry(DiscoveryPrompts.L2_REFLECTION_SYSTEM, userPrompt, "L2-reflection",
+                DiscoveryParser::parseReflections);
     }
 
     private List<RelationshipSkeleton> discoverRelationships(String condensedInventory, String condensedEvents,
@@ -141,14 +130,26 @@ public class OrchestratedBiomlGenerator {
                 "Identify which relationships are psychologically significant.\n\nEvents:\n" + condensedEvents +
                         "\n\nInner states:\n" + condensedInnerStates,
                 condensedInventory, passages);
-        String response = callWithRetry(DiscoveryPrompts.L2_RELATIONSHIP_SYSTEM, userPrompt);
-        if (response == null || response.isBlank()) return List.of();
-        try {
-            return DiscoveryParser.parseRelationships(response);
-        } catch (DiscoveryParseException e) {
-            LOG.warning("L2 relationship discovery parse failed: " + e.getMessage());
-            return List.of();
+        return discoverWithRetry(DiscoveryPrompts.L2_RELATIONSHIP_SYSTEM, userPrompt, "L2-relationship",
+                DiscoveryParser::parseRelationships);
+    }
+
+    private <T> List<T> discoverWithRetry(String systemPrompt, String userPrompt, String layer,
+                                           java.util.function.Function<String, List<T>> parser) {
+        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+            String response = callLlm(systemPrompt, userPrompt);
+            if (response == null || response.isBlank()) {
+                LOG.warning(layer + " discovery empty response (attempt " + attempt + ")");
+                continue;
+            }
+            try {
+                return parser.apply(response);
+            } catch (DiscoveryParseException e) {
+                LOG.warning(layer + " discovery parse failed (attempt " + attempt + "): " + e.getMessage());
+            }
         }
+        LOG.warning(layer + " discovery failed after " + MAX_RETRIES + " attempts");
+        return List.of();
     }
 
     // --- Brief building ---
@@ -207,7 +208,6 @@ public class OrchestratedBiomlGenerator {
             }
             return futures.stream()
                     .map(CompletableFuture::join)
-                    .filter(Objects::nonNull)
                     .toList();
         }
     }
@@ -231,25 +231,19 @@ public class OrchestratedBiomlGenerator {
 
     // --- LLM call mechanics ---
 
-    private String callWithRetry(String systemPrompt, String userPrompt) {
-        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-            String response = callLlm(systemPrompt, userPrompt);
-            if (response != null && !response.isBlank()) {
-                return response;
-            }
-            LOG.warning("Empty discovery response (attempt " + attempt + ")");
-        }
-        return null;
-    }
-
     private String callLlm(String systemPrompt, String userPrompt) {
-        var request = ChatRequest.builder()
-                .messages(List.of(
-                        SystemMessage.from(systemPrompt),
-                        UserMessage.from(userPrompt)))
-                .build();
-        var response = chatModel.chat(request);
-        return response.aiMessage().text();
+        try {
+            var request = ChatRequest.builder()
+                    .messages(List.of(
+                            SystemMessage.from(systemPrompt),
+                            UserMessage.from(userPrompt)))
+                    .build();
+            var response = chatModel.chat(request);
+            return response.aiMessage().text();
+        } catch (Exception e) {
+            LOG.warning("LLM call failed: " + e.getMessage());
+            return null;
+        }
     }
 
     // --- Condensation ---
