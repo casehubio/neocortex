@@ -1,10 +1,19 @@
 {
   "subjects": [
     "Atticus Finch",
+    "Ban Zhao",
+    "Confucius",
     "Darwin",
+    "Frederick Douglass",
     "Frida Kahlo",
+    "Genghis Khan",
+    "Hermione Granger",
+    "Jean Luc Picard",
     "Marcus Aurelius",
-    "Napoleon"
+    "Margaret Thatcher",
+    "Marie Curie",
+    "Napoleon",
+    "Wu Zetian"
   ],
   "dimensions": [
     "affect",
@@ -39,7 +48,41 @@
       "theory_of_mind": "RICH",
       "cultural_context": "RICH",
       "sub_thoughts": "RICH",
-      "habituation": "ADEQUATE"
+      "habituation": "RICH"
+    },
+    "Ban Zhao": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Confucius": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
     },
     "Darwin": {
       "affect": "RICH",
@@ -49,11 +92,28 @@
       "drive_impact": "RICH",
       "caps_inputs": "RICH",
       "goal_system": "RICH",
-      "relationships": "ADEQUATE",
+      "relationships": "RICH",
       "cognitive_distortions": "RICH",
       "moral_reasoning": "RICH",
-      "defense_mechanisms": "ADEQUATE",
-      "theory_of_mind": "THIN",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Frederick Douglass": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
       "cultural_context": "RICH",
       "sub_thoughts": "RICH",
       "habituation": "RICH"
@@ -69,7 +129,58 @@
       "relationships": "RICH",
       "cognitive_distortions": "RICH",
       "moral_reasoning": "RICH",
-      "defense_mechanisms": "THIN",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Genghis Khan": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Hermione Granger": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Jean Luc Picard": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
       "theory_of_mind": "RICH",
       "cultural_context": "RICH",
       "sub_thoughts": "RICH",
@@ -86,7 +197,41 @@
       "relationships": "RICH",
       "cognitive_distortions": "RICH",
       "moral_reasoning": "RICH",
-      "defense_mechanisms": "ADEQUATE",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Margaret Thatcher": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
+    },
+    "Marie Curie": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
       "theory_of_mind": "RICH",
       "cultural_context": "RICH",
       "sub_thoughts": "RICH",
@@ -100,42 +245,104 @@
       "drive_impact": "RICH",
       "caps_inputs": "RICH",
       "goal_system": "RICH",
-      "relationships": "ADEQUATE",
+      "relationships": "RICH",
       "cognitive_distortions": "RICH",
       "moral_reasoning": "RICH",
       "defense_mechanisms": "RICH",
-      "theory_of_mind": "THIN",
+      "theory_of_mind": "RICH",
       "cultural_context": "RICH",
       "sub_thoughts": "RICH",
-      "habituation": "ADEQUATE"
+      "habituation": "RICH"
+    },
+    "Wu Zetian": {
+      "affect": "RICH",
+      "occ_emotions": "RICH",
+      "sec_appraisal": "RICH",
+      "action_tendencies": "RICH",
+      "drive_impact": "RICH",
+      "caps_inputs": "RICH",
+      "goal_system": "RICH",
+      "relationships": "RICH",
+      "cognitive_distortions": "RICH",
+      "moral_reasoning": "RICH",
+      "defense_mechanisms": "RICH",
+      "theory_of_mind": "RICH",
+      "cultural_context": "RICH",
+      "sub_thoughts": "RICH",
+      "habituation": "RICH"
     }
   },
   "thin_columns": [],
   "per_subject_summary": {
     "Atticus Finch": {
-      "rich": 14,
-      "adequate": 1,
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Ban Zhao": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Confucius": {
+      "rich": 15,
+      "adequate": 0,
       "thin": 0
     },
     "Darwin": {
-      "rich": 12,
-      "adequate": 2,
-      "thin": 1
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Frederick Douglass": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
     },
     "Frida Kahlo": {
-      "rich": 14,
+      "rich": 15,
       "adequate": 0,
-      "thin": 1
+      "thin": 0
+    },
+    "Genghis Khan": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Hermione Granger": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Jean Luc Picard": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
     },
     "Marcus Aurelius": {
-      "rich": 14,
-      "adequate": 1,
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Margaret Thatcher": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Marie Curie": {
+      "rich": 15,
+      "adequate": 0,
       "thin": 0
     },
     "Napoleon": {
-      "rich": 12,
-      "adequate": 2,
-      "thin": 1
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
+    },
+    "Wu Zetian": {
+      "rich": 15,
+      "adequate": 0,
+      "thin": 0
     }
   }
 }
