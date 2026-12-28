@@ -186,11 +186,11 @@ Output: `@relationship` block with target, type, description, psych annotations.
 
 The orchestrator receives all source passages for the subject. For L0 per-period discovery calls, passages must be routed to the relevant period.
 
-**Strategy:** Temporal filtering. Each passage carries metadata (date range or period association, assigned during the Inventory stage). The orchestrator filters passages by temporal overlap with the period's date range. Passages without temporal metadata go to ALL period discovery calls (they may be relevant anywhere).
+**Strategy:** Temporal filtering. The `Passage` record carries a nullable `dateHint` (`Instant`). The orchestrator filters passages whose `dateHint` falls within the period's date range. Passages with null `dateHint` go to ALL period discovery calls (they may be relevant anywhere).
 
 For L1/L2 discovery calls: all passages are available (the calls are per-subject).
 
-For prose calls at any layer: passages relevant to the specific item. For events, passages that mention the event or its participants. For goals/beliefs/fears, passages that mention the item. Relevance is determined by entity co-occurrence — does the passage mention any entity from the item's participant/holder/related list?
+For prose calls at any layer: passages relevant to the specific item. For events, passages whose `dateHint` falls near the event's `when` and whose text contains any participant entity name or alias (string match against inventory aliases). For goals/beliefs/fears, passages whose text mentions the holder entity or any related-event participant. Relevance is determined by entity name/alias string matching against inventory data — not semantic similarity.
 
 ---
 
@@ -242,7 +242,7 @@ Each prose call's output is checked for minimum content before acceptance. These
 
 | Call type | Minimum content |
 |---|---|
-| Event | ≥1 `@participant` block; each participant has ≥1 `felt` item |
+| Event | ≥1 `@participant` block; at least one participant has ≥1 `felt` item |
 | Goal | Non-empty `content`; non-empty `holder` |
 | Belief | Non-empty `content`; non-empty `holder`; non-empty `confidence` |
 | Fear | Non-empty `content`; non-empty `holder` |
@@ -310,7 +310,7 @@ Actual latency depends on API tier rate limits. At constrained tiers, effective 
 
 L0 is naturally checkpointable per period — each period's events are independent. If the orchestrator crashes during L0, completed periods' events are retained and only incomplete periods need re-running.
 
-L1 and L2 calls are individually independent — each prose call can be retried without affecting others. The discovery skeletons are deterministic given the same input, so re-running discovery after a crash produces the same items.
+L1 and L2 calls are individually independent — each prose call can be retried without affecting others. Re-running discovery after a crash produces equivalent items (same events/goals/beliefs, possibly with minor wording differences — the LLM is non-deterministic, but the structural output is stable given the same input).
 
 The orchestrator maintains in-memory state: which calls are complete, which are in-flight, which failed. For long-running subjects, this state can be serialised to disk at layer boundaries (after L0 complete, after L1 complete) for crash recovery.
 
@@ -331,8 +331,11 @@ public class OrchestratedBiomlGenerator {
     OrchestratedBiomlGenerator(ChatModel chatModel)
     
     String generate(String inventoryJson,
-                    List<String> periods,
+                    List<PeriodSpec> periods,
                     List<Passage> sourcePassages)
+}
+
+record PeriodSpec(String id, String dateRange, String description) {
 }
 ```
 
