@@ -1,7 +1,7 @@
 # A character of the golden-brief kit. Entries name the characters they use. Add what later entries need; do not
 # change what earlier entries relied on (listed under used_by).
 id: W
-used_by: [GB-001, GB-002, GB-003, GB-004]
+used_by: [GB-001, GB-002, GB-003, GB-004, GB-005]
 who: W works in the seed house, at the bench, sorting seed trays.
 # Make-up, in plain words. "Not given" means no entry has needed it yet; level 5 entries will.
 personality: not given
@@ -30,6 +30,12 @@ states:
   trays-finished:
     happened: W told the others the spring trays would be sorted by tonight, and W sorted the last of them an hour ago.
     feels: W is pleased to have it done.
+  competing-affiliation-dominant:
+    happened: For two days W has kept to the bench and has not really spoken with anyone. The old seed store's ledger has been on the shelf since this morning; W has not opened it.
+    feels: The quiet has started to weigh, and W has wanted company more with every hour. W is curious about the ledger, but that can wait.
+  competing-curiosity-dominant:
+    happened: Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago. The old seed store's ledger has been on the shelf for days, and W has not opened it.
+    feels: W has had plenty of company and feels settled. The not-knowing about the ledger has been nagging at W for days, and W has wanted to open it more with every hour.
 # How the cognitive system is given this character today, for the emergent arm. To be replaced by seeding from this file.
 emergent_today: >-
   Scripted, not from this file: a neutral make-up; one recorded exchange with mara ("mara talks about the week's

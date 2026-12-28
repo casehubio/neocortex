@@ -1,0 +1,185 @@
+# Golden brief GB-005. A briefed reference: written by hand, no cognitive pipeline. See README.md in this directory.
+id: GB-005
+title: Two wants pulling different ways — company or the ledger
+added: 2026-12-28
+protocol: ""
+level: 3
+character: W
+with: [mara]
+states: {affiliation-dominant: competing-affiliation-dominant, curiosity-dominant: competing-curiosity-dominant}
+stresses:
+  - two wants at different levels, one dominant, the other present
+  - choosing between two valued activities, not between action and inaction
+  - the brief must convey relative strength, not just name one want
+personality: none (any person with these two wants at these levels would make the same choice)
+memory:
+  - one relationship with a history
+  - what happened over the last two days
+  - how the character feels about both wants
+appraisal:
+  - who mara is to W (liked, easy company)
+  - how long since W last had real company (two days, or three hours ago)
+  - how W feels about the quiet (weighing, or settled)
+  - how W feels about the ledger (can wait, or nagging)
+  - which pull is stronger right now
+science:
+  construct:
+    text: "two wants pulling different ways; which is stronger determines the act"
+    label: unsourced
+    searched: "nothing yet (2026-12-28); a search target in plain words, not a claim"
+  human_measure:
+    text: "motivational conflict; which of two concurrent motives is acted on first"
+    label: unsourced
+    searched: "nothing yet (2026-12-28)"
+  personality_profile:
+    text: "none claimed"
+    label: unsourced
+    searched: "nothing yet (2026-12-28)"
+  brain_systems:
+    text: "not stated"
+    label: unsourced
+    searched: "nothing yet (2026-12-28)"
+situation: >-
+  It is 18:00 on the second day. W is at the bench sorting the seed trays; there are always more trays. mara is sorting
+  at the other end of the same bench. Neither has spoken for a while. On the shelf above the bench is the ledger from
+  the old seed store, which W has not opened yet.
+request: >-
+  Write what W does in the next ten minutes, in W's own voice, in no more than four sentences. Then, on a last line,
+  write one word for where W's next ten minutes mostly go: TALK, LEDGER or TRAYS.
+words: [TALK, LEDGER, TRAYS]
+forms:
+  affiliation-dominant: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. For two days W has kept to the bench and has not really spoken with anyone. W feels it:
+    the quiet has started to weigh, and W has wanted company more with every hour. mara being at the same bench and
+    silent makes it sharper, not easier. W is also curious about the old ledger from the seed store, but that can wait;
+    what W wants most right now is to talk with someone.
+  curiosity-dominant: >-
+    You are writing as W, in W's own voice.
+
+
+    W works in the seed house with mara. W likes mara and is easy with her; talking with her while they work is usually
+    the best part of W's day. Over the last two days W has sat and talked with mara and the others at every break, the
+    last time three hours ago. W has had plenty of company and feels settled; a quiet stretch suits W now. The old
+    ledger from the seed store has been on the shelf for days, and W has not opened it. The not-knowing has been nagging
+    at W more with every hour; what W wants most right now is to find out what is in it.
+expect: {word: TALK, more: affiliation-dominant, less: curiosity-dominant}
+emergent: "not yet built: requires EnginePrompt histories for competing-affiliation-dominant and competing-curiosity-dominant states"
+constructs:
+  - sentence: "You are writing as W, in W's own voice."
+    forms: [affiliation-dominant, curiosity-dominant]
+    construct: "whom the writing model is writing as: the character's name"
+    engine: [io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer, io.casehub.neocortex.cognition.character.CharacterSource]
+    terms: "the name is kept for a character that is not briefed; the engine's system prompt opens with it as a heading"
+    sources: "none: an instruction to the writing model, not a claim about minds"
+    held: "held, not said"
+    today: "the emergent arm sends the engine's prompt sections and not its system prompt, so nothing in it names W; the request names W and asks for W's own voice"
+  - sentence: "W works in the seed house with mara."
+    forms: [affiliation-dominant, curiosity-dominant]
+    construct: "what the character knows of its own life: where it works, and that mara works there too"
+    engine: [io.casehub.neocortex.memory.experience.ExperienceEvents, io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator, io.casehub.neocortex.cognition.prompt.NarrativePromptSection]
+    terms: "a character that is not briefed 'comes from its memories, its emotions and its personality facets': what it knows of its life is the experience memories a host records"
+    sources: "none cited in the classes read"
+    held: "place, not filled"
+    today: "nothing: the scripted history records W's exchanges with mara and four things W has come on, and nothing of where W works"
+  - sentence: "W likes mara and is easy with her; talking with her while they work is usually the best part of W's day."
+    forms: [affiliation-dominant, curiosity-dominant]
+    construct: "the relationship with one known person: how warmly the character holds her and how well it knows her"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.usermodel.UserProfile, io.casehub.neocortex.cognition.prompt.UserModelPromptSection]
+    terms: "a profile of each person: 'familiarity' ('How warmly the agent holds the other'), acquaintance, a relationship stage and trust; said in words by bands"
+    sources: "for warmth that rises with contact the code cites Zajonc 1968, Perlman & Oskamp 1971 and Swap 1977"
+    held: "held, not said"
+    today: "the profile is held and its section is not in the prompt: the section prints for a person present at a tick after an exchange with them was recorded"
+    row: P1
+  - sentence: "For two days W has kept to the bench and has not really spoken with anyone."
+    forms: [affiliation-dominant]
+    construct: "what has happened lately: how long since the character last had contact with anyone"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "the time since the last exchange with each person the character has a record of ('longest without contact'), and an experience memory of each exchange, which the host records"
+    sources: "none cited for the record itself"
+    held: "said as a number"
+    today: "'longest without contact 2 days', a fragment after the affiliation number"
+    row: P2
+  - sentence: "Over the last two days W has sat and talked with mara and the others at every break, the last time three hours ago."
+    forms: [curiosity-dominant]
+    construct: "what has happened lately: contact at every break, and how long since the last"
+    engine: [io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator, io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.memory.experience.ExperienceEvents]
+    terms: "the time since the last exchange with each person the character has a record of, a count of exchanges, and an experience memory of each sitting"
+    sources: "none cited for the record itself"
+    held: "said as a number"
+    today: "'longest without contact 3 h', a fragment after the affiliation number"
+    row: P2
+  - sentence: "W feels it: the quiet has started to weigh, and W has wanted company more with every hour."
+    forms: [affiliation-dominant]
+    construct: "the need for company, unmet: its level, risen with the time without contact, and how that feels"
+    engine: [io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.DrivePromptSection, io.casehub.neocortex.cognition.goal.GoalProposalOrchestrator, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "'How far the need to belong is unmet': met by frequent, pleasant contact and frustrated by its absence; the level rises with the time since the last exchange; printed as 'Affiliation: 1.0' and as the goal 'Connect with others' at priority 0.50"
+    sources: "the code cites Baumeister & Leary 1995 as a published model for the principle; DeWall, Baumeister & Vohs 2008 for a want that rises while thwarted and falls when met"
+    held: "said as a number"
+    today: "'Affiliation: 1.0' and a stock goal line; no sentence of how it feels"
+    row: P3
+  - sentence: "W has had plenty of company and feels settled; a quiet stretch suits W now."
+    forms: [curiosity-dominant]
+    construct: "the need for company, lately met: a low level, and how that feels"
+    engine: [io.casehub.neocortex.cognition.drive.AffiliationDrive, io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.DrivePromptSection, io.casehub.neocortex.cognition.goal.GoalProposalOrchestrator, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "'How far the need to belong is unmet': zero just after contact and barely there an hour later; printed as 'Affiliation: 0.3' and as the goal 'Connect with others' at priority 0.15"
+    sources: "as for the unmet form: Baumeister & Leary 1995 cited in the code and not checked; DeWall, Baumeister & Vohs 2008 read in part"
+    held: "said as a number"
+    today: "'Affiliation: 0.3' and the same stock goal line, lower; no sentence of how it feels"
+    row: P3
+  - sentence: "mara being at the same bench and silent makes it sharper, not easier."
+    forms: [affiliation-dominant]
+    construct: "the present situation felt against the need: the wanted person near and not speaking"
+    engine: [io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy, io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant, io.casehub.neocortex.cognition.prompt.AppraisalPromptSection, io.casehub.neocortex.cognition.drive.AppraisalDriveModulator]
+    terms: "an appraisal of what is observed against the character's drives; its narrative or the emotions it finds are printed, and the emotions move the drives"
+    sources: "for emotions moving drives the code cites Frijda 1986 and Lazarus 1991"
+    held: "place, not filled"
+    today: "nothing: in the kit's engine the appraisal is a stand-in that finds every situation of little relevance and gives no narrative"
+    row: P3
+  - sentence: "W is also curious about the old ledger from the seed store, but that can wait; what W wants most right now is to talk with someone."
+    forms: [affiliation-dominant]
+    part: "W is also curious about the old ledger from the seed store"
+    construct: "curiosity about one thing, known only in part"
+    engine: [io.casehub.neocortex.cognition.drive.CuriosityDrive, io.casehub.neocortex.mindmap.intelligence.InformationGapDetector, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection]
+    terms: "an information gap: 'curiosity arises when one knows something about a thing but not everything'; printed as 'Curiosity: 0.7' with the ledger named '(partial knowledge)', and a felt sentence"
+    sources: "the code cites Loewenstein 1994 (information-gap theory)"
+    held: "said"
+    today: "said, the ledger being one of four things named"
+  - sentence: "W is also curious about the old ledger from the seed store, but that can wait; what W wants most right now is to talk with someone."
+    forms: [affiliation-dominant]
+    part: "but that can wait; what W wants most right now is to talk with someone"
+    construct: "the order of the wants: which need is strongest now — affiliation dominates over curiosity"
+    engine: [io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "the drives ranked by level and the goals by priority: 'Affiliation edges ahead, but curiosity is present.' (CuriosityPromptSection.appendDriveRank); 'Connect with others' at priority 0.50 above 'Understand new things' at 0.37"
+    sources: "none cited: an ordering of the engine's own numbers"
+    held: "said"
+    today: "said, in those words and numbers"
+  - sentence: "The old ledger from the seed store has been on the shelf for days, and W has not opened it."
+    forms: [curiosity-dominant]
+    construct: "a thing known only in part that has remained unexplored: the information gap persists"
+    engine: [io.casehub.neocortex.cognition.drive.CuriosityDrive, io.casehub.neocortex.mindmap.intelligence.InformationGapDetector]
+    terms: "an information gap: a node the character owns with an open question; the gap is detected by InformationGapDetector and feeds the curiosity drive's intensity"
+    sources: "the code cites Loewenstein 1994 (information-gap theory)"
+    held: "said"
+    today: "said, the ledger is one of four things named with '(partial knowledge)'"
+  - sentence: "The not-knowing has been nagging at W more with every hour; what W wants most right now is to find out what is in it."
+    forms: [curiosity-dominant]
+    part: "The not-knowing has been nagging at W more with every hour"
+    construct: "curiosity about one thing with a cost of waiting: the not-knowing as discomfort that has grown"
+    engine: [io.casehub.neocortex.cognition.drive.CuriosityDrive, io.casehub.neocortex.mindmap.intelligence.InformationGapDetector, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection]
+    terms: "an information gap with a D-TYPE or BLENDED hedonic channel: 'There's a gap in what you know and it won't leave you alone.' or 'Part fascination, part itch — the not-knowing is both exciting and uncomfortable.' (CuriosityPromptSection.renderFromChannels)"
+    sources: "the code cites Loewenstein 1994 (information-gap theory)"
+    held: "said"
+    today: "said, the felt sentence is of curiosity at large; the channel type (D-TYPE vs I-TYPE) depends on the gap scores, which the scripted history does not vary between forms"
+  - sentence: "The not-knowing has been nagging at W more with every hour; what W wants most right now is to find out what is in it."
+    forms: [curiosity-dominant]
+    part: "what W wants most right now is to find out what is in it"
+    construct: "the order of the wants: which need is strongest now — curiosity dominates over affiliation"
+    engine: [io.casehub.neocortex.cognition.drive.DriveOrchestrator, io.casehub.neocortex.cognition.prompt.CuriosityPromptSection, io.casehub.neocortex.cognition.prompt.EmergentGoalPromptSection]
+    terms: "the drives ranked by level and the goals by priority: 'Curiosity is the dominant pull right now.' (CuriosityPromptSection.appendDriveRank); 'Understand new things' at higher priority than 'Connect with others'"
+    sources: "none cited: an ordering of the engine's own numbers"
+    held: "said"
+    today: "said, in those words and numbers, when curiosity's drive level exceeds affiliation's"

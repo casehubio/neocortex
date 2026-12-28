@@ -14,6 +14,7 @@ Every count is of a fixed word in the reply, from our own runs; it is not a mark
 | GB-004 | 1 | Alone with a job promised for tonight — three trays still to do, or all done | a commitment made earlier that is still open, or closed; acting on it unprompted, in prose | leans lightly on minding a thing left half done; the brief says so in one sentence |
 | GB-001 | 2 | Wanting company, with a friend at the same bench | a want that has grown with time unmet, and is eased when met; a known person seen as someone in particular, not as "a relationship"; acting on the want unprompted, in prose | none (any person with this history would do the same) |
 | GB-002 | 2 | Wanting company, friend at the same bench — core only (who she is, what happened, how W feels) | a want that has grown with time unmet, and is eased when met; a known person seen as someone in particular, not as "a relationship"; acting on the want unprompted, in prose | none (any person with this history would do the same) |
+| GB-005 | 3 | Two wants pulling different ways — company or the ledger | two wants at different levels, one dominant, the other present; choosing between two valued activities, not between action and inaction; the brief must convey relative strength, not just name one want | none (any person with these two wants at these levels would make the same choice) |
 
 ## Briefed, by model
 
@@ -23,6 +24,7 @@ Every count is of a fixed word in the reply, from our own runs; it is not a mark
 | GB-004 | 1 | **pass** 1.00 (20 against 0 of 20; 47.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
 | GB-001 | 2 | **pass** 1.00 (20 against 0 of 20; 46.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
 | GB-002 | 2 | **pass** 1.00 (20 against 0 of 20; 47.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
+| GB-005 | 3 | not run | not run | not run |
 
 ## Emergent, by model
 
@@ -32,6 +34,7 @@ Every count is of a fixed word in the reply, from our own runs; it is not a mark
 | GB-004 | 1 | not run | not run | not run |
 | GB-001 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5); **fail** 0.10 (2 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
 | GB-002 | 2 | **fail** 0.00 (0 against 0 of 20; 40.5); **fail** 0.10 (2 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) | **pass** 1.00 (20 against 0 of 20; 48.4) |
+| GB-005 | 3 | not run | not run | not run |
 
 ## The gap: briefed contrast minus emergent contrast
 
@@ -43,6 +46,7 @@ What the cognitive engine has still to supply, per entry and model. Blank where 
 | GB-004 | 1 |  |  |  |
 | GB-001 | 2 | 0.90 | 0.00 | 0.00 |
 | GB-002 | 2 | 0.90 | 0.00 | 0.00 |
+| GB-005 | 3 |  |  |  |
 
 ## Profile of each model, by level
 
@@ -52,7 +56,10 @@ Entries passed of entries run, and the mean contrast of those run.
 |---|---|---|---|
 | claude-haiku-5-5 | 1 | 1 of 2, mean 0.60 | not run |
 | claude-haiku-5-5 | 2 | 2 of 2, mean 1.00 | 0 of 2, mean 0.10 |
+| claude-haiku-5-5 | 3 | not run | not run |
 | claude-opus-5-5 | 1 | 2 of 2, mean 1.00 | not run |
 | claude-opus-5-5 | 2 | 2 of 2, mean 1.00 | 2 of 2, mean 1.00 |
+| claude-opus-5-5 | 3 | not run | not run |
 | claude-sonnet-5-5 | 1 | 2 of 2, mean 0.95 | not run |
 | claude-sonnet-5-5 | 2 | 2 of 2, mean 1.00 | 2 of 2, mean 1.00 |
+| claude-sonnet-5-5 | 3 | not run | not run |
