@@ -103,3 +103,4 @@
 | [2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md](2026-12-26-mdp02-stop-asking-llms-how-sure-they-are.md) | 2026-12-26 | Replaced LLM confidence self-reports with computable structural evidence in the graduation scorer |
 | [2026-12-26-mdp03-what-you-dont-ask-for.md](2026-12-26-mdp03-what-you-dont-ask-for.md) | 2026-12-26 | BioML developmental dimensions, source text injection, and mode separation spike |
 | [2026-12-27-mdp01-the-line-that-ate-the-rest.md](2026-12-27-mdp01-the-line-that-ate-the-rest.md) | 2026-12-27 | BiomlParser.parseMultiLine() silently dropped continuation lines when description text started on the same line as the colon |
+| [2026-12-28-mdp01-where-each-thought-belongs.md](2026-12-28-mdp01-where-each-thought-belongs.md) | 2026-12-28 | First-principles analysis of where each BioML content type belongs — seed vs gestation — and the layered orchestrator architecture that fell out of it |
