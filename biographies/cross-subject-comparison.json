@@ -1,0 +1,600 @@
+{
+  "tiers": {
+    "high": [
+      "darwin",
+      "napoleon",
+      "marie-curie",
+      "margaret-thatcher",
+      "frida-kahlo"
+    ],
+    "medium": [
+      "confucius",
+      "frederick-douglass",
+      "marcus-aurelius",
+      "genghis-khan"
+    ],
+    "low": [
+      "ban-zhao",
+      "wu-zetian"
+    ],
+    "fictional": [
+      "atticus-finch",
+      "hermione-granger",
+      "jean-luc-picard"
+    ]
+  },
+  "per_subject": {
+    "atticus-finch": {
+      "authoring": {
+        "word_count": 8537,
+        "passage_count": 20
+      },
+      "extraction": {
+        "entity_count": 575,
+        "edge_count": 1272,
+        "memory_count": 608
+      },
+      "enrichment": {
+        "total_experience": 98,
+        "with_pad": 94,
+        "pad_pct": 0.9591836734693877,
+        "occ_type_count": 30,
+        "with_caps": 90,
+        "caps_pct": 0.9183673469387755,
+        "with_drives": 90,
+        "drives_pct": 0.9183673469387755,
+        "goal_impact_count": 264,
+        "sub_thought_types": 10,
+        "distortion_types": 17,
+        "relationship_count": 25
+      },
+      "assembly": {
+        "node_count": 328,
+        "edge_count": 824,
+        "memory_count": 985,
+        "goal_count": 88
+      }
+    },
+    "ban-zhao": {
+      "authoring": {
+        "word_count": 11867,
+        "passage_count": 19
+      },
+      "extraction": {
+        "entity_count": 318,
+        "edge_count": 605,
+        "memory_count": 288
+      },
+      "enrichment": {
+        "total_experience": 91,
+        "with_pad": 90,
+        "pad_pct": 0.989010989010989,
+        "occ_type_count": 35,
+        "with_caps": 86,
+        "caps_pct": 0.945054945054945,
+        "with_drives": 86,
+        "drives_pct": 0.945054945054945,
+        "goal_impact_count": 238,
+        "sub_thought_types": 10,
+        "distortion_types": 16,
+        "relationship_count": 21
+      },
+      "assembly": {
+        "node_count": 168,
+        "edge_count": 439,
+        "memory_count": 323,
+        "goal_count": 94
+      }
+    },
+    "confucius": {
+      "authoring": {
+        "word_count": 10473,
+        "passage_count": 22
+      },
+      "extraction": {
+        "entity_count": 483,
+        "edge_count": 812,
+        "memory_count": 347
+      },
+      "enrichment": {
+        "total_experience": 79,
+        "with_pad": 79,
+        "pad_pct": 1.0,
+        "occ_type_count": 26,
+        "with_caps": 71,
+        "caps_pct": 0.8987341772151899,
+        "with_drives": 71,
+        "drives_pct": 0.8987341772151899,
+        "goal_impact_count": 204,
+        "sub_thought_types": 10,
+        "distortion_types": 20,
+        "relationship_count": 35
+      },
+      "assembly": {
+        "node_count": 240,
+        "edge_count": 489,
+        "memory_count": 389,
+        "goal_count": 104
+      }
+    },
+    "darwin": {
+      "authoring": {
+        "word_count": 11797,
+        "passage_count": 26
+      },
+      "extraction": {
+        "entity_count": 444,
+        "edge_count": 925,
+        "memory_count": 384
+      },
+      "enrichment": {
+        "total_experience": 131,
+        "with_pad": 127,
+        "pad_pct": 0.9694656488549618,
+        "occ_type_count": 34,
+        "with_caps": 121,
+        "caps_pct": 0.9236641221374046,
+        "with_drives": 121,
+        "drives_pct": 0.9236641221374046,
+        "goal_impact_count": 374,
+        "sub_thought_types": 7,
+        "distortion_types": 16,
+        "relationship_count": 30
+      },
+      "assembly": {
+        "node_count": 234,
+        "edge_count": 618,
+        "memory_count": 438,
+        "goal_count": 101
+      }
+    },
+    "frederick-douglass": {
+      "authoring": {
+        "word_count": 13952,
+        "passage_count": 22
+      },
+      "extraction": {
+        "entity_count": 383,
+        "edge_count": 795,
+        "memory_count": 373
+      },
+      "enrichment": {
+        "total_experience": 109,
+        "with_pad": 102,
+        "pad_pct": 0.9357798165137615,
+        "occ_type_count": 35,
+        "with_caps": 96,
+        "caps_pct": 0.8807339449541285,
+        "with_drives": 96,
+        "drives_pct": 0.8807339449541285,
+        "goal_impact_count": 300,
+        "sub_thought_types": 10,
+        "distortion_types": 15,
+        "relationship_count": 29
+      },
+      "assembly": {
+        "node_count": 229,
+        "edge_count": 387,
+        "memory_count": 399,
+        "goal_count": 122
+      }
+    },
+    "frida-kahlo": {
+      "authoring": {
+        "word_count": 11865,
+        "passage_count": 23
+      },
+      "extraction": {
+        "entity_count": 345,
+        "edge_count": 718,
+        "memory_count": 352
+      },
+      "enrichment": {
+        "total_experience": 130,
+        "with_pad": 126,
+        "pad_pct": 0.9692307692307692,
+        "occ_type_count": 35,
+        "with_caps": 121,
+        "caps_pct": 0.9307692307692308,
+        "with_drives": 121,
+        "drives_pct": 0.9307692307692308,
+        "goal_impact_count": 392,
+        "sub_thought_types": 10,
+        "distortion_types": 18,
+        "relationship_count": 26
+      },
+      "assembly": {
+        "node_count": 215,
+        "edge_count": 535,
+        "memory_count": 392,
+        "goal_count": 118
+      }
+    },
+    "genghis-khan": {
+      "authoring": {
+        "word_count": 11519,
+        "passage_count": 21
+      },
+      "extraction": {
+        "entity_count": 291,
+        "edge_count": 655,
+        "memory_count": 282
+      },
+      "enrichment": {
+        "total_experience": 92,
+        "with_pad": 90,
+        "pad_pct": 0.9782608695652174,
+        "occ_type_count": 25,
+        "with_caps": 85,
+        "caps_pct": 0.9239130434782609,
+        "with_drives": 85,
+        "drives_pct": 0.9239130434782609,
+        "goal_impact_count": 262,
+        "sub_thought_types": 10,
+        "distortion_types": 16,
+        "relationship_count": 21
+      },
+      "assembly": {
+        "node_count": 169,
+        "edge_count": 461,
+        "memory_count": 326,
+        "goal_count": 101
+      }
+    },
+    "hermione-granger": {
+      "authoring": {
+        "word_count": 9018,
+        "passage_count": 20
+      },
+      "extraction": {
+        "entity_count": 371,
+        "edge_count": 698,
+        "memory_count": 291
+      },
+      "enrichment": {
+        "total_experience": 83,
+        "with_pad": 78,
+        "pad_pct": 0.9397590361445783,
+        "occ_type_count": 32,
+        "with_caps": 72,
+        "caps_pct": 0.8674698795180723,
+        "with_drives": 72,
+        "drives_pct": 0.8674698795180723,
+        "goal_impact_count": 210,
+        "sub_thought_types": 10,
+        "distortion_types": 17,
+        "relationship_count": 26
+      },
+      "assembly": {
+        "node_count": 188,
+        "edge_count": 457,
+        "memory_count": 337,
+        "goal_count": 80
+      }
+    },
+    "jean-luc-picard": {
+      "authoring": {
+        "word_count": 11379,
+        "passage_count": 20
+      },
+      "extraction": {
+        "entity_count": 412,
+        "edge_count": 790,
+        "memory_count": 364
+      },
+      "enrichment": {
+        "total_experience": 100,
+        "with_pad": 99,
+        "pad_pct": 0.99,
+        "occ_type_count": 33,
+        "with_caps": 98,
+        "caps_pct": 0.98,
+        "with_drives": 98,
+        "drives_pct": 0.98,
+        "goal_impact_count": 310,
+        "sub_thought_types": 7,
+        "distortion_types": 15,
+        "relationship_count": 30
+      },
+      "assembly": {
+        "node_count": 233,
+        "edge_count": 548,
+        "memory_count": 412,
+        "goal_count": 119
+      }
+    },
+    "marcus-aurelius": {
+      "authoring": {
+        "word_count": 9713,
+        "passage_count": 17
+      },
+      "extraction": {
+        "entity_count": 593,
+        "edge_count": 1234,
+        "memory_count": 708
+      },
+      "enrichment": {
+        "total_experience": 82,
+        "with_pad": 81,
+        "pad_pct": 0.9878048780487805,
+        "occ_type_count": 32,
+        "with_caps": 78,
+        "caps_pct": 0.9512195121951219,
+        "with_drives": 78,
+        "drives_pct": 0.9512195121951219,
+        "goal_impact_count": 230,
+        "sub_thought_types": 10,
+        "distortion_types": 16,
+        "relationship_count": 26
+      },
+      "assembly": {
+        "node_count": 253,
+        "edge_count": 639,
+        "memory_count": 806,
+        "goal_count": 88
+      }
+    },
+    "margaret-thatcher": {
+      "authoring": {
+        "word_count": 11078,
+        "passage_count": 22
+      },
+      "extraction": {
+        "entity_count": 486,
+        "edge_count": 853,
+        "memory_count": 383
+      },
+      "enrichment": {
+        "total_experience": 106,
+        "with_pad": 106,
+        "pad_pct": 1.0,
+        "occ_type_count": 34,
+        "with_caps": 104,
+        "caps_pct": 0.9811320754716981,
+        "with_drives": 104,
+        "drives_pct": 0.9811320754716981,
+        "goal_impact_count": 301,
+        "sub_thought_types": 10,
+        "distortion_types": 19,
+        "relationship_count": 38
+      },
+      "assembly": {
+        "node_count": 276,
+        "edge_count": 543,
+        "memory_count": 435,
+        "goal_count": 116
+      }
+    },
+    "marie-curie": {
+      "authoring": {
+        "word_count": 12159,
+        "passage_count": 23
+      },
+      "extraction": {
+        "entity_count": 436,
+        "edge_count": 855,
+        "memory_count": 385
+      },
+      "enrichment": {
+        "total_experience": 115,
+        "with_pad": 108,
+        "pad_pct": 0.9391304347826087,
+        "occ_type_count": 31,
+        "with_caps": 101,
+        "caps_pct": 0.8782608695652174,
+        "with_drives": 101,
+        "drives_pct": 0.8782608695652174,
+        "goal_impact_count": 300,
+        "sub_thought_types": 10,
+        "distortion_types": 18,
+        "relationship_count": 35
+      },
+      "assembly": {
+        "node_count": 243,
+        "edge_count": 591,
+        "memory_count": 434,
+        "goal_count": 109
+      }
+    },
+    "napoleon": {
+      "authoring": {
+        "word_count": 10249,
+        "passage_count": 25
+      },
+      "extraction": {
+        "entity_count": 403,
+        "edge_count": 836,
+        "memory_count": 380
+      },
+      "enrichment": {
+        "total_experience": 120,
+        "with_pad": 118,
+        "pad_pct": 0.9833333333333333,
+        "occ_type_count": 38,
+        "with_caps": 114,
+        "caps_pct": 0.95,
+        "with_drives": 114,
+        "drives_pct": 0.95,
+        "goal_impact_count": 364,
+        "sub_thought_types": 10,
+        "distortion_types": 22,
+        "relationship_count": 29
+      },
+      "assembly": {
+        "node_count": 269,
+        "edge_count": 563,
+        "memory_count": 425,
+        "goal_count": 132
+      }
+    },
+    "wu-zetian": {
+      "authoring": {
+        "word_count": 10029,
+        "passage_count": 18
+      },
+      "extraction": {
+        "entity_count": 399,
+        "edge_count": 733,
+        "memory_count": 325
+      },
+      "enrichment": {
+        "total_experience": 96,
+        "with_pad": 95,
+        "pad_pct": 0.9895833333333334,
+        "occ_type_count": 31,
+        "with_caps": 86,
+        "caps_pct": 0.8958333333333334,
+        "with_drives": 86,
+        "drives_pct": 0.8958333333333334,
+        "goal_impact_count": 258,
+        "sub_thought_types": 11,
+        "distortion_types": 18,
+        "relationship_count": 27
+      },
+      "assembly": {
+        "node_count": 220,
+        "edge_count": 455,
+        "memory_count": 369,
+        "goal_count": 90
+      }
+    }
+  },
+  "tier_aggregates": {
+    "high": {
+      "count": 5,
+      "mean": {
+        "authoring": {
+          "word_count": 11429.6,
+          "passage_count": 23.8
+        },
+        "extraction": {
+          "entity_count": 422.8,
+          "edge_count": 837.4,
+          "memory_count": 376.8
+        },
+        "enrichment": {
+          "total_experience": 120.4,
+          "with_pad": 117.0,
+          "pad_pct": 0.9722320372403346,
+          "occ_type_count": 34.4,
+          "with_caps": 112.2,
+          "caps_pct": 0.9327652595887101,
+          "with_drives": 112.2,
+          "drives_pct": 0.9327652595887101,
+          "goal_impact_count": 346.2,
+          "sub_thought_types": 9.4,
+          "distortion_types": 18.6,
+          "relationship_count": 31.6
+        },
+        "assembly": {
+          "node_count": 247.4,
+          "edge_count": 570.0,
+          "memory_count": 424.8,
+          "goal_count": 115.2
+        }
+      }
+    },
+    "medium": {
+      "count": 4,
+      "mean": {
+        "authoring": {
+          "word_count": 11414.25,
+          "passage_count": 20.5
+        },
+        "extraction": {
+          "entity_count": 437.5,
+          "edge_count": 874.0,
+          "memory_count": 427.5
+        },
+        "enrichment": {
+          "total_experience": 90.5,
+          "with_pad": 88.0,
+          "pad_pct": 0.9754613910319399,
+          "occ_type_count": 29.5,
+          "with_caps": 82.5,
+          "caps_pct": 0.9136501694606753,
+          "with_drives": 82.5,
+          "drives_pct": 0.9136501694606753,
+          "goal_impact_count": 249.0,
+          "sub_thought_types": 10.0,
+          "distortion_types": 16.75,
+          "relationship_count": 27.75
+        },
+        "assembly": {
+          "node_count": 222.75,
+          "edge_count": 494.0,
+          "memory_count": 480.0,
+          "goal_count": 103.75
+        }
+      }
+    },
+    "low": {
+      "count": 2,
+      "mean": {
+        "authoring": {
+          "word_count": 10948.0,
+          "passage_count": 18.5
+        },
+        "extraction": {
+          "entity_count": 358.5,
+          "edge_count": 669.0,
+          "memory_count": 306.5
+        },
+        "enrichment": {
+          "total_experience": 93.5,
+          "with_pad": 92.5,
+          "pad_pct": 0.9892971611721613,
+          "occ_type_count": 33.0,
+          "with_caps": 86.0,
+          "caps_pct": 0.9204441391941391,
+          "with_drives": 86.0,
+          "drives_pct": 0.9204441391941391,
+          "goal_impact_count": 248.0,
+          "sub_thought_types": 10.5,
+          "distortion_types": 17.0,
+          "relationship_count": 24.0
+        },
+        "assembly": {
+          "node_count": 194.0,
+          "edge_count": 447.0,
+          "memory_count": 346.0,
+          "goal_count": 92.0
+        }
+      }
+    },
+    "fictional": {
+      "count": 3,
+      "mean": {
+        "authoring": {
+          "word_count": 9644.666666666666,
+          "passage_count": 20.0
+        },
+        "extraction": {
+          "entity_count": 452.6666666666667,
+          "edge_count": 920.0,
+          "memory_count": 421.0
+        },
+        "enrichment": {
+          "total_experience": 93.66666666666667,
+          "with_pad": 90.33333333333333,
+          "pad_pct": 0.9629809032046553,
+          "occ_type_count": 31.666666666666668,
+          "with_caps": 86.66666666666667,
+          "caps_pct": 0.9219457421522826,
+          "with_drives": 86.66666666666667,
+          "drives_pct": 0.9219457421522826,
+          "goal_impact_count": 261.3333333333333,
+          "sub_thought_types": 9.0,
+          "distortion_types": 16.333333333333332,
+          "relationship_count": 27.0
+        },
+        "assembly": {
+          "node_count": 249.66666666666666,
+          "edge_count": 609.6666666666666,
+          "memory_count": 578.0,
+          "goal_count": 95.66666666666667
+        }
+      }
+    }
+  }
+}
