@@ -106,3 +106,4 @@
 | [2026-12-28-mdp01-where-each-thought-belongs.md](2026-12-28-mdp01-where-each-thought-belongs.md) | 2026-12-28 | First-principles analysis of where each BioML content type belongs — seed vs gestation — and the layered orchestrator architecture that fell out of it |
 | [2026-12-28-mdp02-what-the-graph-has-to-earn.md](2026-12-28-mdp02-what-the-graph-has-to-earn.md) | 2026-12-28 | OQ2 extraction bet: GB-005 tests whether graph-computed drive ordering adds behavioural value over hand-written briefs |
 | [2026-12-29-mdp01-the-leveller.md](2026-12-29-mdp01-the-leveller.md) | 2026-12-29 | Pipeline produces comparable richness regardless of LLM familiarity — enrichment stage acts as a leveller |
+| [2026-12-29-mdp02-the-tension-you-cant-average.md](2026-12-29-mdp02-the-tension-you-cant-average.md) | 2026-12-29 | Ambivalence representation via evaluative stance nodes — approach/avoidance as independent graph entities with Griffin formula computation |
