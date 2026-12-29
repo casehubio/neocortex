@@ -119,6 +119,8 @@ public final class CognitivePipelineBuilder {
     private           io.casehub.neocortex.cognition.situational.@org.jspecify.annotations.Nullable SituationalPersonalityConfig    situationalPersonalityConfig;
     private           io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceDetectionPhase         dissonancePhase;
     private           io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceDetectionConfig        dissonanceConfig;
+    private           io.casehub.neocortex.cognition.ambivalence.@org.jspecify.annotations.Nullable AmbivalenceDetectionPhase       ambivalencePhase;
+    private           io.casehub.neocortex.cognition.ambivalence.@org.jspecify.annotations.Nullable AmbivalenceDetectionConfig      ambivalenceConfig;
     private           io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                        curiosityDrive;
     private           io.casehub.neocortex.mindmap.intelligence.@org.jspecify.annotations.Nullable CuriosityChannelComputer         curiosityChannelComputer;
     private @Nullable CognitiveResourcePool                                                                                         cognitiveResourcePool;
@@ -394,6 +396,14 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    public CognitivePipelineBuilder ambivalence(
+            io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase phase,
+            io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig config) {
+        this.ambivalencePhase  = phase;
+        this.ambivalenceConfig = config;
+        return this;
+    }
+
 
     /**
      * Sets the shared cognitive resource pool used by both search budget and emotion regulation.
@@ -648,6 +658,9 @@ public final class CognitivePipelineBuilder {
         }
         if (dissonancePhase != null && dissonanceConfig != null) {
             core.configureDissonance(dissonancePhase, dissonanceConfig);
+        }
+        if (ambivalencePhase != null && ambivalenceConfig != null) {
+            core.configureAmbivalence(ambivalencePhase, ambivalenceConfig);
         }
         if (effectiveDefaults != null && mindMapStore != null) {
             core.configureSearchBudget(drives, mood, effectiveDefaults, mindMapStore,

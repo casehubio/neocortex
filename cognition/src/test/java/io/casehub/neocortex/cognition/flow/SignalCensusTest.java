@@ -108,6 +108,8 @@ class SignalCensusTest {
                 "B3 host bean: needs the host's reinforcement map (consumer guide, character dossier row); updates host-seeded drive-intensity nodes only. Manifest: character-nodes");
         ALLOW.put("unconstructed:GapReportGenerator",
                 "engram-import tooling: renders an import quality report for a person running the import; not a pipeline participant");
+        ALLOW.put("unconstructed:AmbivalenceDetectionPhase",
+                "consolidation phase: finds evaluative-stance pairs and produces TensionSnapshots; needs AmbivalenceDetectionConfig bean. Manifest: ambivalence");
 
         // ── config keys read by code but not in cognitive-pipeline-defaults.properties (prefix match) ──
         String storage = "storage/backend tuning owned by its module, not cognitive pipeline defaults";

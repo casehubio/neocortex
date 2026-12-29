@@ -176,6 +176,7 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
     private volatile io.casehub.neocortex.cognition.situational.@org.jspecify.annotations.Nullable SituationalPersonalityParticipant situationalPersonalityParticipant;
     private volatile io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceDetectionPhase           dissonancePhase;
     private volatile io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceTickParticipant          dissonanceParticipant;
+    private volatile io.casehub.neocortex.cognition.ambivalence.@org.jspecify.annotations.Nullable AmbivalenceDetectionPhase         ambivalencePhase;
 
 
     private volatile @Nullable Consumer<MoodState> moodPersister;
@@ -1135,6 +1136,9 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 case ANTICIPATION -> CapabilityStatus.flagged(subsystem, enabled,
                         anticipationParticipant != null,
                         "standing prospects over the MindMap store; pulls on mood when mood is on");
+                case AMBIVALENCE -> CapabilityStatus.flagged(subsystem, enabled,
+                        ambivalencePhase != null && ambivalencePhase.config().enabled(),
+                        "ambivalence detection phase (evaluative stance pairs)");
             });
         }
         out.add(CapabilityStatus.unflagged("search-budget", searchBudgetConfigured, "search-budget participant"));
@@ -1467,6 +1471,16 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                         tensions, dissonancePhase.config()));
             }
         }
+        if (config.ambivalenceEnabled() && ambivalencePhase != null && lastAgentId != null) {
+            var ambivalenceSnapshots = ambivalencePhase.cachedAmbivalenceSnapshots(lastAgentId, lastTenantId);
+            if (!ambivalenceSnapshots.isEmpty()) {
+                sections.add(new io.casehub.neocortex.cognition.ambivalence.AmbivalencePromptSection(
+                        ambivalenceSnapshots,
+                        new io.casehub.neocortex.cognition.ambivalence.AmbivalenceRenderingConfig(
+                                ambivalencePhase.config().renderingThreshold(),
+                                ambivalencePhase.config().maxRendered())));
+            }
+        }
         if (config.situationalPersonalityEnabled() && situationalPersonalityParticipant != null) {
             sections.add(new io.casehub.neocortex.cognition.situational.ShadowArchetypePromptSection(
                     situationalPersonalityParticipant::currentSnapshot,
@@ -1675,6 +1689,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 phase, dissonanceConfig, mood, attentionMediator);
         this.dissonanceParticipant.setClock(clock);
         addParticipant(CognitionPhase.DERIVED, this.dissonanceParticipant);
+    }
+
+    public void configureAmbivalence(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase phase,
+                                      io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig ambivalenceConfig) {
+        this.ambivalencePhase = phase;
     }
 
     /** Sets the shared resource pool handed to regulation (and search budget). Call before configureRegulation. */

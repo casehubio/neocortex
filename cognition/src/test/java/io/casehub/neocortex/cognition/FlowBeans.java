@@ -122,6 +122,8 @@ public final class FlowBeans {
                 instance(get(io.casehub.neocortex.mindmap.MindMapStore.class))));
         putIfAbsent(io.casehub.neocortex.cognition.appraisal.AppraisalStrategy.class, d.appraisalStrategy(clock));
         putIfAbsent(io.casehub.neocortex.cognition.dissonance.DissonanceDetectionConfig.class, d.dissonanceDetectionConfig(true));
+        putIfAbsent(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig.class,
+                    new io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig(true, 0.3, 0.1, 0.15, 0.3, 3));
         putIfAbsent(io.casehub.neocortex.cognition.situational.SituationalPersonalityConfig.class, d.situationalPersonalityConfig());
         putIfAbsent(io.casehub.neocortex.cognition.situational.SituationalDetector.class,
                     d.situationalDetector(get(io.casehub.neocortex.cognition.situational.SituationalPersonalityConfig.class)));
@@ -203,6 +205,12 @@ public final class FlowBeans {
                 get(io.casehub.neocortex.cognition.dissonance.DissonanceDetectionConfig.class));
         dissonance.setClock(clock);
         putIfAbsent(io.casehub.neocortex.cognition.dissonance.DissonanceDetectionPhase.class, dissonance);
+        var ambivalence = new io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase(
+                get(io.casehub.neocortex.mindmap.MindMapStore.class),
+                get(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig.class));
+        putIfAbsent(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase.class, ambivalence);
+        putIfAbsent(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig.class,
+                    get(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig.class));
         return this;
     }
 

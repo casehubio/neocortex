@@ -46,7 +46,8 @@ public class CognitionBootTest {
             // A5: the situation classifier is the LLM one in caps-llm-classifier, not a cognition dependency;
             // with no classifier on the classpath the manifest rightly reports these unwired (no keyword default).
             "behavioral", "needs a SituationClassifier bean (caps-llm-classifier on the classpath)",
-            "caps-situations", "needs a SituationClassifier bean (caps-llm-classifier on the classpath)");
+            "caps-situations", "needs a SituationClassifier bean (caps-llm-classifier on the classpath)",
+            "ambivalence", "needs AmbivalenceDetectionPhase and AmbivalenceDetectionConfig beans");
 
     record SwitchedBean(Class<?> type, String ifMissing) {}
 
