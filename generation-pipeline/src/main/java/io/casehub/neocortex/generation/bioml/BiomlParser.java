@@ -104,8 +104,9 @@ public class BiomlParser {
         var                    entities         = new ArrayList<BiomlBlock.Entity>();
         var                    periods          = new ArrayList<BiomlBlock.Period>();
         var                    cognitiveEntries = new ArrayList<BiomlBlock.Cognitive>();
-        var                    themes           = new ArrayList<BiomlBlock.Theme>();
-        BiomlBlock.Personality personality      = null;
+        var                    themes              = new ArrayList<BiomlBlock.Theme>();
+        var                    ambivalentTensions  = new ArrayList<BiomlBlock.AmbivalentTension>();
+        BiomlBlock.Personality personality          = null;
         var                    seenBlockIds     = new HashMap<String, Set<String>>();
 
         while (ctx.hasMore()) {
@@ -134,6 +135,12 @@ public class BiomlParser {
                 }
                 ctx.next();
                 cognitiveEntries.add(parseCognitive(ctx, line));
+            } else if (line.content.startsWith("@tension ") && hasAmbivalenceSubBlocks(ctx, line.indent)) {
+                String[] parts = line.content.split("\\s+", 2);
+                String   id    = parts.length > 1 ? parts[1] : "";
+                checkDuplicateBlockId(seenBlockIds, "tension", id, line.lineNumber);
+                ctx.next();
+                ambivalentTensions.add(parseAmbivalentTension(ctx, line));
             } else if (line.content.startsWith("@theme ") || line.content.startsWith("@wound ") || line.content.startsWith("@tension ") || line.content.startsWith("@drive ") || line.content.startsWith("@muse ")) {
                 String[] parts = line.content.split("\\s+", 2);
                 String   kind  = parts[0].substring(1);
@@ -157,7 +164,7 @@ public class BiomlParser {
         if (header == null) {
             throw new BiomlParseException("Missing @bioml header");
         }
-        return new BiomlDocument(header, entities, periods, cognitiveEntries, themes, personality);
+        return new BiomlDocument(header, entities, periods, cognitiveEntries, themes, ambivalentTensions, personality);
     }
 
     private static void checkDuplicateBlockId(Map<String, Set<String>> seenBlockIds, String type, String name, int lineNumber) {
@@ -537,6 +544,81 @@ public class BiomlParser {
                                     evidenceWeight, psychBlocks,
                                     new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
+
+    private static boolean hasAmbivalenceSubBlocks(ParseContext ctx, int blockIndent) {
+        int nextPos = ctx.pos + 1;
+        while (nextPos < ctx.lines.size()) {
+            Line peeked = ctx.lines.get(nextPos);
+            if (peeked.indent <= blockIndent) {break;}
+            String trimmed = peeked.content.trim();
+            if ("approach".equals(trimmed) || "avoidance".equals(trimmed) || trimmed.startsWith("subject:") || trimmed.startsWith("subject ")) {
+                return true;
+            }
+            nextPos++;
+        }
+        return false;
+    }
+
+    private static BiomlBlock.AmbivalentTension parseAmbivalentTension(ParseContext ctx, Line blockLine) {
+        String[]                          parts        = blockLine.content.split("\\s+", 2);
+        String                            id           = parts.length > 1 ? parts[1] : "";
+        String                            subject      = "";
+        BiomlBlock.AmbivalentTension.Pole approach     = null;
+        BiomlBlock.AmbivalentTension.Pole avoidance    = null;
+        Integer                           layer        = null;
+        String                            supersededBy = null;
+        List<String>                      replaces     = List.of();
+
+        while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
+            Line   line    = ctx.peek();
+            String trimmed = line.content.trim();
+            if ("approach".equals(trimmed)) {
+                ctx.next();
+                approach = parsePole(ctx, line.indent);
+            } else if ("avoidance".equals(trimmed)) {
+                ctx.next();
+                avoidance = parsePole(ctx, line.indent);
+            } else {
+                ctx.next();
+                String key   = keyOf(line.content);
+                String value = valueOf(line.content);
+                switch (key) {
+                    case "subject" -> subject = value;
+                    case "layer" -> {
+                        try {layer = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
+                    case "superseded-by" -> supersededBy = value;
+                    case "replaces" -> replaces = parseCommaSeparated(value);
+                }
+            }
+        }
+        return new BiomlBlock.AmbivalentTension(id, subject, approach, avoidance,
+                                                new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
+    }
+
+    private static BiomlBlock.AmbivalentTension.Pole parsePole(ParseContext ctx, int parentIndent) {
+        String description = "";
+        Double pleasure    = null, arousal = null, dominance = null;
+        while (ctx.hasMore() && ctx.peek().indent > parentIndent) {
+            Line line = ctx.peek();
+            ctx.next();
+            String key   = keyOf(line.content);
+            String value = valueOf(line.content);
+            switch (key) {
+                case "description" -> description = value;
+                case "pad" -> {
+                    String[] vals = value.split(",\\s*");
+                    if (vals.length == 3) {
+                        pleasure  = Double.parseDouble(vals[0].trim());
+                        arousal   = Double.parseDouble(vals[1].trim());
+                        dominance = Double.parseDouble(vals[2].trim());
+                    }
+                }
+            }
+        }
+        return new BiomlBlock.AmbivalentTension.Pole(description, pleasure, arousal, dominance);
+    }
+
 
     private static void skipBlock(ParseContext ctx, int parentIndent) {
         while (ctx.hasMore() && ctx.peek().indent > parentIndent) {

@@ -82,8 +82,8 @@ class SeedRestructurePhaseTest {
         void periodsFromMultipleScopesCollected() {
             var p1 = period("childhood", "1809-1825");
             var p2 = period("beagle", "1831-1836");
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(p1), List.of(), List.of(), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(p2), List.of(), List.of(), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(p1), List.of(), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(p2), List.of(), List.of(), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -98,8 +98,8 @@ class SeedRestructurePhaseTest {
                     List.of(event1), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var p2 = new BiomlBlock.Period("bahia", "1832-1834", null, "", List.of(),
                     List.of(event2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(p1), List.of(), List.of(), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(p2), List.of(), List.of(), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(p1), List.of(), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(p2), List.of(), List.of(), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -111,8 +111,8 @@ class SeedRestructurePhaseTest {
         void cognitivesFromMultipleScopesCollected() {
             var c1 = cognitive("belief", "natural-selection", "Species evolve");
             var c2 = cognitive("goal", "prove-theory", "Prove natural selection");
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(c1), List.of(), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(c2), List.of(), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(c1), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(c2), List.of(), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -127,8 +127,8 @@ class SeedRestructurePhaseTest {
             var c2 = new BiomlBlock.Cognitive("belief", "natural-selection",
                     "Species evolve through natural selection", "", "", "",
                     List.of("notebook-b"), List.of(), BiomlBlock.BlockMeta.NONE);
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(c1), List.of(), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(c2), List.of(), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(c1), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(c2), List.of(), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -140,8 +140,8 @@ class SeedRestructurePhaseTest {
         void themesFromMultipleScopesCollected() {
             var t1 = theme("wound", "self-doubt", "Persistent questioning");
             var t2 = theme("drive", "curiosity", "Intellectual drive");
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t1), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t2), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t1), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t2), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -154,8 +154,8 @@ class SeedRestructurePhaseTest {
                     List.of("event:argument"), List.of(), "", List.of(), BiomlBlock.BlockMeta.NONE);
             var t2 = new BiomlBlock.Theme("wound", "self-doubt", "", "Persistent questioning",
                     List.of("event:criticism"), List.of(), "", List.of(), BiomlBlock.BlockMeta.NONE);
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t1), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t2), null);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t1), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(t2), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -167,8 +167,8 @@ class SeedRestructurePhaseTest {
         void headerSourcesMergedFromAllDocs() {
             var h1 = new BiomlDocument.Header(1, "darwin", "Charles Darwin", List.of("diary"), null);
             var h2 = new BiomlDocument.Header(1, "darwin", "Charles Darwin", List.of("letters"), null);
-            var doc1 = new BiomlDocument(h1, List.of(), List.of(), List.of(), List.of(), null);
-            var doc2 = new BiomlDocument(h2, List.of(), List.of(), List.of(), List.of(), null);
+            var doc1 = new BiomlDocument(h1, List.of(), List.of(), List.of(), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(h2, List.of(), List.of(), List.of(), List.of(), List.of(), null);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -180,8 +180,8 @@ class SeedRestructurePhaseTest {
         void personalityTakenFromFirstDocThatHasOne() {
             var personality = new BiomlBlock.Personality("darwin", java.util.Map.of(), java.util.Map.of(),
                     java.util.Map.of(), BiomlBlock.BlockMeta.NONE);
-            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(), null);
-            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(), personality);
+            var doc1 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(), List.of(), null);
+            var doc2 = new BiomlDocument(header(), List.of(), List.of(), List.of(), List.of(), List.of(), personality);
 
             var result = SeedRestructurePhase.assembleDocuments(List.of(doc1, doc2));
 
@@ -354,7 +354,7 @@ class SeedRestructurePhaseTest {
     }
 
     private static BiomlDocument minimalDoc(List<BiomlBlock.Entity> entities) {
-        return new BiomlDocument(header(), entities, List.of(), List.of(), List.of(), null);
+        return new BiomlDocument(header(), entities, List.of(), List.of(), List.of(), List.of(), null);
     }
 
     private static BiomlBlock.Entity entity(String id, String canonical) {

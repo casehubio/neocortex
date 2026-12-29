@@ -111,4 +111,15 @@ public sealed interface BiomlBlock {
             BlockMeta meta
     ) implements BiomlBlock {}
 
+    record AmbivalentTension(
+            String id,
+            String subject,
+            Pole approach,
+            Pole avoidance,
+            BlockMeta meta
+    ) implements BiomlBlock {
+        public record Pole(String description, Double pleasure, Double arousal, Double dominance) {}
+    }
+
+
 }

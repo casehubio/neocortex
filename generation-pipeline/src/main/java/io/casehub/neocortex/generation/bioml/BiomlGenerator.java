@@ -45,8 +45,12 @@ public class BiomlGenerator {
                                               (entities involved), and a psych block
                                               9. @tension blocks — unresolved internal conflicts or \
                                               contradictions the subject lived with (e.g. faith vs \
-                                              evidence, ambition vs duty). Include description, \
-                                              manifests-in, relates, and psych
+                                              evidence, ambition vs duty). For genuine ambivalence \
+                                              — competing evaluations of the same entity — use \
+                                              structured approach/avoidance sub-blocks with subject, \
+                                              description, and pad (pleasure, arousal, dominance \
+                                              each in [-1,1]). For thematic tensions without dual \
+                                              evaluation, use description, manifests-in, relates, psych
                                               10. @drive blocks — deep motivational currents that \
                                               persistently directed the subject's choices (e.g. \
                                               truth-seeking, legacy-building). Include description, \

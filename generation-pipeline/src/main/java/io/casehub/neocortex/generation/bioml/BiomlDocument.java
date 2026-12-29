@@ -8,6 +8,7 @@ public record BiomlDocument(
         List<BiomlBlock.Period> periods,
         List<BiomlBlock.Cognitive> cognitiveEntries,
         List<BiomlBlock.Theme> themes,
+        List<BiomlBlock.AmbivalentTension> ambivalentTensions,
         BiomlBlock.Personality personality
 ) {
     public record Header(

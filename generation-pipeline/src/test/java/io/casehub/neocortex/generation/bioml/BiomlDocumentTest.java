@@ -22,7 +22,7 @@ class BiomlDocumentTest {
                                            "stated", List.of("beagle-diary"),
                                            List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
         var doc = new BiomlDocument(header, List.of(entity),
-                                    List.of(), List.of(), List.of(), null);
+                                    List.of(), List.of(), List.of(), List.of(), null);
 
         assertEquals("charles-darwin", doc.header().subject());
         assertEquals(1, doc.entities().size());

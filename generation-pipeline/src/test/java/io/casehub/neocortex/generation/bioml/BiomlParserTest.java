@@ -624,6 +624,107 @@ class BiomlParserTest {
     }
 
 
+    @Test
+    void parsesAmbivalentTensionWithApproachAndAvoidance() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension publishing-ambivalence
+                         subject: publishing
+                         approach
+                           description: Scientific ambition
+                           pad: 0.7, 0.8, 0.5
+                         avoidance
+                           description: Fear of backlash
+                           pad: -0.3, 0.6, -0.2
+                       """;
+        BiomlDocument doc = BiomlParser.parse(bioml);
+        assertEquals(1, doc.ambivalentTensions().size());
+        assertEquals(0, doc.themes().size());
+        var tension = doc.ambivalentTensions().getFirst();
+        assertEquals("publishing-ambivalence", tension.id());
+        assertEquals("publishing", tension.subject());
+        assertNotNull(tension.approach());
+        assertEquals("Scientific ambition", tension.approach().description());
+        assertEquals(0.7, tension.approach().pleasure(), 0.001);
+        assertEquals(0.8, tension.approach().arousal(), 0.001);
+        assertEquals(0.5, tension.approach().dominance(), 0.001);
+        assertNotNull(tension.avoidance());
+        assertEquals("Fear of backlash", tension.avoidance().description());
+        assertEquals(-0.3, tension.avoidance().pleasure(), 0.001);
+        assertEquals(0.6, tension.avoidance().arousal(), 0.001);
+        assertEquals(-0.2, tension.avoidance().dominance(), 0.001);
+    }
+
+    @Test
+    void parsesAmbivalentTensionWithOnlyApproach() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension one-sided
+                         subject: entity-x
+                         approach
+                           description: Strong attraction
+                           pad: 0.8, 0.5, 0.3
+                       """;
+        BiomlDocument doc = BiomlParser.parse(bioml);
+        assertEquals(1, doc.ambivalentTensions().size());
+        assertNotNull(doc.ambivalentTensions().getFirst().approach());
+        assertNull(doc.ambivalentTensions().getFirst().avoidance());
+    }
+
+    @Test
+    void oldFormatTensionStillParsesAsTheme() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension faith-vs-science
+                         description: Old format tension
+                       """;
+        BiomlDocument doc = BiomlParser.parse(bioml);
+        assertEquals(0, doc.ambivalentTensions().size());
+        assertEquals(1, doc.themes().size());
+        assertEquals("tension", doc.themes().getFirst().kind());
+    }
+
+    @Test
+    void parsesDocumentWithMixedTensionFormats() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: test
+                         subject-name: "Test"
+                         sources: test-source
+                       
+                       @tension old-format
+                         description: A thematic tension
+                       
+                       @tension new-format
+                         subject: entity-y
+                         approach
+                           description: Desire
+                           pad: 0.6, 0.5, 0.4
+                         avoidance
+                           description: Fear
+                           pad: -0.4, 0.6, -0.3
+                       """;
+        BiomlDocument doc = BiomlParser.parse(bioml);
+        assertEquals(1, doc.themes().size());
+        assertEquals(1, doc.ambivalentTensions().size());
+    }
+
     private String loadFixture(String name) throws Exception {
         return Files.readString(Path.of("src/test/resources/bioml/" + name));
     }

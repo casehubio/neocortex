@@ -244,7 +244,7 @@ class BiomlDuplicateDetectorTest {
         var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
         var doc = new BiomlDocument(
                 new BiomlDocument.Header(1, "test", "Test", List.of(), null),
-                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), List.of(), null);
 
         LlmMergeReviewer mergeAll = (a, b) -> {
             String id = switch (a) {
@@ -269,7 +269,7 @@ class BiomlDuplicateDetectorTest {
         var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
         var doc = new BiomlDocument(
                 new BiomlDocument.Header(1, "test", "Test", List.of(), null),
-                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), List.of(), null);
 
         LlmMergeReviewer keepAll = (a, b) -> new LlmMergeReviewer.MergeDecision.KeepBoth();
 
@@ -285,7 +285,7 @@ class BiomlDuplicateDetectorTest {
         var entity2 = entity("charles-darwin", "Charles Darwin", List.of());
         var doc = new BiomlDocument(
                 new BiomlDocument.Header(1, "test", "Test", List.of(), null),
-                List.of(entity1, entity2), List.of(), List.of(), List.of(), null);
+                List.of(entity1, entity2), List.of(), List.of(), List.of(), List.of(), null);
 
         LlmMergeReviewer mergeAll = (a, b) -> {
             String id = switch (a) {

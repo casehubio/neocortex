@@ -40,13 +40,16 @@ public class SeedRestructurePhase {
         var periods = mergePeriodsById(docs);
         var cognitives = mergeCognitivesById(docs);
         var themes = mergeThemesById(docs);
+        var ambivalentTensions = docs.stream()
+                .flatMap(d -> d.ambivalentTensions().stream())
+                .toList();
         var personality = docs.stream()
                 .map(BiomlDocument::personality)
                 .filter(p -> p != null)
                 .findFirst()
                 .orElse(null);
 
-        return new BiomlDocument(header, entities, periods, cognitives, themes, personality);
+        return new BiomlDocument(header, entities, periods, cognitives, themes, ambivalentTensions, personality);
     }
 
     private static BiomlDocument.Header mergeHeaders(List<BiomlDocument> docs) {

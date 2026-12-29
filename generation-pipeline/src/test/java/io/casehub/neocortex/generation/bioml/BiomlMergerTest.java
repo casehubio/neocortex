@@ -464,7 +464,7 @@ class BiomlMergerTest {
                                        List<BiomlBlock.Cognitive> cognitives, List<BiomlBlock.Theme> themes) {
             return new BiomlDocument(
                     new BiomlDocument.Header(1, "test", "Test", List.of("test-source"), null),
-                    entities, periods, cognitives, themes, null);
+                    entities, periods, cognitives, themes, List.of(), null);
         }
     }
 

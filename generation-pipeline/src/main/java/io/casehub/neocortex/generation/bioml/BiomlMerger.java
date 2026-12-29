@@ -167,7 +167,7 @@ public class BiomlMerger {
                 .map(t -> replaceTheme(t, replacements))
                 .toList();
 
-        return new BiomlDocument(doc.header(), entities, periods, cognitives, themes, doc.personality());
+        return new BiomlDocument(doc.header(), entities, periods, cognitives, themes, doc.ambivalentTensions(), doc.personality());
     }
 
     private static BiomlBlock.Entity replaceEntity(BiomlBlock.Entity entity,
