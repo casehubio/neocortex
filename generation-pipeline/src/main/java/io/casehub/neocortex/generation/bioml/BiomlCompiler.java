@@ -69,6 +69,11 @@ public class BiomlCompiler {
             compileTheme(theme, ctx);
         }
 
+        for (var at : doc.ambivalentTensions()) {
+            if (at.meta().supersededBy() != null) {continue;}
+            compileAmbivalentTension(at, ctx);
+        }
+
         boolean personalityDerived = compilePersonality(doc.personality(), ctx);
 
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
@@ -340,6 +345,48 @@ public class BiomlCompiler {
             storePsychMemories(psych, ctx.doc.header().subject(), theme.id(), ctx);
         }
     }
+
+    private static void compileAmbivalentTension(BiomlBlock.AmbivalentTension tension, CompileContext ctx) {
+        String subjectNodeId = resolveEntityNode(tension.subject(), ctx);
+        if (subjectNodeId == null) {return;}
+
+        String cogSubgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.COGNITIVE, "cognitive");
+
+        if (tension.approach() != null) {
+            compileStancePole(tension, tension.approach(), "approach", subjectNodeId, cogSubgraphId, ctx);
+        }
+        if (tension.avoidance() != null) {
+            compileStancePole(tension, tension.avoidance(), "avoidance", subjectNodeId, cogSubgraphId, ctx);
+        }
+    }
+
+    private static void compileStancePole(BiomlBlock.AmbivalentTension tension,
+                                          BiomlBlock.AmbivalentTension.Pole pole,
+                                          String directionTrait,
+                                          String subjectNodeId,
+                                          String cogSubgraphId,
+                                          CompileContext ctx) {
+        var props = new LinkedHashMap<String, String>();
+        props.put("subject-id", subjectNodeId);
+        props.put("subject-name", tension.subject());
+        props.put("description", pole.description());
+        props.put("ambivalence-source", "authored");
+        if (ctx.agentId != null) {props.put("agent-id", ctx.agentId);}
+
+        var nodeInput = NodeInput.of(pole.description(), cogSubgraphId)
+                                 .withTraits(java.util.Set.of("evaluative-stance", directionTrait))
+                                 .withPad(pole.pleasure(), pole.arousal(), pole.dominance())
+                                 .withProvenance("biographical-import")
+                                 .withProperties(props);
+
+        String stanceId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
+        ctx.nodeCount++;
+
+        ctx.mindMap.addEdge(EdgeInput.of(stanceId, subjectNodeId, "evaluates")
+                                     .withProvenance("biographical-import"), ctx.tenantId);
+        ctx.edgeCount++;
+    }
+
 
     private static String resolveEntityNode(String entityRef, CompileContext ctx) {
         String existing = ctx.entityNodeIds.get(entityRef);

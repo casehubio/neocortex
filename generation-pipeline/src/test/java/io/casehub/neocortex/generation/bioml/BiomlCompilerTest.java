@@ -627,4 +627,88 @@ class BiomlCompilerTest {
     }
 
 
+    @Test
+    void compilesAmbivalentTensionToStanceNodes() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity publishing
+                         type: concept
+                         canonical: publishing
+                       
+                       @tension publishing-ambivalence
+                         subject: publishing
+                         approach
+                           description: Scientific ambition and desire to establish truth
+                           pad: 0.7, 0.8, 0.5
+                         avoidance
+                           description: Fear of religious backlash and upsetting Emma
+                           pad: -0.3, 0.6, -0.2
+                       """;
+        var doc    = BiomlParser.parse(bioml);
+        var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        assertTrue(result.nodes() >= 3, "Should create entity node + 2 stance nodes");
+
+        var allNodes = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+        for (var sg : mindMap.listSubgraphs(TENANT)) {
+            allNodes.addAll(mindMap.nodesIn(sg.id(), TENANT));
+        }
+
+        var stances = allNodes.stream()
+                              .filter(n -> n.traits().contains("evaluative-stance"))
+                              .toList();
+        assertEquals(2, stances.size(), "Should create approach + avoidance stance nodes");
+
+        var approach = stances.stream().filter(n -> n.traits().contains("approach")).findFirst().orElseThrow();
+        assertEquals(0.7, approach.pleasure(), 0.001);
+        assertEquals(0.8, approach.arousal(), 0.001);
+        assertEquals(0.5, approach.dominance(), 0.001);
+        assertEquals("authored", approach.property("ambivalence-source").orElse(""));
+
+        var avoidance = stances.stream().filter(n -> n.traits().contains("avoidance")).findFirst().orElseThrow();
+        assertEquals(-0.3, avoidance.pleasure(), 0.001);
+        assertEquals(0.6, avoidance.arousal(), 0.001);
+        assertEquals(-0.2, avoidance.dominance(), 0.001);
+
+        assertTrue(result.edges() >= 2, "Should create evaluates edges");
+    }
+
+    @Test
+    void ambivalentTensionWithOnlyApproachCreatesOneStance() {
+        String bioml = """
+                       @bioml
+                         version: 1
+                         subject: darwin
+                         subject-name: "Charles Darwin"
+                         sources: test
+                       
+                       @entity career
+                         type: concept
+                         canonical: career
+                       
+                       @tension career-pull
+                         subject: career
+                         approach
+                           description: Strong desire for scientific recognition
+                           pad: 0.8, 0.7, 0.6
+                       """;
+        var doc = BiomlParser.parse(bioml);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var allNodes = new java.util.ArrayList<io.casehub.neocortex.mindmap.MindMapNode>();
+        for (var sg : mindMap.listSubgraphs(TENANT)) {
+            allNodes.addAll(mindMap.nodesIn(sg.id(), TENANT));
+        }
+
+        var stances = allNodes.stream()
+                              .filter(n -> n.traits().contains("evaluative-stance"))
+                              .toList();
+        assertEquals(1, stances.size(), "Should create only one stance node");
+        assertTrue(stances.getFirst().traits().contains("approach"));
+    }
 }
