@@ -1691,8 +1691,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         addParticipant(CognitionPhase.DERIVED, this.dissonanceParticipant);
     }
 
-    public void configureAmbivalence(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase phase,
-                                      io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig ambivalenceConfig) {
+    public void configureAmbivalence(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase phase) {
         this.ambivalencePhase = phase;
     }
 

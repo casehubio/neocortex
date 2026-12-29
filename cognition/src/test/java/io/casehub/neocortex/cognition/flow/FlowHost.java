@@ -165,8 +165,7 @@ public final class FlowHost {
                                         b.get(io.casehub.neocortex.cognition.situational.SituationalPersonalityConfig.class))
                 .dissonance(b.get(io.casehub.neocortex.cognition.dissonance.DissonanceDetectionPhase.class),
                             b.get(io.casehub.neocortex.cognition.dissonance.DissonanceDetectionConfig.class))
-                .ambivalence(b.get(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase.class),
-                             b.get(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig.class))
+                .ambivalence(b.get(io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase.class))
                 .cognitiveResourcePool(b.get(io.casehub.neocortex.cognition.core.CognitiveResourcePool.class))
                 .capsEngine(b.get(CapsEngine.class))
                 .searchBudget(b.get(io.casehub.neocortex.cognition.drive.CuriosityDrive.class),

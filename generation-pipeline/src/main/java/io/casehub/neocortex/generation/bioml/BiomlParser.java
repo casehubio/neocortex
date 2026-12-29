@@ -551,7 +551,7 @@ public class BiomlParser {
             Line peeked = ctx.lines.get(nextPos);
             if (peeked.indent <= blockIndent) {break;}
             String trimmed = peeked.content.trim();
-            if ("approach".equals(trimmed) || "avoidance".equals(trimmed) || trimmed.startsWith("subject:") || trimmed.startsWith("subject ")) {
+            if ("approach".equals(trimmed) || "avoidance".equals(trimmed)) {
                 return true;
             }
             nextPos++;
@@ -609,9 +609,11 @@ public class BiomlParser {
                 case "pad" -> {
                     String[] vals = value.split(",\\s*");
                     if (vals.length == 3) {
-                        pleasure  = Double.parseDouble(vals[0].trim());
-                        arousal   = Double.parseDouble(vals[1].trim());
-                        dominance = Double.parseDouble(vals[2].trim());
+                        try {
+                            pleasure  = Double.parseDouble(vals[0].trim());
+                            arousal   = Double.parseDouble(vals[1].trim());
+                            dominance = Double.parseDouble(vals[2].trim());
+                        } catch (NumberFormatException ignored) {}
                     }
                 }
             }

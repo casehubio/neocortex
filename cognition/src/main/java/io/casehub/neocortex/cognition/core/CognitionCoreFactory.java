@@ -99,8 +99,6 @@ public class CognitionCoreFactory {
     @Inject
     Instance<io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionPhase>   ambivalencePhase;
     @Inject
-    Instance<io.casehub.neocortex.cognition.ambivalence.AmbivalenceDetectionConfig>  ambivalenceConfig;
-    @Inject
     Instance<io.casehub.neocortex.cognition.drive.CuriosityDrive>                    curiosityDrive;
     @Inject
     Instance<io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer>     curiosityChannelComputer;
@@ -289,8 +287,8 @@ public class CognitionCoreFactory {
         if (dissonancePhase.isResolvable() && dissonanceConfig.isResolvable()) {
             builder.dissonance(dissonancePhase.get(), dissonanceConfig.get());
         }
-        if (ambivalencePhase.isResolvable() && ambivalenceConfig.isResolvable()) {
-            builder.ambivalence(ambivalencePhase.get(), ambivalenceConfig.get());
+        if (ambivalencePhase.isResolvable()) {
+            builder.ambivalence(ambivalencePhase.get());
         }
         builder.cognitiveResourcePool(resolve(cognitiveResourcePool));
         if (capsEngine != null && capsEngine.isResolvable()) {
