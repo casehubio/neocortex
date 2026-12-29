@@ -199,15 +199,21 @@ A new `ConsolidationPhase` in the `cognition` module. Runs after DissonanceDetec
 
 **Algorithm:**
 
-1. For each entity node in the cognitive subgraph:
-   a. Collect all memories and experiences that reference this entity (via refs, edges, or property matching)
-   b. Partition by affect: memories with positive PAD → approach signal, memories with negative PAD → avoidance signal
-   c. If both approach and avoidance signals exceed a minimum threshold, and no authored stances already exist:
-      - Compute aggregate approach PAD (weighted average of positive-affect memories)
-      - Compute aggregate avoidance PAD (weighted average of negative-affect memories)
-      - Create stance nodes with `ambivalence-source=emergent`
-2. Skip entities that already have authored stances (authored wins over emergent)
-3. Emergent stances decay: if the underlying memories shift to be uniformly positive or negative, the opposing stance decays and is eventually superseded
+1. For each entity node in the cognitive subgraph that has incoming edges from other nodes with PAD values:
+   a. Collect all nodes connected to this entity via edges (relationships, associations, event-of, relates-to, etc.)
+   b. For each connected node that carries PAD, classify its affective direction:
+      - Positive pleasure → approach signal
+      - Negative pleasure → avoidance signal
+   c. Compute aggregate approach intensity (weighted average of approach-signalling nodes' PAD, weighted by confidence)
+   d. Compute aggregate avoidance intensity (same for avoidance-signalling nodes)
+   e. If both approach and avoidance intensities exceed `minimumSignalThreshold`, and no authored stances already exist for this entity/agent:
+      - Create an approach stance node with the aggregate approach PAD
+      - Create an avoidance stance node with the aggregate avoidance PAD
+      - Both with `ambivalence-source=emergent` and provenance listing the contributing node ids
+2. Skip entities that already have authored stances (authored stances have higher precedence)
+3. Emergent stances are re-evaluated each consolidation run:
+   - If the underlying affect signals converge (all positive or all negative), the opposing stance decays via the same mechanism as tension decay (strength reduction → supersede when below threshold)
+   - If signals shift, stance PAD is updated to the new aggregate
 
 **Configuration:**
 
