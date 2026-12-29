@@ -12,6 +12,7 @@ public enum BlockTag {
     MOOD(200),
     DRIVES(210),
     DISSONANCE(212),
+    AMBIVALENCE(213),
     CURIOSITY(215),
     APPRAISAL(220),
     NEEDS(230),
