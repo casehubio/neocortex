@@ -103,6 +103,8 @@ class DerivationDirectionTest {
         facet(ANXIOUSNESS, "avoidanceTendency", o -> o.d().copingDefaults().avoidanceTendency(), +1);
         facet(ANXIOUSNESS, "acceptanceTendency", o -> o.d().copingDefaults().acceptanceTendency(), -1);
         facet(IMPULSIVITY, "planfulTendency", o -> o.d().copingDefaults().planfulTendency(), -1);
+        facet(IRRESPONSIBILITY, "planfulTendency", o -> o.d().copingDefaults().planfulTendency(), -1);
+        facet(DISTRACTIBILITY, "planfulTendency", o -> o.d().copingDefaults().planfulTendency(), -1);
         facet(IRRESPONSIBILITY, "disengagementTendency", o -> o.d().copingDefaults().disengagementTendency(), +1);
         // Recurring thought (lower threshold = classified sooner)
         facet(ANXIOUSNESS, "fixationThreshold", o -> o.d().recurringThoughtConfig().fixationThreshold(), -1);

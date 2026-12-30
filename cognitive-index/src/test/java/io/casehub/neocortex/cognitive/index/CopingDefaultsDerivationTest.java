@@ -187,6 +187,36 @@ class CopingDefaultsDerivationTest {
     }
 
 
+    /** Issue 1492. Each trait has the same say; one that is not stated has none, which is not the same as 0.5. */
+    @Test
+    void planfulReadsTheCarelessTraitsThatAreStated() {
+        assertThat(planful(PersonalityFacet.IMPULSIVITY, 0.8)).isLessThan(planful(PersonalityFacet.IMPULSIVITY, 0.2))
+                .isEqualTo(planful(PersonalityFacet.IRRESPONSIBILITY, 0.8)).isEqualTo(planful(PersonalityFacet.DISTRACTIBILITY, 0.8))
+                .isLessThan(planful(PersonalityFacet.IMPULSIVITY, 0.8, PersonalityFacet.DISTRACTIBILITY, 0.5));
+        assertThat(planful(PersonalityFacet.IMPULSIVITY, 0.8, PersonalityFacet.DISTRACTIBILITY, 0.2))
+                .isEqualTo(planful(PersonalityFacet.WITHDRAWAL, 0.9));
+    }
+
+    @Test
+    void theAddedTraitsMoveNoOtherCopingScoreButTheOneThatHadATermOfItsOwn() {
+        var calm = scores(PersonalityFacet.DISTRACTIBILITY, 0.1, PersonalityFacet.IRRESPONSIBILITY, 0.5);
+        var other = scores(PersonalityFacet.DISTRACTIBILITY, 0.9, PersonalityFacet.IRRESPONSIBILITY, 0.9);
+        assertThat(other).usingRecursiveComparison().ignoringFields("planfulTendency", "disengagementTendency").isEqualTo(calm);
+        assertThat(scores(PersonalityFacet.DISTRACTIBILITY, 0.9, PersonalityFacet.IRRESPONSIBILITY, 0.5).disengagementTendency())
+                .isEqualTo(calm.disengagementTendency());
+    }
+
+    private static double planful(Object... traits) {
+        return scores(traits).planfulTendency();
+    }
+
+    private static CopingDefaults scores(Object... traits) {
+        var facets = new java.util.ArrayList<PersonalityFacet>();
+        for (int i = 0; i < traits.length; i += 2) {facets.add(new PersonalityFacet((String) traits[i], (Double) traits[i + 1], "test"));}
+        return CognitiveDerivationEngine.deriveCopingDefaults(
+                new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising"), facets);
+    }
+
     @Test
     void nullFacets_returnsNull() {
         var axes = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");

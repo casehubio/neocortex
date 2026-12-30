@@ -239,6 +239,8 @@ class PipelineFlowTest {
         }));
         out.add(new Case("FLOWS person + situation -> ways of coping open in the coping message -> next tick's mood", h ->
                 copingReachesTheMessage(h.path)));
+        out.add(new Case("FLOWS careful or careless person -> planning named in the coping message", h ->
+                carefulnessReachesTheMessage(h.path)));
         out.add(new Case("FLOWS regulation outcome -> CAPS learning step", h -> {
             long g0 = (long) h.seen.get("capsGenerationAfterInsult"), g1 = (long) h.seen.get("capsGenerationAfterArc");
             if (g0 < 0) {return "no CAPS state for the agent (no engine, or never initialised)";}
@@ -318,6 +320,24 @@ class PipelineFlowTest {
         if (!s.enabled() || s.wired()) {return null;}
         if (MAY_BE_UNWIRED.containsKey(name)) {return null;}
         return "enabled but not wired (" + s + ")";
+    }
+
+    /** The same trouble happens to a careful person and a careless one, alike in all else: only the first is led to planning. */
+    static String carefulnessReachesTheMessage(FlowHost.Path path) {
+        var asked = new LinkedHashMap<Integer, String>();
+        for (int level : List.of(5, 95)) {
+            var h = new FlowHost(path, CognitionConfig.all());
+            h.model.situation("trouble", new FlowModel.Dims(0.85, -0.8, 0.45, 0.3, 0.3, 0.8, 0.8, 0.0, 0.0));
+            String who = "careless" + level;
+            h.descriptors.put(who, FlowHost.descriptor(who, "collaborative", "principled", "measured", "semi-autonomous", "compromising",
+                    List.of(new io.casehub.eidos.api.AmpdFacet("Irresponsibility", level), new io.casehub.eidos.api.AmpdFacet("Distractibility", level),
+                            new io.casehub.eidos.api.AmpdFacet("Anxiousness", 60), new io.casehub.eidos.api.AmpdFacet("Emotional Lability", 60))));
+            h.step(who, Duration.ofMinutes(20), "trouble", "The roof is coming down", null);
+            var messages = h.model.prompts("coping");
+            if (messages.isEmpty()) {return who + " was not asked to cope";}
+            asked.put(level, messages.getFirst().lines().findFirst().orElse(""));
+        }
+        return asked.get(5).contains("PLANNING") && !asked.get(95).contains("PLANNING") ? null : "coping messages " + asked;
     }
 
     /** The same trouble happens to a rash person and a deliberate one, equally anxious: only the first is offered denial, and coping shifts the next mood. */

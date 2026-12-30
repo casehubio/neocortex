@@ -31,6 +31,7 @@ import io.casehub.neocortex.memory.personality.PersonalityWeights;
 import io.casehub.neocortex.mindmap.AppraisalWeights;
 import io.casehub.neocortex.mindmap.CuriosityConfig;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -1466,7 +1467,15 @@ public final class CognitiveDerivationEngine {
         ctx.base("agreeableness", agreeableness);
         ctx.base("extraversion", extraversion);
 
-        double planful          = conscientiousness;
+        // Each of the three traits stands for another part of conscientiousness (Watson & Clark 2020: deliberation,
+        // dutifulness, self-discipline), so the score reads the plain mean of those the character states.
+        // The other two scores below keep the narrower composite: neither is sourced, and disengagement reads
+        // irresponsibility on its own already.
+        // PROVENANCE(deriveCopingDefaults.planfulTendency.carelessness): published finding — register entry in docs/research/provenance-register.yaml
+        double carelessness     = meanOfStated(facets, 0.5, PersonalityFacet.IMPULSIVITY,
+                                               PersonalityFacet.IRRESPONSIBILITY, PersonalityFacet.DISTRACTIBILITY);
+        ctx.base("carelessness", carelessness);
+        double planful          = (ruleFollowingNumeric + 1.0 - carelessness) / 2.0;
         double reinterpretation = openness;
         double avoidance        = neuroticism;
         double supportSeeking   = (agreeableness + extraversion) / 2.0;
@@ -2127,6 +2136,13 @@ public final class CognitiveDerivationEngine {
     private static double facetScore(List<PersonalityFacet> facets, String name, double defaultValue) {
         return facets.stream().filter(f -> name.equals(f.facet())).findFirst()
                 .map(PersonalityFacet::score).orElse(defaultValue);
+    }
+
+    /** The plain mean of those named facets the character states; one that is not stated has no say in it. */
+    private static double meanOfStated(List<PersonalityFacet> facets, double whenNone, String... names) {
+        return Arrays.stream(names)
+                .flatMap(name -> facets.stream().filter(f -> name.equals(f.facet())).limit(1))
+                .mapToDouble(PersonalityFacet::score).average().orElse(whenNone);
     }
 
     private static double clamp01(double value) {

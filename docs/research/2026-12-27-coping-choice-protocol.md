@@ -1,7 +1,8 @@
 # Choosing how to cope: sources, candidates and predictions
 
 Date: 2026-12-27. Issue: casehubio/neocortex#1471. Status: **protocol**. Committed before any candidate rule below
-was written or run. Section 6 says what was already known. Results: section 10, added after the run.
+was written or run. Section 6 says what was already known. Results: section 10. One prediction failed; section 11 mends its
+cause, and the rule C3 is adopted there.
 
 ## 1. The question
 
@@ -258,7 +259,7 @@ before P6 was written.
 **Evidence.** The planful tendency stands for conscientiousness, which goes with problem solving (Connor-Smith &
 Flachsbart 2007, abstract). How the three traits stand to conscientiousness:
 
-| Trait | Barchi-Ferreira & Osório 2022 (N = 730) | Watson, Clark and others 2020, table 5 (N = 405) | Its closest part of conscientiousness, table 9 |
+| Trait | Barchi-Ferreira & Osório 2022 (N = 730) | Watson & Clark 2020, table 5 (N = 405) | Its closest part of conscientiousness, table 9 |
 |---|---|---|---|
 | Irresponsibility | -.61 | -.56 | dutifulness, -.53 to -.71 |
 | Distractibility | -.58 | -.63 | self-discipline, -.62 to -.68 |
@@ -293,3 +294,20 @@ composite in four other stages of the engine is not touched.
 
 Q6 decides nothing. If Q1 to Q5 hold, every condition of section 9 is met on the mended scores and C3 is adopted, with the
 first miss kept on record.
+
+**Results.** The people, situations and seed of section 10; no model calls.
+
+| # | Result | |
+|---|---|---|
+| Q1 | careless to careful, PLANNING under C3: 1,769 to 6,620 of 40,000 (4.4% to 16.6%). It rises under C0, C1 and C2 too | held |
+| Q2 | impulsivity 0.8 to 0.2: 7.2% to 13.2%, against 2.4% to 20.1% before | held |
+| Q3 | P1 16 of 16; P3 17.6%, 15.6%, 0%; P4 30.6%, 30.7%, 8.2%; P5 wishful 1 to 10,284 of 40,000; P8b 0 of 40,052; P9 3,814 of 3,814; P10 the same in 5 runs | held |
+| Q4 | 20,000 characters who state neither trait: no score differs | held, see below |
+| Q5 | 40,000 characters: the other seven scores never differ | held |
+| Q6 | PLANNING over all people: 12.5% to 10.7% | held |
+
+Q4 failed on the first run: 3,281 of 20,000 differed, by at most 1e-16. The sum was written in another order and rounded
+differently. It was put back in the old order; the prediction was not changed.
+
+**Decision.** Every condition of section 9 is met on the mended scores, so C3 is adopted. As said above, that P6 now holds
+shows only that the wiring works. The support half of P5 still runs backwards (13.1% to 2.1%; issue #1493).

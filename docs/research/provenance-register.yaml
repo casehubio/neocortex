@@ -1895,7 +1895,7 @@
 
 - key: "deriveCopingDefaults.planfulTendency.conscientiousnessComposite"
   where: "CognitiveDerivationEngine#deriveCopingDefaults"
-  does: "In deriveCopingDefaults, the conscientiousness composite input sets or shifts planfulTendency (equals the composite)."
+  does: "In deriveCopingDefaults, planfulTendency is the mean of rule following and not being careless."
   human_measure: "the outcome measured in the key source; basis for the trait side: By composite proxy; domain-level full text agrees (Disinhibition -.23) (2.4.16)."
   label: "published finding"
   citation: "Connor-Smith & Flachsbart 2007 (abstract; 165 samples, N = 33,094); Sica 2021 (full text)"
@@ -1903,6 +1903,18 @@
   direction_only: true
   claim_in_code: "Connor-Smith & Flachsbart 2007 (citation audit 2: CB)"
   source_note: "docs/research/2026-12-13-personality-terms-evidence-2.md section 3 and 2.4.16"
+
+- key: "deriveCopingDefaults.planfulTendency.carelessness"
+  where: "CognitiveDerivationEngine#deriveCopingDefaults"
+  does: "Carelessness in planfulTendency is the plain mean of whichever of impulsivity, irresponsibility and distractibility the character states; 0.5 when it states none."
+  human_measure: "low conscientiousness, which goes with less problem solving (the step from conscientiousness to coping is in the entry above)"
+  label: "published finding"
+  citation: "Watson & Clark (2020), Personality and Mental Health 14, 51-75, doi:10.1002/pmh.1458: with conscientiousness -.50, -.56 and -.63 (N = 405), each closest to another part of it (deliberation, dutifulness, self-discipline); Barchi-Ferreira & Osorio 2022: -.38, -.61 and -.58 (N = 730)"
+  seen: "full text"
+  direction_only: true
+  against: "Distractibility goes as strongly with neuroticism (.64), and Watson & Clark propose to drop it from the domain for that reason. No study of these traits and coping directly was found (Europe PMC and web search, 2026-12-27)."
+  magnitude_note: "No weight was chosen: a plain mean. Of Watson & Clark the abstract, passages of the text and tables 2, 5, 9 and 12 were read."
+  source_note: "docs/research/2026-12-27-coping-choice-protocol.md section 11; docs/research/2026-12-13-personality-terms-evidence-2.md 2.1"
 
 - key: "deriveCopingDefaults.reinterpretationTendency.opennessComposite"
   where: "CognitiveDerivationEngine#deriveCopingDefaults"

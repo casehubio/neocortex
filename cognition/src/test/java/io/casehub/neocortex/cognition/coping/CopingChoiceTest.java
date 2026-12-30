@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Which ways of coping a situation leaves open, and what reaches the coping step. Sources, arguments and the
- * predictions this was held to: {@code docs/research/2026-12-27-coping-choice-protocol.md}, sections 9 and 10.
+ * predictions this was held to: {@code docs/research/2026-12-27-coping-choice-protocol.md}, sections 9 to 11.
  */
 class CopingChoiceTest {
 
@@ -169,14 +169,11 @@ class CopingChoiceTest {
                 .isEqualTo(derive(Map.of(PersonalityFacet.ANXIOUSNESS, 0.8)).supportSeekingTendency());
     }
 
-    /** FINDING (protocol, section 10): being irresponsible or distractible does not change how planful a person is. */
+    /** Conscientious people solve problems more (Connor-Smith and Flachsbart 2007, abstract). Direction only. Issue 1492. */
     @Test
-    void findingCarelessnessDoesNotReachPlanning() {
-        for (var trait : List.of(PersonalityFacet.IRRESPONSIBILITY, PersonalityFacet.DISTRACTIBILITY)) {
-            assertThat(derive(Map.of(trait, 0.2)).planfulTendency()).as(trait).isEqualTo(derive(Map.of(trait, 0.8)).planfulTendency());
-        }
-        assertThat(derive(Map.of(PersonalityFacet.IMPULSIVITY, 0.2)).planfulTendency())
-                .isGreaterThan(derive(Map.of(PersonalityFacet.IMPULSIVITY, 0.8)).planfulTendency());
+    void aCarefulPersonIsLedToPlanningWhereACarelessOneIsNot() {
+        assertThat(offered(careless(0.2), SOLVABLE)).contains(PLANNING);
+        assertThat(offered(careless(0.8), SOLVABLE)).isNotEmpty().doesNotContain(PLANNING);
     }
 
     private static List<CopingStrategy> offered(CopingDefaults person, Case situation) {
@@ -186,6 +183,10 @@ class CopingChoiceTest {
 
     private static CopingDefaults anxious(double level) {
         return derive(Map.of(PersonalityFacet.ANXIOUSNESS, level, PersonalityFacet.EMOTIONAL_LABILITY, level));
+    }
+
+    private static CopingDefaults careless(double level) {
+        return derive(Map.of(PersonalityFacet.IRRESPONSIBILITY, level, PersonalityFacet.DISTRACTIBILITY, level));
     }
 
     private static CopingDefaults derive(Map<String, Double> traits) {

@@ -140,6 +140,10 @@ none above ours; closest pair beats 912).
 them were counted as 0; the engine reads them as 1. The first output had 24 values, not 26, and put P01 and P04
 far from everybody. And three feelings were taken off the lists of S06, S13 and S17, because they did not come up.
 
+**Run again on 2026-12-27**, after the planful score began to read irresponsibility and distractibility (issue #1492).
+The numbers here are of the first run. Coverage is still 26 of 86 and 70% on average; the closest pair now beats 548 of
+the first 1,000 casts and 910 of the second; Impulsivity stands at 0.132 from the control.
+
 **What this means for the cast.** It reaches 26 of 86 ends because the ends need several extremes in one person.
 Pushing the people further would make them nobody. The complete range of a derived value is better checked in a
 unit test with two made-up make-ups than in a game. What the game is for is whether differences this size show.

@@ -382,4 +382,6 @@ No model calls. Conditions and predictions were committed before the run
 
 **Means.** Denial and shifting blame are now open to an accused character. Nothing here says a model will choose them.
 
-**Next.** The owner decides whether the new rule stays: by the test's own terms it was not adopted.
+**Later the same day.** The planful score now reads both traits (issue #1492): each stands for another part of
+conscientiousness in published tables. Careful people now plan more, and the rule is adopted. That was a second attempt
+with the answer known, so it shows the wiring works and nothing more.
