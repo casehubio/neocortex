@@ -367,3 +367,19 @@ stop watching a threat. The count (9 of 16 never asked for) stands; the reading 
 from somebody. `GAME.md` section 6 now has it as a row of its own.
 
 **Next.** The gaps are filed as issues under one epic; the order of work is there.
+
+## 2026-12-27. Which ways of coping are open (issue #1471)
+
+No model calls. Conditions and predictions were committed before the run
+(`docs/research/2026-12-27-coping-choice-protocol.md`).
+
+**Found.**
+- The old rule removed strategies by group, and for four of them the wrong way round: giving up was closed exactly where
+  nothing could be done.
+- With a condition for each strategy, all 16 reach the coping step. Six of them, on a first try, only as one of several.
+- The prediction that careless people plan less failed. The engine's planful score does not read those two traits, under
+  the old rule or the new one.
+
+**Means.** Denial and shifting blame are now open to an accused character. Nothing here says a model will choose them.
+
+**Next.** The owner decides whether the new rule stays: by the test's own terms it was not adopted.

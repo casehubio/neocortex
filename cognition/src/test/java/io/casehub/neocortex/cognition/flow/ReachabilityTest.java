@@ -70,7 +70,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Everything the engine declares about a character can be brought out by some input, or is listed here with the
  * issue that tracks it: each trait moves a number of the derived mind, each feeling and readiness has a live
- * producer, and each way of coping is asked for in the message the coping step receives.
+ * producer, and each way of coping is named in the message the coping step receives, alone or as one of those open.
  *
  * <p>{@link SignalCensusTest} finds what is derived and never read. This finds what is declared and never used, and
  * what is read and never produced. The lists fail in both directions: a gap that is not listed fails, and so does
@@ -104,16 +104,7 @@ class ReachabilityTest {
             "REJECTION", "#1474: no producer",
             "INDIFFERENCE", "#1474: no producer");
 
-    private static final Map<String, String> COPING_NEVER_ASKED_FOR = Map.of(
-            "SEEK_INFORMATION", "#1471: the first of a family is always taken",
-            "SUPPRESS_INFORMATION", "#1471: the first of a family is always taken",
-            "SHIFT_RESPONSIBILITY", "#1471: the first of a family is always taken",
-            "WISHFUL_THINKING", "#1471: the first of a family is always taken",
-            "DENIAL", "#1471: the first of a family is always taken",
-            "PROCRASTINATION", "#1471: the first of a family is always taken",
-            "RESIGNATION", "#1471: the first of a family is always taken",
-            "SUPPRESSION", "#1488: has CAPS connections, and never wins there",
-            "SEEK_EMOTIONAL_SUPPORT", "#1488: has CAPS connections, and never wins there");
+    private static final Map<String, String> COPING_NEVER_ASKED_FOR = Map.of();
 
     // ───────────────────────── the four checks ─────────────────────────
 
@@ -287,7 +278,7 @@ class ReachabilityTest {
 
     // ───────────────────────── coping ─────────────────────────
 
-    private static final Pattern ASKED_FOR = Pattern.compile("(?m)^Pinned strategy: (\\w+)");
+    private static final Pattern ASKED_FOR = Pattern.compile("(?m)^(?:Pinned strategy|Open strategies[^:]*): ([A-Z_, ]+)");
 
     /** What the coping step is told to use, for people of every kind, by the predictor alone and with CAPS before it. */
     private static Set<String> copingAskedFor() {
@@ -300,7 +291,7 @@ class ReachabilityTest {
                 @Override
                 public Multi<AgentEvent> query(String message) {
                     var m = ASKED_FOR.matcher(message);
-                    if (m.find()) {asked.add(m.group(1));}
+                    if (m.find()) {asked.addAll(List.of(m.group(1).strip().split(", ")));}
                     return Multi.createFrom().item(new AgentEvent.TextDelta(
                             "{\"strategy\":\"PLANNING\",\"narrative\":\"I will see to it.\"}"));
                 }

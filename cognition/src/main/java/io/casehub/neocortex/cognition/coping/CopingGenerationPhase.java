@@ -69,8 +69,10 @@ public class CopingGenerationPhase {
                                         - AVOIDANCE: Avoid the stressor. Produce GoalOperation(CREATE avoidance action).
                                         
                                         Strategy selection principles:
-                                        - High controllability (situation can be changed) favors INTENTION strategies
-                                        - Low controllability (situation is fixed) favors BELIEF/DESIRE strategies
+                                        - High controllability (situation can be changed) favors acting on it: PLANNING, \
+                                        ACTIVE_CONFRONTATION, SEEK_INSTRUMENTAL_SUPPORT, SEEK_INFORMATION
+                                        - Low controllability (situation is fixed) favors changing how it is seen, how much it \
+                                        matters or whether to go on: BELIEF and DESIRE strategies, SUPPRESS_INFORMATION, RESIGNATION
                                         - Personality shapes preference: conscientious → PLANNING, neurotic → AVOIDANCE/DENIAL, \
                                         open → POSITIVE_REINTERPRETATION, agreeable+extraverted → support-seeking
                                         
@@ -102,7 +104,8 @@ public class CopingGenerationPhase {
                                         intensityDelta is negative (reduce) typically -0.1 to -0.3. Empty array otherwise.
                                         - attentionDirectives: include only for SEEK_INFORMATION and SUPPRESS_INFORMATION. \
                                         Empty array otherwise.
-                                        - If a pinned strategy is provided, use that strategy. Otherwise select the most \
+                                        - If a pinned strategy is provided, use that strategy. If open strategies \
+                                        are listed, choose one of them. Otherwise select the most \
                                         appropriate strategy given the situation, personality, and controllability.""";
 
     private final @Nullable SessionPipeline sessionPipeline;
@@ -113,17 +116,17 @@ public class CopingGenerationPhase {
 
     public @Nullable CopingResult generate(AppraisalContext appraisalContext,
                                             CopingState state,
-                                            @Nullable CopingStrategy pinnedStrategy) {
-        return generate(appraisalContext, state, pinnedStrategy, null);
+                                            @Nullable CopingPrediction steer) {
+        return generate(appraisalContext, state, steer, null);
     }
 
     public @Nullable CopingResult generate(AppraisalContext appraisalContext,
                                             CopingState state,
-                                            @Nullable CopingStrategy pinnedStrategy,
+                                            @Nullable CopingPrediction steer,
                                             @Nullable CopingDefaults copingDefaults) {
         if (sessionPipeline == null) return null;
         try {
-            String response = invokeLlm(appraisalContext, state, pinnedStrategy, copingDefaults);
+            String response = invokeLlm(appraisalContext, state, steer, copingDefaults);
             if (response == null) return null;
             return parseResponse(response);
         } catch (Exception e) {
@@ -133,12 +136,12 @@ public class CopingGenerationPhase {
     }
 
     private String invokeLlm(AppraisalContext appraisalContext, CopingState state,
-                              @Nullable CopingStrategy pinnedStrategy,
+                              @Nullable CopingPrediction steer,
                               @Nullable CopingDefaults copingDefaults) {
         var session = sessionPipeline.openSession(
                 "coping-generation-" + appraisalContext.agentId(),
                 AgentSessionInit.of(SYSTEM_PROMPT));
-        var userMessage = buildUserMessage(appraisalContext, state, pinnedStrategy, copingDefaults);
+        var userMessage = buildUserMessage(appraisalContext, state, steer, copingDefaults);
         var responseText = new StringBuilder();
         session.query(userMessage).subscribe().asStream()
                 .filter(e -> e instanceof AgentEvent.TextDelta)
@@ -149,14 +152,19 @@ public class CopingGenerationPhase {
 
     static String buildUserMessage(AppraisalContext appraisalContext,
                                     CopingState state,
-                                    @Nullable CopingStrategy pinnedStrategy,
+                                    @Nullable CopingPrediction steer,
                                     @Nullable CopingDefaults copingDefaults) {
         var sb = new StringBuilder();
 
-        if (pinnedStrategy != null) {
-            sb.append("Pinned strategy: ").append(pinnedStrategy.name())
-              .append(" (").append(pinnedStrategy.category().name().toLowerCase())
+        if (steer != null && steer.strategies().size() == 1) {
+            var pinned = steer.strategies().getFirst();
+            sb.append("Pinned strategy: ").append(pinned.name())
+              .append(" (").append(pinned.category().name().toLowerCase())
               .append(" strategy — generate the coping response using this strategy)\n\n");
+        } else if (steer != null) {
+            sb.append("Open strategies").append(steer.familyLabel() == null ? "" : " (" + steer.familyLabel() + ")").append(": ")
+              .append(steer.strategies().stream().map(Enum::name).collect(java.util.stream.Collectors.joining(", ")))
+              .append(" — choose the one that fits this character in this situation\n\n");
         }
 
         sb.append("Situation narrative:\n").append(state.interpretationNarrative()).append("\n\n");

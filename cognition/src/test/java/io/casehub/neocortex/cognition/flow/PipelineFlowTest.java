@@ -237,6 +237,8 @@ class PipelineFlowTest {
             if (h.seen.get("regulationAfterInsult") == null) {return "no regulation result after the insult";}
             return (double) h.seen.get("poolAfterInsult") > 0 ? null : "regulation charged nothing to the resource pool";
         }));
+        out.add(new Case("FLOWS person + situation -> ways of coping open in the coping message -> next tick's mood", h ->
+                copingReachesTheMessage(h.path)));
         out.add(new Case("FLOWS regulation outcome -> CAPS learning step", h -> {
             long g0 = (long) h.seen.get("capsGenerationAfterInsult"), g1 = (long) h.seen.get("capsGenerationAfterArc");
             if (g0 < 0) {return "no CAPS state for the agent (no engine, or never initialised)";}
@@ -316,6 +318,28 @@ class PipelineFlowTest {
         if (!s.enabled() || s.wired()) {return null;}
         if (MAY_BE_UNWIRED.containsKey(name)) {return null;}
         return "enabled but not wired (" + s + ")";
+    }
+
+    /** The same trouble happens to a rash person and a deliberate one, equally anxious: only the first is offered denial, and coping shifts the next mood. */
+    static String copingReachesTheMessage(FlowHost.Path path) {
+        var asked = new LinkedHashMap<String, List<String>>();
+        for (int level : List.of(95, 5)) {
+            var h = new FlowHost(path, CognitionConfig.all());
+            h.model.situation("trouble", new FlowModel.Dims(0.85, -0.8, 0.45, 0.3, 0.3, 0.8, 0.8, 0.0, 0.0));
+            String who = "impulsive" + level;
+            h.descriptors.put(who, FlowHost.descriptor(who, "collaborative", "principled", "measured", "semi-autonomous", "compromising",
+                    List.of(new io.casehub.eidos.api.AmpdFacet("Impulsivity", level),
+                            new io.casehub.eidos.api.AmpdFacet("Anxiousness", 65), new io.casehub.eidos.api.AmpdFacet("Emotional Lability", 65))));
+            h.step(who, Duration.ofMinutes(20), "trouble", "The roof is coming down", null);
+            var messages = h.model.prompts("coping");
+            if (messages.isEmpty()) {return who + " was not asked to cope";}
+            asked.put(who, messages.stream().map(m -> m.lines().findFirst().orElse("")).toList());
+            var mood = h.core.mood().snapshot(who, TENANT);
+            if (mood.carriedSignals().isEmpty() && mood.deferredSignals().isEmpty()) {return who + ": coping left nothing for the next mood tick";}
+        }
+        boolean rash = asked.get("impulsive95").stream().anyMatch(m -> m.contains("DENIAL"));
+        boolean deliberate = asked.get("impulsive5").stream().anyMatch(m -> m.contains("DENIAL"));
+        return rash && !deliberate ? null : "coping messages " + asked;
     }
 
     static boolean manifestHas(FlowHost h, String name) {

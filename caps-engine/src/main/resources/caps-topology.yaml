@@ -686,11 +686,11 @@ nodes:
     # Coping nodes: 9 primary strategies have CAPS connections (below).
     # 7 secondary strategies (seek_information, suppress_information,
     # shift_responsibility, wishful_thinking, denial, procrastination,
-    # resignation) are intentionally predictor-only: they are selected
-    # by CopingGenerationPhase via CopingStrategy enum (Marsella &
-    # Gratch 2009 EMA taxonomy), not activated through CAPS settling.
+    # resignation) have no connections on purpose: CAPS settling never
+    # activates them. CopingStrategyPredictor offers them to the coping
+    # step when the situation leaves them open, mostly as one of several.
     # CAPS settles on the broad regulation family; the coping subsystem
-    # refines within it.  See casehubio/neocortex#1051.
+    # refines within it.  See casehubio/neocortex#1051 and #1471.
     coping:
       - id: seek_information
         description: "finding out more"

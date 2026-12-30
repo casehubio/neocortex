@@ -129,7 +129,7 @@ Predictions were committed first (`d99ec6d`). Three of the eight failed, and one
 | 3 | closest pair farther apart than the median random cast's | 0.143 against 0.140; beats 553 of 1,000 | no better than chance |
 | 4 | P03, the liar, differs from the control by less than the median person | 0.201, the eighth of twelve | failed |
 | 5 | all 19 feelings that can be produced come up; each listed one comes up | 16 come up. 19 was my miscount: 16 is all that can. Three listed ones did not come up | failed |
-| 6 | coping predictor names 6 of 16 strategies, whatever the input | 6, over the cast and over 400,000 random inputs | held |
+| 6 | coping predictor names 6 of 16 strategies, whatever the input | 6, over the cast and over 400,000 random inputs; the rule was changed on 2026-12-27 (section 6) | held |
 | 7 | regulation predictor names 4 of 10 | 4, the same way; the CAPS network adds the other 6 | held |
 | 8 | all 40 CAPS nodes used, all 5 situational modes reached | both | held |
 
@@ -170,7 +170,7 @@ this measures only the derived numbers.
 |---|---|---|
 | Nothing produces gloating, resentment, hate, love or being happy for someone | A rival's fall is felt as plain joy. Pleasure at a rival's misfortune is well attested in people (Cikara et al. 2011; van Dijk et al. 2006) | S11, S23, S25 |
 | Pity needs a goal that names whom it affects; gratification needs a part left unwired | Comforting the one you hurt brings shame, no pity | S15, S23 |
-| 9 of 16 ways of coping are never asked for. For 7 the rules and the CAPS network have no route at all, among them denial and shifting blame | Two that an accused hidden player is likely to reach for. The model is handed one of the others by name | S05, S14, S15 |
+| 6 of 16 ways of coping, among them denial and shifting blame, are on a first try only offered beside others, never asked for alone. Until 2026-12-27, 9 were never offered at all (issue #1471) | Whether a model ever picks one is not known; that needs real calls | S05, S14, S15 |
 | Nothing says that a thing held is being kept from somebody (one text search of the code, 2026-12-27) | A secret cannot come to mind as a secret, cost anything to keep, or shape what is said | S14, S16, S18 |
 | No event for recruitment, an unknown number of hidden ones, the end game vote, work and money, or a shield handed on | Social inference is blind to these turns. Knight 2026 leaves recruitment and the end game open too | S03, S13, S22, S23, S25 |
 | Two of nine kinds of readiness, rejection and indifference, are never produced | Being cut dead gives no pull to cut back | S20 |

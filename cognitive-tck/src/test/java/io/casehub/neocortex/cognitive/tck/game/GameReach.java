@@ -259,7 +259,7 @@ final class GameReach {
                 for (var load : loads()) {
                     if (!felt.emotions().isEmpty()) {
                         new CopingStrategyPredictor().predict(d.copingDefaults(), felt.secDimensions(), felt.emotions(), axes, load)
-                                                     .ifPresent(c -> asked.copingByRule.add(c.strategy()));
+                                                     .ifPresent(c -> asked.copingByRule.addAll(c.strategies()));
                         var peak = felt.emotions().stream().max(Comparator.comparingDouble(CognitiveEmotion::intensity)).orElseThrow();
                         new RegulationStrategyPredictor().predict(d.regulationDefaults(), axes, peak.type(), peak.intensity(), 0.0, load)
                                                          .ifPresent(c -> asked.regulationByRule.add(c.strategy()));
@@ -311,9 +311,11 @@ final class GameReach {
             var type = types[r.nextInt(types.length)];
             double at = r.nextDouble();
             var load = loads.get(r.nextInt(loads.size()));
-            var checks = List.of(new SecResult("any", Map.of(SecDimensions.CONTROLLABILITY, r.nextDouble())));
+            var checks = List.of(new SecResult("any", Map.of(SecDimensions.CONTROLLABILITY, r.nextDouble(),
+                    SecDimensions.STILL_TO_COME, r.nextDouble(), SecDimensions.NOVELTY, r.nextDouble(),
+                    SecDimensions.SELF_AGENCY, r.nextDouble(), SecDimensions.OTHER_AGENCY, r.nextDouble())));
             var felt = List.of(emotion(type, at));
-            new CopingStrategyPredictor().predict(cd, EmotionMapper.mergeDimensions(checks), felt, axes, load).ifPresent(c -> coping.add(c.strategy()));
+            new CopingStrategyPredictor().predict(cd, EmotionMapper.mergeDimensions(checks), felt, axes, load).ifPresent(c -> coping.addAll(c.strategies()));
             new RegulationStrategyPredictor().predict(new RegulationDefaults(r.nextDouble(), r.nextDouble(), r.nextDouble(), r.nextDouble()),
                                                       axes, type, at, r.nextDouble(), load).ifPresent(c -> regulation.add(c.strategy()));
         }

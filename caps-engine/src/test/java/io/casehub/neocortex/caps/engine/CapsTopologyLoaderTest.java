@@ -216,7 +216,7 @@ class CapsTopologyLoaderTest {
         var topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
 
         // Predictor-only nodes: activated by subsystems other than CAPS settling.
-        // Coping (7): CopingStrategy enum + CopingGenerationPhase (Marsella & Gratch 2009)
+        // Coping (7): offered by CopingStrategyPredictor
         // Learning (2): abstract operations, no CAPS consumer references
         var predictorOnly = java.util.Set.of(
                 "seek_information", "suppress_information", "shift_responsibility",

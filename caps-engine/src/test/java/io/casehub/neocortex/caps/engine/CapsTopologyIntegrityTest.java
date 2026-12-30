@@ -27,7 +27,7 @@ class CapsTopologyIntegrityTest {
     /**
      * Output nodes that are deliberately predictor-only (documented in caps-topology.yaml and
      * casehubio/neocortex#1051): abstract learning operations and the secondary coping strategies
-     * that CopingGenerationPhase selects directly, not through settling.
+     * that CopingStrategyPredictor offers directly, not through settling.
      */
     private static final Set<String> PREDICTOR_ONLY_OUTPUTS = Set.of(
             "generalize", "discriminate",

@@ -1,7 +1,7 @@
 # Choosing how to cope: sources, candidates and predictions
 
 Date: 2026-12-27. Issue: casehubio/neocortex#1471. Status: **protocol**. Committed before any candidate rule below
-was written or run. Section 6 says what was already known.
+was written or run. Section 6 says what was already known. Results: section 10, added after the run.
 
 ## 1. The question
 
@@ -199,3 +199,48 @@ C3 is adopted if P1, P3, P4, P6, P8b, P9, P10 and the wishful half of P5 hold.
 
 P13 matters for reading P1. "Asked for" includes being one of several listed. It shows that a way of coping is open to
 the character, not that the character will take it.
+
+## 10. Results (2026-12-27)
+
+200,000 episodes over 4,000 random people, seed 1471, the same people and situations for every candidate, no model calls.
+Every share is of episodes that got an answer.
+
+| # | Result | |
+|---|---|---|
+| P1 | C3 asks for 16 of 16 (C0 6, C1 14, C2 16) | held |
+| P2 | C1 never asks for RESIGNATION or SEEK_INFORMATION | held |
+| P3 | WISHFUL_THINKING under C3: 17.6% at low control, 14.9% in the middle, 0% at high | held |
+| P4 | MENTAL_DISENGAGEMENT under C3: 30.6%, 30.4%, 8.1% | held |
+| P5, wishful | 1 of 40,000 to 10,002 of 40,000 | held |
+| P5, support | **runs backwards**: 12.5% to 2.0% under C3 (15.7% to 1.4% under C0) | failed, as expected |
+| **P6** | PLANNING 4,873 of 40,000 in both groups under C3: no difference at all, and none under C0, C1 or C2 | **failed** |
+| P7 | 56.6% of C3's answers arrive as a family (C2 28.6%) | held |
+| P8a | C2 gives people led by avoidance another family in 33.0% of episodes | held |
+| P8b | C3: 0 of 37,788 | held |
+| P9 | 3,814 episodes, all AVOIDANCE under C0, C2 and C3 | held |
+| P10 | C3 the same in 5 runs of Java; C0 gave two different answers | held |
+| P11 | ACCEPTANCE kept in 0 of 18,349 (C0 35.7%) | held |
+| P12 | the median lists two | held |
+| P13 | never named alone on a first try. The same is true of DENIAL, SUPPRESS_INFORMATION, PROCRASTINATION, RESIGNATION and SHIFT_RESPONSIBILITY, which the CAPS network cannot name either | held |
+
+Not predicted: C3 gives no answer in 1.9% of episodes (C0 never), because the load leaves only ways that the situation
+closes. The coping step then chooses freely.
+
+**Why P6 failed.** The planful tendency is the conscientiousness composite: rule-following and impulsivity. It reads
+neither of the two facets P6 varied. P6 therefore tested the derivation, not the choice, and could not tell the
+candidates apart. Checking the derivation before writing P6 would have shown that.
+
+**Looked at afterwards, so not a prediction and no evidence for C3:** impulsivity lowered from 0.8 to 0.2 raises PLANNING
+under every candidate (C0 3.3% to 21.9%, C1 7.0% to 33.4%, C2 6.3% to 31.3%, C3 2.4% to 20.1%; 40,000 episodes each).
+
+**Why support runs backwards.** The support tendency reads agreeableness and extraversion only. Anxiety raises the
+avoidance tendency, which then wins the family.
+
+**Decision.** Section 9 adopts C3 only if P6 holds. It did not hold, so **C3 is not adopted by the rule set here.** The
+code is on the branch, tested, for the owner to decide. For it: every other condition of adoption held, and P6 fails
+in the same way under today's rule. Against it: the rule was written to be kept, and the benchmark it stood for is still
+not reproduced by anything.
+
+**Still open, each its own piece of work:** the planful tendency does not read irresponsibility or distractibility; the
+support tendency runs against the finding; no check says whether a thing may change by itself; the model's *make amends*
+has no counterpart. Whether a real model picks the ways it is now offered is not known.

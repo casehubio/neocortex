@@ -93,19 +93,20 @@ public class CopingMicroLoop {
                 break;
             }
 
-            CopingStrategy pinnedStrategy = capsPinnedStrategy;
+            CopingPrediction steer = capsPinnedStrategy == null ? null
+                    : CopingPrediction.of(capsPinnedStrategy, CopingStrategyPredictor.HIGH_CONFIDENCE);
 
             // Layer 3: mechanical predictor fallback
-            if (pinnedStrategy == null) {
-                var prediction = predictor.predict(
-                        copingDefaults, state.secDimensions(), state.workingEmotions(),
-                        axes, cognitiveLoad);
-                pinnedStrategy = prediction.map(CopingPrediction::strategy).orElse(null);
+            if (steer == null) {
+                steer = predictor.predict(
+                        copingDefaults, state.secDimensions(), state.workingEmotions(), axes, cognitiveLoad,
+                        state.strategiesAttempted().stream().map(CopingStrategyAttempt::strategy)
+                             .collect(java.util.stream.Collectors.toSet())).orElse(null);
             }
 
             // Layer 4: LLM generation
             var copingResult = generationPhase.generate(
-                    appraisalContext, state, pinnedStrategy, copingDefaults);
+                    appraisalContext, state, steer, copingDefaults);
             if (copingResult == null) {
                 LOG.log(Level.WARNING, "Coping generation returned null at iteration {0}", state.iteration());
                 break;

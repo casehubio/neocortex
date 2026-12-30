@@ -45,7 +45,7 @@ class CopingMicroLoopTest {
                 result(List.of(emotion(EmotionType.ANGER, 0.7)), HIGH_CTRL_DIMS),
                 PLANFUL, null, null, "tenant-1", attractors);
 
-        verify(generation).generate(any(), any(), eq(CopingStrategy.ACCEPTANCE), eq(PLANFUL));
+        verify(generation).generate(any(), any(), eq(CopingPrediction.of(CopingStrategy.ACCEPTANCE, 0.75)), eq(PLANFUL));
     }
 
     private static final AppraisalStrategy SUSTAINING_APPRAISAL = ctx ->
@@ -132,7 +132,7 @@ class CopingMicroLoopTest {
         var stubPhase = new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 callCount.incrementAndGet();
                 return new CopingResult(CopingStrategy.DENIAL,
                         "The safety threat has failed and lost. This is stuck and impossible.",
@@ -163,7 +163,7 @@ class CopingMicroLoopTest {
         var stubPhase = new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 int idx = callCount.getAndIncrement();
                 var strategy = sequence[Math.min(idx, sequence.length - 1)];
                 return new CopingResult(strategy,
@@ -198,7 +198,7 @@ class CopingMicroLoopTest {
         var stubPhase = new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 int idx = callCount.getAndIncrement();
                 var strategy = strategies[Math.min(idx, strategies.length - 1)];
                 return new CopingResult(strategy,
@@ -227,7 +227,7 @@ class CopingMicroLoopTest {
         var stubPhase = new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 return null;
             }
         };
@@ -250,7 +250,7 @@ class CopingMicroLoopTest {
         var stubPhase = new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 int idx = callCount.getAndIncrement();
                 if (idx == 0) {
                     return new CopingResult(CopingStrategy.PLANNING,
@@ -311,7 +311,7 @@ class CopingMicroLoopTest {
         return new CopingGenerationPhase(null) {
             @Override
             public CopingResult generate(AppraisalContext ctx, CopingState state,
-                                          CopingStrategy pinned, CopingDefaults defaults) {
+                                          CopingPrediction steer, CopingDefaults defaults) {
                 return new CopingResult(strategy, narrative, List.of(), List.of(), List.of());
             }
         };

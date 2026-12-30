@@ -47,7 +47,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(BALANCED, dims(0.5),
                 List.of(emotion(EmotionType.ANGER, 0.6)), null, CognitiveLoadLevel.HIGH);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isIn(
+        assertThat(result.get().strategies()).isSubsetOf(
                 CopingStrategy.SUPPRESSION, CopingStrategy.AVOIDANCE,
                 CopingStrategy.MENTAL_DISENGAGEMENT, CopingStrategy.RESIGNATION);
     }
@@ -57,7 +57,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(PLANFUL, dims(0.8),
                 List.of(emotion(EmotionType.ANGER, 0.6)), ANALYTICAL_AXES, CognitiveLoadLevel.MODERATE);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy().category()).isEqualTo(CopingCategory.INTENTION);
+        assertThat(result.get().strategies()).allMatch(x -> x.category() == CopingCategory.INTENTION);
     }
 
     // --- Stage 2: Controllability-based filtering ---
@@ -67,15 +67,16 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(PLANFUL, dims(0.8),
                 List.of(emotion(EmotionType.ANGER, 0.6)), null, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy().category()).isEqualTo(CopingCategory.INTENTION);
+        assertThat(result.get().strategies()).allMatch(x -> x.category() == CopingCategory.INTENTION);
     }
 
     @Test
-    void lowControllability_filtersToBeliefDesireStrategies() {
-        var result = predictor.predict(AVOIDANT, dims(0.1),
+    void lowControllability_closesActingOnTheSituation() {
+        var result = predictor.predict(PLANFUL, dims(0.1),
                 List.of(emotion(EmotionType.FEAR, 0.6)), null, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy().category()).isIn(CopingCategory.BELIEF, CopingCategory.DESIRE);
+        assertThat(result.get().strategies()).doesNotContain(CopingStrategy.PLANNING,
+                CopingStrategy.ACTIVE_CONFRONTATION, CopingStrategy.SEEK_INSTRUMENTAL_SUPPORT);
     }
 
     @Test
@@ -92,7 +93,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(PLANFUL, dims(0.1),
                 List.of(emotion(EmotionType.FEAR, 0.3)), null, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy().category()).isEqualTo(CopingCategory.INTENTION);
+        assertThat(result.get().strategies()).allMatch(x -> x.category() == CopingCategory.INTENTION);
     }
 
     @Test
@@ -100,7 +101,8 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(AVOIDANT, dims(0.1),
                 List.of(emotion(EmotionType.FEAR, 0.7)), null, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy().category()).isIn(CopingCategory.BELIEF, CopingCategory.DESIRE);
+        assertThat(result.get().strategies()).contains(CopingStrategy.AVOIDANCE, CopingStrategy.RESIGNATION)
+                .doesNotContain(CopingStrategy.PLANNING);
     }
 
     // --- Stage 4: Self-conscious emotion refinement ---
@@ -110,7 +112,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(AVOIDANT, dims(0.4),
                 List.of(emotion(EmotionType.SHAME, 0.6)), AVOIDANT_AXES, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.AVOIDANCE);
+        assertThat(result.get().strategies()).containsExactly(CopingStrategy.AVOIDANCE);
     }
 
     @Test
@@ -118,7 +120,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(AVOIDANT, dims(0.4),
                 List.of(emotion(EmotionType.SHAME, 0.6)), ANALYTICAL_AXES, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.AVOIDANCE);
+        assertThat(result.get().strategies()).containsExactly(CopingStrategy.AVOIDANCE);
     }
 
     @Test
@@ -126,7 +128,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(BALANCED, dims(0.4),
                 List.of(emotion(EmotionType.REMORSE, 0.6)), AVOIDANT_AXES, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.AVOIDANCE);
+        assertThat(result.get().strategies()).containsExactly(CopingStrategy.AVOIDANCE);
     }
 
     @Test
@@ -135,7 +137,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(defaults, dims(0.4),
                 List.of(emotion(EmotionType.SHAME, 0.6)), ANALYTICAL_AXES, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isNotEqualTo(CopingStrategy.AVOIDANCE);
+        assertThat(result.get().strategies()).doesNotContain(CopingStrategy.AVOIDANCE);
     }
 
     // --- Stage 5: Personality bias resolution ---
@@ -147,7 +149,7 @@ class CopingStrategyPredictorTest {
         assertThat(result).isPresent();
         var planfulStrategies = Set.of(CopingStrategy.PLANNING,
                 CopingStrategy.ACTIVE_CONFRONTATION, CopingStrategy.SEEK_INSTRUMENTAL_SUPPORT);
-        assertThat(planfulStrategies).contains(result.get().strategy());
+        assertThat(planfulStrategies).containsAll(result.get().strategies());
     }
 
     @Test
@@ -157,7 +159,7 @@ class CopingStrategyPredictorTest {
         assertThat(result).isPresent();
         var supportStrategies = Set.of(CopingStrategy.SEEK_INSTRUMENTAL_SUPPORT,
                 CopingStrategy.SEEK_EMOTIONAL_SUPPORT);
-        assertThat(supportStrategies).contains(result.get().strategy());
+        assertThat(supportStrategies).containsAll(result.get().strategies());
     }
 
     @Test
@@ -165,7 +167,7 @@ class CopingStrategyPredictorTest {
         var result = predictor.predict(REINTERPRETER, dims(0.1),
                 List.of(emotion(EmotionType.FEAR, 0.6)), null, null);
         assertThat(result).isPresent();
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.POSITIVE_REINTERPRETATION);
+        assertThat(result.get().strategies()).containsExactly(CopingStrategy.POSITIVE_REINTERPRETATION);
     }
 
     @Test
@@ -181,21 +183,21 @@ class CopingStrategyPredictorTest {
 
 
     @Test
-    void avoidanceFamilyHint_isAvoidance_notEnumOrdinal() {
+    void avoidanceFamily_isPassedOnAsAFamily() {
         var result = predictor.predict(AVOIDANT, dims(0.45),
                                        List.of(emotion(EmotionType.ANGER, 0.6)), null, null);
         assertThat(result).isPresent();
         assertThat(result.get().familyLabel()).isEqualTo("avoidance");
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.AVOIDANCE);
+        assertThat(result.get().strategies()).hasSizeGreaterThan(1).contains(CopingStrategy.AVOIDANCE);
     }
 
     @Test
-    void reinterpretationFamilyHint_isPositiveReinterpretation_notEnumOrdinal() {
-        var result = predictor.predict(REINTERPRETER, dims(0.45),
+    void reinterpretationFamily_isPassedOnAsAFamily() {
+        var result = predictor.predict(REINTERPRETER, Map.of("controllability", 0.45, "novelty", 0.8),
                                        List.of(emotion(EmotionType.ANGER, 0.6)), null, null);
         assertThat(result).isPresent();
         assertThat(result.get().familyLabel()).isEqualTo("reinterpretation");
-        assertThat(result.get().strategy()).isEqualTo(CopingStrategy.POSITIVE_REINTERPRETATION);
+        assertThat(result.get().strategies()).containsExactly(CopingStrategy.POSITIVE_REINTERPRETATION, CopingStrategy.SEEK_INFORMATION);
     }
 
     @Test

@@ -393,7 +393,7 @@ class CopingGenerationPhaseTest {
     @Test
     void buildUserMessage_includesPinnedStrategy() {
         var msg = CopingGenerationPhase.buildUserMessage(
-                basicAppraisalContext(), basicState(), CopingStrategy.PLANNING, null);
+                basicAppraisalContext(), basicState(), CopingPrediction.of(CopingStrategy.PLANNING, 0.75), null);
         assertThat(msg).contains("Pinned strategy: PLANNING");
         assertThat(msg).contains("intention strategy");
     }
@@ -457,6 +457,13 @@ class CopingGenerationPhaseTest {
         assertThat(msg).contains("Previously attempted strategies");
         assertThat(msg).contains("DENIAL");
         assertThat(msg).contains("DIFFERENT strategy");
+    }
+
+    @Test
+    void buildUserMessage_familyIsPassedOnAsAFamily() {
+        var msg = CopingGenerationPhase.buildUserMessage(basicAppraisalContext(), basicState(),
+                new CopingPrediction(List.of(CopingStrategy.DENIAL, CopingStrategy.WISHFUL_THINKING), 0.55, "avoidance"), null);
+        assertThat(msg).contains("Open strategies (avoidance): DENIAL, WISHFUL_THINKING").doesNotContain("Pinned strategy");
     }
 
     @Test

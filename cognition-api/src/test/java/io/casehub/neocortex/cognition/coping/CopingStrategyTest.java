@@ -97,15 +97,22 @@ class CopingStrategyTest {
 
     @Test
     void copingPredictionShouldCarryConfidence() {
-        var prediction = new CopingPrediction(CopingStrategy.PLANNING, 0.85, null);
-        assertEquals(CopingStrategy.PLANNING, prediction.strategy());
+        var prediction = CopingPrediction.of(CopingStrategy.PLANNING, 0.85);
+        assertEquals(java.util.List.of(CopingStrategy.PLANNING), prediction.strategies());
         assertEquals(0.85, prediction.confidence(), 0.001);
         assertNull(prediction.familyLabel());
     }
 
     @Test
     void copingPredictionWithFamilyLabel() {
-        var prediction = new CopingPrediction(CopingStrategy.PLANNING, 0.5, "intention-related");
-        assertEquals("intention-related", prediction.familyLabel());
+        var prediction = new CopingPrediction(
+                java.util.List.of(CopingStrategy.PLANNING, CopingStrategy.ACTIVE_CONFRONTATION), 0.5, "planful");
+        assertEquals("planful", prediction.familyLabel());
+    }
+
+    @Test
+    void copingPredictionNamesAtLeastOneStrategy() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new CopingPrediction(java.util.List.of(), 0.5, null));
     }
 }

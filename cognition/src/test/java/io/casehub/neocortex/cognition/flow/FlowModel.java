@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  *   <li><b>regulation</b>: honours a pinned strategy ("Strategy: X" or "Regulation target: X"), otherwise
  *       uses {@link #defaultRegulationStrategy}; reports the peak intensity it was shown and reduces it by
  *       the effectiveness registered for the strategy.</li>
- *   <li><b>coping</b>: a fixed problem-focused answer.</li>
+ *   <li><b>coping</b>: the strategy the prompt pins, or the first of those it lists; PLANNING when it names none.</li>
  *   <li>anything else: {@code {}}.</li>
  * </ul>
  *
@@ -180,7 +180,7 @@ public final class FlowModel {
                            + "\"effectiveness\":0.500,\"narrative\":\"regulated by " + strategy + "\"}";
                 }
                 case "coping" -> {
-                    return "{\"strategy\":\"PLANNING\",\"narrative\":\"I can work out what to do next.\"}";
+                    return "{\"strategy\":\"" + copingStrategy(prompt) + "\",\"narrative\":\"I can work out what to do next.\"}";
                 }
                 case "goal-formation" -> {
                     return "[{\"goalName\":\"" + SCRIPTED_GOAL + "\",\"description\":\"Find out where things stand with Sam.\","
@@ -193,8 +193,8 @@ public final class FlowModel {
             case "appraisal" -> appraisal(prompt);
             case "regulation" -> regulation(prompt);
             case "coping" -> """
-                    {"strategy":"PLANNING","narrative":"I can work out what to do next.",
-                     "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""";
+                    {"strategy":"%s","narrative":"I can work out what to do next.",
+                     "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""".formatted(copingStrategy(prompt));
             case "bdi" -> "{\"beliefs\":[],\"desires\":[],\"intentions\":[]}";
             case "goal-formation" -> goalFormationReply != null ? goalFormationReply : """
                     [{"goalName":"mend-things-with-sam","description":"Find out where things stand with Sam.",
@@ -202,6 +202,14 @@ public final class FlowModel {
                       "driveContributions":{"AFFILIATION":0.8}}]""";
             default -> "{}";
         };
+    }
+
+    private static final java.util.regex.Pattern COPING_STEER =
+            java.util.regex.Pattern.compile("(?m)^(?:Pinned strategy|Open strategies[^:]*): ([A-Z_]+)");
+
+    private static String copingStrategy(String prompt) {
+        var m = COPING_STEER.matcher(prompt);
+        return m.find() ? m.group(1) : "PLANNING";
     }
 
     private String appraisal(String prompt) {
