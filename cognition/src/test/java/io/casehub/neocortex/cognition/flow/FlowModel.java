@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  *   <li><b>regulation</b>: honours a pinned strategy ("Strategy: X" or "Regulation target: X"), otherwise
  *       uses {@link #defaultRegulationStrategy}; reports the peak intensity it was shown and reduces it by
  *       the effectiveness registered for the strategy.</li>
- *   <li><b>coping</b>: the strategy the prompt pins, or the first of those it lists; PLANNING when it names none.</li>
+ *   <li><b>coping</b>: the strategy the prompt pins, or of those it lists {@link #copingChoice} or else the first; PLANNING when it names none.</li>
  *   <li>anything else: {@code {}}.</li>
  * </ul>
  *
@@ -79,6 +79,8 @@ public final class FlowModel {
      * the pipeline builds itself (the needs probe's host, protocol section 32, choice C2).
      */
     public volatile String appraisalNarrative = "scripted";
+    /** The way of coping the model takes when the prompt leaves it open. */
+    public volatile String copingChoice;
     /** When set, the reply to every goal-forming call (protocol section 32, choice C3); not used with {@link #sparse}. */
     public volatile String goalFormationReply;
     private final SessionPipeline pipeline;
@@ -205,11 +207,13 @@ public final class FlowModel {
     }
 
     private static final java.util.regex.Pattern COPING_STEER =
-            java.util.regex.Pattern.compile("(?m)^(?:Pinned strategy|Open strategies[^:]*): ([A-Z_]+)");
+            java.util.regex.Pattern.compile("(?m)^(?:Pinned strategy|Open strategies[^:]*): ([A-Z_, ]+)");
 
-    private static String copingStrategy(String prompt) {
+    private String copingStrategy(String prompt) {
         var m = COPING_STEER.matcher(prompt);
-        return m.find() ? m.group(1) : "PLANNING";
+        if (!m.find()) {return "PLANNING";}
+        var named = java.util.List.of(m.group(1).strip().split(", "));
+        return copingChoice != null && named.contains(copingChoice) ? copingChoice : named.getFirst();
     }
 
     private String appraisal(String prompt) {

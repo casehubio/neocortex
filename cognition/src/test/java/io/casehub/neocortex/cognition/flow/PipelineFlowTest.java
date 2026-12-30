@@ -241,6 +241,11 @@ class PipelineFlowTest {
                 copingReachesTheMessage(h.path)));
         out.add(new Case("FLOWS careful or careless person -> planning named in the coping message", h ->
                 carefulnessReachesTheMessage(h.path)));
+        for (var strategy : io.casehub.neocortex.cognition.coping.CopingStrategy.values()) {
+            out.add(new Case("FLOWS person + situation -> coping message names " + strategy + " -> restore -> next tick's mood", h ->
+                    copingReachesTheNextMood(h.path, strategy)));
+        }
+        out.add(new Case("FLOWS a second try at coping -> message names nothing already tried", h -> secondTryNamesSomethingNew(h.path)));
         out.add(new Case("FLOWS regulation outcome -> CAPS learning step", h -> {
             long g0 = (long) h.seen.get("capsGenerationAfterInsult"), g1 = (long) h.seen.get("capsGenerationAfterArc");
             if (g0 < 0) {return "no CAPS state for the agent (no engine, or never initialised)";}
@@ -360,6 +365,93 @@ class PipelineFlowTest {
         boolean rash = asked.get("impulsive95").stream().anyMatch(m -> m.contains("DENIAL"));
         boolean deliberate = asked.get("impulsive5").stream().anyMatch(m -> m.contains("DENIAL"));
         return rash && !deliberate ? null : "coping messages " + asked;
+    }
+
+    /** Each way of coping, from a person and a situation it suits to the mood of the next tick, over a save and a restore. */
+    static String copingReachesTheNextMood(FlowHost.Path path, io.casehub.neocortex.cognition.coping.CopingStrategy strategy) {
+        var h = afterTrouble(path, strategy, false);
+        if (h.model.prompts("coping").stream().noneMatch(m -> steer(m).contains(strategy.name()))) {
+            return "no message names it: " + h.model.prompts("coping").stream().map(PipelineFlowTest::steer).toList();
+        }
+        var done = h.core.regulationParticipant().currentCopingState("eve", TENANT).orElseThrow().strategiesAttempted();
+        if (done.stream().noneMatch(a -> a.strategy() == strategy)) {return "named and not carried out: " + done;}
+        var mood = h.core.mood().snapshot("eve", TENANT);
+        if (mood.carriedSignals().isEmpty() && mood.deferredSignals().isEmpty()) {return "left nothing for the next mood tick";}
+
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents("eve").clock(h.clock);
+        var saved = world.capture();
+        h.step("eve", Duration.ofMinutes(20), null, null, null);
+        double after = pleasure(h, "eve");
+        world.restore(saved);
+        h.step("eve", Duration.ofMinutes(20), null, null, null);
+        if (pleasure(h, "eve") != after) {return "mood after a restore " + pleasure(h, "eve") + ", without one " + after;}
+        // The control: the same tick with what coping left taken away.
+        world.restore(saved);
+        h.core.mood().restore("eve", TENANT, new io.casehub.neocortex.cognition.snapshot.MoodSnapshot(mood.baseline(), mood.currentMood(),
+                mood.lastTick(), mood.lastActivity(), mood.pendingSignals(), mood.standingBiases(), mood.lastTickCall()));
+        h.step("eve", Duration.ofMinutes(20), null, null, null);
+        return after > pleasure(h, "eve") ? null : "coping did not lift the next mood: " + after + " with, " + pleasure(h, "eve") + " without";
+    }
+
+    /** Issue 1489: the message used to pin the way just tried and ask for a different one. */
+    static String secondTryNamesSomethingNew(FlowHost.Path path) {
+        int second = 0;
+        for (var strategy : io.casehub.neocortex.cognition.coping.CopingStrategy.values()) {
+            var h = afterTrouble(path, strategy, true);
+            for (var message : h.model.prompts("coping")) {
+                var tried = java.util.regex.Pattern.compile("(?m)^- iteration \\d+: ([A-Z_]+)$").matcher(message).results().map(r -> r.group(1)).toList();
+                if (!tried.isEmpty()) {second++;}
+                if (tried.stream().anyMatch(steer(message)::contains)) {return "tried " + tried + ", named again: " + steer(message);}
+            }
+        }
+        return second > 0 ? null : "no second try in any episode";
+    }
+
+    private static List<String> steer(String message) {
+        var m = java.util.regex.Pattern.compile("(?m)^(?:Pinned strategy|Open strategies[^:]*): ([A-Z_, ]+)").matcher(message);
+        return m.find() ? List.of(m.group(1).strip().split(", ")) : List.of();
+    }
+
+    /**
+     * A person led to the family the strategy belongs to, after a trouble that leaves it open. People feel the same
+     * trouble more or less strongly: it is the mildest one that makes this person cope.
+     *
+     * @param goesOn whether it looks as bad after the first try
+     */
+    private static FlowHost afterTrouble(FlowHost.Path path, io.casehub.neocortex.cognition.coping.CopingStrategy strategy, boolean goesOn) {
+        FlowHost h = null;
+        for (int strength = 70; strength <= 100 && (h == null || h.model.prompts("coping").isEmpty()); strength += 5) {
+            h = copingHost(path, strategy, strength / 100.0, goesOn);
+            h.model.copingChoice = strategy.name();
+            h.step("eve", Duration.ofMinutes(20), "trouble", "The roof is coming down", null);
+        }
+        return h;
+    }
+
+    private static FlowHost copingHost(FlowHost.Path path, io.casehub.neocortex.cognition.coping.CopingStrategy strategy,
+                                       double strength, boolean goesOn) {
+        var h = new FlowHost(path, CognitionConfig.all());
+        Map<String, Integer> traits = switch (strategy) {
+            case PLANNING, ACTIVE_CONFRONTATION -> Map.of("Impulsivity", 2, "Irresponsibility", 2, "Distractibility", 2);
+            case POSITIVE_REINTERPRETATION, SEEK_INFORMATION -> Map.of("Suspiciousness", 2, "Risk Taking", 98, "Withdrawal", 20);
+            case SEEK_INSTRUMENTAL_SUPPORT, SEEK_EMOTIONAL_SUPPORT -> Map.of("Callousness", 2, "Hostility", 2, "Manipulativeness", 2,
+                    "Withdrawal", 10, "Intimacy Avoidance", 2, "Suspiciousness", 90, "Risk Taking", 10);
+            case ACCEPTANCE -> Map.of("Anxiousness", 2, "Emotional Lability", 2);
+            default -> Map.of("Anxiousness", 90, "Emotional Lability", 90);
+        };
+        h.descriptors.put("eve", FlowHost.descriptor("eve", "collaborative", "principled", "measured", "semi-autonomous", "compromising",
+                traits.entrySet().stream().sorted(Map.Entry.comparingByKey())
+                      .map(e -> new io.casehub.eidos.api.AmpdFacet(e.getKey(), e.getValue())).toList()));
+        double control = switch (strategy) {
+            case RESIGNATION, ACCEPTANCE -> 0.1;
+            default -> 0.45;
+        };
+        double novelty = strategy == io.casehub.neocortex.cognition.coping.CopingStrategy.SEEK_INFORMATION ? 0.8 : 0.3;
+        double part = strategy == io.casehub.neocortex.cognition.coping.CopingStrategy.SHIFT_RESPONSIBILITY ? 0.4 : 0.0;
+        var trouble = new FlowModel.Dims(strength, -strength, control, novelty, 0.3, 0.8, 0.8, part, part);
+        h.model.situation("trouble", trouble);
+        if (goesOn) {h.model.situation("I can work out what to do next.", trouble);}
+        return h;
     }
 
     static boolean manifestHas(FlowHost h, String name) {
