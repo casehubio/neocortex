@@ -244,3 +244,52 @@ not reproduced by anything.
 **Still open, each its own piece of work:** the planful tendency does not read irresponsibility or distractibility; the
 support tendency runs against the finding; no check says whether a thing may change by itself; the model's *make amends*
 has no counterpart. Whether a real model picks the ways it is now offered is not known.
+
+## 11. Mending what P6 found (issue #1492; written before the code was changed)
+
+The owner asked whether the miss can be mended. The coping rule and P6 stay as they are. What is mended is the planful
+tendency.
+
+**This is a second attempt, made with the answer known.** Once the two traits are read, P6 holds almost by construction.
+Passing it then shows that the wiring works, and is no evidence for the coping rule. What carries the change is the
+evidence below; the first part of it was in `2026-12-13-personality-terms-evidence-2.md` (2.1, and 2.5 item 2) two weeks
+before P6 was written.
+
+**Evidence.** The planful tendency stands for conscientiousness, which goes with problem solving (Connor-Smith &
+Flachsbart 2007, abstract). How the three traits stand to conscientiousness:
+
+| Trait | Barchi-Ferreira & Osório 2022 (N = 730) | Watson, Clark and others 2020, table 5 (N = 405) | Its closest part of conscientiousness, table 9 |
+|---|---|---|---|
+| Irresponsibility | -.61 | -.56 | dutifulness, -.53 to -.71 |
+| Distractibility | -.58 | -.63 | self-discipline, -.62 to -.68 |
+| Impulsivity | -.38 | -.50 | deliberation or cautiousness, -.65 to -.76 |
+
+The second is *Personality Traits as an Organizing Framework for Personality Pathology*, Personality and Mental Health
+14, 51-75, doi:10.1002/pmh.1458; abstract, methods passages and tables 2, 5, 9 and 12 read. Each trait covers another
+part of conscientiousness. The score read only impulsivity.
+
+**Against:** Distractibility goes as strongly with neuroticism (.64) as with conscientiousness, and the authors propose to
+drop it from the domain for that reason. They also report that the domain follows conscientiousness better with it (-.70
+against -.63 in one inventory, and the same way in the other three). The score here stands for conscientiousness, so it
+stays in. **Not found:** a study of these traits and coping directly (Europe PMC and web search, 2026-12-27).
+
+**The change.** `planful = (rule following + carefulness) / 2`, as now, where carefulness was `1 - impulsivity` and
+becomes one minus the plain mean of whichever of the three traits the character states. No weight is chosen. A trait not
+stated is left out of the mean and not counted as 0.5: absent is not a value. A character who states only impulsivity
+keeps exactly the score it had.
+
+**Left alone:** confrontation and disengagement use the narrower composite too, but no source ties either to
+conscientiousness, and disengagement already reads irresponsibility in a term of its own, so it would act twice. The same
+composite in four other stages of the engine is not touched.
+
+| # | Prediction | Fails if |
+|---|---|---|
+| Q1 | P6 as written, on the same people and situations: planning rises under C3 | it does not rise |
+| Q2 | Impulsivity still counts: 0.8 to 0.2 raises planning under C3, by less than before (2.4% to 20.1%) | no rise, or a larger one |
+| Q3 | P1, P3, P4, the wishful half of P5, P8b, P9 and P10 hold again on the changed scores | any fails |
+| Q4 | A character who states neither new trait gets exactly the coping scores it had | any difference |
+| Q5 | The two traits move no other coping score than planful, apart from the term disengagement already has | another moves |
+| Q6 | A cost: over all random people C3 asks for PLANNING less often than before, since a mean of three is less often extreme and the highest tendency wins | not less often |
+
+Q6 decides nothing. If Q1 to Q5 hold, every condition of section 9 is met on the mended scores and C3 is adopted, with the
+first miss kept on record.
