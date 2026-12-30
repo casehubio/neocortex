@@ -14,6 +14,7 @@ not_exercised:
     mood-congruent-goal-appraisal: left unwired on purpose by the engine
     heuristic-action-appraisal: left unwired on purpose by the engine
     cbr-record-hygiene: left unwired on purpose by the engine
+    AMBIVALENCE: newly wired; no game situation exercises evaluative stance detection yet
   feelings:
     HAPPY_FOR: no part of the engine produces it; wanted by S23
     LOVE: no part of the engine produces it; wanted by S25
