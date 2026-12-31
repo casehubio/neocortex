@@ -49,7 +49,7 @@ Both were caught by checking again before filing, and neither became an issue. A
 
 ## What it does now
 
-What the character looks away from has its own heading, "What you have turned your attention away from", and is left out of the list of what caught its attention, whoever else reports it. A goal given up is gone, and stays gone over a save. A goal put off is still there, listed last as "put off for now", with its number unchanged. The message lists the goals held. Public goals belong to the host, so a character can't drop one.
+What the character looks away from has its own heading, "What you have turned your attention away from", and is left out of the list of what caught its attention, whoever else reports it. A goal given up is gone, and stays gone over a save. A goal put off is still there, listed last as "put off for now", with its number unchanged. The message lists the goals held. Public goals belong to the host, so a character can't drop one. It can't yet drop a goal written into its own descriptor either, and that one is a gap.
 
 Asking whether it lasts turned up one more. Anything waiting for the character's attention was lost if you saved between two ticks. That's in the save now.
 
