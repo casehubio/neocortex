@@ -48,4 +48,4 @@ The argument in that post stands. What the change lacked was a look at one real 
 
 The obvious next step is to score a memory on the others it names. That has a problem of its own. A count says how often somebody comes up, and nothing about whether what's said of them is true. The [pipeline audit](2026-12-22-mdp01-the-pipeline-audit.md) had already pointed at the same bias: Darwin's mother dying when he was eight gets one mention, and the voyage gets dozens.
 
-There's a smaller lesson about counting, too. The commit and the issue both say 426 memories. Surefire runs a failing test class three times, and the first tally added the three runs together. It's 142, which came out only when the number was checked for this post.
+There's a smaller lesson about counting, too. The commit says 426 memories, and so did the issue until today. Surefire runs a failing test class three times, and the first tally added the three runs together. It's 142, which came out only when the number was checked for this post.
