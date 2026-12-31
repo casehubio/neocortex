@@ -28,7 +28,7 @@ The commit message says these memories were about no entity. That's what the sco
 
 ![Of 142 memories, all say whom they are about and 124 name others involved; none had an entity the scorer could see](images/2026-12-31-nothing-to-count.svg)
 
-Every one of the 142 says whom it's about. The import treats that field as structure and doesn't pass it on. The generation pipeline doesn't set it either. A live experience does carry it, so the scorer works for a character who is living and not for one who is being given a past.
+Every one of the 142 says whom it's about. The import treats that field as structure and doesn't pass it on. The generation pipeline doesn't set it either. Life events loaded from a template do carry it, and so does anything the character lives through. The scorer had something to count for those, and nothing for a past extracted from a biography.
 
 Passing it on wouldn't rescue much. In 138 of the 142 the subject is Darwin himself, under three different names. Counting how often a biography of Darwin mentions Darwin tells you nothing about any one memory.
 
@@ -38,7 +38,7 @@ The useful names are in another field. 124 of the memories list others involved:
 
 The fix that went in is small. When there is no entity and nothing has been counted, the memory's own confidence stands in, or 0.5 if it has none. Absent isn't zero. The Darwin run is back to about 200 graduated nodes and no baseline was changed.
 
-But that confidence is the label I'd just argued against. For a biography, the scorer is back to asking the model how sure it is.
+But that confidence is the label I'd just argued against. For an extracted past, the scorer is back to asking the model how sure it is.
 
 It isn't a demanding question either. Those 142 memories score between 0.5 and 0.98 and the threshold in that run is 0.3, so all of them pass. The structural scorer kept nothing and this one keeps everything. Neither is choosing.
 
