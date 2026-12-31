@@ -87,16 +87,28 @@ class FortunesOfOthersFlowTest {
             double controlLater = PipelineFlowTest.pleasure(h, AVA);
             world.restore(before);
 
+            int copingCalls = h.model.prompts("coping").size();
             var felt = fortunes(hear(h, AVA, cell.key()));
+            boolean coped = h.model.prompts("coping").size() > copingCalls;
             if (felt.isEmpty() || felt.getFirst().type() != cell.strongest()) {return cell + ": felt " + felt;}
             String prompt = PipelineFlowTest.render(h, AVA, "cal");
-            if (!prompt.contains(cell.words())) {return cell + ": not in the prompt: " + prompt;}
+            if (h.core.appraisalParticipant().currentRegulatedNarrative(AVA, TENANT).isPresent()) {
+                // Strong enough to be regulated or coped with: the wording is then that step's, which has to be told of the feeling.
+                String regulator = PipelineFlowTest.last(h.model.prompts.stream()
+                        .filter(p -> p.startsWith("regulation\u0000") || p.startsWith("coping\u0000")).toList());
+                if (regulator.lines().noneMatch(l -> l.contains(cell.strongest().name()) && l.contains("subject=" + felt.getFirst().subjectId()))) {
+                    return cell + ": not in the regulator's prompt: " + regulator;
+                }
+            } else if (!prompt.contains(cell.words())) {
+                return cell + ": not in the prompt: " + prompt;
+            }
             double moved = PipelineFlowTest.pleasure(h, AVA) - control;
             if (Math.signum(moved) != cell.push()) {return cell + ": mood moved by " + moved;}
             var heard = world.capture();
             h.step(AVA, STEP, null, null, null);
             double later = PipelineFlowTest.pleasure(h, AVA) - controlLater;
-            if (Math.signum(later) != cell.push()) {return cell + ": a tick later mood differs by " + later;}
+            // Coping lifts the mood of the next tick, so the direction holds only for what was not coped with.
+            if (later == 0 || !coped && Math.signum(later) != cell.push()) {return cell + ": a tick later mood differs by " + later;}
             var first = PsycheJson.canonical(world.capture());
             world.restore(heard);
             h.step(AVA, STEP, null, null, null);
