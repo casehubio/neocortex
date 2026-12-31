@@ -46,7 +46,7 @@ class DarwinGenerationTest {
         var registry = new CognitiveDefaultsRegistry();
 
         MindMapExtractor extractor = createExtractorOrSkip(mindMap);
-        assumeTrue(extractor != null, "AgentProvider not available — skipping generation test");
+        assumeTrue(extractor != null, "ChatModel not available — skipping generation test");
 
         var config = new GenerationConfig(TENANT, "darwin",
                 "Charles Darwin", "darwin", 0, true, false);

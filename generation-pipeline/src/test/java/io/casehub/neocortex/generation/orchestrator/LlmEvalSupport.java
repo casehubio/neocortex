@@ -2,6 +2,7 @@ package io.casehub.neocortex.generation.orchestrator;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.model.anthropic.AnthropicChatModel;
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.neocortex.generation.Passage;
 import io.casehub.neocortex.generation.PeriodSpec;
@@ -19,7 +20,6 @@ import java.util.logging.Logger;
  */
 class LlmEvalSupport {
 
-    private static final Logger LOG = Logger.getLogger(LlmEvalSupport.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     static final PeriodSpec BEAGLE_SA = new PeriodSpec(
@@ -70,22 +70,13 @@ class LlmEvalSupport {
     static ChatModel createChatModel() {
         String apiKey = System.getenv("ANTHROPIC_API_KEY");
         if (apiKey == null || apiKey.isBlank()) return null;
-        try {
-            var clazz = Class.forName("io.casehub.platform.agent.claude.AnthropicNativeChatModel");
-            var clientClass = Class.forName("com.anthropic.client.AnthropicClient");
-            var okHttpClass = Class.forName("com.anthropic.client.okhttp.AnthropicOkHttpClient");
-
-            var builder = okHttpClass.getMethod("builder");
-            var builderObj = builder.invoke(null);
-            builderObj.getClass().getMethod("apiKey", String.class).invoke(builderObj, apiKey);
-            var client = builderObj.getClass().getMethod("build").invoke(builderObj);
-
-            var ctor = clazz.getConstructor(clientClass, String.class);
-            return (ChatModel) ctor.newInstance(client, "claude-sonnet-4-20250514");
-        } catch (Exception e) {
-            LOG.info("Cannot create ChatModel: " + e.getMessage());
-            return null;
-        }
+        return AnthropicChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("claude-sonnet-4-20250514")
+                .maxTokens(8192) // LangChain4j's default of 1024 cuts extraction replies short
+                .cacheSystemMessages(true)
+                .cacheTools(true)
+                .build();
     }
 
     record PsychStats(int psychBlocks, int feltItems, int mechanisms, int patterns,

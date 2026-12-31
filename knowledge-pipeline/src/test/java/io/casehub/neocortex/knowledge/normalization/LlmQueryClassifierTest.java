@@ -66,7 +66,7 @@ class LlmQueryClassifierTest {
     }
 
     @Test
-    void noAgentProviderReturnsEmpty() {
+    void noChatModelReturnsEmpty() {
         var classifier = new LlmQueryClassifier((dev.langchain4j.model.chat.ChatModel) null, (java.util.List<io.casehub.connectors.location.spi.LocationPlatform>) null);
         var result = classifier.classify("find pizza near me", "location");
         assertThat(result).isEmpty();
