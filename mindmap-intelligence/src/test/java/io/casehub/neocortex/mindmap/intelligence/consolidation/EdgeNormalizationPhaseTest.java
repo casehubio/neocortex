@@ -70,4 +70,80 @@ class EdgeNormalizationPhaseTest {
 
         assertThat(second.totalMutations()).isZero();
     }
+
+    // --- Inverted parent-of ---
+
+    @Test
+    void inverted_parent_of_is_corrected() {
+        String darwin = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        String mother = store.addNode(NodeInput.of("Susannah Darwin (mother)", sgId), TENANT);
+        store.addEdge(EdgeInput.of(darwin, mother, "parent-of"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(mother, "parent-of", TENANT);
+        assertThat(edges).hasSize(1);
+        assertThat(edges.get(0).sourceNodeId()).isEqualTo(mother);
+        assertThat(edges.get(0).targetNodeId()).isEqualTo(darwin);
+    }
+
+    @Test
+    void correct_parent_of_is_unchanged() {
+        String parent = store.addNode(NodeInput.of("Robert Darwin", sgId), TENANT);
+        String child = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        store.addEdge(EdgeInput.of(parent, child, "parent-of"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(parent, "parent-of", TENANT);
+        assertThat(edges).hasSize(1);
+        assertThat(edges.get(0).sourceNodeId()).isEqualTo(parent);
+    }
+
+    // --- Symmetric dedup ---
+
+    @Test
+    void symmetric_duplicate_married_to_removed() {
+        String a = store.addNode(NodeInput.of("Charles Darwin", sgId), TENANT);
+        String b = store.addNode(NodeInput.of("Emma Wedgwood", sgId), TENANT);
+        store.addEdge(EdgeInput.of(a, b, "married-to"), TENANT);
+        store.addEdge(EdgeInput.of(b, a, "married-to"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        Set<String> edgeIds = new HashSet<>();
+        store.neighbors(a, "married-to", TENANT).forEach(e -> edgeIds.add(e.id()));
+        store.neighbors(b, "married-to", TENANT).forEach(e -> edgeIds.add(e.id()));
+        assertThat(edgeIds).hasSize(1);
+    }
+
+    @Test
+    void non_symmetric_bidirectional_edges_kept() {
+        String a = store.addNode(NodeInput.of("Darwin", sgId), TENANT);
+        String b = store.addNode(NodeInput.of("Wallace", sgId), TENANT);
+        store.addEdge(EdgeInput.of(a, b, "influenced-by"), TENANT);
+        store.addEdge(EdgeInput.of(b, a, "influenced-by"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        Set<String> edgeIds = new HashSet<>();
+        store.neighbors(a, "influenced-by", TENANT).forEach(e -> edgeIds.add(e.id()));
+        store.neighbors(b, "influenced-by", TENANT).forEach(e -> edgeIds.add(e.id()));
+        assertThat(edgeIds).hasSize(2);
+    }
+
+    // --- Directional duplicate dedup ---
+
+    @Test
+    void duplicate_edges_same_direction_deduped() {
+        String a = store.addNode(NodeInput.of("Darwin", sgId), TENANT);
+        String b = store.addNode(NodeInput.of("Beagle", sgId), TENANT);
+        store.addEdge(EdgeInput.of(a, b, "participated"), TENANT);
+        store.addEdge(EdgeInput.of(a, b, "participated"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(a, "participated", TENANT);
+        assertThat(edges).hasSize(1);
+    }
 }
