@@ -219,7 +219,7 @@ class GoalEmotionalProgressionTest {
 
         return new AppraisalContext(TENANT, "test-agent",
                 io.casehub.neocortex.cognitive.PadProjection.NEUTRAL,
-                surfacingCount, lastProgress, lastSurfaced, Map.of(),
+                surfacingCount, lastProgress, lastSurfaced,
                 io.casehub.neocortex.mindmap.AppraisalWeights.NEUTRAL);
     }
 

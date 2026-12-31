@@ -150,7 +150,7 @@ class HeuristicGoalAppraisalTest {
 
     private AppraisalContext ctx(int surfacingCount, Instant lastProgressAt) {
         return new AppraisalContext(TENANT, "agent-1",
-                                    PadProjection.NEUTRAL, surfacingCount, lastProgressAt, null, Map.of(),
+                                    PadProjection.NEUTRAL, surfacingCount, lastProgressAt, null,
                                     AppraisalWeights.NEUTRAL);
     }
 
@@ -183,7 +183,7 @@ class HeuristicGoalAppraisalTest {
     private AppraisalContext ctxWithWeights(int surfacingCount, Instant lastProgressAt,
                                              AppraisalWeights weights) {
         return new AppraisalContext(TENANT, "agent-1",
-                                    PadProjection.NEUTRAL, surfacingCount, lastProgressAt, null, Map.of(),
+                                    PadProjection.NEUTRAL, surfacingCount, lastProgressAt, null,
                                     weights);
     }
 

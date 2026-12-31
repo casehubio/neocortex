@@ -225,6 +225,6 @@ class InteractionDynamicsUnitTest {
         assertThat(InteractionModulation.raise(0.3, 1.0)).isEqualTo(0.3);
         assertThat(InteractionModulation.raise(0.3, 3.0)).isGreaterThan(0.6).isLessThan(1.0);
         assertThat(InteractionModulation.raise(0.99, 50)).isLessThan(1.0);
-        assertThat(InteractionDynamics.valence(AppraisalResult.empty())).isZero();
+        assertThat(InteractionDynamics.valence(AppraisalResult.empty(), "sam")).isZero();
     }
 }

@@ -1657,11 +1657,22 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             // The appraisal is told the relationship in graded terms (trust, how well known, how warmly
             // held, an unrecovered betrayal) from the one user-model state.
             var um = userModel;
-            this.appraisalParticipant.setPartnerStandingSource((agentId, partnerId, tenantId) -> {
-                var profile = um.currentProfile(agentId, partnerId, tenantId);
-                var trust = um.relationalTrust(agentId, partnerId, tenantId);
-                return profile == null && trust == null ? null
-                       : new io.casehub.neocortex.cognition.appraisal.PartnerStanding(partnerId, profile, trust);
+            this.appraisalParticipant.setPartnerStandingSource(new io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant.PartnerStandingSource() {
+                @Override
+                public io.casehub.neocortex.cognition.appraisal.@org.jspecify.annotations.Nullable PartnerStanding standing(
+                        String agentId, String partnerId, String tenantId) {
+                    var profile = um.currentProfile(agentId, partnerId, tenantId);
+                    var trust = um.relationalTrust(agentId, partnerId, tenantId);
+                    return profile == null && trust == null ? null
+                           : new io.casehub.neocortex.cognition.appraisal.PartnerStanding(partnerId, profile, trust);
+                }
+
+                @Override
+                public String personNamed(String agentId, String name, String tenantId) {
+                    return um.contacts(agentId, tenantId).stream()
+                             .map(io.casehub.neocortex.cognition.usermodel.UserModelOrchestrator.Contact::subjectId)
+                             .filter(name::equalsIgnoreCase).findFirst().orElse(name);
+                }
             });
         }
         if (appraisalStrategy instanceof io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy llm) {

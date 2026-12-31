@@ -154,7 +154,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
         Instant lastSurfaced    = lastSurfacedStr != null ? parseInstant(lastSurfacedStr) : null;
 
         var ctx = new AppraisalContext(tenantId, "consolidation",
-                                       PadProjection.NEUTRAL, surfacingCount, lastProgress, lastSurfaced, Map.of(),
+                                       PadProjection.NEUTRAL, surfacingCount, lastProgress, lastSurfaced,
                                        AppraisalWeights.NEUTRAL);
 
         var emotions = appraisal.appraise(node, ctx);

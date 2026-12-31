@@ -103,7 +103,7 @@ class InjectedClockIntelligenceTest {
         var emotions = appraisal.appraise(store.getNode(id, TENANT),
                                           new io.casehub.neocortex.mindmap.AppraisalContext(TENANT, "agent-1",
                                                   io.casehub.neocortex.cognitive.PadProjection.NEUTRAL, 0, null, null,
-                                                  Map.of(), io.casehub.neocortex.mindmap.AppraisalWeights.NEUTRAL));
+                                                  io.casehub.neocortex.mindmap.AppraisalWeights.NEUTRAL));
         assertThat(emotions).isNotEmpty();
         assertThat(emotions).allSatisfy(e -> assertThat(e.onset()).isEqualTo(at));
     }

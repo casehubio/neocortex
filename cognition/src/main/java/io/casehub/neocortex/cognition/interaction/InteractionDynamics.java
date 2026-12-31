@@ -1,6 +1,7 @@
 package io.casehub.neocortex.cognition.interaction;
 
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
+import io.casehub.neocortex.cognition.appraisal.FortunesOfOthers;
 import io.casehub.neocortex.cognition.appraisal.SecDimensions;
 import io.casehub.neocortex.cognition.core.CognitiveResourcePool;
 import io.casehub.neocortex.cognition.drive.CuriosityChannel;
@@ -293,7 +294,7 @@ public final class InteractionDynamics {
      * leaves the point the agent minds, or interrupts. Low patience makes the same act more provoking.
      */
     public Provocation provocation(Assessment a, AppraisalResult appraisal) {
-        double aversive = aversiveness(appraisal);
+        double aversive = aversiveness(appraisal, a.partnerId());
         Double otherAgency = appraisal.secDimensions().get(SecDimensions.OTHER_AGENCY);
         double agentCaused = otherAgency != null ? clamp01(otherAgency) : 1.0;
         double p = aversive * agentCaused;
@@ -324,7 +325,7 @@ public final class InteractionDynamics {
     public InteractionPattern commit(Assessment a, Provocation prov, AppraisalResult finalAppraisal,
                                      @Nullable EventRef eventRef) {
         var ledger = ledger(a.agentId(), a.tenantId());
-        double valence = valence(finalAppraisal);
+        double valence = valence(finalAppraisal, a.partnerId());
         double positive = Math.max(0.0, valence);
         InteractionPattern pattern;
         boolean becameShortTempered;
@@ -943,10 +944,14 @@ public final class InteractionDynamics {
         return Math.max(0.4, Math.min(2.5, finite(slack)));
     }
 
-    /** Intensity of the strongest negative emotion: how aversive the turn was. */
-    static double aversiveness(AppraisalResult appraisal) {
+    /**
+     * Intensity of the strongest negative emotion: how aversive the turn was. What the agent feels about the fortune
+     * of somebody other than the partner is not held against the partner who told of it.
+     */
+    static double aversiveness(AppraisalResult appraisal, String partnerId) {
         double max = 0.0;
         for (CognitiveEmotion e : appraisal.emotions()) {
+            if (FortunesOfOthers.aboutSomeoneElse(e, partnerId)) {continue;}
             if (NEGATIVE.contains(e.type())) {max = Math.max(max, e.intensity());}
         }
         Double c = appraisal.secDimensions().get(SecDimensions.CONDUCIVENESS);
@@ -954,13 +959,17 @@ public final class InteractionDynamics {
         return clamp01(finite(max));
     }
 
-    /** Appraised valence for the agent: conduciveness when known, otherwise positive minus negative intensity. */
-    static double valence(AppraisalResult appraisal) {
+    /**
+     * Appraised valence of the turn for the agent: conduciveness when known, otherwise positive minus negative
+     * intensity. A feeling about the fortune of somebody other than the partner does not count.
+     */
+    static double valence(AppraisalResult appraisal, String partnerId) {
         Double c = appraisal.secDimensions().get(SecDimensions.CONDUCIVENESS);
         if (c != null && Double.isFinite(c)) {return Math.max(-1.0, Math.min(1.0, c));}
         double pos = 0.0;
         double neg = 0.0;
         for (var e : appraisal.emotions()) {
+            if (FortunesOfOthers.aboutSomeoneElse(e, partnerId)) {continue;}
             if (POSITIVE.contains(e.type())) {pos = Math.max(pos, e.intensity());}
             if (NEGATIVE.contains(e.type())) {neg = Math.max(neg, e.intensity());}
         }

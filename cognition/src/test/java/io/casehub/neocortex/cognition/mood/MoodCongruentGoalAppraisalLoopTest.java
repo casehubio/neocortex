@@ -53,7 +53,7 @@ class MoodCongruentGoalAppraisalLoopTest {
     private double[] centre(MindMapNode goal, int surfacing, double[] x) {
         var mood = new MoodState(AGENT, TENANT, null, x[0], x[1], 0.0, "test", null, java.util.Set.of(), Map.of());
         var weights = decorator.modulateWeights(AppraisalWeights.NEUTRAL, mood, PadProjection.NEUTRAL);
-        var ctx = new AppraisalContext(TENANT, AGENT, PadProjection.NEUTRAL, surfacing, null, null, Map.of(), weights);
+        var ctx = new AppraisalContext(TENANT, AGENT, PadProjection.NEUTRAL, surfacing, null, null, weights);
         double[] c = EmotionCentre.signal(heuristic.appraise(goal, ctx));
         return c == null ? new double[]{0, 0} : new double[]{c[0], c[1]};
     }

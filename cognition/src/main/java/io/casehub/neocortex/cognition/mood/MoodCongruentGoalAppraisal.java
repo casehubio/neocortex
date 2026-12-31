@@ -66,7 +66,7 @@ public class MoodCongruentGoalAppraisal implements GoalAppraisal {
         var modCtx = new AppraisalContext(
                 context.tenantId(), context.agentId(), context.moodBaseline(),
                 context.surfacingCount(), context.lastProgressAt(), context.lastSurfacedAt(),
-                context.relationshipScores(), modulated);
+                modulated);
         return delegate.appraise(goal, modCtx);
     }
 

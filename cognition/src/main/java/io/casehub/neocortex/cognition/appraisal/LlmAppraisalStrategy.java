@@ -103,8 +103,15 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
               },
               "action_targets": {
                 "<tendency>": "<what the tendency is directed at>"
+              },
+              "other_fortune": {
+                "person": "<who it happened to, named as in the situation>",
+                "value": <-1.0 to 1.0, how bad or good it is for that person>
               }
             }
+            other_fortune: only when something good or bad has happened to someone other than the \
+            character; otherwise null. Judge it from that person's side alone, whatever the character \
+            feels about them. The dimensions above stay about the character.
             action_targets: for each action tendency that fires, name what it is \
             directed at. Keys are lowercase tendency names (approach, avoidance, attending, \
             rejection, antagonism, interruption, submission, dominance). Only include \
@@ -194,7 +201,15 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
         // recorded as 1.0 here while EmotionMapper read the same absence as 0.0.
         var habituation = updateHabituation(context, dims.get(SecDimensions.NOVELTY));
 
-        return new AppraisalResult(emotions, tendencies, habituation, narrative, dims);
+        return new AppraisalResult(emotions, tendencies, habituation, narrative, dims, parseOtherFortune(root.path("other_fortune")));
+    }
+
+    /** What the event means for somebody else; null unless the reply names a person and gives a number other than 0. */
+    private static @Nullable OtherFortune parseOtherFortune(JsonNode node) {
+        String person = node.path("person").asText("");
+        double value = clamp(node.path("value").asDouble(0.0));
+        if (!node.path("person").isTextual() || person.isBlank() || !(Math.abs(value) > 0.0)) {return null;}
+        return new OtherFortune(person, value);
     }
 
     private static HabituationState updateHabituation(AppraisalContext context, @Nullable Double novelty) {

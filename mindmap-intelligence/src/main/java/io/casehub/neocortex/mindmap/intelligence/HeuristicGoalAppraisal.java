@@ -14,7 +14,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @DefaultBean
 @ApplicationScoped
@@ -58,7 +57,8 @@ public class HeuristicGoalAppraisal implements GoalAppraisal {
             default -> {}
         }
 
-        appraiseEmpathic(goal, context, emotions, urgency, feasibility, now);
+        // What the agent feels about somebody else's trouble comes from the appraisal of the event itself
+        // (cognition, FortunesOfOthers), not from here: the same misfortune would be felt twice.
 
         return List.copyOf(emotions);
     }
@@ -114,25 +114,6 @@ public class HeuristicGoalAppraisal implements GoalAppraisal {
         double distressIntensity = clampIntensity(salience * 0.15);
         if (distressIntensity > 0.05) {
             emotions.add(emotion(EmotionType.DISTRESS, distressIntensity, goal.id(), now));
-        }
-    }
-
-    private void appraiseEmpathic(MindMapNode goal, AppraisalContext context,
-                                   List<CognitiveEmotion> emotions,
-                                   double urgency, double feasibility, Instant now) {
-        Optional<String> affectedEntity = goal.property("affected-entity");
-        if (affectedEntity.isEmpty()) return;
-
-        Double relationshipScore = context.relationshipScores().get(affectedEntity.get());
-        if (relationshipScore == null || relationshipScore <= 0) return;
-
-        double negativeProspect = urgency * (1 - feasibility);
-        double rw = context.weights().relationshipWeight();
-        double pityIntensity = clampIntensity(relationshipScore * rw * negativeProspect);
-        if (pityIntensity > 0.1) {
-            emotions.add(new CognitiveEmotion(
-                    EmotionType.PITY, pityIntensity, affectedEntity.get(), now,
-                    EmotionSource.EMPATHIC, AlmaPadTable.project(EmotionType.PITY, pityIntensity)));
         }
     }
 

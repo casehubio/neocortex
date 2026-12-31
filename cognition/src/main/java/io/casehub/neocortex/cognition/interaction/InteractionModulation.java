@@ -149,7 +149,9 @@ public final class InteractionModulation {
         double damp = 1.0 - BOREDOM_DAMPING * a.boredom();
         var out = new ArrayList<CognitiveEmotion>(result.emotions().size() + 1);
         for (var e : result.emotions()) {
-            if (InteractionDynamics.ANGER_FAMILY.contains(e.type())) {
+            if (io.casehub.neocortex.cognition.appraisal.FortunesOfOthers.aboutSomeoneElse(e, a.partnerId())) {
+                out.add(e);
+            } else if (InteractionDynamics.ANGER_FAMILY.contains(e.type())) {
                 out.add(scaled(e, raise(e.intensity(), gain)));
             } else if ((e.type() == EmotionType.INTEREST || e.type() == EmotionType.JOY) && damp < 1.0) {
                 out.add(scaled(e, e.intensity() * damp));

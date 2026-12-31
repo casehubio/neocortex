@@ -100,6 +100,36 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     @FunctionalInterface
     public interface PartnerStandingSource {
         @org.jspecify.annotations.Nullable PartnerStanding standing(String agentId, String partnerId, String tenantId);
+
+        /** The id this agent holds the named person under; the name itself when it holds nobody of that name. */
+        default String personNamed(String agentId, String name, String tenantId) {return name;}
+    }
+
+    /**
+     * Adds what the agent feels about the fortune of somebody else, by what it holds for that person
+     * ({@link FortunesOfOthers}). Trust is read as the appraisal prompt reads it: from the user model, else from the
+     * relational schema, else none, which makes the person a stranger.
+     */
+    private AppraisalResult withFortuneOfOther(AppraisalResult result, @Nullable OtherFortune fortune,
+                                               CognitionTickContext context,
+                                               io.casehub.neocortex.mindmap.@Nullable AppraisalWeights weights) {
+        if (fortune == null) {return result;}
+        var source = this.partnerStandingSource;
+        String person = source != null ? source.personNamed(context.agentId(), fortune.person(), context.tenantId()) : fortune.person();
+        if (person.equalsIgnoreCase(context.agentId())) {return result;}
+        double signedTrust = 0.0;
+        var standing = source != null ? source.standing(context.agentId(), person, context.tenantId()) : null;
+        if (standing != null && standing.evidencedTrust() != null) {
+            signedTrust = standing.evidencedTrust().signed();
+        } else if (schemaResolver != null) {
+            var schema = schemaResolver.resolve(context.agentId(), person, context.tenantId());
+            if (schema != null) {signedTrust = schema.trust();}
+        }
+        var emotions = new ArrayList<>(result.emotions());
+        emotions.addAll(FortunesOfOthers.feelings(fortune, person, signedTrust,
+                                                  weights != null ? weights.relationshipWeight() : 1.0, clock.instant()));
+        return new AppraisalResult(emotions, result.actionTendencies(), result.updatedHabituation(),
+                                   result.narrative(), result.secDimensions());
     }
 
     private volatile @org.jspecify.annotations.Nullable PartnerStandingSource partnerStandingSource;
@@ -322,6 +352,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                         observation != null ? standingContext(context.agentId(), context.tenantId()) : null,
                         partnerStanding);
         var result = appraisalStrategy.appraise(appraisalContext);
+        var otherFortune = result.otherFortune();
         boolean tracing = io.casehub.neocortex.cognition.core.SignalTracer.tracing();
         if (tracing) {
             traceContext(context, appraisalContext);
@@ -360,6 +391,13 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                 }
             }
             if (!outcomes.isEmpty()) {standing.outcome(context.agentId(), context.tenantId(), observation, outcomes);}
+        }
+        // After the prospect rules, which take their subject from the emotions of the event itself.
+        result = withFortuneOfOther(result, otherFortune, context, weights);
+        if (tracing && otherFortune != null) {
+            trace(context, "appraisal.other-fortune", io.casehub.neocortex.cognition.core.SignalTracer.with(
+                    io.casehub.neocortex.cognition.core.SignalTracer.emotions(result.emotions()),
+                    Map.of("fortune", otherFortune.value())), Map.of("person", otherFortune.person()));
         }
 
         io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;

@@ -1,0 +1,20 @@
+# Values of the cognitive model that come from a source, with the source beside each one.
+#
+# LOADED BY THE CODE (CognitiveValues): changing a value here changes behaviour. This is unlike
+# cognitive-pipeline-defaults.properties, which only documents values that live in the code.
+#
+# Each entry is named by its key in docs/research/provenance-register.yaml, which holds the full record.
+#   value   the number the code uses
+#   label   one of the seven provenance labels in CLAUDE.md; the same as in the register
+#   source  where it comes from: what was read, and the numbers it was worked out from
+# Loading fails when any of the three is missing. ProvenanceRegisterTest fails when an entry has no register
+# entry, or a label or value that differs from the register's.
+
+fortunes.strangerShare:
+  value: 0.39
+  label: published finding
+  source: >-
+    Yu, Li, Lu, Wang, Zhang & Ge (2023), Psychol Res Behav Manag, doi:10.2147/prbm.s407271, PMC10128072, full text
+    read 2026-12-31. How good minus how bad an event for the other person made people feel, no wrong done, scale 1 to 7:
+    stranger 4.625 - 3.311 = 1.314; good friend 5.743 - 2.344 = 3.399; 1.314 / 3.399 = 0.387. One study, N = 42
+    students, imagined scenes.
