@@ -32,7 +32,7 @@ public record GenerationConfig(SubjectIdentity subject, PipelineConfig pipeline)
              new PipelineConfig(
                  InventoryConfig.defaults(), AuthoringConfig.defaults(),
                  ExtractionConfig.defaults(),
-                 new GestationConfig(gestationEnabled, consolidationPasses, enrichmentEnabled,
+                 new GestationConfig(gestationEnabled, consolidationPasses, true, enrichmentEnabled,
                      ExperienceConsolidationConfig.defaults(), RetokenisationConfig.defaults(),
                      SchemaDiscoveryConfig.defaults(), SubThoughtConsolidationConfig.defaults(),
                      BehavioralSynthesisConfig.defaults(), EdgeInferenceConfig.defaults(),

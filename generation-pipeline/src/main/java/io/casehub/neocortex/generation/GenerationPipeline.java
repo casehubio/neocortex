@@ -21,6 +21,7 @@ import io.casehub.neocortex.mindmap.intelligence.scoring.ConnectomeScorer;
 import io.casehub.neocortex.mindmap.intelligence.scoring.ScoringContext;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.ConsolidationPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.InceptionConsolidationFactory;
+import io.casehub.neocortex.mindmap.intelligence.consolidation.PhaseOutcome;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -379,6 +380,7 @@ public class GenerationPipeline {
                 remediation);            // @Priority(370)
 
         for (int pass = 0; pass < gc.consolidationPasses(); pass++) {
+            var passOutcome = PhaseOutcome.ZERO;
             try (var gestation = progress.beginStage("gestation",
                                                      "Consolidation pass " + (pass + 1) + "/" + gc.consolidationPasses(),
                                                      phases.size())) {
@@ -387,10 +389,15 @@ public class GenerationPipeline {
                     try (var phaseScope = gestation.beginSubStage(phase.name(), phase.name(), 0)) {
                         phase.setProgressScope(phaseScope);
                         phase.beginTick();
-                        phase.run(tenantId, List.of());
+                        passOutcome = passOutcome.plus(phase.runWithOutcome(tenantId, List.of()));
                     }
                     gestation.item(pi + 1, pi + 1, 0, phase.name());
                 }
+            }
+            LOG.info("Consolidation pass " + (pass + 1) + ": " + passOutcome.structuralMutations() + " structural, " + passOutcome.totalMutations() + " total mutations");
+            if (gc.adaptiveConvergence() && passOutcome.structuralMutations() == 0) {
+                LOG.info("Convergence reached after " + (pass + 1) + " pass(es) — 0 structural mutations");
+                break;
             }
         }
 

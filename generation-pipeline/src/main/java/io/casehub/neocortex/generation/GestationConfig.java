@@ -23,6 +23,7 @@ import java.util.Map;
 public record GestationConfig(
     boolean enabled,
     int consolidationPasses,
+    boolean adaptiveConvergence,
     boolean enrichmentEnabled,
     ExperienceConsolidationConfig experienceConsolidation,
     RetokenisationConfig retokenisation,
@@ -43,7 +44,7 @@ public record GestationConfig(
 
     public static GestationConfig defaults() {
         return new GestationConfig(
-            true, 3, true,
+            true, 3, true, true,
             ExperienceConsolidationConfig.defaults(),
             RetokenisationConfig.defaults(),
             SchemaDiscoveryConfig.defaults(),
@@ -66,6 +67,7 @@ public record GestationConfig(
         var map = new LinkedHashMap<String, Object>();
         map.put("enabled", enabled);
         map.put("consolidationPasses", consolidationPasses);
+        map.put("adaptiveConvergence", adaptiveConvergence);
         map.put("enrichmentEnabled", enrichmentEnabled);
         map.put("experienceConsolidation", experienceConsolidation.toMap());
         map.put("retokenisation", retokenisation.toMap());
