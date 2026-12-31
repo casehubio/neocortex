@@ -91,6 +91,7 @@ final class MemoryImportPhase {
     static Map<String, String> buildMemoryAttributes(JsonNode mem) {
         var attrs = new HashMap<String, String>();
 
+        putIfPresent(attrs, mem, "subject", ExperienceAttributeKeys.SUBJECT);
         putIfPresent(attrs, mem, "event_type", "event-type");
         putIfPresent(attrs, mem, "period", "period");
         putIfPresent(attrs, mem, "source_passage", "source-passage");

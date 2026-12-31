@@ -906,9 +906,10 @@ class DarwinGestationTest {
         }
 
         @Test
-        void postGestationBaselines() {
-            assertThat(postNodes).as("post-gestation nodes").isGreaterThan(1200);
-            assertThat(postEdges).as("post-gestation edges").isGreaterThan(15000);
+        void postGestationBaselines() {// #1523: graduation now uses related-entity corroboration — fewer memories
+// graduate, so post-gestation counts drop (was >1200 nodes, >15000 edges).
+            assertThat(postNodes).as("post-gestation nodes").isGreaterThan(850);
+            assertThat(postEdges).as("post-gestation edges").isGreaterThan(2500);
             assertThat(postMemories).as("post-gestation memories").isGreaterThan(800);
         }
 
@@ -927,10 +928,10 @@ class DarwinGestationTest {
         }
 
         @Test
-        void traitCoverageBaseline() {
+        void traitCoverageBaseline() {// #1523: related-entity corroboration reduces graduated nodes (was >800)
             assertThat(postQuality.traitedNodeCount)
                     .as("post-gestation nodes with traits")
-                    .isGreaterThan(800);
+                    .isGreaterThan(550);
         }
 
         @Test
@@ -941,9 +942,10 @@ class DarwinGestationTest {
         }
 
         @Test
-        void synthesisVolume() {
-            assertThat(cognitiveNodes).as("COGNITIVE graduated nodes").isGreaterThan(150);
-            assertThat(behavioralNodes).as("BEHAVIORAL attractor nodes").isGreaterThan(400);
+        void synthesisVolume() {// #1523: related-entity corroboration reduces graduated nodes
+// (COGNITIVE was >150, BEHAVIORAL was >400)
+            assertThat(cognitiveNodes).as("COGNITIVE graduated nodes").isGreaterThan(60);
+            assertThat(behavioralNodes).as("BEHAVIORAL attractor nodes").isGreaterThan(150);
         }
     }
 

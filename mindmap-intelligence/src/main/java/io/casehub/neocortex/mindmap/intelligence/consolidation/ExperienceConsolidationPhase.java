@@ -335,6 +335,11 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                 String entityName = identity != null ? identity.anchor() : null;
                 int mentions = lookupMentions(entityName);
                 int relationships = entityRelationshipCount(entityName, tenantId);
+                // Provenance: engineering choice — biographical memories score on related-entity
+                // corroboration: how many referenced entities exist in the graph (#1523).
+                int[] relatedEvidence = relatedEntityEvidence(memory, tenantId);
+                mentions = Math.max(mentions, relatedEvidence[0]);
+                relationships = Math.max(relationships, relatedEvidence[1]);
                 GraduationContext context = key != null
                         ? new GraduationContext(cluster.size() - 1, textSimilarity != null ? cluster.size() - 1 : 0,
                                                 mentions, relationships, tenantId, memoryAgentId)
@@ -552,6 +557,28 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         if (resolved == null) return 0;
         return mindMapStore.neighbors(resolved.id(), tenantId).size();
     }
+
+    /**
+     * Aggregate evidence from the memory's related-entities attribute.
+     * Returns [mentionCount, relationshipCount] — the number of related entities
+     * found in the mention cache and their total relationship count in the graph.
+     */
+    private int[] relatedEntityEvidence(Memory memory, String tenantId) {
+        String csv = memory.attributes().get(ExperienceAttributeKeys.RELATED_ENTITIES);
+        if (csv == null || csv.isBlank()) {return new int[]{0, 0};}
+        int totalMentions      = 0;
+        int totalRelationships = 0;
+        for (String part : csv.split(",")) {
+            String name = part.strip();
+            if (name.isEmpty()) {continue;}
+            int m = lookupMentions(name);
+            int r = entityRelationshipCount(name, tenantId);
+            if (m > 0) {totalMentions++;}
+            if (r > 0) {totalRelationships += r;}
+        }
+        return new int[]{totalMentions, totalRelationships};
+    }
+
 
     /** Design choice: how many recent source memory ids a node keeps (the count is kept separately). */
     static final int MAX_RECENT_SOURCES = 10;

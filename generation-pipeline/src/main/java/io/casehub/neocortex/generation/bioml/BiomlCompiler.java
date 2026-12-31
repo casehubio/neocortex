@@ -10,6 +10,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -17,7 +18,6 @@ import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
-
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
@@ -187,6 +187,7 @@ public class BiomlCompiler {
             }
             var subject = Subject.of("entity", entityRef);
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, text)
+                    .withAttribute(ExperienceAttributeKeys.SUBJECT, entityName != null ? entityName : entityRef)
                     .withAttribute("period-id", period.id())
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
             ctx.memory.store(input);
@@ -235,8 +236,10 @@ public class BiomlCompiler {
             appendRelates(event.relates(), sb, ctx);
 
             var subject = Subject.of("entity", participant.entityRef());
+            String subjectName = participantName != null ? participantName : participant.entityRef();
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, sb.toString())
                                    .withConfidence(mapConfidence(event.confidence()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectName)
                                    .withAttribute("event-id", event.id())
                                    .withAttribute("when", event.when())
                                    .withAttribute("role", participant.role());
@@ -274,8 +277,10 @@ public class BiomlCompiler {
             appendRelates(event.relates(), sb, ctx);
 
             var subject = Subject.of("entity", subjectId);
+            String subjectName = ctx.resolveCanonicalName(subjectId);
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, sb.toString())
                                    .withConfidence(mapConfidence(event.confidence()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectName != null ? subjectName : subjectId)
                                    .withAttribute("event-id", event.id())
                                    .withAttribute("when", event.when());
             ctx.memory.store(input);
@@ -428,44 +433,51 @@ public class BiomlCompiler {
     }
 
     private static void storePsychMemories(BiomlBlock.Psych psych,
-            String entityRef, String contextId, CompileContext ctx) {
-        var subject = Subject.of("entity", entityRef);
+                                           String entityRef, String contextId, CompileContext ctx) {
+        var    subject     = Subject.of("entity", entityRef);
+        String subjectName = ctx.resolveCanonicalName(entityRef);
+        String subjectAttr = subjectName != null ? subjectName : entityRef;
         if (!psych.felt().isEmpty()) {
             var input = MemoryInput.of(subject, MOOD, ctx.tenantId,
-                    String.join("; ", psych.felt()))
-                    .withAttribute("context-id", contextId);
+                                       String.join("; ", psych.felt()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
+                                   .withAttribute("context-id", contextId);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
         if (!psych.patterns().isEmpty()) {
             var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
-                    String.join("; ", psych.patterns()))
-                    .withAttribute("context-id", contextId)
-                    .withAttribute("kind", "pattern");
+                                       String.join("; ", psych.patterns()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
+                                   .withAttribute("context-id", contextId)
+                                   .withAttribute("kind", "pattern");
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
         if (!psych.mechanisms().isEmpty()) {
             var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
-                    String.join("; ", psych.mechanisms()))
-                    .withAttribute("context-id", contextId)
-                    .withAttribute("kind", "mechanism");
+                                       String.join("; ", psych.mechanisms()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
+                                   .withAttribute("context-id", contextId)
+                                   .withAttribute("kind", "mechanism");
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
         if (!psych.behavioral().isEmpty()) {
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId,
-                    String.join("; ", psych.behavioral()))
-                    .withAttribute("context-id", contextId)
-                    .withAttribute("kind", "behavioral");
+                                       String.join("; ", psych.behavioral()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
+                                   .withAttribute("context-id", contextId)
+                                   .withAttribute("kind", "behavioral");
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
         if (!psych.triggers().isEmpty()) {
             var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
-                    String.join("; ", psych.triggers()))
-                    .withAttribute("context-id", contextId)
-                    .withAttribute("kind", "trigger");
+                                       String.join("; ", psych.triggers()))
+                                   .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
+                                   .withAttribute("context-id", contextId)
+                                   .withAttribute("kind", "trigger");
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
