@@ -32,17 +32,12 @@ class QueryExpandingCaseRetrieverTest {
         var retriever = new QueryExpandingCaseRetriever(delegate, expander);
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
 
-        // Original + expanded = 2 queries fanned out
-        assertThat(capturedQueries).hasSize(2);
-        // First query is the original (no expansion)
+        // One retrieval cycle: the expanded query carries the original text for the non-dense legs
+        assertThat(capturedQueries).hasSize(1);
         assertThat(capturedQueries.get(0).text()).isEqualTo("original");
-        assertThat(capturedQueries.get(0).expandedText()).isNull();
-        // Second is the expanded
-        assertThat(capturedQueries.get(1).text()).isEqualTo("original");
-        assertThat(capturedQueries.get(1).expandedText()).isEqualTo("hypothetical: original");
-        assertThat(capturedQueries.get(1).searchText()).isEqualTo("hypothetical: original");
-        // Results fused via RRF
-        assertThat(results).hasSize(2);
+        assertThat(capturedQueries.get(0).expandedText()).isEqualTo("hypothetical: original");
+        assertThat(capturedQueries.get(0).searchText()).isEqualTo("hypothetical: original");
+        assertThat(results).hasSize(1);
     }
 
     @Test
@@ -103,7 +98,7 @@ class QueryExpandingCaseRetrieverTest {
     }
 
     @Test
-    void singleExpandedQueryGetsPrependedOriginal() {
+    void singleExpansionKeepsDelegateScoresWithoutFusion() {
         var capturedQueries = new ArrayList<RetrievalQuery>();
         CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
             capturedQueries.add(query);
@@ -114,11 +109,10 @@ class QueryExpandingCaseRetrieverTest {
         var decorator = new QueryExpandingCaseRetriever(delegate, singleExpander);
         var results = decorator.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
 
-        // Original prepended + expanded = 2 queries, RRF fusion
-        assertThat(capturedQueries).hasSize(2);
-        assertThat(capturedQueries.get(0).expandedText()).isNull();
-        assertThat(capturedQueries.get(1).expandedText()).isEqualTo("expanded");
-        assertThat(results).hasSize(2);
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(results).hasSize(1);
+        // RRF would have replaced the delegate's score with a rank-based one
+        assertThat(results.get(0).relevanceScore()).isEqualTo(0.9);
     }
 
     @Test
@@ -140,25 +134,23 @@ class QueryExpandingCaseRetrieverTest {
     }
 
     @Test
-    void prependsOriginalWhenExpanderOmitsIt() {
+    void multipleExpansionsFanOutWithoutTheOriginal() {
         var capturedQueries = new ArrayList<RetrievalQuery>();
         CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
             capturedQueries.add(query);
             return List.of(chunk(query.searchText(), "doc-" + capturedQueries.size(), 0.9));
         };
-        // Expander returns only the expanded query (like LlmQueryExpander)
-        QueryExpander hydeExpander = query -> List.of(query.withExpansion("hypothetical"));
+        // Expander returns only expanded queries (like LlmQueryExpander with hypotheticalCount=2)
+        QueryExpander hydeExpander = query -> List.of(
+            query.withExpansion("hypothetical one"),
+            query.withExpansion("hypothetical two")
+        );
 
         var decorator = new QueryExpandingCaseRetriever(delegate, hydeExpander);
         var results = decorator.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
 
-        // Original + expanded = 2 queries fanned out
-        assertThat(capturedQueries).hasSize(2);
-        // First query is the original (no expansion)
-        assertThat(capturedQueries.get(0).expandedText()).isNull();
-        assertThat(capturedQueries.get(0).text()).isEqualTo("original");
-        // Second is the expanded
-        assertThat(capturedQueries.get(1).expandedText()).isEqualTo("hypothetical");
+        assertThat(capturedQueries).extracting(RetrievalQuery::expandedText)
+                                   .containsExactly("hypothetical one", "hypothetical two");
         assertThat(results).hasSize(2);
     }
 
@@ -181,7 +173,7 @@ class QueryExpandingCaseRetrieverTest {
     }
 
     @Test
-    void prependsOriginalForReformulatedQueryWithoutExpansion() {
+    void reformulatedQueryReplacesTheOriginal() {
         var capturedQueries = new ArrayList<RetrievalQuery>();
         CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
             capturedQueries.add(query);
@@ -194,10 +186,8 @@ class QueryExpandingCaseRetrieverTest {
         var decorator = new QueryExpandingCaseRetriever(delegate, reformulator);
         decorator.retrieve(original, CORPUS, 10, null);
 
-        // Original prepended because contains() uses record equality
-        assertThat(capturedQueries).hasSize(2);
-        assertThat(capturedQueries.get(0)).isEqualTo(original);
-        assertThat(capturedQueries.get(1).text()).isEqualTo("reformulated");
+        // An expander that wants the original searched too must return it (as StepBackQueryExpander does)
+        assertThat(capturedQueries).extracting(RetrievalQuery::text).containsExactly("reformulated");
     }
 
     @Test
@@ -218,12 +208,40 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.OBSERVE);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(2);
-        assertThat(results).hasSize(2);
+        assertThat(capturedQueries).extracting(RetrievalQuery::expandedText)
+                                   .containsExactly("completely unrelated text");
+        assertThat(results).hasSize(1);
     }
 
     @Test
-    void driftDropModeRemovesDriftedExpansions() {
+    void driftDropModeKeepsTheExpansionsThatDidNotDrift() {
+        var capturedQueries = new ArrayList<RetrievalQuery>();
+        CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
+            capturedQueries.add(query);
+            return List.of(chunk(query.searchText(), "doc-" + capturedQueries.size(), 0.9));
+        };
+        QueryExpander mixedExpander = query -> List.of(
+            query.withExpansion("completely unrelated text"),
+            query.withExpansion("similar enough text")
+        );
+
+        var retriever = new QueryExpandingCaseRetriever(delegate, mixedExpander);
+        retriever.embeddingModel = ExpansionConfigValidatorTest.presentInstance(
+                new StubEmbeddingModel(Map.of(
+                        "original", new float[]{1.0f, 0.0f, 0.0f},
+                        "completely unrelated text", new float[]{0.0f, 1.0f, 0.0f},
+                        "similar enough text", new float[]{0.9f, 0.44f, 0.0f})));
+        retriever.meterRegistry  = ExpansionConfigValidatorTest.emptyInstance();
+        retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.DROP);
+
+        var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+        assertThat(capturedQueries).extracting(RetrievalQuery::expandedText)
+                                   .containsExactly("similar enough text");
+        assertThat(results).hasSize(1);
+    }
+
+    @Test
+    void driftDropModeFallsBackToOriginalWhenEveryExpansionDrifts() {
         var capturedQueries = new ArrayList<RetrievalQuery>();
         CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
             capturedQueries.add(query);
@@ -240,12 +258,12 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.DROP);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(1);
-        assertThat(capturedQueries.get(0).expandedText()).isNull();
+        assertThat(capturedQueries).containsExactly(RetrievalQuery.of("original"));
+        assertThat(results).hasSize(1);
     }
 
     @Test
-    void originalQueryExcludedFromDriftComparison() {
+    void driftDropModeKeepsAnExpansionAboveTheThreshold() {
         var capturedQueries = new ArrayList<RetrievalQuery>();
         CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
             capturedQueries.add(query);
@@ -262,9 +280,8 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.DROP);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(2);
-        assertThat(capturedQueries.get(0).expandedText()).isNull();
-        assertThat(capturedQueries.get(1).expandedText()).isEqualTo("similar enough text");
+        assertThat(capturedQueries).extracting(RetrievalQuery::expandedText)
+                                   .containsExactly("similar enough text");
     }
 
     @Test
@@ -286,7 +303,8 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.DROP);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(2);
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(capturedQueries.get(0).expandedText()).isNotNull();
     }
 
     @Test
@@ -304,7 +322,8 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(true, 0.7, DriftAction.DROP);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(2);
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(capturedQueries.get(0).expandedText()).isNotNull();
     }
 
     @Test
@@ -325,7 +344,8 @@ class QueryExpandingCaseRetrieverTest {
         retriever.config         = stubExpansionConfig(false, 0.7, DriftAction.DROP);
 
         var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
-        assertThat(capturedQueries).hasSize(2);
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(capturedQueries.get(0).expandedText()).isNotNull();
     }
 
     @Test

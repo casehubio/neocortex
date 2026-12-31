@@ -52,7 +52,7 @@ Query → Expansion Decorator → CRAG Decorator → Tracking Decorator → Hybr
 
 | Layer | Module | What it does |
 |-------|--------|-------------|
-| **Query expansion** | `rag-expansion` | Pre-retrieval query transformation. HyDE (hypothetical documents), step-back prompting, template expansion. Decorator always includes the original query as a safety net alongside expansions. |
+| **Query expansion** | `rag-expansion` | Pre-retrieval query transformation. HyDE (hypothetical documents), step-back prompting, template expansion. Searches with exactly the queries the expander returns, so one hypothetical document means one retrieval. Falls back to the original query when expansion fails, returns nothing, or drift detection drops every expansion. |
 | **Corrective RAG** | `rag-crag` | Post-retrieval quality grading. `RelevanceEvaluator` scores each chunk; INCORRECT chunks are filtered; search expands if quality is poor. Cross-encoder default evaluator. |
 | **Retrieval tracking** | `rag-tracking-core`, `rag-tracking`, `rag-tracking-spring` | Records retrieval events for analysis. SQLite + HikariCP WAL + Flyway. Framework-neutral core with Quarkus (`RetrievalRecorded` CDI events) and Spring Boot (application events) wiring. |
 | **Hybrid retrieval** | `rag` | Dense + sparse + BM25 + ColBERT fusion via Qdrant. Three fusion strategies (RRF, DBSF, CC). Per-leg embedding separation: dense uses expanded text, sparse/ColBERT use original vocabulary. |
@@ -127,7 +127,7 @@ Semantic text fields use `EmbeddingTextSimilarity` (`memory-cbr-embedding`) for 
 | `rag-tika/` | Apache Tika document parsing |
 | `rag-testing/` | In-memory stubs for both blocking and reactive SPIs |
 | `rag-crag/` | Corrective RAG — `RelevanceEvaluator` grading, INCORRECT chunk filtering, search expansion |
-| `rag-expansion/` | Query expansion — HyDE, step-back, template, multi-query RRF. Original query always included. |
+| `rag-expansion/` | Query expansion — HyDE, step-back, template, multi-query RRF. Original query searched only as a fallback, or when the expander returns it. |
 | `rag-tracking-core/` | Retrieval event recording, framework-neutral. SQLite + HikariCP. |
 | `rag-tracking/` | Quarkus wiring for retrieval tracking. `RetrievalRecorded` CDI events. |
 | `rag-tracking-spring/` | Spring Boot auto-configuration for retrieval tracking. |

@@ -208,7 +208,7 @@ Two CDI decorator chains in `rag-crossencoder/`:
 
 ### Query Expansion
 
-`QueryExpandingCaseRetriever` — @Decorator on `CaseRetriever`. Single-retrieval HyDE (original query no longer prepended — clean separation). Expanders: `LlmQueryExpander`, `TemplateQueryExpander`, `StepBackQueryExpander`. Multi-query fan-out with RRF fusion. `NoOpQueryExpander` @DefaultBean (pass-through). `ExpansionConfigValidator` emits startup warning when expansion enabled without mode. Explicit mode selection required.
+`QueryExpandingCaseRetriever` — @Decorator on `CaseRetriever`. Single-retrieval HyDE: searches with exactly the queries the expander returns and never adds the original, which still feeds the sparse, BM25 and ColBERT legs through `text()`. An expander that wants the original searched too returns it, as `StepBackQueryExpander` does. Falls back to the original when expansion fails, returns nothing, or drift detection drops every expansion. Expanders: `LlmQueryExpander`, `TemplateQueryExpander`, `StepBackQueryExpander`. Multi-query fan-out with RRF fusion. `NoOpQueryExpander` @DefaultBean (pass-through). `ExpansionConfigValidator` emits startup warning when expansion enabled without mode. Explicit mode selection required.
 
 ### RetrievalAnalyzer
 
@@ -1337,7 +1337,7 @@ Pure static utility. `expand(text)` splits tokens at camelCase/PascalCase/digit 
 
 In `QueryExpandingCaseRetriever`. `filterByDrift()` detects expanded queries that semantically diverge from the original via `CosineSimilarity` with optional `Instance<EmbeddingModel>`.
 
-**Config:** `ExpansionConfig.DriftConfig` — `enabled` (default false), `threshold` (default 0.7), `action` (`DriftAction`: OBSERVE logs warning and keeps query, DROP removes it).
+**Config:** `ExpansionConfig.DriftConfig` — `enabled` (default false), `threshold` (default 0.7), `action` (`DriftAction`: OBSERVE logs warning and keeps query, DROP removes it). If DROP removes every query, the original is searched instead. With drift detection off, a poor hypothetical has no fallback on the dense leg.
 
 **Micrometer metrics:** `casehub.rag.expansion.total`, `casehub.rag.expansion.drift` (similarity distribution), `casehub.rag.expansion.drift.fallback` (dropped queries). Error isolation: drift detection failure returns unfiltered list.
 
