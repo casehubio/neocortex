@@ -61,7 +61,7 @@ class EdgeInferencePhaseTest {
         var attrs = new HashMap<String, String>();
         attrs.put("subject", subject);
         if (relatedEntities != null) {
-            attrs.put("related_entities", relatedEntities);
+            attrs.put(ExperienceAttributeKeys.RELATED_ENTITIES, relatedEntities);
         }
         attrs.put(ExperienceAttributeKeys.EVENT_TYPE, "observation");
         memoryStore.store(new MemoryInput(
@@ -82,6 +82,32 @@ class EdgeInferencePhaseTest {
         var alice = mindMapStore.resolveNode("Alice", null, TENANT);
         assertThat(mindMapStore.neighbors(alice.id(), TENANT)).isEmpty();
     }
+
+    @Test
+    void recognisesKebabCaseRelatedEntities() {
+        String sgId = mindMapStore.createSubgraph(
+                new SubgraphInput(SubgraphTypes.PERSON, SubgraphTypes.PERSON, null), TENANT);
+        mindMapStore.addNode(NodeInput.of("Alice", sgId), TENANT);
+        mindMapStore.addNode(NodeInput.of("Bob", sgId), TENANT);
+
+        for (int i = 0; i < 3; i++) {
+            memoryStore.store(new MemoryInput(
+                    Subject.of("agent", "test-agent"), new MemoryDomain("experience"),
+                    TENANT, null, "Alice and Bob met",
+                    Map.of("subject", "Alice",
+                           ExperienceAttributeKeys.RELATED_ENTITIES, "Bob",
+                           ExperienceAttributeKeys.EVENT_TYPE, "observation"),
+                    null, null, null, null, null, null));
+        }
+
+        var phase = testablePhase(1, 30,
+                                  List.of(new ParsedRelationship("Alice", "Bob", "knows", ConfidenceOrigin.INFERRED)));
+        phase.run(TENANT, List.of());
+
+        var aliceNode = mindMapStore.resolveNode("Alice", null, TENANT);
+        assertThat(mindMapStore.neighbors(aliceNode.id(), TENANT)).isNotEmpty();
+    }
+
 
     @Test
     void findsUnderConnectedNodes() {
@@ -249,7 +275,7 @@ class EdgeInferencePhaseTest {
             for (int i = 0; i < 3; i++) {
                 memoryStore.store(new MemoryInput(Subject.of("agent", agent), new MemoryDomain("experience"), TENANT, null,
                     agent + " saw " + about[0] + " with " + about[1],
-                    Map.of("subject", about[0], "related_entities", about[1],
+                    Map.of("subject", about[0], ExperienceAttributeKeys.RELATED_ENTITIES, about[1],
                            ExperienceAttributeKeys.EVENT_TYPE, "observation"), null, null, null, null, null, null));
             }
         };

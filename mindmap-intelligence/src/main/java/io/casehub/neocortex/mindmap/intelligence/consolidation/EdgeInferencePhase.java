@@ -9,6 +9,7 @@ import io.casehub.neocortex.inference.DenseEmbedder;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
@@ -339,7 +340,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
         for (Memory mem : memories) {
             String      subject      = mem.attributes().getOrDefault("subject", "").toLowerCase();
-            String      relatedRaw   = mem.attributes().getOrDefault("related_entities", "");
+            String      relatedRaw   = mem.attributes().getOrDefault(ExperienceAttributeKeys.RELATED_ENTITIES, "");
             Set<String> mentionedIds = new HashSet<>();
             if (nodeNamesLower.contains(subject)) {mentionedIds.add(lowerToId.get(subject));}
             for (String part : relatedRaw.split(",")) {

@@ -8,6 +8,7 @@ import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.platform.api.identity.PrincipalId;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 
 import java.util.ArrayList;
@@ -52,7 +53,7 @@ final class MemoryImportPhase {
 
             var attrs = buildMemoryAttributes(mem);
             var mentioned = detectMentionedEntities(text, attrs, nodeNames);
-            if (!mentioned.isEmpty()) attrs.put("mentioned-entities", String.join(",", mentioned));
+            if (!mentioned.isEmpty()) attrs.put(ExperienceAttributeKeys.MENTIONED_ENTITIES, String.join(",", mentioned));
 
             var input = EngramOwner.input(owner, subject, new MemoryDomain(domain), tenantId, text)
                     .withAttributes(attrs);
@@ -117,8 +118,8 @@ final class MemoryImportPhase {
         putJsonIfPresent(attrs, mem, "moral_reasoning", "moral-reasoning");
         putJsonIfPresent(attrs, mem, "cultural_context", "cultural-context");
 
-        putArrayAsCommaList(attrs, mem, "mentioned_entities", "mentioned-entities");
-        putArrayAsCommaList(attrs, mem, "related_entities", "related-entities");
+        putArrayAsCommaList(attrs, mem, "mentioned_entities", ExperienceAttributeKeys.MENTIONED_ENTITIES);
+        putArrayAsCommaList(attrs, mem, "related_entities", ExperienceAttributeKeys.RELATED_ENTITIES);
 
         if (mem.has("source_start")) attrs.put("source-start", mem.get("source_start").asText());
         if (mem.has("source_end")) attrs.put("source-end", mem.get("source_end").asText());

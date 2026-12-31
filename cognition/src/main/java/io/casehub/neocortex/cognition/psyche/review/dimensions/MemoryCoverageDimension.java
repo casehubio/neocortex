@@ -7,6 +7,7 @@ import io.casehub.neocortex.cognition.psyche.review.ReviewDocument;
 import io.casehub.neocortex.cognition.psyche.review.StoreContext;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 
@@ -36,7 +37,7 @@ public final class MemoryCoverageDimension implements ReviewDimension {
         Set<String> mentionedEntities = new LinkedHashSet<>();
         for (Memory mem : allMemories) {
             if (mem.subject() != null) memorisedSubjects.add(mem.subject().id().toLowerCase());
-            String mentioned = mem.attributes().get("mentioned-entities");
+            String mentioned = mem.attributes().get(ExperienceAttributeKeys.MENTIONED_ENTITIES);
             if (mentioned != null) {
                 for (String e : mentioned.split(",")) {
                     mentionedEntities.add(e.trim().toLowerCase());

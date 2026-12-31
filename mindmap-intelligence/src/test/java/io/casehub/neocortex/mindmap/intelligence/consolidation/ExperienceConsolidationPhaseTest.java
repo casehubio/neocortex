@@ -610,7 +610,7 @@ class ExperienceConsolidationPhaseTest {
         String aliceId = createEntityNode("Alice", SubgraphTypes.PERSON);
 
         storeExperience("a1", "observation", "Bob talked to Alice about the project",
-                        Map.of("subject", "Bob", "related-entities", "Bob,Alice"), 0.8);
+                        Map.of("subject", "Bob", ExperienceAttributeKeys.RELATED_ENTITIES, "Bob,Alice"), 0.8);
 
         phase.run(TENANT, List.of());
 
@@ -629,7 +629,7 @@ class ExperienceConsolidationPhaseTest {
         String projectId = createEntityNode("The Project", SubgraphTypes.PROJECT);
 
         storeExperience("a1", "observation", "Discussed The Project deadline",
-                        Map.of("subject", "Team", "mentioned-entities", "The Project"), 0.8);
+                        Map.of("subject", "Team", ExperienceAttributeKeys.MENTIONED_ENTITIES, "The Project"), 0.8);
 
         phase.run(TENANT, List.of());
 
@@ -646,7 +646,7 @@ class ExperienceConsolidationPhaseTest {
         mindMapStore.addAlias(rsId, "RSL", TENANT);
 
         storeExperience("a1", "observation", "Paper presented to RSL",
-                        Map.of("subject", "Darwin", "related-entities", "RSL"), 0.8);
+                        Map.of("subject", "Darwin", ExperienceAttributeKeys.RELATED_ENTITIES, "RSL"), 0.8);
 
         phase.run(TENANT, List.of());
 
@@ -662,7 +662,7 @@ class ExperienceConsolidationPhaseTest {
     @Test
     void graduatedNode_noEntitiesInGraph_flaggedAsUnresolved() {
         storeExperience("a1", "observation", "Unknown person did something",
-                        Map.of("subject", "Unknown", "related-entities", "NonExistent"), 0.8);
+                        Map.of("subject", "Unknown", ExperienceAttributeKeys.RELATED_ENTITIES, "NonExistent"), 0.8);
 
         phase.run(TENANT, List.of());
 
@@ -693,11 +693,11 @@ class ExperienceConsolidationPhaseTest {
         String aliceId = createEntityNode("Alice", SubgraphTypes.PERSON);
 
         storeExperience("a1", "observation", "Bob is busy",
-                        Map.of("subject", "Bob", "related-entities", "Bob"), 0.8);
+                        Map.of("subject", "Bob", ExperienceAttributeKeys.RELATED_ENTITIES, "Bob"), 0.8);
         phase.run(TENANT, List.of());
 
         storeExperience("a1", "observation", "Bob talked to Alice",
-                        Map.of("subject", "Bob", "related-entities", "Bob,Alice"), 0.8);
+                        Map.of("subject", "Bob", ExperienceAttributeKeys.RELATED_ENTITIES, "Bob,Alice"), 0.8);
         phase.run(TENANT, List.of());
 
         var nodes = cognitiveNodes();

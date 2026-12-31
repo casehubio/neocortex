@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.mood.MoodAttributeKeys;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -52,6 +53,6 @@ class ImportRepeatabilityTest {
         var stored = ArgumentCaptor.forClass(MemoryInput.class);
         verify(store).store(stored.capture());
         assertThat(stored.getValue().attributes())
-                .containsEntry("mentioned-entities", "bertram,anna,bert,carl,dora,emma,fred");
+                .containsEntry(ExperienceAttributeKeys.MENTIONED_ENTITIES, "bertram,anna,bert,carl,dora,emma,fred");
     }
 }

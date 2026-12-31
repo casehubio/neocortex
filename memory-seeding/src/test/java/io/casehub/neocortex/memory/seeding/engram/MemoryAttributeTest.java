@@ -2,6 +2,7 @@ package io.casehub.neocortex.memory.seeding.engram;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -150,7 +151,7 @@ class MemoryAttributeTest {
 
         Map<String, String> attrs = MemoryImportPhase.buildMemoryAttributes(mem);
 
-        assertThat(attrs).containsEntry("mentioned-entities", "Charles Darwin,Alfred Wallace");
+        assertThat(attrs).containsEntry(ExperienceAttributeKeys.MENTIONED_ENTITIES, "Charles Darwin,Alfred Wallace");
     }
 
     @Test
@@ -163,7 +164,7 @@ class MemoryAttributeTest {
 
         Map<String, String> attrs = MemoryImportPhase.buildMemoryAttributes(mem);
 
-        assertThat(attrs).containsEntry("related-entities", "Joseph Hooker,London");
+        assertThat(attrs).containsEntry(ExperienceAttributeKeys.RELATED_ENTITIES, "Joseph Hooker,London");
     }
 
     @Test

@@ -11,6 +11,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -150,7 +151,7 @@ public class GenerationPipeline {
                         if (em.period() != null) input = input.withAttribute("period", em.period());
                         if (em.developmentalPeriod() != null) input = input.withAttribute("developmental-period", em.developmentalPeriod());
                         if (!em.situationTypes().isEmpty()) input = input.withAttribute("situation-types", String.join(",", em.situationTypes()));
-                        if (!em.relatedEntities().isEmpty()) input = input.withAttribute("related-entities", String.join(",", em.relatedEntities()));
+                        if (!em.relatedEntities().isEmpty()) input = input.withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, String.join(",", em.relatedEntities()));
                         for (var extra : em.extra().entrySet()) {
                             input = input.withAttribute(extra.getKey(), extra.getValue());
                         }

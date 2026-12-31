@@ -14,6 +14,11 @@ public final class ExperienceAttributeKeys {
     public static final String OUTCOME_STATUS = "outcome-status";
     public static final String TRANSCRIPT_REF = "transcript-ref";
     public static final String TRANSCRIPT_REF_END = "transcript-ref-end";
+    /**
+     * Comma-separated list of related entity names. Indexed form: {@code related-entity-N} in EnrichmentAttributeKeys.
+     */
+    public static final String RELATED_ENTITIES = "related-entities";
+    public static final String MENTIONED_ENTITIES = "mentioned-entities";
 
 
     private ExperienceAttributeKeys() {}

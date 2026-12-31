@@ -9,6 +9,7 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.MindMapEdge;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -29,8 +30,8 @@ public final class EngramSerializer {
             Map.entry("period", "period"),
             Map.entry("source-passage", "source_passage"),
             Map.entry("temporal-period", "temporal_period"),
-            Map.entry("related-entities", "related_entities"),
-            Map.entry("mentioned-entities", "mentioned_entities"),
+            Map.entry(ExperienceAttributeKeys.RELATED_ENTITIES, "related_entities"),
+            Map.entry(ExperienceAttributeKeys.MENTIONED_ENTITIES, "mentioned_entities"),
             Map.entry("developmental-period", "developmental_period"),
             Map.entry("situation-types", "situation_types"),
             Map.entry("reflection-level", "reflection_level"),

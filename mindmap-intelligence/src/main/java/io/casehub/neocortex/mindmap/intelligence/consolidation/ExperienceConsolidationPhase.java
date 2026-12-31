@@ -434,8 +434,8 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private static Set<String> extractEntityNames(Cluster cluster) {
         Set<String> names = new java.util.LinkedHashSet<>();
         for (Memory m : cluster.members()) {
-            addCommaList(names, m.attributes().get("related-entities"));
-            addCommaList(names, m.attributes().get("mentioned-entities"));
+            addCommaList(names, m.attributes().get(ExperienceAttributeKeys.RELATED_ENTITIES));
+            addCommaList(names, m.attributes().get(ExperienceAttributeKeys.MENTIONED_ENTITIES));
         }
         return names;
     }
@@ -517,7 +517,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             List<Memory> page = memoryStore.scan(request);
             if (page.isEmpty()) break;
             for (Memory mem : page) {
-                for (String key : new String[]{ExperienceAttributeKeys.SUBJECT, "goal", "target", ExperienceAttributeKeys.RESULT, ExperienceAttributeKeys.CAPABILITY, "related-entities", "related_entities", "mentioned-entities"}) {
+                for (String key : new String[]{ExperienceAttributeKeys.SUBJECT, "goal", "target", ExperienceAttributeKeys.RESULT, ExperienceAttributeKeys.CAPABILITY, ExperienceAttributeKeys.RELATED_ENTITIES, ExperienceAttributeKeys.MENTIONED_ENTITIES}) {
                     String value = mem.attributes().getOrDefault(key, "");
                     if (value.isBlank()) continue;
                     for (String part : value.split(",")) {
@@ -830,8 +830,8 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         }
         Set<String> entityNames = new java.util.LinkedHashSet<>();
         for (Memory m : memories) {
-            addCommaList(entityNames, m.attributes().get("related-entities"));
-            addCommaList(entityNames, m.attributes().get("mentioned-entities"));
+            addCommaList(entityNames, m.attributes().get(ExperienceAttributeKeys.RELATED_ENTITIES));
+            addCommaList(entityNames, m.attributes().get(ExperienceAttributeKeys.MENTIONED_ENTITIES));
         }
         for (String name : entityNames) {
             String entityNodeId = resolveEntityNode(name, tenantId);

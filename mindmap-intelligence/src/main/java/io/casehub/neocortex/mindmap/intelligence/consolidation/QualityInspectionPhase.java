@@ -9,6 +9,7 @@ import io.casehub.neocortex.cognition.inspection.InspectionSeverity;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.ConsolidationArtifact;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -590,7 +591,7 @@ public class QualityInspectionPhase implements ConsolidationPhase {
             List<Memory> page = memoryStore.scan(request);
             if (page.isEmpty()) break;
             for (Memory mem : page) {
-                String related = mem.attributes().getOrDefault("related_entities", "");
+                String related = mem.attributes().getOrDefault(ExperienceAttributeKeys.RELATED_ENTITIES, "");
                 if (related.isBlank()) continue;
                 for (String part : related.split(",")) {
                     String name = part.strip().toLowerCase();

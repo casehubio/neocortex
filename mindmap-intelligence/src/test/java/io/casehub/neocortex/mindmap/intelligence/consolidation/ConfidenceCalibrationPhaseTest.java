@@ -3,6 +3,7 @@ package io.casehub.neocortex.mindmap.intelligence.consolidation;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.EdgeInput;
@@ -100,7 +101,7 @@ class ConfidenceCalibrationPhaseTest {
         for (int i = 0; i < 5; i++) {
             memoryStore.store(MemoryInput.of(Subject.of("person", "Darwin"),
                     EXPERIENCE, TENANT, "memory " + i)
-                    .withAttribute("related_entities", "Darwin"));
+                    .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "Darwin"));
         }
 
         phase.run(TENANT, List.of());
@@ -128,7 +129,7 @@ class ConfidenceCalibrationPhaseTest {
         for (int i = 0; i < 3; i++) {
             memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
                     EXPERIENCE, TENANT, "memory " + i)
-                    .withAttribute("related_entities", "Darwin,Beagle"));
+                    .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "Darwin,Beagle"));
         }
 
         Map<String, Integer> cache = phase.buildMentionCache(TENANT);
@@ -136,17 +137,18 @@ class ConfidenceCalibrationPhaseTest {
         assertThat(cache).containsEntry("beagle", 3);
     }
 
+
     @Test
     void mentionCacheIsCaseInsensitive() {
         memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
                                          EXPERIENCE, TENANT, "memory 1")
-                                     .withAttribute("related_entities", "Darwin"));
+                                     .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "Darwin"));
         memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
                                          EXPERIENCE, TENANT, "memory 2")
-                                     .withAttribute("related_entities", "darwin"));
+                                     .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "darwin"));
         memoryStore.store(MemoryInput.of(Subject.of("person", "test"),
                                          EXPERIENCE, TENANT, "memory 3")
-                                     .withAttribute("related_entities", "DARWIN"));
+                                     .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "DARWIN"));
 
         Map<String, Integer> cache = phase.buildMentionCache(TENANT);
         assertThat(cache).containsEntry("darwin", 3);

@@ -4,6 +4,7 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.AttentionSignal;
 import io.casehub.neocortex.mindmap.JaroWinkler;
 import io.casehub.neocortex.mindmap.MindMapNode;
@@ -203,7 +204,7 @@ public final class ImportQualityGate {
                 MemoryQuery.forSubject(subject,
                         new MemoryDomain("experience"), tenantId).withLimit(10_000));
         for (var mem : experiences) {
-            var related = mem.attributes().get("related-entities");
+            var related = mem.attributes().get(ExperienceAttributeKeys.RELATED_ENTITIES);
             if (related != null) {
                 for (var entity : related.split(",")) {
                     entity = entity.trim();

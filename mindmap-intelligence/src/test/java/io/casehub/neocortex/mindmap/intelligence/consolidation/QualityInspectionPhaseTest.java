@@ -6,6 +6,7 @@ import io.casehub.neocortex.cognition.inspection.InspectionReport;
 import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.EdgeInput;
@@ -189,7 +190,7 @@ class QualityInspectionPhaseTest {
         for (int i = 0; i < 2; i++) {
             memoryStore.store(MemoryInput.of(Subject.of("person", "Darwin"),
                                              EXPERIENCE, TENANT, "Darwin met Alfred Wallace at the meeting")
-                                         .withAttribute("related_entities", "Darwin"));
+                                         .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "Darwin"));
         }
 
         InspectionReport report = phase.inspect(TENANT);
@@ -198,6 +199,19 @@ class QualityInspectionPhaseTest {
         // appearing in 2 memories — may or may not detect depending on heuristic
         assertThat(report).isNotNull();
     }
+
+    @Test
+    void mentionCacheReadsKebabCaseKey() {
+        for (int i = 0; i < 3; i++) {
+            memoryStore.store(MemoryInput.of(Subject.of("person", "Darwin"),
+                                             EXPERIENCE, TENANT, "Darwin memory " + i)
+                                         .withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES, "Darwin"));
+        }
+
+        var cache = phase.buildMentionCache(TENANT);
+        assertThat(cache).containsEntry("darwin", 3);
+    }
+
 
     @Test
     void detectsStructuralAnomalies() {
