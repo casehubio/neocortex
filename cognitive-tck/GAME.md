@@ -172,8 +172,7 @@ this measures only the derived numbers.
 
 | Gap | What it costs | Situations |
 |---|---|---|
-| Nothing produces gloating, resentment, hate, love or being happy for someone | A rival's fall is felt as plain joy. Pleasure at a rival's misfortune is well attested in people (Cikara et al. 2011; van Dijk et al. 2006) | S11, S23, S25 |
-| Pity needs a goal that names whom it affects; gratification needs a part left unwired | Comforting the one you hurt brings shame, no pity | S15, S23 |
+| Nothing produces hate or love, and gratification needs a part left unwired. Until 2026-12-31 nothing produced gloating, resentment, pity or being happy for someone either (issues #1472, #1422) | Whether a model reads what an event means for somebody else well enough to bring those four out is not known; that needs real calls | S11, S15, S23, S25 |
 | 6 of 16 ways of coping, among them denial and shifting blame, are on a first try only offered beside others, never asked for alone. Until 2026-12-27, 9 were never offered at all (issue #1471) | Whether a model ever picks one is not known; that needs real calls | S05, S14, S15 |
 | Nothing says that a thing held is being kept from somebody (one text search of the code, 2026-12-27) | A secret cannot come to mind as a secret, cost anything to keep, or shape what is said | S14, S16, S18 |
 | No event for recruitment, an unknown number of hidden ones, the end game vote, work and money, or a shield handed on | Social inference is blind to these turns. Knight 2026 leaves recruitment and the end game open too | S03, S13, S22, S23, S25 |

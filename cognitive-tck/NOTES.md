@@ -454,3 +454,17 @@ No model calls: a scripted model filled in the effects that the tests of 2026-12
 
 **Means.** Both gaps are closed on both assembly paths and over a save. Lowered drives and attention last one
 tick, like any other feeling's push. Which way a model picks, and whether it copies a goal's name, needs real calls.
+
+## 2026-12-31. Feelings about what happens to somebody else (issues #1472, #1422)
+
+No model calls. Predictions were committed before the run
+(`docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md`).
+
+**Found.**
+- Trust held for a person, with a small share for strangers, reproduces the order of a published pattern (N = 42) in most
+  histories, not its sizes. Three of six predictions were wrong.
+- The issue asked that a stranger bring nothing. The two studies that bear on it say otherwise, so a stranger brings weak
+  fellow-feeling.
+
+**Means.** Happy-for, pity, resentment and gloating now reach mood and prompt on both assembly paths. They depend on the
+model saying whom an event befell and how good or bad it was for them; no real model has been asked yet.

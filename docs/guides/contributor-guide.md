@@ -1047,7 +1047,7 @@ Always processes the GOAL subgraph regardless of `subgraphPriority`.
 
 Computes anticipated affect (PAD dimensions) on goal nodes. Two paths:
 
-**OCC path** (when `GoalAppraisal` SPI is available): delegates to `HeuristicGoalAppraisal`, which produces typed OCC emotions (Hope, Fear, Satisfaction, Disappointment, Distress, Pity) from goal status, priority, urgency, feasibility, and relationship scores. The dominant emotion's PAD projection is written to the node. `AppraisalWeights` (personality-derived) modulate urgency sensitivity, relationship weight, and fear onset threshold.
+**OCC path** (when `GoalAppraisal` SPI is available): delegates to `HeuristicGoalAppraisal`, which produces typed OCC emotions (Hope, Fear, Satisfaction, Disappointment, Distress) from goal status, priority, urgency and feasibility. Pity is not among them: it comes from the appraisal of the event (`FortunesOfOthers`, cognition). The dominant emotion's PAD projection is written to the node. `AppraisalWeights` (personality-derived) modulate urgency sensitivity and fear onset threshold.
 
 **Legacy path** (fallback): direct status → PAD mapping:
 - **Active:** arousal = urgency × 0.8, positive pleasure/dominance
@@ -1378,7 +1378,7 @@ Invariants:
 
 `AppraisalTickParticipant` appraises even when the agent has no drive profile yet, then:
 
-1. `ProspectEmotions` settles relief, fears-confirmed, satisfaction and disappointment from the previous appraisal's fear or hope (held above 0.2; outcome good above conduciveness 0.2, bad below −0.2).
+1. `ProspectEmotions` settles relief, fears-confirmed, satisfaction and disappointment from the previous appraisal's fear or hope (held above 0.2; outcome good above conduciveness 0.2, bad below −0.2). Then `FortunesOfOthers` adds what the agent feels about somebody else's fortune, when the strategy returned one (`AppraisalResult.otherFortune`): happy-for or pity by trust held for the person, resentment or gloating by distrust. The subject of each is that person, and an exchange counts it only when that person is the partner. Its one constant is in `cognitive-values.yaml`, which the code loads: every value there has its source beside it, and `ProvenanceRegisterTest` compares it with the register.
 2. `HabituationResponse` reduces each emotion by a fixed share per repetition: `remaining = (1 − share)^repetitions`, `share = constant × rate / 0.2`, with the constant 0.017 for an emotion whose pleasure is negative and 0.04 for one whose pleasure is positive (the sign of its `AlmaPadTable` pleasure; the share does not depend on intensity). Repetitions decay with a 30-minute half-life since the stimulus was last seen. `rate` is the agent's derived habituation rate, read as a multiple of the neutral rate 0.2. The form and both constants are a published finding (Yartsev, John & Ayduk 2026; `docs/research/2026-12-13-habituation-experiment-protocol.md`); `HabituationBenchmarkTest` runs the benchmark in the scripted pipeline. Until 2026-12-13 the law was `(1 − rate × (1 − intensity))^repetitions`. The participant keys counts by a normalised hash of the stimulus text, for every strategy.
 
 #### Mood
