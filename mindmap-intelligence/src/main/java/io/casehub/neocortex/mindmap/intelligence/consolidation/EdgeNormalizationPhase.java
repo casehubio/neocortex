@@ -7,6 +7,7 @@ import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
 import java.util.ArrayList;
@@ -42,10 +43,21 @@ public class EdgeNormalizationPhase implements ConsolidationPhase {
     );
 
     private final MindMapStore store;
+    private final EdgeCorrections corrections;
 
     @Inject
-    public EdgeNormalizationPhase(MindMapStore store) {
+    public EdgeNormalizationPhase(MindMapStore store, Instance<EdgeCorrections> corrections) {
         this.store = store;
+        this.corrections = corrections.isResolvable() ? corrections.get() : EdgeCorrections.EMPTY;
+    }
+
+    EdgeNormalizationPhase(MindMapStore store) {
+        this(store, EdgeCorrections.EMPTY);
+    }
+
+    EdgeNormalizationPhase(MindMapStore store, EdgeCorrections corrections) {
+        this.store = store;
+        this.corrections = corrections != null ? corrections : EdgeCorrections.EMPTY;
     }
 
     @Override
@@ -79,7 +91,9 @@ public class EdgeNormalizationPhase implements ConsolidationPhase {
         int inverted = fixInvertedParentOf(edges, tenantId);
         edges = collectAllEdges(sgId, tenantId);
         int deduped = deduplicateEdges(edges, tenantId);
-        return new PhaseOutcome(0, 0, retyped + inverted, 0, deduped);
+        edges = collectAllEdges(sgId, tenantId);
+        int corrected = applyCorrections(edges, tenantId);
+        return new PhaseOutcome(0, 0, retyped + inverted + corrected, 0, deduped);
     }
 
     private int normalizeEdgeTypes(Set<MindMapEdge> edges, String tenantId) {
@@ -136,6 +150,33 @@ public class EdgeNormalizationPhase implements ConsolidationPhase {
             return (src.compareTo(tgt) < 0 ? src + "|" + tgt : tgt + "|" + src) + "|" + type;
         }
         return src + "|" + tgt + "|" + type;
+    }
+
+    private int applyCorrections(Set<MindMapEdge> edges, String tenantId) {
+        if (corrections.rules().isEmpty()) return 0;
+        int applied = 0;
+        for (MindMapEdge edge : edges) {
+            MindMapNode source = store.getNode(edge.sourceNodeId(), tenantId);
+            MindMapNode target = store.getNode(edge.targetNodeId(), tenantId);
+            if (source == null || target == null) continue;
+            for (EdgeCorrections.CorrectionRule rule : corrections.rules()) {
+                if (rule.matches(edge.edgeType(), source.name(), target.name())) {
+                    if (rule.isRemove()) {
+                        store.removeEdge(edge.id(), tenantId);
+                        applied++;
+                    } else if (rule.isRetype()) {
+                        store.removeEdge(edge.id(), tenantId);
+                        store.addEdge(EdgeInput.of(edge.sourceNodeId(), edge.targetNodeId(),
+                                        rule.newType())
+                                .withConfidence(edge.confidence())
+                                .withProvenance(edge.provenance()), tenantId);
+                        applied++;
+                    }
+                    break;
+                }
+            }
+        }
+        return applied;
     }
 
     Set<MindMapEdge> collectAllEdges(String subgraphId, String tenantId) {

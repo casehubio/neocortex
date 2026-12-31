@@ -146,4 +146,53 @@ class EdgeNormalizationPhaseTest {
         List<MindMapEdge> edges = store.neighbors(a, "participated", TENANT);
         assertThat(edges).hasSize(1);
     }
+
+    // --- Edge corrections ---
+
+    @Test
+    void retype_correction_applied() {
+        String frida = store.addNode(NodeInput.of("Frida Kahlo", sgId), TENANT);
+        String alejandro = store.addNode(NodeInput.of("Alejandro Gomez Arias", sgId), TENANT);
+        store.addEdge(EdgeInput.of(frida, alejandro, "married-to"), TENANT);
+
+        var rule = new EdgeCorrections.CorrectionRule(
+                "married-to", "Frida Kahlo", null, "Alejandro",
+                "retype", "romantic-partner");
+        var corrected = new EdgeNormalizationPhase(store,
+                new EdgeCorrections(List.of(rule)));
+        corrected.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(frida, TENANT);
+        assertThat(edges).hasSize(1);
+        assertThat(edges.get(0).edgeType()).isEqualTo("romantic-partner");
+    }
+
+    @Test
+    void remove_correction_applied() {
+        String frida = store.addNode(NodeInput.of("Frida Kahlo", sgId), TENANT);
+        String zapata = store.addNode(NodeInput.of("Emiliano Zapata", sgId), TENANT);
+        store.addEdge(EdgeInput.of(frida, zapata, "collaborated-with"), TENANT);
+
+        var rule = new EdgeCorrections.CorrectionRule(
+                "collaborated-with", null, "Emiliano Zapata", null,
+                "remove", null);
+        var corrected = new EdgeNormalizationPhase(store,
+                new EdgeCorrections(List.of(rule)));
+        corrected.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(frida, TENANT);
+        assertThat(edges).isEmpty();
+    }
+
+    @Test
+    void no_corrections_is_noop() {
+        String a = store.addNode(NodeInput.of("Darwin", sgId), TENANT);
+        String b = store.addNode(NodeInput.of("Wallace", sgId), TENANT);
+        store.addEdge(EdgeInput.of(a, b, "collaborated-with"), TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapEdge> edges = store.neighbors(a, "collaborated-with", TENANT);
+        assertThat(edges).hasSize(1);
+    }
 }
