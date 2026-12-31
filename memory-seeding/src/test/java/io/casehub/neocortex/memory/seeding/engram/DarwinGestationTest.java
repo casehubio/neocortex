@@ -741,6 +741,25 @@ class DarwinGestationTest {
         }
 
         @Test
+        void graduatedNodesHaveStructuralEvidence() {// #1523: non-formative graduated nodes must carry an identity anchor from the
+// subject attribute. Before the fix, all memories lacked subject → no anchor →
+// no structural evidence. Formative experiences are excluded by design.
+            var cogNodes = mindMap.search(MindMapQuery.of(TENANT, 100_000)
+                                                      .withType(SubgraphTypes.COGNITIVE));
+            var nonFormative = cogNodes.stream()
+                                       .filter(n -> !"formative-experience".equals(n.property("cognitiveKind").orElse("")))
+                                       .toList();
+            long withAnchor = nonFormative.stream()
+                                          .filter(n -> n.property("identity-anchor").isPresent())
+                                          .count();
+            assertThat(nonFormative).as("non-formative COGNITIVE nodes exist").isNotEmpty();
+            assertThat(withAnchor)
+                    .as("non-formative COGNITIVE nodes with identity-anchor")
+                    .isGreaterThan(0);
+        }
+
+
+        @Test
         void behavioralCrystallisationProducesPatterns() {
             assertThat(behavioralNodes).as("BEHAVIORAL attractor count")
                     .isGreaterThan(10);

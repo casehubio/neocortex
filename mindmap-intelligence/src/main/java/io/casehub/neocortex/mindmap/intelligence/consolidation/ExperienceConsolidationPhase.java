@@ -337,14 +337,16 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                 int relationships = entityRelationshipCount(entityName, tenantId);
                 // Provenance: engineering choice — biographical memories score on related-entity
                 // corroboration: how many referenced entities exist in the graph (#1523).
+                // When related entities provide structural evidence, bypass the inter-memory
+                // corroboration gate: the evidence comes from the graph, not from other memories.
                 int[] relatedEvidence = relatedEntityEvidence(memory, tenantId);
                 mentions = Math.max(mentions, relatedEvidence[0]);
                 relationships = Math.max(relationships, relatedEvidence[1]);
-                GraduationContext context = key != null
-                        ? new GraduationContext(cluster.size() - 1, textSimilarity != null ? cluster.size() - 1 : 0,
-                                                mentions, relationships, tenantId, memoryAgentId)
-                        : new GraduationContext(Integer.MAX_VALUE, 0, mentions, relationships,
-                                                tenantId, memoryAgentId);
+                boolean hasRelatedEvidence = relatedEvidence[0] > 0 || relatedEvidence[1] > 0;
+                int corroboration = (key != null && !hasRelatedEvidence) ? cluster.size() - 1 : Integer.MAX_VALUE;
+                int textSim = (key != null && !hasRelatedEvidence && textSimilarity != null) ? cluster.size() - 1 : 0;
+                GraduationContext context = new GraduationContext(corroboration, textSim,
+                        mentions, relationships, tenantId, memoryAgentId);
                 double score = scorer.score(memory, context);
                 if (score < threshold) {
                     if (key != null && wouldGraduateWithCorroboration(memory, tenantId, memoryAgentId)) {
