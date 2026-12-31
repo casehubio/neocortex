@@ -387,9 +387,7 @@ class DarwinGestationTest {
     }
 
     private Path resolveConnectomePath() throws IOException {
-        var fromRoot = Path.of("biographies/darwin/connectome-0.json");
-        var fromModule = Path.of("../biographies/darwin/connectome-0.json");
-        Path target = Files.exists(Path.of("biographies")) ? fromRoot : fromModule;
+        Path target = Path.of("target/connectome-0.json");
         Files.createDirectories(target.getParent());
         return target;
     }
