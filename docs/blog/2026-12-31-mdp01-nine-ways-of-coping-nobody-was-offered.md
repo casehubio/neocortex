@@ -65,4 +65,6 @@ One bug came out of the same reading. When a first attempt at coping didn't help
 
 The test shows what the coping step is told, with no model in the loop. Six of the sixteen, denial among them, are only ever offered on a first try as one of several. Whether a real model picks denial when planning isn't on the list but avoidance is, I don't know. That takes a run with a real model, and we haven't done one.
 
+Nor does it show that a way of coping does anything once it's picked. Three of them [didn't](2026-12-31-mdp04-chosen-and-then-what.md).
+
 The list still holds the three traits, seven feelings and two kinds of readiness. Submissiveness moves nothing. No character can be happy for someone else, because nothing appraises what happens to anybody but the character itself. Each has an issue, and the build will complain on the day one is fixed and still listed.
