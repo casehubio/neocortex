@@ -115,3 +115,4 @@
 | [2026-12-31-mdp02-the-prediction-that-missed.md](2026-12-31-mdp02-the-prediction-that-missed.md) | 2026-12-31 | A committed prediction that careless characters plan less failed: the planning score read one trait of three |
 | [2026-12-31-mdp03-nothing-to-count.md](2026-12-31-mdp03-nothing-to-count.md) | 2026-12-31 | The structural graduation scorer dropped every Darwin memory because no evidence ever reached it — what the fix restores and what it costs |
 | [2026-12-31-mdp04-chosen-and-then-what.md](2026-12-31-mdp04-chosen-and-then-what.md) | 2026-12-31 | What a way of coping does once chosen — looking away was shown as looking, giving up a goal changed nothing, and 34 passing tests had not asked |
+| [2026-12-31-mdp01-the-pipeline-knows-itself.md](2026-12-31-mdp01-the-pipeline-knows-itself.md) | 2026-12-31 | Pipeline config hierarchy with engram recording — healing the factory/CDI divergence |
