@@ -385,3 +385,15 @@ No model calls. Conditions and predictions were committed before the run
 **Later the same day.** The planful score now reads both traits (issue #1492): each stands for another part of
 conscientiousness in published tables. Careful people now plan more, and the rule is adopted. That was a second attempt
 with the answer known, so it shows the wiring works and nothing more.
+
+## 2026-12-31. What a way of coping does once chosen
+
+No model calls: a scripted model filled in the effects that the tests of 2026-12-31 had left empty.
+
+**Found.**
+- Looking away from a threat was printed to the character as what had caught its attention.
+- Giving up a goal, or putting it off, changed nothing, and the coping step was not told which goals there were.
+- A plan did become a goal in the prompt, and caring less did lower the drive, both on the same tick.
+
+**Means.** Both gaps are closed on both assembly paths and over a save. Lowered drives and attention last one
+tick, like any other feeling's push. Which way a model picks, and whether it copies a goal's name, needs real calls.

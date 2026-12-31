@@ -408,6 +408,28 @@ class AgentSnapshotTest {
     // -----------------------------------------------------------------------------------------
 
     @Test
+    void whatWaitsForTheAgentsAttentionRoundTripsAndStaysInItsTenant() throws Exception {
+        var signal = new io.casehub.neocortex.mindmap.AttentionSignal("eve", "t1", io.casehub.neocortex.mindmap.SignalCategory.COPING_SUPPRESS,
+                "the guards", "the guards", 0.8, "I would rather not know");
+        var here = new io.casehub.neocortex.mindmap.AttentionBriefing("eve", "t1", java.util.List.of(signal), 0.0, java.time.Instant.EPOCH);
+        var elsewhere = new io.casehub.neocortex.mindmap.AttentionBriefing("eve", "t2", java.util.List.of(), 0.0, java.time.Instant.EPOCH);
+        var mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        var saved = new io.casehub.neocortex.cognition.snapshot.CoreSnapshot(null, null, java.util.Set.of(), null,
+                java.util.List.of(io.casehub.neocortex.cognition.snapshot.CoreSnapshot.WaitingBriefing.of(here)));
+        var read = mapper.readValue(mapper.writeValueAsString(saved), io.casehub.neocortex.cognition.snapshot.CoreSnapshot.class);
+        org.assertj.core.api.Assertions.assertThat(read).isEqualTo(saved);
+
+        var mediator = new CognitiveAttentionMediator();
+        mediator.queueBriefing(here);
+        mediator.queueBriefing(elsewhere);
+        mediator.restoreWaiting("eve", "t1", read.waitingAttention().stream().map(b -> b.toBriefing("eve", "t1")).toList());
+        org.assertj.core.api.Assertions.assertThat(mediator.waiting("eve", "t1")).containsExactly(here);
+        mediator.restoreWaiting("eve", "t1", java.util.List.of());
+        org.assertj.core.api.Assertions.assertThat(mediator.waiting("eve", "t1")).isEmpty();
+        org.assertj.core.api.Assertions.assertThat(mediator.waiting("eve", "t2")).containsExactly(elsewhere);
+    }
+
+    @Test
     void aRestoredAgentInAFreshPipelinePlaysOnExactlyAsTheOriginal() {
         var a = new Rig();
         steps(a, AGENT, 0, 30);

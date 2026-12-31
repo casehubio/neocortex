@@ -391,6 +391,19 @@ class CopingGenerationPhaseTest {
     }
 
     @Test
+    void buildUserMessage_listsTheGoalsHeldByTheNameToGiveUp() {
+        var held = List.of(new io.casehub.neocortex.cognition.goal.HeldGoal("hold-the-roof", "Hold up the roof", false),
+                           new io.casehub.neocortex.cognition.goal.HeldGoal("find the way out", null, true));
+        assertThat(CopingGenerationPhase.buildUserMessage(basicAppraisalContext().withHeldGoals(held), basicState(), null, null))
+                .contains("""
+                        Goals held (goalName: what it is):
+                        - hold-the-roof: Hold up the roof
+                        - find the way out: find the way out (already put off)
+                        """);
+        assertThat(CopingGenerationPhase.buildUserMessage(basicAppraisalContext(), basicState(), null, null)).doesNotContain("Goals held");
+    }
+
+    @Test
     void buildUserMessage_includesPinnedStrategy() {
         var msg = CopingGenerationPhase.buildUserMessage(
                 basicAppraisalContext(), basicState(), CopingPrediction.of(CopingStrategy.PLANNING, 0.75), null);

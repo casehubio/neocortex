@@ -245,6 +245,13 @@ class PipelineFlowTest {
             out.add(new Case("FLOWS person + situation -> coping message names " + strategy + " -> restore -> next tick's mood", h ->
                     copingReachesTheNextMood(h.path, strategy)));
         }
+        out.add(new Case("FLOWS coping by looking away or closer -> next tick's prompt says which", h -> lookingAwayReachesThePrompt(h.path)));
+        out.add(new Case("FLOWS goals held -> coping message -> goal given up -> gone from the prompt, over a restore", h ->
+                givingUpReachesThePrompt(h.path)));
+        out.add(new Case("FLOWS goals held -> coping message -> goal put off -> prompt -> taken up again", h ->
+                puttingOffReachesThePrompt(h.path)));
+        out.add(new Case("FLOWS coping by a plan or by caring less -> goal in the prompt, drive lowered", h ->
+                plansAndCaringLessReachTheGoalsAndDrives(h.path)));
         out.add(new Case("FLOWS a second try at coping -> message names nothing already tried", h -> secondTryNamesSomethingNew(h.path)));
         out.add(new Case("FLOWS regulation outcome -> CAPS learning step", h -> {
             long g0 = (long) h.seen.get("capsGenerationAfterInsult"), g1 = (long) h.seen.get("capsGenerationAfterArc");
@@ -393,6 +400,120 @@ class PipelineFlowTest {
         return after > pleasure(h, "eve") ? null : "coping did not lift the next mood: " + after + " with, " + pleasure(h, "eve") + " without";
     }
 
+    private static final io.casehub.neocortex.cognition.coping.CopingStrategy AWAY =
+            io.casehub.neocortex.cognition.coping.CopingStrategy.SUPPRESS_INFORMATION;
+
+    /** What is no longer watched used to be listed as what had caught the attention, like what is watched. */
+    static String lookingAwayReachesThePrompt(FlowHost.Path path) {
+        for (var strategy : List.of(AWAY, io.casehub.neocortex.cognition.coping.CopingStrategy.SEEK_INFORMATION)) {
+            boolean away = strategy == AWAY;
+            var h = afterTrouble(path, strategy, false, NOTHING_MORE, m -> effects("", "", """
+                    {"type":"%s","target":"the crack in the beam","reason":"it is there"}""".formatted(away ? "SUPPRESS" : "FOCUS")));
+            var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents("eve").clock(h.clock);
+            var saved = world.capture();
+            h.step("eve", Duration.ofMinutes(20), null, null, null);
+            world.restore(saved);
+            h.step("eve", Duration.ofMinutes(20), null, null, null);
+            String caught = part(render(h, "eve", null), "What has caught your attention:");
+            String turned = part(render(h, "eve", null), "What you have turned your attention away from:");
+            if (turned.contains("the crack in the beam") != away || caught.contains("the crack in the beam") == away) {
+                return strategy + ": caught [" + caught + "], turned away from [" + turned + "]";
+            }
+        }
+        return null;
+    }
+
+    static String givingUpReachesThePrompt(FlowHost.Path path) {
+        var resignation = io.casehub.neocortex.cognition.coping.CopingStrategy.RESIGNATION;
+        var control = afterTrouble(path, resignation, false, PipelineFlowTest::holdGoals, m -> effects("", "", ""));
+        var h = afterTrouble(path, resignation, false, PipelineFlowTest::holdGoals, m -> effects(onEachGoalHeld(m, "DROP"), "", ""));
+        String message = last(h.model.prompts("coping"));
+        if (!message.contains("- hold-the-roof: Hold up the roof") || !message.contains("- find the way out")) {return "goals held are not in the message: " + message;}
+        if (message.contains("keep the peace")) {return "a public goal is offered to be given up";}
+        // The store is the host's and is not part of the save: the goal node stays as the agent left it.
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents("eve").clock(h.clock);
+        world.restore(world.capture());
+        String goals = "", controlGoals = "";
+        for (int tick = 0; tick < 3; tick++) {
+            h.step("eve", Duration.ofMinutes(20), null, null, null);
+            control.step("eve", Duration.ofMinutes(20), null, null, null);
+            goals += part(render(h, "eve", null), "Your current goals:");
+            controlGoals += part(render(control, "eve", null), "Your current goals:");
+        }
+        if (!controlGoals.contains("Hold up the roof") || !controlGoals.contains("find the way out")) {return "the control lost its goals: " + controlGoals;}
+        if (goals.contains("Hold up the roof") || goals.contains("find the way out")) {return "given up and still listed: " + goals;}
+        return h.goalNode("keep the peace").equals(control.goalNode("keep the peace")) ? null : "the public goal was written";
+    }
+
+    static String puttingOffReachesThePrompt(FlowHost.Path path) {
+        var putOff = java.util.regex.Pattern.compile("(Hold up the roof|find the way out) .*\\(put off for now\\)");
+        var h = afterTrouble(path, io.casehub.neocortex.cognition.coping.CopingStrategy.PROCRASTINATION, false, PipelineFlowTest::holdGoals,
+                             m -> effects(onEachGoalHeld(m, "DEFER"), "", ""));
+        var world = Psyche.of(h.core, TENANT).with("cbr", h.cbr).agents("eve").clock(h.clock);
+        world.restore(world.capture());
+        var seen = new java.util.TreeSet<String>();
+        for (int tick = 0; tick < 3; tick++) {
+            h.step("eve", Duration.ofMinutes(20), null, null, null);
+            putOff.matcher(render(h, "eve", null)).results().forEach(r -> seen.add(r.group(1)));
+        }
+        if (seen.size() != 2) {return "described as put off: " + seen + " in " + render(h, "eve", null);}
+        h.core.goals().takeUpGoal("eve", TENANT, roof());
+        String goals = part(render(h, "eve", null), "Your current goals:");
+        return goals.split("Hold up the roof", -1).length == 2 && !goals.contains("Hold up the roof [priority: 0.40, drive: competence] (put off")
+               ? null : "taken up again: " + goals;
+    }
+
+    static String plansAndCaringLessReachTheGoalsAndDrives(FlowHost.Path path) {
+        var plan = afterTrouble(path, io.casehub.neocortex.cognition.coping.CopingStrategy.PLANNING, false, NOTHING_MORE,
+                                m -> effects(goal("CREATE", "hold-the-roof", "Hold up the roof"), "", ""));
+        if (!part(render(plan, "eve", null), "Your current goals:").contains("Hold up the roof")) {return "the plan is not a goal in the prompt";}
+        var less = io.casehub.neocortex.cognition.coping.CopingStrategy.MENTAL_DISENGAGEMENT;
+        double with = autonomy(afterTrouble(path, less, false, NOTHING_MORE, m -> effects("", """
+                {"axis":"AUTONOMY","intensityDelta":-0.3,"reason":"it is not worth it"}""", "")));
+        double without = autonomy(afterTrouble(path, less, false, NOTHING_MORE, m -> effects("", "", "")));
+        return with < without ? null : "caring less left the drive at " + with + ", " + without + " without";
+    }
+
+    private static final java.util.function.Consumer<FlowHost> NOTHING_MORE = h -> {};
+
+    private static double autonomy(FlowHost h) {
+        return h.core.drives().currentDrives("eve", TENANT).orElseThrow().drives().get(io.casehub.neocortex.cognition.drive.DriveAxis.AUTONOMY).intensity();
+    }
+
+    private static io.casehub.neocortex.cognition.goal.DriveGoalProposal roof() {
+        return new io.casehub.neocortex.cognition.goal.DriveGoalProposal(io.casehub.neocortex.cognition.drive.DriveAxis.COMPETENCE,
+                "hold-the-roof", "Hold up the roof", "someone has to", 0.8);
+    }
+
+    /** One goal the host registered, one goal node of her own, and one the host made public. */
+    private static void holdGoals(FlowHost h) {
+        h.core.goals().registerGoals("eve", TENANT, List.of(roof()));
+        h.goalNode("find the way out", Map.of("agent-id", "eve", "status", "active", "priority", "0.7"));
+        h.goalNode("keep the peace", Map.of("visibility", "public", "status", "active", "priority", "0.7"));
+    }
+
+    private static String onEachGoalHeld(String message, String type) {
+        var held = java.util.regex.Pattern.compile("(?m)^- ([^:]+): ").matcher(part(message, "Goals held (goalName: what it is):"));
+        return held.results().map(r -> goal(type, r.group(1), "")).collect(java.util.stream.Collectors.joining(","));
+    }
+
+    private static String goal(String type, String name, String description) {
+        return """
+                {"type":"%s","goalName":"%s","goalDescription":"%s","axis":"COMPETENCE","formationReason":"it came down to this"}""".formatted(type, name, description);
+    }
+
+    private static String effects(String goals, String drives, String attention) {
+        return "\"goalOperations\":[" + goals + "],\"driveModulations\":[" + drives + "],\"attentionDirectives\":[" + attention + "]";
+    }
+
+    /** The lines that follow a heading, up to the first that is no list item. */
+    private static String part(String text, String heading) {
+        int at = text.indexOf(heading);
+        if (at < 0) {return "";}
+        return text.substring(at + heading.length()).lines().skip(1).takeWhile(l -> l.startsWith("- "))
+                   .collect(java.util.stream.Collectors.joining("\n", "\n", "\n"));
+    }
+
     /** Issue 1489: the message used to pin the way just tried and ask for a different one. */
     static String secondTryNamesSomethingNew(FlowHost.Path path) {
         int second = 0;
@@ -419,9 +540,16 @@ class PipelineFlowTest {
      * @param goesOn whether it looks as bad after the first try
      */
     private static FlowHost afterTrouble(FlowHost.Path path, io.casehub.neocortex.cognition.coping.CopingStrategy strategy, boolean goesOn) {
+        return afterTrouble(path, strategy, goesOn, NOTHING_MORE, new FlowModel().copingEffects);
+    }
+
+    private static FlowHost afterTrouble(FlowHost.Path path, io.casehub.neocortex.cognition.coping.CopingStrategy strategy, boolean goesOn,
+                                         java.util.function.Consumer<FlowHost> before, java.util.function.UnaryOperator<String> effects) {
         FlowHost h = null;
         for (int strength = 70; strength <= 100 && (h == null || h.model.prompts("coping").isEmpty()); strength += 5) {
             h = copingHost(path, strategy, strength / 100.0, goesOn);
+            h.model.copingEffects = effects;
+            before.accept(h);
             h.model.copingChoice = strategy.name();
             h.step("eve", Duration.ofMinutes(20), "trouble", "The roof is coming down", null);
         }

@@ -165,7 +165,9 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
             if (!currentNames.contains(name)) {
                 String nodeId = state.nameToNodeId.get(name);
                 MindMapNode node = nodeId != null ? store.getNode(nodeId, tenantId) : null;
-                if (node != null && NodeOwnership.ownedBy(node, agentId)) {
+                // A goal the agent gave up is already marked abandoned, with its reason.
+                if (node != null && NodeOwnership.ownedBy(node, agentId)
+                    && !"abandoned".equals(node.properties().get("status"))) {
                     Map<String, String> updates = new LinkedHashMap<>();
                     updates.put("status", "dormant");
                     updates.put("abandonment-reason", "drive-intensity-below-threshold");

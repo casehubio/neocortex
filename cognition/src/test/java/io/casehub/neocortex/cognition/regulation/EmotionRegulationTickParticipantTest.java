@@ -428,6 +428,8 @@ class EmotionRegulationTickParticipantTest {
                                     "original", Map.of(), List.of(emotion))
                 .withStrategy(new CopingStrategyAttempt(
                         CopingStrategy.PLANNING, 0, "plan"))
+                .withAccumulatedAttentionDirective(new AttentionDirective(
+                        AttentionDirectiveType.FOCUS, "Threat-source", "an earlier try in the same episode"))
                 .withAccumulatedAttentionDirective(focusDir)
                 .withAccumulatedAttentionDirective(suppressDir);
 

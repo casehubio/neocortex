@@ -99,7 +99,8 @@ public class CopingGenerationPhase {
                                         or "trapped", "helpless", "stuck", "powerless", "forced" for lower agency. \
                                         This is critical: the reinterpretation must shift the language detectably.
                                         - goalOperations: include only when the strategy produces goal effects (see list above). \
-                                        Empty array otherwise.
+                                        Empty array otherwise. DROP and DEFER name one of the goals held, its goalName \
+                                        copied exactly; when none is listed, leave the array empty.
                                         - driveModulations: include only for MENTAL_DISENGAGEMENT and ACCEPTANCE. \
                                         intensityDelta is negative (reduce) typically -0.1 to -0.3. Empty array otherwise.
                                         - attentionDirectives: include only for SEEK_INFORMATION and SUPPRESS_INFORMATION. \
@@ -201,6 +202,15 @@ public class CopingGenerationPhase {
                   .append(" (").append(drive.category().name().toLowerCase()).append(")")
                   .append(": intensity=").append(String.format("%.2f", drive.intensity()))
                   .append("\n");
+            }
+            sb.append("\n");
+        }
+
+        if (!appraisalContext.heldGoals().isEmpty()) {
+            sb.append("Goals held (goalName: what it is):\n");
+            for (var goal : appraisalContext.heldGoals()) {
+                sb.append("- ").append(goal.name()).append(": ").append(goal.description())
+                  .append(goal.putOff() ? " (already put off)" : "").append("\n");
             }
             sb.append("\n");
         }

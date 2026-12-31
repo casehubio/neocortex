@@ -81,6 +81,9 @@ public final class FlowModel {
     public volatile String appraisalNarrative = "scripted";
     /** The way of coping the model takes when the prompt leaves it open. */
     public volatile String copingChoice;
+    /** What the way of coping does besides telling the story anew: the reply's three effect lists, from the prompt. */
+    public volatile java.util.function.UnaryOperator<String> copingEffects =
+            prompt -> "\"goalOperations\":[],\"driveModulations\":[],\"attentionDirectives\":[]";
     /** When set, the reply to every goal-forming call (protocol section 32, choice C3); not used with {@link #sparse}. */
     public volatile String goalFormationReply;
     private final SessionPipeline pipeline;
@@ -196,7 +199,7 @@ public final class FlowModel {
             case "regulation" -> regulation(prompt);
             case "coping" -> """
                     {"strategy":"%s","narrative":"I can work out what to do next.",
-                     "goalOperations":[],"driveModulations":[],"attentionDirectives":[]}""".formatted(copingStrategy(prompt));
+                     %s}""".formatted(copingStrategy(prompt), copingEffects.apply(prompt));
             case "bdi" -> "{\"beliefs\":[],\"desires\":[],\"intentions\":[]}";
             case "goal-formation" -> goalFormationReply != null ? goalFormationReply : """
                     [{"goalName":"mend-things-with-sam","description":"Find out where things stand with Sam.",

@@ -1,5 +1,6 @@
 package io.casehub.neocortex.cognition.appraisal;
 
+import io.casehub.neocortex.cognition.goal.HeldGoal;
 import io.casehub.neocortex.cognitive.HabituationConfig;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
@@ -25,7 +26,36 @@ public record AppraisalContext(
         @Nullable SituationalModeContext situationalMode,
         @Nullable String interactionContext,
         @Nullable String standingContext,
-        @Nullable PartnerStanding partnerStanding) {
+        @Nullable PartnerStanding partnerStanding,
+        List<HeldGoal> heldGoals) {
+
+    /** Without the goals the agent holds: coping has none to give up or put off. */
+    public AppraisalContext(
+            String agentId,
+            PerceivedSituation situation,
+            List<Drive> drives,
+            AppraisalWeights weights,
+            HabituationConfig habituationConfig,
+            HabituationState habituation,
+            MoodState currentMood,
+            @Nullable DispositionAxes dispositionAxes,
+            @Nullable RelationalSchema targetSchema,
+            @Nullable List<PersonalityFacet> personalityFacets,
+            @Nullable SituationalModeContext situationalMode,
+            @Nullable String interactionContext,
+            @Nullable String standingContext,
+            @Nullable PartnerStanding partnerStanding) {
+        this(agentId, situation, drives, weights, habituationConfig, habituation, currentMood,
+             dispositionAxes, targetSchema, personalityFacets, situationalMode, interactionContext,
+             standingContext, partnerStanding, List.of());
+    }
+
+    /** This context with the goals the agent holds, for a coping step that may give one up or put one off. */
+    public AppraisalContext withHeldGoals(List<HeldGoal> goals) {
+        return new AppraisalContext(agentId, situation, drives, weights, habituationConfig, habituation, currentMood,
+                                    dispositionAxes, targetSchema, personalityFacets, situationalMode, interactionContext,
+                                    standingContext, partnerStanding, goals);
+    }
 
     /**
      * Without the partner's standing in the user model: the relationship, if any, is described from the
@@ -136,5 +166,6 @@ public record AppraisalContext(
         Objects.requireNonNull(agentId, "agentId");
         Objects.requireNonNull(situation, "situation");
         drives = drives != null ? List.copyOf(drives) : List.of();
+        heldGoals = heldGoals != null ? List.copyOf(heldGoals) : List.of();
     }
 }

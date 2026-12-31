@@ -227,6 +227,21 @@ public final class FlowHost {
                                  .withPleasure(-0.7).withConfidence(Confidence.stated(1.0, START)), TENANT);
     }
 
+    /** A goal node in the tenant's goal subgraph. */
+    public void goalNode(String name, Map<String, String> properties) {
+        mindMap.addNode(NodeInput.of(name, goalSubgraph()).withProperties(properties), TENANT);
+    }
+
+    /** What the store holds for the goal node of this name. */
+    public Map<String, String> goalNode(String name) {
+        return mindMap.nodesIn(goalSubgraph(), TENANT).stream().filter(n -> n.name().equals(name)).findFirst().orElseThrow().properties();
+    }
+
+    private String goalSubgraph() {
+        return mindMap.listSubgraphs(TENANT).stream().filter(s -> SubgraphTypes.GOAL.equals(s.type())).map(s -> s.id()).findFirst()
+                      .orElseGet(() -> mindMap.createSubgraph(new SubgraphInput(SubgraphTypes.GOAL, SubgraphTypes.GOAL, null), TENANT));
+    }
+
     // ------------------------------------------------------------------ helpers
 
     /** Every AMPD facet the derivation reads, at the midpoint (50 of 100, so 0.5). */

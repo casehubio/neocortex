@@ -23,7 +23,7 @@ import java.util.Objects;
  * saved by the host. A full save of an agent is those stores plus this snapshot, taken at the
  * same moment; saved state refers to store content by id. State that the pipeline recomputes from those stores on the next tick, or that is
  * replaced by every tick from its arguments, is not saved: the last tick's descriptor, attention
- * briefing and consolidation artifacts, the narrative and temporal-focus caches, the reflections
+ * briefing (what still waits for the next one is saved) and consolidation artifacts, the narrative and temporal-focus caches, the reflections
  * retrieved, and the last readings of the affiliation, autonomy and competence drive sources. Until the restored agent's next tick these
  * read as empty; after it they are the same as in the original.
  *

@@ -42,6 +42,19 @@ public class CognitiveAttentionMediator {
         return Optional.of(merge(drained));
     }
 
+    /** What waits for the agent's next tick in this tenant, oldest first. It stays waiting. */
+    public List<AttentionBriefing> waiting(String principalId, String tenantId) {
+        var queue = attentionQueues.get(principalId);
+        return queue == null ? List.of() : queue.stream().filter(b -> tenantId.equals(b.tenantId())).toList();
+    }
+
+    /** Replaces what waits for the agent in this tenant with what was saved. Other tenants are untouched. */
+    public void restoreWaiting(String principalId, String tenantId, List<AttentionBriefing> saved) {
+        var queue = attentionQueues.get(principalId);
+        if (queue != null) {queue.removeIf(b -> tenantId.equals(b.tenantId()));}
+        saved.forEach(this::queueBriefing);
+    }
+
     private static AttentionBriefing merge(List<AttentionBriefing> briefings) {
         var last = briefings.getLast();
         var deduped = new LinkedHashMap<String, AttentionSignal>();

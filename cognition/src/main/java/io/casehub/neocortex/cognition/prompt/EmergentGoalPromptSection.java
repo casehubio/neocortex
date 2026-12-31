@@ -80,7 +80,9 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
 
         if (unified.isEmpty()) {return null;}
 
-        unified.sort(Comparator.comparingDouble(UnifiedGoal::compositePriority).reversed());
+        // What the agent has put off comes after what it is working on (engineering choice: an order, no number).
+        unified.sort(Comparator.comparing(UnifiedGoal::putOff)
+                               .thenComparing(Comparator.comparingDouble(UnifiedGoal::compositePriority).reversed()));
         return render(unified);
     }
 
@@ -117,6 +119,7 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
                 sb.append(", drive: ").append(goal.driveAxis().name().toLowerCase());
             }
             sb.append("]");
+            if (goal.putOff()) {sb.append(" (put off for now)");}
         }
         return sb.toString();
     }
@@ -141,12 +144,13 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
             double compositePriority,
             CognitiveEmotion dominantEmotion,
             DriveAxis driveAxis,
-            int surfacingCount
+            int surfacingCount,
+            boolean putOff
     ) {
         static UnifiedGoal fromDrive(DriveGoalProposal p, double driveWeight) {
             double priority = p.driveIntensity() * driveWeight;
             return new UnifiedGoal(p.goalDescription(), priority, null,
-                                   p.axis(), 0);
+                                   p.axis(), 0, GoalProposalOrchestrator.isPutOff(p));
         }
 
         /**
@@ -158,7 +162,7 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
                                            double level, double driveWeight) {
             var cognitive = fromCognitive(ge, driveWeight);
             return new UnifiedGoal(cognitive.description(), level * driveWeight, cognitive.dominantEmotion(),
-                                   axis, cognitive.surfacingCount());
+                                   axis, cognitive.surfacingCount(), cognitive.putOff());
         }
 
         static UnifiedGoal fromCognitive(CognitiveGoalState.GoalEmotion ge, double driveWeight) {
@@ -182,7 +186,8 @@ public class EmergentGoalPromptSection implements CognitionPromptRenderer {
                                      })
                                      .orElse(0);
 
-            return new UnifiedGoal(goal.name(), priority, dominant, null, surfacingCount);
+            return new UnifiedGoal(goal.name(), priority, dominant, null, surfacingCount,
+                                   "true".equals(goal.property(GoalProposalOrchestrator.PUT_OFF).orElse(null)));
         }
     }
 }

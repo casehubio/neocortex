@@ -119,7 +119,7 @@ class DriveGoalBridgeOwnershipTest {
         });
     }
 
-    /** {@code appendGoals} is what the pipeline itself calls for a goal a coping episode creates. */
+    /** {@code takeUpGoal}, which the pipeline calls for a goal a coping episode creates, appends it. */
     @Test
     void aGoalAppendedToTheRegisteredListProducesOneGoalNode() {
         orchestrator.appendGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
@@ -132,6 +132,65 @@ class DriveGoalBridgeOwnershipTest {
         orchestrator.registerParticipantGoals("some-participant", A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
         bridge.tick(context(A1));
         assertThat(goalNodes()).isEmpty();
+    }
+
+    // ---- giving up, putting off, taking up again ----
+
+    @Test
+    void aGoalGivenUpLeavesTheListAndItsNodeKeepsTheAgentsOwnReason() {
+        var orchestrator = overTheStore();
+        orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        orchestrator.registerGoals(A2, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        bridge.tick(context(A1));
+        bridge.tick(context(A2));
+
+        orchestrator.requestAbandonment(A1, T, " learn spanish", "it was never going to work");
+        bridge.tick(context(A1));
+        bridge.tick(context(A2));
+
+        assertThat(orchestrator.registeredGoals(A1, T)).isEmpty();
+        assertThat(orchestrator.heldGoals(A1, T)).isEmpty();
+        assertThat(nodeOf(A1).properties()).containsEntry("status", "abandoned")
+                                           .containsEntry("abandonment-reason", "it was never going to work");
+        assertThat(orchestrator.heldGoals(A2, T)).as("the other agent's goal").hasSize(1);
+        assertThat(nodeOf(A2).properties()).containsEntry("status", "active");
+    }
+
+    @Test
+    void aGoalPutOffIsStillHeldUntilItIsTakenUpAgain() {
+        var orchestrator = overTheStore();
+        orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        bridge.tick(context(A1));
+
+        orchestrator.requestDemotion(A1, T, "Learn Spanish", io.casehub.eidos.api.GoalPriority.SECONDARY, "not today");
+        assertThat(orchestrator.heldGoals(A1, T)).singleElement().satisfies(g -> assertThat(g.putOff()).isTrue());
+        assertThat(orchestrator.registeredGoals(A1, T)).singleElement()
+                .satisfies(g -> assertThat(g.driveIntensity()).as("no number is changed").isEqualTo(0.8));
+        assertThat(nodeOf(A1).properties()).containsEntry("put-off", "true").containsEntry("status", "active");
+
+        orchestrator.takeUpGoal(A1, T, spanish(DriveAxis.CURIOSITY));
+        assertThat(orchestrator.heldGoals(A1, T)).singleElement().satisfies(g -> assertThat(g.putOff()).isFalse());
+        assertThat(nodeOf(A1).properties()).containsEntry("put-off", "false");
+    }
+
+    @Test
+    void aGoalGivenUpAndTakenUpAgainIsActive() {
+        var orchestrator = overTheStore();
+        orchestrator.registerGoals(A1, T, List.of(spanish(DriveAxis.CURIOSITY)));
+        bridge.tick(context(A1));
+        orchestrator.requestAbandonment(A1, T, "Learn Spanish", "no");
+        bridge.tick(context(A1));
+        orchestrator.takeUpGoal(A1, T, spanish(DriveAxis.CURIOSITY));
+        bridge.tick(context(A1));
+        assertThat(nodeOf(A1).properties()).containsEntry("status", "active");
+    }
+
+    private GoalProposalOrchestrator overTheStore() {
+        orchestrator = new GoalProposalOrchestrator(drives, List.of(mapper), null, null, Optional.empty(), null, null, null,
+                GoalProposalConfig.defaults(), io.casehub.neocortex.cognition.goal.GoalEscalationConfig.defaults(),
+                Clock.systemUTC(), null, null, null, store);
+        bridge = new DriveGoalBridgeParticipant(orchestrator, store, PASSTHROUGH, CognitionConfig.none().with("goals", true));
+        return orchestrator;
     }
 
     // ---- whose node ----

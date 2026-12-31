@@ -2775,12 +2775,14 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             }
         }
         var persisted = lastPersistedMood.get(moodDeltaKey(agentId, tenantId));
-        if (scoped == null && seeded == null && observed.isEmpty() && persisted == null) {return null;}
+        var waiting = attentionMediator != null ? attentionMediator.waiting(agentId, tenantId) : List.<AttentionBriefing>of();
+        if (scoped == null && seeded == null && observed.isEmpty() && persisted == null && waiting.isEmpty()) {return null;}
         return new io.casehub.neocortex.cognition.snapshot.CoreSnapshot(
                 scoped != null ? List.of(scoped[0], scoped[1], scoped[2]) : null,
                 seeded != null ? List.of(seeded[0], seeded[1], seeded[2]) : null,
                 observed,
-                persisted != null ? List.of(persisted[0], persisted[1], persisted[2]) : null);
+                persisted != null ? List.of(persisted[0], persisted[1], persisted[2]) : null,
+                waiting.stream().map(io.casehub.neocortex.cognition.snapshot.CoreSnapshot.WaitingBriefing::of).toList());
     }
 
     private void restoreCore(String agentId, String tenantId,
@@ -2791,6 +2793,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         String prefix = agentId + "\u0000";
         String suffix = "\u0000" + tenantId;
         observedTom.removeIf(k -> k.startsWith(prefix) && k.endsWith(suffix));
+        if (attentionMediator != null) {
+            attentionMediator.restoreWaiting(agentId, tenantId, saved == null ? List.of()
+                    : saved.waitingAttention().stream().map(b -> b.toBriefing(agentId, tenantId)).toList());
+        }
         if (saved == null) {return;}
         var persisted = saved.lastPersistedMood();
         if (persisted != null) {

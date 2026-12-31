@@ -20,6 +20,11 @@ import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.mood.MoodState;
+import io.casehub.neocortex.mindmap.GoalStatus;
+import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.NodeOwnership;
+import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Clock;
@@ -200,19 +205,118 @@ public class GoalProposalOrchestrator {
         state.registeredGoals = List.copyOf(merged);
     }
 
+    /** The attribute, and the goal node property, that marks a goal its agent has put off. */
+    public static final String PUT_OFF = "put-off";
+
+    /**
+     * The goals the agent holds as its own and can give up or put off: its registered list, then the active and
+     * blocked goal nodes it owns. A public goal is the host's (never written here), and a proposal nobody
+     * registered is not held yet; neither is listed.
+     */
+    public List<HeldGoal> heldGoals(String agentId, String tenantId) {
+        var held = new java.util.LinkedHashMap<String, HeldGoal>();
+        for (var goal : registeredGoals(agentId, tenantId)) {
+            held.putIfAbsent(nameKey(goal.goalName()), new HeldGoal(goal.goalName(), goal.goalDescription(), isPutOff(goal)));
+        }
+        for (var node : ownGoalNodes(agentId, tenantId)) {
+            String status = GoalStatus.of(node);
+            if (!GoalStatus.ACTIVE.equals(status) && !"blocked".equals(status)) {continue;}
+            held.putIfAbsent(nameKey(node.name()), new HeldGoal(node.name(), node.properties().get("description"),
+                    "true".equals(node.properties().get(PUT_OFF))));
+        }
+        return List.copyOf(held.values());
+    }
+
+    /**
+     * The agent sets out on this goal now. One it already held under the same name gives way to it, so a goal it
+     * had put off, or given up, is taken up again and not listed twice.
+     */
+    public void takeUpGoal(String agentId, String tenantId, DriveGoalProposal goal) {
+        replaceRegistered(agentId, tenantId, goal.goalName(), held -> null);
+        appendGoals(agentId, tenantId, List.of(goal));
+        for (var node : ownGoalNodes(agentId, tenantId)) {
+            if (!nameKey(node.name()).equals(nameKey(goal.goalName()))) {continue;}
+            var changes = new HashMap<String, String>();
+            if (node.properties().containsKey(PUT_OFF)) {changes.put(PUT_OFF, "false");}
+            if ("abandoned".equals(GoalStatus.of(node))) {changes.put(GoalStatus.PROPERTY, GoalStatus.ACTIVE);}
+            if (!changes.isEmpty()) {write(node, changes, tenantId);}
+        }
+    }
+
+    /**
+     * The agent gives the goal up. It leaves the registered list at once, and a goal node the agent owns is marked
+     * abandoned; the next goal tick reports the name to the host, which holds the descriptor's own goals.
+     */
     public void requestAbandonment(String agentId, String tenantId, String goalName, String reason) {
         String            key   = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
         lastTickTimes.put(key, clock.instant());
         state.requestedAbandonments.add(new RequestedAbandonment(goalName, reason));
+        replaceRegistered(agentId, tenantId, goalName, held -> null);
+        for (var node : ownGoalNodes(agentId, tenantId)) {
+            if (nameKey(node.name()).equals(nameKey(goalName))) {
+                write(node, Map.of(GoalStatus.PROPERTY, "abandoned", "abandonment-reason", reason), tenantId);
+            }
+        }
     }
 
+    /**
+     * The agent puts the goal off: it is still held, and is described as put off until it is taken up again
+     * ({@link #takeUpGoal}) or registered anew. No number is changed. The next goal tick reports it to the host.
+     */
     public void requestDemotion(String agentId, String tenantId, String goalName,
                                 GoalPriority priority, String reason) {
         String            key   = agentId + ":" + tenantId;
         GoalProposalState state = states.computeIfAbsent(key, k -> new GoalProposalState());
         lastTickTimes.put(key, clock.instant());
         state.requestedDemotions.add(new PriorityAdjustment(goalName, priority, reason));
+        replaceRegistered(agentId, tenantId, goalName, held -> {
+            var attributes = new HashMap<String, String>();
+            if (held.proposalAttributes() != null) {attributes.putAll(held.proposalAttributes());}
+            attributes.put(PUT_OFF, "true");
+            return new DriveGoalProposal(held.axis(), held.goalName(), held.goalDescription(), held.formationReason(),
+                                         held.driveIntensity(), priority, attributes);
+        });
+        for (var node : ownGoalNodes(agentId, tenantId)) {
+            if (nameKey(node.name()).equals(nameKey(goalName))) {write(node, Map.of(PUT_OFF, "true"), tenantId);}
+        }
+    }
+
+    /** Whether the agent has put this goal off. */
+    public static boolean isPutOff(DriveGoalProposal goal) {
+        return goal.proposalAttributes() != null && "true".equals(goal.proposalAttributes().get(PUT_OFF));
+    }
+
+    /** Changes the registered goals of this name; a null result takes the goal off the list. */
+    private void replaceRegistered(String agentId, String tenantId, String goalName,
+                                   java.util.function.UnaryOperator<DriveGoalProposal> change) {
+        GoalProposalState state = states.get(agentId + ":" + tenantId);
+        if (state == null) {return;}
+        state.registeredGoals = state.registeredGoals.stream()
+                .map(goal -> nameKey(goal.goalName()).equals(nameKey(goalName)) ? change.apply(goal) : goal)
+                .filter(java.util.Objects::nonNull)
+                .toList();
+    }
+
+    /** The goal nodes the agent owns. Public and shared nodes are not among them: no agent writes those. */
+    private List<MindMapNode> ownGoalNodes(String agentId, String tenantId) {
+        if (mindMapStoreRef == null) {return List.of();}
+        var own = new ArrayList<MindMapNode>();
+        for (var subgraph : mindMapStoreRef.listSubgraphs(tenantId)) {
+            if (!SubgraphTypes.GOAL.equals(subgraph.type())) {continue;}
+            for (var node : mindMapStoreRef.nodesIn(subgraph.id(), tenantId)) {
+                if (NodeOwnership.ownedBy(node, agentId)) {own.add(node);}
+            }
+        }
+        return own;
+    }
+
+    private void write(MindMapNode node, Map<String, String> properties, String tenantId) {
+        mindMapStoreRef.updateNode(node.id(), NodeUpdate.empty().withPropertiesToSet(properties), tenantId);
+    }
+
+    private static String nameKey(String goalName) {
+        return goalName.strip().toLowerCase(java.util.Locale.ROOT);
     }
 
 

@@ -551,8 +551,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 : null;
         List<CapsAttractor> attractors = settlement != null ? settlement.attractors() : List.of();
 
+        // Coping can only give up or put off a goal it has been told the agent holds.
+        var copingContext = goalOrchestrator == null ? appraisalContext.get()
+                : appraisalContext.get().withHeldGoals(goalOrchestrator.heldGoals(context.agentId(), context.tenantId()));
         var copingState = copingMicroLoop.execute(
-                appraisalContext.get(), appraisal, copingDefaults, axes, loadLevel,
+                copingContext, appraisal, copingDefaults, axes, loadLevel,
                 context.tenantId(), attractors);
 
         if (copingState == null || copingState.strategiesAttempted().isEmpty()) {
@@ -750,7 +753,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                 op.axis(), op.goalName(), op.goalDescription(),
                                 op.formationReason(), peakIntensity, null,
                                 Map.of("source", "coping", "copingStrategy", strategyName));
-                        goalOrchestrator.appendGoals(context.agentId(), context.tenantId(), List.of(proposal));
+                        goalOrchestrator.takeUpGoal(context.agentId(), context.tenantId(), proposal);
                     }
                     case DROP -> goalOrchestrator.requestAbandonment(
                             context.agentId(), context.tenantId(), op.goalName(), op.formationReason());
@@ -770,8 +773,15 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         }
 
         if (attentionMediator != null && !copingState.attentionDirectives().isEmpty()) {
-            var signals = new java.util.ArrayList<AttentionSignal>();
+            // Two tries in one episode can turn to a thing and then away from it: the last one holds.
+            var lastByTarget = new java.util.LinkedHashMap<String, io.casehub.neocortex.cognition.coping.AttentionDirective>();
             for (var dir : copingState.attentionDirectives()) {
+                var target = dir.target().strip().toLowerCase(java.util.Locale.ROOT);
+                lastByTarget.remove(target);
+                lastByTarget.put(target, dir);
+            }
+            var signals = new java.util.ArrayList<AttentionSignal>();
+            for (var dir : lastByTarget.values()) {
                 var category = dir.type() == AttentionDirectiveType.FOCUS
                                ? SignalCategory.COPING_FOCUS
                                : SignalCategory.COPING_SUPPRESS;
