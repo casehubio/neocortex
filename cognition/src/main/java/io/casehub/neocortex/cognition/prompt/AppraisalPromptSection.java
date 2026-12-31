@@ -3,6 +3,7 @@ package io.casehub.neocortex.cognition.prompt;
 import io.casehub.neocortex.cognition.appraisal.ActionTendency;
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
 import io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant;
+import io.casehub.neocortex.cognition.appraisal.FortunesOfOthers;
 import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import org.jspecify.annotations.Nullable;
 
@@ -40,7 +41,11 @@ public class AppraisalPromptSection implements CognitionPromptRenderer {
 
     private @Nullable String renderEvocative(AppraisalResult result) {
         if (result.narrative() != null && !result.narrative().isBlank()) {
-            return result.narrative().strip();
+            // The narrative was written before the feelings about somebody else's fortune were worked out.
+            var aboutOthers = result.emotions().stream().filter(e -> FortunesOfOthers.TYPES.contains(e.type()))
+                                    .map(this::describeEmotion).toList();
+            return result.narrative().strip()
+                   + (aboutOthers.isEmpty() ? "" : "\nYou feel " + String.join(" and ", aboutOthers) + ".");
         }
 
         var sb = new StringBuilder();
@@ -65,7 +70,13 @@ public class AppraisalPromptSection implements CognitionPromptRenderer {
     private String describeEmotion(CognitiveEmotion emotion) {
         var intensity = emotion.intensity() > emotionStrongThreshold() ? "strong "
                                                                        : emotion.intensity() > emotionModerateThreshold() ? "" : "mild ";
-        return intensity + emotion.type().name().toLowerCase().replace('_', ' ');
+        return intensity + switch (emotion.type()) {
+            case HAPPY_FOR -> "happiness for " + emotion.subjectId();
+            case PITY -> "pity for " + emotion.subjectId();
+            case RESENTMENT -> "resentment at " + emotion.subjectId() + "'s good fortune";
+            case GLOATING -> "pleasure at " + emotion.subjectId() + "'s misfortune";
+            default -> emotion.type().name().toLowerCase().replace('_', ' ');
+        };
     }
 
     private static String describeTendency(ActionTendency t) {

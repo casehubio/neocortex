@@ -226,6 +226,8 @@ class PipelineFlowTest {
             if (before == null || after == null) {return "no trust value (" + before + ", " + after + ")";}
             return after < before ? null : "trust did not fall after the betrayal (" + before + " -> " + after + ")";
         }));
+        out.add(new Case("FLOWS trust + what happens to somebody else -> feeling about it -> mood -> prompt, over a restore", h ->
+                FortunesOfOthersFlowTest.problem(h.path)));
         out.add(new Case("FLOWS trust -> relational schema -> appraisal prompt", h -> {
             var prompt = (String) h.seen.get("apologyAppraisalPrompt");
             return prompt != null && prompt.toLowerCase().contains("sam") && prompt.toLowerCase().contains("trust")

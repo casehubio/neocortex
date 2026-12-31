@@ -92,10 +92,6 @@ class ReachabilityTest {
             PersonalityFacet.GRANDIOSITY, "#1469: selects expression styles, which nothing reads (#1470), and sizes the response to shame");
 
     private static final Map<String, String> FEELINGS_WITHOUT_A_PRODUCER = Map.of(
-            "HAPPY_FOR", "#1472: nothing appraises what happens to somebody else",
-            "RESENTMENT", "#1472: nothing appraises what happens to somebody else",
-            "GLOATING", "#1472: nothing appraises what happens to somebody else",
-            "PITY", "#1422: no caller passes relationship scores, and the property read is not the one written",
             "LOVE", "#1473: no producer",
             "HATE", "#1473: no producer",
             "GRATIFICATION", "#1473: produced only by HeuristicActionAppraisal, which is not wired");
@@ -118,6 +114,13 @@ class ReachabilityTest {
         var up = new TreeSet<String>();
         for (var felt : appraisals()) {felt.emotions().forEach(e -> up.add(e.type().name()));}
         up.addAll(feelingsAboutGoals());
+        // FortunesOfOthersFlowTest shows this producer live in the assembled pipeline.
+        var r = new SplittableRandom(SEED);
+        for (int i = 0; i < 200; i++) {
+            var fortune = new io.casehub.neocortex.cognition.appraisal.OtherFortune("person", 2 * anywhere(r) - 1);
+            io.casehub.neocortex.cognition.appraisal.FortunesOfOthers.feelings(fortune, "person", 2 * anywhere(r) - 1, 1.0, NOW)
+                    .forEach(e -> up.add(e.type().name()));
+        }
         assertAccounted(names(EmotionType.values()), up, FEELINGS_WITHOUT_A_PRODUCER);
     }
 

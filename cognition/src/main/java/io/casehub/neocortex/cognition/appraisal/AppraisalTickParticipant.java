@@ -115,7 +115,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                                                io.casehub.neocortex.mindmap.@Nullable AppraisalWeights weights) {
         if (fortune == null) {return result;}
         var source = this.partnerStandingSource;
-        String person = source != null ? source.personNamed(context.agentId(), fortune.person(), context.tenantId()) : fortune.person();
+        String partner = context.targetAgentId();
+        String person = partner != null && partner.equalsIgnoreCase(fortune.person()) ? partner
+                        : source != null ? source.personNamed(context.agentId(), fortune.person(), context.tenantId())
+                        : fortune.person();
         if (person.equalsIgnoreCase(context.agentId())) {return result;}
         double signedTrust = 0.0;
         var standing = source != null ? source.standing(context.agentId(), person, context.tenantId()) : null;

@@ -63,6 +63,7 @@ class ProvenanceRegisterTest {
     static final List<String> MODULES = List.of("cognitive-api", "cognitive-index", "cognition",
             "mindmap-intelligence", "caps-engine", "memory-seeding");
     static final String REGISTER = "docs/research/provenance-register.yaml";
+    static final String VALUES = "cognition/src/main/resources/cognitive-values.yaml";
     static final String CENSUS = "docs/research/2026-12-13-personality-terms-evidence-2.md";
     static final String ENGINE = "CognitiveDerivationEngine";
 
@@ -222,7 +223,30 @@ class ProvenanceRegisterTest {
         return missing;
     }
 
+
+/** A value the code loads from {@code cognitive-values.yaml} is the value, and carries the label, that the register records. */
     @Test
+    void everyValueInTheValuesFileIsInTheRegister() throws IOException {
+        Map<String, Map<String, Object>> values =
+                new YAMLMapper().readValue(root.resolve(VALUES).toFile(), new TypeReference<>() {});
+        assertThat(values).as(VALUES).isNotEmpty();
+        List<String> problems = new ArrayList<>();
+        values.forEach((key, held) -> {
+            Map<String, Object> entry = byKey.get(key);
+            if (entry == null) {
+                problems.add(key + ": no register entry");
+                return;
+            }
+            for (String field : List.of("label", "value")) {
+                if (held.get(field) == null || !held.get(field).equals(entry.get(field))) {
+                    problems.add(key + ": " + field + " is " + held.get(field) + ", the register says " + entry.get(field));
+                }
+            }
+            if (blank(held.get("source"))) {problems.add(key + ": no source");}
+        });
+        assertThat(problems).as(VALUES + " against " + REGISTER).isEmpty();
+    }
+@Test
     void everyEntryPointsAtCodeThatExists() throws IOException {
         Set<String> marked = new LinkedHashSet<>();
         markers.forEach(m -> marked.add(m.key()));

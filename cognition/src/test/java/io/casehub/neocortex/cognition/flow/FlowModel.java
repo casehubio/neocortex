@@ -54,6 +54,7 @@ public final class FlowModel {
     private static final Pattern INTENSITY = Pattern.compile("intensity=([0-9.]+)");
 
     private final Map<String, Dims> situations = new ConcurrentHashMap<>();
+    private final Map<String, String> fortunes = new ConcurrentHashMap<>();
     private final Map<String, Double> effectiveness = new ConcurrentHashMap<>();
     private final Map<String, AtomicInteger> calls = new ConcurrentHashMap<>();
     private volatile String defaultRegulationStrategy = "COGNITIVE_CHANGE";
@@ -107,6 +108,12 @@ public final class FlowModel {
     public FlowModel situation(String key, Dims dims) {
         situations.put(key, dims);
         return this;
+    }
+
+    /** The situation is about somebody else: the reply also says how good or bad it is for {@code person}. */
+    public FlowModel situation(String key, Dims dims, String person, double value) {
+        fortunes.put(key, String.format(Locale.ROOT, "{\"person\":\"%s\",\"value\":%.3f}", person, value));
+        return situation(key, dims);
     }
 
     public FlowModel effectiveness(String strategy, double value) {
@@ -228,7 +235,9 @@ public final class FlowModel {
         if (dims == null) {
             dims = new Dims(0.1, 0.0, 0.5, 0.1, 0.0, 1.0, 1.0, 0.0, 0.0);
         }
-        return dims.json().replace("\"narrative\":\"scripted\"", "\"narrative\":\"" + appraisalNarrative + "\"");
+        String reply = dims.json().replace("\"narrative\":\"scripted\"", "\"narrative\":\"" + appraisalNarrative + "\"");
+        String fortune = fortunes.get(key);
+        return fortune == null ? reply : reply.substring(0, reply.length() - 1) + ",\"other_fortune\":" + fortune + "}";
     }
 
     private String regulation(String prompt) {

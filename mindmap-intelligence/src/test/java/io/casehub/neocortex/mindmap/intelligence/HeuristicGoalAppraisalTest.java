@@ -107,22 +107,10 @@ class HeuristicGoalAppraisalTest {
     }
 
     @Test
-    void empathicPity_whenRelationshipPresent() {
+    void aGoalThatConcernsSomebodyElseBringsNoPity() {
         var node = createGoalWithAffectedEntity("active", 0.85, 0.9, 0.3, "daughter-node");
-        var ctx = new AppraisalContext("t1", "agent-1",
-                                       PadProjection.NEUTRAL, 5, null, null,
-                                       Map.of("daughter-node", 0.8),
-                                       AppraisalWeights.NEUTRAL);
-        var emotions = appraisal.appraise(node, ctx);
-        assertThat(emotions).anyMatch(e ->
-                                              e.type() == EmotionType.PITY && e.source() == EmotionSource.EMPATHIC);
-    }
-
-    @Test
-    void noEmpathicPity_whenNoRelationship() {
-        var node     = createGoalWithAffectedEntity("active", 0.85, 0.9, 0.3, "unknown-node");
-        var emotions = appraisal.appraise(node, ctx(0, null));
-        assertThat(emotions).noneMatch(e -> e.source() == EmotionSource.EMPATHIC);
+        assertThat(appraisal.appraise(node, ctx(5, null))).isNotEmpty()
+                .noneMatch(e -> e.type() == EmotionType.PITY || e.source() == EmotionSource.EMPATHIC);
     }
 
     @Test
@@ -230,23 +218,6 @@ class HeuristicGoalAppraisalTest {
         var seCtx = ctxWithWeights(0, null, new AppraisalWeights(1.0, 1.0, 1.3, 1.0, 1.0));
         var seEmotions = appraisal.appraise(goal, seCtx);
         assertThat(seEmotions).noneMatch(e -> e.type() == EmotionType.FEAR);
-    }
-
-    @Test
-    void relationshipWeight_modulatesPity() {
-        var goal = createGoalWithAffectedEntity("active", 0.7, 0.5, 0.4, "dana");
-
-        var highRw = new AppraisalContext(TENANT, "agent-1", PadProjection.NEUTRAL,
-                0, null, null, Map.of("dana", 0.8), new AppraisalWeights(1.0, 1.4, 1.0, 1.0, 1.0));
-        var highPity = appraisal.appraise(goal, highRw).stream()
-                .filter(e -> e.type() == EmotionType.PITY).findFirst().orElseThrow();
-
-        var lowRw = new AppraisalContext(TENANT, "agent-1", PadProjection.NEUTRAL,
-                0, null, null, Map.of("dana", 0.8), new AppraisalWeights(1.0, 0.7, 1.0, 1.0, 1.0));
-        var lowPity = appraisal.appraise(goal, lowRw).stream()
-                .filter(e -> e.type() == EmotionType.PITY).findFirst().orElseThrow();
-
-        assertThat(highPity.intensity()).isGreaterThan(lowPity.intensity());
     }
 
     @Test

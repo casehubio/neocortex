@@ -3961,3 +3961,69 @@
   label: "engineering choice"
   reason: "a guard against seeding over existing content. Spec: \"The cold-start seeder must not duplicate that content\" (of BackstorySeeder) and \"Check for any existing content — not just synthetic markers\" (docs/specs/issue-1254-cold-start-seeding/2026-12-07-cold-start-seeding-design.md)."
   source_note: "docs/research/2026-12-13-motive-system-protocol.md section 'Where this lands: cold-start seeding (#1254)'"
+
+# Feelings about what happens to somebody else (#1472, #1422), added 2026-12-31. A value held in
+# cognition/src/main/resources/cognitive-values.yaml is loaded from there; `value` here must equal it.
+
+- key: "fortunes.strangerShare"
+  where: "FortunesOfOthers#STRANGER_SHARE"
+  value: 0.39
+  does: "How much fellow-feeling somebody the character holds nothing about brings, as a share of what a fully trusted person brings."
+  human_measure: "how good minus how bad an event for the other person makes one feel (1 to 7), a stranger against a good friend, no wrong done"
+  label: "published finding"
+  citation: "Yu, Li, Lu, Wang, Zhang & Ge (2023), Psychol Res Behav Manag, doi:10.2147/prbm.s407271, PMC10128072"
+  seen: "full text"
+  direction_only: false
+  magnitude_note: "stranger 4.625 - 3.311 = 1.314; good friend 5.743 - 2.344 = 3.399; 1.314 / 3.399 = 0.387. One study, N = 42 students, imagined scenes. That it is above zero has separate support: Cikara, Bruneau, Van Bavel & Saxe (2014), doi:10.1016/j.jesp.2014.06.007, Experiment 2, N = 48, read in full."
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
+
+- key: "fortunes.shares"
+  where: "FortunesOfOthers#fellowFeeling"
+  does: "Turns signed trust s for a person into two shares of what the event is worth to them: fellow-feeling b(1 - d) + (1 - b)max(0, s) and counter-feeling d, with d = max(0, -s) and b the stranger's share. Both may be felt at once."
+  human_measure: "feeling about good and bad events for a friend, a stranger and a disliked person, with no, a slight or a serious wrong done (Yu et al. 2023)"
+  label: "own experiment"
+  experiment:
+    id: "E1"
+    model: "none (scripted arithmetic of the engine)"
+    n: "1,728 histories per candidate, 144 of them at the neutral setting; 4 candidates"
+    date: "2026-12-31"
+  outcome: "Chosen of four because the two without a stranger's share fail for a stranger everywhere, and the one built on warmth passes 'a friend after one serious wrong' in 58.3% of neutral histories against 91.7%. Three of six predictions written before the run were wrong. No candidate reproduces the published sizes: the smallest worst miss at the neutral setting is 0.32 of the friend's value."
+  supported_by: "Two feelings at once, and weaker fellow-feeling for disliked people: Cikara et al. (2014), Experiments 1 and 2; Schindler, Koerner, Bauer, Hadji & Rudolph (2015), doi:10.1371/journal.pone.0137669, Study 2; the parts named were read in full."
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
+
+- key: "fortunes.trustForLiking"
+  where: "FortunesOfOthers#counterFeeling"
+  does: "Signed trust for a person stands in for how far the person is liked or disliked."
+  human_measure: "liking and disliking of a particular person"
+  label: "unsourced"
+  searched:
+    what: "a measure of trust against liking for the same person; none found. The published manipulation (a bad relationship, then a wrong) is what the trust value records, which is an argument, not a source."
+    how: "browser"
+    when: "2026-12-31"
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
+
+- key: "fortunes.pityWeight"
+  where: "FortunesOfOthers#feelings"
+  does: "The agent's relationshipWeight (Callousness, Separation Insecurity, Withdrawal and others) scales pity and none of the other three."
+  human_measure: "empathic concern"
+  label: "first principles"
+  argument: "The weight's terms are sourced for empathic concern, a feeling about another's trouble (deriveAppraisalWeights.relationshipWeight.*), and it scaled pity before pity had this producer. Nothing seen says it scales happy-for, resentment or gloating, so it does not."
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
+
+- key: "fortunes.subject"
+  where: "FortunesOfOthers#aboutSomeoneElse"
+  does: "A feeling about what befell somebody else is not counted as provocation or valence of the exchange with the partner who told of it, and irritation with that partner does not raise it."
+  human_measure: "none named yet"
+  label: "first principles"
+  argument: "The person an event befell and the person who tells of it are different people; resentment of the first is not anger at the second. When they are the same person the feeling counts as before."
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
+
+- key: "goalAppraisal.empathicPity"
+  where: "HeuristicGoalAppraisal#appraise"
+  does: "Removed: a goal with an affected-entity brought pity of size relationship score x relationshipWeight x urgency x (1 - feasibility), above 0.1."
+  human_measure: "none named yet"
+  status: "removed"
+  removed_on: "2026-12-31"
+  label_before_removal: "not recorded"
+  proof: "First-principles argument: with FortunesOfOthers the same misfortune would bring the same feeling twice in one mind, by two rules with two meanings of relationship. The rule never fired: no caller passed a relationship score, and the property it read is not the one written (#1422). The road kept is the one that reads the event and what the character holds for the person."
+  source_note: "docs/specs/issue-1472-fortunes-of-others/2026-12-31-fortunes-of-others-design.md"
