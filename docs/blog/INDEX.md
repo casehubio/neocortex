@@ -118,3 +118,4 @@
 | [2026-12-31-mdp01-the-pipeline-knows-itself.md](2026-12-31-mdp01-the-pipeline-knows-itself.md) | 2026-12-31 | Pipeline config hierarchy with engram recording — healing the factory/CDI divergence |
 | [2026-12-31-mdp02-edge-normalization-convergence.md](2026-12-31-mdp02-edge-normalization-convergence.md) | 2026-12-31 | EdgeNormalizationPhase (5 operations, Python parity) and adaptive convergence termination via structuralMutations |
 | [2027-01-01-mdp01-the-gate-that-let-everything-through.md](2027-01-01-mdp01-the-gate-that-let-everything-through.md) | 2027-01-01 | Graduation scorer exempted all biographical memories — fixed with related-entity corroboration and automated engram parity testing |
+| [2027-01-01-mdp02-the-metamodel-nobody-wrote.md](2027-01-01-mdp02-the-metamodel-nobody-wrote.md) | 2027-01-01 | Grounding BioML in narrative identity literature — what was borrowed, what was invented, and the classify-at-the-right-stage principle |
