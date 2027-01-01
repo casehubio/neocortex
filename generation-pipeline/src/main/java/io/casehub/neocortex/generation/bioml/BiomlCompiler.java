@@ -628,7 +628,7 @@ public class BiomlCompiler {
     private static MemoryInput applyScope(MemoryInput input, String eventType, MemoryScope scope) {
         input = input.withAttribute(ExperienceAttributeKeys.EVENT_TYPE, eventType);
         if (scope.period() != null && !scope.period().isBlank()) {
-            input = input.withAttribute("period", scope.period());
+            input = input.withAttribute(ExperienceAttributeKeys.PERIOD, scope.period());
         }
         if (!scope.relatedEntities().isEmpty()) {
             input = input.withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES,
@@ -639,7 +639,7 @@ public class BiomlCompiler {
                                         String.join(", ", scope.mentionedEntities()));
         }
         if (scope.developmentalPeriod() != null) {
-            input = input.withAttribute("developmental-period",
+            input = input.withAttribute(ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD,
                                         scope.developmentalPeriod());
         }
         return input;
