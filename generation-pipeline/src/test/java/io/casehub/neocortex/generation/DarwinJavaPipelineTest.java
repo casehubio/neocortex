@@ -237,4 +237,35 @@ class DarwinJavaPipelineTest {
                 .containsAll(Set.of(SubgraphTypes.PERSON, SubgraphTypes.PLACE,
                         SubgraphTypes.CONCEPT, SubgraphTypes.ORGANISATION));
     }
+
+    @Test
+    void canonicalAttributeCoverage() {
+        var  allMemories = memory.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, null, null, null, 5000, null));
+        long total       = allMemories.size();
+        assertThat(total).as("total memories").isGreaterThan(0);
+
+        long hasEventType = allMemories.stream()
+                                       .filter(m -> m.attributes().containsKey("event-type"))
+                                       .count();
+        long hasPeriod = allMemories.stream()
+                                    .filter(m -> m.attributes().containsKey("period"))
+                                    .count();
+        long hasRelatedEntities = allMemories.stream()
+                                             .filter(m -> m.attributes().containsKey("related-entities"))
+                                             .count();
+        long hasDevelopmentalPeriod = allMemories.stream()
+                                                 .filter(m -> m.attributes().containsKey("developmental-period"))
+                                                 .count();
+
+        double etCoverage = (double) hasEventType / total;
+
+        System.out.printf("%nCanonical attribute coverage (n=%d):%n", total);
+        System.out.printf("  event-type:          %d/%d (%.0f%%)%n", hasEventType, total, etCoverage * 100);
+        System.out.printf("  period:              %d/%d (%.0f%%)%n", hasPeriod, total, (double) hasPeriod / total * 100);
+        System.out.printf("  related-entities:    %d/%d%n", hasRelatedEntities, total);
+        System.out.printf("  developmental-period: %d/%d%n", hasDevelopmentalPeriod, total);
+
+        assertThat(etCoverage).as("event-type coverage should be ≥90%%")
+                              .isGreaterThanOrEqualTo(0.90);
+    }
 }
