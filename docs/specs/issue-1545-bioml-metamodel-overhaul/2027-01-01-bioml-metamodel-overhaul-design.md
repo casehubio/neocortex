@@ -52,7 +52,7 @@ Event-type is the fine-grained classification consumed by consolidation phases (
 
 **New event-type values:** `mood-snapshot` and `reflection` are new. Memories with these values already route to MOOD and REFLECTION domains respectively, which consolidation handles separately. Consolidation phases that switch on event-type should treat unknown values gracefully — verify during implementation that `DefaultGraduationClassifier` doesn't error on these values.
 
-**Existing value alignment:** The Python pipeline uses `formative-experience`. The Java consolidation code uses `formative`. Standardise on `formative-experience` — update existing test fixtures and the graduation classifier to use the hyphenated form.
+**Formative input/output distinction:** `event-type = "formative"` is the graduation *input* stored on memories produced by `ExperienceEvents.java`. `cognitiveKind = "formative-experience"` is the graduation *output* set on graduated MindMap nodes by `DefaultGraduationClassifier`. These are intentionally different strings for different pipeline stages. The cognitiveKind has been hyphenated for the full lifetime of the platform. Do not rename `event-type = "formative"` — that would require a data migration of all stored formative memories and is out of scope for this issue.
 
 #### 1c. Period semantics by content type
 
@@ -69,16 +69,15 @@ Event-type is the fine-grained classification consumed by consolidation phases (
 
 #### 1d. Typed entity resolution
 
-All entity types (person, place, concept, activity, organisation) are resolved to canonical names with type tags for `related-entities` and `mentioned-entities`.
+All entity types (person, place, concept, activity, organisation) are resolved to canonical names.
 
-**Format:** `"Charles Darwin[person], Bahia[place], Uniformitarianism[concept]"`
+**Format for `related-entities` and `mentioned-entities`:** Comma-separated plain canonical names, e.g. `"Beagle Voyage, Bahia"`. This preserves the existing parse contract (`csv.split(",")`) that all consolidation consumers rely on: `ExperienceConsolidationPhase.addCommaList()`, `buildMentionCache()`, `relatedEntityEvidence()`, `createStrengthenEdges()`, `ConfidenceCalibrationPhase`, `EdgeInferencePhase`, `QualityInspectionPhase`, and `GenerationPipeline.java:154`.
 
-**Rationale:** Typed references preserve both the entity relationship and the type information. Downstream consumers benefit:
-- CBR Jaccard similarity can weight person matches higher than place matches
-- LLM reasoning can filter by entity type ("what people were involved?")
-- Type tags are regular and easy to strip if not needed
+**Type information** is stored in parallel attributes `related-entity-types` and `mentioned-entity-types` — comma-separated type tags in the same order as the entity lists — e.g. `"activity, place"`. Consumers that need entity type filtering (CBR, LLM reasoning) read both attributes. Consumers that need only names continue to work unmodified. The ExperienceAttributeKeys comment "Comma-separated list of related entity names" remains accurate.
 
-**Resolution scope:** `event.relates()` + `event.participants()` + `cognitive.holder()` + `theme.relates()` + `theme.manifestsIn()`. All resolved through `CompileContext.resolveCanonicalName()`, extended to return the entity's subgraph type alongside the name.
+**Resolution scope:** `event.relates()` + `event.participants()` + `cognitive.holder()` + `theme.relates()` + `theme.manifestsIn()`. Names resolved through `CompileContext.resolveCanonicalName()` (unchanged return type: `String`). Types resolved through a new `CompileContext.resolveEntityType(String entityRef) → String` method that looks up the entity's subgraph type from the entity registry. This keeps name-only callers unmodified.
+
+**`compileTheme()` entity resolution:** `compileTheme()` builds a MemoryScope from `theme.relates()` and `theme.manifestsIn()`, resolving canonical names and types. The resulting `related-entities` and `mentioned-entities` (and their parallel `*-types`) are applied to the theme REFLECTION memory. Without this step, theme memories have 0% entity coverage despite the spec claiming to resolve "all entity types."
 
 #### 1e. Birth year on entity, developmental-period derivation
 
@@ -91,14 +90,16 @@ Birth year is a biographical fact about the subject entity, stored as a MindMap 
   born: 1809
 ```
 
-During event/period compilation, developmental-period is derived by:
-1. Look up subject entity's node in MindMap
-2. Read `born` property
-3. Parse year from `event.when()` or `period.dateRange()`
-4. Compute age = year - born
-5. Map: 0-12 → `childhood (0-12)`, 13-17 → `adolescence (13-17)`, 18-30 → `early_adulthood (18-30)`, 30+ → `adulthood (30+)`
+During event/period compilation, developmental-period is derived using a born year cached in `CompileContext`:
 
-Returns null when born is unavailable or date is unparseable.
+1. During `compileEntity()`, when `entity.born()` is non-null and the entity matches `ctx.doc.header().subject()`, cache as `ctx.subjectBornYear` (`Integer`) — zero MindMap reads thereafter.
+2. The `born` year is also written as a property on the subject's MindMap node in `compileEntity()` (for external readers).
+3. In `compileEvent()` and `compilePeriodMemories()`, read `ctx.subjectBornYear` (no MindMap round-trip).
+4. Parse year from `event.when()` or `period.dateRange()`.
+5. Compute age = year − born.
+6. Map: 0–12 → `childhood (0-12)`, 13–17 → `adolescence (13-17)`, 18–30 → `early_adulthood (18-30)`, 30+ → `adulthood (30+)`.
+
+Returns null when born is unavailable or date is unparseable. A biographical document with 200 events therefore incurs one MindMap entity read, not 200.
 
 ### Layer 2: Attribute vocabulary definition (this issue — vocabulary only, no population)
 
@@ -111,11 +112,14 @@ Define canonical attribute keys and engram serializer mappings for McAdams dimen
 | `narrative-role` | String | high-point, low-point, turning-point, wisdom-event, moral-event | Consolidation phase (future) | §4.3 nuclear episodes |
 | `agency-themes` | Pipe-separated | self-mastery, status-victory, achievement, empowerment | Consolidation phase (future) | §4.4 |
 | `communion-themes` | Pipe-separated | love-friendship, dialogue, caring, unity | Consolidation phase (future) | §4.4 |
-| `narrative-arc` | String | redemption, contamination | Consolidation phase (future) — applied at period level | §4.5 |
+| `related-entity-types` | String | Comma-separated type tags parallel to `related-entities` | BioML compiler (this issue) | — |
+| `mentioned-entity-types` | String | Comma-separated type tags parallel to `mentioned-entities` | BioML compiler (this issue) | — |
 
 **Pipe-separated format:** `"self-mastery|achievement"` — each value is a discrete entry. Consumers split on `|`. This avoids comma ambiguity and aligns with CBR `CategoricalList` expectations.
 
-**Narrative-arc is period-level, not event-level.** McAdams defines redemption/contamination as narrative sequences spanning multiple events. The consolidation phase observes event sequences within a period and classifies the period's arc. Per-event arc classification produces false positives (a single event with a positive outcome isn't redemption — redemption requires prior suffering context).
+**`DEVELOPMENTAL_PERIOD` constant ownership:** `DEVELOPMENTAL_PERIOD = "developmental-period"` is promoted to `ExperienceAttributeKeys` (it is now set on ALL experience types, not just formative). Remove it from `FormativeAttributeKeys` — update all callers to import from `ExperienceAttributeKeys`. `SITUATION_TYPES` remains in `FormativeAttributeKeys` — it is formative-specific and is not set by the BioML compiler.
+
+**Narrative-arc is a MindMap node property, not a memory attribute.** McAdams defines redemption/contamination as narrative sequences spanning multiple events. The future consolidation phase observes event sequences within a period, determines the arc, and sets `narrative-arc` as a property on the period's graduated MindMap node via `mindMap.updateNode()`. Per-event arc classification produces false positives (a single event with a positive outcome isn't redemption — redemption requires prior suffering context). Because `narrative-arc` lives on the MindMap node rather than the memory attribute, it does NOT belong in `ExperienceAttributeKeys` and does NOT require `CaseMemoryStore` to gain an attribute-update method. File the consolidation phase as a follow-on issue noting the `narrative-arc` node property contract.
 
 ### Layer 3: Cognitive kind vocabulary (this issue)
 
@@ -183,8 +187,10 @@ The event above compiles to a participant memory with:
 |---|---|---|
 | `event-type` | `observation` | Rule-based: event participant → observation |
 | `period` | `1832-02-29` | Direct: `event.when()` |
-| `related-entities` | `Beagle Voyage[activity], Bahia[place]` | Typed resolution from `relates` |
-| `mentioned-entities` | `Charles Robert Darwin[person], Beagle Voyage[activity], Bahia[place]` | Participants + relates |
+| `related-entities` | `Beagle Voyage, Bahia` | Plain canonical names from `relates` |
+| `related-entity-types` | `activity, place` | Parallel type tags (same order) |
+| `mentioned-entities` | `Charles Robert Darwin, Beagle Voyage, Bahia` | Participants + relates |
+| `mentioned-entity-types` | `person, activity, place` | Parallel type tags (same order) |
 | `developmental-period` | `early_adulthood (18-30)` | 1832 − 1809 = 23 |
 | `narrative-role` | *(empty — populated by future consolidation)* | |
 | `agency-themes` | *(empty)* | |
@@ -193,7 +199,7 @@ The psych `felt` block → separate MOOD memory: `event-type: mood-snapshot`, `p
 
 The psych `pattern` block → REFLECTION memory: `event-type: reflection`, `period: 1832-02-29` (inherited)
 
-The `@goal` → REFLECTION memory: `event-type: reflection`, `period:` (empty — stance)
+The `@goal` → REFLECTION memory: `event-type: reflection`, `period:` (empty — stance). Note: `@goal` has no dedicated `BiomlBlock` type. The BioML parser maps `@goal` to `BiomlBlock.Cognitive` with `kind: "goal"`. Compilation goes through `compileCognitive()` — the same path as all cognitives. The `event-type: reflection` rule applies to all cognitives regardless of kind.
 
 The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `kind: imago`
 
@@ -201,12 +207,13 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 
 | File | Change |
 |---|---|
-| `memory-api/.../ExperienceAttributeKeys.java` | Add PERIOD, DEVELOPMENTAL_PERIOD, SITUATION_TYPES, NARRATIVE_ROLE, AGENCY_THEMES, COMMUNION_THEMES, NARRATIVE_ARC |
+| `memory-api/.../ExperienceAttributeKeys.java` | Add DEVELOPMENTAL_PERIOD (promoted from FormativeAttributeKeys), NARRATIVE_ROLE, AGENCY_THEMES, COMMUNION_THEMES, RELATED_ENTITY_TYPES, MENTIONED_ENTITY_TYPES |
+| `memory-api/.../FormativeAttributeKeys.java` | Remove DEVELOPMENTAL_PERIOD (promoted to ExperienceAttributeKeys) — update all callers |
 | `generation-pipeline/.../BiomlBlock.java` | Add `born` to Entity record |
 | `generation-pipeline/.../BiomlParser.java` | Parse `born` on entity blocks |
-| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, typed entity resolution, restructure all memory creation paths |
+| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, plain-name entity resolution + parallel type attributes, `resolveEntityType()` on CompileContext, `subjectBornYear` cache on CompileContext, extend `compileTheme()` to apply entity resolution, restructure all memory creation paths |
 | `generation-pipeline/.../MemoryScope.java` | New: hierarchical context carrier |
-| `memory-seeding/.../EngramSerializer.java` | Add mappings for all new attribute keys |
+| `memory-seeding/.../EngramSerializer.java` | Add mappings for NARRATIVE_ROLE → `narrative_role`, AGENCY_THEMES → `agency_themes`, COMMUNION_THEMES → `communion_themes`, RELATED_ENTITY_TYPES → `related_entity_types`, MENTIONED_ENTITY_TYPES → `mentioned_entity_types`. Do NOT add `period` (already mapped at line 30), `developmental-period` (already mapped at line 37), or `situation-types` (already mapped at line 38). |
 | `biographies/darwin/*.bioml` | Add `born: 1809` to darwin entity |
 
 **NOT changed:** `ProsePrompts.java` — authoring prompts stay as-is. McAdams classification is a consolidation responsibility.
@@ -217,8 +224,9 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 |---|---|
 | `event-type` coverage | ≥90% of memories |
 | `period` coverage | ≥70% of happening memories (events + periods) |
-| `related-entities` coverage (typed) | ≥30% of memories with relates data |
-| `mentioned-entities` coverage (typed) | ≥30% of memories with participant data |
+| `related-entities` coverage | ≥30% of memories with relates data |
+| `mentioned-entities` coverage | ≥30% of memories with participant data |
+| `related-entity-types` coverage | ≥30% of memories with relates data (parallel to related-entities) |
 | `developmental-period` present | Where birth year is known and date is parseable |
 | McAdams vocabulary keys | Defined in ExperienceAttributeKeys + EngramSerializer |
 | Existing consolidation phases | Handle new event-type values gracefully |
@@ -237,10 +245,6 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 ## Open questions
 
 1. **Will `DefaultGraduationClassifier` handle `mood-snapshot` and `reflection` event-type values?** These enter memories whose domain already segregates them. Verify during implementation that no consolidation phase errors on unknown event-type values.
-
-2. **Should `formative` be renamed to `formative-experience` globally?** The Python pipeline uses `formative-experience`. The Java code uses `formative`. Standardising avoids the engram comparison gap. This is a small rename but touches test fixtures and graduation scorer code.
-
-3. **Typed entity ref format: `Name[type]` vs `type:Name` vs separate attributes?** `Name[type]` is human-readable and grep-friendly. `type:Name` is more conventional for prefixed formats. Separate `related-persons`, `related-places` proliferates attributes. Current recommendation: `Name[type]` — easy to parse, easy to strip.
 
 ## References
 
