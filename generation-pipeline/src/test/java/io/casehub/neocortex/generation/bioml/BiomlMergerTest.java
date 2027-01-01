@@ -190,9 +190,9 @@ class BiomlMergerTest {
             var periodB = new BiomlBlock.Period("beagle", "1831-1836", null, "", List.of(),
                     List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var a = new BiomlBlock.Entity("darwin", "", "Charles Darwin", List.of(), "", List.of(),
-                    List.of(periodA), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                    List.of(periodA), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
             var b = new BiomlBlock.Entity("charles-darwin", "", "Charles Darwin", List.of(), "", List.of(),
-                    List.of(periodB), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                    List.of(periodB), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
 
             var result = BiomlMerger.mergeEntities(a, b, "darwin");
 
@@ -391,7 +391,7 @@ class BiomlMergerTest {
             var period = new BiomlBlock.Period("bahia", "1833", null, "", List.of(),
                     List.of(e1, e2), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
             var entity = new BiomlBlock.Entity("darwin", "", "Charles Darwin", List.of(), "", List.of(),
-                    List.of(period), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                    List.of(period), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
             var doc = docWith(List.of(entity), List.of(), List.of(), List.of());
 
             var merge = BiomlMerger.mergeEvents(e1, e2, "slavery-argument");
@@ -484,7 +484,7 @@ class BiomlMergerTest {
 
     private static BiomlBlock.Entity entity(String id, String canonical, List<String> aliases) {
         return new BiomlBlock.Entity(id, "", canonical, aliases, "", List.of(),
-                List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
     }
 
     private static BiomlBlock.Cognitive cognitive(String kind, String id, String content) {

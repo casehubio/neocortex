@@ -21,6 +21,7 @@ public sealed interface BiomlBlock {
             List<Period> periods,
             List<Relationship> relationships,
             List<Psych> psychBlocks,
+            Integer born,
             BlockMeta meta
     ) implements BiomlBlock {}
 

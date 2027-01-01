@@ -62,12 +62,13 @@ public class BiomlMerger {
                 List.copyOf(periods),
                 List.copyOf(relationships),
                 List.copyOf(psychBlocks),
+                canon.born() != null ? canon.born() : other.born(),
                 canonMeta(canon, "entity", other.id()));
 
         var superseded = new BiomlBlock.Entity(
                 other.id(), other.type(), other.canonical(), other.aliases(),
                 other.confidence(), other.sources(), other.periods(),
-                other.relationships(), other.psychBlocks(),
+                other.relationships(), other.psychBlocks(), other.born(),
                 supersededMeta(other, "entity", canon.id()));
 
         return new MergeResult<>(merged, superseded);
@@ -181,7 +182,7 @@ public class BiomlMerger {
         if (newPeriods.equals(base.periods())) return base;
         return new BiomlBlock.Entity(base.id(), base.type(), base.canonical(), base.aliases(),
                 base.confidence(), base.sources(), newPeriods, base.relationships(),
-                base.psychBlocks(), base.meta());
+                base.psychBlocks(), base.born(), base.meta());
     }
 
     private static BiomlBlock.Period replacePeriod(BiomlBlock.Period period,

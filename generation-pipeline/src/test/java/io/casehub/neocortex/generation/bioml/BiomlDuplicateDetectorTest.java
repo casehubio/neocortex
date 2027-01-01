@@ -364,7 +364,7 @@ class BiomlDuplicateDetectorTest {
 
     private static BiomlBlock.Entity entity(String id, String canonical, List<String> aliases) {
         return new BiomlBlock.Entity(id, "", canonical, aliases, "", List.of(),
-                List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
     }
 
     private static BiomlBlock.Cognitive cognitive(String kind, String id, String content) {

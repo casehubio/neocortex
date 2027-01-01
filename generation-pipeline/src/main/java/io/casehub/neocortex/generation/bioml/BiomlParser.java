@@ -214,6 +214,7 @@ public class BiomlParser {
         Integer      layer         = null;
         String       supersededBy  = null;
         List<String> replaces      = List.of();
+        Integer      born          = null;
 
         while (ctx.hasMore() && ctx.peek().indent > blockLine.indent) {
             Line line = ctx.peek();
@@ -242,11 +243,14 @@ public class BiomlParser {
                     }
                     case "superseded-by" -> supersededBy = value;
                     case "replaces" -> replaces = parseCommaSeparated(value);
+                    case "born" -> {
+                        try {born = (int) Double.parseDouble(value);} catch (NumberFormatException ignored) {}
+                    }
                 }
             }
         }
         return new BiomlBlock.Entity(id, type, canonical, aliases, confidence, sources,
-                                     periods, relationships, psychBlocks,
+                                     periods, relationships, psychBlocks, born,
                                      new BiomlBlock.BlockMeta(layer, supersededBy, replaces));
     }
 

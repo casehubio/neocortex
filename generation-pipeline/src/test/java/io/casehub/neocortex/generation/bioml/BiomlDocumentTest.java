@@ -20,7 +20,7 @@ class BiomlDocumentTest {
                                            "Bartholomew James Sulivan",
                                            List.of("Sulivan", "B.J. Sulivan"),
                                            "stated", List.of("beagle-diary"),
-                                           List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                                           List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
         var doc = new BiomlDocument(header, List.of(entity),
                                     List.of(), List.of(), List.of(), List.of(), null);
 
@@ -48,7 +48,7 @@ class BiomlDocumentTest {
                                            "Bartholomew James Sulivan",
                                            List.of("Sulivan"), "stated", List.of("beagle-diary"),
                                            List.of(period), List.of(), List.of(),
-                                           BiomlBlock.BlockMeta.NONE);
+                                           null, BiomlBlock.BlockMeta.NONE);
 
         assertEquals(1, entity.periods().size());
         assertEquals("beagle-voyage", entity.periods().getFirst().id());
@@ -108,7 +108,7 @@ class BiomlDocumentTest {
     void entityHoldsBlockMeta() {
         var meta = new BiomlBlock.BlockMeta(1, "entity:darwin-v2", List.of("entity:darwin-seed"));
         var entity = new BiomlBlock.Entity("darwin", "person", "Charles Darwin",
-                                           List.of(), "stated", List.of(), List.of(), List.of(), List.of(), meta);
+                                           List.of(), "stated", List.of(), List.of(), List.of(), List.of(), null, meta);
         assertEquals(1, entity.meta().layer());
         assertEquals("entity:darwin-v2", entity.meta().supersededBy());
         assertEquals(List.of("entity:darwin-seed"), entity.meta().replaces());

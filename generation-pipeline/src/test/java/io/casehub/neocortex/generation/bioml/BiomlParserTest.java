@@ -818,4 +818,33 @@ class BiomlParserTest {
     private String loadFixture(String name) throws Exception {
         return Files.readString(Path.of("src/test/resources/bioml/" + name));
     }
+
+    @Test
+    void parsesBornFieldOnEntity() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: charles-darwin
+                                    
+                                    @entity charles-darwin
+                                      type: person
+                                      canonical: Charles Robert Darwin
+                                      born: 1809
+                                    """);
+        assertEquals(1809, doc.entities().getFirst().born());
+    }
+
+    @Test
+    void missingBornOnEntityReturnsNull() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    """);
+        assertNull(doc.entities().getFirst().born());
+    }
 }

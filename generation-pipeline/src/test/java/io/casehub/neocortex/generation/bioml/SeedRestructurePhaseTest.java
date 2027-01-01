@@ -64,9 +64,9 @@ class SeedRestructurePhaseTest {
         @Test
         void sameIdEntitiesMergeAliases() {
             var e1 = new BiomlBlock.Entity("darwin", "person", "Charles Darwin",
-                    List.of("Darwin"), "", List.of(), List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                    List.of("Darwin"), "", List.of(), List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
             var e2 = new BiomlBlock.Entity("darwin", "person", "Charles Darwin",
-                    List.of("C. Darwin"), "", List.of(), List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                    List.of("C. Darwin"), "", List.of(), List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
             var doc1 = minimalDoc(List.of(e1));
             var doc2 = minimalDoc(List.of(e2));
 
@@ -414,13 +414,13 @@ class SeedRestructurePhaseTest {
 
     private static BiomlBlock.Entity entity(String id, String canonical) {
         return new BiomlBlock.Entity(id, "person", canonical, List.of(), "", List.of(),
-                List.of(), List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                List.of(), List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
     }
 
     private static BiomlBlock.Entity entityWithPeriods(String id, String canonical,
                                                         List<BiomlBlock.Period> periods) {
         return new BiomlBlock.Entity(id, "person", canonical, List.of(), "", List.of(),
-                periods, List.of(), List.of(), BiomlBlock.BlockMeta.NONE);
+                periods, List.of(), List.of(), null, BiomlBlock.BlockMeta.NONE);
     }
 
     private static BiomlBlock.Period period(String id, String dateRange) {

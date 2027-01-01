@@ -100,6 +100,7 @@ public class SeedRestructurePhase {
                 List.copyOf(periods),
                 List.copyOf(relationships),
                 List.copyOf(psychBlocks),
+                first.born(),
                 first.meta());
     }
 

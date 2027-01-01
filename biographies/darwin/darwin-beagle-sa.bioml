@@ -10,6 +10,7 @@
   aliases: [Darwin, "C. Darwin", "Charles Darwin"]
   confidence: stated
   source: autobiography
+  born: 1809
 
 @entity robert-waring-darwin
   type: person
