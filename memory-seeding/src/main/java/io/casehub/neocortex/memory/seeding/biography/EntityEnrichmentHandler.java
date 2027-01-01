@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import java.util.stream.Stream;
 
 @ApplicationScoped
@@ -164,7 +165,7 @@ public class EntityEnrichmentHandler implements BiographyHandler {
                 attrs.put(RelationshipAttributeKeys.SOURCE_EVENT_TYPE, "stage-transition");
                 attrs.put("stage-from", t.from());
                 attrs.put("stage-to", t.to());
-                if (t.period() != null) {attrs.put("period", t.period());}
+                if (t.period() != null) {attrs.put(ExperienceAttributeKeys.PERIOD, t.period());}
                 if (t.trigger() != null) {attrs.put("trigger", t.trigger());}
                 attrs.put("provenance", "biographical-import");
 

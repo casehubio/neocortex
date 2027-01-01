@@ -65,7 +65,7 @@ public class DefaultGraduationClassifier implements GraduationClassifier {
         propagateIfPresent(memory, props, FormativeAttributeKeys.CATALOGUE_ENTRY_ID);
         propagateIfPresent(memory, props, FormativeAttributeKeys.SITUATION_TYPES);
         propagateIfPresent(memory, props, FormativeAttributeKeys.SALIENCE_MULTIPLIER);
-        propagateIfPresent(memory, props, FormativeAttributeKeys.DEVELOPMENTAL_PERIOD);
+        propagateIfPresent(memory, props, ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD);
         propagateIfPresent(memory, props, FormativeAttributeKeys.REINFORCEMENT_SCHEDULE);
         return new GraduationResult("formative-experience", ConfidenceOrigin.STATED, props);
     }

@@ -35,7 +35,10 @@ public final class EngramSerializer {
             Map.entry("developmental-period", "developmental_period"),
             Map.entry("situation-types", "situation_types"),
             Map.entry("reflection-level", "reflection_level"),
-            Map.entry("contradicts", "contradicts")
+            Map.entry("contradicts", "contradicts"),
+            Map.entry("narrative-role", "narrative_role"),
+            Map.entry("agency-themes", "agency_themes"),
+            Map.entry("communion-themes", "communion_themes")
     );
 
     private EngramSerializer() {}

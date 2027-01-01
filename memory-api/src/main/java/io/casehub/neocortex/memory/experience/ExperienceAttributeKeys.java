@@ -19,6 +19,20 @@ public final class ExperienceAttributeKeys {
      */
     public static final String RELATED_ENTITIES = "related-entities";
     public static final String MENTIONED_ENTITIES = "mentioned-entities";
+    public static final String PERIOD             = "period";
+    public static final String DEVELOPMENTAL_PERIOD = "developmental-period";
+    public static final String NARRATIVE_ROLE       = "narrative-role";
+    public static final String AGENCY_THEMES        = "agency-themes";
+    public static final String COMMUNION_THEMES     = "communion-themes";
+
+    /**
+     * Strips inline type tag from an entity reference.
+     * {@code "Darwin[person]"} → {@code "Darwin"}, {@code "Bahia"} → {@code "Bahia"}, null → null.
+     */
+    public static String stripEntityType(String inlineTyped) {
+        if (inlineTyped == null) {return null;}
+        return inlineTyped.replaceAll("\\[.*?]", "").trim();
+    }
 
 
     private ExperienceAttributeKeys() {}

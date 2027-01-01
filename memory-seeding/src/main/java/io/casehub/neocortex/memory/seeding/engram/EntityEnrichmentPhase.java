@@ -17,6 +17,7 @@ import io.casehub.platform.api.identity.PrincipalId;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import java.util.Set;
 
 final class EntityEnrichmentPhase {
@@ -256,7 +257,7 @@ final class EntityEnrichmentPhase {
                 if (t.has("from_stage")) attrs.put("stage-from", t.get("from_stage").asText());
                 if (t.has("to_stage")) attrs.put("stage-to", t.get("to_stage").asText());
                 if (t.has("trigger")) attrs.put("stage-trigger", t.get("trigger").asText());
-                if (t.has("period")) attrs.put("period", t.get("period").asText());
+                if (t.has("period")) attrs.put(ExperienceAttributeKeys.PERIOD, t.get("period").asText());
                 String text = String.format("Relationship with %s transitioned from %s to %s",
                         otherAgent,
                         t.path("from_stage").asText("unknown"),

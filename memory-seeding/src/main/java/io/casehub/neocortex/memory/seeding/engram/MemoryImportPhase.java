@@ -93,7 +93,7 @@ final class MemoryImportPhase {
 
         putIfPresent(attrs, mem, "subject", ExperienceAttributeKeys.SUBJECT);
         putIfPresent(attrs, mem, "event_type", "event-type");
-        putIfPresent(attrs, mem, "period", "period");
+        putIfPresent(attrs, mem, "period", ExperienceAttributeKeys.PERIOD);
         putIfPresent(attrs, mem, "source_passage", "source-passage");
         putIfPresent(attrs, mem, "enrichment_version", "enrichment-version");
         putIfPresent(attrs, mem, "extraction_method", "extraction-method");

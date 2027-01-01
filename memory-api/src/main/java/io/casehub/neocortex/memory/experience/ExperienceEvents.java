@@ -70,8 +70,8 @@ public final class ExperienceEvents {
                     attrs.put(FormativeAttributeKeys.REINFORCEMENT_SCHEDULE, f.reinforcementSchedule());
                 }
                 if (f.developmentalPeriod() != null) {
-                    reserved.add(FormativeAttributeKeys.DEVELOPMENTAL_PERIOD);
-                    attrs.put(FormativeAttributeKeys.DEVELOPMENTAL_PERIOD, f.developmentalPeriod());
+                    reserved.add(ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD);
+                    attrs.put(ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD, f.developmentalPeriod());
                 }
             }
         }

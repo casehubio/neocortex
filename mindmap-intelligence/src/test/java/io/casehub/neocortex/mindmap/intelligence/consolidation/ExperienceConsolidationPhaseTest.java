@@ -78,7 +78,7 @@ class ExperienceConsolidationPhaseTest {
         attrs.put(io.casehub.neocortex.memory.experience.FormativeAttributeKeys.SALIENCE_MULTIPLIER, String.valueOf(salience));
         attrs.put(io.casehub.neocortex.memory.experience.FormativeAttributeKeys.CATALOGUE_ENTRY_ID, "test-entry");
         attrs.put(io.casehub.neocortex.memory.experience.FormativeAttributeKeys.SITUATION_TYPES, "formation");
-        attrs.put(io.casehub.neocortex.memory.experience.FormativeAttributeKeys.DEVELOPMENTAL_PERIOD, "childhood");
+        attrs.put(io.casehub.neocortex.memory.experience.ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD, "childhood");
         return memoryStore.store(new MemoryInput(
                 Subject.of("agent", agentId),
                 ExperienceEvents.DOMAIN,

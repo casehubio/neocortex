@@ -14,6 +14,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.util.HashMap;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import java.util.Set;
 
 @ApplicationScoped
@@ -38,7 +39,7 @@ public class LifeEventHandler implements BiographyHandler {
             if (entry.sourceRef() != null) attrs.put("source-ref", entry.sourceRef());
             if (entry.timestamp() != null) attrs.put("timestamp", entry.timestamp());
             if (entry.subject() != null) attrs.put("subject", entry.subject());
-            if (entry.period() != null) attrs.put("period", entry.period());
+            if (entry.period() != null) attrs.put(ExperienceAttributeKeys.PERIOD, entry.period());
 
             storeSubThoughts(entry, attrs);
             storeOccEmotions(entry, attrs);
