@@ -32,13 +32,11 @@ A `MemoryScope` record captures enclosing temporal and entity context and flows 
 
 **MemoryScope fields:**
 - `period` — temporal context (`event.when()` or `period.dateRange()`)
-- `relatedEntities` — plain canonical names from `relates` and `participants`
-- `relatedEntityTypes` — type tags parallel to `relatedEntities` (same order)
-- `mentionedEntities` — all plain canonical entity names in scope
-- `mentionedEntityTypes` — type tags parallel to `mentionedEntities` (same order)
+- `relatedEntities` — inline-typed canonical names from `relates` and `participants`, e.g. `"Darwin[person], Bahia[place]"`
+- `mentionedEntities` — all inline-typed entity names in scope
 - `developmentalPeriod` — derived from date + entity birth year when available
 
-Both name and type lists are populated during scope construction. `applyScope` writes all six attributes from these fields: `period`, `related-entities`, `related-entity-types`, `mentioned-entities`, `mentioned-entity-types`, `developmental-period`.
+`applyScope` writes four attributes: `period`, `related-entities`, `mentioned-entities`, `developmental-period`.
 
 #### 1b. Event-type classification (rule-based, deterministic)
 
@@ -75,11 +73,11 @@ Event-type is the fine-grained classification consumed by consolidation phases (
 
 All entity types (person, place, concept, activity, organisation) are resolved to canonical names.
 
-**Format for `related-entities` and `mentioned-entities`:** Comma-separated plain canonical names, e.g. `"Beagle Voyage, Bahia"`. This preserves the existing parse contract (`csv.split(",")`) that all consolidation consumers rely on: `ExperienceConsolidationPhase.addCommaList()`, `buildMentionCache()`, `relatedEntityEvidence()`, `createStrengthenEdges()`, `ConfidenceCalibrationPhase`, `EdgeInferencePhase`, `QualityInspectionPhase`, and `GenerationPipeline.java:154`.
+**Format for `related-entities` and `mentioned-entities`:** Inline-typed comma-separated names, e.g. `"Beagle Voyage[activity], Bahia[place]"`. Entity name and type are co-located — impossible to desync. The type tag is a prose-rendering instruction: when the engram renders to the LLM brief, `Darwin[person]` becomes contextually appropriate prose like "Charles Darwin (a person)" — the richer the structured data, the more nuanced the prose rendering.
 
-**Type information** is stored in parallel attributes `related-entity-types` and `mentioned-entity-types` — comma-separated type tags in the same order as the entity lists — e.g. `"activity, place"`. Consumers that need entity type filtering (CBR, LLM reasoning) read both attributes. Consumers that need only names continue to work unmodified. The ExperienceAttributeKeys comment "Comma-separated list of related entity names" remains accurate.
+**Parsing contract:** `split(",")` then per-entry `name.replaceAll("\\[.*?\\]", "").trim()` for name, `name.replaceAll(".*\\[|\\]", "")` for type. Seven existing consumers must be updated: `ExperienceConsolidationPhase.addCommaList()`, `buildMentionCache()`, `relatedEntityEvidence()`, `createStrengthenEdges()`, `ConfidenceCalibrationPhase`, `EdgeInferencePhase`, `QualityInspectionPhase`. Pre-release — no backward compatibility constraint.
 
-**Resolution scope:** `event.relates()` + `event.participants()` + `cognitive.holder()` + `theme.relates()` + `theme.manifestsIn()`. Names resolved through `CompileContext.resolveCanonicalName()` (unchanged return type: `String`). Types resolved through a new `CompileContext.resolveEntityType(String entityRef) → String` method that looks up the entity's subgraph type from the entity registry. This keeps name-only callers unmodified.
+**Resolution scope:** `event.relates()` + `event.participants()` + `cognitive.holder()` + `theme.relates()` + `theme.manifestsIn()`. Names resolved through `CompileContext.resolveCanonicalName()`. Types resolved through a new `CompileContext.resolveEntityType(String entityRef) → String` method that looks up the entity's subgraph type from the MindMap node.
 
 **`compileTheme()` entity resolution:** `compileTheme()` builds a MemoryScope from `theme.relates()` and `theme.manifestsIn()`, resolving canonical names and types. The resulting `related-entities` and `mentioned-entities` (and their parallel `*-types`) are applied to the theme REFLECTION memory. Without this step, theme memories have 0% entity coverage despite the spec claiming to resolve "all entity types."
 
@@ -116,8 +114,6 @@ Define canonical attribute keys and engram serializer mappings for McAdams dimen
 | `narrative-role` | String | high-point, low-point, turning-point, wisdom-event, moral-event | Consolidation phase (future) | §4.3 nuclear episodes |
 | `agency-themes` | Pipe-separated | self-mastery, status-victory, achievement, empowerment | Consolidation phase (future) | §4.4 |
 | `communion-themes` | Pipe-separated | love-friendship, dialogue, caring, unity | Consolidation phase (future) | §4.4 |
-| `related-entity-types` | String | Comma-separated type tags parallel to `related-entities` | BioML compiler (this issue) | — |
-| `mentioned-entity-types` | String | Comma-separated type tags parallel to `mentioned-entities` | BioML compiler (this issue) | — |
 
 **Pipe-separated format:** `"self-mastery|achievement"` — each value is a discrete entry. Consumers split on `|`. This avoids comma ambiguity and aligns with CBR `CategoricalList` expectations.
 
@@ -191,10 +187,8 @@ The event above compiles to a participant memory with:
 |---|---|---|
 | `event-type` | `observation` | Rule-based: event participant → observation |
 | `period` | `1832-02-29` | Direct: `event.when()` |
-| `related-entities` | `Beagle Voyage, Bahia` | Plain canonical names from `relates` |
-| `related-entity-types` | `activity, place` | Parallel type tags (same order) |
-| `mentioned-entities` | `Charles Robert Darwin, Beagle Voyage, Bahia` | Participants + relates |
-| `mentioned-entity-types` | `person, activity, place` | Parallel type tags (same order) |
+| `related-entities` | `Beagle Voyage[activity], Bahia[place]` | Inline-typed from `relates` |
+| `mentioned-entities` | `Charles Robert Darwin[person], Beagle Voyage[activity], Bahia[place]` | Participants + relates, inline-typed |
 | `developmental-period` | `early_adulthood (18-30)` | 1832 − 1809 = 23 |
 | `narrative-role` | *(empty — populated by future consolidation)* | |
 | `agency-themes` | *(empty)* | |
@@ -215,9 +209,9 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 | `memory-api/.../FormativeAttributeKeys.java` | Remove DEVELOPMENTAL_PERIOD (promoted to ExperienceAttributeKeys) — update all callers |
 | `generation-pipeline/.../BiomlBlock.java` | Add `born` to Entity record |
 | `generation-pipeline/.../BiomlParser.java` | Parse `born` on entity blocks |
-| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, plain-name entity resolution + parallel type attributes, `resolveEntityType()` on CompileContext, `subjectBornYear` cache on CompileContext, extend `compileTheme()` to apply entity resolution, restructure all memory creation paths |
+| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, inline-typed entity resolution with `resolveEntityType()`, `subjectBornYear` cache on CompileContext, extend `compileTheme()` to apply entity resolution, restructure all memory creation paths. Update 7 consumers of `related-entities` to parse inline-typed format. |
 | `generation-pipeline/.../MemoryScope.java` | New: hierarchical context carrier |
-| `memory-seeding/.../EngramSerializer.java` | Add mappings for NARRATIVE_ROLE → `narrative_role`, AGENCY_THEMES → `agency_themes`, COMMUNION_THEMES → `communion_themes`, RELATED_ENTITY_TYPES → `related_entity_types`, MENTIONED_ENTITY_TYPES → `mentioned_entity_types`. Do NOT add `period` (already mapped at line 30), `developmental-period` (already mapped at line 37), or `situation-types` (already mapped at line 38). |
+| `memory-seeding/.../EngramSerializer.java` | Add mappings for NARRATIVE_ROLE → `narrative_role`, AGENCY_THEMES → `agency_themes`, COMMUNION_THEMES → `communion_themes`. Do NOT add `period` (already mapped at line 30), `developmental-period` (already mapped at line 37), or `situation-types` (already mapped at line 38). |
 | `biographies/darwin/*.bioml` | Add `born: 1809` to darwin entity |
 
 **NOT changed:** `ProsePrompts.java` — authoring prompts stay as-is. McAdams classification is a consolidation responsibility.
