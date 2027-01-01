@@ -32,9 +32,13 @@ A `MemoryScope` record captures enclosing temporal and entity context and flows 
 
 **MemoryScope fields:**
 - `period` — temporal context (`event.when()` or `period.dateRange()`)
-- `relatedEntities` — typed canonical names from `relates` and `participants`
-- `mentionedEntities` — all typed entity names in scope
+- `relatedEntities` — plain canonical names from `relates` and `participants`
+- `relatedEntityTypes` — type tags parallel to `relatedEntities` (same order)
+- `mentionedEntities` — all plain canonical entity names in scope
+- `mentionedEntityTypes` — type tags parallel to `mentionedEntities` (same order)
 - `developmentalPeriod` — derived from date + entity birth year when available
+
+Both name and type lists are populated during scope construction. `applyScope` writes all six attributes from these fields: `period`, `related-entities`, `related-entity-types`, `mentioned-entities`, `mentioned-entity-types`, `developmental-period`.
 
 #### 1b. Event-type classification (rule-based, deterministic)
 
@@ -207,7 +211,7 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 
 | File | Change |
 |---|---|
-| `memory-api/.../ExperienceAttributeKeys.java` | Add DEVELOPMENTAL_PERIOD (promoted from FormativeAttributeKeys), NARRATIVE_ROLE, AGENCY_THEMES, COMMUNION_THEMES, RELATED_ENTITY_TYPES, MENTIONED_ENTITY_TYPES |
+| `memory-api/.../ExperienceAttributeKeys.java` | Add PERIOD, DEVELOPMENTAL_PERIOD (promoted from FormativeAttributeKeys), NARRATIVE_ROLE, AGENCY_THEMES, COMMUNION_THEMES, RELATED_ENTITY_TYPES, MENTIONED_ENTITY_TYPES. Update existing bare `"period"` usages in `EntityEnrichmentHandler.java:167`, `LifeEventHandler.java:41`, `MemoryImportPhase.java:96`, `EntityEnrichmentPhase.java:259` to use the new constant. |
 | `memory-api/.../FormativeAttributeKeys.java` | Remove DEVELOPMENTAL_PERIOD (promoted to ExperienceAttributeKeys) — update all callers |
 | `generation-pipeline/.../BiomlBlock.java` | Add `born` to Entity record |
 | `generation-pipeline/.../BiomlParser.java` | Parse `born` on entity blocks |
@@ -242,9 +246,9 @@ The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `k
 - **Dedicated `@imago` block type** — follow-on if imagoes prove valuable and need richer structure
 - **Updating authoring prompts** — authoring stays focused on content richness
 
-## Open questions
+## Resolved questions
 
-1. **Will `DefaultGraduationClassifier` handle `mood-snapshot` and `reflection` event-type values?** These enter memories whose domain already segregates them. Verify during implementation that no consolidation phase errors on unknown event-type values.
+1. **~~Will `DefaultGraduationClassifier` handle `mood-snapshot` and `reflection` event-type values?~~** No issue. `mood-snapshot` appears on MOOD domain memories; `reflection` appears on REFLECTION domain memories. `DefaultGraduationClassifier` is invoked only by `ExperienceConsolidationPhase.runGraduation()`, which scans `ExperienceEvents.DOMAIN.name()` (experience domain only). These event-type values never reach the classifier. `DriveAdaptationPhase` and `BeliefRevisionPhase` read `event-type` from graduated MindMap nodes, which are produced by `ExperienceConsolidationPhase` — they also only see values that passed through graduation.
 
 ## References
 
