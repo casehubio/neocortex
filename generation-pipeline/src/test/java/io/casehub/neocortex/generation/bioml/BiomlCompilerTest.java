@@ -921,4 +921,195 @@ class BiomlCompilerTest {
                                .findFirst().orElseThrow();
         assertNull(eventMem.attributes().get("developmental-period"));
     }
+
+    @Test
+    void psychFeltClassifiedAsMoodSnapshot() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period p1 (1832 to 1833)
+                                      @event e1
+                                        when: 1832-03
+                                        description: A confrontation.
+                                        @participant test-subject
+                                          role: antagonist
+                                          psych
+                                            felt: anger, disgust
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "mood", null, null, 100, null));
+        var moodMem  = memories.getFirst();
+        assertEquals("mood-snapshot", moodMem.attributes().get("event-type"));
+        assertEquals("1832-03", moodMem.attributes().get("period"));
+    }
+
+    @Test
+    void psychPatternClassifiedAsReflection() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period p1 (1832 to 1833)
+                                      @event e1
+                                        when: 1832-09
+                                        description: Found fossils.
+                                        @participant test-subject
+                                          role: discoverer
+                                          psych
+                                            pattern: discovery then systematic excavation
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        var reflMem = memories.stream()
+                              .filter(m -> "pattern".equals(m.attributes().get("kind")))
+                              .findFirst().orElseThrow();
+        assertEquals("reflection", reflMem.attributes().get("event-type"));
+        assertEquals("1832-09", reflMem.attributes().get("period"));
+    }
+
+    @Test
+    void psychBehavioralClassifiedAsObservation() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period p1 (1832 to 1833)
+                                      @event e1
+                                        when: 1832-03
+                                        description: Collected beetles.
+                                        @participant test-subject
+                                          role: collector
+                                          psych
+                                            behavioral: meticulous specimen labeling
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "experience", null, null, 100, null));
+        var behavMem = memories.stream()
+                               .filter(m -> "behavioral".equals(m.attributes().get("kind")))
+                               .findFirst().orElseThrow();
+        assertEquals("observation", behavMem.attributes().get("event-type"));
+    }
+
+    @Test
+    void entityLevelPsychHasNoPeriod() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                      psych
+                                        felt: curiosity
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "mood", null, null, 100, null));
+        var moodMem  = memories.getFirst();
+        assertEquals("mood-snapshot", moodMem.attributes().get("event-type"));
+        assertNull(moodMem.attributes().get("period"));
+    }
+
+    @Test
+    void cognitiveHasReflectionAndNoPeriod() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @goal test-goal
+                                      content: Establish scientific reputation
+                                      holder: test-subject
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        var goalMem = memories.stream()
+                              .filter(m -> m.attributes().containsKey("cognitive-id"))
+                              .findFirst().orElseThrow();
+        assertEquals("reflection", goalMem.attributes().get("event-type"));
+        assertNull(goalMem.attributes().get("period"));
+        assertTrue(goalMem.attributes().get("related-entities").contains("Test Subject[person]"));
+    }
+
+    @Test
+    void themeHasReflectionAndRelatedEntities() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity darwin
+                                      type: person
+                                      canonical: Charles Darwin
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @theme test-theme
+                                      kind: recurring-pattern
+                                      description: Geographical replacement of species.
+                                      relates: darwin
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        var themeMem = memories.stream()
+                               .filter(m -> "test-theme".equals(m.attributes().get("theme-id")))
+                               .findFirst().orElseThrow();
+        assertEquals("reflection", themeMem.attributes().get("event-type"));
+        assertNull(themeMem.attributes().get("period"));
+        assertTrue(themeMem.attributes().get("related-entities").contains("Charles Darwin[person]"));
+    }
+
+    @Test
+    void cognitiveKindImagoCompiles() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @cognitive the-scientist
+                                      kind: imago
+                                      content: The obsessive collector and systematizer.
+                                      holder: test-subject
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, "reflection", null, null, 100, null));
+        var imagoMem = memories.stream()
+                               .filter(m -> "imago".equals(m.attributes().get("kind")))
+                               .findFirst().orElseThrow();
+        assertEquals("reflection", imagoMem.attributes().get("event-type"));
+        assertEquals("imago", imagoMem.attributes().get("kind"));
+    }
 }

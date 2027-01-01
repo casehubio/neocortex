@@ -126,7 +126,7 @@ public class BiomlCompiler {
         }
 
         for (var psych : entity.psychBlocks()) {
-            storePsychMemories(psych, entity.id(), entity.id(), ctx);
+            storePsychMemories(psych, entity.id(), entity.id(), MemoryScope.empty(), ctx);
         }
 
         for (var period : entity.periods()) {
@@ -155,7 +155,8 @@ public class BiomlCompiler {
             ctx.memoryCount++;
         }
         for (var psych : period.psychBlocks()) {
-            storePsychMemories(psych, subjectId, period.id(), ctx);
+            var periodPsychScope = ctx.buildPeriodScope(period);
+            storePsychMemories(psych, subjectId, period.id(), periodPsychScope, ctx);
         }
         for (var event : period.events()) {
             if (event.meta().supersededBy() != null) {continue;}
@@ -207,7 +208,8 @@ public class BiomlCompiler {
             ctx.memoryCount++;
         }
         for (var psych : period.psychBlocks()) {
-            storePsychMemories(psych, entityRef, period.id(), ctx);
+            var entityPeriodPsychScope = ctx.buildPeriodScope(period);
+            storePsychMemories(psych, entityRef, period.id(), entityPeriodPsychScope, ctx);
         }
         for (var subPeriod : period.subPeriods()) {
             if (subPeriod.meta().supersededBy() != null) {continue;}
@@ -283,7 +285,7 @@ public class BiomlCompiler {
             ctx.memoryCount++;
 
             for (var psych : participant.psychBlocks()) {
-                storePsychMemories(psych, participant.entityRef(), event.id(), ctx);
+                storePsychMemories(psych, participant.entityRef(), event.id(), scope, ctx);
             }
         }
 
@@ -355,6 +357,16 @@ public class BiomlCompiler {
                     .withConfidence(mapConfidence(cognitive.confidence()))
                     .withAttribute("kind", cognitive.kind())
                     .withAttribute("cognitive-id", cognitive.id());
+
+            var cogScope = MemoryScope.empty();
+            if (cognitive.holder() != null) {
+                String holderTyped = ctx.resolveInlineTyped(cognitive.holder());
+                if (holderTyped != null) {
+                    cogScope = cogScope.withEntities(List.of(holderTyped), List.of(holderTyped));
+                }
+            }
+            input = applyScope(input, "reflection", cogScope);
+
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -364,14 +376,38 @@ public class BiomlCompiler {
         if (theme.description() != null && !theme.description().isBlank()) {
             String holderId = ctx.doc.header().subject();
             var subject = Subject.of("entity", holderId);
+
+            var relatedTyped = new ArrayList<String>();
+            var mentionedTyped = new ArrayList<String>();
+            if (theme.relates() != null) {
+                for (String ref : theme.relates()) {
+                    String typed = ctx.resolveInlineTyped(ref);
+                    if (typed != null) {
+                        relatedTyped.add(typed);
+                        mentionedTyped.add(typed);
+                    }
+                }
+            }
+            if (theme.manifestsIn() != null) {
+                for (String ref : theme.manifestsIn()) {
+                    String typed = ctx.resolveInlineTyped(ref);
+                    if (typed != null && !mentionedTyped.contains(typed)) {
+                        mentionedTyped.add(typed);
+                    }
+                }
+            }
+            var themeScope = MemoryScope.empty()
+                    .withEntities(List.copyOf(relatedTyped), List.copyOf(mentionedTyped));
+
             var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId, theme.description())
                     .withAttribute("kind", theme.kind())
                     .withAttribute("theme-id", theme.id());
+            input = applyScope(input, "reflection", themeScope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
         for (var psych : theme.psychBlocks()) {
-            storePsychMemories(psych, ctx.doc.header().subject(), theme.id(), ctx);
+            storePsychMemories(psych, ctx.doc.header().subject(), theme.id(), MemoryScope.empty(), ctx);
         }
     }
 
@@ -449,7 +485,8 @@ public class BiomlCompiler {
     }
 
     private static void storePsychMemories(BiomlBlock.Psych psych,
-                                           String entityRef, String contextId, CompileContext ctx) {
+                                           String entityRef, String contextId,
+                                           MemoryScope scope, CompileContext ctx) {
         var    subject     = Subject.of("entity", entityRef);
         String subjectName = ctx.resolveCanonicalName(entityRef);
         String subjectAttr = subjectName != null ? subjectName : entityRef;
@@ -458,6 +495,7 @@ public class BiomlCompiler {
                                        String.join("; ", psych.felt()))
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId);
+            input = applyScope(input, "mood-snapshot", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -467,6 +505,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "pattern");
+            input = applyScope(input, "reflection", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -476,6 +515,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "mechanism");
+            input = applyScope(input, "reflection", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -485,6 +525,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "behavioral");
+            input = applyScope(input, "observation", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -494,6 +535,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "trigger");
+            input = applyScope(input, "reflection", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }

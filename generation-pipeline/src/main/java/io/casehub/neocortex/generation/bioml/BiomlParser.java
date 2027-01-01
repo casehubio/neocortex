@@ -126,7 +126,7 @@ public class BiomlParser {
                 checkDuplicateBlockId(seenBlockIds, "period", id, line.lineNumber);
                 ctx.next();
                 periods.add(parsePeriod(ctx, line));
-            } else if (line.content.startsWith("@belief ") || line.content.startsWith("@goal ") || line.content.startsWith("@fear ") || line.content.startsWith("@reflection ") || line.content.startsWith("@relationship ")) {
+            } else if (line.content.startsWith("@belief ") || line.content.startsWith("@goal ") || line.content.startsWith("@fear ") || line.content.startsWith("@reflection ") || line.content.startsWith("@relationship ") || line.content.startsWith("@cognitive ")) {
                 String[] parts = line.content.split("\\s+", 2);
                 String   type  = parts[0].substring(1);
                 String   id    = parts.length > 1 ? parts[1] : "";
@@ -454,6 +454,7 @@ public class BiomlParser {
                 String key   = keyOf(line.content);
                 String value = valueOf(line.content);
                 switch (key) {
+                    case "kind" -> kind = value;
                     case "content" -> content = unquote(value);
                     case "holder" -> holder = value;
                     case "confidence" -> confidence = value;
