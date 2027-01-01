@@ -594,7 +594,7 @@ public class QualityInspectionPhase implements ConsolidationPhase {
                 String related = mem.attributes().getOrDefault(ExperienceAttributeKeys.RELATED_ENTITIES, "");
                 if (related.isBlank()) continue;
                 for (String part : related.split(",")) {
-                    String name = part.strip().toLowerCase();
+                    String name = ExperienceAttributeKeys.stripEntityType(part.strip()).toLowerCase();
                     if (!name.isEmpty()) {
                         cache.merge(name, 1, Integer::sum);
                     }

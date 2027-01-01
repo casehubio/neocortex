@@ -207,9 +207,9 @@ public final class ImportQualityGate {
             var related = mem.attributes().get(ExperienceAttributeKeys.RELATED_ENTITIES);
             if (related != null) {
                 for (var entity : related.split(",")) {
-                    entity = entity.trim();
-                    if (!entity.isEmpty()) {
-                        subjectCounts.merge(entity, 1, Integer::sum);
+                    String name = ExperienceAttributeKeys.stripEntityType(entity.trim());
+                    if (!name.isEmpty()) {
+                        subjectCounts.merge(name, 1, Integer::sum);
                     }
                 }
             }

@@ -469,7 +469,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private static void addCommaList(Set<String> target, String csv) {
         if (csv == null || csv.isBlank()) {return;}
         for (String part : csv.split(",")) {
-            String trimmed = part.strip();
+            String trimmed = ExperienceAttributeKeys.stripEntityType(part.strip());
             if (!trimmed.isEmpty()) {target.add(trimmed);}
         }
     }
@@ -528,7 +528,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                     String value = mem.attributes().getOrDefault(key, "");
                     if (value.isBlank()) continue;
                     for (String part : value.split(",")) {
-                        String name = part.strip().toLowerCase(java.util.Locale.ROOT);
+                        String name = ExperienceAttributeKeys.stripEntityType(part.strip()).toLowerCase(java.util.Locale.ROOT);
                         if (!name.isEmpty()) {
                             cache.merge(name, 1, Integer::sum);
                         }
@@ -571,7 +571,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         int totalMentions      = 0;
         int totalRelationships = 0;
         for (String part : csv.split(",")) {
-            String name = part.strip();
+            String name = ExperienceAttributeKeys.stripEntityType(part.strip());
             if (name.isEmpty()) {continue;}
             int m = lookupMentions(name);
             int r = entityRelationshipCount(name, tenantId);

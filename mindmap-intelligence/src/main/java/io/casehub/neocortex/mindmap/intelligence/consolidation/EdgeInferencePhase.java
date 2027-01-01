@@ -344,7 +344,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             Set<String> mentionedIds = new HashSet<>();
             if (nodeNamesLower.contains(subject)) {mentionedIds.add(lowerToId.get(subject));}
             for (String part : relatedRaw.split(",")) {
-                String trimmed = part.strip().toLowerCase();
+                String trimmed = ExperienceAttributeKeys.stripEntityType(part.strip()).toLowerCase();
                 if (nodeNamesLower.contains(trimmed)) {mentionedIds.add(lowerToId.get(trimmed));}
             }
             if (mentionedIds.size() < 2) {continue;}
