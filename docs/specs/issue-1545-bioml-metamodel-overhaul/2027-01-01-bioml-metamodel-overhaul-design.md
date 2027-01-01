@@ -1,103 +1,131 @@
-# BioML Metamodel Overhaul — Design Spec
+# BioML Metamodel Overhaul — Design Spec (R2)
 
 **Issue:** #1545
-**Date:** 2027-01-01
+**Date:** 2027-01-01 (revised after R1 adversarial review)
 **Subsumes:** #1512 (canonical attribute emission)
 
 ## Problem
 
 The BioML compilation path produces memories with zero canonical attributes. The Python extraction pipeline achieves 100% coverage on `event-type`, 70% on `period`, 40% on `related-entities`/`mentioned-entities`. The Java BiomlCompiler emits only mechanical identifiers (`event-id`, `when`, `role`, `where`, `source`). Downstream consolidation and gestation phases that read memory domains, types, and entity relationships operate on unclassified data.
 
-Beyond parity: the BioML metamodel lacks semantic classification axes that the literature shows are valuable for biographical reasoning. Every classification axis pre-computed at authoring time saves the LLM from re-deriving it during gestation. The metamodel is a semantic index — its richness directly determines reasoning quality.
+Beyond parity: the BioML metamodel lacks semantic classification axes that the literature shows are valuable for biographical reasoning. Every classification axis pre-computed at the right pipeline stage saves the LLM from re-deriving it later. The metamodel is a semantic index — its richness directly determines reasoning quality.
+
+## Design Principle: Classify at the Right Stage
+
+The biographical pipeline has distinct stages with different strengths:
+
+| Stage | Strength | Classification role |
+|---|---|---|
+| **Authoring** | Rich psychological content, narrative depth | Produce content. Minimal structural overhead. |
+| **Compilation** | Deterministic, fast, structural | Classify what the document structure already encodes (event-type, period, entities) |
+| **Consolidation/Gestation** | Full context, cross-event sequences, measurable | Classify what requires judgment and context (narrative significance, thematic dimensions, arcs) |
+
+This spec applies that principle: the compiler emits what the structure tells it (Layer 1). The attribute vocabulary is defined for future consolidation phases (Layer 2). Authoring prompts are unchanged — the authoring LLM focuses on psychological richness, not categorical tagging.
 
 ## Solution
 
-Three layers of enrichment:
+### Layer 1: Compiler enrichment (this issue)
 
-### Layer 1: Hierarchical context carrier (compiler restructure)
+#### 1a. Hierarchical context carrier — MemoryScope
 
-Introduce a `MemoryScope` record that captures the enclosing temporal and entity context and flows down the BioML compilation hierarchy (period → event → participant → psych). Each compilation method builds a scope from its context and passes it to children.
+A `MemoryScope` record captures enclosing temporal and entity context and flows down the compilation hierarchy (period → event → participant → psych). Each compilation method builds a scope from its context and passes it to children.
 
 **MemoryScope fields:**
 - `period` — temporal context (`event.when()` or `period.dateRange()`)
-- `relatedEntities` — canonical names of entities in `relates` and `participants`
-- `mentionedEntities` — all entity names in scope
-- `developmentalPeriod` — derived from date + `Header.born` when available
+- `relatedEntities` — typed canonical names from `relates` and `participants`
+- `mentionedEntities` — all typed entity names in scope
+- `developmentalPeriod` — derived from date + entity birth year when available
 
-**Event-type classification (rule-based, deterministic):**
+#### 1b. Event-type classification (rule-based, deterministic)
 
-| Memory source | Event-type | Rationale (McAdams/Conway) |
-|---|---|---|
-| `compileEvent` participant/no-participant | `observation` | Conway event-specific knowledge |
-| psych `felt` | `mood-snapshot` | Direct emotional state |
-| psych `patterns`/`mechanisms`/`triggers` | `reflection` | McAdams autobiographical reasoning |
-| psych `behavioral` | `observation` | Observable behavior |
-| `compileCognitive` | `reflection` | McAdams Level 2 characteristic adaptation |
-| `compileTheme` | `reflection` | McAdams Level 3 narrative theme |
-| `compilePeriod`/`compilePeriodMemories` | `observation` | Conway general event description |
+Event-type is the fine-grained classification consumed by consolidation phases (`ExperienceConsolidationPhase.graduatedNode()`, `DriveAdaptationPhase`, `BeliefRevisionPhase`, `CbrCachingSituationDecorator`). It is distinct from `MemoryDomain` — domain is the coarse routing bucket; event-type is the semantic classifier within that bucket.
 
-**Period semantics by content type:**
+| Memory source | Event-type | Domain | Rationale |
+|---|---|---|---|
+| `compileEvent` participant/no-participant | `observation` | EXPERIENCE | Conway event-specific knowledge |
+| psych `felt` | `mood-snapshot` | MOOD | Direct emotional state at a moment |
+| psych `patterns`/`mechanisms`/`triggers` | `reflection` | REFLECTION | McAdams autobiographical reasoning |
+| psych `behavioral` | `observation` | EXPERIENCE | Observable behavior |
+| `compileCognitive` | `reflection` | REFLECTION/RELATIONSHIP | McAdams Level 2 characteristic adaptation |
+| `compileTheme` | `reflection` | REFLECTION | McAdams Level 3 narrative theme |
+| `compilePeriod`/`compilePeriodMemories` | `observation` | EXPERIENCE | Conway general event description |
+
+**New event-type values:** `mood-snapshot` and `reflection` are new. Memories with these values already route to MOOD and REFLECTION domains respectively, which consolidation handles separately. Consolidation phases that switch on event-type should treat unknown values gracefully — verify during implementation that `DefaultGraduationClassifier` doesn't error on these values.
+
+**Existing value alignment:** The Python pipeline uses `formative-experience`. The Java consolidation code uses `formative`. Standardise on `formative-experience` — update existing test fixtures and the graduation classifier to use the hyphenated form.
+
+#### 1c. Period semantics by content type
 
 | Content type | Period attribute | Rationale |
 |---|---|---|
 | Events | `event.when()` | The happening has a date |
 | Period descriptions | `period.dateRange()` | The span has dates |
 | Psych blocks | Inherited from enclosing event/period | The observation is about a dated happening |
-| Cognitives (goals/beliefs/fears) | Empty | Stances have temporal *scope*, not temporal *moment* (McAdams Level 2) |
-| Themes | Empty | Cross-cutting narrative patterns (McAdams Level 3 themes) |
+| Psych blocks on entities (no period) | Empty | No temporal context available |
+| Cognitives | Empty | Stances have temporal *scope*, not *moment* (McAdams Level 2) |
+| Themes | Empty | Cross-cutting narrative patterns |
 
-**Entity resolution:** All entity types (person, place, concept, activity, organisation) are resolved to canonical names for `related-entities` and `mentioned-entities`. The mindmap has 357 nodes across 8 subgraph types; resolving only people would lose 60% of entity relationships.
+**Condition for cognitive.periods:** If a future issue compiles `cognitive.periods()`, events within those periods DO have temporal moments and inherit period normally. The datelessness rule applies to the cognitive node itself, not to events nested within it.
 
-### Layer 2: McAdams narrative classification (format + authoring enrichment)
+#### 1d. Typed entity resolution
 
-Four new optional fields on `@event` blocks, grounded in McAdams' narrative identity model:
+All entity types (person, place, concept, activity, organisation) are resolved to canonical names with type tags for `related-entities` and `mentioned-entities`.
 
-**`narrative-role`** — episode significance, orthogonal to event-type:
+**Format:** `"Charles Darwin[person], Bahia[place], Uniformitarianism[concept]"`
 
-| Value | McAdams source | Definition |
-|---|---|---|
-| `high-point` | Nuclear episode | Most wonderful, uplifting moment |
-| `low-point` | Nuclear episode | Most distressing, devastating moment |
-| `turning-point` | Nuclear episode | Fundamental identity/worldview shift |
-| `wisdom-event` | Nuclear episode | Displayed profound judgment |
-| `moral-event` | Nuclear episode | Ethical dilemma or spiritual awakening |
-| `formative-experience` | Nuclear episode + developmental | Shaped personality, coping, worldview |
+**Rationale:** Typed references preserve both the entity relationship and the type information. Downstream consumers benefit:
+- CBR Jaccard similarity can weight person matches higher than place matches
+- LLM reasoning can filter by entity type ("what people were involved?")
+- Type tags are regular and easy to strip if not needed
 
-**`agency-themes`** — comma-separated, scored per episode:
+**Resolution scope:** `event.relates()` + `event.participants()` + `cognitive.holder()` + `theme.relates()` + `theme.manifestsIn()`. All resolved through `CompileContext.resolveCanonicalName()`, extended to return the entity's subgraph type alongside the name.
 
-| Sub-theme | Definition |
-|---|---|
-| `self-mastery` | Striving to master or gain control over the self |
-| `status-victory` | Attaining heightened status, recognition, or triumph |
-| `achievement` | Accomplishing tasks, taking on responsibility |
-| `empowerment` | Being enlarged or made stronger by the event |
+#### 1e. Birth year on entity, developmental-period derivation
 
-**`communion-themes`** — comma-separated, scored per episode:
+Birth year is a biographical fact about the subject entity, stored as a MindMap node property during `compileEntity`. The BioML format adds an optional `born` field to `@entity` blocks:
 
-| Sub-theme | Definition |
-|---|---|
-| `love-friendship` | Experiencing love, friendship, intimate connection |
-| `dialogue` | Reciprocal, non-instrumental interpersonal communication |
-| `caring` | Providing or receiving care, assistance, nurturance |
-| `unity` | Sense of community, belonging, being part of something larger |
+```
+@entity charles-darwin
+  type: person
+  canonical: Charles Robert Darwin
+  born: 1809
+```
 
-**`narrative-arc`** — valence trajectory of the event:
+During event/period compilation, developmental-period is derived by:
+1. Look up subject entity's node in MindMap
+2. Read `born` property
+3. Parse year from `event.when()` or `period.dateRange()`
+4. Compute age = year - born
+5. Map: 0-12 → `childhood (0-12)`, 13-17 → `adolescence (13-17)`, 18-30 → `early_adulthood (18-30)`, 30+ → `adulthood (30+)`
 
-| Value | Definition |
-|---|---|
-| `redemption` | Negative state → positive outcome |
-| `contamination` | Positive state → overwhelmingly negative outcome |
-| `stability` | No valence shift |
+Returns null when born is unavailable or date is unparseable.
 
-These fields are populated by LLM classification during BioML authoring (not compilation). The compiler passes them through as memory attributes. The EngramSerializer maps them to engram JSON.
+### Layer 2: Attribute vocabulary definition (this issue — vocabulary only, no population)
 
-### Layer 3: Cognitive kind vocabulary expansion
+Define canonical attribute keys and engram serializer mappings for McAdams dimensions. These attributes exist in the vocabulary but are NOT populated by the compiler or authoring prompts. They are targets for a future McAdams classification consolidation phase.
 
-Two new `kind` values for `@cognitive` blocks (no format change — `kind` is already free-form):
+**Attribute keys added to ExperienceAttributeKeys:**
 
-**`imago`** — An idealized self-personification. Not a trait, not a role — a narrative character the subject uses to represent an aspect of themselves. "The scientist", "the caretaker", "the survivor." McAdams argues adults integrate divergent social roles into imagoes in early adulthood.
+| Key | Type | Values | Populated by | McAdams source |
+|---|---|---|---|---|
+| `narrative-role` | String | high-point, low-point, turning-point, wisdom-event, moral-event | Consolidation phase (future) | §4.3 nuclear episodes |
+| `agency-themes` | Pipe-separated | self-mastery, status-victory, achievement, empowerment | Consolidation phase (future) | §4.4 |
+| `communion-themes` | Pipe-separated | love-friendship, dialogue, caring, unity | Consolidation phase (future) | §4.4 |
+| `narrative-arc` | String | redemption, contamination | Consolidation phase (future) — applied at period level | §4.5 |
 
-**`generativity-script`** — An imagined future arc of contribution. Richer than `@goal` — it's an anticipated narrative chapter, not a single objective. How the subject plans to give back, leave a legacy, or contribute to the next generation.
+**Pipe-separated format:** `"self-mastery|achievement"` — each value is a discrete entry. Consumers split on `|`. This avoids comma ambiguity and aligns with CBR `CategoricalList` expectations.
+
+**Narrative-arc is period-level, not event-level.** McAdams defines redemption/contamination as narrative sequences spanning multiple events. The consolidation phase observes event sequences within a period and classifies the period's arc. Per-event arc classification produces false positives (a single event with a positive outcome isn't redemption — redemption requires prior suffering context).
+
+### Layer 3: Cognitive kind vocabulary (this issue)
+
+Two new `kind` values for `@cognitive` blocks:
+
+**`imago`** — An idealized self-personification. "The scientist", "the caretaker", "the survivor." Not a trait, not a propositional belief — a narrative self-character. McAdams argues adults integrate divergent social roles into imagoes in early adulthood.
+
+**`generativity-script`** — An imagined future arc of contribution. Richer than `@goal` — an anticipated narrative chapter, not a single objective.
+
+**Known limitation:** The `@cognitive` record (kind, content, holder, confidence) can't capture imago-specific structure (archetype, traits, activation contexts). Free-form `content` is sufficient for initial use. If imagoes prove valuable and need richer structure, a dedicated `@imago` block type with dedicated fields is the right evolution — file as follow-on.
 
 ### Format example
 
@@ -106,18 +134,26 @@ Two new `kind` values for `@cognitive` blocks (no format change — `kind` is al
   version: 0.4
   subject: charles-darwin
   subject-name: Charles Robert Darwin
-  born: 1809
   sources: Autobiography, Beagle Diary
+
+@entity charles-darwin
+  type: person
+  canonical: Charles Robert Darwin
+  born: 1809
+
+@entity bahia
+  type: place
+  canonical: Bahia
+
+@entity beagle-voyage
+  type: activity
+  canonical: Beagle Voyage
 
 @period beagle-south-america (1832-02 to 1835-10)
   @event bahia-first-tropical-landfall
     when: 1832-02-29
     where: bahia-brazil
-    narrative-role: high-point
-    agency-themes: empowerment
-    communion-themes: unity
-    narrative-arc: redemption
-    relates: beagle-voyage, alexander-von-humboldt
+    relates: beagle-voyage, bahia
     description: Darwin's first encounter with a tropical forest.
     @participant charles-darwin
       role: naturalist
@@ -135,56 +171,45 @@ Two new `kind` values for `@cognitive` blocks (no format change — `kind` is al
 @cognitive darwin-the-collector
   kind: imago
   content: "The obsessive collector — beetles in childhood, fossils and
-    specimens during the Beagle, facts for twenty years before publishing.
-    Comprehensive accumulation as both method and identity."
+    specimens during the Beagle, facts for twenty years before publishing."
   holder: charles-darwin
 ```
 
 ### Compilation output
 
-The event above compiles to a memory with:
+The event above compiles to a participant memory with:
 
 | Attribute | Value | Source |
 |---|---|---|
 | `event-type` | `observation` | Rule-based: event participant → observation |
 | `period` | `1832-02-29` | Direct: `event.when()` |
-| `related-entities` | `Beagle Voyage, Alexander von Humboldt` | Resolved from `relates` |
-| `mentioned-entities` | `Charles Robert Darwin, Beagle Voyage, Alexander von Humboldt` | Participants + relates |
+| `related-entities` | `Beagle Voyage[activity], Bahia[place]` | Typed resolution from `relates` |
+| `mentioned-entities` | `Charles Robert Darwin[person], Beagle Voyage[activity], Bahia[place]` | Participants + relates |
 | `developmental-period` | `early_adulthood (18-30)` | 1832 − 1809 = 23 |
-| `narrative-role` | `high-point` | Passthrough from event field |
-| `agency-themes` | `empowerment` | Passthrough from event field |
-| `communion-themes` | `unity` | Passthrough from event field |
-| `narrative-arc` | `redemption` | Passthrough from event field |
+| `narrative-role` | *(empty — populated by future consolidation)* | |
+| `agency-themes` | *(empty)* | |
 
-The psych `felt` block compiles to a separate mood-domain memory with:
-- `event-type: mood-snapshot`
-- `period: 1832-02-29` (inherited from enclosing event)
+The psych `felt` block → separate MOOD memory: `event-type: mood-snapshot`, `period: 1832-02-29` (inherited)
 
-The psych `pattern` block compiles to a reflection-domain memory with:
-- `event-type: reflection`
-- `period: 1832-02-29` (inherited)
+The psych `pattern` block → REFLECTION memory: `event-type: reflection`, `period: 1832-02-29` (inherited)
 
-The `@goal` compiles to a reflection-domain memory with:
-- `event-type: reflection`
-- `period:` (empty — stance, not happening)
+The `@goal` → REFLECTION memory: `event-type: reflection`, `period:` (empty — stance)
 
-The `@cognitive kind: imago` compiles to a reflection-domain memory with:
-- `event-type: reflection`
-- `period:` (empty)
-- `kind: imago`
+The `@cognitive kind: imago` → REFLECTION memory: `event-type: reflection`, `kind: imago`
 
 ## Files changed
 
 | File | Change |
 |---|---|
 | `memory-api/.../ExperienceAttributeKeys.java` | Add PERIOD, DEVELOPMENTAL_PERIOD, SITUATION_TYPES, NARRATIVE_ROLE, AGENCY_THEMES, COMMUNION_THEMES, NARRATIVE_ARC |
-| `generation-pipeline/.../BiomlBlock.java` | Add narrativeRole, agencyThemes, communionThemes, narrativeArc to Event record |
-| `generation-pipeline/.../BiomlDocument.java` | Add born to Header record |
-| `generation-pipeline/.../BiomlParser.java` | Parse born, narrative-role, agency-themes, communion-themes, narrative-arc |
-| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, restructure all memory creation paths |
+| `generation-pipeline/.../BiomlBlock.java` | Add `born` to Entity record |
+| `generation-pipeline/.../BiomlParser.java` | Parse `born` on entity blocks |
+| `generation-pipeline/.../BiomlCompiler.java` | Add MemoryScope, applyScope, typed entity resolution, restructure all memory creation paths |
 | `generation-pipeline/.../MemoryScope.java` | New: hierarchical context carrier |
-| `generation-pipeline/...orchestrator/ProsePrompts.java` | Add McAdams classification instructions to EVENT_SYSTEM; add imago/generativity-script to cognitive prompts |
-| `memory-seeding/.../EngramSerializer.java` | Add mappings for new attribute keys |
+| `memory-seeding/.../EngramSerializer.java` | Add mappings for all new attribute keys |
+| `biographies/darwin/*.bioml` | Add `born: 1809` to darwin entity |
+
+**NOT changed:** `ProsePrompts.java` — authoring prompts stay as-is. McAdams classification is a consolidation responsibility.
 
 ## Success criteria
 
@@ -192,40 +217,41 @@ The `@cognitive kind: imago` compiles to a reflection-domain memory with:
 |---|---|
 | `event-type` coverage | ≥90% of memories |
 | `period` coverage | ≥70% of happening memories (events + periods) |
-| `related-entities` coverage | ≥30% of memories with relates data |
-| `mentioned-entities` coverage | ≥30% of memories with participant data |
+| `related-entities` coverage (typed) | ≥30% of memories with relates data |
+| `mentioned-entities` coverage (typed) | ≥30% of memories with participant data |
+| `developmental-period` present | Where birth year is known and date is parseable |
+| McAdams vocabulary keys | Defined in ExperienceAttributeKeys + EngramSerializer |
+| Existing consolidation phases | Handle new event-type values gracefully |
 | All existing tests | Pass |
-| Full build | Green |
-
-McAdams fields (narrative-role, agency/communion, narrative-arc) are author-populated — they will be empty on existing Darwin BioML until re-authored. Coverage of these fields is not a gate for this issue; the gate is that they flow through the pipeline when present.
 
 ## What this does NOT include
 
-- **Compiling `cognitive.periods()`** — cognitives can contain sub-periods but `compileCognitive` ignores them. Separate issue; additive capability.
-- **Causal edge types** (causes, enables, prevents) — MindMap edge vocabulary change, separate issue.
-- **Confidence trajectory on stances** — runtime evolution, not biographical compilation.
-- **Prospective indexing** — retrieval enhancement, separate issue.
-- **Autobiographical reasoning level** — consolidation maturity classifier, separate issue.
-- **Narrative coherence metric** — quality metric, separate issue.
+- **Populating McAdams attributes** — vocabulary defined, population is a consolidation phase (follow-on issue)
+- **Compiling `cognitive.periods()`** — separate issue; additive capability
+- **Causal edge types** (causes, enables, prevents) — MindMap edge vocabulary, separate issue
+- **Confidence trajectory on stances** — runtime evolution, not compilation
+- **Prospective indexing** — retrieval enhancement, separate issue
+- **Dedicated `@imago` block type** — follow-on if imagoes prove valuable and need richer structure
+- **Updating authoring prompts** — authoring stays focused on content richness
 
 ## Open questions
 
-1. **Will LLMs classify McAdams dimensions reliably?** Agency/communion achieves ~0.80 inter-rater reliability with trained human coders. LLM reliability is unknown. This is an empirical question answered by re-running the authoring pipeline and measuring classification consistency.
+1. **Will `DefaultGraduationClassifier` handle `mood-snapshot` and `reflection` event-type values?** These enter memories whose domain already segregates them. Verify during implementation that no consolidation phase errors on unknown event-type values.
 
-2. **Is per-event narrative-arc correct, or should it be per-sequence?** McAdams codes redemption/contamination across an entire life story episode, which may span multiple events. Per-event is simpler and sufficient for indexing; per-sequence can be derived by aggregating. But if per-event proves too granular, this may need revision.
+2. **Should `formative` be renamed to `formative-experience` globally?** The Python pipeline uses `formative-experience`. The Java code uses `formative`. Standardising avoids the engram comparison gap. This is a small rename but touches test fixtures and graduation scorer code.
 
-3. **Should `formative-experience` be in both `event-type` and `narrative-role`?** It currently appears in both taxonomies. In `event-type` it means "the Python extraction classified this as formative." In `narrative-role` it means "the author classified this as shaping personality." They're different signals from different sources, so keeping both is intentional — but it may confuse consumers.
+3. **Typed entity ref format: `Name[type]` vs `type:Name` vs separate attributes?** `Name[type]` is human-readable and grep-friendly. `type:Name` is more conventional for prefixed formats. Separate `related-persons`, `related-places` proliferates attributes. Current recommendation: `Name[type]` — easy to parse, easy to strip.
 
 ## References
 
-- Conway, M.A., Pleydell-Pearce, C.W. (2000). The construction of autobiographical memories in the self-memory system. *Psychological Review*, 107(2), 261-288.
+- Conway, M.A., Pleydell-Pearce, C.W. (2000). Autobiographical memories in the self-memory system. *Psychological Review*, 107(2), 261-288.
 - McAdams, D.P. (1993). *The Stories We Live By*. Guilford Press.
 - McAdams, D.P. (2001). The psychology of life stories. *Review of General Psychology*, 5(2), 100-122.
 - McAdams, D.P. (2006). *The Redemptive Self*. Oxford University Press.
 - `docs/research/2027-01-01-bioml-metamodel-literature.md` — full literature survey
 - `docs/specs/issue-1391-bioml/2026-12-15-bioml-design.md` — original BioML format spec
-- `generation-pipeline/.../BiomlCompiler.java` — current compiler (all memory creation paths)
-- `generation-pipeline/.../BiomlBlock.java` — current block type definitions
-- `generation-pipeline/...orchestrator/ProsePrompts.java` — current authoring prompts
-- `memory-api/.../ExperienceAttributeKeys.java` — existing attribute key constants
-- `memory-seeding/.../EngramSerializer.java:29-35` — existing attribute-to-JSON mappings
+- R1 adversarial review — 11 issues, key findings: authoring-vs-consolidation, born-on-entity, typed entity refs, narrative-arc sequence semantics, formative duplication
+- `generation-pipeline/.../BiomlCompiler.java` — current compiler
+- `memory-api/.../ExperienceAttributeKeys.java` — existing attribute keys
+- `memory-seeding/.../EngramSerializer.java:29-35` — attribute-to-JSON mappings
+- `ExperienceConsolidationPhase.graduatedNode()` — existing event-type consumer
