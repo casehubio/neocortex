@@ -1,0 +1,30 @@
+{
+  "nodes": {
+    "total": 300,
+    "person": 100,
+    "concept": 40,
+    "place": 40,
+    "activity": 20,
+    "goal": 5,
+    "project": 10,
+    "organisation": 5
+  },
+  "edges": {
+    "total": 300
+  },
+  "memories": {
+    "total": 300,
+    "experience": 50,
+    "mood": 50,
+    "reflection": 150
+  },
+  "personality": {
+    "requireDisposition": true,
+    "requireFrameworks": true
+  },
+  "parity": {
+    "nodes": 100,
+    "memories": 70,
+    "edges": 50
+  }
+}

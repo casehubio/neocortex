@@ -117,3 +117,4 @@
 | [2026-12-31-mdp04-chosen-and-then-what.md](2026-12-31-mdp04-chosen-and-then-what.md) | 2026-12-31 | What a way of coping does once chosen — looking away was shown as looking, giving up a goal changed nothing, and 34 passing tests had not asked |
 | [2026-12-31-mdp01-the-pipeline-knows-itself.md](2026-12-31-mdp01-the-pipeline-knows-itself.md) | 2026-12-31 | Pipeline config hierarchy with engram recording — healing the factory/CDI divergence |
 | [2026-12-31-mdp02-edge-normalization-convergence.md](2026-12-31-mdp02-edge-normalization-convergence.md) | 2026-12-31 | EdgeNormalizationPhase (5 operations, Python parity) and adaptive convergence termination via structuralMutations |
+| [2027-01-01-mdp01-the-gate-that-let-everything-through.md](2027-01-01-mdp01-the-gate-that-let-everything-through.md) | 2027-01-01 | Graduation scorer exempted all biographical memories — fixed with related-entity corroboration and automated engram parity testing |
