@@ -104,6 +104,9 @@ public class BiomlCompiler {
             if (!entity.aliases().isEmpty()) {
                 nodeInput = nodeInput.withProperty("aliases", String.join(", ", entity.aliases()));
             }
+            if (entity.born() != null) {
+                nodeInput = nodeInput.withProperty("born", String.valueOf(entity.born()));
+            }
 
             nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
             ctx.nodeCount++;
@@ -111,6 +114,12 @@ public class BiomlCompiler {
 
         ctx.entityNodeIds.put(entity.id(), nodeId);
         ctx.canonicalNames.put(entity.id(), entity.canonical());
+        if (entity.type() != null && !entity.type().isEmpty()) {
+            ctx.entityTypes.put(entity.id(), entity.type());
+        }
+        if (entity.born() != null && entity.id().equals(ctx.doc.header().subject())) {
+            ctx.subjectBornYear = entity.born();
+        }
 
         for (String alias : entity.aliases()) {
             ctx.mindMap.addAlias(nodeId, alias, ctx.tenantId);
@@ -140,6 +149,8 @@ public class BiomlCompiler {
             var input = MemoryInput.of(subject, EXPERIENCE, ctx.tenantId, period.description())
                     .withAttribute("period-id", period.id())
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
+            var periodScope = ctx.buildPeriodScope(period);
+            input = applyScope(input, "observation", periodScope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -190,6 +201,8 @@ public class BiomlCompiler {
                     .withAttribute(ExperienceAttributeKeys.SUBJECT, entityName != null ? entityName : entityRef)
                     .withAttribute("period-id", period.id())
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
+            var periodScope = ctx.buildPeriodScope(period);
+            input = applyScope(input, "observation", periodScope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -213,6 +226,7 @@ public class BiomlCompiler {
 
     private static void compileEvent(BiomlBlock.Event event, CompileContext ctx) {
         String subjectId = ctx.doc.header().subject();
+        var scope = ctx.buildEventScope(event);
 
         for (var participant : event.participants()) {
             var sb = new StringBuilder();
@@ -264,6 +278,7 @@ public class BiomlCompiler {
                 input = input.withPad(p, a, d);
             }
 
+            input = applyScope(input, "observation", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
 
@@ -283,6 +298,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectName != null ? subjectName : subjectId)
                                    .withAttribute("event-id", event.id())
                                    .withAttribute("when", event.when());
+            input = applyScope(input, "observation", scope);
             ctx.memory.store(input);
             ctx.memoryCount++;
         }
@@ -566,6 +582,27 @@ public class BiomlCompiler {
         };
     }
 
+
+    private static MemoryInput applyScope(MemoryInput input, String eventType, MemoryScope scope) {
+        input = input.withAttribute(ExperienceAttributeKeys.EVENT_TYPE, eventType);
+        if (scope.period() != null && !scope.period().isBlank()) {
+            input = input.withAttribute("period", scope.period());
+        }
+        if (!scope.relatedEntities().isEmpty()) {
+            input = input.withAttribute(ExperienceAttributeKeys.RELATED_ENTITIES,
+                                        String.join(", ", scope.relatedEntities()));
+        }
+        if (!scope.mentionedEntities().isEmpty()) {
+            input = input.withAttribute(ExperienceAttributeKeys.MENTIONED_ENTITIES,
+                                        String.join(", ", scope.mentionedEntities()));
+        }
+        if (scope.developmentalPeriod() != null) {
+            input = input.withAttribute("developmental-period",
+                                        scope.developmentalPeriod());
+        }
+        return input;
+    }
+
     private static class CompileContext {
         final BiomlDocument             doc;
         final MindMapStore              mindMap;
@@ -579,7 +616,8 @@ public class BiomlCompiler {
         int edgeCount;
         int memoryCount;
         final Map<String, String> canonicalNames = new LinkedHashMap<>();
-
+        final Map<String, String> entityTypes    = new LinkedHashMap<>();
+        Integer subjectBornYear;
 
         CompileContext(BiomlDocument doc, MindMapStore mindMap,
                        CaseMemoryStore memory, String tenantId,
@@ -610,5 +648,62 @@ public class BiomlCompiler {
             return node.name();
         }
 
+        String resolveEntityType(String entityRef) {
+            return entityTypes.get(entityRef);
+        }
+
+        String resolveInlineTyped(String entityRef) {
+            String name = resolveCanonicalName(entityRef);
+            if (name == null) {return null;}
+            String type = resolveEntityType(entityRef);
+            if (type == null) {return name;}
+            return name + "[" + type + "]";
+        }
+
+        List<String> resolveInlineTypedList(List<String> refs) {
+            if (refs == null || refs.isEmpty()) {return List.of();}
+            var names = new ArrayList<String>();
+            for (String ref : refs) {
+                String typed = resolveInlineTyped(ref);
+                if (typed != null) {names.add(typed);}
+            }
+            return List.copyOf(names);
+        }
+
+        MemoryScope buildEventScope(BiomlBlock.Event event) {
+            var relatedTyped   = resolveInlineTypedList(event.relates());
+            var mentionedTyped = new ArrayList<>(relatedTyped);
+            for (var p : event.participants()) {
+                String typed = resolveInlineTyped(p.entityRef());
+                if (typed != null && !mentionedTyped.contains(typed)) {
+                    mentionedTyped.add(typed);
+                }
+            }
+            String dp = deriveDevelopmentalPeriod(event.when());
+            return new MemoryScope(event.when(), relatedTyped, List.copyOf(mentionedTyped), dp);
+        }
+
+        MemoryScope buildPeriodScope(BiomlBlock.Period period) {
+            String dp = deriveDevelopmentalPeriod(period.dateRange());
+            return new MemoryScope(period.dateRange(), List.of(), List.of(), dp);
+        }
+
+        String deriveDevelopmentalPeriod(String dateStr) {
+            if (dateStr == null || dateStr.isBlank()) {return null;}
+            if (subjectBornYear == null) {return null;}
+            try {
+                String yearPart = dateStr.replaceAll("[^0-9].*", "");
+                if (yearPart.length() < 4) {return null;}
+                int year = Integer.parseInt(yearPart.substring(0, 4));
+                int age  = year - subjectBornYear;
+                if (age < 0) {return null;}
+                if (age <= 12) {return "childhood (0-12)";}
+                if (age <= 17) {return "adolescence (13-17)";}
+                if (age <= 30) {return "early_adulthood (18-30)";}
+                return "adulthood (30+)";
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
     }
 }

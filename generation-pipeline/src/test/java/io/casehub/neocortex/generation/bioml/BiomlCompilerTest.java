@@ -801,4 +801,124 @@ class BiomlCompilerTest {
         assertEquals(0.8, stances.getFirst().pleasure(), 0.001, "PAD should be updated");
     }
 
+
+    @Test
+    void eventParticipantMemoryHasCanonicalAttributes() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                      born: 1809
+                                    
+                                    @entity beagle-voyage
+                                      type: activity
+                                      canonical: Beagle Voyage
+                                    
+                                    @entity bahia
+                                      type: place
+                                      canonical: Bahia
+                                    
+                                    @period test-period (1832-02 to 1832-06)
+                                      @event test-event
+                                        when: 1832-02-29
+                                        where: bahia
+                                        relates: beagle-voyage, bahia
+                                        description: First tropical landfall near Bahia.
+                                        @participant test-subject
+                                          role: naturalist
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
+        var eventMem = memories.stream()
+                               .filter(m -> "test-event".equals(m.attributes().get("event-id")))
+                               .findFirst().orElseThrow();
+        assertEquals("observation", eventMem.attributes().get("event-type"));
+        assertEquals("1832-02-29", eventMem.attributes().get("period"));
+        assertTrue(eventMem.attributes().get("related-entities").contains("Beagle Voyage[activity]"));
+        assertTrue(eventMem.attributes().get("related-entities").contains("Bahia[place]"));
+        assertTrue(eventMem.attributes().get("mentioned-entities").contains("Test Subject[person]"));
+        assertEquals("early_adulthood (18-30)", eventMem.attributes().get("developmental-period"));
+    }
+
+    @Test
+    void noParticipantEventHasCanonicalAttributes() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period p1 (1832 to 1833)
+                                      @event e1
+                                        when: 1832-03
+                                        description: A geological observation.
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
+        var eventMem = memories.stream()
+                               .filter(m -> "e1".equals(m.attributes().get("event-id")))
+                               .findFirst().orElseThrow();
+        assertEquals("observation", eventMem.attributes().get("event-type"));
+        assertEquals("1832-03", eventMem.attributes().get("period"));
+    }
+
+    @Test
+    void periodDescriptionHasCanonicalAttributes() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period beagle (1832-02 to 1835-10)
+                                      description: The transformative voyage years.
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
+        var periodMem = memories.stream()
+                                .filter(m -> m.attributes().containsKey("period-id"))
+                                .findFirst().orElseThrow();
+        assertEquals("observation", periodMem.attributes().get("event-type"));
+        assertEquals("1832-02 to 1835-10", periodMem.attributes().get("period"));
+    }
+
+    @Test
+    void noBornYearMeansNoDevelopmentalPeriod() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @period p1 (1832 to 1833)
+                                      @event e1
+                                        when: 1832-03
+                                        description: A discovery.
+                                        @participant test-subject
+                                          role: observer
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+        var memories = memory.scan(new MemoryScanRequest(TENANT, null, null, null, 100, null));
+        var eventMem = memories.stream()
+                               .filter(m -> "e1".equals(m.attributes().get("event-id")))
+                               .findFirst().orElseThrow();
+        assertNull(eventMem.attributes().get("developmental-period"));
+    }
 }
