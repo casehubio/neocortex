@@ -111,6 +111,9 @@ public class BiomlCompiler {
             if (entity.born() != null) {
                 nodeInput = nodeInput.withProperty("born", String.valueOf(entity.born()));
             }
+            if (!entity.sources().isEmpty()) {
+                nodeInput = nodeInput.withProperty("source-passages", String.join(",", entity.sources()));
+            }
 
             nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
             ctx.nodeCount++;
@@ -353,6 +356,10 @@ public class BiomlCompiler {
                                  .withConfidence(mapConfidence(cognitive.confidence()))
                                  .withProperty("kind", cognitive.kind())
                                  .withProperty("content", cognitive.content());
+
+        if (cognitive.sources() != null && !cognitive.sources().isEmpty()) {
+            nodeInput = nodeInput.withProperty("source-passages", String.join(",", cognitive.sources()));
+        }
 
         String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
         ctx.nodeCount++;

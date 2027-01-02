@@ -137,6 +137,48 @@ class BiomlCompilerTest {
     }
 
     @Test
+    void entityNodeCarriesSourcePassages() throws Exception {
+        var doc = BiomlParser.parse(loadFixture("sulivan-minimal.bioml"));
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var node = mindMap.resolveNode("Bartholomew James Sulivan", null, TENANT);
+        assertNotNull(node);
+        var sourcePassages = node.property("source-passages");
+        assertTrue(sourcePassages.isPresent(), "Entity node should carry source-passages");
+        assertTrue(sourcePassages.get().contains("beagle-diary"),
+                   "Source passages should include the entity's source");
+    }
+
+    @Test
+    void cognitiveNodeCarriesSourcePassages() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @belief natural-selection
+                                      content: Species evolve through natural selection.
+                                      holder: test-subject
+                                      confidence: stated
+                                      source: origin-of-species, notebooks
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var node = mindMap.resolveNode("natural-selection", null, TENANT);
+        assertNotNull(node);
+        var sourcePassages = node.property("source-passages");
+        assertTrue(sourcePassages.isPresent(), "Cognitive node should carry source-passages");
+        assertTrue(sourcePassages.get().contains("origin-of-species"));
+        assertTrue(sourcePassages.get().contains("notebooks"));
+    }
+
+
+    @Test
     void compileResultTracksEntityNodeIds() throws Exception {
         var doc = BiomlParser.parse(loadFixture("sulivan-minimal.bioml"));
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);

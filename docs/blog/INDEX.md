@@ -121,3 +121,4 @@
 | [2027-01-01-mdp02-the-metamodel-nobody-wrote.md](2027-01-01-mdp02-the-metamodel-nobody-wrote.md) | 2027-01-01 | Grounding BioML in narrative identity literature — what was borrowed, what was invented, and the classify-at-the-right-stage principle |
 | [2027-01-01-mdp03-scope-flows-downhill.md](2027-01-01-mdp03-scope-flows-downhill.md) | 2027-01-01 | BioML compiler enrichment: MemoryScope hierarchy, rule-based event-type classification, inline typed entities, developmental-period derivation. 0% → 100% coverage. |
 | [2027-01-02-mdp01-every-atom-has-an-address.md](2027-01-02-mdp01-every-atom-has-an-address.md) | 2027-01-02 | Atom-level provenance index for the BioML compiler — every engram atom traces back to its source block |
+| [2027-01-02-mdp02-the-data-was-already-there.md](2027-01-02-mdp02-the-data-was-already-there.md) | 2027-01-02 | Closing the edge and node provenance gap in EngramSerializer — the data was on the model, just not serialized |

@@ -203,5 +203,36 @@ class EngramSerializerTest {
         assertThat(edge.get("source_passage").asText()).isEqualTo("They met at school");
     }
 
+    @Test
+    void nodesSerializeSourcePassages() throws Exception {
+        var mindMap  = new InMemoryMindMapStore();
+        var memory   = new InMemoryMemoryStore(PRINCIPAL);
+        var caps     = new InMemoryCapsEngine();
+        var registry = new CognitiveDefaultsRegistry();
+
+        String subgraphId = mindMap.createSubgraph(new SubgraphInput("people", "person", null), TENANT);
+        var nodeInput = NodeInput.of("Alice", subgraphId)
+                                 .withProperty("source-passages", "darwin-autobiography,beagle-diary");
+        mindMap.addNode(nodeInput, TENANT);
+
+        String   serialized = EngramSerializer.serialize(mindMap, memory, caps, registry, TENANT, "Alice");
+        JsonNode result     = MAPPER.readTree(serialized);
+
+        JsonNode nodes     = result.path("nodes");
+        JsonNode aliceNode = null;
+        for (JsonNode n : nodes) {
+            if ("Alice".equals(n.get("name").asText())) {
+                aliceNode = n;
+                break;
+            }
+        }
+        assertThat(aliceNode).isNotNull();
+        assertThat(aliceNode.has("source_passages")).isTrue();
+        assertThat(aliceNode.get("source_passages").isArray()).isTrue();
+        assertThat(aliceNode.get("source_passages").size()).isEqualTo(2);
+        assertThat(aliceNode.get("source_passages").get(0).asText()).isEqualTo("darwin-autobiography");
+        assertThat(aliceNode.get("source_passages").get(1).asText()).isEqualTo("beagle-diary");
+    }
+
 
 }

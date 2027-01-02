@@ -95,10 +95,24 @@ public final class EngramSerializer {
                 n.put("confidence", node.confidence().value());
             }
 
+            node.property("source-passages").ifPresent(sp -> {
+                ArrayNode passages = n.putArray("source_passages");
+                for (String p : sp.split(",")) {
+                    passages.add(p.trim());
+                }
+            });
+
             Map<String, String> props = node.properties();
             if (props != null && !props.isEmpty()) {
                 ObjectNode propsNode = n.putObject("properties");
-                props.forEach(propsNode::put);
+                props.forEach((k, v) -> {
+                    if (!"source-passages".equals(k)) {
+                        propsNode.put(k, v);
+                    }
+                });
+                if (propsNode.isEmpty()) {
+                    n.remove("properties");
+                }
             }
         }
     }
