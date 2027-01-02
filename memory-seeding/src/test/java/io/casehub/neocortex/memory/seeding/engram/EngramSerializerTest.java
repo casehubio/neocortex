@@ -3,19 +3,23 @@ package io.casehub.neocortex.memory.seeding.engram;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.caps.testing.InMemoryCapsEngine;
+import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
-import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
-import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
-import io.casehub.platform.api.identity.CurrentPrincipal;
-import org.junit.jupiter.api.Test;
-
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.memory.Subject;
+import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
+import io.casehub.neocortex.mindmap.EdgeInput;
+import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
+import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.platform.api.identity.CurrentPrincipal;
+import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Set;
 
@@ -167,5 +171,37 @@ class EngramSerializerTest {
         assertThat(graduated.attributes().get("source-memory-id")).isEqualTo("mem-123");
         assertThat(graduated.attributes().get("sub-thought-graduated-0")).isEqualTo("true");
     }
+
+    @Test
+    void edgesSerializeProvenanceFields() throws Exception {
+        var mindMap  = new InMemoryMindMapStore();
+        var memory   = new InMemoryMemoryStore(PRINCIPAL);
+        var caps     = new InMemoryCapsEngine();
+        var registry = new CognitiveDefaultsRegistry();
+
+        String subgraphId = mindMap.createSubgraph(new SubgraphInput("people", "person", null), TENANT);
+        String aliceId    = mindMap.addNode(NodeInput.of("Alice", subgraphId), TENANT);
+        String bobId      = mindMap.addNode(NodeInput.of("Bob", subgraphId), TENANT);
+
+        var edgeInput = EdgeInput.of(aliceId, bobId, "knows")
+                                 .withConfidence(Confidence.inferred(0.6, Instant.now()))
+                                 .withProperty("source-passage", "They met at school");
+        mindMap.addEdge(edgeInput, TENANT);
+
+        String   serialized = EngramSerializer.serialize(mindMap, memory, caps, registry, TENANT, "Alice");
+        JsonNode result     = MAPPER.readTree(serialized);
+
+        JsonNode edges = result.path("edges");
+        assertThat(edges.size()).isGreaterThanOrEqualTo(1);
+
+        JsonNode edge = edges.get(0);
+        assertThat(edge.has("confidence_origin")).isTrue();
+        assertThat(edge.get("confidence_origin").asText()).isEqualTo("INFERRED");
+        assertThat(edge.has("validation_tier")).isTrue();
+        assertThat(edge.get("validation_tier").asText()).isIn("REGISTERED", "UNVALIDATED");
+        assertThat(edge.has("source_passage")).isTrue();
+        assertThat(edge.get("source_passage").asText()).isEqualTo("They met at school");
+    }
+
 
 }

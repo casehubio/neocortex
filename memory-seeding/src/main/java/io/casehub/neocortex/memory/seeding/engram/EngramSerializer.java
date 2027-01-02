@@ -120,6 +120,14 @@ public final class EngramSerializer {
                     e.put("source", nameById.getOrDefault(edge.sourceNodeId(), edge.sourceNodeId()));
                     e.put("target", nameById.getOrDefault(edge.targetNodeId(), edge.targetNodeId()));
                     e.put("type", edge.edgeType());
+
+                    if (edge.confidence() != null) {
+                        e.put("confidence_origin", edge.confidence().origin().name());
+                    }
+                    if (edge.tier() != null) {
+                        e.put("validation_tier", edge.tier().name());
+                    }
+                    edge.property("source-passage").ifPresent(sp -> e.put("source_passage", sp));
                 }
             }
         }

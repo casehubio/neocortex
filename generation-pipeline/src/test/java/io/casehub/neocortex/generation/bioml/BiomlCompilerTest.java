@@ -61,6 +61,54 @@ class BiomlCompilerTest {
     }
 
     @Test
+    void relationshipEdgesCarryConfidence() throws Exception {
+        var doc = BiomlParser.parse(loadFixture("sulivan-minimal.bioml"));
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var sulivanNode = mindMap.resolveNode("Bartholomew James Sulivan", null, TENANT);
+        assertNotNull(sulivanNode);
+        var edges = mindMap.neighbors(sulivanNode.id(), TENANT);
+        assertFalse(edges.isEmpty(), "Should have relationship edges");
+
+        for (var edge : edges) {
+            assertNotNull(edge.confidence(), "Edge should carry confidence: " + edge.edgeType());
+            assertNotNull(edge.confidence().origin(), "Edge confidence should have origin: " + edge.edgeType());
+        }
+    }
+
+    @Test
+    void cognitiveEdgesCarryConfidence() {
+        var doc = BiomlParser.parse("""
+                                    @bioml
+                                      version: 0.4
+                                      subject: test-subject
+                                      subject-name: Test Subject
+                                    
+                                    @entity test-subject
+                                      type: person
+                                      canonical: Test Subject
+                                    
+                                    @belief natural-selection
+                                      content: Species evolve through natural selection.
+                                      holder: test-subject
+                                      confidence: inferred
+                                    """);
+        BiomlCompiler.compile(doc, mindMap, memory, TENANT);
+
+        var beliefNode = mindMap.resolveNode("natural-selection", null, TENANT);
+        assertNotNull(beliefNode);
+        var edges = mindMap.neighbors(beliefNode.id(), TENANT);
+        assertFalse(edges.isEmpty(), "Should have holds-belief edge");
+
+        var holdsEdge = edges.stream()
+                             .filter(e -> e.edgeType().equals("holds-belief"))
+                             .findFirst().orElseThrow();
+        assertEquals(io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED,
+                     holdsEdge.confidence().origin());
+    }
+
+
+    @Test
     void compilesEventToExperienceMemory() throws Exception {
         var doc = BiomlParser.parse(loadFixture("sulivan-minimal.bioml"));
         var result = BiomlCompiler.compile(doc, mindMap, memory, TENANT);

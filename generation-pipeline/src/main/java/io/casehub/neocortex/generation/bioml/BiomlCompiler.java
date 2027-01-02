@@ -339,7 +339,8 @@ public class BiomlCompiler {
                                             String sourceNodeId, CompileContext ctx) {
         String targetNodeId = resolveEntityNode(rel.target(), ctx);
         if (targetNodeId == null) {return;}
-        var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type());
+        var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type())
+                .withConfidence(Confidence.stated(1.0, Instant.now()));
         String edgeId = ctx.mindMap.addEdge(edgeInput, ctx.tenantId);
         ctx.edgeCount++;
         ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
@@ -363,7 +364,8 @@ public class BiomlCompiler {
         if (cognitive.holder() != null && !cognitive.holder().isEmpty()) {
             String holderNodeId = resolveEntityNode(cognitive.holder(), ctx);
             if (holderNodeId != null) {
-                var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind());
+                var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind())
+                        .withConfidence(mapConfidence(cognitive.confidence()));
                 String edgeId = ctx.mindMap.addEdge(edge, ctx.tenantId);
                 ctx.edgeCount++;
                 ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
@@ -488,6 +490,7 @@ public class BiomlCompiler {
                 new SourceLocation("tension", tension.id(), directionTrait), "compileStancePole.node");
 
         String edgeId = ctx.mindMap.addEdge(EdgeInput.of(stanceId, subjectNodeId, "evaluates")
+                                     .withConfidence(Confidence.stated(1.0, Instant.now()))
                                      .withProvenance("biographical-import"), ctx.tenantId);
         ctx.edgeCount++;
         ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
