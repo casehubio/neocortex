@@ -167,13 +167,16 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
 
             Map<String, String> props = new HashMap<>();
             props.put("description", goal.description());
-            props.put("status", "active");
+            props.put("status", goal.status() != null ? goal.status() : "active");
             props.put("need-tier", "TASKS");
             props.put("initial-emotion", "HOPE");
             props.put("initial-emotion-intensity", String.format("%.2f", goal.confidence()));
             if (goal.origin() != null) {props.put("recognitionSource", goal.origin());}
             if (goal.suggestedHorizon() != null) {props.put("horizon", goal.suggestedHorizon());}
             props.put("goal-tier", GoalTier.fromHorizon(goal.suggestedHorizon()).name());
+            if (goal.contentDomain() != null) {props.put("contentDomain", goal.contentDomain());}
+            if (goal.contentSubdomain() != null) {props.put("contentSubdomain", goal.contentSubdomain());}
+            if (goal.motivationOrigin() != null) {props.put("motivationOrigin", goal.motivationOrigin());}
             props.put(io.casehub.neocortex.cognitive.AgentVisibility.AGENT_ID, agentId);
 
             String newNodeId = mindMapStore.addNode(

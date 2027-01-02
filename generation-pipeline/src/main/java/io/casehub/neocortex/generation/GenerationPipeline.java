@@ -56,6 +56,7 @@ public class GenerationPipeline {
     private final CognitiveDefaultsRegistry registry;
     private final GenerationConfig config;
     private final PipelineProgress progress;
+    private final io.casehub.platform.agent.session.@org.jspecify.annotations.Nullable SessionPipeline sessionPipeline;
 
 
     public GenerationPipeline(
@@ -67,7 +68,7 @@ public class GenerationPipeline {
             CognitiveDefaultsRegistry registry,
             GenerationConfig config,
             PipelineProgress progress) {
-        this(null, mindMap, memory, caps, classifier, extractor, registry, config, progress);
+        this(null, mindMap, memory, caps, classifier, extractor, registry, config, progress, null);
     }
 
     public GenerationPipeline(
@@ -80,15 +81,30 @@ public class GenerationPipeline {
             CognitiveDefaultsRegistry registry,
             GenerationConfig config,
             PipelineProgress progress) {
-        this.orchestrator = orchestrator;
-        this.mindMap      = mindMap;
-        this.memory       = memory;
-        this.caps         = caps;
-        this.classifier   = classifier;
-        this.extractor    = extractor;
-        this.registry     = registry;
-        this.config       = config;
-        this.progress     = progress != null ? progress : PipelineProgress.NOOP;
+        this(orchestrator, mindMap, memory, caps, classifier, extractor, registry, config, progress, null);
+    }
+
+    public GenerationPipeline(
+            OrchestratedBiomlGenerator orchestrator,
+            MindMapStore mindMap,
+            CaseMemoryStore memory,
+            CapsEngine caps,
+            SituationClassifier classifier,
+            MindMapExtractor extractor,
+            CognitiveDefaultsRegistry registry,
+            GenerationConfig config,
+            PipelineProgress progress,
+            io.casehub.platform.agent.session.@org.jspecify.annotations.Nullable SessionPipeline sessionPipeline) {
+        this.orchestrator    = orchestrator;
+        this.mindMap         = mindMap;
+        this.memory          = memory;
+        this.caps            = caps;
+        this.classifier      = classifier;
+        this.extractor       = extractor;
+        this.registry        = registry;
+        this.config          = config;
+        this.progress        = progress != null ? progress : PipelineProgress.NOOP;
+        this.sessionPipeline = sessionPipeline;
     }
 
 
@@ -339,8 +355,10 @@ public class GenerationPipeline {
         var goalPriority         = InceptionConsolidationFactory.goalPrioritization(mindMap);
         var curiosityRefresh     = InceptionConsolidationFactory.curiosityRefresh(mindMap, memory);
         var calibration          = InceptionConsolidationFactory.confidenceCalibration(mindMap, memory, gc.confidenceCalibration());
-        var goalRecognition = InceptionConsolidationFactory.goalRecognition(mindMap, memory,
-                                                                            (text, existing, tenant) -> List.of());
+        io.casehub.neocortex.mindmap.CognitiveGoalRecognizer goalRecognizer = sessionPipeline != null
+                ? new io.casehub.neocortex.mindmap.intelligence.goal.LlmCognitiveGoalRecognizer(sessionPipeline)
+                : (text, existing, tenant) -> List.of();
+        var goalRecognition = InceptionConsolidationFactory.goalRecognition(mindMap, memory, goalRecognizer);
         var concernWriter      = new io.casehub.neocortex.mindmap.intelligence.consolidation.ConcernWriter(mindMap, gc.concernSnapshot());
         var concernApplication = InceptionConsolidationFactory.concernApplication(mindMap, concernWriter);
         var inspection         = InceptionConsolidationFactory.qualityInspection(mindMap, memory, gc.qualityInspection());
@@ -389,6 +407,7 @@ public class GenerationPipeline {
                     var phase = phases.get(pi);
                     try (var phaseScope = gestation.beginSubStage(phase.name(), phase.name(), 0)) {
                         phase.setProgressScope(phaseScope);
+                        if (sessionPipeline != null) {phase.setSessionPipeline(sessionPipeline);}
                         phase.beginTick();
                         passOutcome = passOutcome.plus(phase.runWithOutcome(tenantId, List.of()));
                     }

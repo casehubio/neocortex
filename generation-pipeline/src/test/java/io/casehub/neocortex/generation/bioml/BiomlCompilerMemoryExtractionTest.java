@@ -392,6 +392,36 @@ class BiomlCompilerMemoryExtractionTest {
             assertThat(beliefMemory.attributes()).doesNotContainKey("date-range");
         }
 
+        @Test
+        void goalBlockCompilesIntoGoalSubgraph() {
+            compile("""
+                    @bioml
+                      version: 1
+                      subject: darwin
+                      subject-name: "Charles Darwin"
+                      sources: autobiography
+
+                    @entity darwin
+                      type: person
+                      canonical: "Charles Darwin"
+                      confidence: stated
+
+                    @goal geological-reputation
+                      content: "Establish myself as a serious geologist"
+                      holder: darwin
+                      confidence: stated
+                    """);
+
+            var goalNodes = mindMap.search(
+                    io.casehub.neocortex.mindmap.MindMapQuery.of("test-tenant", 100)
+                            .withType(io.casehub.neocortex.mindmap.SubgraphTypes.GOAL));
+            assertThat(goalNodes).as("goal should be in GOAL subgraph")
+                    .anySatisfy(n -> {
+                        assertThat(n.property("description")).hasValueSatisfying(v -> assertThat(v).contains("serious geologist"));
+                        assertThat(n.property("status")).hasValue("active");
+                        assertThat(n.property("recognitionSource")).hasValue("authored");
+                    });
+        }
     }
 
     // ===========================

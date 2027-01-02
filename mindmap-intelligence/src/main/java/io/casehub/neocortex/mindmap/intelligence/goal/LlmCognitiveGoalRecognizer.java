@@ -35,13 +35,21 @@ public class LlmCognitiveGoalRecognizer implements CognitiveGoalRecognizer, Sess
     private static final ObjectMapper JSON = new ObjectMapper();
     static final Set<String> HORIZONS = Set.of("immediate", "short", "medium", "long", "aspirational");
 
+    static final Set<String> CONTENT_DOMAINS = io.casehub.neocortex.mindmap.GoalVocabulary.CONTENT_DOMAINS;
+    static final Set<String> MOTIVATION_ORIGINS = io.casehub.neocortex.mindmap.GoalVocabulary.MOTIVATION_ORIGINS;
+    static final Set<String> STATUSES = Set.of("active", "blocked", "completed", "abandoned", "dormant");
+
     static final String SYSTEM_PROMPT = """
         Identify goals that the text states or clearly implies the speaker holds.
         Existing goals are listed; do not repeat them.
 
         Respond with JSON only:
         {"goals": [{"description": "short goal phrase", "origin": "explicit|implicit", \
-        "horizon": "immediate|short|medium|long|aspirational", "confidence": 0.0}]}""";
+        "horizon": "immediate|short|medium|long|aspirational", "confidence": 0.0, \
+        "content_domain": "mastery-and-competence|social-relating|health|family|morality-and-virtue|religion-and-spirituality|self-actualisation|avoidance|financial-and-occupational", \
+        "content_subdomain": "optional finer classification", \
+        "motivation_origin": "intrinsic|identified|introjected|external", \
+        "status": "active|blocked|completed|abandoned|dormant"}]}""";
 
     private volatile SessionPipeline sessionPipeline;
 
@@ -103,10 +111,22 @@ public class LlmCognitiveGoalRecognizer implements CognitiveGoalRecognizer, Sess
                 String horizon = text(g, "horizon");
                 if (horizon != null) {horizon = horizon.toLowerCase();}
                 double confidence = g.path("confidence").isNumber() ? g.get("confidence").asDouble() : 0.5;
+                String contentDomain = text(g, "content_domain");
+                if (contentDomain != null) {contentDomain = contentDomain.toLowerCase();}
+                String contentSubdomain = text(g, "content_subdomain");
+                if (contentSubdomain != null) {contentSubdomain = contentSubdomain.toLowerCase();}
+                String motivOrigin = text(g, "motivation_origin");
+                if (motivOrigin != null) {motivOrigin = motivOrigin.toLowerCase();}
+                String status = text(g, "status");
+                if (status != null) {status = status.toLowerCase();}
                 result.add(new RecognizedGoal(description,
                         origin != null ? origin.toLowerCase() : "implicit",
                         horizon != null && HORIZONS.contains(horizon) ? horizon : null,
-                        Math.max(0.0, Math.min(1.0, confidence))));
+                        Math.max(0.0, Math.min(1.0, confidence)),
+                        contentDomain != null && CONTENT_DOMAINS.contains(contentDomain) ? contentDomain : null,
+                        contentSubdomain,
+                        motivOrigin != null && MOTIVATION_ORIGINS.contains(motivOrigin) ? motivOrigin : null,
+                        status != null && STATUSES.contains(status) ? status : null));
             }
             return List.copyOf(result);
         } catch (Exception e) {

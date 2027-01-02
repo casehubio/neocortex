@@ -402,11 +402,19 @@ public class BiomlCompiler {
     }
 
     private static void compileCognitive(BiomlBlock.Cognitive cognitive, CompileContext ctx) {
-        String subgraphId = ctx.getOrCreateSubgraph(SubgraphTypes.COGNITIVE, "cognitive");
+        boolean isGoal = "goal".equals(cognitive.kind());
+        String subgraphType = isGoal ? SubgraphTypes.GOAL : SubgraphTypes.COGNITIVE;
+        String subgraphName = isGoal ? "goal" : "cognitive";
+        String subgraphId = ctx.getOrCreateSubgraph(subgraphType, subgraphName);
         var nodeInput = NodeInput.of(cognitive.id(), subgraphId)
                                  .withConfidence(mapConfidence(cognitive.confidence()))
                                  .withProperty("kind", cognitive.kind())
                                  .withProperty("content", cognitive.content());
+        if (isGoal) {
+            nodeInput = nodeInput.withProperty("description", cognitive.content())
+                                 .withProperty("status", "active")
+                                 .withProperty("recognitionSource", "authored");
+        }
 
         if (cognitive.sources() != null && !cognitive.sources().isEmpty()) {
             nodeInput = nodeInput.withProperty("source-passages", String.join(",", cognitive.sources()));
