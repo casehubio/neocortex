@@ -115,6 +115,11 @@ class WebCapturePipelineSmokeTest {
                     public io.casehub.connectors.web.model.FetchResult fetch(String url, io.casehub.connectors.web.model.FetchOptions options) {
                         throw new RuntimeException("Connection refused");
                     }
+
+                    @Override
+                    public io.casehub.connectors.web.model.BinaryFetchResult fetchBinary(String url, io.casehub.connectors.web.model.FetchOptions options) {
+                        throw new RuntimeException("Connection refused");
+                    }
                 };
             }
         };
