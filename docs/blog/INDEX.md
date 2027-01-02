@@ -123,3 +123,4 @@
 | [2027-01-02-mdp01-every-atom-has-an-address.md](2027-01-02-mdp01-every-atom-has-an-address.md) | 2027-01-02 | Atom-level provenance index for the BioML compiler — every engram atom traces back to its source block |
 | [2027-01-02-mdp02-the-data-was-already-there.md](2027-01-02-mdp02-the-data-was-already-there.md) | 2027-01-02 | Closing the edge and node provenance gap in EngramSerializer — the data was on the model, just not serialized |
 | [2027-01-02-mdp01-classifying-what-matters.md](2027-01-02-mdp01-classifying-what-matters.md) | 2027-01-02 | McAdams narrative identity taxonomy wired into the consolidation pipeline as a new classification phase |
+| [2027-01-02-MP01-relationship-domain-goals.md](2027-01-02-MP01-relationship-domain-goals.md) | 2027-01-02 | BiomlCompiler learns relationship domain classification, cognitive period delegation, and goal subgraph routing |
