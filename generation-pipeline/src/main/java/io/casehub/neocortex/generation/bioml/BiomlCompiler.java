@@ -6,6 +6,9 @@ import io.casehub.neocortex.cognitive.index.CognitiveDerivationEngine;
 import io.casehub.neocortex.cognitive.index.DescriptorView;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
+import io.casehub.neocortex.generation.bioml.provenance.AtomAddress;
+import io.casehub.neocortex.generation.bioml.provenance.ProvenanceIndex;
+import io.casehub.neocortex.generation.bioml.provenance.SourceLocation;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
@@ -41,7 +44,8 @@ public class BiomlCompiler {
         int nodes, int edges, int memories,
         Map<String, String> entityNodeIds,
         boolean personalityDerived,
-        BiomlBlock.@Nullable Personality personality
+        BiomlBlock.@Nullable Personality personality,
+        ProvenanceIndex provenanceIndex
     ) {}
 
     public static CompileResult compile(
@@ -85,7 +89,7 @@ public class BiomlCompiler {
         boolean personalityDerived = compilePersonality(doc.personality(), ctx);
 
         return new CompileResult(ctx.nodeCount, ctx.edgeCount, ctx.memoryCount,
-                                 Map.copyOf(ctx.entityNodeIds), personalityDerived, doc.personality());
+                                 Map.copyOf(ctx.entityNodeIds), personalityDerived, doc.personality(), ctx.provenance);
     }
 
 
@@ -110,6 +114,16 @@ public class BiomlCompiler {
 
             nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
             ctx.nodeCount++;
+            ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_LABEL, nodeId, null),
+                    new SourceLocation("entity", entity.id(), "canonical"), "compileEntity.node");
+            if (!entity.aliases().isEmpty()) {
+                ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_PROP, nodeId, "aliases"),
+                        new SourceLocation("entity", entity.id(), "aliases"), "compileEntity.node");
+            }
+            if (entity.born() != null) {
+                ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_PROP, nodeId, "born"),
+                        new SourceLocation("entity", entity.id(), "born"), "compileEntity.node");
+            }
         }
 
         ctx.entityNodeIds.put(entity.id(), nodeId);
@@ -151,7 +165,7 @@ public class BiomlCompiler {
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
             var periodScope = ctx.buildPeriodScope(period);
             input = applyScope(input, "observation", periodScope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "period", period.id(), "compilePeriod.observation");
             ctx.memoryCount++;
         }
         for (var psych : period.psychBlocks()) {
@@ -204,7 +218,7 @@ public class BiomlCompiler {
                     .withAttribute("date-range", period.dateRange() != null ? period.dateRange() : "");
             var periodScope = ctx.buildPeriodScope(period);
             input = applyScope(input, "observation", periodScope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "period", period.id(), "compilePeriodMemories.observation");
             ctx.memoryCount++;
         }
         for (var psych : period.psychBlocks()) {
@@ -281,7 +295,7 @@ public class BiomlCompiler {
             }
 
             input = applyScope(input, "observation", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "event", event.id(), "compileEvent.observation");
             ctx.memoryCount++;
 
             for (var psych : participant.psychBlocks()) {
@@ -301,7 +315,7 @@ public class BiomlCompiler {
                                    .withAttribute("event-id", event.id())
                                    .withAttribute("when", event.when());
             input = applyScope(input, "observation", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "event", event.id(), "compileEvent.observation");
             ctx.memoryCount++;
         }
     }
@@ -326,8 +340,10 @@ public class BiomlCompiler {
         String targetNodeId = resolveEntityNode(rel.target(), ctx);
         if (targetNodeId == null) {return;}
         var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type());
-        ctx.mindMap.addEdge(edgeInput, ctx.tenantId);
+        String edgeId = ctx.mindMap.addEdge(edgeInput, ctx.tenantId);
         ctx.edgeCount++;
+        ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
+                new SourceLocation("relationship", rel.type(), rel.target()), "compileRelationship.edge");
     }
 
     private static void compileCognitive(BiomlBlock.Cognitive cognitive, CompileContext ctx) {
@@ -339,13 +355,19 @@ public class BiomlCompiler {
 
         String nodeId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
         ctx.nodeCount++;
+        ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_PROP, nodeId, "kind"),
+                new SourceLocation("cognitive", cognitive.id(), "kind"), "compileCognitive.node");
+        ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_PROP, nodeId, "content"),
+                new SourceLocation("cognitive", cognitive.id(), "content"), "compileCognitive.node");
 
         if (cognitive.holder() != null && !cognitive.holder().isEmpty()) {
             String holderNodeId = resolveEntityNode(cognitive.holder(), ctx);
             if (holderNodeId != null) {
                 var edge = EdgeInput.of(holderNodeId, nodeId, "holds-" + cognitive.kind());
-                ctx.mindMap.addEdge(edge, ctx.tenantId);
+                String edgeId = ctx.mindMap.addEdge(edge, ctx.tenantId);
                 ctx.edgeCount++;
+                ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
+                        new SourceLocation("cognitive", cognitive.id(), "holder"), "compileCognitive.edge");
             }
         }
 
@@ -367,7 +389,7 @@ public class BiomlCompiler {
             }
             input = applyScope(input, "reflection", cogScope);
 
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "cognitive", cognitive.id(), "compileCognitive");
             ctx.memoryCount++;
         }
     }
@@ -403,7 +425,7 @@ public class BiomlCompiler {
                     .withAttribute("kind", theme.kind())
                     .withAttribute("theme-id", theme.id());
             input = applyScope(input, "reflection", themeScope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "theme", theme.id(), "compileTheme");
             ctx.memoryCount++;
         }
         for (var psych : theme.psychBlocks()) {
@@ -462,10 +484,14 @@ public class BiomlCompiler {
 
         String stanceId = ctx.mindMap.addNode(nodeInput, ctx.tenantId);
         ctx.nodeCount++;
+        ctx.provenance.record(new AtomAddress(AtomAddress.Kind.NODE_PROP, stanceId, "description"),
+                new SourceLocation("tension", tension.id(), directionTrait), "compileStancePole.node");
 
-        ctx.mindMap.addEdge(EdgeInput.of(stanceId, subjectNodeId, "evaluates")
+        String edgeId = ctx.mindMap.addEdge(EdgeInput.of(stanceId, subjectNodeId, "evaluates")
                                      .withProvenance("biographical-import"), ctx.tenantId);
         ctx.edgeCount++;
+        ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
+                new SourceLocation("tension", tension.id(), "evaluates"), "compileStancePole.edge");
     }
 
 
@@ -496,7 +522,7 @@ public class BiomlCompiler {
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId);
             input = applyScope(input, "mood-snapshot", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "psych", contextId, "storePsych.felt");
             ctx.memoryCount++;
         }
         if (!psych.patterns().isEmpty()) {
@@ -506,7 +532,7 @@ public class BiomlCompiler {
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "pattern");
             input = applyScope(input, "reflection", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "psych", contextId, "storePsych.patterns");
             ctx.memoryCount++;
         }
         if (!psych.mechanisms().isEmpty()) {
@@ -516,7 +542,7 @@ public class BiomlCompiler {
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "mechanism");
             input = applyScope(input, "reflection", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "psych", contextId, "storePsych.mechanisms");
             ctx.memoryCount++;
         }
         if (!psych.behavioral().isEmpty()) {
@@ -526,7 +552,7 @@ public class BiomlCompiler {
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "behavioral");
             input = applyScope(input, "observation", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "psych", contextId, "storePsych.behavioral");
             ctx.memoryCount++;
         }
         if (!psych.triggers().isEmpty()) {
@@ -536,7 +562,7 @@ public class BiomlCompiler {
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "trigger");
             input = applyScope(input, "reflection", scope);
-            ctx.memory.store(input);
+            ctx.storeAndRecord(input, "psych", contextId, "storePsych.triggers");
             ctx.memoryCount++;
         }
     }
@@ -660,6 +686,7 @@ public class BiomlCompiler {
         final Map<String, String> canonicalNames = new LinkedHashMap<>();
         final Map<String, String> entityTypes    = new LinkedHashMap<>();
         Integer subjectBornYear;
+        final ProvenanceIndex provenance = new ProvenanceIndex();
 
         CompileContext(BiomlDocument doc, MindMapStore mindMap,
                        CaseMemoryStore memory, String tenantId,
@@ -670,6 +697,30 @@ public class BiomlCompiler {
             this.tenantId = tenantId;
             this.registry = registry;
             this.agentId  = agentId;
+        }
+
+        private static final Map<String, String> SCOPE_ATTR_RULES = Map.of(
+                ExperienceAttributeKeys.EVENT_TYPE, "applyScope.eventType",
+                ExperienceAttributeKeys.PERIOD, "applyScope.period",
+                ExperienceAttributeKeys.RELATED_ENTITIES, "applyScope.relatedEntities",
+                ExperienceAttributeKeys.MENTIONED_ENTITIES, "applyScope.mentionedEntities",
+                ExperienceAttributeKeys.DEVELOPMENTAL_PERIOD, "applyScope.developmentalPeriod"
+        );
+
+        String storeAndRecord(MemoryInput input, String blockType, String blockId, String rule) {
+            String memoryId = memory.store(input);
+            provenance.record(new AtomAddress(AtomAddress.Kind.MEMORY_TEXT, memoryId, null),
+                    new SourceLocation(blockType, blockId, "text"), rule);
+            for (var attr : input.attributes().entrySet()) {
+                String attrRule = SCOPE_ATTR_RULES.getOrDefault(attr.getKey(), rule);
+                provenance.record(new AtomAddress(AtomAddress.Kind.MEMORY_ATTR, memoryId, attr.getKey()),
+                        new SourceLocation(blockType, blockId, attr.getKey()), attrRule);
+            }
+            if (input.pleasure() != null || input.arousal() != null || input.dominance() != null) {
+                provenance.record(new AtomAddress(AtomAddress.Kind.MEMORY_PAD, memoryId, null),
+                        new SourceLocation(blockType, blockId, "pad"), rule + ".pad");
+            }
+            return memoryId;
         }
 
         String getOrCreateSubgraph(String type, String name) {
