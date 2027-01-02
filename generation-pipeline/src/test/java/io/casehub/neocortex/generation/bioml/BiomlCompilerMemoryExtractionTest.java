@@ -306,6 +306,92 @@ class BiomlCompilerMemoryExtractionTest {
                     .findFirst().orElseThrow();
             assertThat(belief.attributes()).containsEntry("kind", "belief");
         }
+
+        @Test
+        void cognitiveWithSubPeriodsCompilesEventMemories() {
+            compile("""
+                    @bioml
+                      version: 1
+                      subject: darwin
+                      subject-name: "Charles Darwin"
+                      sources: autobiography
+                    
+                    @entity darwin
+                      type: person
+                      canonical: "Charles Darwin"
+                      born: 1809
+                      confidence: stated
+                    
+                    @goal geological-reputation
+                      content: "Establish myself as a serious geologist"
+                      holder: darwin
+                      confidence: stated
+                    
+                      @period beagle-fieldwork (1832-1835)
+                        description: Years of intensive geological fieldwork.
+                    
+                        @event punta-alta-discovery
+                          when: 1832-09
+                          confidence: stated
+                          description: Excavated giant mammalian fossils at Punta Alta.
+                    
+                          @participant darwin
+                            role: discoverer
+                            psych
+                              felt: thrilled disbelief, ambition crystallising
+                    """);
+
+            var reflections = memoriesInDomain("reflection");
+            assertThat(reflections).as("cognitive memory stays dateless reflection")
+                                   .anySatisfy(m -> assertThat(m.text()).contains("serious geologist"));
+
+            var experiences = memoriesInDomain("experience");
+            assertThat(experiences).as("event within cognitive period compiles")
+                                   .anySatisfy(m -> {
+                                       assertThat(m.text()).contains("Excavated giant mammalian fossils");
+                                       assertThat(m.attributes()).containsEntry("when", "1832-09");
+                                   });
+
+            assertThat(experiences).as("period description within cognitive compiles")
+                                   .anySatisfy(m ->
+                                                       assertThat(m.text()).contains("intensive geological fieldwork"));
+
+            var moods = memoriesInDomain("mood");
+            assertThat(moods).as("participant psych within cognitive period compiles")
+                             .anySatisfy(m -> assertThat(m.text()).contains("thrilled disbelief"));
+        }
+
+        @Test
+        void cognitiveMemoryItselfHasNoPeriodAttribute() {
+            compile("""
+                    @bioml
+                      version: 1
+                      subject: darwin
+                      subject-name: "Charles Darwin"
+                      sources: autobiography
+                    
+                    @entity darwin
+                      type: person
+                      canonical: "Charles Darwin"
+                      confidence: stated
+                    
+                    @belief gradual-change
+                      content: "Change happens gradually over vast time"
+                      holder: darwin
+                      confidence: stated
+                    
+                      @period pre-beagle (1828-1831)
+                        description: Early geological training at Edinburgh and Cambridge.
+                    """);
+
+            var reflections = memoriesInDomain("reflection");
+            var beliefMemory = reflections.stream()
+                                          .filter(m -> m.text().contains("gradually"))
+                                          .findFirst().orElseThrow();
+            assertThat(beliefMemory.attributes()).doesNotContainKey("period");
+            assertThat(beliefMemory.attributes()).doesNotContainKey("date-range");
+        }
+
     }
 
     // ===========================

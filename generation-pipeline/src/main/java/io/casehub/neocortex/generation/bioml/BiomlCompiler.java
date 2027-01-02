@@ -452,6 +452,11 @@ public class BiomlCompiler {
             ctx.storeAndRecord(input, "cognitive", cognitive.id(), "compileCognitive");
             ctx.memoryCount++;
         }
+
+        for (var period : cognitive.periods()) {
+            if (period.meta().supersededBy() != null) {continue;}
+            compilePeriod(period, ctx);
+        }
     }
 
     private static void compileTheme(BiomlBlock.Theme theme, CompileContext ctx) {

@@ -16,7 +16,8 @@
     "total": 300,
     "experience": 50,
     "mood": 50,
-    "reflection": 150
+    "reflection": 80,
+    "relationship": 20
   },
   "personality": {
     "requireDisposition": true,
