@@ -148,14 +148,14 @@ public class BiomlCompiler {
 
         for (var period : entity.periods()) {
             if (period.meta().supersededBy() != null) {continue;}
-            compilePeriodRelationships(period, nodeId, ctx);
+            compilePeriodRelationships(period, nodeId, entity.id(), ctx);
             compilePeriodPsych(period, nodeId, ctx);
             compilePeriodMemories(period, entity.id(), ctx);
             compileEntityPeriodEvents(period, ctx);
         }
 
         for (var rel : entity.relationships()) {
-            compileRelationship(rel, nodeId, ctx);
+            compileRelationship(rel, nodeId, entity.id(), ctx);
         }
     }
 
@@ -197,12 +197,12 @@ public class BiomlCompiler {
     }
 
     private static void compilePeriodRelationships(BiomlBlock.Period period,
-            String sourceNodeId, CompileContext ctx) {
+            String sourceNodeId, String sourceEntityRef, CompileContext ctx) {
         for (var rel : period.relationships()) {
-            compileRelationship(rel, sourceNodeId, ctx);
+            compileRelationship(rel, sourceNodeId, sourceEntityRef, ctx);
         }
         for (var subPeriod : period.subPeriods()) {
-            compilePeriodRelationships(subPeriod, sourceNodeId, ctx);
+            compilePeriodRelationships(subPeriod, sourceNodeId, sourceEntityRef, ctx);
         }
     }
 
@@ -224,9 +224,10 @@ public class BiomlCompiler {
             ctx.storeAndRecord(input, "period", period.id(), "compilePeriodMemories.observation");
             ctx.memoryCount++;
         }
+        boolean relational = !period.relationships().isEmpty();
         for (var psych : period.psychBlocks()) {
             var entityPeriodPsychScope = ctx.buildPeriodScope(period);
-            storePsychMemories(psych, entityRef, period.id(), entityPeriodPsychScope, ctx);
+            storePsychMemories(psych, entityRef, period.id(), entityPeriodPsychScope, relational, ctx);
         }
         for (var subPeriod : period.subPeriods()) {
             if (subPeriod.meta().supersededBy() != null) {continue;}
@@ -246,6 +247,28 @@ public class BiomlCompiler {
     private static void compileEvent(BiomlBlock.Event event, CompileContext ctx) {
         String subjectId = ctx.doc.header().subject();
         var scope = ctx.buildEventScope(event);
+        boolean multiParticipant = event.participants().size() >= 2;
+
+        if (multiParticipant && event.description() != null && !event.description().isBlank()) {
+            var relSb = new StringBuilder(event.description());
+            var participantNames = new ArrayList<String>();
+            for (var p : event.participants()) {
+                String name = ctx.resolveCanonicalName(p.entityRef());
+                if (name != null) {participantNames.add(name);}
+            }
+            if (!participantNames.isEmpty()) {
+                relSb.append(" Between: ").append(String.join(", ", participantNames)).append(".");
+            }
+            var relSubject = Subject.of("entity", subjectId);
+            var relInput = MemoryInput.of(relSubject, RELATIONSHIP, ctx.tenantId, relSb.toString())
+                    .withConfidence(mapConfidence(event.confidence()))
+                    .withAttribute("kind", "interaction")
+                    .withAttribute("event-id", event.id())
+                    .withAttribute("when", event.when());
+            relInput = applyScope(relInput, "relationship", scope);
+            ctx.storeAndRecord(relInput, "event", event.id(), "compileEvent.relationship");
+            ctx.memoryCount++;
+        }
 
         for (var participant : event.participants()) {
             var sb = new StringBuilder();
@@ -302,7 +325,7 @@ public class BiomlCompiler {
             ctx.memoryCount++;
 
             for (var psych : participant.psychBlocks()) {
-                storePsychMemories(psych, participant.entityRef(), event.id(), scope, ctx);
+                storePsychMemories(psych, participant.entityRef(), event.id(), scope, multiParticipant, ctx);
             }
         }
 
@@ -339,7 +362,8 @@ public class BiomlCompiler {
 
 
     private static void compileRelationship(BiomlBlock.Relationship rel,
-                                            String sourceNodeId, CompileContext ctx) {
+                                            String sourceNodeId, String sourceEntityRef,
+                                            CompileContext ctx) {
         String targetNodeId = resolveEntityNode(rel.target(), ctx);
         if (targetNodeId == null) {return;}
         var edgeInput = EdgeInput.of(sourceNodeId, targetNodeId, rel.type())
@@ -348,6 +372,33 @@ public class BiomlCompiler {
         ctx.edgeCount++;
         ctx.provenance.record(new AtomAddress(AtomAddress.Kind.EDGE, edgeId, null),
                 new SourceLocation("relationship", rel.type(), rel.target()), "compileRelationship.edge");
+
+        String sourceName = ctx.resolveCanonicalName(sourceEntityRef);
+        String targetName = ctx.resolveCanonicalName(rel.target());
+        if (sourceName == null) {sourceName = sourceEntityRef;}
+        if (targetName == null) {targetName = rel.target();}
+        String text = sourceName + ": " + rel.type() + " relationship with " + targetName;
+        var subject = Subject.of("entity", sourceEntityRef);
+        var scope = MemoryScope.empty();
+        String sourceTyped = ctx.resolveInlineTyped(sourceEntityRef);
+        String targetTyped = ctx.resolveInlineTyped(rel.target());
+        var related = new ArrayList<String>();
+        var mentioned = new ArrayList<String>();
+        if (targetTyped != null) {
+            related.add(targetTyped);
+            mentioned.add(targetTyped);
+        }
+        if (sourceTyped != null && !mentioned.contains(sourceTyped)) {
+            mentioned.add(sourceTyped);
+        }
+        scope = scope.withEntities(List.copyOf(related), List.copyOf(mentioned));
+        var input = MemoryInput.of(subject, RELATIONSHIP, ctx.tenantId, text)
+                .withAttribute("kind", "relationship-edge")
+                .withAttribute("relationship-type", rel.type())
+                .withAttribute("target-entity", rel.target());
+        input = applyScope(input, "relationship", scope);
+        ctx.storeAndRecord(input, "relationship", rel.type() + ":" + rel.target(), "compileRelationship.memory");
+        ctx.memoryCount++;
     }
 
     private static void compileCognitive(BiomlBlock.Cognitive cognitive, CompileContext ctx) {
@@ -523,9 +574,18 @@ public class BiomlCompiler {
     private static void storePsychMemories(BiomlBlock.Psych psych,
                                            String entityRef, String contextId,
                                            MemoryScope scope, CompileContext ctx) {
+        storePsychMemories(psych, entityRef, contextId, scope, false, ctx);
+    }
+
+    private static void storePsychMemories(BiomlBlock.Psych psych,
+                                           String entityRef, String contextId,
+                                           MemoryScope scope, boolean relational,
+                                           CompileContext ctx) {
         var    subject     = Subject.of("entity", entityRef);
         String subjectName = ctx.resolveCanonicalName(entityRef);
         String subjectAttr = subjectName != null ? subjectName : entityRef;
+        var relationalDomain = relational ? RELATIONSHIP : REFLECTION;
+        var relationalEventType = relational ? "relationship" : "reflection";
         if (!psych.felt().isEmpty()) {
             var input = MemoryInput.of(subject, MOOD, ctx.tenantId,
                                        String.join("; ", psych.felt()))
@@ -536,22 +596,22 @@ public class BiomlCompiler {
             ctx.memoryCount++;
         }
         if (!psych.patterns().isEmpty()) {
-            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+            var input = MemoryInput.of(subject, relationalDomain, ctx.tenantId,
                                        String.join("; ", psych.patterns()))
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "pattern");
-            input = applyScope(input, "reflection", scope);
+            input = applyScope(input, relationalEventType, scope);
             ctx.storeAndRecord(input, "psych", contextId, "storePsych.patterns");
             ctx.memoryCount++;
         }
         if (!psych.mechanisms().isEmpty()) {
-            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+            var input = MemoryInput.of(subject, relationalDomain, ctx.tenantId,
                                        String.join("; ", psych.mechanisms()))
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "mechanism");
-            input = applyScope(input, "reflection", scope);
+            input = applyScope(input, relationalEventType, scope);
             ctx.storeAndRecord(input, "psych", contextId, "storePsych.mechanisms");
             ctx.memoryCount++;
         }
@@ -566,12 +626,12 @@ public class BiomlCompiler {
             ctx.memoryCount++;
         }
         if (!psych.triggers().isEmpty()) {
-            var input = MemoryInput.of(subject, REFLECTION, ctx.tenantId,
+            var input = MemoryInput.of(subject, relationalDomain, ctx.tenantId,
                                        String.join("; ", psych.triggers()))
                                    .withAttribute(ExperienceAttributeKeys.SUBJECT, subjectAttr)
                                    .withAttribute("context-id", contextId)
                                    .withAttribute("kind", "trigger");
-            input = applyScope(input, "reflection", scope);
+            input = applyScope(input, relationalEventType, scope);
             ctx.storeAndRecord(input, "psych", contextId, "storePsych.triggers");
             ctx.memoryCount++;
         }

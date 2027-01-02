@@ -1,6 +1,5 @@
 package io.casehub.neocortex.generation.bioml;
 
-import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
@@ -378,6 +377,220 @@ class BiomlCompilerMemoryExtractionTest {
     // Memory count regression
     // ===========================
 
+
+    @Nested
+    class InlineRelationships {
+
+        private static final String BIOML_WITH_INLINE_RELATIONSHIP = """
+                                                                     @bioml
+                                                                       version: 1
+                                                                       subject: darwin
+                                                                       subject-name: "Charles Darwin"
+                                                                       sources: autobiography
+                                                                     
+                                                                     @entity darwin
+                                                                       type: person
+                                                                       canonical: "Charles Darwin"
+                                                                       confidence: stated
+                                                                     
+                                                                     @entity sulivan
+                                                                       type: person
+                                                                       canonical: "Bartholomew Sulivan"
+                                                                       confidence: stated
+                                                                     
+                                                                       @period beagle-voyage (1831-1836)
+                                                                         > friend-of darwin
+                                                                     """;
+
+        @Test
+        void inlineRelationshipCreatesRelationshipMemory() {
+            compile(BIOML_WITH_INLINE_RELATIONSHIP);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).as("inline relationship should create relationship memory")
+                                     .anySatisfy(m -> {
+                                         assertThat(m.text()).contains("Bartholomew Sulivan");
+                                         assertThat(m.text()).contains("Charles Darwin");
+                                         assertThat(m.text()).contains("friend-of");
+                                     });
+        }
+
+        @Test
+        void inlineRelationshipMemoryHasAttributes() {
+            compile(BIOML_WITH_INLINE_RELATIONSHIP);
+            var relationships = memoriesInDomain("relationship");
+            var rel = relationships.stream()
+                                   .filter(m -> m.text().contains("friend-of"))
+                                   .findFirst().orElseThrow();
+            assertThat(rel.attributes()).containsEntry("kind", "relationship-edge");
+        }
+    }
+
+
+    @Nested
+    class RelationalPsych {
+
+        private static final String BIOML_WITH_RELATIONAL_PSYCH = """
+                                                                  @bioml
+                                                                    version: 1
+                                                                    subject: darwin
+                                                                    subject-name: "Charles Darwin"
+                                                                    sources: autobiography
+                                                                  
+                                                                  @entity darwin
+                                                                    type: person
+                                                                    canonical: "Charles Darwin"
+                                                                    confidence: stated
+                                                                  
+                                                                  @entity sulivan
+                                                                    type: person
+                                                                    canonical: "Bartholomew Sulivan"
+                                                                    confidence: stated
+                                                                  
+                                                                    @period beagle-voyage (1831-1836)
+                                                                      > friend-of darwin
+                                                                  
+                                                                      psych
+                                                                        felt: respected, relaxed
+                                                                        pattern: secure-attachment, low-threat-bond
+                                                                        mechanism: practical-competence leads to mutual-respect
+                                                                        trigger: shared physical work
+                                                                  """;
+
+        @Test
+        void relationalPatternBecomesRelationshipMemory() {
+            compile(BIOML_WITH_RELATIONAL_PSYCH);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("secure-attachment"));
+        }
+
+        @Test
+        void relationalMechanismBecomesRelationshipMemory() {
+            compile(BIOML_WITH_RELATIONAL_PSYCH);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("practical-competence"));
+        }
+
+        @Test
+        void relationalTriggerBecomesRelationshipMemory() {
+            compile(BIOML_WITH_RELATIONAL_PSYCH);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("shared physical work"));
+        }
+
+        @Test
+        void relationalFeltStaysMoodMemory() {
+            compile(BIOML_WITH_RELATIONAL_PSYCH);
+            var moods = memoriesInDomain("mood");
+            assertThat(moods).anySatisfy(m ->
+                                                 assertThat(m.text()).contains("respected"));
+        }
+    }
+
+
+    @Nested
+    class MultiParticipantEvents {
+
+        private static final String BIOML_WITH_MULTI_PARTICIPANT_EVENT = """
+                                                                         @bioml
+                                                                           version: 1
+                                                                           subject: darwin
+                                                                           subject-name: "Charles Darwin"
+                                                                           sources: autobiography
+                                                                         
+                                                                         @entity darwin
+                                                                           type: person
+                                                                           canonical: "Charles Darwin"
+                                                                           confidence: stated
+                                                                         
+                                                                         @entity fitzroy
+                                                                           type: person
+                                                                           canonical: "Robert FitzRoy"
+                                                                           confidence: stated
+                                                                         
+                                                                         @period beagle (1831-1836)
+                                                                         
+                                                                           @event slavery-argument
+                                                                             when: 1833
+                                                                             confidence: stated
+                                                                             description: Darwin challenged FitzRoy over slavery.
+                                                                         
+                                                                             @participant darwin
+                                                                               role: challenger
+                                                                               psych
+                                                                                 felt: outraged
+                                                                                 mechanism: moral conviction overrides conflict avoidance
+                                                                                 pattern: rare confrontation under moral pressure
+                                                                         
+                                                                             @participant fitzroy
+                                                                               role: defender
+                                                                               psych
+                                                                                 felt: challenged, explosive
+                                                                                 mechanism: authority questioned triggers anger
+                                                                         """;
+
+        @Test
+        void multiParticipantEventCreatesRelationshipMemory() {
+            compile(BIOML_WITH_MULTI_PARTICIPANT_EVENT);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("Darwin challenged FitzRoy"));
+        }
+
+        @Test
+        void multiParticipantPsychPatternBecomesRelationshipMemory() {
+            compile(BIOML_WITH_MULTI_PARTICIPANT_EVENT);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("rare confrontation"));
+        }
+
+        @Test
+        void multiParticipantPsychMechanismBecomesRelationshipMemory() {
+            compile(BIOML_WITH_MULTI_PARTICIPANT_EVENT);
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships).anySatisfy(m ->
+                                                         assertThat(m.text()).contains("moral conviction"));
+        }
+
+        @Test
+        void singleParticipantPsychStaysReflection() {
+            compile("""
+                    @bioml
+                      version: 1
+                      subject: darwin
+                      subject-name: "Charles Darwin"
+                      sources: autobiography
+                    
+                    @entity darwin
+                      type: person
+                      canonical: "Charles Darwin"
+                      confidence: stated
+                    
+                    @period beagle (1831-1836)
+                    
+                      @event solo-observation
+                        when: 1832
+                        confidence: stated
+                        description: Darwin observed geological formations.
+                    
+                        @participant darwin
+                          role: observer
+                          psych
+                            pattern: systematic data collection approach
+                    """);
+            var reflections = memoriesInDomain("reflection");
+            assertThat(reflections).anySatisfy(m ->
+                                                       assertThat(m.text()).contains("systematic data collection"));
+            var relationships = memoriesInDomain("relationship");
+            assertThat(relationships.stream()
+                                    .filter(m -> m.text().contains("systematic data collection"))
+                                    .toList()).isEmpty();
+        }
+    }
+
     @Nested
     class MemoryCountRegression {
 
@@ -388,7 +601,7 @@ class BiomlCompilerMemoryExtractionTest {
 
             assertThat(memoriesInDomain("experience")).as("experience memories").isNotEmpty();
             assertThat(memoriesInDomain("mood")).as("mood memories from psych felt").isNotEmpty();
-            assertThat(memoriesInDomain("reflection")).as("reflection memories from psych patterns").isNotEmpty();
+            assertThat(memoriesInDomain("relationship")).as("relationship memories from relational psych").isNotEmpty();
         }
 
         @Test

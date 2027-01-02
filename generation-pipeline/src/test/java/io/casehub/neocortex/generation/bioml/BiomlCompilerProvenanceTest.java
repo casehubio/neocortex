@@ -62,7 +62,8 @@ class BiomlCompilerProvenanceTest {
                 .filter(e -> "event".equals(e.source().blockType()))
                 .toList();
         assertFalse(eventTexts.isEmpty(), "Should have event-sourced text provenance");
-        assertEquals("compileEvent.observation", eventTexts.getFirst().derivationRule());
+        assertTrue(eventTexts.stream().anyMatch(e -> "compileEvent.observation".equals(e.derivationRule())),
+                "Should have observation provenance for event");
     }
 
     @Test
@@ -169,6 +170,7 @@ class BiomlCompilerProvenanceTest {
             for (var rel : entity.relationships()) {
                 ids.add(rel.target());
                 ids.add(rel.type());
+                ids.add(rel.type() + ":" + rel.target());
             }
         }
         for (var period : doc.periods()) {
@@ -186,6 +188,7 @@ class BiomlCompilerProvenanceTest {
         for (var rel : period.relationships()) {
             ids.add(rel.target());
             ids.add(rel.type());
+            ids.add(rel.type() + ":" + rel.target());
         }
         for (var sub : period.subPeriods()) addPeriodIds(sub, ids);
     }
